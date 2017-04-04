@@ -1,0 +1,9 @@
+<div layout="row">
+  <div flex="25" id="side-bar" layout-padding>
+      <app-home-sidebar [chapters]="chapters" (callBack)="showChapterDetails($event)"></app-home-sidebar>
+  </div>
+  <div flex="75" layout-padding id="view">
+    <template info-content-host></template>
+  </div>
+</div>
+

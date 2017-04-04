@@ -1,0 +1,52 @@
+<div class="home-lessoninfo">
+  <div>
+    <md-card>
+      <md-card-title class="bgc-blue-A200 tc-grey-50">
+           {{data.name}}
+      </md-card-title>
+
+      <div layout="column" layout-padding>
+        <div flex *ngFor="let lesson of this.data.lessons">
+            <td-expansion-panel [style.border-left-color]="lesson.color"
+                    label="{{lesson.name}}">
+
+              <!--Exams-->
+              <button md-button class="text-upper">
+                <md-icon svgIcon="assets:appcenter"></md-icon>
+                දැනුම පරීකෂණය
+              </button>
+
+              <!--Lesson-->
+              <button md-button class="text-upper" (click)="startLesson(lesson.id)">
+                <md-icon svgIcon="assets:appcenter"></md-icon>
+                අදාල පාඩම් කොටස
+              </button>
+
+              <!--Short note-->
+              <button md-button class="text-upper">
+                <md-icon svgIcon="assets:appcenter"></md-icon>
+                ‍කෙටි සටහන
+              </button>
+
+              <!--Text book-->
+              <button md-button class="text-upper">
+                <md-icon svgIcon="assets:appcenter"></md-icon>
+                පෙළපොත
+              </button>
+
+              <!--Activity-->
+              <button md-button class="text-upper">
+                <md-icon svgIcon="assets:appcenter"></md-icon>
+                ක්‍රියාකාරකම්
+              </button>
+            
+            
+            
+            </td-expansion-panel>
+        </div>
+      </div>
+      
+    </md-card>
+  </div>
+</div>
+    

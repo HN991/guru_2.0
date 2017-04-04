@@ -1,0 +1,22 @@
+{
+  "name": "smart-book",
+  "version": "1.0.0",
+  "description": "Smart book for schoold. Headstart (Pvt.) Ltd.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "keywords": [
+    "SmartBook",
+    "Smart Book",
+    "Smart",
+    "Book",
+    "Headstart",
+    "dzero"
+  ],
+  "author": "Dananjaya M. Perera",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^1.4.1"
+  }
+}

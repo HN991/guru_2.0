@@ -1,0 +1,37 @@
+.home-info{
+    md-card-header {
+        margin-bottom: 0;
+    }
+    md-card-title {
+        color: white;
+        padding-bottom: 10px;
+        margin-bottom: 0;
+    }
+    .min-image {
+        height: 200px;
+    }
+    .extra-buttons {
+        text-align: center;
+        line-height: 20px;
+        button{
+            width: 160px;
+            height: 60px;
+            line-height: 20px;
+            margin-bottom: 20px;
+            margin-left: 20px; 
+            margin-right: 20px; 
+            white-space: normal;
+        }
+    }
+    .unit-buttons{
+        button{
+            text-align: left;
+            border-left: 7px solid #fff;
+            height: 50px;
+        }
+    }
+    #objective, #summary{
+        height: 100px;
+        overflow-y: auto;
+    }
+}

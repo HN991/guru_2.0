@@ -1,0 +1,23 @@
+.lesson-view{
+    position: relative;
+    height: 85%;
+    background-color: #f33f3f;
+}
+.lesson-view .lesson-view-inner{
+    height: 100%;
+    /*padding-top: 100px;*/
+    position: relative;
+}
+.lesson-view .lesson-view-inner .slide-navigation{
+    width: 10%;
+    height: 100%;
+    display: inline-flex;
+    background-color: #0abcdf;
+}
+
+.lesson-view .lesson-view-inner .slide-view{
+    display: inline-flex;
+    height: 100%;
+    width: 79%;
+    background-color: #a3d42c;
+}
