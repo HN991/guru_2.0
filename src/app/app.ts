@@ -8,7 +8,8 @@ import { ViewComponent }        from './pages/view/view.component';
 
 import { PageDirective, PageComponentInterface, PageItem }  from './pages/pages';
 
-import { HeaderComponentSettings }      from './components/header/header.component';
+import { MdIconRegistry } from '@angular/material';
+import { DomSanitizer } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-root',
@@ -16,23 +17,49 @@ import { HeaderComponentSettings }      from './components/header/header.compone
   styleUrls: ['./app.scss']
 })
 export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
-  buttons:any = [];
   private messages = [];
+  private headerData = {view:false};
   sources:Array<Object>;
+
+  private style:any = {
+    body:{
+      height:0
+    }
+  };
   
   constructor(private _componentFactoryResolver: ComponentFactoryResolver,
-        private zone:NgZone, private db:DB, private hcs:HeaderComponentSettings){ //, private router:Router
+        private zone:NgZone, private db:DB,
+        iconRegistry: MdIconRegistry, sanitizer: DomSanitizer){ //, private router:Router
+
+    iconRegistry.addSvgIcon( 'quiz', sanitizer.bypassSecurityTrustResourceUrl('./assets/icons/quiz.svg'));
+    iconRegistry.addSvgIcon( 'lesson', sanitizer.bypassSecurityTrustResourceUrl('./assets/icons/lesson.svg'));
+    iconRegistry.addSvgIcon( 'shortnote', sanitizer.bypassSecurityTrustResourceUrl('./assets/icons/shortnote.svg'));
+    iconRegistry.addSvgIcon( 'textbook', sanitizer.bypassSecurityTrustResourceUrl('./assets/icons/textbook.svg'));
+    iconRegistry.addSvgIcon( 'activity', sanitizer.bypassSecurityTrustResourceUrl('./assets/icons/activity.svg'));
   }
 
   ngOnChanges() {
-    //this.hcs.updateSettings("showBack", false);
+      let head = document.getElementById("st-header");
+      let body = document.getElementById("body");
+      let foot = document.getElementById("foot");
+
+      let B = document.body,
+          H = document.documentElement,
+          height = Math.max( B.scrollHeight, B.offsetHeight,H.clientHeight, H.scrollHeight, H.offsetHeight );
+
+      this.style.body.height = (height-head.offsetHeight-foot.offsetHeight) + "px";
+
+      console.log(this.style.body.height);
   }
 
   ngOnInit() {
-
   }
 
   ngAfterViewChecked() {
+  }
+
+  headerCallBack(ev){
+    this.handleViews(["home"]);
   }
 
   handleViews(data){
@@ -49,6 +76,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
         this.handleViews(_data);
       });
     }
+    this.headerData.view = data[0];
   }
 
   @ViewChild(PageDirective) ContetnHost: PageDirective;
@@ -65,7 +93,10 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
 
   //Message Recever function
   ngAfterViewInit() {
-    setTimeout(() => {this.handleViews(["home"]);}, 1);
+    setTimeout(() => {
+      this.handleViews(["home"]);
+      this.ngOnChanges();
+    }, 1);
     
     //Registering messageing service
     console.log('Registering messageing service');

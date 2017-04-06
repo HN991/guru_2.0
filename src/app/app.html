@@ -1,7 +1,7 @@
-<td-layout>
-    <div layout="column">
-        <div flex><header-comp></header-comp></div>
+<td-layout navigationRoute="/">
+    <header-comp id="head" [data]="headerData" (callBack)="headerCallBack($event)"></header-comp>
+    <div id="body" [style.height]="style.body.height">
         <template app-router-outlet></template>
     </div>
-    <td-layout-footer> Optional footer </td-layout-footer>
+    <td-layout-footer id="foot"> Headstart (pvt) ltd. </td-layout-footer>
 </td-layout>

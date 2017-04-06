@@ -20,6 +20,7 @@
       "prefix": "app",
       "styles": [
         "styles.scss",
+        "../node_modules/videogular2/fonts/videogular.css",
         "../node_modules/@covalent/core/common/platform.scss"
       ],
       "scripts": [

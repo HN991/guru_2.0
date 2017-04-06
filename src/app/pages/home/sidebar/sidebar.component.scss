@@ -1,7 +1,25 @@
-.unit-buttons{
-    button{
-        text-align: left;
-        border-left: 7px solid #fff;
-        height: 50px;
+#side-bar {
+    height: 100%;
+
+    #chapters{
+        border-bottom: 1px solid #cdced2;
+        h4{
+            border-bottom: 1px solid #cdced2;
+            padding: 16px;
+            margin: 0;
+        }
+        button{
+            text-align: left;
+            img{
+                padding: 0 5px;
+            }
+        }
+    }
+    .unit-buttons{
+        button{
+            text-align: left;
+            border-left: 7px solid #fff;
+            height: 50px;
+        }
     }
 }

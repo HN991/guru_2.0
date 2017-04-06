@@ -1,0 +1,29 @@
+#view{
+    height: 100%;
+
+    .slide-navigation {
+        text-align: center;
+        vertical-align: middle;
+        cursor: pointer;
+
+        md-icon{
+            position: relative;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+    }
+    /*.slide-view {
+        display: inline-flex;
+        height: 100%;
+        width: 79%;
+        background-color: #a3d42c;
+    }*/
+}
+
+/*.lesson-view .lesson-view-inner{
+    height: 100%;
+    position: relative;
+}*/
+.lesson-view {
+   
+}

@@ -1,4 +1,4 @@
-import { Injectable, Component, Input, NgZone } from '@angular/core';
+import { Injectable, Component, Input, Output, EventEmitter, NgZone } from '@angular/core';
 import { Headers, Http } from '@angular/http';
 
 @Component({
@@ -7,6 +7,10 @@ import { Headers, Http } from '@angular/http';
   styleUrls: ['./header.scss']
 })
 export class HeaderComponent {
+
+  @Input() data:any;
+  @Output() callBack:EventEmitter<any> = new EventEmitter();
+
   showBack:Boolean = false;
   constructor(private zone:NgZone){
     window['header'] = this; 
@@ -15,9 +19,13 @@ export class HeaderComponent {
   updateSettings(key, value){
     this[key] = value;
   }
+
+  home(){
+    this.callBack.emit("home");
+  }
 }
 
-
+/*
 @Injectable()
 export class HeaderComponentSettings {
   constructor(private http:Http) { }
@@ -26,4 +34,4 @@ export class HeaderComponentSettings {
       window['header'].updateSettings(key, value);
     });
   }
-}
+}*/

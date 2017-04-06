@@ -1,15 +1,17 @@
-<div layout="column">
-    <div flex>
+<div layout="column" id="side-bar">
+    <div flex id="chapters">
         <h4 md-grid-tile flex style="text-align: center;">පාඩම් මාලාව</h4>
         <md-list *ngIf="chapters">
             <md-list-item *ngFor="let chapter of chapters" (click)="chapterClick(chapter.id)">
-                <button md-raised-button flex class="btn-chapter">
-                <md-icon class="tc-teal-A700">bookmark</md-icon>{{chapter.name}}
+                <button md-raised-button 
+                [ngClass]="{'mat-raised-button' : showUnitButtons == false,
+                    'mat-button':showUnitButtons}" flex class="btn-chapter">
+                <img src="./assets/icons/book.png" /> {{chapter.name}}
                 </button>
             </md-list-item>
         </md-list>
     </div>
-    <div *ngIf="selectedChapter" flex>
+    <div *ngIf="showUnitButtons" flex id="units">
         <h4 md-grid-tile flex style="text-align: center;">{{selectedChapter.name}}</h4>
         <md-list>
             <md-list-item *ngFor="let unit of selectedChapter.units" 

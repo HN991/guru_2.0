@@ -1,9 +1,13 @@
 <div class="lesson-view">
-<div class="lesson-view-inner">
-    <div class="slide-navigation prev" (click)="PreviousSlide()"></div>
-    <div class="slide-view">
-        <template content-host></template>
-    </div>
-    <div class="slide-navigation next" (click)="nextSlide()"></div>
-</div>
+    <md-grid-list cols="12" class="lesson-view-inner">
+        <md-grid-tile colspan="1" class="tc-blue-A200 slide-navigation prev" (click)="PreviousSlide()">
+            <md-icon>arrow_back</md-icon>
+        </md-grid-tile>
+        <md-grid-tile colspan="10" class="slide-view">
+            <template content-host></template>
+        </md-grid-tile>
+        <md-grid-tile colspan="1" class="tc-blue-A200 slide-navigation next" (click)="nextSlide()">
+            <md-icon>arrow_forward</md-icon>
+        </md-grid-tile>
+    </md-grid-list>
 </div>

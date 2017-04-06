@@ -1,34 +1,88 @@
-import { Component, OnInit, OnDestroy, Output, Input, EventEmitter } from '@angular/core';
-//import { ActivatedRoute } from '@angular/router';
-import { Headers, Http } from '@angular/http';
+import { Component, Input, Output, EventEmitter, ComponentFactoryResolver, AfterViewInit, ViewChild, OnChanges } from '@angular/core';
+import { Headers, Http }                from '@angular/http';
+import { DB }             from '../../services/db.service';
 
-import { PageDirective, PageComponentInterface, PageItem }  from '../pages';
+import { ContentComponentInterface, ContentDirective, ContentItem }    from '../../components/contents';
 
-import { LessonViewComponent } from '../../components/lesson-view/lesson-view.component';
+import { html5Component }               from '../../components/html5/html5.component';
+import { ImageComponent }               from '../../components/image/image.component';
+import { VideoComponent }               from '../../components/video/video.component';
+
 
 @Component({
   selector: 'app-view',
-  template: `<lesson-view-comp [id]="id" [path]="path"></lesson-view-comp>`
+  styleUrls: ['./view.component.scss'],
+  templateUrl:'./view.component.html'
 })
-export class ViewComponent implements OnInit, OnDestroy, PageComponentInterface {
-  @Input() data:any;
+export class ViewComponent implements AfterViewInit {
+  @Input() data:any = {};
   @Output() callBack:EventEmitter<Object> = new EventEmitter();
-  id: any;
-  path: any;
-  paramsSub: any;
-  
-  constructor(private http:Http) { //, private activatedRoute: ActivatedRoute
-    /*this.paramsSub = this.activatedRoute.params.subscribe(params => {
-      this.id = params['id'];
-      this.path = params['path'];
-    });*/
-  }
-  
-  ngOnInit() {
-    
+
+  private canGoPrevious:boolean = false;
+  private canGoNext:boolean = false;;
+
+  constructor(private http:Http, private db:DB, private _componentFactoryResolver: ComponentFactoryResolver,){}
+
+  ngOnChanges() {
+    //this.hcs.updateSettings("showBack", true);
   }
 
-  ngOnDestroy() {
-    this.paramsSub.unsubscribe();
+  ngAfterViewInit() {
+    //this.http.get("assets/"+this.data.path+"/descriptor.json").toPromise().then(response => {
+      //this.data = response.json();
+      this.data.currentSlide = 0;
+      this.data.path = "assets/data/"+this.data.chapterid+"_"+this.data.unitid+"_"+this.data.lessonid+"/";
+      this.db.getLessonById(this.data.chapterid,this.data.unitid,this.data.lessonid).then(lesson => {
+        this.data.lesson = lesson;
+        this.startSlides();
+      });
+    //});
   }
+
+  startSlides(){
+    let slide = this.data.lesson.content[this.data.currentSlide];
+    this.canGoNext = this.data.currentSlide < this.data.lesson.content.length;
+    this.canGoPrevious = this.data.currentSlide > 0; 
+    switch(slide.type){
+      case "image":
+        this.loadComponent(new ContentItem(ImageComponent, {url: this.data.path+slide.data.url}));
+        break;
+      case "video":
+        let sources = [];
+        slide.data.url.forEach(element => {
+          let elem = Object.assign({}, element);
+          elem.src = this.data.path+elem.src;
+          sources.push(elem);
+        });
+        this.loadComponent(new ContentItem(VideoComponent, {sources: sources}));
+        break;
+      case "activity":
+        this.loadComponent(new ContentItem(html5Component, {url: this.data.path+slide.data.url, id: slide.data.id, call: slide.data.call}));
+        break;
+    }
+  }
+
+  nextSlide(){
+    if (this.data.currentSlide+1 >= this.data.lesson.content.length) return;
+    this.canGoNext = true;
+    this.data.currentSlide++;
+    this.startSlides();
+  }
+
+  PreviousSlide(){
+    if (this.data.currentSlide <= 0) return;
+    this.canGoPrevious = true;
+    this.data.currentSlide--;
+    this.startSlides();
+  }
+
+  @ViewChild(ContentDirective) ContetnHost: ContentDirective;
+  loadComponent(item:ContentItem) {
+    let componentFactory = this._componentFactoryResolver.resolveComponentFactory(item.component);
+    let viewContainerRef = this.ContetnHost.viewContainerRef;
+    viewContainerRef.clear();
+    let componentRef = viewContainerRef.createComponent(componentFactory);
+    (<ContentComponentInterface>componentRef.instance).data = item.data;
+  }
+  
 }

@@ -8,10 +8,12 @@ import { DB } from '../../../services/db.service';
 })
 export class SidebarComponent implements OnInit {
   @Input() chapters:any = false;
+  @Input() showUnitButtons:any = false;
   @Output() callBack:EventEmitter<Object> = new EventEmitter();
-  selectedChapter:any = false;
+  private selectedChapter:any = false;
 
-  constructor(private db:DB) { }
+  constructor(private db:DB) {
+  }
 
   ngOnInit() {}
 

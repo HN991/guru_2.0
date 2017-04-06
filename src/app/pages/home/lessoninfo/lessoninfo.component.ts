@@ -11,7 +11,8 @@ export class LessoninfoComponent implements OnInit, InfoContentComponentInterfac
   @Input() data:any;
   @Output() callBack:EventEmitter<any> = new EventEmitter();
   
-  constructor(private db:DB) { }
+  constructor(private db:DB) { 
+  }
 
   ngOnInit() {
     

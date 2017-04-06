@@ -1,0 +1,11 @@
+<div id="view" layout="row">
+    <div flex="10" [ngClass]="{'tc-blue-A200':canGoPrevious, 'tc-blue-grey-400':!canGoPrevious}" class="slide-navigation prev" (click)="PreviousSlide()">
+        <md-icon>arrow_back</md-icon>
+    </div>
+    <div flex class="slide-view">
+        <template content-host></template>
+    </div>
+    <div flex="10" [ngClass]="{'tc-blue-A200':canGoNext, 'tc-blue-grey-400':!canGoNext}" class="slide-navigation next" (click)="nextSlide()">
+        <md-icon>arrow_forward</md-icon>
+    </div>
+</div>

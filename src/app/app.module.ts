@@ -18,8 +18,7 @@ import { CovalentExpansionPanelModule } from '@covalent/core';
 
 //Components
 import { HeaderComponent }      from './components/header/header.component';
-import { HeaderComponentSettings }      from './components/header/header.component';
-import { LessonViewComponent }  from './components/lesson-view/lesson-view.component';
+//import { LessonViewComponent }  from './components/lesson-view/lesson-view.component';
 
 //Homepage info component
 import { InfoContentDirective } from './pages/home/info';
@@ -49,7 +48,6 @@ import { ViewComponent }        from './pages/view/view.component';
 
 import { InfoComponent }        from './pages/home/info/info.component';
 import { LessoninfoComponent }  from './pages/home/lessoninfo/lessoninfo.component';
-import { AccordionComponent }   from './components/accordion/accordion.component';
 import { SidebarComponent }     from './pages/home/sidebar/sidebar.component';
 
 
@@ -72,7 +70,7 @@ import { SidebarComponent }     from './pages/home/sidebar/sidebar.component';
       VgBufferingModule,
 
     ],
-    providers: [Script, DB, HeaderComponentSettings],
+    providers: [Script, DB],
     declarations: [
       AppComponent,
 
@@ -87,7 +85,7 @@ import { SidebarComponent }     from './pages/home/sidebar/sidebar.component';
       VideoComponent,
 
       HeaderComponent,
-      LessonViewComponent,
+      //LessonViewComponent,
       InfoComponent,
       LessoninfoComponent,
       SidebarComponent,

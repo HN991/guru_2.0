@@ -15,10 +15,11 @@ import { LessoninfoComponent }    from './lessoninfo/lessoninfo.component';
   styleUrls: ['./home.component.scss']
 })
 export class HomeComponent implements AfterViewInit, PageComponentInterface {
-  @Input() data:any;
+  @Input() data:any = {};
   @Output() callBack:EventEmitter<Object> = new EventEmitter();
   chapters:any = []; 
   selectedChapterId:any; 
+  showUnitButtonsOnSideBar:any = false; 
   chapterDetails:any =  { objective:"",
                           summary:"", 
                           units:{
@@ -43,13 +44,15 @@ export class HomeComponent implements AfterViewInit, PageComponentInterface {
       this.db.getChapterById(this.selectedChapterId).then((response:any) => {
         let chapterView = this.loadComponent(new InfoContentItem(InfoComponent, response));
         chapterView.callBack.subscribe((data:Object)=>{
+          this.showUnitButtonsOnSideBar = true;
           this.unitView(data);
         });
       });
     } else if (data.call == "unit"){
       this.selectedChapterId = data.values[0];
       let unitId = data.values[1];
-      this.db.getUnitById(this.selectedChapterId, unitId).then(unit=>{
+      this.db.getUnitById(this.selectedChapterId, unitId).then((unit:any)=>{
+        unit.chapterid = this.selectedChapterId;
         this.unitView(unit);
       });
     }

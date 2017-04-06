@@ -6,42 +6,43 @@
       </md-card-title>
 
       <div layout="column" layout-padding>
-        <div flex *ngFor="let lesson of this.data.lessons">
-            <td-expansion-panel [style.border-left-color]="lesson.color"
-                    label="{{lesson.name}}">
+        <div flex *ngFor="let lesson of data.lessons">
+            <td-expansion-panel [style.border-left-color]="lesson.color" label="{{lesson.name}}">
+              <div layout="row" layout-padding>
+                <div flex>
+                      <!--Exams-->
+                      <button md-raised-button class="text-upper">
+                        <md-icon svgIcon="quiz" class="md-icon-lg"></md-icon>
+                        <!--<md-icon>home</md-icon>-->
+                        <span class="bgc-blue-A200 tc-grey-50">දැනුම පරීකෂණය</span>
+                      </button>
 
-              <!--Exams-->
-              <button md-button class="text-upper">
-                <md-icon svgIcon="assets:appcenter"></md-icon>
-                දැනුම පරීකෂණය
-              </button>
+                      <!--Lesson-->
+                      <button md-raised-button class="text-upper" (click)="startLesson(lesson.id)">
+                        <md-icon svgIcon="lesson" class="md-icon-lg"></md-icon>
+                        <span class="bgc-blue-A200 tc-grey-50">අදාල පාඩම් කොටස</span>
+                      </button>
 
-              <!--Lesson-->
-              <button md-button class="text-upper" (click)="startLesson(lesson.id)">
-                <md-icon svgIcon="assets:appcenter"></md-icon>
-                අදාල පාඩම් කොටස
-              </button>
+                      <!--Short note-->
+                      <button md-raised-button class="text-upper">
+                        <md-icon svgIcon="shortnote" class="md-icon-lg"></md-icon>
+                        ‍<span class="bgc-blue-A200 tc-grey-50">කෙටි සටහන</span>
+                      </button>
 
-              <!--Short note-->
-              <button md-button class="text-upper">
-                <md-icon svgIcon="assets:appcenter"></md-icon>
-                ‍කෙටි සටහන
-              </button>
+                      <!--Text book-->
+                      <button md-raised-button class="text-upper">
+                        <md-icon svgIcon="textbook" class="md-icon-lg"></md-icon>
+                        <span class="bgc-blue-A200 tc-grey-50">පෙළපොත</span>
+                      </button>
 
-              <!--Text book-->
-              <button md-button class="text-upper">
-                <md-icon svgIcon="assets:appcenter"></md-icon>
-                පෙළපොත
-              </button>
-
-              <!--Activity-->
-              <button md-button class="text-upper">
-                <md-icon svgIcon="assets:appcenter"></md-icon>
-                ක්‍රියාකාරකම්
-              </button>
-            
-            
-            
+                      <!--Activity-->
+                      <button md-raised-button class="text-upper">
+                        <md-icon svgIcon="activity" class="md-icon-lg"></md-icon>
+                        <span class="bgc-blue-A200 tc-grey-50">ක්‍රියාකාරකම්</span>
+                      </button>
+                    
+                </div>
+              </div>
             </td-expansion-panel>
         </div>
       </div>
