@@ -59,6 +59,7 @@ export class HomeComponent implements AfterViewInit, PageComponentInterface {
   }
 
   unitView(data){
+      data.selectedLessonId = data.lessons[0].id;
       let unitView = this.loadComponent(new InfoContentItem(LessoninfoComponent, data));
       unitView.callBack.subscribe((_data:Object)=>{
         let chapterid = _data[0];

@@ -6,8 +6,9 @@
       </md-card-title>
 
       <div layout="column" layout-padding>
-        <div flex *ngFor="let lesson of data.lessons">
-            <td-expansion-panel [style.border-left-color]="lesson.color" label="{{lesson.name}}">
+        <div flex *ngFor="let lesson of data.lessons; let i = index">
+            <td-expansion-panel [expand]="i == 0" [style.border-left-color]="lesson.color" 
+            label="{{lesson.name}}" expanded="onExpanded()">
               <div layout="row" layout-padding>
                 <div flex>
                       <!--Exams-->

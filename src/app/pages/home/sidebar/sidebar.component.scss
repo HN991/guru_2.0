@@ -1,7 +1,21 @@
 #side-bar {
     height: 100%;
 
-    #chapters{
+    #chapters, #units {
+        overflow-y: auto;
+    }
+    #chapters {
+        &.unit{
+            max-height: 50%;
+        }
+        .mat-list-item {
+            height: 55px;
+            margin: 15px 0;
+        }
+        /*md-list-item.flat.unit{
+            height: 45px;
+            margin: 0;
+        }*/
         border-bottom: 1px solid #cdced2;
         h4{
             border-bottom: 1px solid #cdced2;
@@ -9,9 +23,14 @@
             margin: 0;
         }
         button{
+            height: 55px;
             text-align: left;
             img{
                 padding: 0 5px;
+            }
+            &.flat{
+                height: 45px;
+                background-color: #cfd8dd;
             }
         }
     }

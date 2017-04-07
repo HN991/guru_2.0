@@ -9,16 +9,21 @@ import { DB } from '../../../services/db.service';
 })
 export class LessoninfoComponent implements OnInit, InfoContentComponentInterface {
   @Input() data:any;
+  @Input() selectedLessonId:any;
   @Output() callBack:EventEmitter<any> = new EventEmitter();
-  
-  constructor(private db:DB) { 
+  private index:Number = 0;
+
+  constructor(private db:DB) {
   }
 
   ngOnInit() {
-    
   }
 
   startLesson(id:any){
     this.callBack.emit([this.data.chapterid, this.data.id, id]);
+  }
+
+  onExpanded(eve){
+    //this.selectedLessonId = eve.id;
   }
 }

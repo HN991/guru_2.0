@@ -92,6 +92,34 @@
                         ]
                 }
             ]
+        },
+        {
+            "id": 2,
+            "name": "ජීවී ප‍ටක",
+            "summary": "<p><strong>Choose your product’s alternate keywords first, and then naturally work them into the copy.</strong><span style=\"text-decoration: underline;\">Example</span>: Let’s say you need a description for a handmade silver ring. You’ll need more keywords than “handmade silver ring” to attract visitors, because everyone searches differently. Think of alternate search terms for your handmade ring and write down any that come to mind right away – those are probably the most relevant.</p>",
+            "objective": "<p>What do I mean by “quality”? As an experienced content developer, I’ve learned that <strong><em>a quality description is one that at least includes the following</em></strong>:</p><ul><li><strong>Original content (not a stock description and not text that’s been copied from another site)</strong></li><li><strong>Accurate and detailed product specifications</strong></li><li><strong>A variety of relevant keywords that sound natural</strong></li></ul>",
+            "units":[]
+        },
+        {
+            "id": 3,
+            "name": "ප්‍රභාසංස්ලේෂණය",
+            "summary": "<p><strong>Choose your product’s alternate keywords first, and then naturally work them into the copy.</strong><span style=\"text-decoration: underline;\">Example</span>: Let’s say you need a description for a handmade silver ring. You’ll need more keywords than “handmade silver ring” to attract visitors, because everyone searches differently. Think of alternate search terms for your handmade ring and write down any that come to mind right away – those are probably the most relevant.</p>",
+            "objective": "<p>What do I mean by “quality”? As an experienced content developer, I’ve learned that <strong><em>a quality description is one that at least includes the following</em></strong>:</p><ul><li><strong>Original content (not a stock description and not text that’s been copied from another site)</strong></li><li><strong>Accurate and detailed product specifications</strong></li><li><strong>A variety of relevant keywords that sound natural</strong></li></ul>",
+            "units":[]
+        },
+        {
+            "id": 4,
+            "name": "මිශ්‍රණ",
+            "summary": "<p><strong>Choose your product’s alternate keywords first, and then naturally work them into the copy.</strong><span style=\"text-decoration: underline;\">Example</span>: Let’s say you need a description for a handmade silver ring. You’ll need more keywords than “handmade silver ring” to attract visitors, because everyone searches differently. Think of alternate search terms for your handmade ring and write down any that come to mind right away – those are probably the most relevant.</p>",
+            "objective": "<p>What do I mean by “quality”? As an experienced content developer, I’ve learned that <strong><em>a quality description is one that at least includes the following</em></strong>:</p><ul><li><strong>Original content (not a stock description and not text that’s been copied from another site)</strong></li><li><strong>Accurate and detailed product specifications</strong></li><li><strong>A variety of relevant keywords that sound natural</strong></li></ul>",
+            "units":[]
+        },
+        {
+            "id": 5,
+            "name": "තරංග හා ඒවායේ යෙදීම්",
+            "summary": "<p><strong>Choose your product’s alternate keywords first, and then naturally work them into the copy.</strong><span style=\"text-decoration: underline;\">Example</span>: Let’s say you need a description for a handmade silver ring. You’ll need more keywords than “handmade silver ring” to attract visitors, because everyone searches differently. Think of alternate search terms for your handmade ring and write down any that come to mind right away – those are probably the most relevant.</p>",
+            "objective": "<p>What do I mean by “quality”? As an experienced content developer, I’ve learned that <strong><em>a quality description is one that at least includes the following</em></strong>:</p><ul><li><strong>Original content (not a stock description and not text that’s been copied from another site)</strong></li><li><strong>Accurate and detailed product specifications</strong></li><li><strong>A variety of relevant keywords that sound natural</strong></li></ul>",
+            "units":[]
         }
     ]
 }

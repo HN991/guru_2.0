@@ -1,6 +1,8 @@
 <div layout="row" id="home">
-  <div flex="25" id="side-bar" layout-padding>
-      <app-home-sidebar [chapters]="chapters" [showUnitButtons]="showUnitButtonsOnSideBar" (callBack)="showChapterDetails($event)"></app-home-sidebar>
+  <div flex="25" id="side-bar">
+      <app-home-sidebar [chapters]="chapters"
+      [showUnitButtons]="showUnitButtonsOnSideBar" 
+      (callBack)="showChapterDetails($event)"></app-home-sidebar>
   </div>
   <div flex="75" layout-padding id="view">
     <template info-content-host></template>
