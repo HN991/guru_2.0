@@ -92,11 +92,13 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
         if (evt.item.type == "image") { images[evt.item.id] = evt.result; }	
       }
       function handleComplete(evt = null) {
-        var queue, ssMetadata;
-        queue = evt.target;
-        ssMetadata = lib.ssMetadata;
-        for(let i=0; i<ssMetadata.length; i++) {
-          ss[ssMetadata[i].name] = new createjs.SpriteSheet( {"images": [queue.getResult(ssMetadata[i].name)], "frames": ssMetadata[i].frames} )
+        if (evt != null){
+          var queue, ssMetadata;
+          queue = evt.target;
+          ssMetadata = lib.ssMetadata;
+          for(let i=0; i<ssMetadata.length; i++) {
+            ss[ssMetadata[i].name] = new createjs.SpriteSheet( {"images": [queue.getResult(ssMetadata[i].name)], "frames": ssMetadata[i].frames} )
+          }
         }
         
         let func = eval("lib."+_data.call);
