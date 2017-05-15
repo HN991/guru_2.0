@@ -2,14 +2,23 @@ import { Component, NgZone, ComponentFactoryResolver, ViewChild,
     AfterViewInit, AfterViewChecked, OnChanges, OnInit } from '@angular/core';
 //import { Router }               from '@angular/router';
 import { DB }                   from './services/db.service';
+import { Headers, Http } from '@angular/http';
 
 import { HomeComponent }        from './pages/home/home.component';
 import { ViewComponent }        from './pages/view/view.component';
+import { MCQComponent  }        from './pages/quiz/mcq/mcq.component';
 
 import { PageDirective, PageComponentInterface, PageItem }  from './pages/pages';
 
+import { InfoContentDirective, InfoContentComponentInterface, InfoContentItem } from './pages/home/info';
+import { InfoComponent }          from './pages/home/info/info.component';
+import { LessoninfoComponent }    from './pages/home/lessoninfo/lessoninfo.component';
+
 import { MdIconRegistry } from '@angular/material';
 import { DomSanitizer } from '@angular/platform-browser';
+
+import { MdSidenav } from '@angular/material';
+import { SidebarComponent } from './pages/home/sidebar/sidebar.component';
 
 @Component({
   selector: 'app-root',
@@ -18,8 +27,13 @@ import { DomSanitizer } from '@angular/platform-browser';
 })
 export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
   private messages = [];
-  private headerData = {view:false};
+  private headerData = {view:false, settings:{}, user:{name:"Kasun Jayawardana"}};
   sources:Array<Object>;
+
+  chapters:any = []; 
+  selectedChapterId:any; 
+  showUnitButtonsOnSideBar:any = false; 
+
 
   private style:any = {
     body:{
@@ -28,7 +42,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
   };
   
   constructor(private _componentFactoryResolver: ComponentFactoryResolver,
-        private zone:NgZone, private db:DB,
+        private zone:NgZone, private db:DB, private http:Http,
         iconRegistry: MdIconRegistry, sanitizer: DomSanitizer){ //, private router:Router
 
     iconRegistry.addSvgIcon( 'quiz', sanitizer.bypassSecurityTrustResourceUrl('./assets/icons/quiz.svg'));
@@ -53,24 +67,45 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
   }
 
   ngOnInit() {
+    this.http.get("assets/app.json").toPromise().then(response => {
+        this.headerData.settings = response.json();
+    });
   }
 
   ngAfterViewChecked() {
   }
 
   headerCallBack(ev){
-    this.handleViews(["home"]);
+    if (ev == "home"){
+      this.handleViews(["home"]);
+    } else if (ev == "menu"){
+      this.sidenav.toggle();
+    }
   }
-
+  
+  @ViewChild('sidenav') sidenav: MdSidenav;
+  @ViewChild('sidebar') sidebar: SidebarComponent;
   handleViews(data){
     if (data[0]=="view"){
-      let page = this.loadComponent(new PageItem(ViewComponent, data[1]));
+      this.sidenav.close().then(r=>{
+        let page = this.loadComponent(new PageItem(ViewComponent, data[1]));
+        page.callBack.subscribe((_data:Object)=>{
+          
+        });
+      });
+    }  
+    //Else Home page
+    else if (data[0]=="exam") {
+      this.sidenav.close();
+      let page = this.loadComponent(new PageItem(MCQComponent, data[1]));
       page.callBack.subscribe((_data:Object)=>{
         
       });
     }  
     //Else Home page
     else if (data[0]=="home") {
+      this.sidenav.open(); 
+      this.showUnitButtonsOnSideBar = false;     
       let home = this.loadComponent(new PageItem(HomeComponent, {}));
       home.callBack.subscribe((_data:Object)=>{
         this.handleViews(_data);
@@ -89,11 +124,55 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     ref.data = item.data;
     return ref;
   }
-  
+
+  handleSideBarCallbackEvent(data:any){
+    if (data.call == "chapter"){
+      this.selectedChapterId = data.values[0];
+      this.db.getChapterById(this.selectedChapterId).then((response:any) => {
+        let chapterView = this.loadComponent(new InfoContentItem(InfoComponent, response));
+        chapterView.callBack.subscribe((data:Object)=>{
+          this.showUnitButtonsOnSideBar = true;
+          this.sidebar.selectedUnit = data;
+          this.unitView(data);
+        });
+      });
+    } else if (data.call == "unit"){
+      this.selectedChapterId = data.values[0];
+      let unitId = data.values[1];
+      this.db.getUnitById(this.selectedChapterId, unitId).then((unit:any)=>{
+        unit.chapterid = this.selectedChapterId;
+        this.unitView(unit);
+      });
+    }
+  }
+
+  unitView(data){
+      data.selectedLessonId = data.lessons[0].id;
+      let unitView = this.loadComponent(new InfoContentItem(LessoninfoComponent, data));
+      unitView.callBack.subscribe((_data:Object)=>{
+        let call = _data[0];
+        let chapterid = _data[1];
+        let unitid = _data[2];
+        let lessonid = _data[3];
+
+        if (call == "lesson"){
+          this.handleViews(["view", {chapterid: chapterid, unitid:unitid, lessonid:lessonid}]);
+        } else if (call == "exam"){
+          this.handleViews(["exam", {chapterid: chapterid, unitid:unitid, lessonid:lessonid}]);
+        }
+      });
+  }
+
+
 
   //Message Recever function
   ngAfterViewInit() {
     setTimeout(() => {
+
+      this.db.getAllChapters().then(response => {
+          this.chapters = response;
+      });
+      
       this.handleViews(["home"]);
       this.ngOnChanges();
     }, 1);

@@ -1,5 +1,5 @@
-import { Component, Input,
-  AfterViewInit, OnDestroy, ViewChild, ElementRef } from '@angular/core';
+import { Component, Input, Output, EventEmitter,
+  AfterViewInit, OnDestroy, ViewChild, ElementRef, OnInit } from '@angular/core';
 import { Headers, Http }                from '@angular/http';
 
 import { ContentComponentInterface, ContentDirective, ContentItem }    from '../contents';
@@ -9,23 +9,39 @@ import 'rxjs/Rx';
 @Component({
   template: `<canvas id="image-canvas" width="500" height="500" style="display: block;"></canvas>`
 })
-export class ImageComponent implements ContentComponentInterface, AfterViewInit, OnDestroy {
+export class ImageComponent implements ContentComponentInterface, AfterViewInit, OnDestroy, OnInit {
   @Input() data: any;
+  imageObj = new Image();
+  @Output() callBack:EventEmitter<Object> = new EventEmitter();
 
   constructor(public http:Http){ 
   }
 
+  ngOnInit() {
+    //this.drawImage();
+  }
+
   ngAfterViewInit() {
+    this.drawImage();
+  }
+
+  drawImage(){    
     let slide_view_div: HTMLDivElement = <HTMLDivElement>document.getElementsByClassName('slide-view')[0];
     let canvas: HTMLCanvasElement = <HTMLCanvasElement>document.getElementById('image-canvas');
     canvas.width = slide_view_div.clientWidth;
     canvas.height = slide_view_div.clientHeight;
+    slide_view_div.addEventListener("resize", function(){
+      console.log('resized');
+    });
     
     let context:CanvasRenderingContext2D = canvas.getContext('2d');
+    context.clearRect(0, 0, canvas.width, canvas.height);
+    
+    var _t = this;
 
-    let imageObj = new Image();
-    imageObj.onload = () => {
-      let wrh = imageObj.width / imageObj.height;
+    this.imageObj.onload = () => {
+      this.data.loaded = true;
+      let wrh = this.imageObj.width / this.imageObj.height;
       let newWidth = canvas.width;
       let newHeight = newWidth / wrh;
       if (newHeight > canvas.height) {
@@ -34,9 +50,11 @@ export class ImageComponent implements ContentComponentInterface, AfterViewInit,
       }
       let _x = (canvas.width-newWidth)/2;
       let _y = (canvas.height-newHeight)/2;
-      context.drawImage(imageObj, _x, _y, newWidth , newHeight);
+      context.drawImage(this.imageObj, _x, _y, newWidth , newHeight);
+
+      _t.callBack.emit({loaded:true});
     };
-    imageObj.src = this.data.url;
+    this.imageObj.src = this.data.url;
   }
 
   ngOnDestroy() {

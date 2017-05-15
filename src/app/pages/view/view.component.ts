@@ -17,6 +17,7 @@ import { VideoComponent }               from '../../components/video/video.compo
 export class ViewComponent implements AfterViewInit {
   @Input() data:any = {};
   @Output() callBack:EventEmitter<Object> = new EventEmitter();
+  @Input() loaded:boolean = false;
 
   private canGoPrevious:boolean = false;
   private canGoNext:boolean = false;;
@@ -41,7 +42,7 @@ export class ViewComponent implements AfterViewInit {
 
   startSlides(){
     let slide = this.data.lesson.content[this.data.currentSlide];
-    this.canGoNext = this.data.currentSlide < this.data.lesson.content.length;
+    this.canGoNext = this.data.currentSlide < this.data.lesson.content.length-1;
     this.canGoPrevious = this.data.currentSlide > 0; 
     switch(slide.type){
       case "image":
@@ -57,7 +58,7 @@ export class ViewComponent implements AfterViewInit {
         this.loadComponent(new ContentItem(VideoComponent, {sources: sources}));
         break;
       case "activity":
-        this.loadComponent(new ContentItem(html5Component, {url: this.data.path+slide.data.url, id: slide.data.id, call: slide.data.call}));
+        this.loadComponent(new ContentItem(html5Component, {path: this.data.path, url: this.data.path+slide.data.url, id: slide.data.id, call: slide.data.call}));
         break;
     }
   }
@@ -82,7 +83,12 @@ export class ViewComponent implements AfterViewInit {
     let viewContainerRef = this.ContetnHost.viewContainerRef;
     viewContainerRef.clear();
     let componentRef = viewContainerRef.createComponent(componentFactory);
-    (<ContentComponentInterface>componentRef.instance).data = item.data;
+    let ref:any = (<ContentComponentInterface>componentRef.instance)
+    ref.data = item.data;
+    this.loaded = false;
+    ref.callBack.subscribe((_data:any)=>{
+      this.loaded = (_data && _data.loaded);
+    });
   }
   
 }

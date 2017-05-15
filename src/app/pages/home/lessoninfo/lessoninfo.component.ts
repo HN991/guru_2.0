@@ -20,7 +20,11 @@ export class LessoninfoComponent implements OnInit, InfoContentComponentInterfac
   }
 
   startLesson(id:any){
-    this.callBack.emit([this.data.chapterid, this.data.id, id]);
+    this.callBack.emit(["lesson",this.data.chapterid, this.data.id, id]);
+  }
+
+  startExam(id:any){
+    this.callBack.emit(["exam",this.data.chapterid, this.data.id, id]);
   }
 
   onExpanded(eve){

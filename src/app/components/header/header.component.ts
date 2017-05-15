@@ -13,7 +13,8 @@ export class HeaderComponent {
 
   showBack:Boolean = false;
   constructor(private zone:NgZone){
-    window['header'] = this; 
+    window['header'] = this;
+    this.data = {settings:{name:"", subname:""}};
   }
 
   updateSettings(key, value){
@@ -22,6 +23,10 @@ export class HeaderComponent {
 
   home(){
     this.callBack.emit("home");
+  }
+
+  showMenu(){
+    this.callBack.emit("menu");
   }
 }
 

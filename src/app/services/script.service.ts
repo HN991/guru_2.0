@@ -7,6 +7,15 @@ declare var document: any;
 export class Script {
     constructor(private http:Http) {}
 
+    removeReference(filename, filetype="js"){
+        var targetelement=(filetype=="js")? "script" : (filetype=="css")? "link" : "none" //determine element type to create nodelist from
+        var targetattr=(filetype=="js")? "src" : (filetype=="css")? "href" : "none" //determine corresponding attribute to test for
+        var allsuspects=document.getElementsByTagName(targetelement)
+        for (var i=allsuspects.length; i>=0; i--){ //search backwards within nodelist for matching elements to remove
+        if (allsuspects[i] && allsuspects[i].getAttribute(targetattr)!=null && allsuspects[i].getAttribute(targetattr).indexOf(filename)!=-1)
+            allsuspects[i].parentNode.removeChild(allsuspects[i]) //remove element by calling parentNode.removeChild()
+        }
+    }
     removeScript(name: string) {
         let elem=document.getElementById(name);
         elem.parentNode.removeChild(elem);
@@ -31,7 +40,8 @@ export class Script {
                 };
             }
             script.onerror = (error: any) => resolve({script: name, loaded: false, status: 'Loaded'});
-            document.getElementsByTagName('head')[0].appendChild(script);
+            document.getElementsByTagName('scriptloader')[0].innerHTML = "";
+            document.getElementsByTagName('scriptloader')[0].appendChild(script);
         });
     }
 

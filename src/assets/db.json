@@ -15,26 +15,45 @@
                                 "id":1,
                                 "color": "#ff0000",
                                 "name":"ආල‍ෝක පරාවර්තනය",
-                                "exam":[],
+                                "exam":[
+                                    {
+                                        "id": "1",
+                                        "type":"mcq",
+                                        "name":"Quiz 1",
+                                        "data":{"url":"data/quiz/question_bank.xml"}
+                                    }
+                                ],
                                 "shortnote":[],                
                                 "textbook":[],                
                                 "activity":[],
                                 "content":[
                                     {
                                         "id": "1",
-                                        "name":"Slide 1 - Image",
-                                        "type":"image",
-                                        "data":{"url":"data/images/image.jpg"}
+                                        "name":"Slide 1 - input text",
+                                        "type":"activity",
+                                        "data":{"id":"input text", "url":"data/html5/max/image.js", "call":"image"}
                                     },
                                     {
                                         "id": "2",
-                                        "name":"Slide 2 - Image",
+                                        "name":"Slide 2 - Test",
+                                        "type":"activity",
+                                        "data":{"id":"test", "url":"data/html5/test/test.js", "call":"test"}
+                                    },
+                                    {
+                                        "id": "3",
+                                        "name":"Slide 3 - Input",
+                                        "type":"activity",
+                                        "data":{"id":"input2", "url":"data/html5/input2.js", "call":"input2"}
+                                    },
+                                    {
+                                        "id": "4",
+                                        "name":"Slide 4 - Image",
                                         "type":"image",
                                         "data":{"url":"data/images/wallpaper.jpg"}
                                     },
                                     {
-                                        "id": "3",
-                                        "name":"Slide 3 - Video",
+                                        "id": "5",
+                                        "name":"Slide 5 - Video",
                                         "type":"video",
                                         "data":{
                                                 "url":[
@@ -43,8 +62,8 @@
                                             }
                                     },
                                     {
-                                        "id": "4",
-                                        "name":"Slide 4",
+                                        "id": "6",
+                                        "name":"Slide 6",
                                         "type":"activity",
                                         "data":{"id":"demo", "url":"data/html5/demo.js", "call":"demo"}
                                     }
@@ -90,6 +109,57 @@
                                 ]
                             }
                         ]
+                },
+                {
+                    "id": 2,
+                    "name": "වක්‍ර දර්පණ",
+                    "color": "#ff0000",
+                    "lessons": [{
+                                "id":1,
+                                "color": "#ff0000",
+                                "name":"ආල‍ෝකය",
+                                "exam":[
+                                    {
+                                        "id": "1",
+                                        "type":"mcq",
+                                        "name":"Quiz 1",
+                                        "data":{"url":"data/quiz/question_bank.xml"}
+                                    }
+                                ],
+                                "shortnote":[],                
+                                "textbook":[],                
+                                "activity":[],
+                                "content":[
+                                    {
+                                        "id": "1",
+                                        "name":"Slide 1 - Image",
+                                        "type":"image",
+                                        "data":{"url":"data/images/image.jpg"}
+                                    },
+                                    {
+                                        "id": "2",
+                                        "name":"Slide 2 - Image",
+                                        "type":"image",
+                                        "data":{"url":"data/images/wallpaper.jpg"}
+                                    },
+                                    {
+                                        "id": "3",
+                                        "name":"Slide 3 - Video",
+                                        "type":"video",
+                                        "data":{
+                                                "url":[
+                                                    { "src": "data/videos/big_buck_bunny.mp4", "type": "video/mp4" }
+                                                ]
+                                            }
+                                    },
+                                    {
+                                        "id": "4",
+                                        "name":"Slide 4",
+                                        "type":"activity",
+                                        "data":{"id":"demo", "url":"data/html5/demo.js", "call":"demo"}
+                                    }
+                                ]
+                            }]
                 }
             ]
         },

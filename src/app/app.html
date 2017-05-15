@@ -1,7 +1,14 @@
 <td-layout navigationRoute="/">
     <header-comp id="head" [data]="headerData" (callBack)="headerCallBack($event)"></header-comp>
     <div id="body" [style.height]="style.body.height">
-        <template app-router-outlet></template>
+        <md-sidenav-container>
+            <md-sidenav #sidenav mode="side" opened="true">
+                <app-home-sidebar #sidebar [chapters]="chapters"
+                    [showUnitButtons]="showUnitButtonsOnSideBar" 
+                    (callBack)="handleSideBarCallbackEvent($event)"></app-home-sidebar>
+            </md-sidenav>
+            <ng-template app-router-outlet></ng-template>
+        </md-sidenav-container>
     </div>
     <td-layout-footer id="foot"> Headstart (pvt) ltd. </td-layout-footer>
 </td-layout>

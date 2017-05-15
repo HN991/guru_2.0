@@ -11,6 +11,7 @@ export class SidebarComponent implements OnInit {
   @Input() showUnitButtons:any = false;
   @Output() callBack:EventEmitter<Object> = new EventEmitter();
   private selectedChapter:any = false;
+  @Input() selectedUnit:any = false;
 
   constructor(private db:DB) {
   }
@@ -18,6 +19,9 @@ export class SidebarComponent implements OnInit {
   ngOnInit() {}
 
   unitClick(id:Number){
+    this.db.getUnitById(this.selectedChapter.id, id).then(unit=>{
+      this.selectedUnit = unit;
+    });
     this.callBack.emit({call:"unit", values:[this.selectedChapter.id, id]});
   }
 
@@ -25,6 +29,7 @@ export class SidebarComponent implements OnInit {
     this.selectedChapter = false;
     this.db.getChapterById(id).then(chapter=>{
       this.selectedChapter = chapter;
+      this.selectedUnit = false;
     });
     this.callBack.emit({call:"chapter", values:[id]});
   }

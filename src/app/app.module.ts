@@ -2,7 +2,8 @@ import { BrowserModule }        from '@angular/platform-browser';
 import { NgModule }             from '@angular/core';
 import { FormsModule }          from '@angular/forms';
 import { HttpModule }           from '@angular/http';
-import { MaterialModule } from '@angular/material';
+import { MaterialModule }       from '@angular/material';
+import { BrowserAnimationsModule, NoopAnimationsModule } from '@angular/platform-browser/animations'
 
 import { AppComponent }         from './app';
 
@@ -18,7 +19,6 @@ import { CovalentExpansionPanelModule } from '@covalent/core';
 
 //Components
 import { HeaderComponent }      from './components/header/header.component';
-//import { LessonViewComponent }  from './components/lesson-view/lesson-view.component';
 
 //Homepage info component
 import { InfoContentDirective } from './pages/home/info';
@@ -34,10 +34,10 @@ import { ImageComponent }       from './components/image/image.component';
 import { VideoComponent }       from './components/video/video.component';
 
 //Video component
-import { VgCoreModule }           from 'videogular2/core';
-import { VgControlsModule }       from 'videogular2/controls';
-import { VgOverlayPlayModule }    from 'videogular2/overlay-play';
-import { VgBufferingModule }      from 'videogular2/buffering';
+import { VgCoreModule }         from 'videogular2/core';
+import { VgControlsModule }     from 'videogular2/controls';
+import { VgOverlayPlayModule }  from 'videogular2/overlay-play';
+import { VgBufferingModule }    from 'videogular2/buffering';
 
 /*import { RouterModule }         from '@angular/router';
 import { routes }               from './app.routes';*/
@@ -45,17 +45,19 @@ import { routes }               from './app.routes';*/
 import { PageDirective }        from './pages/pages';
 import { HomeComponent }        from './pages/home/home.component';
 import { ViewComponent }        from './pages/view/view.component';
+import { MCQComponent }         from './pages/quiz/mcq/mcq.component';
 
 import { InfoComponent }        from './pages/home/info/info.component';
 import { LessoninfoComponent }  from './pages/home/lessoninfo/lessoninfo.component';
 import { SidebarComponent }     from './pages/home/sidebar/sidebar.component';
 
 
-
 @NgModule(
   {
     imports: [
       MaterialModule,
+      BrowserAnimationsModule,
+      NoopAnimationsModule,
       //RouterModule.forRoot(routes),
       CovalentCoreModule.forRoot(),
       CovalentHttpModule.forRoot(),
@@ -78,6 +80,7 @@ import { SidebarComponent }     from './pages/home/sidebar/sidebar.component';
       InfoContentDirective,
       HomeComponent,
       ViewComponent,
+      MCQComponent,
 
       ContentDirective,
       html5Component,
@@ -85,7 +88,6 @@ import { SidebarComponent }     from './pages/home/sidebar/sidebar.component';
       VideoComponent,
 
       HeaderComponent,
-      //LessonViewComponent,
       InfoComponent,
       LessoninfoComponent,
       SidebarComponent,
@@ -93,6 +95,7 @@ import { SidebarComponent }     from './pages/home/sidebar/sidebar.component';
     entryComponents: [ 
       HomeComponent,
       ViewComponent,
+      MCQComponent,
       InfoComponent,
       LessoninfoComponent,
       

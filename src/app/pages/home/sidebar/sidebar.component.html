@@ -1,6 +1,5 @@
 <div layout="column" id="side-bar">
-    <div flex id="chapters" [ngClass]="{'unit':showUnitButtons}">
-        <h4 md-grid-tile flex style="text-align: center;">පාඩම් මාලාව</h4>
+    <td-expansion-panel label="පාඩම් මාලාව" expand="true" id="chapters" [ngClass]="{'unit':showUnitButtons}">
         <md-list *ngIf="chapters">
             <md-list-item *ngFor="let chapter of chapters" (click)="chapterClick(chapter.id)">
                 <button md-raised-button
@@ -11,16 +10,18 @@
                 </button>
             </md-list-item>
         </md-list>
-    </div>
-    <div *ngIf="showUnitButtons" flex id="units">
-        <h4 md-grid-tile flex style="text-align: center;">{{selectedChapter.name}}</h4>
+    </td-expansion-panel>
+    <td-expansion-panel label="{{selectedChapter.name}}"  expand="true" *ngIf="showUnitButtons"  id="units">    
         <md-list>
             <md-list-item *ngFor="let unit of selectedChapter.units" 
                 class="unit-buttons" (click)="unitClick(unit.id)">
-                <button md-raised-button flex class="btn-unit" [style.border-left-color]="unit.color">
+                <button md-raised-button 
+                [ngClass]="{'bgc-blue-A200 tc-grey-50': unit.id == selectedUnit.id}" 
+                    flex class="btn-unit" [style.border-left-color]="unit.color">
                     {{unit.name}}
                 </button>
             </md-list-item>
         </md-list>
-    </div>
+    </td-expansion-panel>
+    
 </div>

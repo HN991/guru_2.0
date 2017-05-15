@@ -37,8 +37,8 @@ export class HomeComponent implements AfterViewInit, PageComponentInterface {
         this.chapters = response;
     });
   }
-
-  showChapterDetails(data:any){
+/*
+  handleCallbackEvent(data:any){
     if (data.call == "chapter"){
       this.selectedChapterId = data.values[0];
       this.db.getChapterById(this.selectedChapterId).then((response:any) => {
@@ -62,11 +62,16 @@ export class HomeComponent implements AfterViewInit, PageComponentInterface {
       data.selectedLessonId = data.lessons[0].id;
       let unitView = this.loadComponent(new InfoContentItem(LessoninfoComponent, data));
       unitView.callBack.subscribe((_data:Object)=>{
-        let chapterid = _data[0];
-        let unitid = _data[1];
-        let lessonid = _data[2];
+        let call = _data[0];
+        let chapterid = _data[1];
+        let unitid = _data[2];
+        let lessonid = _data[3];
 
-        this.callBack.emit(["view", {chapterid: chapterid, unitid:unitid, lessonid:lessonid}])
+        if (call == "lesson"){
+          this.callBack.emit(["view", {chapterid: chapterid, unitid:unitid, lessonid:lessonid}]);
+        } else if (call == "exam"){
+          this.callBack.emit(["exam", {chapterid: chapterid, unitid:unitid, lessonid:lessonid}]);
+        }
       });
   }
 
@@ -79,6 +84,6 @@ export class HomeComponent implements AfterViewInit, PageComponentInterface {
     let ref:any = (<InfoContentComponentInterface>componentRef.instance);
     ref.data = item.data;
     return ref;
-  }
+  }*/
   
 }

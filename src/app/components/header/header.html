@@ -1,26 +1,27 @@
 <div id="st-header">
   
 <md-toolbar style="height:70px">
-  <span flex>SMART TEXT BOOK</span>
-  <span flex style="text-align: center;">11 ශ්‍ර‍ේණිය විද්‍යාව</span>
-  
+  <span flex>{{data.settings.name}}</span>
+  <span flex id="subtext" >{{data.settings.subname}}</span>
   <span flex style="text-align: right;">
-  <span>Kasun Jayawardana</span>
-  <button md-icon-button [mdMenuTriggerFor]="toolbarMenu1"><md-icon>more_vert</md-icon></button>
-  <md-menu #toolbarMenu1="mdMenu">
-    <button md-menu-item>
-      <md-icon>settings</md-icon>
-      <span>Settings</span>
+    <button md-button [mdMenuTriggerFor]="toolbarMenu1">
+      <md-icon >account_circle</md-icon><span> {{data.user.name}} </span><md-icon >arrow_drop_down</md-icon>
     </button>
-    <button md-menu-item>
-      <md-icon>exit_to_app</md-icon>
-      <span>Sign out</span>
-    </button>
-  </md-menu>
-</span>
+    <md-menu #toolbarMenu1="mdMenu">
+      <button md-menu-item>
+        <md-icon>settings</md-icon>
+        <span>Settings</span>
+      </button>
+      <button md-menu-item>
+        <md-icon>exit_to_app</md-icon>
+        <span>Sign out</span>
+      </button>
+    </md-menu>
+  </span>
 </md-toolbar>
 
 <md-toolbar class="toolbar2">
+  <button *ngIf="data.view == 'view'" md-icon-button (click)="showMenu()"><md-icon class="tc-light-blue-500">menu</md-icon></button>
   <button md-icon-button id="btnHome" (click)="home()"><md-icon class="tc-light-blue-500">home</md-icon></button>
   <span class="verticalLine"></span>
   <div *ngIf="data.view == 'view'">
@@ -31,6 +32,12 @@
     <button md-icon-button (click)="home()"><md-icon class="tc-light-blue-500">insert_drive_file</md-icon></button>
   </div>
   <span flex></span>
-  <td-search-box placeholder="Search" [alwaysVisible]="alwaysVisible" flex></td-search-box>
+  <span flex="25">
+    <!--<td-search-box placeholder="Search" [alwaysVisible]="alwaysVisible" flex></td-search-box>-->
+    <div class="search-box">
+      <input type="text" placeholder="Search keyword, name or lesson" />
+      <button md-icon-button (click)="search()"><md-icon class="tc-light-blue-500">search</md-icon></button>    
+    </div>
+  </span>
 </md-toolbar>
 </div>

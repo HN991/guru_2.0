@@ -1,4 +1,4 @@
-import { Component, Input,
+import { Component, Input, Output, EventEmitter,
   AfterViewInit, OnDestroy, ViewChild, ElementRef } from '@angular/core';
 import { Headers, Http }                from '@angular/http';
 
@@ -6,40 +6,155 @@ import { ContentComponentInterface, ContentDirective, ContentItem }    from '../
 
 import { Script }                       from '../../services/script.service';
 
+import * as $ from 'jquery';
 import 'rxjs/Rx';
-import 'yuki-createjs'
+import 'yuki-createjs';
+//import 'createjs-easeljs';
 
 declare var createjs;
 declare var lib;
+declare var AdobeAn;
+declare var images;
+declare var ss;
 
 @Component({
-  template: `<canvas id="html5-canvas"></canvas>`
+  selector: 'html5-comp',
+  templateUrl: './html5.html',
+  styleUrls: ['./html5.scss']
 })
 export class html5Component implements ContentComponentInterface, AfterViewInit, OnDestroy {
   @Input() data: any;
+  @Output() callBack:EventEmitter<Object> = new EventEmitter();
+  stage:any;
 
   constructor(public http:Http, public script:Script){ 
+    var images = images||{};
+    var ss = ss||{}
   }
   ngAfterViewInit() {
-    let slide_view_div: HTMLDivElement = <HTMLDivElement>document.getElementsByClassName('slide-view')[0];
-    let canvas: HTMLCanvasElement = <HTMLCanvasElement>document.getElementById('html5-canvas');
+    var stage, exportRoot, anim_container, dom_overlay_container, fnStartAnimation;
+
+    var slide_view_div: HTMLDivElement = <HTMLDivElement>document.getElementsByClassName('slide-view')[0];
+    var canvas: HTMLCanvasElement = <HTMLCanvasElement>document.getElementById('html5-canvas');
+    
+	  anim_container = document.getElementById("animation_container");
+	  dom_overlay_container = document.getElementById("dom_overlay_container");
+
     canvas.width = slide_view_div.clientWidth;
     canvas.height = slide_view_div.clientHeight;
 
     this.script.loadScriptInject(this.data.url, "html5"+this.data.id).then(data => {
       //var lib:any = data;
-      let canvas = document.getElementById("html5-canvas");
-      let func = eval("lib."+this.data.call);
-      let exportRoot = new func();
-      let stage = new createjs.Stage(canvas);
-      stage.addChild(exportRoot);	
-      //Registers the "tick" event listener.
-      createjs.Ticker.setFPS(lib.properties.fps);
-      createjs.Ticker.addEventListener("tick", stage);
+      var _t = this;
+      var _data = this.data;
+      let manifest = lib.properties.manifest;
+
+      window['htmlroot'] = _data.url.substr(0, _data.url.lastIndexOf('/')+1);
+
+      let len = manifest.length;
+      for(let i=0; i < len; i++) {
+        let element:any = manifest[i];
+        if (element.src.indexOf("http") == -1){
+          if (element.src.indexOf("anwidget.js") > -1)
+            element.src = "assets/sdk/anwidget.js";
+          else if (element.src.indexOf("css.js") > -1)
+            element.src = "assets/sdk/ui/css.js";
+          else if (element.src.indexOf("button.js") > -1)
+            element.src = "assets/sdk/ui/button.js";
+          else if (element.src.indexOf("checkbox.js") > -1)
+            element.src = "assets/sdk/ui/checkbox.js";
+          else if (element.src.indexOf("combobox.js") > -1)
+            element.src = "assets/sdk/ui/combobox.js";
+          else if (element.src.indexOf("textinput.js") > -1)
+            element.src = "assets/sdk/ui/textinput.js";
+          else if (element.src.indexOf("video.js") > -1)
+            element.src = "assets/sdk/ui/video.js";
+          else 
+            element.src = _data.url.substr(0, _data.url.lastIndexOf('/')+1) + element.src;
+        } else if (element.src.indexOf("jquery") > -1){
+          manifest.splice(i,1);
+          i--;
+          len--;
+        }
+      };
+
+      lib.properties.manifest = manifest;
+
+      var loader = new createjs.LoadQueue(false);
+      if (lib.properties.manifest.length > 0){
+        loader.addEventListener("fileload", handleFileLoad);
+        loader.addEventListener("complete", handleComplete);
+        loader.loadManifest(lib.properties.manifest);
+      } else {
+        handleComplete();
+      }
+      function handleFileLoad(evt) {	
+        if (evt.item.type == "image") { images[evt.item.id] = evt.result; }	
+      }
+      function handleComplete(evt = null) {
+        var queue, ssMetadata;
+        queue = evt.target;
+        ssMetadata = lib.ssMetadata;
+        for(let i=0; i<ssMetadata.length; i++) {
+          ss[ssMetadata[i].name] = new createjs.SpriteSheet( {"images": [queue.getResult(ssMetadata[i].name)], "frames": ssMetadata[i].frames} )
+        }
+        
+        let func = eval("lib."+_data.call);
+        exportRoot = new func();
+        stage = new createjs.Stage(canvas);
+        _t.stage = stage;
+        stage.addChild(exportRoot);	
+        //Registers the "tick" event listener.
+        createjs.Ticker.setFPS(lib.properties.fps);
+        createjs.Ticker.addEventListener("tick", stage);
+
+        function makeResponsive(isResp, respDim, isScale, scaleType) {
+          let lastW, lastH, lastS=1;		
+          window.addEventListener('resize', resizeCanvas);		
+          resizeCanvas();		
+          function resizeCanvas() {			
+            var w = lib.properties.width, h = lib.properties.height;			
+            var iw = slide_view_div.clientWidth, ih=slide_view_div.clientHeight;			
+            var pRatio = window.devicePixelRatio || 1, xRatio=iw/w, yRatio=ih/h, sRatio=1;			
+            if(isResp) {                
+              if((respDim=='width'&&lastW==iw) || (respDim=='height'&&lastH==ih)) {                    
+                sRatio = lastS;                
+              }				
+              else if(!isScale) {					
+                if(iw<w || ih<h)						
+                  sRatio = Math.min(xRatio, yRatio);				
+              }				
+              else if(scaleType==1) {					
+                sRatio = Math.min(xRatio, yRatio);				
+              }				
+              else if(scaleType==2) {					
+                sRatio = Math.max(xRatio, yRatio);				
+              }			
+            }			
+            canvas.width = w*pRatio*sRatio;			
+            canvas.height = h*pRatio*sRatio;
+            canvas.style.width = dom_overlay_container.style.width = w*sRatio+'px';				
+            canvas.style.height = dom_overlay_container.style.height = h*sRatio+'px';
+            stage.scaleX = pRatio*sRatio;			
+            stage.scaleY = pRatio*sRatio;			
+            lastW = iw; lastH = ih; lastS = sRatio;		
+          }
+        }
+        makeResponsive(true,'both',false,1);
+
+        _t.callBack.emit({loaded:true});
+      }
+
     })
   }
 
   ngOnDestroy() {
     this.script.removeScript("html5"+this.data.id);
+    this.stage.enableDOMEvents(false);
+    this.stage.removeAllEventListeners();
+    createjs.Ticker.removeEventListener("tick", this.stage);
+    lib.properties.manifest.forEach(element => {
+      this.script.removeReference(element.src);
+    });
   }
 }
