@@ -16,6 +16,9 @@
 .settings/
 *.sublime-workspace
 
+# local history
+.history/
+
 # IDE - VSCode
 .vscode/*
 !.vscode/settings.json
@@ -41,5 +44,7 @@ testem.log
 .DS_Store
 Thumbs.db
 
+# other unwanted
 /output
 /electron/dist
+/src/assets/data/*
