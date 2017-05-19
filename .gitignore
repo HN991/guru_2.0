@@ -48,3 +48,4 @@ Thumbs.db
 /output
 /electron/dist
 /src/assets/data/*
+/src/assets/textbook/*
