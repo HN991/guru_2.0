@@ -77,10 +77,11 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
           len--;
         }
       };
-
+ 
       lib.properties.manifest = manifest;
 
       var loader = new createjs.LoadQueue(false);
+      loader.installPlugin(createjs.Sound);
       if (lib.properties.manifest.length > 0){
         loader.addEventListener("fileload", handleFileLoad);
         loader.addEventListener("complete", handleComplete);
@@ -147,10 +148,16 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
         _t.callBack.emit({loaded:true});
       }
 
+      function playSound(id, loop) {
+        return createjs.Sound.play(id, createjs.Sound.INTERRUPT_EARLY, 0, 0, loop);
+      }
+
     })
   }
 
   ngOnDestroy() {
+    createjs.Sound.removeAllEventListeners();
+    createjs.Sound.removeAllSounds();
     this.script.removeScript("html5"+this.data.id);
     this.stage.enableDOMEvents(false);
     this.stage.removeAllEventListeners();

@@ -1,9 +1,10 @@
-import { Component, Input, Output, EventEmitter, ComponentFactoryResolver, AfterViewInit, ViewChild, OnChanges } from '@angular/core';
+import { Component, Input, Output, EventEmitter, 
+         ComponentFactoryResolver, AfterViewInit, 
+         ViewChild, OnChanges }         from '@angular/core';
 import { Headers, Http }                from '@angular/http';
-import { DB }             from '../../services/db.service';
-
-import { ContentComponentInterface, ContentDirective, ContentItem }    from '../../components/contents';
-
+import { DB }                           from '../../services/db.service';
+import { ContentComponentInterface, ContentDirective, 
+         ContentItem }                  from '../../components/contents';
 import { html5Component }               from '../../components/html5/html5.component';
 import { ImageComponent }               from '../../components/image/image.component';
 import { VideoComponent }               from '../../components/video/video.component';
@@ -86,9 +87,11 @@ export class ViewComponent implements AfterViewInit {
     let ref:any = (<ContentComponentInterface>componentRef.instance)
     ref.data = item.data;
     this.loaded = false;
-    ref.callBack.subscribe((_data:any)=>{
-      this.loaded = (_data && _data.loaded);
-    });
+    ref.callBack.subscribe((_data)=>{this.viewCallBack(_data)});
+  }
+
+  viewCallBack(_data){
+    this.loaded = (_data && _data.loaded);    
   }
   
 }

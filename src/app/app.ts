@@ -6,7 +6,8 @@ import { Headers, Http } from '@angular/http';
 
 import { HomeComponent }        from './pages/home/home.component';
 import { ViewComponent }        from './pages/view/view.component';
-import { MCQComponent  }        from './pages/quiz/mcq/mcq.component';
+import { QuizComponent  }       from './pages/quiz/quiz.component';
+import { TextbookComponent  }   from './pages/textbook/textbook.component';
 
 import { PageDirective, PageComponentInterface, PageItem }  from './pages/pages';
 
@@ -33,7 +34,6 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
   chapters:any = []; 
   selectedChapterId:any; 
   showUnitButtonsOnSideBar:any = false; 
-
 
   private style:any = {
     body:{
@@ -94,12 +94,22 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
         });
       });
     }  
-    //Else Home page
+    //Else Exam page
     else if (data[0]=="exam") {
-      this.sidenav.close();
-      let page = this.loadComponent(new PageItem(MCQComponent, data[1]));
-      page.callBack.subscribe((_data:Object)=>{
-        
+      this.sidenav.close().then(r=>{
+        let page = this.loadComponent(new PageItem(QuizComponent, data[1]));
+        page.callBack.subscribe((_data:Object)=>{
+          
+        });
+      });
+    }  
+    //Else Textbook page
+    else if (data[0]=="textbook") {
+      this.sidenav.close().then(r=>{
+        let page = this.loadComponent(new PageItem(TextbookComponent, data[1]));
+        page.callBack.subscribe((_data:Object)=>{
+          
+        });
       });
     }  
     //Else Home page
@@ -159,6 +169,8 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
           this.handleViews(["view", {chapterid: chapterid, unitid:unitid, lessonid:lessonid}]);
         } else if (call == "exam"){
           this.handleViews(["exam", {chapterid: chapterid, unitid:unitid, lessonid:lessonid}]);
+        } else if (call == "textbook"){
+          this.handleViews(["textbook", {chapterid: chapterid, unitid:unitid, lessonid:lessonid}]);
         }
       });
   }

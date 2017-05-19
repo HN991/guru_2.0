@@ -1,0 +1,60 @@
+
+#view{
+    height: 100%;
+
+    .slide-navigation {
+        text-align: center;
+        vertical-align: middle;
+        cursor: pointer;
+
+        md-icon{
+            position: relative;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+    }
+
+    .color-box{
+        border: 2px solid #fff;
+        border-radius: 15px;
+        height: 15px;
+        width: 15px;
+        display: inline-block;
+        margin: 5px;
+        -webkit-box-shadow: 0px 0px 2px 0px rgba(0,0,0,0.75);
+        -moz-box-shadow: 0px 0px 2px 0px rgba(0,0,0,0.75);
+        box-shadow: 0px 0px 2px 0px rgba(0,0,0,0.75);
+        
+        &.active{
+            -webkit-box-shadow: 0px 0px 6px 1px rgba(0,0,0,0.75);
+            -moz-box-shadow: 0px 0px 6px 1px rgba(0,0,0,0.75);
+            box-shadow: 0px 0px 6px 1spx rgba(0,0,0,0.75);
+            height: 20px;
+            width: 20px;
+        }
+    }
+
+    #controlers{
+        height: 50px;
+    }
+
+    #canvas-wrapper{
+        height: calc(100% - 50px);
+        overflow: hidden;
+        overflow-y: auto;
+    }
+
+    md-spinner{
+        height: 100%;
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        bottom: 0;
+        margin: 0 auto;
+        text-align: center;
+    }
+    .hidden{
+        display: none;
+    }
+}

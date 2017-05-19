@@ -1,0 +1,18 @@
+<div id="view" layout="row">
+    <div flex="10" [ngClass]="{'tc-blue-A200':canGoPrevious, 'tc-blue-grey-400':!canGoPrevious}" 
+    class="slide-navigation prev" (click)="doPrevQuestion()">
+        <md-icon *ngIf="!showResult">arrow_back</md-icon>
+    </div>
+    <div flex="80" class="slide-view">
+        <md-spinner [ngClass]="{'hidden':loaded}"></md-spinner>
+        <div style="height: 100%;" [ngClass]="{'hidden':!loaded || showResult}">
+            <quiz-header #header [numbers]="question_bank_length_array" (callBack)="headerCallBack($event)"></quiz-header>
+            <quiz-view #view [question]="question" (callBack)="viewCallBack($event)"></quiz-view>
+        </div>
+        <quiz-result #results [ngClass]="{'hidden':!showResult}" (callBack)="resultCallBack($event)"></quiz-result>
+    </div>
+    <div flex="10" [ngClass]="{'tc-blue-A200':canGoNext, 'tc-blue-grey-400':!canGoNext}" 
+    class="slide-navigation next" (click)="doNextQuestion()">
+        <md-icon *ngIf="!showResult">arrow_forward</md-icon>
+    </div>
+</div>

@@ -1,0 +1,194 @@
+import { Component, OnInit, Input, Output, EventEmitter, ViewChild} from '@angular/core';
+import { DomSanitizer } from '@angular/platform-browser';
+import { DB }                             from '../../services/db.service';
+
+import { QuizHeaderComponent }            from './header/header.component';
+import { QuizViewComponent }              from './view/view.component';
+import { QuizResultComponent }            from './result/result.component';
+
+import { MCQService }                     from './mcq/services/mcq.service';
+
+@Component({
+  selector: 'app-quiz',
+  templateUrl: './quiz.component.html',
+  styleUrls: ['./quiz.component.scss']
+})
+export class QuizComponent implements OnInit {
+  @Input() data:any = {};
+  @Output() callBack:EventEmitter<Object> = new EventEmitter();
+  @Input() loaded:boolean = false;
+  
+  settings:any;
+  question_bank = [];
+  question_bank_length_array = [];
+
+  current_id = 1;//integer
+  question;
+  canGoPrevious = false; 
+  canGoNext = false;
+
+  showResult = false;
+  questionAttempts:number = 0;
+  pattern:Array<number>= [];
+
+  @ViewChild('header') header:QuizHeaderComponent;
+  @ViewChild('view') view:QuizViewComponent;
+  @ViewChild('results') resultsPage:QuizResultComponent;
+
+  constructor(private sanitizer: DomSanitizer, private mcqService:MCQService, private db:DB) { }
+
+  ngOnInit() {
+    this.data.path = "assets/data/"+this.data.chapterid+"_"+this.data.unitid+"_"+this.data.lessonid+"/";
+    this.startQuiz();
+  }
+
+  startQuiz(){ 
+    this.settings;
+    this.question_bank = [];
+    this.question_bank_length_array = [];
+    this.current_id = 1;
+    this.question;
+    this.canGoPrevious = false; 
+    this.canGoNext = false;
+    this.showResult = false;
+    this.questionAttempts++;
+    this.pattern = [];
+    this.db.getLessonById(this.data.chapterid,this.data.unitid,this.data.lessonid).then(lesson => {
+      this.data.lesson = lesson;
+      this.loadQuestionBank(this.data.path + this.data.lesson.exam[0].data.url);
+      this.loaded = true;
+    });
+  }
+
+  loadQuestionBank(url:string){
+    //real data
+    this.mcqService.getXmlData(url).subscribe(
+      data => this.readXMLfile(data),
+      error => alert(error),
+      () => console.log("Finished loading the question bank")
+    );
+  }
+
+  //function to get a new question 
+  getQuestion(id){
+    this.current_id = id;
+    this.pattern.push(id);
+    this.question = this.question_bank[this.current_id-1];
+    this.question.id = this.current_id;
+    if (this.question.hasMultiAnswers){
+      this.question.type = "checkbox"
+    } else {
+      this.question.type = "radio"
+    }
+    this.canGoPrevious = this.canGoNext = false;
+    if(this.current_id>1) this.canGoPrevious = true;    
+    if(this.current_id<this.question_bank.length-1) this.canGoNext = true;
+    this.view.ngOnInit();
+  }
+
+  // functions which loads questions from xml file and return a json array of questions
+  readXMLfile(data){
+    let json_q = this.mcqService.convertXmlToJson(data);
+    this.settings = this.mcqService.getXmlSettings(data);
+    this.header.timer = {timerAvailable: false, timerLength:0};
+    if (json_q.length>0){
+      this.question_bank = json_q;
+      if (this.settings && this.settings.time){
+        this.header.timer = {timerAvailable: true, timerLength:this.settings.time*60};
+      }
+      this.header.startTimer();
+    } else {
+      this.question_bank = [];
+    }
+    let length = Math.min(10,this.question_bank.length);
+    this.question_bank_length_array = Array.from(Array(length).keys());
+    this.getQuestion(this.current_id);
+  }
+
+  //navigate to next question
+  doNextQuestion(){ 
+    if(!this.showResult && this.current_id<this.question_bank.length){
+      this.getQuestion(this.current_id+1);
+    }
+  }
+
+  //navigate to previous question
+  doPrevQuestion(){
+    if(!this.showResult && this.current_id>1){
+      this.getQuestion(this.current_id-1);
+    }
+  }
+
+  headerCallBack(data){
+    this.getQuestion(data);
+  }
+
+  viewCallBack(data){
+    if (data=="submit"){
+      let correct = true;
+
+      let u = this.question.userAnswer;
+      let a = this.question.answers;
+
+      if (u.length != a.length) correct = false;
+      else {
+        let found = 0;
+        for(let i=0;i<u.length;i++){
+          for(let j=0;j<a.length;j++){
+            if (u[i] == a[j]){
+              found++;
+              break;
+            }
+          }
+        }
+        if (found != a.length) correct = false;
+      }
+
+      this.question.correct = correct;
+
+      if (this.current_id == this.question_bank.length)
+        this.processResult()
+      else
+        this.doNextQuestion();
+    }
+
+  }
+
+  processResult(){
+    this.header.stopTimer();
+
+    let corrects = 0;
+    this.question_bank.forEach((e)=>{
+      if (e.correct) corrects++;
+    });
+
+    let c_grade = this.grade(corrects, this.question_bank.length, this.settings.maxgrade);
+    let isPassed = c_grade >= this.settings.passgrade; 
+
+    this.resultsPage.data = {
+            marks       : c_grade, 
+            max_mark    : this.settings.maxgrade,
+            outof       : corrects+"/"+this.question_bank.length, 
+            percentage  : this.gradePercentage(corrects, this.question_bank.length), 
+            tries       : this.questionAttempts, 
+            isPassed    : isPassed, 
+            feedback    : "ඔබ පරීක්ෂණයෙන් "+(!isPassed?"අ":"")+"සමත් වී ඇත" };
+
+    this.showResult = true;
+  }
+  grade(a,c,m){
+    return Math.round(a*m/c);
+  }
+  gradePercentage(a,m){
+    return Math.round(a*100/m).toString() + "%";
+  }
+
+  resultCallBack(data){
+    this.showResult = false;
+    if (data == "retry"){
+      this.startQuiz();
+    } else {
+
+    }
+  } 
+}

@@ -45,6 +45,23 @@
 			if(!this._options["muted"]) {
 				$el.removeAttr("muted");
 			}
+			
+			var _this = this;
+			var props = this.getProperties();
+			var attrs = this.getAttributes();
+			$.each(attrs, function(k, v) {
+				if(force || _this._dirty[v]) {
+					_this._dirty[v] = false;
+					var path = _this._options[v];
+					if (v == 'src') path = window['htmlroot'] + path;
+					else if (v == 'poster') {
+						if (path == "images/") path = "assets/poster.png";
+						else path = window['htmlroot'] + path;
+					}
+					$el.prop(v, path);
+				}
+			});
+
 		},
 		update: function(force) {
 			if(!this._$div)

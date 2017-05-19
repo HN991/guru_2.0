@@ -61,4 +61,25 @@ export class MCQService {
     }
 
   }
+
+  getXmlSettings(xml_string){
+    try{
+      let result_array = {};
+
+      let xmlparser = new DOMParser();
+      let xmlDoc = xmlparser.parseFromString(xml_string,"text/xml");
+      let settings = xmlDoc.getElementsByTagName("settings")[0].children;
+
+      for(let i=0;i<settings.length;i++){
+        let obj = {};
+        let setting = settings[i];
+        result_array[setting.nodeName] = setting.innerHTML;
+      }
+      return result_array;
+    }catch(e){
+      alert(e);
+      return [];
+    }
+
+  }
 }

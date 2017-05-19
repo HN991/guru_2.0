@@ -103,8 +103,6 @@ export class MCQComponent{
     }else{
       this.question.userAnswer = [checkedIndex];
     }
-
-    //alert(this.question.userAnswer);
   }
 
   //function to get a new question

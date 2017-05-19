@@ -50,7 +50,7 @@ export class ImageComponent implements ContentComponentInterface, AfterViewInit,
       }
       let _x = (canvas.width-newWidth)/2;
       let _y = (canvas.height-newHeight)/2;
-      context.drawImage(this.imageObj, _x, _y, newWidth , newHeight);
+      context.drawImage(this.imageObj, _x, _y, newWidth, newHeight);
 
       _t.callBack.emit({loaded:true});
     };

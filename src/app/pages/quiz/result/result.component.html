@@ -1,0 +1,36 @@
+<div id="results" [ngClass]="{'pass':data.isPassed==true}">
+  <div id="header" class="tc-grey-50">
+    {{data.isPassed ? "සුබපැතුම්" : "කණගාටුයි"}}
+  </div>
+  <div id="view">
+    <div>
+      <div id="feedback">{{data.feedback}}</div>
+      <table>
+        <tr>
+          <td>ඔබේ ලකුණු</td>
+          <td>: {{data.marks}}</td>
+        </tr>
+        <tr>
+          <td>ලබාගත හැකි උපරිම ලකුණු </td>
+          <td>: {{data.max_mark}}</td>
+        </tr>
+        <tr>
+          <td>නිවැරදි පිළිතුරු</td>
+          <td>: {{data.outof}}</td>
+        </tr>
+        <tr>
+          <td>නිරවද්‍යතාව</td>
+          <td>: {{data.percentage}}</td>
+        </tr>
+        <tr>
+          <td>උත්සහාකිරීම් </td>
+          <td>: {{data.tries}}</td>
+        </tr>
+      </table>
+    </div>
+    <div id="buttons">
+      <button md-raised-button (click)="doOK()" [ngClass]="{'bgc-blue-700 tc-grey-50':data.isPassed==true}">හරි</button>
+      <button md-raised-button (click)="doRetry()" [ngClass]="{'bgc-blue-700 tc-grey-50':data.isPassed==false}">නැවත උත්සහා කරන්න </button>
+    </div>
+  </div>
+</div>

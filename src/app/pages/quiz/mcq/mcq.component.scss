@@ -1,6 +1,18 @@
 #view{
     height: 100%;
     
+    .slide-navigation {
+        text-align: center;
+        vertical-align: middle;
+        cursor: pointer;
+
+        md-icon{
+            position: relative;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+    }
+
     .option-button{
         min-width: 50%;
     }
@@ -16,4 +28,17 @@
         width: 0;
         height: 0;
     }
+}
+md-spinner{
+    height: 100%;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    margin: 0 auto;
+    text-align: center;
+}
+.hidden{
+    display: none;
 }

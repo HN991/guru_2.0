@@ -12,14 +12,7 @@
             transform: translateY(-50%);
         }
     }
-    /*.slide-view {
-        display: inline-flex;
-        height: 100%;
-        width: 79%;
-        background-color: #a3d42c;
-    }*/
 }
-
 md-spinner{
     height: 100%;
     position: absolute;
@@ -32,12 +25,4 @@ md-spinner{
 }
 .hidden{
     display: none;
-}
-
-/*.lesson-view .lesson-view-inner{
-    height: 100%;
-    position: relative;
-}*/
-.lesson-view {
-   
 }

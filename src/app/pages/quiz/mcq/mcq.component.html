@@ -1,44 +1,37 @@
-<div id="exam" layout="row">
-    <div flex="10"></div>
-    <div flex class="slide-view">
-      
-      <div *ngIf="question!=null">
-        <div [innerHTML] ="question.title" ></div>
 
-        <div options *ngFor="let option of options; let i = index">
-          <label
-            class="btn btn-primary option-button"
-            [attr.style]="
-            question.isAnswered && question.answers.indexOf(i)>-1
-            ?safeCorrectStyle
-            :(!question.isAnswered && question.userAnswer.indexOf(i)>-1?safePickStyle
-            :question.isAnswered && question.userAnswer.indexOf(i)>-1?safeWrongStyle:safeDefaultStyle)
-            "
-          >
-          <input
-            type="{{q_type}}"
-            (change)="doChange($event)"
-            name="answers"
-            value="{{i}}"
-            [attr.checked]="question.userAnswer.indexOf(i)>-1 ? 'checked' : null"
-            [attr.disabled]="question.isAnswered?true:null"
+    <div *ngIf="question!=null">
+      <div [innerHTML] ="question.title" ></div>
 
-          >
-            {{option}}
-          </label>
-        </div>
-        <br/>
-        <!-- Button Layer -->
-        <button *ngIf="!question.isAnswered"  (click)="doShowAnswer()">Show Answer</button>
-        <button *ngIf="question.isAnswered"  (click)="doExplanation()">Explanation</button>
-        <button *ngIf="current_id != 1" (click)="doPrevQuestion()">Previous Question</button>
-        <button *ngIf="current_id != question_bank.length" (click)="doNextQuestion()">Next Question</button>
+      <div options *ngFor="let option of options; let i = index">
+        <label
+          class="btn btn-primary option-button"
+          [attr.style]="
+          question.isAnswered && question.answers.indexOf(i)>-1
+          ?safeCorrectStyle
+          :(!question.isAnswered && question.userAnswer.indexOf(i)>-1?safePickStyle
+          :question.isAnswered && question.userAnswer.indexOf(i)>-1?safeWrongStyle:safeDefaultStyle)
+          "
+        >
+        <input
+          type="{{q_type}}"
+          (change)="doChange($event)"
+          name="answers"
+          value="{{i}}"
+          [attr.checked]="question.userAnswer.indexOf(i)>-1 ? 'checked' : null"
+          [attr.disabled]="question.isAnswered?true:null"
 
-        <!-- Explanation Layer -->
-        <div *ngIf="isExplained" [innerHTML] ="question.explanation" >
-        </div>
+        >
+          {{option}}
+        </label>
       </div>
+      <br/>
+      <!-- Button Layer -->
+      <button *ngIf="!question.isAnswered"  (click)="doShowAnswer()">Show Answer</button>
+      <button *ngIf="question.isAnswered"  (click)="doExplanation()">Explanation</button>
+      <button *ngIf="current_id != 1" (click)="doPrevQuestion()">Previous Question</button>
+      <button *ngIf="current_id != question_bank.length" (click)="doNextQuestion()">Next Question</button>
 
+      <!-- Explanation Layer -->
+      <div *ngIf="isExplained" [innerHTML] ="question.explanation" >
+      </div>
     </div>
-    <div flex="10"></div>
-</div>

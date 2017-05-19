@@ -24,7 +24,7 @@
                                     }
                                 ],
                                 "shortnote":[],                
-                                "textbook":[],                
+                                "textbook": 5,                
                                 "activity":[],
                                 "content":[
                                     {
@@ -75,36 +75,26 @@
                                 "name":"වක්‍ර (ග‍ෝලීය) දර්පන",
                                 "exam":[],
                                 "shortnote":[],                
-                                "textbook":[],                
+                                "textbook":7,                
                                 "activity":[],
                                 "content":[
                                     {
                                         "id": "1",
-                                        "name":"Slide 1 - Image",
-                                        "type":"image",
-                                        "data":{"url":"data/images/image.jpg"}
+                                        "name":"Slide 1 - Activity 01",
+                                        "type":"activity",
+                                        "data":{"id":"Activity_01", "url":"data/html5/Ani/Activity_01.js", "call":"Activity_01"}
                                     },
                                     {
                                         "id": "2",
-                                        "name":"Slide 2 - Image",
-                                        "type":"image",
-                                        "data":{"url":"data/images/wallpaper.jpg"}
+                                        "name":"Slide 2 - Sound test",
+                                        "type":"activity",
+                                        "data":{"id":"Sound test", "url":"data/html5/audio/play Audio.js", "call":"playAudio"}
                                     },
                                     {
                                         "id": "3",
-                                        "name":"Slide 3 - Video",
-                                        "type":"video",
-                                        "data":{
-                                                "url":[
-                                                    { "src": "data/videos/big_buck_bunny.mp4", "type": "video/mp4" }
-                                                ]
-                                            }
-                                    },
-                                    {
-                                        "id": "4",
-                                        "name":"Slide 4",
+                                        "name":"Slide 3 - HTML5 Video test",
                                         "type":"activity",
-                                        "data":{"id":"demo", "url":"data/html5/demo.js", "call":"demo"}
+                                        "data":{"id":"Video test", "url":"data/html5/Video/Video.js", "call":"Video"}
                                     }
                                 ]
                             }
@@ -127,7 +117,7 @@
                                     }
                                 ],
                                 "shortnote":[],                
-                                "textbook":[],                
+                                "textbook":{ "id": "1", "url":"textbook/5 chap-02.jpg" },                
                                 "activity":[],
                                 "content":[
                                     {
@@ -161,6 +151,18 @@
                                 ]
                             }]
                 }
+            ],
+            "textbook":[
+                { "id": "1", "url":"textbook/5 chap-01.jpg" },
+                { "id": "2", "url":"textbook/5 chap-02.jpg" },
+                { "id": "3", "url":"textbook/5 chap-03.jpg" },
+                { "id": "4", "url":"textbook/5 chap-04.jpg" },
+                { "id": "5", "url":"textbook/5 chap-05.jpg" },
+                { "id": "6", "url":"textbook/5 chap-06.jpg" },
+                { "id": "7", "url":"textbook/5 chap-07.jpg" },
+                { "id": "8", "url":"textbook/5 chap-08.jpg" },
+                { "id": "9", "url":"textbook/5 chap-09.jpg" },
+                { "id": "10", "url":"textbook/5 chap-10.jpg" }
             ]
         },
         {

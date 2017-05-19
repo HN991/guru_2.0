@@ -1,0 +1,48 @@
+#view{
+    position: relative;
+    background-color: #fff;
+    //height: 100%;
+    //width: 100%;
+    padding: 50px;
+    //padding-top: 80px;
+
+    height: calc(100% - 230px);
+    overflow: auto;
+
+    #q_number{
+        margin-bottom: 40px;
+    }
+
+    #q_title{
+        margin-bottom: 40px;
+    }
+
+    #options{
+        width: 42%;
+        display: inline-flex;
+        margin-bottom: 20px;
+        padding: 2%;
+        margin-left: 2%;
+        margin-right: 2%;
+
+        md-checkbox{
+            width: 100%;
+            label{
+                width: 100%;
+                .mat-checkbox-inner-container{
+                    margin-left: 0;
+                }
+            }
+        }
+    }
+
+    #options-wrapper{
+        padding-bottom: 50px;
+    }
+
+    #submit{
+        width: calc(100% - 100px);
+        position: absolute;
+        margin-bottom: 30px;
+    }
+}

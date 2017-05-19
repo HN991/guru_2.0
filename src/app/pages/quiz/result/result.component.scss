@@ -1,0 +1,47 @@
+#results{
+    height: 100%;
+    #header{
+        height: 130px;
+        text-align: center;
+        line-height: 130px;
+        font-size: 2em;
+        background-color: #ee534f;
+    }
+    &.pass{
+        #header{
+            background-color: #66bb6a;
+        }
+    }
+    #view{
+        padding: 50px;
+        height: calc(100% - 230px);
+        background: #fff;
+
+        #feedback{
+            text-align: center;
+            padding-bottom: 40px;
+            font-size: 1.5em;                   
+        }
+
+        table{
+            width: 100%;
+            tr {
+                td {
+                    width: 50%;
+                    padding-bottom: 20px;
+                    &:first-child{
+                        text-align: right;
+                    }
+                }
+            }
+        }
+
+        #buttons{
+            padding-top: 20px;
+            text-align: center;
+            button{
+                width: 25%;
+            }
+        }
+    }
+}

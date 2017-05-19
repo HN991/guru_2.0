@@ -1,0 +1,14 @@
+<div id="header" class="bgc-blue-A200">
+  <div *ngIf="timer.timerAvailable == true" id="clock">
+    <md-icon>timer</md-icon> {{time}}
+  </div>
+  <div id="tab-area">
+    <nav md-tab-nav-bar>
+      <a md-tab-link class="tc-grey-50" 
+      *ngFor="let number of numbers"
+      (click)="showQuestion(number+1)">
+      {{number + 1}}
+      </a>
+    </nav>
+  </div>
+</div>

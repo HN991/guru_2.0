@@ -4,10 +4,8 @@
 @include mat-core();
 
 $primary: mat-palette($mat-light-blue, 700);
-$accent:  mat-palette($mat-blue, 800, A100, A400);
-
+$accent:  mat-palette($mat-amber, 800, A100, A400);
 $warn:    mat-palette($mat-red, 600);
-
 $theme: mat-light-theme($primary, $accent, $warn);
 
 // Include theme styles for core and each component used in your app.
@@ -15,6 +13,14 @@ $theme: mat-light-theme($primary, $accent, $warn);
 // that you are using.
 @include angular-material-theme($theme);
 @include covalent-theme($theme);
+
+
+// Define an alternate dark theme.
+/*$amber-primary: mat-palette($mat-light-blue, 700);
+$amber-accent:  mat-palette($mat-amber, A200, A100, A400);
+$amber-warn:    mat-palette($mat-red, 600);
+$amber-theme:   mat-dark-theme($amber-primary, $amber-accent, $amber-warn);
+@include mat-checkbox-theme($amber-theme);*/
 
 // Active icon color in list nav
 md-nav-list {
@@ -100,6 +106,8 @@ ngx-charts-line-chart {
     }
 }
 
+
+/* Application commons */
 @font-face {
     font-family: 'Malithi Web';
     src: url('assets/fonts/FM-MalithiUW46.ttf');

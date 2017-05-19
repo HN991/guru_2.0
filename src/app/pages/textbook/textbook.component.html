@@ -1,0 +1,47 @@
+<div id="view" layout="row">
+    <div flex="10" [ngClass]="{'tc-blue-A200':canGoPrevious, 'tc-blue-grey-400':!canGoPrevious}" 
+        class="slide-navigation prev" (click)="PreviousPage()">
+        <md-icon>arrow_back</md-icon>
+    </div>
+    <div flex="80" class="slide-view">
+        <md-spinner [ngClass]="{'hidden':loaded}"></md-spinner>
+        <div style="height: 100%;" [ngClass]="{'hidden':!loaded}">
+                        
+            <div id="controlers">
+                <span *ngFor="let color of colorPalette; let i = index"
+                class="color-box" [ngClass]="{'active': i == 0}" [style.backgroundColor]="'rgb('+color+')'" 
+                (click)="colorBoxClick($event)"></span>
+
+                <md-button-toggle-group #mdgroup="mdButtonToggleGroup">
+                    <md-button-toggle id="brush" md-mini-fab (change)="toggleScroll($event)">
+                        <md-icon>mode_edit</md-icon>
+                    </md-button-toggle>
+                    <md-button-toggle id="hand" md-mini-fab (change)="toggleScroll($event)">
+                        <md-icon>open_with</md-icon>
+                    </md-button-toggle>
+                </md-button-toggle-group>
+                <button md-mini-fab (click)="undo($event)"><md-icon>undo</md-icon></button>
+                <button md-mini-fab (click)="redo($event)"><md-icon>redo</md-icon></button>
+                <button md-mini-fab (click)="clear($event)"><md-icon>clear</md-icon></button>
+            </div>
+
+            <!--<span class="color-box erase" style="background-color: rgba(255,255,255,255)" (click)="colorBoxClick()"></span>-->
+            <div id="canvas-wrapper">
+                <canvas id="canvas" 
+                    (mousedown)  ="canvasMousedown($event)" 
+                    (mousemove)  ="canvasMousemove($event)" 
+                    (mouseup)    ="canvasMouseup($event)"
+                    (touchstart) ="canvasTouchstart($event)" 
+                    (touchmove)  ="canvasTouchmove($event)" 
+                    (touchend)   ="canvasTouchend($event)"
+                ></canvas>
+            </div>
+        </div>
+        
+    </div>
+    <div flex="10" [ngClass]="{'tc-blue-A200':canGoNext, 'tc-blue-grey-400':!canGoNext}" 
+        class="slide-navigation next" (click)="nextPage()">
+        <md-icon>arrow_forward</md-icon>
+    </div>
+</div>
+

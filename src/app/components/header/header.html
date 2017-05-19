@@ -21,8 +21,11 @@
 </md-toolbar>
 
 <md-toolbar class="toolbar2">
-  <button *ngIf="data.view == 'view'" md-icon-button (click)="showMenu()"><md-icon class="tc-light-blue-500">menu</md-icon></button>
+  <button *ngIf="data.view != 'home'" md-icon-button (click)="showMenu()"><md-icon class="tc-light-blue-500">menu</md-icon></button>
+  
+  <button md-icon-button *ngIf="data.view != 'home'" id="btnBack" (click)="back()"><md-icon class="tc-light-blue-500">chevron_left</md-icon></button>
   <button md-icon-button id="btnHome" (click)="home()"><md-icon class="tc-light-blue-500">home</md-icon></button>
+  
   <span class="verticalLine"></span>
   <div *ngIf="data.view == 'view'">
     <button md-icon-button (click)="home()"><md-icon class="tc-light-blue-500">bookmark</md-icon></button>

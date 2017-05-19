@@ -26,6 +26,7 @@ import { InfoContentDirective } from './pages/home/info';
 //service
 import { Script }               from './services/script.service';
 import { DB }                   from './services/db.service';
+import { MCQService }           from './pages/quiz/mcq/services/mcq.service';
 
 //Objective components
 import { ContentDirective }     from './components/contents';
@@ -50,6 +51,12 @@ import { MCQComponent }         from './pages/quiz/mcq/mcq.component';
 import { InfoComponent }        from './pages/home/info/info.component';
 import { LessoninfoComponent }  from './pages/home/lessoninfo/lessoninfo.component';
 import { SidebarComponent }     from './pages/home/sidebar/sidebar.component';
+import { TextbookComponent }    from './pages/textbook/textbook.component';
+import { SlideViewComponent }   from './components/slide-view/slide-view.component';
+import { QuizComponent }        from './pages/quiz/quiz.component';
+import { QuizHeaderComponent }  from './pages/quiz/header/header.component';
+import { QuizViewComponent }    from './pages/quiz/view/view.component';
+import { QuizResultComponent } from './pages/quiz/result/result.component';
 
 
 @NgModule(
@@ -72,7 +79,7 @@ import { SidebarComponent }     from './pages/home/sidebar/sidebar.component';
       VgBufferingModule,
 
     ],
-    providers: [Script, DB],
+    providers: [Script, DB, MCQService],
     declarations: [
       AppComponent,
 
@@ -91,17 +98,25 @@ import { SidebarComponent }     from './pages/home/sidebar/sidebar.component';
       InfoComponent,
       LessoninfoComponent,
       SidebarComponent,
+      TextbookComponent,
+      SlideViewComponent,
+      QuizComponent,
+      QuizHeaderComponent,
+      QuizViewComponent,
+      QuizResultComponent,
     ],
     entryComponents: [ 
       HomeComponent,
       ViewComponent,
-      MCQComponent,
+      QuizComponent,
       InfoComponent,
       LessoninfoComponent,
       
       html5Component, 
       ImageComponent, 
-      VideoComponent ],
+      VideoComponent,
+      TextbookComponent
+    ],
     bootstrap: [
       AppComponent,
     ]
