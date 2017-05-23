@@ -16,6 +16,7 @@ declare var lib;
 declare var AdobeAn;
 declare var images;
 declare var ss;
+declare var stage;
 
 @Component({
   selector: 'html5-comp',
@@ -32,7 +33,7 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
     var ss = ss||{}
   }
   ngAfterViewInit() {
-    var stage, exportRoot, anim_container, dom_overlay_container, fnStartAnimation;
+    var exportRoot, anim_container, dom_overlay_container, fnStartAnimation;
 
     var slide_view_div: HTMLDivElement = <HTMLDivElement>document.getElementsByClassName('slide-view')[0];
     var canvas: HTMLCanvasElement = <HTMLCanvasElement>document.getElementById('html5-canvas');

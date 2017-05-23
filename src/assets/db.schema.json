@@ -1,143 +1,182 @@
 {
-  "$schema": "http://json-schema.org/draft-04/schema#",
-  "definitions": {
-    
-  },
-  "id": "http://example.com/example.json",
-  "properties": {
-    "chapters": {
-      "id": "/properties/chapters",
-      "items": {
-        "id": "/properties/chapters/items",
-        "properties": {
-          "id": {
-            "id": "/properties/chapters/items/properties/id",
-            "type": "integer"
-          },
-          "name": {
-            "id": "/properties/chapters/items/properties/name",
-            "type": "string"
-          },
-          "objective": {
-            "id": "/properties/chapters/items/properties/objective",
-            "type": "string"
-          },
-          "summary": {
-            "id": "/properties/chapters/items/properties/summary",
-            "type": "string"
-          },
-          "units": {
-            "id": "/properties/chapters/items/properties/units",
+    "$schema": "http://json-schema.org/draft-04/schema#",
+    "definitions": {},
+    "id": "http://example.com/example.json",
+    "properties": {
+        "chapters": {
+            "id": "/properties/chapters",
             "items": {
-              "id": "/properties/chapters/items/properties/units/items",
-              "properties": {
-                "color": {
-                  "id": "/properties/chapters/items/properties/units/items/properties/color",
-                  "type": "string"
-                },
-                "id": {
-                  "id": "/properties/chapters/items/properties/units/items/properties/id",
-                  "type": "integer"
-                },
-                "lessons": {
-                  "id": "/properties/chapters/items/properties/units/items/properties/lessons",
-                  "items": {
-                    "id": "/properties/chapters/items/properties/units/items/properties/lessons/items",
-                    "properties": {
-                      "activity": {
-                        "id": "/properties/chapters/items/properties/units/items/properties/lessons/items/properties/activity",
-                        "items": {
-                          
-                        },
-                        "type": "array"
-                      },
-                      "color": {
-                        "id": "/properties/chapters/items/properties/units/items/properties/lessons/items/properties/color",
-                        "type": "string"
-                      },
-                      "content": {
-                        "id": "/properties/chapters/items/properties/units/items/properties/lessons/items/properties/content",
-                        "items": {
-                          "id": "/properties/chapters/items/properties/units/items/properties/lessons/items/properties/content/items",
-                          "properties": {
-                            "data": {
-                              "id": "/properties/chapters/items/properties/units/items/properties/lessons/items/properties/content/items/properties/data",
-                              "properties": {
-                                "url": {
-                                  "id": "/properties/chapters/items/properties/units/items/properties/lessons/items/properties/content/items/properties/data/properties/url",
-                                  "type": [
-                                    "string",
-                                    "array"
-                                  ]
-                                }
-                              },
-                              "type": "object"
-                            },
-                            "id": {
-                              "id": "/properties/chapters/items/properties/units/items/properties/lessons/items/properties/content/items/properties/id",
-                              "type": "string"
-                            },
-                            "name": {
-                              "id": "/properties/chapters/items/properties/units/items/properties/lessons/items/properties/content/items/properties/name",
-                              "type": "string"
-                            },
-                            "type": {
-                              "id": "/properties/chapters/items/properties/units/items/properties/lessons/items/properties/content/items/properties/type",
-                              "type": "string"
-                            }
-                          },
-                          "type": "object"
-                        },
-                        "type": "array"
-                      },
-                      "exam": {
-                        "id": "/properties/chapters/items/properties/units/items/properties/lessons/items/properties/exam",
-                        "items": {
-                          
-                        },
-                        "type": "array"
-                      },
-                      "id": {
-                        "id": "/properties/chapters/items/properties/units/items/properties/lessons/items/properties/id",
+                "id": "/properties/chapters/items",
+                "properties": {
+                    "id": {
+                        "id": "/properties/chapters/items/properties/id",
                         "type": "integer"
-                      },
-                      "name": {
-                        "id": "/properties/chapters/items/properties/units/items/properties/lessons/items/properties/name",
-                        "type": "string"
-                      },
-                      "shortnote": {
-                        "id": "/properties/chapters/items/properties/units/items/properties/lessons/items/properties/shortnote",
-                        "items": {
-                          
-                        },
-                        "type": "array"
-                      },
-                      "textbook": {
-                        "id": "/properties/chapters/items/properties/units/items/properties/lessons/items/properties/textbook",
-                        "items": {
-                          
-                        },
-                        "type": "array"
-                      }
                     },
-                    "type": "object"
-                  },
-                  "type": "array"
+                    "name": {
+                        "id": "/properties/chapters/items/properties/name",
+                        "type": "string"
+                    },
+                    "objective": {
+                        "id": "/properties/chapters/items/properties/objective",
+                        "type": "string"
+                    },
+                    "summary": {
+                        "id": "/properties/chapters/items/properties/summary",
+                        "type": "string"
+                    },
+                    "textbook": {
+                        "id": "/properties/chapters/items/properties/textbook",
+                        "items": {
+                            "id": "/properties/chapters/items/properties/textbook/items",
+                            "properties": {
+                                "id": {
+                                    "id": "/properties/chapters/items/properties/textbook/items/properties/id",
+                                    "type": "string"
+                                },
+                                "url": {
+                                    "id": "/properties/chapters/items/properties/textbook/items/properties/url",
+                                    "type": "string"
+                                }
+                            },
+                            "type": "object"
+                        },
+                        "type": "array"
+                    },
+                    "units": {
+                        "id": "/properties/chapters/items/properties/units",
+                        "items": {
+                            "id": "/properties/chapters/items/properties/units/items",
+                            "properties": {
+                                "color": {
+                                    "id": "/properties/chapters/items/properties/units/items/properties/color",
+                                    "type": "string"
+                                },
+                                "id": {
+                                    "id": "/properties/chapters/items/properties/units/items/properties/id",
+                                    "type": "integer"
+                                },
+                                "lessons": {
+                                    "id": "/properties/chapters/items/properties/units/items/properties/lessons",
+                                    "items": {
+                                        "id": "/properties/chapters/items/properties/units/items/properties/lessons/items",
+                                        "properties": {
+                                            "activity": {
+                                                "id": "/properties/chapters/items/properties/units/items/properties/lessons/items/properties/activity",
+                                                "items": {},
+                                                "type": "array"
+                                            },
+                                            "color": {
+                                                "id": "/properties/chapters/items/properties/units/items/properties/lessons/items/properties/color",
+                                                "type": "string"
+                                            },
+                                            "content": {
+                                                "id": "/properties/chapters/items/properties/units/items/properties/lessons/items/properties/content",
+                                                "items": {
+                                                    "id": "/properties/chapters/items/properties/units/items/properties/lessons/items/properties/content/items",
+                                                    "properties": {
+                                                        "data": {
+                                                            "id": "/properties/chapters/items/properties/units/items/properties/lessons/items/properties/content/items/properties/data",
+                                                            "properties": {
+                                                                "call": {
+                                                                    "id": "/properties/chapters/items/properties/units/items/properties/lessons/items/properties/content/items/properties/data/properties/call",
+                                                                    "type": "string"
+                                                                },
+                                                                "id": {
+                                                                    "id": "/properties/chapters/items/properties/units/items/properties/lessons/items/properties/content/items/properties/data/properties/id",
+                                                                    "type": "string"
+                                                                },
+                                                                "url": {
+                                                                    "id": "/properties/chapters/items/properties/units/items/properties/lessons/items/properties/content/items/properties/data/properties/url",
+                                                                    "type": [ "string", "array" ]
+                                                                }
+                                                            },
+                                                            "type": "object"
+                                                        },
+                                                        "id": {
+                                                            "id": "/properties/chapters/items/properties/units/items/properties/lessons/items/properties/content/items/properties/id",
+                                                            "type": "string"
+                                                        },
+                                                        "name": {
+                                                            "id": "/properties/chapters/items/properties/units/items/properties/lessons/items/properties/content/items/properties/name",
+                                                            "type": "string"
+                                                        },
+                                                        "type": {
+                                                            "id": "/properties/chapters/items/properties/units/items/properties/lessons/items/properties/content/items/properties/type",
+                                                            "type": "string"
+                                                        }
+                                                    },
+                                                    "type": "object"
+                                                },
+                                                "type": "array"
+                                            },
+                                            "exam": {
+                                                "id": "/properties/chapters/items/properties/units/items/properties/lessons/items/properties/exam",
+                                                "items": {
+                                                    "id": "/properties/chapters/items/properties/units/items/properties/lessons/items/properties/exam/items",
+                                                    "properties": {
+                                                        "data": {
+                                                            "id": "/properties/chapters/items/properties/units/items/properties/lessons/items/properties/exam/items/properties/data",
+                                                            "properties": {
+                                                                "url": {
+                                                                    "id": "/properties/chapters/items/properties/units/items/properties/lessons/items/properties/exam/items/properties/data/properties/url",
+                                                                    "type": "string"
+                                                                }
+                                                            },
+                                                            "type": "object"
+                                                        },
+                                                        "id": {
+                                                            "id": "/properties/chapters/items/properties/units/items/properties/lessons/items/properties/exam/items/properties/id",
+                                                            "type": "string"
+                                                        },
+                                                        "name": {
+                                                            "id": "/properties/chapters/items/properties/units/items/properties/lessons/items/properties/exam/items/properties/name",
+                                                            "type": "string"
+                                                        },
+                                                        "type": {
+                                                            "id": "/properties/chapters/items/properties/units/items/properties/lessons/items/properties/exam/items/properties/type",
+                                                            "type": "string"
+                                                        }
+                                                    },
+                                                    "type": "object"
+                                                },
+                                                "type": "array"
+                                            },
+                                            "id": {
+                                                "id": "/properties/chapters/items/properties/units/items/properties/lessons/items/properties/id",
+                                                "type": "integer"
+                                            },
+                                            "name": {
+                                                "id": "/properties/chapters/items/properties/units/items/properties/lessons/items/properties/name",
+                                                "type": "string"
+                                            },
+                                            "shortnote": {
+                                                "id": "/properties/chapters/items/properties/units/items/properties/lessons/items/properties/shortnote",
+                                                "items": {},
+                                                "type": "array"
+                                            },
+                                            "textbook": {
+                                                "id": "/properties/chapters/items/properties/units/items/properties/lessons/items/properties/textbook",
+                                                "type": "integer"
+                                            }
+                                        },
+                                        "type": "object"
+                                    },
+                                    "type": "array"
+                                },
+                                "name": {
+                                    "id": "/properties/chapters/items/properties/units/items/properties/name",
+                                    "type": "string"
+                                }
+                            },
+                            "type": "object"
+                        },
+                        "type": "array"
+                    }
                 },
-                "name": {
-                  "id": "/properties/chapters/items/properties/units/items/properties/name",
-                  "type": "string"
-                }
-              },
-              "type": "object"
+                "type": "object"
             },
             "type": "array"
-          }
-        },
-        "type": "object"
-      },
-      "type": "array"
-    }
-  },
-  "type": "object"
+        }
+    },
+    "type": "object"
 }

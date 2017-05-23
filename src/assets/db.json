@@ -85,16 +85,10 @@
                                         "data":{"id":"Activity_01", "url":"data/html5/Ani/Activity_01.js", "call":"Activity_01"}
                                     },
                                     {
-                                        "id": "2",
-                                        "name":"Slide 2 - Sound test",
+                                        "id": "1",
+                                        "name":"Slide 2 - Activity 02",
                                         "type":"activity",
-                                        "data":{"id":"Sound test", "url":"data/html5/audio/play Audio.js", "call":"playAudio"}
-                                    },
-                                    {
-                                        "id": "3",
-                                        "name":"Slide 3 - HTML5 Video test",
-                                        "type":"activity",
-                                        "data":{"id":"Video test", "url":"data/html5/Video/Video.js", "call":"Video"}
+                                        "data":{"id":"Activity_02", "url":"data/html5/Activity_02/Activity_02.js", "call":"Activity_02"}
                                     }
                                 ]
                             }
@@ -117,7 +111,7 @@
                                     }
                                 ],
                                 "shortnote":[],                
-                                "textbook":{ "id": "1", "url":"textbook/5 chap-02.jpg" },                
+                                "textbook":3,                
                                 "activity":[],
                                 "content":[
                                     {
