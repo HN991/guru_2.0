@@ -1,4 +1,5 @@
 {
+    "$schema": "./db.schema.json",
     "chapters":[
         {
             "id": 1,
