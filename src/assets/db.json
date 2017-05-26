@@ -2,190 +2,93 @@
     "chapters":[
         {
             "id": 1,
-            "name": "ප්‍රකාශ විද්‍යාව",
-            "summary": "<p><strong>Choose your product’s alternate keywords first, and then naturally work them into the copy.</strong><span style=\"text-decoration: underline;\">Example</span>: Let’s say you need a description for a handmade silver ring. You’ll need more keywords than “handmade silver ring” to attract visitors, because everyone searches differently. Think of alternate search terms for your handmade ring and write down any that come to mind right away – those are probably the most relevant.</p>",
-            "objective": "<p>What do I mean by “quality”? As an experienced content developer, I’ve learned that <strong><em>a quality description is one that at least includes the following</em></strong>:</p><ul><li><strong>Original content (not a stock description and not text that’s been copied from another site)</strong></li><li><strong>Accurate and detailed product specifications</strong></li><li><strong>A variety of relevant keywords that sound natural</strong></li></ul>",
+            "name": "ජීවී ප‍ටක",
+            "objective": "<p>බහු ෙසෙලික ජීවිියකුගේ දේහයේ එක් සංවිධාන මට්ටමක් ලෙස පටක පිළිබ`ද ව 10 ශ්‍රේණියේ දී ඔබ අධ්‍යයනය කර ඇත. පටක පිළිබ`ද තවදුරටත් හැදෑරීම මෙම පරිච්ෙඡ්දයේ දී සිදු කෙරේ.</p>",
+            "summary": "<p>බහු ෙසෙලික ජීවිියකුගේ දේහයේ එක් සංවිධාන මට්ටමක් ලෙස පටක පිළිබ`ද ව 10 ශ්‍රේණියේ දී ඔබ අධ්‍යයනය කර ඇත. පටක පිළිබ`ද තවදුරටත් හැදෑරීම මෙම පරිච්ෙඡ්දයේ දී සිදු කෙරේ.</p>",
             "units":[
                 {
                     "id": 1,
-                    "name": "වක්‍ර දර්පණවල නාභිය",
+                    "name": "ශාක පටක",
                     "color": "#ff0000",
                     "lessons": [
-                            {
-                                "id":1,
-                                "color": "#ff0000",
-                                "name":"ආල‍ෝක පරාවර්තනය",
-                                "exam":[
-                                    {
-                                        "id": "1",
-                                        "type":"mcq",
-                                        "name":"Quiz 1",
-                                        "data":{"url":"data/quiz/question_bank.xml"}
-                                    }
-                                ],
-                                "shortnote":[],                
-                                "textbook": 5,                
-                                "activity":[],
-                                "content":[
-                                    {
-                                        "id": "1",
-                                        "name":"Slide 1 - input text",
-                                        "type":"activity",
-                                        "data":{"id":"input text", "url":"data/html5/max/image.js", "call":"image"}
-                                    },
-                                    {
-                                        "id": "2",
-                                        "name":"Slide 2 - Test",
-                                        "type":"activity",
-                                        "data":{"id":"test", "url":"data/html5/test/test.js", "call":"test"}
-                                    },
-                                    {
-                                        "id": "3",
-                                        "name":"Slide 3 - Input",
-                                        "type":"activity",
-                                        "data":{"id":"input2", "url":"data/html5/input2.js", "call":"input2"}
-                                    },
-                                    {
-                                        "id": "4",
-                                        "name":"Slide 4 - Image",
-                                        "type":"image",
-                                        "data":{"url":"data/images/wallpaper.jpg"}
-                                    },
-                                    {
-                                        "id": "5",
-                                        "name":"Slide 5 - Video",
-                                        "type":"video",
-                                        "data":{
-                                                "url":[
-                                                    { "src": "data/videos/big_buck_bunny.mp4", "type": "video/mp4" }
-                                                ]
-                                            }
-                                    },
-                                    {
-                                        "id": "6",
-                                        "name":"Slide 6",
-                                        "type":"activity",
-                                        "data":{"id":"demo", "url":"data/html5/demo.js", "call":"demo"}
-                                    }
-                                ]
-                            },
-                            {
-                                "id":2,
-                                "color": "#0000ff",
-                                "name":"වක්‍ර (ග‍ෝලීය) දර්පන",
-                                "exam":[],
-                                "shortnote":[],                
-                                "textbook":7,                
-                                "activity":[],
-                                "content":[
-                                    {
-                                        "id": "1",
-                                        "name":"Slide 1 - Activity 01",
-                                        "type":"activity",
-                                        "data":{"id":"Activity_01", "url":"data/html5/Ani/Activity_01.js", "call":"Activity_01"}
-                                    },
-                                    {
-                                        "id": "1",
-                                        "name":"Slide 2 - Activity 02",
-                                        "type":"activity",
-                                        "data":{"id":"Activity_02", "url":"data/html5/Activity_02/Activity_02.js", "call":"Activity_02"}
-                                    }
-                                ]
-                            }
-                        ]
-                },
-                {
-                    "id": 2,
-                    "name": "වක්‍ර දර්පණ",
-                    "color": "#ff0000",
-                    "lessons": [{
-                                "id":1,
-                                "color": "#ff0000",
-                                "name":"ආල‍ෝකය",
-                                "exam":[
-                                    {
-                                        "id": "1",
-                                        "type":"mcq",
-                                        "name":"Quiz 1",
-                                        "data":{"url":"data/quiz/question_bank.xml"}
-                                    }
-                                ],
-                                "shortnote":[],                
-                                "textbook":3,                
-                                "activity":[],
-                                "content":[
-                                    {
-                                        "id": "1",
-                                        "name":"Slide 1 - Image",
-                                        "type":"image",
-                                        "data":{"url":"data/images/image.jpg"}
-                                    },
-                                    {
-                                        "id": "2",
-                                        "name":"Slide 2 - Image",
-                                        "type":"image",
-                                        "data":{"url":"data/images/wallpaper.jpg"}
-                                    },
-                                    {
-                                        "id": "3",
-                                        "name":"Slide 3 - Video",
-                                        "type":"video",
-                                        "data":{
-                                                "url":[
-                                                    { "src": "data/videos/big_buck_bunny.mp4", "type": "video/mp4" }
-                                                ]
-                                            }
-                                    },
-                                    {
-                                        "id": "4",
-                                        "name":"Slide 4",
-                                        "type":"activity",
-                                        "data":{"id":"demo", "url":"data/html5/demo.js", "call":"demo"}
-                                    }
-                                ]
-                            }]
+                        {
+                            "id":1,
+                            "color": "#ff0000",
+                            "name":"ශාක පටක වර්ගීකරණය",
+                            "exam":[],
+                            "shortnote":[],                
+                            "textbook": 5,                
+                            "activity":[],
+                            "content":[
+                                {
+                                    "id": "1",
+                                    "name":"ජීවී පටක හැදින්වීම",
+                                    "type":"video",
+                                    "data":{
+                                            "url":[
+                                                { "src": "data/videos/animation 01.mp4", "type": "video/mp4" }
+                                            ]
+                                        }
+                                },
+                                {
+                                    "id": "2",
+                                    "name":"ජීවී පටක හැදින්වීම",
+                                    "type":"video",
+                                    "data":{
+                                            "url":[
+                                                { "src": "data/videos/Animation 2-1 slide  no 3.mp4", "type": "video/mp4" }
+                                            ]
+                                        }
+                                },
+                                {
+                                    "id": "3",
+                                    "name":"ක‍්‍රියාකාරකම - ප‍්‍රභාසංස්ලේෂණය සදහා බලපාන සාධක",
+                                    "type":"activity",
+                                    "data":{"id":"Activity_01", "url":"data/html5/Activity_01/Activity_01.js", "call":"Activity_01"}
+                                },
+                                {
+                                    "id": "4",
+                                    "name":"ක‍්‍රියාකාරකම – ශාක පටක",
+                                    "type":"activity",
+                                    "data":{"id":"Activity_02", "url":"data/html5/Activity_02/Activity_02.js", "call":"Activity_02"}
+                                },
+                                {
+                                    "id": "5",
+                                    "name":"ශාක පටක වර්ගීකරණය",
+                                    "type":"video",
+                                    "data":{
+                                            "url":[
+                                                { "src": "data/videos/animation 05.mp4", "type": "video/mp4" }
+                                            ]
+                                        }
+                                },
+                                {
+                                    "id": "6",
+                                    "name":"විභාජක පටක වර්ගීකරණය",
+                                    "type":"video",
+                                    "data":{
+                                            "url":[
+                                                { "src": "data/videos/Animation 6_1 Slide no 11.mp4", "type": "video/mp4" }
+                                            ]
+                                        }
+                                }
+                            ]
+                        }
+                    ]
                 }
             ],
             "textbook":[
-                { "id": "1", "url":"textbook/5 chap-01.jpg" },
-                { "id": "2", "url":"textbook/5 chap-02.jpg" },
-                { "id": "3", "url":"textbook/5 chap-03.jpg" },
-                { "id": "4", "url":"textbook/5 chap-04.jpg" },
-                { "id": "5", "url":"textbook/5 chap-05.jpg" },
-                { "id": "6", "url":"textbook/5 chap-06.jpg" },
-                { "id": "7", "url":"textbook/5 chap-07.jpg" },
-                { "id": "8", "url":"textbook/5 chap-08.jpg" },
-                { "id": "9", "url":"textbook/5 chap-09.jpg" },
-                { "id": "10", "url":"textbook/5 chap-10.jpg" }
+                { "id": "1", "url":"textbook/1 chap-01.jpg" },
+                { "id": "2", "url":"textbook/1 chap-02.jpg" },
+                { "id": "3", "url":"textbook/1 chap-03.jpg" },
+                { "id": "4", "url":"textbook/1 chap-04.jpg" },
+                { "id": "5", "url":"textbook/1 chap-05.jpg" },
+                { "id": "6", "url":"textbook/1 chap-06.jpg" },
+                { "id": "7", "url":"textbook/1 chap-07.jpg" },
+                { "id": "8", "url":"textbook/1 chap-08.jpg" },
+                { "id": "9", "url":"textbook/1 chap-09.jpg" },
+                { "id": "10", "url":"textbook/1 chap-10.jpg" }
             ]
-        },
-        {
-            "id": 2,
-            "name": "ජීවී ප‍ටක",
-            "summary": "<p><strong>Choose your product’s alternate keywords first, and then naturally work them into the copy.</strong><span style=\"text-decoration: underline;\">Example</span>: Let’s say you need a description for a handmade silver ring. You’ll need more keywords than “handmade silver ring” to attract visitors, because everyone searches differently. Think of alternate search terms for your handmade ring and write down any that come to mind right away – those are probably the most relevant.</p>",
-            "objective": "<p>What do I mean by “quality”? As an experienced content developer, I’ve learned that <strong><em>a quality description is one that at least includes the following</em></strong>:</p><ul><li><strong>Original content (not a stock description and not text that’s been copied from another site)</strong></li><li><strong>Accurate and detailed product specifications</strong></li><li><strong>A variety of relevant keywords that sound natural</strong></li></ul>",
-            "units":[]
-        },
-        {
-            "id": 3,
-            "name": "ප්‍රභාසංස්ලේෂණය",
-            "summary": "<p><strong>Choose your product’s alternate keywords first, and then naturally work them into the copy.</strong><span style=\"text-decoration: underline;\">Example</span>: Let’s say you need a description for a handmade silver ring. You’ll need more keywords than “handmade silver ring” to attract visitors, because everyone searches differently. Think of alternate search terms for your handmade ring and write down any that come to mind right away – those are probably the most relevant.</p>",
-            "objective": "<p>What do I mean by “quality”? As an experienced content developer, I’ve learned that <strong><em>a quality description is one that at least includes the following</em></strong>:</p><ul><li><strong>Original content (not a stock description and not text that’s been copied from another site)</strong></li><li><strong>Accurate and detailed product specifications</strong></li><li><strong>A variety of relevant keywords that sound natural</strong></li></ul>",
-            "units":[]
-        },
-        {
-            "id": 4,
-            "name": "මිශ්‍රණ",
-            "summary": "<p><strong>Choose your product’s alternate keywords first, and then naturally work them into the copy.</strong><span style=\"text-decoration: underline;\">Example</span>: Let’s say you need a description for a handmade silver ring. You’ll need more keywords than “handmade silver ring” to attract visitors, because everyone searches differently. Think of alternate search terms for your handmade ring and write down any that come to mind right away – those are probably the most relevant.</p>",
-            "objective": "<p>What do I mean by “quality”? As an experienced content developer, I’ve learned that <strong><em>a quality description is one that at least includes the following</em></strong>:</p><ul><li><strong>Original content (not a stock description and not text that’s been copied from another site)</strong></li><li><strong>Accurate and detailed product specifications</strong></li><li><strong>A variety of relevant keywords that sound natural</strong></li></ul>",
-            "units":[]
-        },
-        {
-            "id": 5,
-            "name": "තරංග හා ඒවායේ යෙදීම්",
-            "summary": "<p><strong>Choose your product’s alternate keywords first, and then naturally work them into the copy.</strong><span style=\"text-decoration: underline;\">Example</span>: Let’s say you need a description for a handmade silver ring. You’ll need more keywords than “handmade silver ring” to attract visitors, because everyone searches differently. Think of alternate search terms for your handmade ring and write down any that come to mind right away – those are probably the most relevant.</p>",
-            "objective": "<p>What do I mean by “quality”? As an experienced content developer, I’ve learned that <strong><em>a quality description is one that at least includes the following</em></strong>:</p><ul><li><strong>Original content (not a stock description and not text that’s been copied from another site)</strong></li><li><strong>Accurate and detailed product specifications</strong></li><li><strong>A variety of relevant keywords that sound natural</strong></li></ul>",
-            "units":[]
         }
     ]
 }

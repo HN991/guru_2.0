@@ -28,6 +28,7 @@ export class TextbookComponent implements OnInit, AfterViewInit, OnDestroy {
   mdButtonToggleGroup;
   scrollable = false;
   points = [];
+  currentLineWidth = 20;
   canvas_rect = {x:0, y:0, width:0, height:0};
   currentPage = 0;
 
@@ -146,13 +147,22 @@ export class TextbookComponent implements OnInit, AfterViewInit, OnDestroy {
     this.scrollable = (this.mdgroup.selected.id == "hand");
   }
 
+  increaseBrush(){
+    if (this.currentLineWidth < 70) this.currentLineWidth += 5;
+  }
+
+  decreaseBrush(){
+    if (this.currentLineWidth > 20) this.currentLineWidth -= 5;    
+  }
+
+
   canvasMousedown(e) {
     if (this.scrollable) return;
     this.isDrawing = true;
     this.undos = [];
     var mousePos = this.getMousePos(this.canvas, e);
     this.points.push({ x: mousePos.x, y: mousePos.y });
-    this.lines[this.lines.length] = {points:this.points, lineWidth:20, color:this.color, gco:this.GCO}
+    this.lines[this.lines.length] = {points:this.points, lineWidth:this.currentLineWidth, color:this.color, gco:this.GCO}
   }
   canvasMousemove(e) {
     if (this.scrollable) return;

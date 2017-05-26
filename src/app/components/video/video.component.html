@@ -6,7 +6,7 @@
         <vg-scrub-bar-current-time></vg-scrub-bar-current-time>
         <vg-scrub-bar-buffering-time></vg-scrub-bar-buffering-time>
     </vg-scrub-bar>
-    <vg-controls>
+    <vg-controls [vgFor]="singleVideo" [vgAutohide]="true" [vgAutohideTime]="3">
         <vg-play-pause></vg-play-pause>
         <!--<vg-playback-button></vg-playback-button>-->
 
@@ -24,7 +24,7 @@
         <vg-fullscreen></vg-fullscreen>
     </vg-controls>
 
-    <video vgMedia #media id="singleVideo" class="singleVideo" preload="auto" crossorigin playsinline>
+    <video autoplay vgMedia #media id="singleVideo" class="singleVideo" preload="auto" crossorigin playsinline>
         <source *ngFor="let video of sources" [src]="video.src" [type]="video.type">
     </video>
 </vg-player>

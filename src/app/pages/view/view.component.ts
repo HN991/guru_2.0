@@ -62,6 +62,7 @@ export class ViewComponent implements AfterViewInit {
         this.loadComponent(new ContentItem(html5Component, {path: this.data.path, url: this.data.path+slide.data.url, id: slide.data.id, call: slide.data.call}));
         break;
     }
+    this.callBack.emit(["modulename", slide.name]);
   }
 
   nextSlide(){

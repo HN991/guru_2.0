@@ -1,5 +1,5 @@
 <td-layout navigationRoute="/">
-    <header-comp id="head" [data]="headerData" (callBack)="headerCallBack($event)"></header-comp>
+    <header-comp #header id="head" [data]="headerData" (callBack)="headerCallBack($event)"></header-comp>
     <div id="body" [style.height]="style.body.height">
         <md-sidenav-container>
             <md-sidenav #sidenav mode="side" opened="true">

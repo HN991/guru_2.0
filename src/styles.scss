@@ -125,7 +125,6 @@ html, body {
     height: 100%;
     margin:0; padding:0;
 }
-
 /*h1{
     margin: 0;
     padding: 0;
@@ -183,4 +182,27 @@ app-home{
     height: 100%;
     display: block;
     overflow: hidden;
+}
+
+
+#into-load{
+    height: 100%;
+    width: 100%;
+    background-color: mat-color($primary);
+    position: relative;
+    vertical-align: middle;
+    text-align: center;
+
+    #header{
+        text-align: center;
+        color:#fff;
+        font-size: 4em;
+        height: 100px;
+        margin: auto;
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        bottom: 0;
+    }
 }

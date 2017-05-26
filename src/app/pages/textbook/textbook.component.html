@@ -7,27 +7,50 @@
         <md-spinner [ngClass]="{'hidden':loaded}"></md-spinner>
         <div style="height: 100%;" [ngClass]="{'hidden':!loaded}">
                         
-            <div id="controlers">
-                <span *ngFor="let color of colorPalette; let i = index"
-                class="color-box" [ngClass]="{'active': i == 0}" [style.backgroundColor]="'rgb('+color+')'" 
-                (click)="colorBoxClick($event)"></span>
-
-                <md-button-toggle-group #mdgroup="mdButtonToggleGroup">
-                    <md-button-toggle id="brush" md-mini-fab (change)="toggleScroll($event)">
-                        <md-icon>mode_edit</md-icon>
-                    </md-button-toggle>
-                    <md-button-toggle id="hand" md-mini-fab (change)="toggleScroll($event)">
-                        <md-icon>open_with</md-icon>
-                    </md-button-toggle>
-                </md-button-toggle-group>
-                <button md-mini-fab (click)="undo($event)"><md-icon>undo</md-icon></button>
-                <button md-mini-fab (click)="redo($event)"><md-icon>redo</md-icon></button>
-                <button md-mini-fab (click)="clear($event)"><md-icon>clear</md-icon></button>
-            </div>
+            <md-toolbar id="controlers">
+                <span flex></span>
+                <span flex="20">
+                    <span *ngFor="let color of colorPalette; let i = index"
+                    class="color-box" 
+                    [ngClass]="{'active': i == 0}" [style.backgroundColor]="'rgb('+color+')'" 
+                    (click)="colorBoxClick($event)">
+                    </span>
+                </span>
+                <span class="verticalLine"></span>
+                <span flex>                
+                    <md-button-toggle-group #mdgroup="mdButtonToggleGroup">
+                        <md-button-toggle id="brush" value="brush" [checked]="!scrollable" (change)="toggleScroll($event)">
+                            <md-icon class="tc-light-blue-300">mode_edit</md-icon>
+                        </md-button-toggle>
+                        <md-button-toggle id="hand" value="hand" [checked]="scrollable" (change)="toggleScroll($event)">
+                            <md-icon class="tc-light-blue-300">pan_tool</md-icon>
+                        </md-button-toggle>
+                    </md-button-toggle-group>
+                    <button md-icon-button (click)="increaseBrush()">
+                        <md-icon class="tc-light-blue-300">add</md-icon>
+                    </button>
+                    <button md-icon-button (click)="decreaseBrush()">
+                        <md-icon class="tc-light-blue-300">remove</md-icon>
+                    </button>
+                </span>
+                <span class="verticalLine"></span>
+                <span flex="20">                
+                    <button md-icon-button (click)="undo($event)">
+                        <md-icon class="tc-light-blue-300">undo</md-icon>
+                    </button>
+                    <button md-icon-button (click)="redo($event)">
+                        <md-icon class="tc-light-blue-300">redo</md-icon>
+                    </button>
+                    <button md-icon-button (click)="clear($event)">
+                        <md-icon class="tc-light-blue-300">clear</md-icon>
+                    </button>
+                </span>
+                <span flex></span>                
+            </md-toolbar>
 
             <!--<span class="color-box erase" style="background-color: rgba(255,255,255,255)" (click)="colorBoxClick()"></span>-->
             <div id="canvas-wrapper">
-                <canvas id="canvas" 
+                <canvas id="canvas" [ngClass]="{'scroll':scrollable==true}" 
                     (mousedown)  ="canvasMousedown($event)" 
                     (mousemove)  ="canvasMousemove($event)" 
                     (mouseup)    ="canvasMouseup($event)"

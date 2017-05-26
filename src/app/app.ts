@@ -4,6 +4,8 @@ import { Component, NgZone, ComponentFactoryResolver, ViewChild,
 import { DB }                   from './services/db.service';
 import { Headers, Http } from '@angular/http';
 
+import { HeaderComponent }      from './components/header/header.component';
+
 import { HomeComponent }        from './pages/home/home.component';
 import { ViewComponent }        from './pages/view/view.component';
 import { QuizComponent  }       from './pages/quiz/quiz.component';
@@ -28,7 +30,9 @@ import { SidebarComponent } from './pages/home/sidebar/sidebar.component';
 })
 export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
   private messages = [];
-  private headerData = {view:false, settings:{}, user:{name:"Kasun Jayawardana"}};
+
+  @ViewChild('header') header:HeaderComponent;
+  private headerData:any = {view:false, settings:{}, user:{name:"Kasun Jayawardana"}};
   sources:Array<Object>;
 
   chapters:any = []; 
@@ -68,7 +72,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
 
   ngOnInit() {
     this.http.get("assets/app.json").toPromise().then(response => {
-        this.headerData.settings = response.json();
+        this.header.data.settings = response.json();
     });
   }
 
@@ -90,7 +94,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
       this.sidenav.close().then(r=>{
         let page = this.loadComponent(new PageItem(ViewComponent, data[1]));
         page.callBack.subscribe((_data:Object)=>{
-          
+          if (_data[0] == "modulename") this.header.data.modulename = _data[1];
         });
       });
     }  
@@ -121,7 +125,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
         this.handleViews(_data);
       });
     }
-    this.headerData.view = data[0];
+    this.header.data.view = data[0];
   }
 
   @ViewChild(PageDirective) ContetnHost: PageDirective;

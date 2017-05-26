@@ -1,6 +1,6 @@
 <div id="st-header">
   
-<md-toolbar style="height:70px">
+<md-toolbar>
   <span flex>{{data.settings.name}}</span>
   <span flex id="subtext" >{{data.settings.subname}}</span>
   <span flex style="text-align: right;">
@@ -18,29 +18,32 @@
       </button>
     </md-menu>
   </span>
-</md-toolbar>
 
-<md-toolbar class="toolbar2">
-  <button *ngIf="data.view != 'home'" md-icon-button (click)="showMenu()"><md-icon class="tc-light-blue-500">menu</md-icon></button>
-  
-  <button md-icon-button *ngIf="data.view != 'home'" id="btnBack" (click)="back()"><md-icon class="tc-light-blue-500">chevron_left</md-icon></button>
-  <button md-icon-button id="btnHome" (click)="home()"><md-icon class="tc-light-blue-500">home</md-icon></button>
-  
-  <span class="verticalLine"></span>
-  <div *ngIf="data.view == 'view'">
-    <button md-icon-button (click)="home()"><md-icon class="tc-light-blue-500">bookmark</md-icon></button>
-    <button md-icon-button (click)="home()"><md-icon class="tc-light-blue-500">local_offer</md-icon></button>
-    <button md-icon-button (click)="home()"><md-icon class="tc-light-blue-500">subject</md-icon></button>
-    <button md-icon-button (click)="home()"><md-icon class="tc-light-blue-500">book</md-icon></button>
-    <button md-icon-button (click)="home()"><md-icon class="tc-light-blue-500">insert_drive_file</md-icon></button>
-  </div>
-  <span flex></span>
-  <span flex="25">
-    <!--<td-search-box placeholder="Search" [alwaysVisible]="alwaysVisible" flex></td-search-box>-->
-    <div class="search-box">
-      <input type="text" placeholder="Search keyword, name or lesson" />
-      <button md-icon-button (click)="search()"><md-icon class="tc-light-blue-500">search</md-icon></button>    
+  <md-toolbar-row class="toolbar2">
+    <button *ngIf="data.view != 'home'" md-icon-button (click)="showMenu()"><md-icon class="tc-light-blue-500">menu</md-icon></button>
+    
+    <button md-icon-button *ngIf="data.view != 'home'" id="btnBack" (click)="back()"><md-icon class="tc-light-blue-500">chevron_left</md-icon></button>
+    <button md-icon-button id="btnHome" (click)="home()"><md-icon class="tc-light-blue-500">home</md-icon></button>
+    
+    <span class="verticalLine"></span>
+    <div *ngIf="data.view == 'view'" id="extra-buttons">
+      <button md-icon-button (click)="home()"><md-icon class="tc-light-blue-500">bookmark</md-icon></button>
+      <button md-icon-button (click)="home()"><md-icon class="tc-light-blue-500">local_offer</md-icon></button>
+      <button md-icon-button (click)="home()"><md-icon class="tc-light-blue-500">subject</md-icon></button>
+      <button md-icon-button (click)="home()"><md-icon class="tc-light-blue-500">book</md-icon></button>
+      <button md-icon-button (click)="home()"><md-icon class="tc-light-blue-500">insert_drive_file</md-icon></button>
     </div>
-  </span>
+    <span flex>
+      <p style="text-align: center" *ngIf="data.view == 'view' && data.modulename != undefined">{{data.modulename}}</p>
+    </span>
+    <span flex="25">
+      <!--<td-search-box placeholder="Search" [alwaysVisible]="alwaysVisible" flex></td-search-box>-->
+      <div class="search-box">
+        <input type="text" placeholder="Search keyword, name or lesson" />
+        <button md-icon-button (click)="search()"><md-icon class="tc-light-blue-500">search</md-icon></button>    
+      </div>
+    </span>
+  </md-toolbar-row>
+
 </md-toolbar>
 </div>

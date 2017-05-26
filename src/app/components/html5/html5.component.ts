@@ -42,7 +42,7 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
 	  dom_overlay_container = document.getElementById("dom_overlay_container");
 
     canvas.width = slide_view_div.clientWidth;
-    canvas.height = slide_view_div.clientHeight;
+    canvas.height = slide_view_div.clientHeight-4;
 
     this.script.loadScriptInject(this.data.url, "html5"+this.data.id).then(data => {
       //var lib:any = data;
@@ -136,7 +136,7 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
               }			
             }			
             canvas.width = w*pRatio*sRatio;			
-            canvas.height = h*pRatio*sRatio;
+            canvas.height = (h*pRatio*sRatio)-4;
             canvas.style.width = dom_overlay_container.style.width = w*sRatio+'px';				
             canvas.style.height = dom_overlay_container.style.height = h*sRatio+'px';
             stage.scaleX = pRatio*sRatio;			

@@ -18,6 +18,8 @@ export class QuizComponent implements OnInit {
   @Output() callBack:EventEmitter<Object> = new EventEmitter();
   @Input() loaded:boolean = false;
   
+  dataFound = false;
+
   settings:any;
   question_bank = [];
   question_bank_length_array = [];
@@ -42,7 +44,7 @@ export class QuizComponent implements OnInit {
     this.startQuiz();
   }
 
-  startQuiz(){ 
+  startQuiz(){
     this.settings;
     this.question_bank = [];
     this.question_bank_length_array = [];
@@ -55,7 +57,10 @@ export class QuizComponent implements OnInit {
     this.pattern = [];
     this.db.getLessonById(this.data.chapterid,this.data.unitid,this.data.lessonid).then(lesson => {
       this.data.lesson = lesson;
-      this.loadQuestionBank(this.data.path + this.data.lesson.exam[0].data.url);
+      if (this.data.lesson.exam != undefined && this.data.lesson.exam.length > 0){
+        this.loadQuestionBank(this.data.path + this.data.lesson.exam[0].data.url);
+        this.dataFound = true;
+      }
       this.loaded = true;
     });
   }
