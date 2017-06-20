@@ -40,10 +40,10 @@ export class QuizComponent implements OnInit {
   constructor(private sanitizer: DomSanitizer, private mcqService:MCQService, private db:DB) { }
 
   ngOnInit() {
-    this.data.path = "assets/data/"+this.data.chapterid+"_"+this.data.unitid+"_"+this.data.lessonid+"/";
+    this.data.path = "assets/data/"+this.data.chapterid+"/"+this.data.unitid+"/"+this.data.lessonid+"/";
     this.startQuiz();
   }
-
+ 
   startQuiz(){
     this.settings;
     this.question_bank = [];

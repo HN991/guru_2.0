@@ -1,7 +1,7 @@
 import { Component, Input, Output, EventEmitter,
   OnInit, AfterViewInit, OnDestroy, ViewChild, ElementRef } from '@angular/core';
 import { Headers, Http }                from '@angular/http';
-
+import { VgCoreModule, VgAPI, VgPlayer, VgMedia } from 'videogular2/core';
 import { ContentComponentInterface }    from '../contents';
 
 import 'rxjs/Rx';
@@ -13,6 +13,8 @@ export class VideoComponent implements ContentComponentInterface, OnDestroy {
   @Input() data: any;
   sources:any = {};
   @Output() callBack:EventEmitter<Object> = new EventEmitter();
+ 
+  @ViewChild('player') player:VgPlayer;
 
   constructor(public http:Http){ 
   }
@@ -33,5 +35,13 @@ export class VideoComponent implements ContentComponentInterface, OnDestroy {
   }
 
   ngOnDestroy() {
+  }
+
+  @Output() getBookMark(){
+    return {
+      "duration"    :this.player.api.duration,
+      "currentTime" :this.player.api.currentTime,
+      "volume"      :this.player.api.volume,
+    };
   }
 }

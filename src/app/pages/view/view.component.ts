@@ -19,6 +19,8 @@ export class ViewComponent implements AfterViewInit {
   @Input() data:any = {};
   @Output() callBack:EventEmitter<Object> = new EventEmitter();
   @Input() loaded:boolean = false;
+  
+  private currentComponent:any;
 
   private canGoPrevious:boolean = false;
   private canGoNext:boolean = false;;
@@ -33,7 +35,7 @@ export class ViewComponent implements AfterViewInit {
     //this.http.get("assets/"+this.data.path+"/descriptor.json").toPromise().then(response => {
       //this.data = response.json();
       this.data.currentSlide = 0;
-      this.data.path = "assets/data/"+this.data.chapterid+"_"+this.data.unitid+"_"+this.data.lessonid+"/";
+      this.data.path = "assets/data/"+this.data.chapterid+"/"+this.data.unitid+"/"+this.data.lessonid+"/";
       this.db.getLessonById(this.data.chapterid,this.data.unitid,this.data.lessonid).then(lesson => {
         this.data.lesson = lesson;
         this.startSlides();
@@ -86,6 +88,7 @@ export class ViewComponent implements AfterViewInit {
     viewContainerRef.clear();
     let componentRef = viewContainerRef.createComponent(componentFactory);
     let ref:any = (<ContentComponentInterface>componentRef.instance)
+    this.currentComponent = ref;
     ref.data = item.data;
     this.loaded = false;
     ref.callBack.subscribe((_data)=>{this.viewCallBack(_data)});
@@ -93,6 +96,19 @@ export class ViewComponent implements AfterViewInit {
 
   viewCallBack(_data){
     this.loaded = (_data && _data.loaded);    
+  }
+
+  @Output() getBookMark(){
+    let r = this.currentComponent.getBookMark();
+    r.chapterId = this.data.chapterid;
+    r.unitId = this.data.unitid;
+    r.lessonId = this.data.lessonid;
+    r.currentSlide = this.data.currentSlide;
+
+    let slide = this.data.lesson.content[this.data.currentSlide];
+    r.name = slide.name;
+
+    return r;
   }
   
 }

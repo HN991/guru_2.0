@@ -26,7 +26,9 @@ import { InfoContentDirective } from './pages/home/info';
 //service
 import { Script }               from './services/script.service';
 import { DB }                   from './services/db.service';
+import { PouchDBService }       from './services/pouchdbservice.service';
 import { MCQService }           from './pages/quiz/mcq/services/mcq.service';
+import { BookmarkService }      from './components/bookmarks/service/bookmark.service';
 
 //Objective components
 import { ContentDirective }     from './components/contents';
@@ -57,6 +59,8 @@ import { QuizComponent }        from './pages/quiz/quiz.component';
 import { QuizHeaderComponent }  from './pages/quiz/header/header.component';
 import { QuizViewComponent }    from './pages/quiz/view/view.component';
 import { QuizResultComponent } from './pages/quiz/result/result.component';
+import { BookmarksComponent } from './components/bookmarks/bookmarks.component';
+import { AddDialogComponent } from './components/bookmarks/service/add-dialog/add-dialog.component';
 
 
 @NgModule(
@@ -79,7 +83,13 @@ import { QuizResultComponent } from './pages/quiz/result/result.component';
       VgBufferingModule,
 
     ],
-    providers: [Script, DB, MCQService],
+    providers: [
+      Script, 
+      DB, 
+      PouchDBService, 
+      MCQService,
+      BookmarkService
+    ],
     declarations: [
       AppComponent,
 
@@ -104,6 +114,8 @@ import { QuizResultComponent } from './pages/quiz/result/result.component';
       QuizHeaderComponent,
       QuizViewComponent,
       QuizResultComponent,
+      BookmarksComponent,
+      AddDialogComponent,
     ],
     entryComponents: [ 
       HomeComponent,
@@ -115,7 +127,8 @@ import { QuizResultComponent } from './pages/quiz/result/result.component';
       html5Component, 
       ImageComponent, 
       VideoComponent,
-      TextbookComponent
+      TextbookComponent,
+      AddDialogComponent
     ],
     bootstrap: [
       AppComponent,

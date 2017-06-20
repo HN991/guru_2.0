@@ -6,6 +6,7 @@
         color: white;
         padding-bottom: 10px;
         margin-bottom: 0;
+        font-size: 1.2em;
     }
 
     td-expansion-panel {
@@ -16,6 +17,7 @@
             height: 116px;
             border-radius: 2px;
             overflow: hidden;
+            text-overflow: ellipsis;
             //margin: auto 10px;
 
             md-icon{

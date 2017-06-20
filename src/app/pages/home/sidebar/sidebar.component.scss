@@ -17,6 +17,8 @@
             button{
                 height: 50px;
                 text-align: left;
+                overflow: hidden;
+                text-overflow: ellipsis;
                 img{
                     padding: 0 5px;
                 }
@@ -32,14 +34,15 @@
             border-bottom: 1px solid #cdced2;
             padding: 16px;
             margin: 0;
-        }
-       
+        }  
     }
     .unit-buttons{
         button{
             text-align: left;
             border-left: 7px solid #fff;
             height: 50px;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
         margin: 15px 0;
     }

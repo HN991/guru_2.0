@@ -2,7 +2,7 @@ import { Component, NgZone, ComponentFactoryResolver, ViewChild,
     AfterViewInit, AfterViewChecked, OnChanges, OnInit } from '@angular/core';
 //import { Router }               from '@angular/router';
 import { DB }                   from './services/db.service';
-import { Headers, Http } from '@angular/http';
+import { Headers, Http }        from '@angular/http';
 
 import { HeaderComponent }      from './components/header/header.component';
 
@@ -14,14 +14,18 @@ import { TextbookComponent  }   from './pages/textbook/textbook.component';
 import { PageDirective, PageComponentInterface, PageItem }  from './pages/pages';
 
 import { InfoContentDirective, InfoContentComponentInterface, InfoContentItem } from './pages/home/info';
+
 import { InfoComponent }          from './pages/home/info/info.component';
 import { LessoninfoComponent }    from './pages/home/lessoninfo/lessoninfo.component';
 
-import { MdIconRegistry } from '@angular/material';
-import { DomSanitizer } from '@angular/platform-browser';
+import { MdIconRegistry }         from '@angular/material';
+import { DomSanitizer }           from '@angular/platform-browser';
 
-import { MdSidenav } from '@angular/material';
-import { SidebarComponent } from './pages/home/sidebar/sidebar.component';
+import { MdSidenav }              from '@angular/material';
+import { SidebarComponent }       from './pages/home/sidebar/sidebar.component';
+
+import { PouchDBService }         from "./services/pouchdbservice.service";
+import { BookmarkService }        from './components/bookmarks/service/bookmark.service';
 
 @Component({
   selector: 'app-root',
@@ -30,6 +34,7 @@ import { SidebarComponent } from './pages/home/sidebar/sidebar.component';
 })
 export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
   private messages = [];
+  private currentPage:any;
 
   @ViewChild('header') header:HeaderComponent;
   private headerData:any = {view:false, settings:{}, user:{name:"Kasun Jayawardana"}};
@@ -47,7 +52,10 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
   
   constructor(private _componentFactoryResolver: ComponentFactoryResolver,
         private zone:NgZone, private db:DB, private http:Http,
-        iconRegistry: MdIconRegistry, sanitizer: DomSanitizer){ //, private router:Router
+        iconRegistry: MdIconRegistry, sanitizer: DomSanitizer,
+        private database: PouchDBService,
+        private bookmarkService: BookmarkService
+        ){ //, private router:Router
 
     iconRegistry.addSvgIcon( 'quiz', sanitizer.bypassSecurityTrustResourceUrl('./assets/icons/quiz.svg'));
     iconRegistry.addSvgIcon( 'lesson', sanitizer.bypassSecurityTrustResourceUrl('./assets/icons/lesson.svg'));
@@ -74,6 +82,8 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     this.http.get("assets/app.json").toPromise().then(response => {
         this.header.data.settings = response.json();
     });
+
+    this.database.init();
   }
 
   ngAfterViewChecked() {
@@ -82,6 +92,9 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
   headerCallBack(ev){
     if (ev == "home"){
       this.handleViews(["home"]);
+    } else if (ev == "bookmark"){
+      let bookmark_data = this.currentPage.getBookMark();
+      this.bookmarkService.addBookMark(bookmark_data, bookmark_data.name);
     } else if (ev == "menu"){
       this.sidenav.toggle();
     }
@@ -92,8 +105,8 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
   handleViews(data){
     if (data[0]=="view"){
       this.sidenav.close().then(r=>{
-        let page = this.loadComponent(new PageItem(ViewComponent, data[1]));
-        page.callBack.subscribe((_data:Object)=>{
+        this.currentPage = this.loadComponent(new PageItem(ViewComponent, data[1]));
+        this.currentPage.callBack.subscribe((_data:Object)=>{
           if (_data[0] == "modulename") this.header.data.modulename = _data[1];
         });
       });
@@ -101,8 +114,8 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     //Else Exam page
     else if (data[0]=="exam") {
       this.sidenav.close().then(r=>{
-        let page = this.loadComponent(new PageItem(QuizComponent, data[1]));
-        page.callBack.subscribe((_data:Object)=>{
+        this.currentPage = this.loadComponent(new PageItem(QuizComponent, data[1]));
+        this.currentPage.callBack.subscribe((_data:Object)=>{
           
         });
       });
@@ -110,8 +123,8 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     //Else Textbook page
     else if (data[0]=="textbook") {
       this.sidenav.close().then(r=>{
-        let page = this.loadComponent(new PageItem(TextbookComponent, data[1]));
-        page.callBack.subscribe((_data:Object)=>{
+        this.currentPage = this.loadComponent(new PageItem(TextbookComponent, data[1]));
+        this.currentPage.callBack.subscribe((_data:Object)=>{
           
         });
       });
@@ -183,6 +196,10 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
 
   //Message Recever function
   ngAfterViewInit() {
+    window.addEventListener('resize', ()=>{
+      this.ngOnChanges();
+    })
+
     setTimeout(() => {
 
       this.db.getAllChapters().then(response => {

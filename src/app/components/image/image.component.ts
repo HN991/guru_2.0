@@ -59,4 +59,11 @@ export class ImageComponent implements ContentComponentInterface, AfterViewInit,
 
   ngOnDestroy() {
   }
+
+
+  @Output() getBookMark(){
+    return {
+      "data"    :this.data,
+    };
+  }
 }

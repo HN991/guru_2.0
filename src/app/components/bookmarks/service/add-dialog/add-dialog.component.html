@@ -1,0 +1,12 @@
+<p>
+  Bookmark
+</p>
+  
+  <md-input-container>
+    <input mdInput placeholder="Name" value="{{defaultValue}}" #bookmarkName>
+  </md-input-container>
+
+<p>
+  <button md-button (click)="dialogRef.close(bookmarkName.value)"><md-icon>add</md-icon> Add</button>
+  <button md-button (click)="dialogRef.close(bookmarkName.value)">Cancel</button>
+</p>

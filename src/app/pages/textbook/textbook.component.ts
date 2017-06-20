@@ -2,6 +2,7 @@ import { Component, Input, Output, EventEmitter,
   ViewChild, AfterViewInit, OnDestroy, OnInit } from '@angular/core';
 import { DB }             from '../../services/db.service';
 import { MdButtonToggleGroup } from '@angular/material';
+import { PouchDBService }       from '../../services/pouchdbservice.service';
 
 @Component({
   selector: 'app-textbook',
@@ -35,7 +36,7 @@ export class TextbookComponent implements OnInit, AfterViewInit, OnDestroy {
   canGoPrevious = false; 
   canGoNext = false;
 
-  constructor(private db:DB) { }
+  constructor(private db:DB, private userDB:PouchDBService) { }
 
   ngOnInit() {
     //creating color palette
@@ -108,9 +109,14 @@ export class TextbookComponent implements OnInit, AfterViewInit, OnDestroy {
       this.canvas_rect = {x:_x, y:0, width:newWidth, height:newHeight};
 
       if (typeof(Storage) !== "undefined") {
-          var ls = localStorage.getItem(this.store);
+          //var ls = localStorage.getItem(this.store);
           this.lines = [];
-          if (ls && ls != '' && ls != '""') this.lines = JSON.parse(ls);
+          this.userDB.get(this.store).then((result) => {
+            if (result.value) this.lines = JSON.parse(result.value);
+            this.redrawLines();
+          }, error => {
+            console.log(error);
+          });
           this.redrawLines();
       }
       
@@ -176,6 +182,7 @@ export class TextbookComponent implements OnInit, AfterViewInit, OnDestroy {
     if (this.scrollable) return;
     this.isDrawing = false;
     this.points = [];
+    this.save();
   }
   getMousePos(canvas, evt) {
     let rect = canvas.getBoundingClientRect();
@@ -235,7 +242,6 @@ export class TextbookComponent implements OnInit, AfterViewInit, OnDestroy {
                         this.lines[i].color, 
                         this.lines[i].gco || "multiply");
       }
-      this.save();
   }
 
   drawLine(points, lineWidth=20, color = '255,200,0', globalCompositeOperation){
@@ -281,17 +287,20 @@ export class TextbookComponent implements OnInit, AfterViewInit, OnDestroy {
 
   redo(){
     if(this.undos.length > 0) this.lines[this.lines.length] = this.undos.pop()
-    this.redrawLines()
+    this.redrawLines();
+    this.save();
   }
 
   undo(){
     if(this.lines.length > 0) this.undos[this.undos.length] = this.lines.pop();
-    this.redrawLines()
+    this.redrawLines();
+    this.save();
   }
 
   save(clear = false){
     if (typeof(Storage) !== "undefined") {
-      localStorage.setItem(this.store, JSON.stringify(clear ? '' : this.lines));
+      //localStorage.setItem(this.store, JSON.stringify(clear ? '' : this.lines));
+      this.userDB.put(this.store, {"value":JSON.stringify(clear ? '' : this.lines)});
     }
   }
 

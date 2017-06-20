@@ -9,6 +9,8 @@ export class ContentDirective {
 
 export interface ContentComponentInterface {
   data: any;
+
+  //getBookMark():any;
 }
 
 export class ContentItem {

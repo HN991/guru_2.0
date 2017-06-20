@@ -14,7 +14,7 @@ export class DB {
             if (this.data != false) {
                 resolve(this.data);
             } else {
-                this.http.get("assets/db.json").toPromise().then(response => {
+                this.http.get("assets/db.json?"+Date.now()).toPromise().then(response => {
                     this.data = response.json();
                     resolve(this.data);
                 });

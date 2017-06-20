@@ -3,6 +3,7 @@ import { Directive, ViewContainerRef, Component, Type, EventEmitter } from '@ang
 @Directive({
   selector: '[app-router-outlet]',
 })
+
 export class PageDirective {
   constructor(public viewContainerRef: ViewContainerRef) { }
 }

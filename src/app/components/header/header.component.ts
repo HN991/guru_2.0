@@ -25,6 +25,14 @@ export class HeaderComponent {
     this.callBack.emit("home");
   }
 
+  bookmark(){
+    this.callBack.emit("bookmark");
+  }
+
+  showAllBookmark(){
+    
+  }
+
   showMenu(){
     this.callBack.emit("menu");
   }

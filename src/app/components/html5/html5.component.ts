@@ -55,20 +55,26 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
       let len = manifest.length;
       for(let i=0; i < len; i++) {
         let element:any = manifest[i];
+
+        let x = element.src;
+        let s = x.lastIndexOf("/")+1;
+        let e = x.indexOf("?");
+        let elemFile = x.substr(s, e>-1 ? e-s: x.length-s);
+
         if (element.src.indexOf("http") == -1){
-          if (element.src.indexOf("anwidget.js") > -1)
+          if (elemFile == "anwidget.js")
             element.src = "assets/sdk/anwidget.js";
-          else if (element.src.indexOf("css.js") > -1)
+          else if (elemFile == "css.js")
             element.src = "assets/sdk/ui/css.js";
-          else if (element.src.indexOf("button.js") > -1)
+          else if (elemFile == "button.js")
             element.src = "assets/sdk/ui/button.js";
-          else if (element.src.indexOf("checkbox.js") > -1)
+          else if (elemFile == "checkbox.js")
             element.src = "assets/sdk/ui/checkbox.js";
-          else if (element.src.indexOf("combobox.js") > -1)
+          else if (elemFile == "combobox.js")
             element.src = "assets/sdk/ui/combobox.js";
-          else if (element.src.indexOf("textinput.js") > -1)
+          else if (elemFile == "textinput.js")
             element.src = "assets/sdk/ui/textinput.js";
-          else if (element.src.indexOf("video.js") > -1)
+          else if (elemFile == "video.js")
             element.src = "assets/sdk/ui/video.js";
           else 
             element.src = _data.url.substr(0, _data.url.lastIndexOf('/')+1) + element.src;
@@ -166,5 +172,12 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
     lib.properties.manifest.forEach(element => {
       this.script.removeReference(element.src);
     });
+  }
+
+  
+  @Output() getBookMark(){
+    return {
+      "data"    :this.data,
+    };
   }
 }

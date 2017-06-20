@@ -20,6 +20,10 @@
                         "id": "/properties/chapters/items/properties/objective",
                         "type": "string"
                     },
+                    "poster": {
+                        "id": "/properties/chapters/items/properties/poster",
+                        "type": "string"
+                    },
                     "summary": {
                         "id": "/properties/chapters/items/properties/summary",
                         "type": "string"

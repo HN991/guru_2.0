@@ -11,10 +11,14 @@ import { InfoContentComponentInterface } from '../info';
 export class InfoComponent implements OnInit, InfoContentComponentInterface {
   @Input() data:any;
   @Output() callBack:EventEmitter<Object> = new EventEmitter();
+  poster:any = "";
 
   constructor(private db:DB) { }
 
   ngOnInit() {
+    if (this.data.poster != undefined){
+      this.poster = "assets/data/"+this.data.id+"/"+this.data.poster;
+    }
   }
 
   showUnit(id:any){

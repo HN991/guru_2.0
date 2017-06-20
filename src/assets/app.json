@@ -1,4 +1,5 @@
 {
     "name":"SMART TEXT BOOK",
-    "subname":"11 ශ්‍ර‍ේණිය විද්‍යාව"
+    "subname":"11 ශ්‍ර‍ේණිය විද්‍යාව",
+    "userdb":"http://localhost:5984/smartbook"
 }

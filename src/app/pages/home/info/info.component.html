@@ -2,7 +2,7 @@
   <div>
     <md-card>
       <md-card-title class="bgc-blue-A200 tc-grey-50">{{data.name}} පාඩම ගැන</md-card-title>
-      <img id="min-image" md-card-image src="http://www.quetschluft.de/dubai/palm_marina_qa.jpg">
+      <div id="poster" [style.background-image]="'url('+poster+')'"></div>
       <md-divider></md-divider>
       <md-card-content>
         <div layout="row" layout-padding>
@@ -29,13 +29,14 @@
       <md-card-content>
         <div layout="row">
           <div flex="70">
-            <div layout="row" class="unit-buttons" layout-margin>
-              <button md-raised-button *ngFor="let unit of data.units" 
-                      flex="50" [style.border-left-color]="unit.color"
+            <md-grid-list cols="2" rowHeight="65px" class="unit-buttons" layout-margin>
+              <md-grid-tile *ngFor="let unit of data.units">
+                <button md-raised-button flex="95" [style.border-left-color]="unit.color"
                       (click)="showUnit(unit.id)">
                 {{unit.name}}
-              </button>
-            </div>
+                </button>
+              </md-grid-tile>
+            </md-grid-list>
           </div>
           <div flex="30" class="extra-buttons">
             <button md-raised-button class="bgc-blue-700 tc-grey-50">පාඩම් පරීකෂනය</button>

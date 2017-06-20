@@ -1,4 +1,4 @@
-<vg-player class="videogular-container">
+<vg-player #player class="videogular-container">
     <vg-overlay-play></vg-overlay-play>
     <vg-buffering></vg-buffering>
 
@@ -24,7 +24,13 @@
         <vg-fullscreen></vg-fullscreen>
     </vg-controls>
 
-    <video autoplay vgMedia #media id="singleVideo" class="singleVideo" preload="auto" crossorigin playsinline>
+    <video  
+           #myMedia
+           [vgMedia]="myMedia"
+           id="singleVideo" 
+           class="singleVideo" 
+           preload="auto" 
+           crossorigin playsinline autoplay>
         <source *ngFor="let video of sources" [src]="video.src" [type]="video.type">
     </video>
 </vg-player>
