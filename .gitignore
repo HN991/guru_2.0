@@ -47,5 +47,6 @@ Thumbs.db
 # other unwanted
 /output
 /electron/dist
+/electron_package
 /src/assets/data/*
 /src/assets/textbook/*
