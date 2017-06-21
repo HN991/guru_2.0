@@ -52,3 +52,6 @@ Thumbs.db
 /src/assets/textbook/*
 /nativescript
 telerik*
+
+phonegap
+/phonegap
