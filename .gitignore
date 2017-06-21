@@ -50,3 +50,4 @@ Thumbs.db
 /electron_package
 /src/assets/data/*
 /src/assets/textbook/*
+/nativescript
