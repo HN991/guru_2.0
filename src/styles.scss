@@ -189,7 +189,11 @@ app-home{
 #into-load{
     height: 100%;
     width: 100%;
-    background-color: mat-color($primary);
+    background-color: #62b5f7;
+    background-image: url('./assets/main-back.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
     position: relative;
     vertical-align: middle;
     text-align: center;

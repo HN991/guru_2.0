@@ -7,7 +7,8 @@ import { ContentComponentInterface }    from '../contents';
 import 'rxjs/Rx';
 
 @Component({
-  templateUrl: 'video.component.html'
+  templateUrl: 'video.component.html',
+  styleUrls: ['./video.component.scss']
 })
 export class VideoComponent implements ContentComponentInterface, OnDestroy {
   @Input() data: any;

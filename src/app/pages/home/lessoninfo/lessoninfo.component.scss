@@ -1,4 +1,6 @@
 .home-lessoninfo{
+    padding: 0 30px;
+    
     md-card-header {
         margin-bottom: 0;
     }
@@ -10,18 +12,47 @@
     }
 
     td-expansion-panel {
-        border-left: 7px solid #fff;
+        margin-bottom: 20px;
+        border-radius: 6px;
 
+        /deep/ .td-expansion-content{
+            padding: 20px 0;
+        }
+
+        .progressDummy, md-progress-spinner{
+            position: absolute;
+            right: 50px;
+            height: 30px;
+            width: 30px;
+            top: 10px;
+        }
+        .progressDummy{
+            path{
+                stroke: #cfd8dd;
+                stroke-width: 10px;
+                fill: transparent;
+            }
+        }
+        
         button{
-            width: 116px;
-            height: 116px;
-            border-radius: 2px;
+            width: 150px;
+            height: 150px;
+            border-radius: 6px;
             overflow: hidden;
             text-overflow: ellipsis;
+            margin-left: 20px;
+            border: 1px solid #ccc;
+            box-shadow: none;
+
             //margin: auto 10px;
 
             md-icon{
                 margin-top: -28px;
+            }
+
+            img{
+                width: 100%;
+                height: auto;
             }
 
             span{

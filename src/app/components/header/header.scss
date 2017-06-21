@@ -3,7 +3,34 @@
     left: 0;
     width: 100%;
     z-index: 10000;
-    background-color: #f5f5f5;;
+
+    /deep/ .mat-toolbar-row {
+        height: 96px;
+    }
+
+    md-toolbar{
+        padding: 0;
+        margin: 0; 
+    }
+
+    .toolbar1{
+        height: 100%;
+        width: 100%;
+        padding: 20px 0;
+        padding-top: 30px;
+        background-image: url('/assets/images/top-banner.jpg');
+        background-repeat: no-repeat;
+        background-size: cover;
+    }
+    .toolbar2{
+        height: 50px;
+        background-color: #ffffff;
+
+        .lessonline{
+            text-align: left;
+            padding-left: 40px;
+        }
+    }
 
     hr{
         padding: 0;

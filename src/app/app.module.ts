@@ -61,6 +61,7 @@ import { QuizViewComponent }    from './pages/quiz/view/view.component';
 import { QuizResultComponent } from './pages/quiz/result/result.component';
 import { BookmarksComponent } from './components/bookmarks/bookmarks.component';
 import { AddDialogComponent } from './components/bookmarks/service/add-dialog/add-dialog.component';
+import { ProfileComponent } from './pages/profile/profile.component';
 
 
 @NgModule(
@@ -74,6 +75,8 @@ import { AddDialogComponent } from './components/bookmarks/service/add-dialog/ad
       CovalentHttpModule.forRoot(),
       CovalentHighlightModule.forRoot(),
       CovalentMarkdownModule.forRoot(),
+      CovalentExpansionPanelModule,
+
       BrowserModule,
       FormsModule,
       HttpModule,
@@ -116,6 +119,7 @@ import { AddDialogComponent } from './components/bookmarks/service/add-dialog/ad
       QuizResultComponent,
       BookmarksComponent,
       AddDialogComponent,
+      ProfileComponent,
     ],
     entryComponents: [ 
       HomeComponent,
@@ -123,6 +127,7 @@ import { AddDialogComponent } from './components/bookmarks/service/add-dialog/ad
       QuizComponent,
       InfoComponent,
       LessoninfoComponent,
+      ProfileComponent,
       
       html5Component, 
       ImageComponent, 

@@ -4,13 +4,15 @@
 		{
 			"id": 1,
 			"name": "ජීවී ප‍ටක",
-			"poster": "original.jpg",
-			"objective": "<p>බහු ෙසෙලික ජීවිියකුගේ දේහයේ එක් සංවිධාන මට්ටමක් ලෙස පටක පිළිබ`ද ව 10 ශ්‍රේණියේ දී ඔබ අධ්‍යයනය කර ඇත. පටක පිළිබ`ද තවදුරටත් හැදෑරීම මෙම පරිච්ෙඡ්දයේ දී සිදු කෙරේ.</p>",
+			"icon": "course1.png",
+			"poster": "original.png",
+			"objective": "<p>බහු ෙසෙලික ජීවිියකුගේ දේහයේ එක් සංවිධාන මට්ටමක් ලෙස පටක පිළිබ`ද ව 10 ශ්‍රේණියේ දී ඔබ අධ්‍යයනය කර ඇත. පටක පිළිබ`ද තවදුරටත් හැදෑරීම මෙම පරිච්ෙඡ්දයේ දී සිදු කෙරේ.</p> <p>බහු ෙසෙලික ජීවිියකුගේ දේහයේ එක් සංවිධාන මට්ටමක් ලෙස පටක පිළිබ`ද ව 10 ශ්‍රේණියේ දී ඔබ අධ්‍යයනය කර ඇත. පටක පිළිබ`ද තවදුරටත් හැදෑරීම මෙම පරිච්ෙඡ්දයේ දී සිදු කෙරේ.</p> <p>බහු ෙසෙලික ජීවිියකුගේ දේහයේ එක් සංවිධාන මට්ටමක් ලෙස පටක පිළිබ`ද ව 10 ශ්‍රේණියේ දී ඔබ අධ්‍යයනය කර ඇත. පටක පිළිබ`ද තවදුරටත් හැදෑරීම මෙම පරිච්ෙඡ්දයේ දී සිදු කෙරේ.</p> <p>බහු ෙසෙලික ජීවිියකුගේ දේහයේ එක් සංවිධාන මට්ටමක් ලෙස පටක පිළිබ`ද ව 10 ශ්‍රේණියේ දී ඔබ අධ්‍යයනය කර ඇත. පටක පිළිබ`ද තවදුරටත් හැදෑරීම මෙම පරිච්ෙඡ්දයේ දී සිදු කෙරේ.</p> <p>බහු ෙසෙලික ජීවිියකුගේ දේහයේ එක් සංවිධාන මට්ටමක් ලෙස පටක පිළිබ`ද ව 10 ශ්‍රේණියේ දී ඔබ අධ්‍යයනය කර ඇත. පටක පිළිබ`ද තවදුරටත් හැදෑරීම මෙම පරිච්ෙඡ්දයේ දී සිදු කෙරේ.</p>",
 			"summary": "<p>බහු ෙසෙලික ජීවිියකුගේ දේහයේ එක් සංවිධාන මට්ටමක් ලෙස පටක පිළිබ`ද ව 10 ශ්‍රේණියේ දී ඔබ අධ්‍යයනය කර ඇත. පටක පිළිබ`ද තවදුරටත් හැදෑරීම මෙම පරිච්ෙඡ්දයේ දී සිදු කෙරේ.</p>",
 			"units": [
 				{
 					"id": 1,
 					"name": "ශාක පටක",
+					"icon": "course1_unit.png",
 					"color": "#ff0000",
 					"lessons": [
 						{
@@ -621,6 +623,7 @@
 				{
 					"id": 2,
 					"name": "සත්ව පටක",
+					"icon": "course1_unit.png",
 					"color": "#ff0000",
 					"lessons": [
 						{
@@ -665,53 +668,12 @@
 						}
 					]
 				}
-			],
-			"textbook": [
-				{
-					"id": "1",
-					"url": "textbook/1 chap-01.jpg"
-				},
-				{
-					"id": "2",
-					"url": "textbook/1 chap-02.jpg"
-				},
-				{
-					"id": "3",
-					"url": "textbook/1 chap-03.jpg"
-				},
-				{
-					"id": "4",
-					"url": "textbook/1 chap-04.jpg"
-				},
-				{
-					"id": "5",
-					"url": "textbook/1 chap-05.jpg"
-				},
-				{
-					"id": "6",
-					"url": "textbook/1 chap-06.jpg"
-				},
-				{
-					"id": "7",
-					"url": "textbook/1 chap-07.jpg"
-				},
-				{
-					"id": "8",
-					"url": "textbook/1 chap-08.jpg"
-				},
-				{
-					"id": "9",
-					"url": "textbook/1 chap-09.jpg"
-				},
-				{
-					"id": "10",
-					"url": "textbook/1 chap-10.jpg"
-				}
 			]
 		},
 		{
 			"id": 2,
 			"name": "ප්‍රභාසංස්ලේෂණය",
+			"icon": "course2.png",			
 			"poster": "original.jpg",
 			"objective": "<p></p>",
 			"summary": "<p></p>",
@@ -719,27 +681,30 @@
 				{
 					"id": 1,
 					"name": "ප්‍රභාසංස්ලේෂණය කෙරෙහි බලපාන සාධක",
+					"icon": "course2_unit.png",
 					"color": "#ff0000",
 					"lessons": []
 				},
 				{
 					"id": 2,
 					"name": "ප්‍රභාසංස්ලේෂණයේ ඵල",
+					"icon": "course2_unit.png",
 					"color": "#ff0000",
 					"lessons": []
 				},
 				{
 					"id": 3,
 					"name": "ප්‍රභාසංස්ලේෂණයේ කාර්යභාර්ය",
+					"icon": "course2_unit.png",
 					"color": "#ff0000",
 					"lessons": []
 				}
-			],
-			"textbook": []
+			]
 		},
 		{
 			"id": 3,
 			"name": "මිශ්‍රණ",
+			"icon": "course3.png",	
 			"poster": "original.jpg",
 			"objective": "<p></p>",
 			"summary": "<p></p>",
@@ -748,32 +713,36 @@
 					"id": 1,
 					"name": "මිශ්‍රණ වර්ග",
 					"color": "#ff0000",
+					"icon": "course3_unit.png",
 					"lessons": []
 				},
 				{
 					"id": 2,
 					"name": "ප්‍මිශ්‍රණයක සංයුතිය",
 					"color": "#ff0000",
+					"icon": "course3_unit.png",
 					"lessons": []
 				},
 				{
 					"id": 3,
 					"name": "මිශ්‍රණවල සංඝටක වෙන් කිරීම",
 					"color": "#ff0000",
+					"icon": "course3_unit.png",
 					"lessons": []
 				},
 				{
 					"id": 4,
 					"name": "වෙන් කිරීමේ ශිල්ප ක්‍රම වල භාවිත",
 					"color": "#ff0000",
+					"icon": "course3_unit.png",
 					"lessons": []
 				}
-			],
-			"textbook": []
+			]
 		},
 		{
 			"id": 4,
 			"name": "තරංග සහ ඒවායේ යෙදීම්",
+			"icon": "course4.png",	
 			"poster": "original.jpg",
 			"objective": "<p></p>",
 			"summary": "<p></p>",
@@ -782,112 +751,156 @@
 					"id": 1,
 					"name": "යාන්ත්‍රික තරංග",
 					"color": "#ff0000",
+					"icon": "course4_unit.png",
 					"lessons": []
 				},
 				{
 					"id": 2,
 					"name": "විද්‍යුත් චුම්බක තරංග",
 					"color": "#ff0000",
+					"icon": "course4_unit.png",
 					"lessons": []
 				},
 				{
 					"id": 3,
 					"name": "ධ්වනිය",
 					"color": "#ff0000",
+					"icon": "course4_unit.png",
 					"lessons": []
 				}
-			],
-			"textbook": []
+			]
 		},
 		{
 			"id": 5,
 			"name": "ප්‍රකාශ විද්‍යාව",
+			"icon": "course5.png",	
 			"poster": "original.jpg",
 			"objective": "<p></p>",
 			"summary": "<p></p>",
-			"units": [],
-			"textbook": []
+			"units": []
 		},
 		{
 			"id": 6,
 			"name": "මානව දේහ ක්‍රියාවලි",
+			"icon": "course6.png",	
 			"poster": "original.jpg",
 			"objective": "<p></p>",
 			"summary": "<p></p>",
-			"units": [],
-			"textbook": []
+			"units": []
 		},
 		{
 			"id": 7,
 			"name": "රසායනික ප්‍රතික්‍රියා ආශ්‍රිත තාප විපර්යාස",
 			"poster": "original.jpg",
+			"icon": "course7.png",	
 			"objective": "<p></p>",
 			"summary": "<p></p>",
-			"units": [],
-			"textbook": []
+			"units": []
 		},
 		{
 			"id": 8,
 			"name": "තාපය",
+			"icon": "course8.png",	
 			"poster": "original.jpg",
 			"objective": "<p></p>",
 			"summary": "<p></p>",
-			"units": [],
-			"textbook": []
+			"units": []
 		},
 		{
 			"id": 9,
 			"name": "විද්‍යුත් උපකරණවල ජවය හා ශක්තිය",
+			"icon": "course9.png",	
 			"poster": "original.jpg",
 			"objective": "<p></p>",
 			"summary": "<p></p>",
-			"units": [],
-			"textbook": []
+			"units": []
 		},
 		{
 			"id": 10,
 			"name": "ඉලෙක්ට්‍රොනික විද්‍යාව",
+			"icon": "course10.png",	
 			"poster": "original.jpg",
 			"objective": "<p></p>",
 			"summary": "<p></p>",
-			"units": [],
-			"textbook": []
+			"units": []
 		},
 		{
 			"id": 11,
 			"name": "විද්‍යුත් රසායනය",
+			"icon": "course11.png",	
 			"poster": "original.jpg",
 			"objective": "<p></p>",
 			"summary": "<p></p>",
-			"units": [],
-			"textbook": []
+			"units": []
 		},
 		{
 			"id": 12,
 			"name": "විද්‍යුත් චුම්බකත්වය සහ විද්‍යුත් චුම්බක ප්‍රේරණය",
+			"icon": "course12.png",	
 			"poster": "original.jpg",
 			"objective": "<p></p>",
 			"summary": "<p></p>",
-			"units": [],
-			"textbook": []
+			"units": []
 		},
 		{
 			"id": 13,
 			"name": "හයිඩ්‍රොකාබන හා ඒවායේ ව්‍යුත්පන්න",
+			"icon": "course13.png",	
 			"poster": "original.jpg",
 			"objective": "<p></p>",
 			"summary": "<p></p>",
-			"units": [],
-			"textbook": []
+			"units": []
 		},
 		{
 			"id": 14,
 			"name": "ජෛව ගෝලය",
+			"icon": "course14.png",	
 			"poster": "original.jpg",
 			"objective": "<p></p>",
 			"summary": "<p></p>",
-			"units": [],
-			"textbook": []
+			"units": []
+		}
+	],
+	"textbook": [
+		{
+			"id": "1",
+			"url": "textbook/1 chap-01.jpg"
+		},
+		{
+			"id": "2",
+			"url": "textbook/1 chap-02.jpg"
+		},
+		{
+			"id": "3",
+			"url": "textbook/1 chap-03.jpg"
+		},
+		{
+			"id": "4",
+			"url": "textbook/1 chap-04.jpg"
+		},
+		{
+			"id": "5",
+			"url": "textbook/1 chap-05.jpg"
+		},
+		{
+			"id": "6",
+			"url": "textbook/1 chap-06.jpg"
+		},
+		{
+			"id": "7",
+			"url": "textbook/1 chap-07.jpg"
+		},
+		{
+			"id": "8",
+			"url": "textbook/1 chap-08.jpg"
+		},
+		{
+			"id": "9",
+			"url": "textbook/1 chap-09.jpg"
+		},
+		{
+			"id": "10",
+			"url": "textbook/1 chap-10.jpg"
 		}
 	]
 }

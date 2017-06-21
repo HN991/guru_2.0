@@ -1,4 +1,16 @@
 .home-info{
+    padding: 0 30px;
+
+    #section1{
+        max-height: 300px;
+    }
+    #section2{
+
+    }
+    h3{
+        text-shadow: 1px 1px 2px #000000;
+    }
+
     md-card-header {
         margin-bottom: 0;
     }
@@ -9,18 +21,17 @@
         font-size: 1.2em;
     }
     /deep/ #poster {
-        height: 90px;
-        background-color: #aaa;
+        height: 100%;
         background-repeat: no-repeat;
-        background-size: cover;
-        background-position: center; 
+        background-size: contain;
+        background-position: center;
     }
     .extra-buttons {
         text-align: center;
         line-height: 20px;
         button{
-            width: 160px;
-            height: 60px;
+            width: 180px;
+            height: 115px;
             line-height: 20px;
             margin-bottom: 20px;
             margin-left: 20px; 
@@ -35,10 +46,27 @@
             height: 50px;
             overflow: hidden;
             text-overflow: ellipsis;
+            padding-right: 45px;
+
+            .progressDummy, md-progress-spinner{
+                position: absolute;
+                right: 10px;
+                height: 30px;
+                width: 30px;
+                top: 10px;
+            }
+            .progressDummy{
+                path{
+                    stroke: #cfd8dd;
+                    stroke-width: 10px;
+                    fill: transparent;
+                }
+            }
         }
     }
     #objective, #summary{
-        max-height: 100px;
+        min-height: 100px;
+        max-height: 200px;
         overflow-y: auto;
     }
 }

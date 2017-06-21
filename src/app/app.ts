@@ -17,6 +17,7 @@ import { InfoContentDirective, InfoContentComponentInterface, InfoContentItem } 
 
 import { InfoComponent }          from './pages/home/info/info.component';
 import { LessoninfoComponent }    from './pages/home/lessoninfo/lessoninfo.component';
+import { ProfileComponent }    from './pages/profile/profile.component';
 
 import { MdIconRegistry }         from '@angular/material';
 import { DomSanitizer }           from '@angular/platform-browser';
@@ -35,6 +36,7 @@ import { BookmarkService }        from './components/bookmarks/service/bookmark.
 export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
   private messages = [];
   private currentPage:any;
+  private history:Array<any>=[];
 
   @ViewChild('header') header:HeaderComponent;
   private headerData:any = {view:false, settings:{}, user:{name:"Kasun Jayawardana"}};
@@ -57,23 +59,24 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
         private bookmarkService: BookmarkService
         ){ //, private router:Router
 
-    iconRegistry.addSvgIcon( 'quiz', sanitizer.bypassSecurityTrustResourceUrl('./assets/icons/quiz.svg'));
-    iconRegistry.addSvgIcon( 'lesson', sanitizer.bypassSecurityTrustResourceUrl('./assets/icons/lesson.svg'));
-    iconRegistry.addSvgIcon( 'shortnote', sanitizer.bypassSecurityTrustResourceUrl('./assets/icons/shortnote.svg'));
-    iconRegistry.addSvgIcon( 'textbook', sanitizer.bypassSecurityTrustResourceUrl('./assets/icons/textbook.svg'));
-    iconRegistry.addSvgIcon( 'activity', sanitizer.bypassSecurityTrustResourceUrl('./assets/icons/activity.svg'));
+    /*iconRegistry.addSvgIcon( 'quiz', sanitizer.bypassSecurityTrustResourceUrl('./assets/icons/test.gif'));
+    iconRegistry.addSvgIcon( 'lesson', sanitizer.bypassSecurityTrustResourceUrl('./assets/icons/lesson-section.gif'));
+    iconRegistry.addSvgIcon( 'shortnote', sanitizer.bypassSecurityTrustResourceUrl('./assets/icons/shortnotes.gif'));
+    iconRegistry.addSvgIcon( 'textbook', sanitizer.bypassSecurityTrustResourceUrl('./assets/icons/textbook.gif'));
+    iconRegistry.addSvgIcon( 'activity', sanitizer.bypassSecurityTrustResourceUrl('./assets/icons/activity.gif'));*/
   }
 
   ngOnChanges() {
       let head = document.getElementById("st-header");
       let body = document.getElementById("body");
-      let foot = document.getElementById("foot");
+      //let foot = document.getElementById("foot");
 
       let B = document.body,
           H = document.documentElement,
           height = Math.max( B.scrollHeight, B.offsetHeight,H.clientHeight, H.scrollHeight, H.offsetHeight );
 
-      this.style.body.height = (height-head.offsetHeight-foot.offsetHeight) + "px";
+      //this.style.body.height = (height-head.offsetHeight-foot.offsetHeight) + "px";
+      this.style.body.height = (height-head.offsetHeight) + "px";
 
       console.log(this.style.body.height);
   }
@@ -97,12 +100,26 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
       this.bookmarkService.addBookMark(bookmark_data, bookmark_data.name);
     } else if (ev == "menu"){
       this.sidenav.toggle();
+    } else if (ev == "menu_settings"){
+      this.handleViews(["profile"]);
+    } else if (ev == "back"){
+      if (this.history.length > 0){
+        let h = this.history[this.history.length-1];
+        for(let f in h){
+          let fn = this[f];
+          fn(h[f]);
+        }
+        this.history.pop();
+      }
+      console.log("back");
     }
   }
   
   @ViewChild('sidenav') sidenav: MdSidenav;
   @ViewChild('sidebar') sidebar: SidebarComponent;
   handleViews(data){
+    this.history.push({handleViews:data});
+    
     if (data[0]=="view"){
       this.sidenav.close().then(r=>{
         this.currentPage = this.loadComponent(new PageItem(ViewComponent, data[1]));
@@ -115,6 +132,15 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     else if (data[0]=="exam") {
       this.sidenav.close().then(r=>{
         this.currentPage = this.loadComponent(new PageItem(QuizComponent, data[1]));
+        this.currentPage.callBack.subscribe((_data:Object)=>{
+          
+        });
+      });
+    }  
+    //Else Profile
+    else if (data[0]=="profile") {
+      this.sidenav.close().then(r=>{
+        this.currentPage = this.loadComponent(new PageItem(ProfileComponent, data[1]));
         this.currentPage.callBack.subscribe((_data:Object)=>{
           
         });
@@ -143,6 +169,9 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
 
   @ViewChild(PageDirective) ContetnHost: PageDirective;
   loadComponent(item:PageItem) {
+
+    this.history.push({loadComponent:item});
+
     let componentFactory = this._componentFactoryResolver.resolveComponentFactory(item.component);
     let viewContainerRef = this.ContetnHost.viewContainerRef;
     viewContainerRef.clear();
@@ -171,6 +200,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
         this.unitView(unit);
       });
     }
+    this.header.data.view = 'home';
   }
 
   unitView(data){
@@ -191,8 +221,6 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
         }
       });
   }
-
-
 
   //Message Recever function
   ngAfterViewInit() {

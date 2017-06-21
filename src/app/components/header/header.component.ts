@@ -25,6 +25,10 @@ export class HeaderComponent {
     this.callBack.emit("home");
   }
 
+  back(){
+    this.callBack.emit("back");
+  }
+
   bookmark(){
     this.callBack.emit("bookmark");
   }
@@ -35,6 +39,10 @@ export class HeaderComponent {
 
   showMenu(){
     this.callBack.emit("menu");
+  }
+
+  menu_settings(){
+    this.callBack.emit("menu_settings");
   }
 }
 

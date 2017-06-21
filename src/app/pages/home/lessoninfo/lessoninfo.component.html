@@ -1,54 +1,47 @@
 <div class="home-lessoninfo">
-  <div>
-    <md-card>
-      <md-card-title class="bgc-blue-A200 tc-grey-50">
-           {{data.name}}
-      </md-card-title>
+  <h3 class="md-headline tc-grey-50">{{data.name}}</h3>
+  <div layout="column">
+    <div flex *ngFor="let lesson of data.lessons; let i = index">
+        <td-expansion-panel expanded="onExpanded()">
+          <ng-template td-expansion-panel-label>
+            <img src="./assets/icons/{{data.icon}}" />  
+            <span>{{lesson.name}}</span>
 
-      <div layout="column" layout-padding>
-        <div flex *ngFor="let lesson of data.lessons; let i = index">
-            <td-expansion-panel [expand]="i == 0" [style.border-left-color]="lesson.color" 
-            label="{{lesson.name}}" expanded="onExpanded()">
-              <div layout="row" layout-padding>
-                <div flex>
-                      <!--Exams-->
-                      <button md-raised-button class="text-upper" (click)="startExam(lesson.id)">
-                        <md-icon svgIcon="quiz" class="md-icon-lg"></md-icon>
-                        <!--<md-icon>home</md-icon>-->
-                        <span class="bgc-blue-A200 tc-grey-50">දැනුම පරීකෂණය</span>
-                      </button>
 
-                      <!--Lesson-->
-                      <button md-raised-button class="text-upper" (click)="startLesson(lesson.id)">
-                        <md-icon svgIcon="lesson" class="md-icon-lg"></md-icon>
-                        <span class="bgc-blue-A200 tc-grey-50">අදාල පාඩම් කොටස</span>
-                      </button>
-
-                      <!--Short note-->
-                      <button md-raised-button class="text-upper">
-                        <md-icon svgIcon="shortnote" class="md-icon-lg"></md-icon>
-                        ‍<span class="bgc-blue-A200 tc-grey-50">කෙටි සටහන</span>
-                      </button>
-
-                      <!--Text book-->
-                      <button md-raised-button class="text-upper" (click)="startTextBook(lesson.id)">
-                        <md-icon svgIcon="textbook" class="md-icon-lg"></md-icon>
-                        <span class="bgc-blue-A200 tc-grey-50">පෙළපොත</span>
-                      </button>
-
-                      <!--Activity-->
-                      <button md-raised-button class="text-upper">
-                        <md-icon svgIcon="activity" class="md-icon-lg"></md-icon>
-                        <span class="bgc-blue-A200 tc-grey-50">ක්‍රියාකාරකම්</span>
-                      </button>
-                    
-                </div>
-              </div>
-            </td-expansion-panel>
-        </div>
-      </div>
-      
-    </md-card>
+            <svg class="progressDummy" preserveAspectRatio="xMidYMid meet" viewBox="0 0 100 100">
+              <path d="M50,10A40,40 0 1,1 49.99301868302746,10.000000609234839" style="stroke-width: 10;"></path>
+            </svg>
+            <md-progress-spinner 
+              [color]="black"
+              [mode]="determinate"
+              [value]="45">
+            </md-progress-spinner>
+          </ng-template>
+            
+          <div layout="row" layout-padding>
+              <!--Exams-->
+              <button md-raised-button class="text-upper" (click)="startExam(lesson.id)">
+                <img src="./assets/icons/test.gif" />
+              </button>
+              <!--Lesson-->
+              <button md-raised-button class="text-upper" (click)="startLesson(lesson.id)">
+                <img src="./assets/icons/lesson-section.gif" />
+              </button>
+              <!--Short note-->
+              <button md-raised-button class="text-upper">
+                <img src="./assets/icons/shortnotes.gif" />
+              </button>
+              <!--Text book-->
+              <button md-raised-button class="text-upper" (click)="startTextBook(lesson.id)">
+                <img src="./assets/icons/textbook.gif" />
+              </button>
+              <!--Activity-->
+              <button md-raised-button class="text-upper">
+                <img src="./assets/icons/activity.gif" />
+              </button>
+          </div>
+        </td-expansion-panel>
+    </div>
   </div>
 </div>
     

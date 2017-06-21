@@ -1,6 +1,10 @@
 #side-bar {
     height: 100%;
 
+    .md-title{
+        text-align: center;
+    }
+
     #chapters, #units {
         overflow-y: auto;
         background-color: transparent;
@@ -12,7 +16,11 @@
         }
         .mat-list-item {
             height: 60px;
-            margin: 15px 0;
+            //margin: 10px 0;
+
+            .mat-list-item-content {
+                padding: 0 22px;
+            }
             
             button{
                 height: 50px;

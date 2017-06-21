@@ -7,6 +7,7 @@ import { DB } from '../../../services/db.service';
   styleUrls: ['./sidebar.component.scss']
 })
 export class SidebarComponent implements OnInit {
+  @Input() appdata:any = "";
   @Input() chapters:any = false;
   @Input() showUnitButtons:any = false;
   @Output() callBack:EventEmitter<Object> = new EventEmitter();
