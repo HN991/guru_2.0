@@ -19,11 +19,12 @@ export class ViewComponent implements AfterViewInit {
   @Input() data:any = {};
   @Output() callBack:EventEmitter<Object> = new EventEmitter();
   @Input() loaded:boolean = false;
+  currentModule;
   
   private currentComponent:any;
 
-  private canGoPrevious:boolean = false;
-  private canGoNext:boolean = false;;
+  canGoPrevious:boolean = false;
+  canGoNext:boolean = false;;
 
   constructor(private http:Http, private db:DB, private _componentFactoryResolver: ComponentFactoryResolver,){}
 
@@ -49,7 +50,7 @@ export class ViewComponent implements AfterViewInit {
     this.canGoPrevious = this.data.currentSlide > 0; 
     switch(slide.type){
       case "image":
-        this.loadComponent(new ContentItem(ImageComponent, {url: this.data.path+slide.data.url}));
+        this.currentModule = this.loadComponent(new ContentItem(ImageComponent, {url: this.data.path+slide.data.url}));
         break;
       case "video":
         let sources = [];
@@ -58,10 +59,10 @@ export class ViewComponent implements AfterViewInit {
           elem.src = this.data.path+elem.src;
           sources.push(elem);
         });
-        this.loadComponent(new ContentItem(VideoComponent, {sources: sources}));
+        this.currentModule = this.loadComponent(new ContentItem(VideoComponent, {sources: sources}));
         break;
       case "activity":
-        this.loadComponent(new ContentItem(html5Component, {path: this.data.path, url: this.data.path+slide.data.url, id: slide.data.id, call: slide.data.call}));
+        this.currentModule = this.loadComponent(new ContentItem(html5Component, {path: this.data.path, url: this.data.path+slide.data.url, id: slide.data.id, call: slide.data.call}));
         break;
     }
     this.callBack.emit(["modulename", slide.name]);
@@ -95,7 +96,11 @@ export class ViewComponent implements AfterViewInit {
   }
 
   viewCallBack(_data){
-    this.loaded = (_data && _data.loaded);    
+    if (_data == "next" || _data == "end"){
+      this.nextSlide();
+    } else {
+      this.loaded = (_data && _data.loaded); 
+    }   
   }
 
   @Output() getBookMark(){

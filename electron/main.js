@@ -21,7 +21,7 @@ function createWindow () {
     protocol: 'file:',
     slashes: true
   }))
-
+  mainWindow.maximize();
   // Open the DevTools.
   //mainWindow.webContents.openDevTools()
 

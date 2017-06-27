@@ -2,26 +2,30 @@
   <h3 class="md-headline tc-grey-50">{{data.name}}</h3>
   <div layout="column">
     <div flex *ngFor="let lesson of data.lessons; let i = index">
-        <td-expansion-panel expanded="onExpanded()">
+        <td-expansion-panel [expand]="i == 0" (expanded)="expandedEvent()">
           <ng-template td-expansion-panel-label>
-            <img src="./assets/icons/{{data.icon}}" />  
+            <md-icon class="svg md-45 gray" svgIcon="icon"></md-icon>
+            <!--<img src="./assets/icons/{{data.icon}}" />  -->
             <span>{{lesson.name}}</span>
 
+            <span class="item-progress">
+              <svg class="progressDummy" preserveAspectRatio="xMidYMid meet" viewBox="0 0 100 100">
+                <path d="M50,10A40,40 0 1,1 49.99301868302746,10.000000609234839" style="stroke-width: 10;"></path>
+              </svg>
+              <md-progress-spinner 
+                [color]="black"
+                [mode]="determinate"
+                [value]="50">
+              </md-progress-spinner>
+            </span>
 
-            <svg class="progressDummy" preserveAspectRatio="xMidYMid meet" viewBox="0 0 100 100">
-              <path d="M50,10A40,40 0 1,1 49.99301868302746,10.000000609234839" style="stroke-width: 10;"></path>
-            </svg>
-            <md-progress-spinner 
-              [color]="black"
-              [mode]="determinate"
-              [value]="45">
-            </md-progress-spinner>
           </ng-template>
             
-          <div layout="row" layout-padding>
+          <div class="button-container" layout="row" layout-padding>
               <!--Exams-->
               <button md-raised-button class="text-upper" (click)="startExam(lesson.id)">
                 <img src="./assets/icons/test.gif" />
+                <p class="score">0/100</p>
               </button>
               <!--Lesson-->
               <button md-raised-button class="text-upper" (click)="startLesson(lesson.id)">

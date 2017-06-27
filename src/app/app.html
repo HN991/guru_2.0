@@ -2,15 +2,15 @@
     <header-comp #header id="head" [data]="headerData" (callBack)="headerCallBack($event)"></header-comp>
     <div id="body" [style.height]="style.body.height">
         <md-sidenav-container>
-            <md-sidenav #sidenav mode="side"opened="true">
+            <md-sidenav #sidenav mode="side" opened="true" flex="25">
                 <app-home-sidebar #sidebar [appdata]="headerData"  [chapters]="chapters"
                     [showUnitButtons]="showUnitButtonsOnSideBar" 
                     (callBack)="handleSideBarCallbackEvent($event)"></app-home-sidebar>
             </md-sidenav>
-            <div class="background">
+            <div class="background" flex>
                 <ng-template app-router-outlet></ng-template>
                 <video loop autoplay>
-                    <source src="/assets/images/background animation.m4v" type="video/mp4">
+                    <source src="./assets/images/background_animation.mp4" type="video/mp4">
                 </video>
             </div>
         </md-sidenav-container>

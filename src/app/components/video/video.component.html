@@ -1,4 +1,4 @@
-<vg-player #player class="videogular-container">
+<vg-player #player class="videogular-container" (onPlayerReady)="onPlayerReady($event)" >
     <vg-overlay-play></vg-overlay-play>
     <vg-buffering></vg-buffering>
 
@@ -6,7 +6,7 @@
         <vg-scrub-bar-current-time></vg-scrub-bar-current-time>
         <vg-scrub-bar-buffering-time></vg-scrub-bar-buffering-time>
     </vg-scrub-bar>
-    <vg-controls [vgFor]="singleVideo" [vgAutohide]="true" [vgAutohideTime]="3">
+    <vg-controls [vgAutohide]="true" [vgAutohideTime]="3">
         <vg-play-pause></vg-play-pause>
         <!--<vg-playback-button></vg-playback-button>-->
 

@@ -8,7 +8,6 @@
         <div style="height: 100%;" [ngClass]="{'hidden':!loaded}">
                         
             <md-toolbar id="controlers">
-                <span flex></span>
                 <span flex="20">
                     <span *ngFor="let color of colorPalette; let i = index"
                     class="color-box" 
@@ -16,8 +15,8 @@
                     (click)="colorBoxClick($event)">
                     </span>
                 </span>
-                <span class="verticalLine"></span>
-                <span flex>                
+                <span class="vr"></span>
+                <span flex="15">                
                     <md-button-toggle-group #mdgroup="mdButtonToggleGroup">
                         <md-button-toggle id="brush" value="brush" [checked]="!scrollable" (change)="toggleScroll($event)">
                             <md-icon class="tc-light-blue-300">mode_edit</md-icon>
@@ -26,26 +25,25 @@
                             <md-icon class="tc-light-blue-300">pan_tool</md-icon>
                         </md-button-toggle>
                     </md-button-toggle-group>
-                    <button md-icon-button (click)="increaseBrush()">
+                    <!--<button md-icon-button (click)="increaseBrush()">
                         <md-icon class="tc-light-blue-300">add</md-icon>
                     </button>
                     <button md-icon-button (click)="decreaseBrush()">
                         <md-icon class="tc-light-blue-300">remove</md-icon>
-                    </button>
+                    </button>-->
                 </span>
-                <span class="verticalLine"></span>
+                <span class="vr"></span>
                 <span flex="20">                
-                    <button md-icon-button (click)="undo($event)">
+                    <button md-icon-button (click)="undo()">
                         <md-icon class="tc-light-blue-300">undo</md-icon>
                     </button>
-                    <button md-icon-button (click)="redo($event)">
+                    <button md-icon-button (click)="redo()">
                         <md-icon class="tc-light-blue-300">redo</md-icon>
                     </button>
-                    <button md-icon-button (click)="clear($event)">
+                    <button md-icon-button (click)="clear()">
                         <md-icon class="tc-light-blue-300">clear</md-icon>
                     </button>
                 </span>
-                <span flex></span>                
             </md-toolbar>
 
             <!--<span class="color-box erase" style="background-color: rgba(255,255,255,255)" (click)="colorBoxClick()"></span>-->

@@ -20,7 +20,7 @@ export class QuizResultComponent implements OnInit {
     this.callBack.emit("retry");
   }
 
-  doOk(){
+  doOK(){
     this.callBack.emit("ok");
   }
 

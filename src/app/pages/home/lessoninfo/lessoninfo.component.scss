@@ -12,11 +12,11 @@
     }
 
     td-expansion-panel {
-        margin-bottom: 20px;
-        border-radius: 6px;
+        margin-bottom: 15px;
+        border-radius: 4px;
 
         /deep/ .td-expansion-content{
-            padding: 20px 0;
+            padding: 5px 0;
         }
 
         .progressDummy, md-progress-spinner{
@@ -34,37 +34,49 @@
             }
         }
         
-        button{
-            width: 150px;
-            height: 150px;
-            border-radius: 6px;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            margin-left: 20px;
-            border: 1px solid #ccc;
-            box-shadow: none;
+        .button-container{
+            padding-left: 20px;
+            padding-right: 20px;
 
-            //margin: auto 10px;
-
-            md-icon{
-                margin-top: -28px;
-            }
-
-            img{
-                width: 100%;
-                height: auto;
-            }
-
-            span{
-                font-size: 12px;
+            p.score{
                 position: absolute;
-                bottom: 0;
                 left: 0;
+                top: 20px;
                 width: 100%;
-                height: 28px;
-                line-height: 28px;
+            }
+
+            button{
+                width: 20%;
+                height: 20%;
+                border-radius: 6px;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                margin: 7px;
+                border: 1px solid #ccc;
+                box-shadow: none;
+                padding: 10px;
+
+                md-icon{
+                    margin-top: -28px;
+                }
+
+                img{
+                    width: 100%;
+                    height: auto;
+                }
+
+                span{
+                    font-size: 12px;
+                    position: absolute;
+                    bottom: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 28px;
+                    line-height: 28px;
+                }
             }
         }
+        
     }
 
 }

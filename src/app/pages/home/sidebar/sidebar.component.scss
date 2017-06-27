@@ -3,6 +3,7 @@
 
     .md-title{
         text-align: center;
+        text-shadow: none;
     }
 
     #chapters, #units {
@@ -10,20 +11,23 @@
         background-color: transparent;
         box-shadow: none;
     }
+    .mat-list-item {
+        height: 60px;
+    }
+
+    button{
+        height: 50px;
+    }
     #chapters {
         &.unit{
             max-height: 50%;
         }
         .mat-list-item {
-            height: 60px;
-            //margin: 10px 0;
-
             .mat-list-item-content {
                 padding: 0 22px;
             }
             
             button{
-                height: 50px;
                 text-align: left;
                 overflow: hidden;
                 text-overflow: ellipsis;
@@ -45,13 +49,12 @@
         }  
     }
     .unit-buttons{
+        height: 60px;
         button{
             text-align: left;
-            border-left: 7px solid #fff;
-            height: 50px;
             overflow: hidden;
             text-overflow: ellipsis;
+            padding-right: 50px;
         }
-        margin: 15px 0;
     }
 }

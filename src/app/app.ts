@@ -38,15 +38,19 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
   private currentPage:any;
   private history:Array<any>=[];
 
+
+  @ViewChild('sidenav') sidenav: MdSidenav;
+  @ViewChild('sidebar') sidebar: SidebarComponent;
+
   @ViewChild('header') header:HeaderComponent;
-  private headerData:any = {view:false, settings:{}, user:{name:"Kasun Jayawardana"}};
+  public headerData:any = {view:false, settings:{}, user:{name:"Kasun Jayawardana"}};
   sources:Array<Object>;
 
   chapters:any = []; 
   selectedChapterId:any; 
   showUnitButtonsOnSideBar:any = false; 
 
-  private style:any = {
+  style:any = {
     body:{
       height:0
     }
@@ -95,6 +99,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
   headerCallBack(ev){
     if (ev == "home"){
       this.handleViews(["home"]);
+      this.sidebar.openChaptersPanel();
     } else if (ev == "bookmark"){
       let bookmark_data = this.currentPage.getBookMark();
       this.bookmarkService.addBookMark(bookmark_data, bookmark_data.name);
@@ -115,8 +120,6 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     }
   }
   
-  @ViewChild('sidenav') sidenav: MdSidenav;
-  @ViewChild('sidebar') sidebar: SidebarComponent;
   handleViews(data){
     this.history.push({handleViews:data});
     

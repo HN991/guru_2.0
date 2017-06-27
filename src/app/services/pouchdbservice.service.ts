@@ -6,10 +6,11 @@ export class PouchDBService {
   private isInstantiated: boolean;
   private database: any;
   private listener: EventEmitter<any> = new EventEmitter();
+  private userid=1;
 
   public constructor(private zone:NgZone) {
     if(!this.isInstantiated) {
-        this.database = new PouchDB("smartbook");
+        this.database = new PouchDB("smartbook_" + this.userid);
         this.isInstantiated = true;
     }
   }
@@ -53,7 +54,7 @@ export class PouchDBService {
   }
 
   public init(){
-      this.sync("http://localhost:5984/smartbook");
+      this.sync("http://localhost:5984/"+this.database);
       this.getChangeListener().subscribe(data => {
         for(let i = 0; i < data.change.docs.length; i++) {
             this.zone.run(() => {

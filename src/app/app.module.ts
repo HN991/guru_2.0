@@ -9,13 +9,8 @@ import { AppComponent }         from './app';
 
 import 'hammerjs';
 
-import { CovalentLayoutModule } from '@covalent/core';
-import { CovalentCoreModule } from '@covalent/core';
+import { CovalentLayoutModule, CovalentExpansionPanelModule } from '@covalent/core';
 import { CovalentHighlightModule } from '@covalent/highlight';
-import { CovalentMarkdownModule } from '@covalent/markdown';
-import { CovalentDynamicFormsModule } from '@covalent/dynamic-forms';
-import { CovalentHttpModule, IHttpInterceptor } from '@covalent/http';
-import { CovalentExpansionPanelModule } from '@covalent/core';
 
 //Components
 import { HeaderComponent }      from './components/header/header.component';
@@ -42,19 +37,19 @@ import { VgControlsModule }     from 'videogular2/controls';
 import { VgOverlayPlayModule }  from 'videogular2/overlay-play';
 import { VgBufferingModule }    from 'videogular2/buffering';
 
-/*import { RouterModule }         from '@angular/router';
-import { routes }               from './app.routes';*/
+import { RouterModule }         from '@angular/router';
+import { routes }               from './app.routes';
 
 import { PageDirective }        from './pages/pages';
 import { HomeComponent }        from './pages/home/home.component';
 import { ViewComponent }        from './pages/view/view.component';
 import { MCQComponent }         from './pages/quiz/mcq/mcq.component';
+import { SanitizeHtmlPipe }         from './pages/quiz/mcq/pipes/sanitizehtml.pipe';
 
 import { InfoComponent }        from './pages/home/info/info.component';
 import { LessoninfoComponent }  from './pages/home/lessoninfo/lessoninfo.component';
 import { SidebarComponent }     from './pages/home/sidebar/sidebar.component';
 import { TextbookComponent }    from './pages/textbook/textbook.component';
-import { SlideViewComponent }   from './components/slide-view/slide-view.component';
 import { QuizComponent }        from './pages/quiz/quiz.component';
 import { QuizHeaderComponent }  from './pages/quiz/header/header.component';
 import { QuizViewComponent }    from './pages/quiz/view/view.component';
@@ -67,24 +62,22 @@ import { ProfileComponent } from './pages/profile/profile.component';
 @NgModule(
   {
     imports: [
+      RouterModule.forRoot(routes),
       MaterialModule,
       BrowserAnimationsModule,
       NoopAnimationsModule,
-      //RouterModule.forRoot(routes),
-      CovalentCoreModule.forRoot(),
-      CovalentHttpModule.forRoot(),
-      CovalentHighlightModule.forRoot(),
-      CovalentMarkdownModule.forRoot(),
+      
+      CovalentLayoutModule,
+      CovalentHighlightModule,
       CovalentExpansionPanelModule,
-
+      
       BrowserModule,
       FormsModule,
       HttpModule,
       VgCoreModule,
       VgControlsModule,
       VgOverlayPlayModule,
-      VgBufferingModule,
-
+      VgBufferingModule
     ],
     providers: [
       Script, 
@@ -112,13 +105,13 @@ import { ProfileComponent } from './pages/profile/profile.component';
       LessoninfoComponent,
       SidebarComponent,
       TextbookComponent,
-      SlideViewComponent,
       QuizComponent,
       QuizHeaderComponent,
       QuizViewComponent,
       QuizResultComponent,
       BookmarksComponent,
       AddDialogComponent,
+      SanitizeHtmlPipe,
       ProfileComponent,
     ],
     entryComponents: [ 

@@ -12,5 +12,14 @@
       "es2016",
       "dom"
     ]
-  }
+  },
+  "exclude": [
+      "node_modules",
+      "phonegap",
+      "output",
+      "electron",
+      "docs",
+      ".vscode",
+      ".history"
+  ]
 }

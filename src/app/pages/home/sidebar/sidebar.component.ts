@@ -1,5 +1,6 @@
-import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit, Input, Output, ViewChild, EventEmitter } from '@angular/core';
 import { DB } from '../../../services/db.service';
+import { TdExpansionPanelComponent } from '@covalent/core';
 
 @Component({
   selector: 'app-home-sidebar',
@@ -11,9 +12,12 @@ export class SidebarComponent implements OnInit {
   @Input() chapters:any = false;
   @Input() showUnitButtons:any = false;
   @Output() callBack:EventEmitter<Object> = new EventEmitter();
-  private selectedChapter:any = false;
+  public selectedChapter:any = false;
   @Input() selectedUnit:any = false;
 
+  @ViewChild('courses') courses:TdExpansionPanelComponent;
+  @ViewChild('units') units:TdExpansionPanelComponent;
+ 
   constructor(private db:DB) {
   }
 
@@ -33,6 +37,10 @@ export class SidebarComponent implements OnInit {
       this.selectedUnit = false;
     });
     this.callBack.emit({call:"chapter", values:[id]});
+  }
+
+  openChaptersPanel(){
+    this.courses.open();
   }
 }
 

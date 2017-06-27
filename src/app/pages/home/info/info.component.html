@@ -1,8 +1,7 @@
-<div class="home-info">
-  <div id="section1">
+<div class="home-info" layout="column">
+  <div id="section1" flex style="margin-bottom: 10px;">
       <h3 class="md-headline tc-grey-50">{{data.name}}</h3>
-
-      <div layout="row" layout-padding>
+      <div layout="row" >
           <div flex="30">
             <div id="poster" [style.background-image]="'url('+poster+')'"></div>
           </div>
@@ -11,37 +10,39 @@
           </div>
       </div>
   </div>
-  <hr>
-  <div id="section2">
+  <span class="hr"></span>
+  <div id="section2" flex>
         <h3 class="md-headline tc-grey-50">පාඩමේ අනු කොටස්</h3>
-
         <div layout="row">
           <div flex="70">
-            <md-grid-list cols="2" rowHeight="65px" class="unit-buttons" layout-margin>
+            <md-grid-list cols="2" rowHeight="65px" class="unit-buttons" >
               <md-grid-tile *ngFor="let unit of data.units">
                 <button md-raised-button flex="95" (click)="showUnit(unit.id)">
-                  <img src="./assets/icons/{{unit.icon}}" />
+                  <!--<img src="./assets/icons/{{data.icon}}" />-->
+                  <md-icon class="svg md-45 gray" svgIcon="icon"></md-icon>
                   {{unit.name}}
 
-                  <svg class="progressDummy" preserveAspectRatio="xMidYMid meet" viewBox="0 0 100 100">
-                    <path d="M50,10A40,40 0 1,1 49.99301868302746,10.000000609234839" style="stroke-width: 10;"></path>
-                  </svg>
-                  <md-progress-spinner 
-                    [color]="black"
-                    [mode]="determinate"
-                    [value]="50">
-                  </md-progress-spinner>
-                  
+                  <span class="item-progress">
+                    <svg class="progressDummy" preserveAspectRatio="xMidYMid meet" viewBox="0 0 100 100">
+                      <path d="M50,10A40,40 0 1,1 49.99301868302746,10.000000609234839" style="stroke-width: 10;"></path>
+                    </svg>
+                    <md-progress-spinner 
+                      [color]="black"
+                      [mode]="determinate"
+                      [value]="50">
+                    </md-progress-spinner>
+                  </span>
+
                 </button>
               </md-grid-tile>
             </md-grid-list>
           </div>
-          <div flex="30" class="extra-buttons">
+          <div flex="30" class="extra-buttons" layout-margin>
             <button md-raised-button class="bgc-gray-300">
-                  <img src="./assets/icons/main_exam.png" /><br>
+                  <img src="./assets/icons/main_exam.svg" /><br>
               පාඩම් පරීකෂනය</button>
             <button md-raised-button class="bgc-gray-300">
-                  <img src="./assets/icons/helpers.png" /><br>
+                  <img src="./assets/icons/helpers.svg" /><br>
               අතිරේක ඉගෙනුම් ආධාර වෙත පිවිසීමට</button>
           </div>
         </div>

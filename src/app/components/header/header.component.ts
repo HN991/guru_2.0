@@ -44,6 +44,10 @@ export class HeaderComponent {
   menu_settings(){
     this.callBack.emit("menu_settings");
   }
+
+  search(){
+    
+  }
 }
 
 /*

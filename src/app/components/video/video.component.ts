@@ -1,7 +1,7 @@
 import { Component, Input, Output, EventEmitter,
   OnInit, AfterViewInit, OnDestroy, ViewChild, ElementRef } from '@angular/core';
 import { Headers, Http }                from '@angular/http';
-import { VgCoreModule, VgAPI, VgPlayer, VgMedia } from 'videogular2/core';
+import { VgCoreModule, VgAPI, VgPlayer, VgMedia, VgEvents } from 'videogular2/core';
 import { ContentComponentInterface }    from '../contents';
 
 import 'rxjs/Rx';
@@ -13,6 +13,7 @@ import 'rxjs/Rx';
 export class VideoComponent implements ContentComponentInterface, OnDestroy {
   @Input() data: any;
   sources:any = {};
+  api:VgAPI;
   @Output() callBack:EventEmitter<Object> = new EventEmitter();
  
   @ViewChild('player') player:VgPlayer;
@@ -44,5 +45,15 @@ export class VideoComponent implements ContentComponentInterface, OnDestroy {
       "currentTime" :this.player.api.currentTime,
       "volume"      :this.player.api.volume,
     };
+  }
+
+  onPlayerReady(api:VgAPI) {
+    this.api = api;
+
+    this.api.getDefaultMedia().subscriptions.ended.subscribe(
+        () => {
+          this.callBack.emit("end");
+        }
+    );
   }
 }

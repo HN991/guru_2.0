@@ -1,25 +1,36 @@
 <div layout="column" id="side-bar">
     <h3 class="md-title">{{appdata.settings.subname}}</h3>
-    <td-expansion-panel label="පාඩම් මාලාව" [expand]="selectedChapter != false" id="chapters" [ngClass]="{'unit':showUnitButtons}">
+    <td-expansion-panel #courses label="පාඩම් මාලාව" [expand]="selectedUnit == false" 
+                        id="chapters" [ngClass]="{'unit':showUnitButtons}">
         <md-list *ngIf="chapters">
             <md-list-item *ngFor="let chapter of chapters" (click)="chapterClick(chapter.id)">
                 <button md-raised-button
-                [ngClass]="{'mat-raised-button flat' : showUnitButtons == false,
-                    'mat-button flat':showUnitButtons, 'bgc-purple-800 tc-grey-50': chapter.id == selectedChapter.id}" 
+                [ngClass]="{'bgc-purple-800 tc-grey-50': chapter.id == selectedChapter.id}" 
                 flex class="btn-chapter">
                 <img src="./assets/icons/{{chapter.icon}}" /> {{chapter.name}}
                 </button>
             </md-list-item>
         </md-list>
     </td-expansion-panel>
-    <td-expansion-panel label="{{selectedChapter.name}}"  expand="true" *ngIf="showUnitButtons"  id="units">    
+    <td-expansion-panel #units label="{{selectedChapter.name}}"  expand="true" *ngIf="showUnitButtons"  id="units">    
         <md-list>
             <md-list-item *ngFor="let unit of selectedChapter.units" 
                 class="unit-buttons" (click)="unitClick(unit.id)">
                 <button md-raised-button 
                 [ngClass]="{'bgc-purple-800 tc-grey-50': unit.id == selectedUnit.id}" 
-                    flex class="btn-unit" [style.border-left-color]="unit.color">
+                    flex class="btn-unit">
+                    <md-icon class="svg md-45 gray" svgIcon="icon"></md-icon>
                     {{unit.name}}
+                    <span class="item-progress">
+                        <svg class="progressDummy" preserveAspectRatio="xMidYMid meet" viewBox="0 0 100 100">
+                        <path d="M50,10A40,40 0 1,1 49.99301868302746,10.000000609234839" style="stroke-width: 10;"></path>
+                        </svg>
+                        <md-progress-spinner 
+                        [color]="black"
+                        [mode]="determinate"
+                        [value]="50">
+                        </md-progress-spinner>
+                    </span>
                 </button>
             </md-list-item>
         </md-list>

@@ -75,7 +75,7 @@ export class TextbookComponent implements OnInit, AfterViewInit, OnDestroy {
 
     let url = this.pages[this.currentPage].url;
 
-    this.store = "textbook_"+this.data.chapterid+"_"+this.data.unitid+"_"+this.data.lessonid+"_"+this.currentPage;
+    this.store = "textbook_"+this.currentPage;
     
     var _t          = this;
     var canvasSize  = {width:1000, height: 450};    
@@ -110,9 +110,11 @@ export class TextbookComponent implements OnInit, AfterViewInit, OnDestroy {
 
       if (typeof(Storage) !== "undefined") {
           //var ls = localStorage.getItem(this.store);
+          let lines;
           this.lines = [];
           this.userDB.get(this.store).then((result) => {
-            if (result.value) this.lines = JSON.parse(result.value);
+            if (result.value) lines = JSON.parse(result.value);
+            if (lines != "") this.lines = lines;
             this.redrawLines();
           }, error => {
             console.log(error);
@@ -178,7 +180,7 @@ export class TextbookComponent implements OnInit, AfterViewInit, OnDestroy {
     this.lines[this.lines.length-1].points = this.points;
     this.redrawLines();
   }
-  canvasMouseup() {
+  canvasMouseup(e) {
     if (this.scrollable) return;
     this.isDrawing = false;
     this.points = [];

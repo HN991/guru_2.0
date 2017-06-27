@@ -18,7 +18,7 @@ export class HomeComponent implements AfterViewInit, PageComponentInterface {
   @Input() data:any = {};
   @Output() callBack:EventEmitter<Object> = new EventEmitter();
   chapters:any = []; 
-  selectedChapterId:any; 
+  public selectedChapterId:any; 
   showUnitButtonsOnSideBar:any = false; 
   chapterDetails:any =  { objective:"",
                           summary:"", 

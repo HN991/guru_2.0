@@ -50,12 +50,23 @@ export class DB {
     
     getTextbook(chapterId:any){
         return new Promise((resolve, reject) => {
-            this.getChapterById(chapterId).then((data:any)=>{
+            this.getData().then((data:any)=>{
                 resolve(data.textbook);
-            });
+            })
         });
     }
     
+    getTextBookById(chapterId:any, UnitId:any, lessonId:any){
+        return new Promise((resolve, reject) => {
+            this.getLessonById(chapterId,UnitId,lessonId).then((data:any)=>{
+                //data.forEach((element:any) => {
+                    //if (Object(element) == "textbook") 
+                    resolve(Object(data).textbook);
+                //});
+            });
+        });
+    }
+
     getUnitById(chapterId:any, UnitId:any){
         return new Promise((resolve, reject) => {
             this.getAllUinits(chapterId).then((data:any)=>{
@@ -84,15 +95,5 @@ export class DB {
         });
     }
 
-    getTextBookById(chapterId:any, UnitId:any, lessonId:any){
-        return new Promise((resolve, reject) => {
-            this.getLessonById(chapterId,UnitId,lessonId).then((data:any)=>{
-                //data.forEach((element:any) => {
-                    //if (Object(element) == "textbook") 
-                    resolve(Object(data).textbook);
-                //});
-            });
-        });
-    }
 
 }
