@@ -1,19 +1,25 @@
 import { Component, Input, Output, EventEmitter, 
-  ViewChild, AfterViewInit, OnDestroy, OnInit } from '@angular/core';
-import { DB }             from '../../services/db.service';
-import { MdButtonToggleGroup } from '@angular/material';
-import { PouchDBService }       from '../../services/pouchdbservice.service';
+  ViewChild, AfterViewInit, AfterContentChecked, OnDestroy, OnInit, OnChanges } from '@angular/core';
+  
+import { Router, ActivatedRoute, Params } from '@angular/router';
+import { DB }                             from '../services/db.service';
+import { MdButtonToggleGroup }            from '@angular/material';
+import { PouchDBService }                 from '../services/pouchdbservice.service';
+import { IconService }                    from '../services/icon.service';
+import { PageService }                    from '../services/page.service';
 
 @Component({
   selector: 'app-textbook',
   templateUrl: './textbook.component.html',
   styleUrls: ['./textbook.component.scss']
 })
-export class TextbookComponent implements OnInit, AfterViewInit, OnDestroy {
+export class TextbookComponent implements AfterContentChecked, AfterViewInit, OnDestroy {
   @Input() data: any;
   @Output() callBack:EventEmitter<Object> = new EventEmitter;
   @Input() loaded:boolean = false;
   @ViewChild('mdgroup') mdgroup:MdButtonToggleGroup;
+
+  type = "textbook";
 
   pages = [];
   store = "";
@@ -21,8 +27,16 @@ export class TextbookComponent implements OnInit, AfterViewInit, OnDestroy {
   colorPalette:any = [];
   color = '255,200,0';
   GCO = "multiply";
+  opacity = 0.5;
+  
+  slide_view_div: HTMLDivElement;
+  oldWidth;
+  oldHeight;
+
   canvas:HTMLCanvasElement;
   ctx:CanvasRenderingContext2D;
+  canvasImage:HTMLCanvasElement;
+  ctxImage:CanvasRenderingContext2D;
   undos = [];
   lines = [];
   isDrawing = false;
@@ -36,9 +50,70 @@ export class TextbookComponent implements OnInit, AfterViewInit, OnDestroy {
   canGoPrevious = false; 
   canGoNext = false;
 
-  constructor(private db:DB, private userDB:PouchDBService) { }
+  currentTool;
 
-  ngOnInit() {
+  scaleX = 1;
+  scaleY = 1;
+
+  constructor(private db:DB, 
+    private userDB:PouchDBService,
+    private route: ActivatedRoute,
+    private router: Router,
+    private pageService: PageService,
+    private iconService: IconService
+    ) {
+      iconService.addSvgIcon('brush', './assets/icons/higligter.svg');
+
+    this.router.events.subscribe(xpage=>{
+      this.type = this.pageService.getCurrentPage();
+    });
+  }
+
+  loadPage(bookPage, basePage = null){
+    {
+      let i = 0;
+      this.pages.forEach((element) => {
+        i++;
+        if (element.id == bookPage) this.currentPage = i;
+      });
+
+      if (basePage){
+        this.currentPage = basePage - 1;
+      }
+      this.initBookPage();
+    }
+  }
+
+  ngOnInit(){
+
+    this.slide_view_div = <HTMLDivElement>document.getElementsByClassName('slide-view')[0];
+    this.canvas     = <HTMLCanvasElement>document.getElementById('canvas');
+    this.ctx        = <CanvasRenderingContext2D>this.canvas.getContext("2d");
+
+    this.canvasImage     = <HTMLCanvasElement>document.getElementById('canvasImage');
+    this.ctxImage        = <CanvasRenderingContext2D>this.canvasImage.getContext("2d");
+
+    this.route.params.subscribe((value:Params)=>{
+        if (this.type == 'textbook'){
+          this.db.getTextbook().then((pages:any) => {
+            this.pages = pages;
+            this.db.getTextBookById(value.chapter,value.unit,value.lesson)
+            .then((bookPage:any) => {
+              this.loadPage(bookPage, value.page);
+            });
+
+          });
+        } else {
+          this.db.getShortNotes().then((pages:any) => {
+            this.pages = pages;
+            this.db.getShortNoteForLesson(value.chapter,value.unit,value.lesson)
+            .then((bookPage:any) => {
+              this.loadPage(bookPage, value.page);
+            });
+          });
+        }
+      });
+
     //creating color palette
     this.colorPalette = [
       "255,000,000",
@@ -51,22 +126,13 @@ export class TextbookComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   ngAfterViewInit() {
-    this.db.getTextbook(this.data.chapterid).then((pages:any) => {
-      this.pages = pages;
-    
-      this.data.path = "assets/data/"+this.data.chapterid+"_"+this.data.unitid+"_"+this.data.lessonid+"/";
-      this.db.getTextBookById(this.data.chapterid,this.data.unitid,this.data.lessonid).then(bookPage => {
-        this.data.bookPage = bookPage;  
+  }
 
-        let i = 0;
-        this.pages.forEach((element) => {
-          i++;
-          if (element.id == this.data.bookPage) this.currentPage = i;
-        });
-        this.initBookPage();
-      });
-
-    });
+  ngAfterContentChecked(){
+    //console.log('textbook changes');
+    if (this.slide_view_div.clientWidth != this.oldWidth || this.slide_view_div.clientHeight != this.oldHeight){
+      //this.initBookPage();
+    }
   }
 
   initBookPage(){
@@ -75,22 +141,21 @@ export class TextbookComponent implements OnInit, AfterViewInit, OnDestroy {
 
     let url = this.pages[this.currentPage].url;
 
-    this.store = "textbook_"+this.currentPage;
+    this.store = this.type+"_"+this.currentPage;
     
     var _t          = this;
     var canvasSize  = {width:1000, height: 450};    
-    var slide_view_div: HTMLDivElement = <HTMLDivElement>document.getElementsByClassName('slide-view')[0];
 
-    this.canvas     = <HTMLCanvasElement>document.getElementById('canvas');
-    this.ctx        = <CanvasRenderingContext2D>this.canvas.getContext("2d");
+    this.oldWidth  = this.slide_view_div.clientWidth;
+    this.oldHeight = this.slide_view_div.clientHeight;
 
     this.img        = new Image();
     this.img.onload = () => {
       //_t.canvas.width  = _t.img.width;
       //_t.canvas.height = _t.img.height;
 
-      let cw = slide_view_div.clientWidth;
-      let ch = slide_view_div.clientHeight;
+      let cw = this.slide_view_div.clientWidth;
+      let ch = this.slide_view_div.clientHeight;
 
       let wrh = this.img.width / this.img.height;
       let newWidth = cw;
@@ -102,9 +167,11 @@ export class TextbookComponent implements OnInit, AfterViewInit, OnDestroy {
       let _x = (cw-newWidth)/2;
       //let _y = (ch-newHeight)/2;
 
-
       this.canvas.width = newWidth;
       this.canvas.height = newHeight;
+
+      this.canvasImage.width = newWidth;
+      this.canvasImage.height = newHeight;
 
       this.canvas_rect = {x:_x, y:0, width:newWidth, height:newHeight};
 
@@ -114,6 +181,9 @@ export class TextbookComponent implements OnInit, AfterViewInit, OnDestroy {
           this.lines = [];
           this.userDB.get(this.store).then((result) => {
             if (result.value) lines = JSON.parse(result.value);
+            if (result.width && result.height)
+              this.scaleX = Math.min(this.canvas.width,result.width)/Math.max(this.canvas.width,result.width);
+              this.scaleY = Math.min(this.canvas.height,result.height)/Math.max(this.canvas.height,result.height);
             if (lines != "") this.lines = lines;
             this.redrawLines();
           }, error => {
@@ -133,6 +203,7 @@ export class TextbookComponent implements OnInit, AfterViewInit, OnDestroy {
       this.initBookPage();
     }
   }
+
   PreviousPage(){
     if(this.currentPage>0){
       this.currentPage--;
@@ -148,11 +219,33 @@ export class TextbookComponent implements OnInit, AfterViewInit, OnDestroy {
 
 
 
+  activate_pencil(e){
+    this.currentTool = 'pencil';
+    this.currentLineWidth = 2;
+    this.opacity = 0.5;
+    this.scrollable = false;
+    this.GCO = "multiply"
+  }
 
+  activate_erasor(e){
+    this.currentTool = 'erasor';
+    this.currentLineWidth = 20;
+    this.opacity = 1;
+    this.scrollable = false;    
+    this.GCO = "destination-out"
+  }
 
+  activate_brush(e){
+    this.currentTool = 'brush';
+    this.currentLineWidth = 20;
+    this.opacity = 0.5;        
+    this.scrollable = false;
+    this.GCO = "multiply"    
+  }
 
-  toggleScroll(e){
-    this.scrollable = (this.mdgroup.selected.id == "hand");
+  activate_hand(e){
+    this.currentTool = 'hand';
+    this.scrollable = true;
   }
 
   increaseBrush(){
@@ -163,20 +256,24 @@ export class TextbookComponent implements OnInit, AfterViewInit, OnDestroy {
     if (this.currentLineWidth > 20) this.currentLineWidth -= 5;    
   }
 
-
   canvasMousedown(e) {
     if (this.scrollable) return;
     this.isDrawing = true;
     this.undos = [];
     var mousePos = this.getMousePos(this.canvas, e);
-    this.points.push({ x: mousePos.x, y: mousePos.y });
-    this.lines[this.lines.length] = {points:this.points, lineWidth:this.currentLineWidth, color:this.color, gco:this.GCO}
+    this.points.push({ x: mousePos.x, y: mousePos.y});
+    this.lines[this.lines.length] = {
+        points:this.points, 
+        lineWidth:this.currentLineWidth, 
+        color:this.color, 
+        gco:this.GCO,
+        opacity:this.opacity}
   }
   canvasMousemove(e) {
     if (this.scrollable) return;
     if (!this.isDrawing) return;
     var mousePos = this.getMousePos(this.canvas, e);
-    this.points.push({ x: mousePos.x, y: mousePos.y });
+    this.points.push({ x: mousePos.x, y: mousePos.y});
     this.lines[this.lines.length-1].points = this.points;
     this.redrawLines();
   }
@@ -189,8 +286,8 @@ export class TextbookComponent implements OnInit, AfterViewInit, OnDestroy {
   getMousePos(canvas, evt) {
     let rect = canvas.getBoundingClientRect();
     return {
-      x: evt.clientX - rect.left,
-      y: evt.clientY - rect.top
+      x: (evt.clientX - rect.left),
+      y: (evt.clientY - rect.top)
     };
   }
 
@@ -242,20 +339,22 @@ export class TextbookComponent implements OnInit, AfterViewInit, OnDestroy {
           this.drawLine(this.lines[i].points,
                         this.lines[i].lineWidth,
                         this.lines[i].color, 
-                        this.lines[i].gco || "multiply");
+                        this.lines[i].opacity || .5,
+                        this.lines[i].gco || "multiply"
+                        );
       }
   }
 
-  drawLine(points, lineWidth=20, color = '255,200,0', globalCompositeOperation){
+  drawLine(points, lineWidth=20, color = '255,200,0', opacity = 0.5, globalCompositeOperation){
     this.ctx.beginPath();
     this.ctx.lineWidth = lineWidth;
-    this.ctx.strokeStyle = this.ctx.fillStyle = "rgba("+color+",0.7)";
+    this.ctx.strokeStyle = this.ctx.fillStyle = "rgba("+color+"," + opacity + ")";
     this.ctx.lineJoin = this.ctx.lineCap = "round";
     this.ctx.globalCompositeOperation = globalCompositeOperation;
     
-    this.ctx.moveTo(points[0].x, points[0].y);
+    this.ctx.moveTo(points[0].x * this.scaleX, points[0].y * this.scaleY);
     for (var i = 1; i < points.length; i++) {
-        this.ctx.lineTo(points[i].x, points[i].y);
+        this.ctx.lineTo(points[i].x * this.scaleX, points[i].y * this.scaleY);
     }
     this.ctx.stroke();
   }
@@ -267,24 +366,24 @@ export class TextbookComponent implements OnInit, AfterViewInit, OnDestroy {
   }
   clear_canvas(){
     this.ctx.clearRect(0, 0, this.ctx.canvas.width, this.ctx.canvas.height);
-    this.ctx.drawImage(this.img, 
+    this.ctxImage.drawImage(this.img, 
       this.canvas_rect.x, this.canvas_rect.y, this.canvas_rect.width, this.canvas_rect.height);
   }
 
   colorBoxClick(event){
-    let _this = event.target || event.srcElement || event.currentTarget;
+    let _t = event.target || event.srcElement || event.currentTarget;
     
     let cbxs:Array<any> = Array.from(document.getElementsByClassName("color-box"));
     cbxs.forEach((e)=>{
       e.classList.remove("active");
     })
 
-    _this.classList.add("active");
-    let c = _this.style.backgroundColor;
+    _t.classList.add("active");
+    let c = _t.style.backgroundColor;
     c = c.replace("rgb(","");
     this.color = c.replace(")","");
    
-    _this.classList.contains("erase") ? this.GCO = "xor" : this.GCO = "multiply";
+    //_t.classList.contains("erase") ? this.GCO = "xor" : this.GCO = "multiply";
   }
 
   redo(){
@@ -301,8 +400,7 @@ export class TextbookComponent implements OnInit, AfterViewInit, OnDestroy {
 
   save(clear = false){
     if (typeof(Storage) !== "undefined") {
-      //localStorage.setItem(this.store, JSON.stringify(clear ? '' : this.lines));
-      this.userDB.put(this.store, {"value":JSON.stringify(clear ? '' : this.lines)});
+      this.userDB.put(this.store, {height: this.canvas.height, width:this.canvas.width, value:JSON.stringify(clear ? '' : this.lines)});
     }
   }
 

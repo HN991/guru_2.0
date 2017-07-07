@@ -1,10 +1,21 @@
 import { Routes } from '@angular/router';
 
-import { HomeComponent }        from './pages/home/home.component';
-import { ViewComponent }        from './pages/view/view.component';
+//import { HomeComponent }        from './pages/home/home.component';
+//import { ViewComponent }        from './pages/view/view.component';
+import { IntroComponent }                from './intro/intro.component';
+//import { LessoninfoComponent }    from './pages/home/lessoninfo/lessoninfo.component';
+//import { ProfileComponent }    from './pages/profile/profile.component';
 
 export const routes: Routes = [
-  { path: '', component: HomeComponent },
-  { path: 'view/:chapter:unit:id', component: ViewComponent },
-  { path: 'view/:chapter:unit:id', component: ViewComponent }
+  { path: '', redirectTo:'home', pathMatch: 'full' },
+  { path: 'home', loadChildren: './homepage/homepage.module#HomepageModule' },
+  { path: 'lesson', loadChildren: './lesson/lesson.module#LessonModule' },
+  { path: 'textbook', loadChildren: './textbook/textbook.module#TextbookModule' },
+  { path: 'shortnote', loadChildren: './textbook/textbook.module#TextbookModule' },
+
+  /*{ path: 'chapter/:id', loadChildren: './homepage/homepage.module#HomepageModule#InfoComponent' },
+  { path: 'unit/:chapter/:id', loadChildren: './homepage/homepage.module#HomepageModule' },
+  { path: 'lesson/:chapter/:unit/:id', loadChildren: './homepage/homepage.module#HomepageModule' },
+*/
+  { path: 'profile', loadChildren: './profile/profile.module#ProfileModule' }
 ];

@@ -1,13 +1,15 @@
 import { Component, Input, Output, EventEmitter, 
          ComponentFactoryResolver, AfterViewInit, 
          ViewChild, OnChanges }         from '@angular/core';
+import { Router, ActivatedRoute, Params } from '@angular/router';
+         
 import { Headers, Http }                from '@angular/http';
-import { DB }                           from '../../services/db.service';
+import { DB }                           from '../services/db.service';
 import { ContentComponentInterface, ContentDirective, 
-         ContentItem }                  from '../../components/contents';
-import { html5Component }               from '../../components/html5/html5.component';
-import { ImageComponent }               from '../../components/image/image.component';
-import { VideoComponent }               from '../../components/video/video.component';
+         ContentItem }                  from './contents';
+import { html5Component }               from './html5/html5.component';
+import { ImageComponent }               from './image/image.component';
+import { VideoComponent }               from './video/video.component';
 
 
 @Component({
@@ -26,7 +28,22 @@ export class ViewComponent implements AfterViewInit {
   canGoPrevious:boolean = false;
   canGoNext:boolean = false;;
 
-  constructor(private http:Http, private db:DB, private _componentFactoryResolver: ComponentFactoryResolver,){}
+  constructor(private http:Http,
+    private db:DB, 
+    private _componentFactoryResolver: ComponentFactoryResolver,
+    private route: ActivatedRoute,
+    private router: Router){}
+
+  ngOnInit() {
+    this.route.params.subscribe((value:Params)=>{
+        this.data.currentSlide = 0;
+        this.data.path = "assets/data/"+value.chapter+"/"+value.unit+"/"+value.id+"/";
+        this.db.getLessonById(value.chapter, value.unit, value.id).then(data => {
+          this.data.lesson = data
+          this.startSlides();
+        });
+    });
+  }
 
   ngOnChanges() {
     //this.hcs.updateSettings("showBack", true);
@@ -35,12 +52,12 @@ export class ViewComponent implements AfterViewInit {
   ngAfterViewInit() {
     //this.http.get("assets/"+this.data.path+"/descriptor.json").toPromise().then(response => {
       //this.data = response.json();
-      this.data.currentSlide = 0;
+      /*this.data.currentSlide = 0;
       this.data.path = "assets/data/"+this.data.chapterid+"/"+this.data.unitid+"/"+this.data.lessonid+"/";
       this.db.getLessonById(this.data.chapterid,this.data.unitid,this.data.lessonid).then(lesson => {
         this.data.lesson = lesson;
         this.startSlides();
-      });
+      });*/
     //});
   }
 

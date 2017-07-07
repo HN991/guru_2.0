@@ -48,14 +48,14 @@ export class DB {
         });
     }
     
-    getTextbook(chapterId:any){
+    getTextbook(){
         return new Promise((resolve, reject) => {
             this.getData().then((data:any)=>{
                 resolve(data.textbook);
             })
         });
     }
-    
+
     getTextBookById(chapterId:any, UnitId:any, lessonId:any){
         return new Promise((resolve, reject) => {
             this.getLessonById(chapterId,UnitId,lessonId).then((data:any)=>{
@@ -63,6 +63,23 @@ export class DB {
                     //if (Object(element) == "textbook") 
                     resolve(Object(data).textbook);
                 //});
+            });
+        });
+    }
+
+
+    getShortNotes(){
+        return new Promise((resolve, reject) => {
+            this.getData().then((data:any)=>{
+                resolve(data.shortnote);
+            })
+        });
+    }
+    
+    getShortNoteForLesson(chapterId:any, UnitId:any, lessonId:any){
+        return new Promise((resolve, reject) => {
+            this.getLessonById(chapterId,UnitId,lessonId).then((data:any)=>{
+                resolve(Object(data).shortnote);
             });
         });
     }

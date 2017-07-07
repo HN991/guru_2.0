@@ -19,7 +19,7 @@
 							"color": "#62ff00",
 							"name": "ජීවී පටක - හැදින්වීම",
 							"exam": [],
-							"shortnote": [],
+							"shortnote": 1,
 							"textbook": 5,
 							"activity": [],
 							"content": [
@@ -82,7 +82,7 @@
 							"color": "#62ff00",
 							"name": "ශාක පටක වර්ගීකරණය",
 							"exam": [],
-							"shortnote": [],
+							"shortnote": 2,
 							"textbook": 5,
 							"activity": [],
 							"content": [
@@ -140,7 +140,7 @@
 									}
 								}
 							],
-							"shortnote": [],
+							"shortnote": 3,
 							"textbook": 5,
 							"activity": [],
 							"content": [
@@ -200,7 +200,7 @@
 							"color": "#62ff00",
 							"name": "ස්ථිර පටක",
 							"exam": [],
-							"shortnote": [],
+							"shortnote": 4,
 							"textbook": 5,
 							"activity": [],
 							"content": [
@@ -629,7 +629,7 @@
 							"color": "#ff0000",
 							"name": "අපිච්ඡද පටකය",
 							"exam": [],
-							"shortnote": [],
+							"shortnote": 5,
 							"textbook": 5,
 							"activity": [],
 							"content": []
@@ -639,7 +639,7 @@
 							"color": "#ff0000",
 							"name": "සම්බන්ධක පටක",
 							"exam": [],
-							"shortnote": [],
+							"shortnote": 6,
 							"textbook": 5,
 							"activity": [],
 							"content": []
@@ -649,7 +649,7 @@
 							"color": "#ff0000",
 							"name": "පේශි පටකය",
 							"exam": [],
-							"shortnote": [],
+							"shortnote": 7,
 							"textbook": 5,
 							"activity": [],
 							"content": []
@@ -659,7 +659,7 @@
 							"color": "#ff0000",
 							"name": "ස්නායු පටකය",
 							"exam": [],
-							"shortnote": [],
+							"shortnote": 8,
 							"textbook": 5,
 							"activity": [],
 							"content": []
@@ -850,6 +850,48 @@
 		}
 	],
 	"textbook": [
+		{
+			"id": "1",
+			"url": "textbook/1 chap-01.jpg"
+		},
+		{
+			"id": "2",
+			"url": "textbook/1 chap-02.jpg"
+		},
+		{
+			"id": "3",
+			"url": "textbook/1 chap-03.jpg"
+		},
+		{
+			"id": "4",
+			"url": "textbook/1 chap-04.jpg"
+		},
+		{
+			"id": "5",
+			"url": "textbook/1 chap-05.jpg"
+		},
+		{
+			"id": "6",
+			"url": "textbook/1 chap-06.jpg"
+		},
+		{
+			"id": "7",
+			"url": "textbook/1 chap-07.jpg"
+		},
+		{
+			"id": "8",
+			"url": "textbook/1 chap-08.jpg"
+		},
+		{
+			"id": "9",
+			"url": "textbook/1 chap-09.jpg"
+		},
+		{
+			"id": "10",
+			"url": "textbook/1 chap-10.jpg"
+		}
+	],
+	"shortnote": [
 		{
 			"id": "1",
 			"url": "textbook/1 chap-01.jpg"

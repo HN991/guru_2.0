@@ -8,11 +8,15 @@
                     (callBack)="handleSideBarCallbackEvent($event)"></app-home-sidebar>
             </md-sidenav>
             <div class="background" flex>
-                <ng-template app-router-outlet></ng-template>
+                <!--<ng-template app-router-outlet></ng-template>-->
+                <router-outlet></router-outlet>
                 <video loop autoplay>
                     <source src="./assets/images/background_animation.mp4" type="video/mp4">
                 </video>
             </div>
+            <md-sidenav #sidenavRight mode="over" align="end" opened="false" flex="25" class="right-side-nav">
+                <app-bookmarks></app-bookmarks>
+            </md-sidenav>
         </md-sidenav-container>
     </div>
     <!--<td-layout-footer id="foot"> Headstart (pvt) ltd. </td-layout-footer>-->

@@ -3,37 +3,60 @@ import { PouchDBService }       from '../../../services/pouchdbservice.service';
 import { MdDialog, MdDialogRef } from '@angular/material';
 import { AddDialogComponent } from './add-dialog/add-dialog.component';
 
+export class Bookmark {
+  name:string;
+  link:string;
+  constructor(_name:string, _link:string){
+    this.name = _name;
+    this.link = _link;
+  };
+}
+
+
 @Injectable()
 export class BookmarkService {
-  bookmarks = {data:[]};
+  bookmarks:Bookmark[];
 
-  constructor(private userDB:PouchDBService, public dialog: MdDialog) { }
+  constructor(private userDB:PouchDBService, public dialog: MdDialog) {
+    this.getAllBookmarks();
+  }
 
-  private getAllBookMarks(){
+  public getAllBookmarks(){
     return new Promise((resolve, reject) => {
-      this.userDB.get("bookmarks").then((result) => {
-        resolve(result);
-        this.bookmarks = result;
-      }, error => {
-        console.error(error);
-        resolve({data:[]});
-      });
+      if (this.bookmarks){
+        resolve(this.bookmarks);
+      } else {
+        this.userDB.get("bookmarks").then((result) => {
+          this.bookmarks = result.data;
+          resolve(this.bookmarks);
+        }, error => {
+          console.error(error);
+          resolve([]);
+        });
+      }
     });
   }
 
-  private appendBookMark(name:string, link:any){
-    this.getAllBookMarks().then( (data:any) => {
-      data.data.push({"name":name, "link":link});
-      this.userDB.put("bookmarks", data);
-    })
+  private append(name:string, link:any){
+    this.bookmarks.push(new Bookmark(name, link));
+    this.userDB.put("bookmarks", {data:this.bookmarks});
   }
 
-  public addBookMark(data:any, defaultName = ""){
+  public add(data:any, defaultName = ""){
     let dialogRef = this.dialog.open(AddDialogComponent);
     dialogRef.componentInstance.defaultValue = defaultName;
     dialogRef.afterClosed().subscribe(name => {
-      this.appendBookMark(name, data);
+      this.append(name, data);
     });
+  }
+
+  public remove(index){
+    this.bookmarks.splice(index,1);
+    this.userDB.put("bookmarks", {data:this.bookmarks});
+  }
+
+  public clear(){
+    this.userDB.put("bookmarks", {data:[]});
   }
 
 }

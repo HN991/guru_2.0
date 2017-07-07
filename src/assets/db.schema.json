@@ -156,7 +156,7 @@
                                             "shortnote": {
                                                 "id": "/properties/chapters/items/properties/units/items/properties/lessons/items/properties/shortnote",
                                                 "items": {},
-                                                "type": "array"
+                                                "type": "integer"
                                             },
                                             "textbook": {
                                                 "id": "/properties/chapters/items/properties/units/items/properties/lessons/items/properties/textbook",

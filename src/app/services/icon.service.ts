@@ -1,0 +1,19 @@
+import { Injectable }             from '@angular/core';
+import { MdIconRegistry }         from '@angular/material';
+import { DomSanitizer }           from '@angular/platform-browser';
+
+@Injectable()
+export class IconService {
+
+  constructor(
+    private iconRegistry: MdIconRegistry, private sanitizer: DomSanitizer,
+  ) { }
+
+  buildUnitIcon(icon){
+    this.iconRegistry.addSvgIcon('uniticon', this.sanitizer.bypassSecurityTrustResourceUrl("./assets/icons/"+icon))
+  }
+
+  addSvgIcon(name:string, icon_path:string){
+    this.iconRegistry.addSvgIcon(name, this.sanitizer.bypassSecurityTrustResourceUrl(icon_path))
+  }
+}

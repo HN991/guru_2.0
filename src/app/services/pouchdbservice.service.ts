@@ -4,13 +4,15 @@ import * as PouchDB from 'pouchdb';
 @Injectable()
 export class PouchDBService {
   private isInstantiated: boolean;
+  private databaseName: any;
   private database: any;
   private listener: EventEmitter<any> = new EventEmitter();
   private userid=1;
 
   public constructor(private zone:NgZone) {
     if(!this.isInstantiated) {
-        this.database = new PouchDB("smartbook_" + this.userid);
+        this.databaseName = "smartbook_" + this.userid;
+        this.database = new PouchDB(this.databaseName);
         this.isInstantiated = true;
     }
   }
@@ -54,7 +56,7 @@ export class PouchDBService {
   }
 
   public init(){
-      this.sync("http://localhost:5984/"+this.database);
+      this.sync("http://localhost:5984/"+this.databaseName);
       this.getChangeListener().subscribe(data => {
         for(let i = 0; i < data.change.docs.length; i++) {
             this.zone.run(() => {

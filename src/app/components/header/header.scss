@@ -31,6 +31,11 @@
             text-align: left;
             padding-left: 40px;
         }
+
+        .other_buttons,
+        .other_buttons /deep/ span{
+            color: #424242;
+        }
     }
 
     hr{

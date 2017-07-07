@@ -1,7 +1,8 @@
 #body{
-    padding-top: 146px;    
+    padding-top: 146px;   
+    height: 100%; 
 }
-md-sidenav-container{
+md-sidenav-container, router-outlet{
     height: 100%;
     md-sidenav{
         background-color: #ebeff2;
@@ -16,6 +17,7 @@ md-sidenav-container{
 
 /deep/ .mat-sidenav-content{
     background-color: #64b5f6;
+    overflow: hidden;
 }
 .background{
     height: 100%;

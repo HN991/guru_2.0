@@ -1,8 +1,8 @@
 <div layout="column" id="side-bar">
     <h3 class="md-title">{{appdata.settings.subname}}</h3>
-    <td-expansion-panel #courses label="පාඩම් මාලාව" [expand]="selectedUnit == false" 
+    <td-expansion-panel #courses label="පාඩම් මාලාව" [expand]="this.current_page != 'unit'" 
                         id="chapters" [ngClass]="{'unit':showUnitButtons}">
-        <md-list *ngIf="chapters">
+        <md-list>
             <md-list-item *ngFor="let chapter of chapters" (click)="chapterClick(chapter.id)">
                 <button md-raised-button
                 [ngClass]="{'bgc-purple-800 tc-grey-50': chapter.id == selectedChapter.id}" 
@@ -12,14 +12,15 @@
             </md-list-item>
         </md-list>
     </td-expansion-panel>
-    <td-expansion-panel #units label="{{selectedChapter.name}}"  expand="true" *ngIf="showUnitButtons"  id="units">    
+    <td-expansion-panel #units label="{{selectedChapter.name}}" expand="true" 
+            *ngIf="this.current_page == 'unit' || this.current_page == 'lesson' "  id="units">    
         <md-list>
             <md-list-item *ngFor="let unit of selectedChapter.units" 
                 class="unit-buttons" (click)="unitClick(unit.id)">
                 <button md-raised-button 
                 [ngClass]="{'bgc-purple-800 tc-grey-50': unit.id == selectedUnit.id}" 
                     flex class="btn-unit">
-                    <md-icon class="svg md-45 gray" svgIcon="icon"></md-icon>
+                    <md-icon class="svg md-45 gray" svgIcon="uniticon"></md-icon>
                     {{unit.name}}
                     <span class="item-progress">
                         <svg class="progressDummy" preserveAspectRatio="xMidYMid meet" viewBox="0 0 100 100">

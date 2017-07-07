@@ -4,7 +4,7 @@
     <div flex *ngFor="let lesson of data.lessons; let i = index">
         <td-expansion-panel [expand]="i == 0" (expanded)="expandedEvent()">
           <ng-template td-expansion-panel-label>
-            <md-icon class="svg md-45 gray" svgIcon="icon"></md-icon>
+            <md-icon class="svg md-45 gray" svgIcon="uniticon"></md-icon>
             <!--<img src="./assets/icons/{{data.icon}}" />  -->
             <span>{{lesson.name}}</span>
 
@@ -32,7 +32,7 @@
                 <img src="./assets/icons/lesson-section.gif" />
               </button>
               <!--Short note-->
-              <button md-raised-button class="text-upper">
+              <button md-raised-button class="text-upper" (click)="startShortNote(lesson.id)">
                 <img src="./assets/icons/shortnotes.gif" />
               </button>
               <!--Text book-->

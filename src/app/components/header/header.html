@@ -35,24 +35,33 @@
   </div>
 
   <md-toolbar-row class="toolbar2">
-      <button *ngIf="data.view != 'home'" md-icon-button (click)="showMenu()">
+    <span flex="25">
+      <button md-icon-button (click)="showMenu()">
         <md-icon class="tc-light-blue-500">menu</md-icon></button>
       
-      <!--<button md-icon-button *ngIf="data.view != 'home'" id="btnBack" (click)="back()"><md-icon class="tc-light-blue-500">chevron_left</md-icon></button>
--->
+      <button md-icon-button *ngIf="current_page != 'home'" id="btnBack" (click)="back()"><md-icon class="tc-light-blue-500">chevron_left</md-icon></button>
+
       <!--<button md-icon-button *ngIf="data.view == 'home'" (click)="showAllBookmark()">
         <md-icon class="tc-light-blue-500">collections_bookmark</md-icon></button>
       <span class="verticalLine"></span>-->
 
-      <div *ngIf="data.view == 'view'" id="extra-buttons">
+      <div *ngIf="current_page == 'lesson'" id="extra-buttons">
         <button md-icon-button (click)="bookmark()"><md-icon class="tc-light-blue-500">bookmark</md-icon></button>
         <!--<button md-icon-button (click)="home()"><md-icon class="tc-light-blue-500">local_offer</md-icon></button>
         <button md-icon-button (click)="home()"><md-icon class="tc-light-blue-500">subject</md-icon></button>
         <button md-icon-button (click)="home()"><md-icon class="tc-light-blue-500">book</md-icon></button>
         <button md-icon-button (click)="home()"><md-icon class="tc-light-blue-500">insert_drive_file</md-icon></button>-->
       </div>
+    </span>
+      
     <span flex>
-      <p class="lessonline" *ngIf="data.view == 'view' && data.modulename != undefined">{{data.modulename}}</p>
+      <p class="lessonline" *ngIf="current_page == 'home' && data.modulename != undefined">{{data.modulename}}</p>
+    </span>
+
+    <span class="other_buttons">
+      <button md-button (click)="showTags()"><md-icon class="tc-light-blue-500">local_offer</md-icon> Tags</button>
+      <button md-button (click)="showBookmarks()"><md-icon class="tc-light-blue-500">folder_special</md-icon> Bookmarks</button>
+      <button md-button (click)="showNotesBookmarks()"><md-icon class="tc-light-blue-500">folder_special</md-icon> Note book</button>
     </span>
     
   </md-toolbar-row>
