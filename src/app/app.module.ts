@@ -20,7 +20,6 @@ import { Script }               from './services/script.service';
 import { PageService }               from './services/page.service';
 import { DB }                   from './services/db.service';
 import { PouchDBService }       from './services/pouchdbservice.service';
-import { MCQService }           from './pages/quiz/mcq/services/mcq.service';
 import { BookmarkService }      from './components/bookmarks/service/bookmark.service';
 import { IconService }           from './services/icon.service';
 
@@ -41,9 +40,7 @@ import { VgBufferingModule }    from 'videogular2/buffering';*/
 import { RouterModule }         from '@angular/router';
 import { routes }               from './app.routes';
 
-import { PageDirective }        from './pages/pages';
-import { MCQComponent }         from './pages/quiz/mcq/mcq.component';
-import { SanitizeHtmlPipe }     from './pages/quiz/mcq/pipes/sanitizehtml.pipe';
+//import { PageDirective }        from './pages/pages';
 
 /*
 //Homepage info component
@@ -58,13 +55,9 @@ import { ViewComponent }        from './pages/view/view.component';
 import { SidebarComponent }     from './components/sidebar/sidebar.component';
 
 //import { TextbookComponent }    from './pages/textbook/textbook.component';
-import { QuizComponent }        from './pages/quiz/quiz.component';
-import { QuizHeaderComponent }  from './pages/quiz/header/header.component';
-import { QuizViewComponent }    from './pages/quiz/view/view.component';
-import { QuizResultComponent }  from './pages/quiz/result/result.component';
 import { BookmarksComponent }   from './components/bookmarks/bookmarks.component';
 import { AddDialogComponent }   from './components/bookmarks/service/add-dialog/add-dialog.component';
-import { IntroComponent } from './intro/intro.component';
+import { IntroComponent }       from './intro/intro.component';
 //import { ProfileComponent }   from './pages/profile/profile.component';
 //import { IntroComponent }     from './components/intro/intro.component';
 
@@ -94,18 +87,15 @@ import { IntroComponent } from './intro/intro.component';
       PageService, 
       DB, 
       PouchDBService, 
-      MCQService,
       BookmarkService,
       IconService
     ],
     declarations: [
       AppComponent,
 
-      PageDirective,
       //InfoContentDirective,
       //HomeComponent,
       //ViewComponent,
-      MCQComponent,
 
       /*
       ContentDirective,
@@ -118,19 +108,13 @@ import { IntroComponent } from './intro/intro.component';
       //LessoninfoComponent,
       SidebarComponent,
       //TextbookComponent,
-      QuizComponent,
-      QuizHeaderComponent,
-      QuizViewComponent,
-      QuizResultComponent,
       BookmarksComponent,
       AddDialogComponent,
-      SanitizeHtmlPipe,
       IntroComponent,
     ],
     entryComponents: [ 
       //HomeComponent,
       //ViewComponent,
-      QuizComponent,
       //InfoComponent,
       //LessoninfoComponent,
        

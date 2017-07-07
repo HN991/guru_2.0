@@ -1,6 +1,7 @@
-import { Component, OnInit, Input, Output, EventEmitter, ViewChild} from '@angular/core';
-import { DomSanitizer } from '@angular/platform-browser';
-import { DB }                             from '../../services/db.service';
+import { Component, OnInit, Input, Output, EventEmitter, ViewChild } from '@angular/core';
+import { Router, ActivatedRoute, Params } from '@angular/router';
+import { DomSanitizer }                   from '@angular/platform-browser';
+import { DB }                             from '../services/db.service';
 
 import { QuizHeaderComponent }            from './header/header.component';
 import { QuizViewComponent }              from './view/view.component';
@@ -24,7 +25,7 @@ export class QuizComponent implements OnInit {
   question_bank = [];
   question_bank_length_array = [];
 
-  current_id = 1;//integer
+  current_id = 1;
   question;
   canGoPrevious = false; 
   canGoNext = false;
@@ -37,11 +38,19 @@ export class QuizComponent implements OnInit {
   @ViewChild('view') view:QuizViewComponent;
   @ViewChild('results') resultsPage:QuizResultComponent;
 
-  constructor(private sanitizer: DomSanitizer, private mcqService:MCQService, private db:DB) { }
+  constructor(private sanitizer: DomSanitizer, private mcqService:MCQService, private db:DB,
+    private route: ActivatedRoute,
+    private router: Router) { }
 
   ngOnInit() {
-    this.data.path = "assets/data/"+this.data.chapterid+"/"+this.data.unitid+"/"+this.data.lessonid+"/";
-    this.startQuiz();
+    this.route.params.subscribe((value:Params)=>{
+      this.data.chapterid = value.chapter;
+      this.data.unitid = value.unit;
+      this.data.lessonid = value.id;
+      this.data.path = "assets/data/"+value.chapter+"/"+value.unit+"/"+value.id+"/";
+      this.startQuiz();
+    });
+
   }
  
   startQuiz(){
@@ -195,5 +204,5 @@ export class QuizComponent implements OnInit {
     } else {
 
     }
-  } 
+  }
 }

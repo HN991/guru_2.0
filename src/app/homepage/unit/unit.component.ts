@@ -30,12 +30,12 @@ export class LessoninfoComponent implements OnInit, InfoContentComponentInterfac
 
   startLesson(id:any){
     this.router.navigate(['/lesson', this.data.chapterid, this.data.id, id ]);
-
     //this.callBack.emit(["lesson",this.data.chapterid, this.data.id, id]);
   }
 
   startExam(id:any){
-    this.callBack.emit(["exam",this.data.chapterid, this.data.id, id]);
+    //this.callBack.emit(["exam",this.data.chapterid, this.data.id, id]);
+    this.router.navigate(['/quiz', this.data.chapterid, this.data.id, id ]);
   }
 
   startTextBook(id:any){

@@ -16,7 +16,7 @@
                     </span>
                 </span>
                 <span class="vr"></span>
-                <span flex="20">                
+                <span flex style="max-width: 208px;">
                     <md-button-toggle-group #mdgroup="mdButtonToggleGroup">
                         <md-button-toggle id="pencil" value="pencil" [checked]="!scrollable" (change)="activate_pencil($event)">
                             <md-icon class="tc-light-blue-300">edit</md-icon>
@@ -43,7 +43,7 @@
                     </button>-->
                 </span>
                 <span class="vr"></span>
-                <span flex style="text-align: left;">                
+                <span flex style="text-align: left;">
                     <button md-icon-button (click)="undo()">
                         <md-icon class="tc-light-blue-300">undo</md-icon>
                     </button>

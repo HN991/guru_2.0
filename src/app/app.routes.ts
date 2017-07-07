@@ -12,6 +12,7 @@ export const routes: Routes = [
   { path: 'lesson', loadChildren: './lesson/lesson.module#LessonModule' },
   { path: 'textbook', loadChildren: './textbook/textbook.module#TextbookModule' },
   { path: 'shortnote', loadChildren: './textbook/textbook.module#TextbookModule' },
+  { path: 'quiz', loadChildren: './quiz/quiz.module#QuizModule' },
 
   /*{ path: 'chapter/:id', loadChildren: './homepage/homepage.module#HomepageModule#InfoComponent' },
   { path: 'unit/:chapter/:id', loadChildren: './homepage/homepage.module#HomepageModule' },

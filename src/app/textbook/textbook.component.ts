@@ -1,5 +1,6 @@
 import { Component, Input, Output, EventEmitter, 
-  ViewChild, AfterViewInit, AfterContentChecked, OnDestroy, OnInit, OnChanges } from '@angular/core';
+  ViewChild, AfterViewInit, AfterContentChecked, SimpleChanges,
+  OnDestroy, OnInit } from '@angular/core';
   
 import { Router, ActivatedRoute, Params } from '@angular/router';
 import { DB }                             from '../services/db.service';
@@ -43,7 +44,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
   mdButtonToggleGroup;
   scrollable = false;
   points = [];
-  currentLineWidth = 20;
+  currentLineWidth = 30;
   canvas_rect = {x:0, y:0, width:0, height:0};
   currentPage = 0;
 
@@ -54,6 +55,10 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
 
   scaleX = 1;
   scaleY = 1;
+  imageWidth=0;
+  imageHeight=0;
+  canvasWidth=0;
+  canvasHeight=0;
 
   constructor(private db:DB, 
     private userDB:PouchDBService,
@@ -87,11 +92,11 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
   ngOnInit(){
 
     this.slide_view_div = <HTMLDivElement>document.getElementsByClassName('slide-view')[0];
-    this.canvas     = <HTMLCanvasElement>document.getElementById('canvas');
-    this.ctx        = <CanvasRenderingContext2D>this.canvas.getContext("2d");
+    this.canvas         = <HTMLCanvasElement>document.getElementById('canvas');
+    this.ctx            = <CanvasRenderingContext2D>this.canvas.getContext("2d");
 
-    this.canvasImage     = <HTMLCanvasElement>document.getElementById('canvasImage');
-    this.ctxImage        = <CanvasRenderingContext2D>this.canvasImage.getContext("2d");
+    this.canvasImage    = <HTMLCanvasElement>document.getElementById('canvasImage');
+    this.ctxImage       = <CanvasRenderingContext2D>this.canvasImage.getContext("2d");
 
     this.route.params.subscribe((value:Params)=>{
         if (this.type == 'textbook'){
@@ -129,9 +134,9 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
   }
 
   ngAfterContentChecked(){
-    //console.log('textbook changes');
     if (this.slide_view_div.clientWidth != this.oldWidth || this.slide_view_div.clientHeight != this.oldHeight){
-      //this.initBookPage();
+      this.calcScale();
+      this.initBookPage();  
     }
   }
 
@@ -157,6 +162,9 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
       let cw = this.slide_view_div.clientWidth;
       let ch = this.slide_view_div.clientHeight;
 
+      this.imageWidth = this.img.width;
+      this.imageHeight = this.img.height;
+
       let wrh = this.img.width / this.img.height;
       let newWidth = cw;
       let newHeight = newWidth / wrh;
@@ -170,8 +178,8 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
       this.canvas.width = newWidth;
       this.canvas.height = newHeight;
 
-      this.canvasImage.width = newWidth;
-      this.canvasImage.height = newHeight;
+      this.canvasWidth = this.canvasImage.width = newWidth;
+      this.canvasHeight = this.canvasImage.height = newHeight;
 
       this.canvas_rect = {x:_x, y:0, width:newWidth, height:newHeight};
 
@@ -182,8 +190,8 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
           this.userDB.get(this.store).then((result) => {
             if (result.value) lines = JSON.parse(result.value);
             if (result.width && result.height)
-              this.scaleX = Math.min(this.canvas.width,result.width)/Math.max(this.canvas.width,result.width);
-              this.scaleY = Math.min(this.canvas.height,result.height)/Math.max(this.canvas.height,result.height);
+              //this.scaleX = Math.min(this.canvas.width,result.width)/Math.max(this.canvas.width,result.width);
+              //this.scaleY = Math.min(this.canvas.height,result.height)/Math.max(this.canvas.height,result.height);
             if (lines != "") this.lines = lines;
             this.redrawLines();
           }, error => {
@@ -192,9 +200,19 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
           this.redrawLines();
       }
       
+      this.calcScale();
+
       this.loaded = true;
     }
-    this.img.src    = "assets/"+url;
+    this.img.src = "assets/"+url;
+  }
+
+  calcScale(){
+    this.scaleX = Math.min(this.canvasWidth,this.imageWidth)/Math.max(this.canvas.width,this.imageWidth);
+    this.scaleY = Math.min(this.canvasHeight,this.imageHeight)/Math.max(this.canvas.height,this.imageHeight);
+    //this.scaleX = Math.min(this.canvasWidth)/Math.max(this.canvas.width);
+    //this.scaleY = Math.min(this.canvasHeight)/Math.max(this.canvas.height);
+    console.log(this.scaleX, this.scaleY);
   }
 
   nextPage(){
@@ -217,8 +235,6 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
 
 
 
-
-
   activate_pencil(e){
     this.currentTool = 'pencil';
     this.currentLineWidth = 2;
@@ -229,7 +245,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
 
   activate_erasor(e){
     this.currentTool = 'erasor';
-    this.currentLineWidth = 20;
+    this.currentLineWidth = 30;
     this.opacity = 1;
     this.scrollable = false;    
     this.GCO = "destination-out"
@@ -237,7 +253,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
 
   activate_brush(e){
     this.currentTool = 'brush';
-    this.currentLineWidth = 20;
+    this.currentLineWidth = 30;
     this.opacity = 0.5;        
     this.scrollable = false;
     this.GCO = "multiply"    
@@ -286,8 +302,8 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
   getMousePos(canvas, evt) {
     let rect = canvas.getBoundingClientRect();
     return {
-      x: (evt.clientX - rect.left),
-      y: (evt.clientY - rect.top)
+      x: (evt.clientX - rect.left)/this.scaleX,
+      y: (evt.clientY - rect.top)/this.scaleY
     };
   }
 
@@ -345,9 +361,9 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
       }
   }
 
-  drawLine(points, lineWidth=20, color = '255,200,0', opacity = 0.5, globalCompositeOperation){
+  drawLine(points, lineWidth=30, color = '255,200,0', opacity = 0.5, globalCompositeOperation){
     this.ctx.beginPath();
-    this.ctx.lineWidth = lineWidth;
+    this.ctx.lineWidth = lineWidth * this.scaleX;
     this.ctx.strokeStyle = this.ctx.fillStyle = "rgba("+color+"," + opacity + ")";
     this.ctx.lineJoin = this.ctx.lineCap = "round";
     this.ctx.globalCompositeOperation = globalCompositeOperation;

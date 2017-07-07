@@ -6,17 +6,9 @@ import { Headers, Http }        from '@angular/http';
 
 import { HeaderComponent }      from './components/header/header.component';
 
-//import { ViewComponent }        from './pages/view/view.component';
-import { QuizComponent  }       from './pages/quiz/quiz.component';
-//import { TextbookComponent  }   from './pages/textbook/textbook.component';
+//import { QuizComponent  }       from './pages/quiz/quiz.component';
 
-import { PageDirective, PageComponentInterface, PageItem }  from './pages/pages';
-
-/*import { InfoContentDirective, InfoContentComponentInterface, InfoContentItem } from './pages/home/info';
-import { HomeComponent }        from './pages/home/home.component';
-import { InfoComponent }          from './pages/home/info/info.component';
-import { LessoninfoComponent }    from './pages/home/lessoninfo/lessoninfo.component';*/
-//import { ProfileComponent }    from './pages/profile/profile.component';
+//import { PageDirective, PageComponentInterface, PageItem }  from './pages/pages';
 
 import { MdIconRegistry }         from '@angular/material';
 import { DomSanitizer }           from '@angular/platform-browser';
@@ -66,16 +58,8 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
         private database: PouchDBService,
         private bookmarkService: BookmarkService,
         private router: Router,
-        private pageService:PageService,
-
-        ){ //, private router:Router
-
-    /*iconRegistry.addSvgIcon( 'quiz', sanitizer.bypassSecurityTrustResourceUrl('./assets/icons/test.gif'));
-    iconRegistry.addSvgIcon( 'lesson', sanitizer.bypassSecurityTrustResourceUrl('./assets/icons/lesson-section.gif'));
-    iconRegistry.addSvgIcon( 'shortnote', sanitizer.bypassSecurityTrustResourceUrl('./assets/icons/shortnotes.gif'));
-    iconRegistry.addSvgIcon( 'textbook', sanitizer.bypassSecurityTrustResourceUrl('./assets/icons/textbook.gif'));
-    iconRegistry.addSvgIcon( 'activity', sanitizer.bypassSecurityTrustResourceUrl('./assets/icons/activity.gif'));*/
-  }
+        private pageService:PageService
+        ){ }
 
   ngOnChanges() {
       let head = document.getElementById("st-header");
@@ -97,7 +81,6 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
       (val:any)=> {
         this.current_page = val;
         if (val == '' || val == 'home') this.sidenav.open(); else this.sidenav.close();
-        //let pageData:string[] = this.pageService.getCurrentPageData();
       }
     );
 
@@ -141,52 +124,32 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     this.history.push({handleViews:data});
     
     if (data[0]=="view"){
-      /*this.sidenav.close().then(r=>{
-        this.currentPage = this.loadComponent(new PageItem(ViewComponent, data[1]));
-        this.currentPage.callBack.subscribe((_data:Object)=>{
-          if (_data[0] == "modulename") this.header.data.modulename = _data[1];
-        });
-      });*/
+     
     }  
     //Else Exam page
     else if (data[0]=="exam") {
-      this.sidenav.close().then(r=>{
+      /*this.sidenav.close().then(r=>{
         this.currentPage = this.loadComponent(new PageItem(QuizComponent, data[1]));
         this.currentPage.callBack.subscribe((_data:Object)=>{
           
         });
-      });
+      });*/
     }  
     //Else Profile
     else if (data[0]=="profile") {
-      /*this.sidenav.close().then(r=>{
-        this.currentPage = this.loadComponent(new PageItem(ProfileComponent, data[1]));
-        this.currentPage.callBack.subscribe((_data:Object)=>{
-        });
-      });*/
+     
     }  
     //Else Textbook page
     else if (data[0]=="textbook") {
-      /*this.sidenav.close().then(r=>{
-        this.currentPage = this.loadComponent(new PageItem(TextbookComponent, data[1]));
-        this.currentPage.callBack.subscribe((_data:Object)=>{
-          
-        });
-      });*/
     }  
     //Else Home page
     else if (data[0]=="home") {
-      /*this.sidenav.open(); 
-      this.showUnitButtonsOnSideBar = false;     
-      let home = this.loadComponent(new PageItem(HomeComponent, {}));
-      home.callBack.subscribe((_data:Object)=>{
-        this.handleViews(_data);
-      });*/
+     
     }
     this.header.data.view = data[0];
   }
 
-  @ViewChild(PageDirective) ContetnHost: PageDirective;
+  /*@ViewChild(PageDirective) ContetnHost: PageDirective;
   loadComponent(item:PageItem) {
 
     this.history.push({loadComponent:item});
@@ -198,7 +161,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     let ref:any = (<PageComponentInterface>componentRef.instance);
     ref.data = item.data;
     return ref;
-  }
+  }*/
 
   handleSideBarCallbackEvent(data:any){
     if (data.call == "chapter"){

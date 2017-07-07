@@ -1,7 +1,7 @@
 import { Component, Input, Output, NgModule, EventEmitter } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 import { MCQService } from './services/mcq.service';
-import { DB }             from '../../../services/db.service';
+import { DB }             from '../../services/db.service';
 
 @Component({
   selector: 'mcq-window',
