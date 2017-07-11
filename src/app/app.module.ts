@@ -20,6 +20,7 @@ import { Script }               from './services/script.service';
 import { PageService }               from './services/page.service';
 import { DB }                   from './services/db.service';
 import { PouchDBService }       from './services/pouchdbservice.service';
+import { QuestionBankDBService }       from './services/questionbank.dbservice.service';
 import { BookmarkService }      from './components/bookmarks/service/bookmark.service';
 import { IconService }           from './services/icon.service';
 
@@ -86,7 +87,8 @@ import { IntroComponent }       from './intro/intro.component';
       Script, 
       PageService, 
       DB, 
-      PouchDBService, 
+      PouchDBService,
+      QuestionBankDBService,
       BookmarkService,
       IconService
     ],

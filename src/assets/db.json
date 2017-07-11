@@ -35,6 +35,7 @@
 									"id": "1",
 									"name": "ජීවී පටක හැදින්වීම",
 									"type": "video",
+									"adaptive": true,
 									"data": {
 										"url": [
 											{

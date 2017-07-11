@@ -5,7 +5,7 @@ import * as PouchDB from 'pouchdb';
 export class PouchDBService {
   private isInstantiated: boolean;
   private databaseName: any;
-  private database: any;
+  private database: PouchDB;
   private listener: EventEmitter<any> = new EventEmitter();
   private userid=1;
 
@@ -15,6 +15,7 @@ export class PouchDBService {
         this.database = new PouchDB(this.databaseName);
         this.isInstantiated = true;
     }
+    this.init();
   }
 
   public fetch() {
@@ -56,7 +57,7 @@ export class PouchDBService {
   }
 
   public init(){
-      this.sync("http://localhost:5984/"+this.databaseName);
+      this.sync("http://52.187.174.120:5984/"+this.databaseName);
       this.getChangeListener().subscribe(data => {
         for(let i = 0; i < data.change.docs.length; i++) {
             this.zone.run(() => {

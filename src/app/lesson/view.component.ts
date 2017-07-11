@@ -12,6 +12,8 @@ import { html5Component }               from './html5/html5.component';
 import { ImageComponent }               from './image/image.component';
 import { VideoComponent }               from './video/video.component';
 
+import { McqComponent }                 from './activities/mcq/mcq.component';
+
 import { PageService }                  from '../services/page.service';      
 import { BookmarkService }              from '../components/bookmarks/service/bookmark.service';      
 import { DB }                           from '../services/db.service';
@@ -46,6 +48,8 @@ export class ViewComponent implements AfterViewInit {
   c_unit:number;
   c_lesson:number;
 
+  adaptive:boolean;
+
   constructor(private http:Http,
     private db:DB, 
     private _componentFactoryResolver: ComponentFactoryResolver,
@@ -55,7 +59,7 @@ export class ViewComponent implements AfterViewInit {
     private bookmarkService: BookmarkService,
     private location: Location,
     private dialog: MdDialog,
-    private adaptive: AdaptiveLearningService,
+    private adaptiveService: AdaptiveLearningService,
     ){}
 
   ngOnInit() {
@@ -78,7 +82,7 @@ export class ViewComponent implements AfterViewInit {
   }
 
   ngAfterViewInit() {
-    this.adaptive.test();
+    this.adaptiveService.test();
   }
 
   createBreadCrumb(){
@@ -101,6 +105,8 @@ export class ViewComponent implements AfterViewInit {
     let slide = this.lesson.content[this.currentSlide];
 
     this.createBreadCrumb();
+
+    this.adaptive = slide.adaptive || false;
 
     this.bookmarkService.setData({
       type:'lesson', 
@@ -130,6 +136,12 @@ export class ViewComponent implements AfterViewInit {
   }
 
   nextSlide(){
+    if (this.adaptive){
+      console.log("Found adaptive");
+      this.currentModule = this.loadComponent(new ContentItem(McqComponent, {})); 
+      this.adaptive = false;
+      return;     
+    }
     if (this.currentSlide+1 >= this.lesson.content.length) return;
     this.canGoNext = true;
     this.currentSlide++;

@@ -3,9 +3,12 @@ import { CommonModule } from '@angular/common';
 
 import { LessonRoutingModule }        from './lesson.routing.module';
 import { ViewComponent }        from './view.component';
+
 import { html5Component }       from './html5/html5.component';
 import { ImageComponent }       from './image/image.component';
 import { VideoComponent }       from './video/video.component';
+
+
 import { MaterialModule }       from '@angular/material';
 import { ContentDirective }     from './contents';
 
@@ -16,6 +19,8 @@ import { VgBufferingModule }    from 'videogular2/buffering';
 import { EndComponent }         from './dialogs/end/end.component';
 
 import { AdaptiveLearningService }         from '../services/adaptive-learning.service';
+
+import { McqComponent }         from './activities/mcq/mcq.component';
 
 
 @NgModule({
@@ -35,13 +40,15 @@ import { AdaptiveLearningService }         from '../services/adaptive-learning.s
     html5Component,
     ImageComponent,
     VideoComponent,
-    EndComponent
+    EndComponent,
+    McqComponent
   ],
   entryComponents: [ 
     VideoComponent,
     html5Component,
     ImageComponent,
-    EndComponent
+    EndComponent,
+    McqComponent
   ],
   providers:[
     AdaptiveLearningService
