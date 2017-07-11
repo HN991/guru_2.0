@@ -9,6 +9,8 @@ import { IntroComponent }                from './intro/intro.component';
 export const routes: Routes = [
   { path: '', redirectTo:'home', pathMatch: 'full' },
   { path: 'home', loadChildren: './homepage/homepage.module#HomepageModule' },
+  { path: 'chapter', loadChildren: './homepage/homepage.module#HomepageModule' },
+  { path: 'unit', loadChildren: './homepage/homepage.module#HomepageModule' },
   { path: 'lesson', loadChildren: './lesson/lesson.module#LessonModule' },
   { path: 'textbook', loadChildren: './textbook/textbook.module#TextbookModule' },
   { path: 'shortnote', loadChildren: './textbook/textbook.module#TextbookModule' },

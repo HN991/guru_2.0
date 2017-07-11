@@ -4,6 +4,7 @@ import { DomSanitizer }                   from '@angular/platform-browser';
 import { DB }                             from '../services/db.service';
 
 import { QuizHeaderComponent }            from './header/header.component';
+import { FooterComponent }                from './footer/footer.component';
 import { QuizViewComponent }              from './view/view.component';
 import { QuizResultComponent }            from './result/result.component';
 
@@ -35,6 +36,7 @@ export class QuizComponent implements OnInit {
   pattern:Array<number>= [];
 
   @ViewChild('header') header:QuizHeaderComponent;
+  @ViewChild('footer') footer:FooterComponent;
   @ViewChild('view') view:QuizViewComponent;
   @ViewChild('results') resultsPage:QuizResultComponent;
 
@@ -98,6 +100,7 @@ export class QuizComponent implements OnInit {
     if(this.current_id>1) this.canGoPrevious = true;    
     if(this.current_id<this.question_bank.length-1) this.canGoNext = true;
     this.view.ngOnInit();
+    this.footer.call.emit(JSON.stringify({key:'update', value:id}));
   }
 
   // functions which loads questions from xml file and return a json array of questions
@@ -115,6 +118,7 @@ export class QuizComponent implements OnInit {
       this.question_bank = [];
     }
     let length = Math.min(10,this.question_bank.length);
+    this.footer.quizCount = length;    
     this.question_bank_length_array = Array.from(Array(length).keys());
     this.getQuestion(this.current_id);
   }
@@ -134,6 +138,10 @@ export class QuizComponent implements OnInit {
   }
 
   headerCallBack(data){
+    this.getQuestion(data);
+  }
+  
+  footerCallBack(data){
     this.getQuestion(data);
   }
 

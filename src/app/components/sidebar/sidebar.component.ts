@@ -40,19 +40,19 @@ export class SidebarComponent implements OnInit {
 
     this.pageService.route.subscribe(val=>{
       let pageData:string[] = this.pageService.getCurrentPageData();
-      this.current_page = pageData[1];
+      this.current_page = val;
 
-      if (pageData[1] == 'chapter'){
-        this.getChapter(Number(pageData[2]));
+      if (pageData[0] == 'chapter'){
+        this.getChapter(Number(pageData[1]));
       }
 
-      if (pageData[1] == 'unit'){
+      if (pageData[0] == 'unit'){
         this.selectedChapter = false;
-        this.db.getChapterById(pageData[2]).then(
+        this.db.getChapterById(pageData[1]).then(
           (chapter:any)=>{
           this.iconService.buildUnitIcon(chapter.icon);
           this.selectedChapter = chapter;
-          this.getUnit(Number(pageData[3]));
+          this.getUnit(Number(pageData[2]));
         });
       }
     });
@@ -61,7 +61,7 @@ export class SidebarComponent implements OnInit {
   unitClick(id:Number){
     this.getUnit(id);
     //this.callBack.emit({call:"unit", values:[this.selectedChapter.id, id]});
-    this.router.navigate(['/home/unit', this.selectedChapter.id, id]);
+    this.router.navigate(['unit', this.selectedChapter.id, id]);
   }
 
   getUnit(id:Number){
@@ -73,7 +73,7 @@ export class SidebarComponent implements OnInit {
   chapterClick(id:Number){
     this.getChapter(id);  
     //this.callBack.emit({call:"chapter", values:[id]});
-    this.router.navigate(['/home/chapter', id]);
+    this.router.navigate(['chapter', id]);
   }
 
   getChapter(id:Number){

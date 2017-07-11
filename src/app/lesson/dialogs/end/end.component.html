@@ -1,0 +1,34 @@
+<div id="end-comp">
+  <p>
+    ඊළඟ පියවර තෝරන්න
+  </p>
+
+  <div class="button-container" layout="column" layout-padding>
+    <div flex>
+      <!--Exams-->
+      <button md-raised-button style="margin-top: 2%;" (click)="close('exam',lesson.id)">
+        <img src="./assets/icons/test.gif" />
+        <p class="score">0/100</p>
+      </button>
+      <!--Short note-->
+      <button md-raised-button class="big" (click)="close('shortnote',lesson.id)">
+        <img src="./assets/icons/shortnotes.gif" />
+      </button>
+      <!--Activity-->
+      <button md-raised-button style="margin-top: 2%;" (click)="close('activity',lesson.id)">
+        <img src="./assets/icons/activity.gif" />
+      </button>
+    </div>
+
+    <div class="buttom" flex>
+        <!--Lesson-->
+      <button md-raised-button class="" (click)="close('lesson',lesson.id)">
+        <img src="./assets/icons/lesson-section.gif" />
+      </button>
+      <!--Text book-->
+      <button md-raised-button class="" (click)="close('textbook',lesson.id)">
+        <img src="./assets/icons/textbook.gif" />
+      </button>
+    </div>
+  </div>
+</div>

@@ -7,15 +7,19 @@ export class PageService {
   private _currentPage:string = "";
   private _pagedata:string[] = [];
   @Output() route: EventEmitter<string> = new EventEmitter();
+  @Output() pageTitle: EventEmitter<string> = new EventEmitter();
+  @Output() pageTitleBreadCrumb: EventEmitter<string> = new EventEmitter();
 
   constructor(
     private router: Router) { 
      router.events.subscribe(data=>{
       if (data instanceof NavigationEnd){
         console.log(data);
-        this._currentPage = data.url.substr(1, data.url.indexOf("/",1)-1);
+        let i = data.url.indexOf("/",1);
+        i = i > 0 ? i-1: data.url.length;
+        this._currentPage = data.url.substr(1, i);
         this._pagedata = data.url.substr(1).split("/");
-        this.route.next(this._currentPage);
+        this.route.emit(this._currentPage);
       }
     });
   }
@@ -26,6 +30,14 @@ export class PageService {
 
   getCurrentPageData(){
     return this._pagedata;
+  }
+
+  updatePageTitle(title:string){
+    this.pageTitle.emit(title);
+  }
+
+  updatePageBreadCrumb(items:any[]){
+    this.pageTitleBreadCrumb.emit(JSON.stringify(items));
   }
 
   /*subscribe(next): Subscription{

@@ -1,25 +1,40 @@
-<div id="view" layout="row">
-    <div flex="10" [ngClass]="{'tc-blue-A200':canGoPrevious, 'tc-blue-grey-400':!canGoPrevious}" 
+<div id="view" layout="column">
+    <div flex layout="row">
+    
+        <span flex="10"></span>
+        <div flex="80" class="slide-view">
+            <div *ngIf="dataFound == true">
+                <md-spinner [ngClass]="{'hidden':loaded}"></md-spinner>
+                <div style="height: 100%;" [ngClass]="{'hidden':!loaded || showResult}">
+                    <quiz-header #header [numbers]="question_bank_length_array" (callBack)="headerCallBack($event)"></quiz-header>
+                    <quiz-view #view [question]="question" (callBack)="viewCallBack($event)"></quiz-view>
+                </div>
+                <quiz-result #results [ngClass]="{'hidden':!showResult}" (callBack)="resultCallBack($event)"></quiz-result>
+            </div>
+            <div *ngIf="dataFound == false" style="height: 100%; position: relative;">
+                <div style="position: absolute; text-align: center; margin: 0 auto; left: 0; right: 0; bottom: 0; top: 50%;">
+                    No quiz found.
+                </div>
+            </div>
+        </div>
+        <span flex="10"></span>
+
+    <!--<div flex="10" [ngClass]="{'tc-blue-A200':canGoPrevious, 'tc-blue-grey-400':!canGoPrevious}" 
     class="slide-navigation prev" (click)="doPrevQuestion()">
         <md-icon *ngIf="!showResult">arrow_back</md-icon>
-    </div>
-    <div flex="80" class="slide-view">
-        <div *ngIf="dataFound == true">
-            <md-spinner [ngClass]="{'hidden':loaded}"></md-spinner>
-            <div style="height: 100%;" [ngClass]="{'hidden':!loaded || showResult}">
-                <quiz-header #header [numbers]="question_bank_length_array" (callBack)="headerCallBack($event)"></quiz-header>
-                <quiz-view #view [question]="question" (callBack)="viewCallBack($event)"></quiz-view>
-            </div>
-            <quiz-result #results [ngClass]="{'hidden':!showResult}" (callBack)="resultCallBack($event)"></quiz-result>
-        </div>
-        <div *ngIf="dataFound == false" style="height: 100%; position: relative;">
-            <div style="position: absolute; text-align: center; margin: 0 auto; left: 0; right: 0; bottom: 0; top: 50%;">
-                No quiz found.
-            </div>
-        </div>
     </div>
     <div flex="10" [ngClass]="{'tc-blue-A200':canGoNext, 'tc-blue-grey-400':!canGoNext}" 
     class="slide-navigation next" (click)="doNextQuestion()">
         <md-icon *ngIf="!showResult">arrow_forward</md-icon>
+    </div>-->
     </div>
+
+    <div id="footer" flex="10" layout="row">
+        <span flex="10"></span>
+        <quiz-footer flex #footer *ngIf="!showResult" 
+                [currentQuiz]="current_id" [quizCount]="question_bank.length" 
+                (callBack)="footerCallBack($event)"></quiz-footer>
+        <span flex="10"></span>
+    </div>
+
 </div>

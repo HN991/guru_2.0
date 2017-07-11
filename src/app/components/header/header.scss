@@ -27,9 +27,14 @@
         height: 50px;
         background-color: #ffffff;
 
-        .lessonline{
+        .page_title{
             text-align: left;
             padding-left: 40px;
+            color: #424242;
+            * {
+                text-decoration: none;
+                color: #424242
+            };
         }
 
         .other_buttons,

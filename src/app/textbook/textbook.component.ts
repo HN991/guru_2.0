@@ -69,8 +69,35 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
     ) {
       iconService.addSvgIcon('brush', './assets/icons/higligter.svg');
 
-    this.router.events.subscribe(xpage=>{
+    this.pageService.route.subscribe(xpage=>{
       this.type = this.pageService.getCurrentPage();
+      if (this.type == 'textbook'){
+        this.pageService.updatePageTitle('Textbook');
+      } else {
+        this.pageService.updatePageTitle('Short Notes');        
+      }
+
+      let pageData = this.pageService.getCurrentPageData();
+      let value = {chapter:pageData[0], unit:pageData[1], lesson:pageData[2], page:pageData[3]};
+
+      if (this.type == 'textbook'){
+          this.db.getTextbook().then((pages:any) => {
+            this.pages = pages;
+            this.db.getTextBookById(value.chapter,value.unit,value.lesson)
+            .then((bookPage:any) => {
+              this.loadPage(bookPage, value.page);
+            });
+
+          });
+        } else {
+          this.db.getShortNotes().then((pages:any) => {
+            this.pages = pages;
+            this.db.getShortNoteForLesson(value.chapter,value.unit,value.lesson)
+            .then((bookPage:any) => {
+              this.loadPage(bookPage, 0);
+            });
+          });
+        }
     });
   }
 
@@ -99,24 +126,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
     this.ctxImage       = <CanvasRenderingContext2D>this.canvasImage.getContext("2d");
 
     this.route.params.subscribe((value:Params)=>{
-        if (this.type == 'textbook'){
-          this.db.getTextbook().then((pages:any) => {
-            this.pages = pages;
-            this.db.getTextBookById(value.chapter,value.unit,value.lesson)
-            .then((bookPage:any) => {
-              this.loadPage(bookPage, value.page);
-            });
-
-          });
-        } else {
-          this.db.getShortNotes().then((pages:any) => {
-            this.pages = pages;
-            this.db.getShortNoteForLesson(value.chapter,value.unit,value.lesson)
-            .then((bookPage:any) => {
-              this.loadPage(bookPage, value.page);
-            });
-          });
-        }
+        
       });
 
     //creating color palette

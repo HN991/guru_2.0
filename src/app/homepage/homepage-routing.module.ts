@@ -8,8 +8,8 @@ import { LessoninfoComponent }  from './unit/unit.component';
 
 const routes: Routes = [
   { path: '', component: HomeComponent },
-  { path: 'chapter/:id', component: InfoComponent },
-  { path: 'unit/:chapter/:id', component: LessoninfoComponent },
+  { path: ':id', component: InfoComponent },
+  { path: ':chapter/:id', component: LessoninfoComponent },
 ];
 
 @NgModule({

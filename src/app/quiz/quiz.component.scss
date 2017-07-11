@@ -1,8 +1,8 @@
 #view{
     height: 100%;
-    background-color: #f5f5f5;
+    background-color: #fff;
     
-    .slide-navigation {
+    /*.slide-navigation {
         text-align: center;
         vertical-align: middle;
         cursor: pointer;
@@ -12,7 +12,7 @@
             top: 50%;
             transform: translateY(-50%);
         }
-    }
+    }*/
 
     .option-button{
         min-width: 50%;
@@ -42,4 +42,8 @@ md-spinner{
 }
 .hidden{
     display: none;
+}
+
+#footer{
+    background-color: #82b1ff;
 }

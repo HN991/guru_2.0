@@ -80,7 +80,11 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     this.pageService.route.subscribe(
       (val:any)=> {
         this.current_page = val;
-        if (val == '' || val == 'home') this.sidenav.open(); else this.sidenav.close();
+        if (val == '' || 
+            val == 'home' ||
+            val == 'chapter' ||
+            val == 'unit'
+            ) this.sidenav.open(); else this.sidenav.close();
       }
     );
 
@@ -100,7 +104,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
       this.sidebar.openChaptersPanel();
     } else if (ev == "bookmark"){
       let bookmark_data = this.currentPage.getBookMark();
-      this.bookmarkService.add(bookmark_data, bookmark_data.name);
+      //this.bookmarkService.add(bookmark_data, bookmark_data.name);
     } else if (ev == "menu"){
       this.sidenav.toggle();
     } else if (ev == "show_bookmarks"){

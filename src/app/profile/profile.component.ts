@@ -1,4 +1,5 @@
 import { Component, OnInit, EventEmitter, Input, Output } from '@angular/core';
+import { PageService }                    from '../services/page.service';
 
 @Component({
   selector: 'app-profile',
@@ -10,9 +11,12 @@ export class ProfileComponent implements OnInit {
   @Output() callBack:EventEmitter<Object> = new EventEmitter;
   @Input() loaded:boolean = false;
 
-  constructor() { }
+  constructor(
+    private pageService:PageService
+  ) { }
 
   ngOnInit() {
+    this.pageService.updatePageTitle("My Profile");
   }
 
 }

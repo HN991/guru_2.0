@@ -2,6 +2,8 @@ import { NgModule }             from '@angular/core';
 import { CommonModule }         from '@angular/common';
 import { MaterialModule }       from '@angular/material';
 
+import { CovalentPagingModule } from '@covalent/core';
+
 import { QuizRoutingModule }    from './quiz.routing.module';
 
 import { QuizComponent }        from './quiz.component';
@@ -11,12 +13,16 @@ import { SanitizeHtmlPipe }     from './mcq/pipes/sanitizehtml.pipe';
 import { QuizHeaderComponent }  from './header/header.component';
 import { QuizViewComponent }    from './view/view.component';
 import { QuizResultComponent }  from './result/result.component';
+import { FooterComponent }      from './footer/footer.component';
+
+
 
 @NgModule({
   imports: [
     CommonModule,
     MaterialModule,
-    QuizRoutingModule
+    QuizRoutingModule,
+    CovalentPagingModule
   ],
   declarations: [
     MCQComponent,
@@ -25,6 +31,7 @@ import { QuizResultComponent }  from './result/result.component';
     QuizViewComponent,
     QuizResultComponent,
     SanitizeHtmlPipe,
+    FooterComponent
   ],
   providers:[
     MCQService

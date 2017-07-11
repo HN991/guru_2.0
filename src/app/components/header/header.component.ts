@@ -19,6 +19,8 @@ export class HeaderComponent {
   @Output() callBack:EventEmitter<any> = new EventEmitter();
   current_page;
   pageData;
+  pageTitle:string = '';
+  breadCrumb:any[];
 
   showBack:Boolean = false;
   constructor(private zone:NgZone,
@@ -32,6 +34,16 @@ export class HeaderComponent {
     this.data = {settings:{name:"", subname:""}};
     this.pageService.route.subscribe(val=>{
       this.current_page = val;
+    });
+
+    this.pageService.pageTitle.subscribe(val =>{
+      this.pageTitle = val;
+      this.breadCrumb = [];
+    });
+
+    this.pageService.pageTitleBreadCrumb.subscribe(val =>{
+      this.pageTitle = '';
+      this.breadCrumb = JSON.parse(val);
     });
   }
 
@@ -52,13 +64,14 @@ export class HeaderComponent {
   bookmark(){
     //this.callBack.emit("bookmark");
     let name = "";
-    if (this.current_page == 'lesson'){
+    /*if (this.current_page == 'lesson'){
       let pageData:string[] = this.pageService.getCurrentPageData();
       this.db.getLessonById(pageData[1],pageData[2],pageData[3]).then((lesson:any)=>{
-        this.bookmarkService.add(this._location.path(), lesson.name);
+        this.bookmarkService.add(this._location.path(), this.pageTitle);
       });
     } else 
-    this.bookmarkService.add(this._location.path());
+    this.bookmarkService.add(this._location.path());*/
+    this.bookmarkService.add();
   }
 
   showBookmarks(){

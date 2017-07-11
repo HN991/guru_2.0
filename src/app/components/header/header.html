@@ -3,17 +3,19 @@
 <md-toolbar>
   <div class="toolbar1" layout="row" [style.background-image]="'url(./assets/images/top-banner.jpg)'">
     <span flex>
-      <div md-button id="btnHome" (click)="home()" layout-padding>
-        <md-icon style="position: absolute; top: 36px; left: 20px;">home</md-icon>
-        <b style="padding-left: 45px;">{{data.settings.name}}</b></div>
+      <button md-button id="btnHome" (click)="home()" layout-padding>
+        <md-icon >home</md-icon>
+        <b style="padding-left: 5px;">{{data.settings.name}}</b>
+      </button>
     </span>
 
     <span flex style="text-align: right;">
-      <button md-button [mdMenuTriggerFor]="toolbarMenu1" >
-        <img src="./assets/propic_tmp.png" style="height: auto; width: 24px; border: 2px solid #ffffff; border-radius: 50%;">        
+      <button md-button  (click)="menu_settings()" > <!--[mdMenuTriggerFor]="toolbarMenu1"-->
+        <img src="./assets/propic_tmp.png" 
+        style="height: auto; width: 24px; border: 2px solid #ffffff; border-radius: 50%;">        
         <span> {{data.user.name}} </span><md-icon >arrow_drop_down</md-icon>
       </button>
-      <md-menu #toolbarMenu1="mdMenu">
+      <!--<md-menu #toolbarMenu1="mdMenu">
         <button md-menu-item (click)="menu_settings()">
           <md-icon>settings</md-icon>
           <span>Settings</span>
@@ -22,7 +24,7 @@
           <md-icon>exit_to_app</md-icon>
           <span>Sign out</span>
         </button>
-      </md-menu>
+      </md-menu>-->
 
         <!--<td-search-box placeholder="Search" [alwaysVisible]="alwaysVisible" flex>
           </td-search-box>-->
@@ -45,17 +47,21 @@
         <md-icon class="tc-light-blue-500">collections_bookmark</md-icon></button>
       <span class="verticalLine"></span>-->
 
-      <div *ngIf="current_page == 'lesson'" id="extra-buttons">
+      <span *ngIf="current_page == 'lesson'" id="extra-buttons">
         <button md-icon-button (click)="bookmark()"><md-icon class="tc-light-blue-500">bookmark</md-icon></button>
         <!--<button md-icon-button (click)="home()"><md-icon class="tc-light-blue-500">local_offer</md-icon></button>
         <button md-icon-button (click)="home()"><md-icon class="tc-light-blue-500">subject</md-icon></button>
         <button md-icon-button (click)="home()"><md-icon class="tc-light-blue-500">book</md-icon></button>
         <button md-icon-button (click)="home()"><md-icon class="tc-light-blue-500">insert_drive_file</md-icon></button>-->
-      </div>
+      </span>
     </span>
       
     <span flex>
-      <p class="lessonline" *ngIf="current_page == 'home' && data.modulename != undefined">{{data.modulename}}</p>
+      <p *ngIf="pageTitle != ''" class="page_title">{{pageTitle}}</p>
+      <p class="page_title">
+        <a *ngFor="let crumb of breadCrumb; let i = index"
+            routerLink="{{crumb.url}}" routerLinkActive="active">{{crumb.name}}<span *ngIf="i < breadCrumb.length-1" >/</span></a>
+      </p>
     </span>
 
     <span class="other_buttons">

@@ -1,13 +1,11 @@
 import { Component, AfterViewInit, ViewChild, Input, Output, ComponentFactoryResolver, EventEmitter }      from '@angular/core';
-//import { PageDirective, PageComponentInterface, PageItem }  from '../pages';
 
 import { Headers, Http }  from '@angular/http';
 import { DB }             from '../services/db.service';
 
 import { InfoContentDirective, InfoContentComponentInterface, InfoContentItem } from './info';
 
-/*import { InfoComponent }          from './info/info.component';
-import { LessoninfoComponent }    from './lessoninfo/lessoninfo.component';*/
+import { PageService }    from '../services/page.service';      
 
 @Component({
   selector: 'app-home',
@@ -16,10 +14,13 @@ import { LessoninfoComponent }    from './lessoninfo/lessoninfo.component';*/
 })
 export class HomeComponent implements AfterViewInit {
 
-  constructor(public http:Http, private db:DB, private _componentFactoryResolver: ComponentFactoryResolver){
+  constructor(public http:Http, private db:DB, 
+  private _componentFactoryResolver: ComponentFactoryResolver,
+  private pageService:PageService
+  ){
   }
 
   ngAfterViewInit(){
-    
+    this.pageService.updatePageTitle("");
   }
 }

@@ -1,7 +1,9 @@
 import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 import { Router, ActivatedRoute, Params } from '@angular/router';
 import { InfoContentComponentInterface } from '../info';
-import { DB } from '../../services/db.service';
+
+import { DB }             from '../../services/db.service';
+import { PageService }    from '../../services/page.service';      
 
 @Component({
   selector: 'app-unit',
@@ -9,14 +11,15 @@ import { DB } from '../../services/db.service';
   styleUrls: ['./unit.component.scss']
 })
 export class LessoninfoComponent implements OnInit, InfoContentComponentInterface {
-  @Input() data:any = {lessons:[]};
+  @Input() data:any = {lessons:[], id:0};
   @Input() selectedLessonId:any;
   @Output() callBack:EventEmitter<any> = new EventEmitter();
   private index:Number = 0;
 
   constructor(private db:DB,
     private route: ActivatedRoute,
-    private router: Router) {
+    private router: Router,
+    private pageService:PageService) {
   }
 
   ngOnInit() {
@@ -24,12 +27,23 @@ export class LessoninfoComponent implements OnInit, InfoContentComponentInterfac
         this.db.getUnitById(value.chapter, value.id).then(data => {
           this.data = data;
           this.data.chapterid = value.chapter;
+          this.createBreadCrumb();
         });
     });
   }
 
+  createBreadCrumb(){
+    let bc = [];
+    this.db.getChapterById(this.data.chapterid).then((c:any) => {
+      bc.push ( {name:c.name, url:`/chapter/${c.id}`} );
+      bc.push ({name:this.data.name, url:`/unit/${c.id}/${this.data.id}`});
+      this.pageService.updatePageBreadCrumb(bc)
+
+    });
+  }
+
   startLesson(id:any){
-    this.router.navigate(['/lesson', this.data.chapterid, this.data.id, id ]);
+    this.router.navigate(['lesson', this.data.chapterid, this.data.id, id ]);
     //this.callBack.emit(["lesson",this.data.chapterid, this.data.id, id]);
   }
 

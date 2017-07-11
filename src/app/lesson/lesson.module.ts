@@ -13,6 +13,10 @@ import { VgCoreModule }         from 'videogular2/core';
 import { VgControlsModule }     from 'videogular2/controls';
 import { VgOverlayPlayModule }  from 'videogular2/overlay-play';
 import { VgBufferingModule }    from 'videogular2/buffering';
+import { EndComponent }         from './dialogs/end/end.component';
+
+import { AdaptiveLearningService }         from '../services/adaptive-learning.service';
+
 
 @NgModule({
   imports: [
@@ -30,12 +34,17 @@ import { VgBufferingModule }    from 'videogular2/buffering';
     ViewComponent,
     html5Component,
     ImageComponent,
-    VideoComponent
+    VideoComponent,
+    EndComponent
   ],
   entryComponents: [ 
     VideoComponent,
     html5Component,
     ImageComponent,
+    EndComponent
+  ],
+  providers:[
+    AdaptiveLearningService
   ]
 })
 export class LessonModule { }

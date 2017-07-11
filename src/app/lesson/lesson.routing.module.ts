@@ -9,6 +9,7 @@ import { VideoComponent }       from './video/video.component';
 
 const routes: Routes = [
   { path: ':chapter/:unit/:id', component: ViewComponent },
+  { path: ':chapter/:unit/:id/:slide', component: ViewComponent },
 ];
 
 @NgModule({

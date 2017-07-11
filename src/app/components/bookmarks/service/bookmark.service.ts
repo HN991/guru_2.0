@@ -5,17 +5,19 @@ import { AddDialogComponent } from './add-dialog/add-dialog.component';
 
 export class Bookmark {
   name:string;
-  link:string;
-  constructor(_name:string, _link:string){
+  data:any;
+  constructor(_name:string, _data:any){
     this.name = _name;
-    this.link = _link;
+    this.data = _data;
   };
 }
-
 
 @Injectable()
 export class BookmarkService {
   bookmarks:Bookmark[];
+
+  tmpData:any = false;
+  tmpName:string = null;
 
   constructor(private userDB:PouchDBService, public dialog: MdDialog) {
     this.getAllBookmarks();
@@ -37,16 +39,37 @@ export class BookmarkService {
     });
   }
 
-  private append(name:string, link:any){
-    this.bookmarks.push(new Bookmark(name, link));
-    this.userDB.put("bookmarks", {data:this.bookmarks});
+  public getBookmark(index:number){
+    return new Promise((resolve, reject) => {
+      this.getAllBookmarks().then((result:Bookmark[]) => {
+          if (result.length > index) 
+            resolve(result[index]);
+          else
+            resolve(false);            
+      })
+    });
   }
 
-  public add(data:any, defaultName = ""){
+  private append(name:string, link:any){
+  }
+
+  public setData(data:any, defaultName:string = ""){
+    this.tmpData = data;
+    this.tmpName = defaultName;
+  }
+
+  public add(){
+    if (!this.tmpData || this.tmpName == null){
+      console.log(`No data or name found ${JSON.stringify(this.tmpData)}  ${this.tmpName}`);
+      return;
+    }
     let dialogRef = this.dialog.open(AddDialogComponent);
-    dialogRef.componentInstance.defaultValue = defaultName;
-    dialogRef.afterClosed().subscribe(name => {
-      this.append(name, data);
+    dialogRef.componentInstance.defaultValue = this.tmpName;
+    dialogRef.afterClosed().subscribe(val => {
+      if (val) {
+        this.bookmarks.push(new Bookmark(val, this.tmpData));
+        this.userDB.put("bookmarks", {data:this.bookmarks});
+      }
     });
   }
 

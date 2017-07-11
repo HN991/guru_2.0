@@ -20,8 +20,13 @@ export class BookmarksComponent implements OnInit {
     this.bookmarkService.getAllBookmarks().then((data:any) => this.allBookmarks = data )
   }
 
-  goto(link:string){
-    this.router.navigate([link]);
+  goto(index:number){
+    this.bookmarkService.getBookmark(index).then((result:any)=>{
+      console.log(result);
+      if (result.data.type == 'lesson'){
+        this.router.navigate([`${result.data.url}/${result.data.slide}`]);
+      }
+    });
   }
 
   remove(index:number){

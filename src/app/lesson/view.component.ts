@@ -2,14 +2,25 @@ import { Component, Input, Output, EventEmitter,
          ComponentFactoryResolver, AfterViewInit, 
          ViewChild, OnChanges }         from '@angular/core';
 import { Router, ActivatedRoute, Params } from '@angular/router';
-         
+import { Location } from '@angular/common';
+
+
 import { Headers, Http }                from '@angular/http';
-import { DB }                           from '../services/db.service';
 import { ContentComponentInterface, ContentDirective, 
          ContentItem }                  from './contents';
 import { html5Component }               from './html5/html5.component';
 import { ImageComponent }               from './image/image.component';
 import { VideoComponent }               from './video/video.component';
+
+import { PageService }                  from '../services/page.service';      
+import { BookmarkService }              from '../components/bookmarks/service/bookmark.service';      
+import { DB }                           from '../services/db.service';
+
+import { MdDialog, MdDialogRef } from '@angular/material';
+import { EndComponent }         from './dialogs/end/end.component';
+
+import { AdaptiveLearningService }         from '../services/adaptive-learning.service';
+
 
 
 @Component({
@@ -18,84 +29,117 @@ import { VideoComponent }               from './video/video.component';
   templateUrl:'./view.component.html'
 })
 export class ViewComponent implements AfterViewInit {
-  @Input() data:any = {};
-  @Output() callBack:EventEmitter<Object> = new EventEmitter();
-  @Input() loaded:boolean = false;
+  loaded:boolean = false;
   currentModule;
   
   private currentComponent:any;
 
   canGoPrevious:boolean = false;
-  canGoNext:boolean = false;;
+  canGoNext:boolean = false;
+
+  currentSlide = 0;
+  path:string = '';
+  lesson:any = false;
+  tmpUrl:string;
+
+  c_chapter:number;
+  c_unit:number;
+  c_lesson:number;
 
   constructor(private http:Http,
     private db:DB, 
     private _componentFactoryResolver: ComponentFactoryResolver,
     private route: ActivatedRoute,
-    private router: Router){}
+    private router: Router,
+    private pageService: PageService,
+    private bookmarkService: BookmarkService,
+    private location: Location,
+    private dialog: MdDialog,
+    private adaptive: AdaptiveLearningService,
+    ){}
 
   ngOnInit() {
     this.route.params.subscribe((value:Params)=>{
-        this.data.currentSlide = 0;
-        this.data.path = "assets/data/"+value.chapter+"/"+value.unit+"/"+value.id+"/";
+        this.currentSlide = 0;
+        this.tmpUrl = `${value.chapter}/${value.unit}/${value.id}/`;
+        this.path = `assets/data/${this.tmpUrl}`;
+        this.c_chapter  = value.chapter;
+        this.c_unit     = value.unit;
+        this.c_lesson   = value.id;
         this.db.getLessonById(value.chapter, value.unit, value.id).then(data => {
-          this.data.lesson = data
+          this.lesson = data;
+          if (value.slide) this.currentSlide = value.slide;
           this.startSlides();
         });
     });
   }
 
   ngOnChanges() {
-    //this.hcs.updateSettings("showBack", true);
   }
 
   ngAfterViewInit() {
-    //this.http.get("assets/"+this.data.path+"/descriptor.json").toPromise().then(response => {
-      //this.data = response.json();
-      /*this.data.currentSlide = 0;
-      this.data.path = "assets/data/"+this.data.chapterid+"/"+this.data.unitid+"/"+this.data.lessonid+"/";
-      this.db.getLessonById(this.data.chapterid,this.data.unitid,this.data.lessonid).then(lesson => {
-        this.data.lesson = lesson;
-        this.startSlides();
-      });*/
-    //});
+    this.adaptive.test();
+  }
+
+  createBreadCrumb(){
+    let bc = [];
+    this.db.getChapterById(this.c_chapter).then((c:any) => {
+      bc.push ( {name:c.name, url:`/chapter/${c.id}`} );
+      this.db.getUnitById(this.c_chapter, this.c_unit).then((u:any) => {
+        bc.push ({name:u.name, url:`/unit/${c.id}/${u.id}`});
+        this.db.getLessonById(this.c_chapter, this.c_unit, this.c_lesson).then((l:any) => {
+          let slide = this.lesson.content[this.currentSlide];
+          bc.push ({name:l.name, url:`${c.id}/${u.id}/${l.id}`});
+          bc.push ({name:slide.name, url:`${c.id}/${u.id}/${l.id}/${slide.id}`});
+          this.pageService.updatePageBreadCrumb(bc)
+        });
+      });
+    });
   }
 
   startSlides(){
-    let slide = this.data.lesson.content[this.data.currentSlide];
-    this.canGoNext = this.data.currentSlide < this.data.lesson.content.length-1;
-    this.canGoPrevious = this.data.currentSlide > 0; 
+    let slide = this.lesson.content[this.currentSlide];
+
+    this.createBreadCrumb();
+
+    this.bookmarkService.setData({
+      type:'lesson', 
+      url:`lesson/${this.tmpUrl}`,
+      slide:this.currentSlide
+    }, slide.name);
+
+    this.canGoNext = this.currentSlide < this.lesson.content.length-1;
+    this.canGoPrevious = this.currentSlide > 0; 
     switch(slide.type){
       case "image":
-        this.currentModule = this.loadComponent(new ContentItem(ImageComponent, {url: this.data.path+slide.data.url}));
+        this.currentModule = this.loadComponent(new ContentItem(ImageComponent, {url: this.path+slide.data.url}));
         break;
       case "video":
         let sources = [];
         slide.data.url.forEach(element => {
           let elem = Object.assign({}, element);
-          elem.src = this.data.path+elem.src;
+          elem.src = this.path+elem.src;
           sources.push(elem);
         });
         this.currentModule = this.loadComponent(new ContentItem(VideoComponent, {sources: sources}));
         break;
       case "activity":
-        this.currentModule = this.loadComponent(new ContentItem(html5Component, {path: this.data.path, url: this.data.path+slide.data.url, id: slide.data.id, call: slide.data.call}));
+        this.currentModule = this.loadComponent(new ContentItem(html5Component, {path: this.path, url: this.path+slide.data.url, id: slide.data.id, call: slide.data.call}));
         break;
     }
-    this.callBack.emit(["modulename", slide.name]);
   }
 
   nextSlide(){
-    if (this.data.currentSlide+1 >= this.data.lesson.content.length) return;
+    if (this.currentSlide+1 >= this.lesson.content.length) return;
     this.canGoNext = true;
-    this.data.currentSlide++;
+    this.currentSlide++;
     this.startSlides();
   }
 
   PreviousSlide(){
-    if (this.data.currentSlide <= 0) return;
+    if (this.currentSlide <= 0) return;
     this.canGoPrevious = true;
-    this.data.currentSlide--;
+    this.currentSlide--;
     this.startSlides();
   }
 
@@ -113,24 +157,24 @@ export class ViewComponent implements AfterViewInit {
   }
 
   viewCallBack(_data){
-    if (_data == "next" || _data == "end"){
+    if (_data == "next"){
       this.nextSlide();
+    } else if (_data == "end"){
+      if (_data == "end" && this.currentSlide == this.lesson.content.length - 1){
+        let dialogRef = this.dialog.open(EndComponent);
+        dialogRef.componentInstance.chapter = this.c_chapter;
+        dialogRef.componentInstance.unit = this.c_unit;
+        dialogRef.componentInstance.lesson = this.c_lesson;
+        dialogRef.afterClosed().subscribe(val => {
+          if (val) {
+            this.router.navigate([val]);
+          }
+        });
+      } else {
+        this.nextSlide();
+      }
     } else {
       this.loaded = (_data && _data.loaded); 
     }   
-  }
-
-  @Output() getBookMark(){
-    let r = this.currentComponent.getBookMark();
-    r.chapterId = this.data.chapterid;
-    r.unitId = this.data.unitid;
-    r.lessonId = this.data.lessonid;
-    r.currentSlide = this.data.currentSlide;
-
-    let slide = this.data.lesson.content[this.data.currentSlide];
-    r.name = slide.name;
-
-    return r;
-  }
-  
+  }  
 }
