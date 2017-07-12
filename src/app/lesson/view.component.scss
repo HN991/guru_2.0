@@ -7,11 +7,23 @@
         vertical-align: middle;
         cursor: pointer;
         height: 100%;
+        opacity: 1;
+        transition: all .5s;
 
         md-icon{
             position: relative;
             top: 50%;
             transform: translateY(-50%);
+        }
+
+        &.adaptive{
+            opacity: 0;
+            &.prev{
+
+            }
+            &.next{
+                
+            }
         }
     }
 }
