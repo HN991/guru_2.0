@@ -12,7 +12,7 @@ export class QuestionBankDBService {
 
   public constructor(private zone:NgZone) {
     if(!this.isInstantiated) {
-        this.databaseName = "stb_science";
+        this.databaseName = "stb_science_questionbank";
         this.database = new PouchDB(this.databaseName);
         this.createIndex();
         this.isInstantiated = true;
