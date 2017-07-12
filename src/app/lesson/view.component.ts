@@ -22,7 +22,7 @@ import { MdDialog, MdDialogRef }        from '@angular/material';
 import { EndComponent }                 from './dialogs/end/end.component';
 
 import { AdaptiveLearningService }      from '../services/adaptive-learning.service';
-
+import { DragAndDropComponent }         from './activities/drag-and-drop/drag-and-drop.component';
 @Component({
   selector: 'app-view',
   styleUrls: ['./view.component.scss'],
@@ -147,7 +147,11 @@ export class ViewComponent implements AfterViewInit {
         //pick a random one
         let quiz = quizes[ Math.floor(quizes.length * Math.random()) ];
 
-        this.currentModule = this.loadComponent(new ContentItem(McqComponent, quiz)); 
+        if (quiz.type == "mcq"){
+          this.currentModule = this.loadComponent(new ContentItem(McqComponent, quiz)); 
+        } else if (quiz.type == "dnd"){
+          this.currentModule = this.loadComponent(new ContentItem(DragAndDropComponent, {}));
+        }
         this.adaptive = false;
         this.inAdaptiveSession = true;
       });
