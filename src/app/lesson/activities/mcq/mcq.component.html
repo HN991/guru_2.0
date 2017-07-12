@@ -1,3 +1,12 @@
 <p>
-  mcq works!
+  <md-radio-group>
+    <div *ngFor="let ans of data.data.answer; let i = index;" >
+      <md-radio-button value="{{i}}" (click)="answer(i)">{{ans}}</md-radio-button>
+    </div>
+  </md-radio-group>
+
+  <button md-button *ngIf="correct === null" (click)="check()">Check</button>
+
+  <button md-button *ngIf="correct === true" (click)="end()">Correct</button>
+  <button md-button *ngIf="correct === false" (click)="end_goback()">Incorrect</button>
 </p>

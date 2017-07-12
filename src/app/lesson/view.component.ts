@@ -4,7 +4,6 @@ import { Component, Input, Output, EventEmitter,
 import { Router, ActivatedRoute, Params } from '@angular/router';
 import { Location } from '@angular/common';
 
-
 import { Headers, Http }                from '@angular/http';
 import { ContentComponentInterface, ContentDirective, 
          ContentItem }                  from './contents';
@@ -17,13 +16,12 @@ import { McqComponent }                 from './activities/mcq/mcq.component';
 import { PageService }                  from '../services/page.service';      
 import { BookmarkService }              from '../components/bookmarks/service/bookmark.service';      
 import { DB }                           from '../services/db.service';
+import { QuestionBankDBService }        from '../services/questionbank.dbservice.service'
 
-import { MdDialog, MdDialogRef } from '@angular/material';
-import { EndComponent }         from './dialogs/end/end.component';
+import { MdDialog, MdDialogRef }        from '@angular/material';
+import { EndComponent }                 from './dialogs/end/end.component';
 
-import { AdaptiveLearningService }         from '../services/adaptive-learning.service';
-
-
+import { AdaptiveLearningService }      from '../services/adaptive-learning.service';
 
 @Component({
   selector: 'app-view',
@@ -49,9 +47,11 @@ export class ViewComponent implements AfterViewInit {
   c_lesson:number;
 
   adaptive:boolean;
+  inAdaptiveSession:boolean;
 
   constructor(private http:Http,
     private db:DB, 
+    private questionBankService:QuestionBankDBService, 
     private _componentFactoryResolver: ComponentFactoryResolver,
     private route: ActivatedRoute,
     private router: Router,
@@ -136,10 +136,22 @@ export class ViewComponent implements AfterViewInit {
   }
 
   nextSlide(){
+    if (this.inAdaptiveSession) return;
     if (this.adaptive){
       console.log("Found adaptive");
-      this.currentModule = this.loadComponent(new ContentItem(McqComponent, {})); 
-      this.adaptive = false;
+      this.questionBankService.find(this.c_chapter, this.c_unit, this.c_lesson, this.currentSlide+1).then((res:any) =>{
+        console.log(res);
+
+        let quizes = res.docs;
+        
+        //pick a random one
+        let quiz = quizes[ Math.floor(quizes.length * Math.random()) ];
+
+        this.currentModule = this.loadComponent(new ContentItem(McqComponent, quiz)); 
+        this.adaptive = false;
+        this.inAdaptiveSession = true;
+      });
+
       return;     
     }
     if (this.currentSlide+1 >= this.lesson.content.length) return;
@@ -152,6 +164,14 @@ export class ViewComponent implements AfterViewInit {
     if (this.currentSlide <= 0) return;
     this.canGoPrevious = true;
     this.currentSlide--;
+    this.startSlides();
+  }
+
+  gotoSlide(id){
+    if (id < 0 || id > this.lesson.content.length) return;
+    if (this.currentSlide > 0) this.canGoPrevious = true;
+    if (this.currentSlide < this.lesson.content.length) this.canGoNext = true;
+    this.currentSlide = id;
     this.startSlides();
   }
 
@@ -185,6 +205,12 @@ export class ViewComponent implements AfterViewInit {
       } else {
         this.nextSlide();
       }
+    } else if (_data.adaptive && _data.result == true) {
+      this.inAdaptiveSession = false;
+      this.nextSlide();
+    } else if (_data.adaptive && _data.result == false) {
+      this.inAdaptiveSession = false;
+      this.gotoSlide(this.currentSlide);
     } else {
       this.loaded = (_data && _data.loaded); 
     }   

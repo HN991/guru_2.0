@@ -1,5 +1,7 @@
 import { NgZone, Injectable, EventEmitter } from '@angular/core';
 import * as PouchDB from 'pouchdb';
+import * as PouchFind from 'pouchdb-find';
+PouchDB.plugin(PouchFind);
 
 @Injectable()
 export class QuestionBankDBService {
@@ -12,6 +14,7 @@ export class QuestionBankDBService {
     if(!this.isInstantiated) {
         this.databaseName = "stb_science";
         this.database = new PouchDB(this.databaseName);
+        this.createIndex();
         this.isInstantiated = true;
     }
     this.init();
@@ -47,6 +50,38 @@ export class QuestionBankDBService {
         live: true
     }).on("change", change => {
         this.listener.emit(change);
+    });
+  }
+
+  private createIndex(){
+    this.database.createIndex({
+        index: {
+            fields: ['chapter','unit','lesson','qtype']
+        }
+    }).then(function (result) {
+    // yo, a result
+    }).catch(function (err) {
+    // ouch, an error
+    });
+  }
+
+  public find(_chapter, _unit, _lesson, _slide){
+    return new Promise((resolve, reject) => {
+        this.database.find({
+            selector:{
+                chapter: Number(_chapter),
+                unit: Number(_unit),
+                lesson: Number(_lesson),
+                slide:Number(_slide),
+                type:"question",
+                }
+        }).then(function (result) {
+            resolve(result);
+        // yo, a result
+        }).catch(function (err) {
+        // ouch, an error
+            resolve(err);
+        });
     });
   }
 

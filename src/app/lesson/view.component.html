@@ -1,12 +1,20 @@
 <div id="view" layout="row">
-    <div flex="10" [ngClass]="{'tc-blue-A200':canGoPrevious, 'tc-blue-grey-400':!canGoPrevious}" class="slide-navigation prev" (click)="PreviousSlide()">
+    <div flex="10" 
+        [ngClass]="{'tc-blue-A200':canGoPrevious&&!inAdaptiveSession, 'tc-blue-grey-400':!canGoPrevious, 'tc-blue-grey-400':inAdaptiveSession}" 
+        class="slide-navigation prev" 
+        (click)="PreviousSlide()">
         <md-icon>arrow_back</md-icon>
     </div>
     <div flex="80" class="slide-view">
-        <md-spinner [ngClass]="{'hidden':loaded}"></md-spinner>
-        <div style="height: 100%;" [ngClass]="{'hidden':!loaded}"><ng-template content-host></ng-template></div>
+        <md-spinner *ngIf="!loaded"></md-spinner>
+        <div style="height: 100%;" [ngClass]="{'hidden':!loaded}">
+            <ng-template content-host></ng-template>
+        </div>
     </div>
-    <div flex="10" [ngClass]="{'tc-blue-A200':canGoNext, 'tc-blue-grey-400':!canGoNext}" class="slide-navigation next" (click)="nextSlide()">
+    <div flex="10" 
+        [ngClass]="{'tc-blue-A200':canGoNext&&!inAdaptiveSession, 'tc-blue-grey-400':!canGoNext, 'tc-blue-grey-400':inAdaptiveSession}" 
+        class="slide-navigation next"
+        (click)="nextSlide()">
         <md-icon>arrow_forward</md-icon>
     </div>
 </div>
