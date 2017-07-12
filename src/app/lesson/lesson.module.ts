@@ -21,7 +21,8 @@ import { EndComponent }         from './dialogs/end/end.component';
 import { AdaptiveLearningService }         from '../services/adaptive-learning.service';
 
 import { McqComponent }         from './activities/mcq/mcq.component';
-
+import { DragAndDropComponent } from './activities/drag-and-drop/drag-and-drop.component';
+import { DragulaModule } from 'ng2-dragula';
 
 @NgModule({
   imports: [
@@ -32,7 +33,8 @@ import { McqComponent }         from './activities/mcq/mcq.component';
     VgCoreModule,
     VgControlsModule,
     VgOverlayPlayModule,
-    VgBufferingModule
+    VgBufferingModule,
+    DragulaModule,
   ],
   declarations: [
     ContentDirective,
@@ -41,17 +43,19 @@ import { McqComponent }         from './activities/mcq/mcq.component';
     ImageComponent,
     VideoComponent,
     EndComponent,
-    McqComponent
+    McqComponent,
+    DragAndDropComponent
   ],
   entryComponents: [ 
     VideoComponent,
     html5Component,
     ImageComponent,
     EndComponent,
-    McqComponent
+    McqComponent,
+    DragAndDropComponent
   ],
   providers:[
-    AdaptiveLearningService
+    AdaptiveLearningService,
   ]
 })
 export class LessonModule { }
