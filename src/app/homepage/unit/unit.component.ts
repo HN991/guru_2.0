@@ -3,7 +3,9 @@ import { Router, ActivatedRoute, Params } from '@angular/router';
 import { InfoContentComponentInterface } from '../info';
 
 import { DB }             from '../../services/db.service';
-import { PageService }    from '../../services/page.service';      
+import { PageService }    from '../../services/page.service';   
+
+import bodymovin    from 'bodymovin';      
 
 @Component({
   selector: 'app-unit',
@@ -30,6 +32,30 @@ export class LessoninfoComponent implements OnInit, InfoContentComponentInterfac
           this.createBreadCrumb();
         });
     });
+  }
+
+  ngAfterViewInit(){
+    setTimeout(()=>{
+      this.addAnimation('img-test', 'assets/icons/test.json');
+      this.addAnimation('img-section', 'assets/icons/lesson-section.json');
+      this.addAnimation('img-shortnotes', 'assets/icons/shortnotes.json');
+      this.addAnimation('img-textbook', 'assets/icons/textbook.json');
+      this.addAnimation('img-activity', 'assets/icons/activits.json');
+    });
+  }
+
+  addAnimation(container, path){
+    let items:any = Array.from(<HTMLCollection>document.getElementsByClassName(container));
+    items.forEach(element => {
+      bodymovin.loadAnimation({
+        container: element, // the dom element that will contain the animation
+        renderer: 'svg',
+        loop: true,
+        autoplay: true,
+        path:path // the path to the animation json
+      });
+    });
+
   }
 
   createBreadCrumb(){

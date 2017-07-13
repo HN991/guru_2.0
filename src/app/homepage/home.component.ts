@@ -7,6 +7,8 @@ import { InfoContentDirective, InfoContentComponentInterface, InfoContentItem } 
 
 import { PageService }    from '../services/page.service';      
 
+import bodymovin    from 'bodymovin';      
+
 @Component({
   selector: 'app-home',
   templateUrl: 'home.component.html',
@@ -22,5 +24,13 @@ export class HomeComponent implements AfterViewInit {
 
   ngAfterViewInit(){
     this.pageService.updatePageTitle("");
+
+    bodymovin.loadAnimation({
+      container: document.getElementById('img-instruction'), // the dom element that will contain the animation
+      renderer: 'svg',
+      loop: true,
+      autoplay: true,
+      path: 'assets/images/instructions.json' // the path to the animation json
+    });
   }
 }

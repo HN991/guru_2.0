@@ -5,7 +5,7 @@ import * as PouchDB from 'pouchdb';
 export class PouchDBService {
   private isInstantiated: boolean;
   private databaseName: any;
-  private database: PouchDB;
+  private database;
   private listener: EventEmitter<any> = new EventEmitter();
   private userid=1;
 

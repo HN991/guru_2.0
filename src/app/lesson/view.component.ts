@@ -143,6 +143,8 @@ export class ViewComponent implements AfterViewInit {
         console.log(res);
 
         let quizes = res.docs;
+
+        if (quizes.length > 0){
         
         //pick a random one
         let quiz = quizes[ Math.floor(quizes.length * Math.random()) ];
@@ -154,6 +156,12 @@ export class ViewComponent implements AfterViewInit {
         }
         this.adaptive = false;
         this.inAdaptiveSession = true;
+
+        } else {
+          this.nextSlide();
+          this.adaptive = false;
+          this.inAdaptiveSession = false;
+        }
       });
 
       return;     

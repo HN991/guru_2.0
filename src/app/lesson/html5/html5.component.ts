@@ -96,10 +96,14 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
       } else {
         handleComplete();
       }
+      _t.callBack.emit({loaded:true});
+      
       function handleFileLoad(evt) {	
         if (evt.item.type == "image") { images[evt.item.id] = evt.result; }	
       }
       function handleComplete(evt = null) {
+        console.log("complete");
+        
         if (evt != null){
           var queue, ssMetadata;
           queue = evt.target;
@@ -117,12 +121,12 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
         //Registers the "tick" event listener.
         createjs.Ticker.setFPS(lib.properties.fps);
         createjs.Ticker.addEventListener("tick", stage);
-
+        
         function makeResponsive(isResp, respDim, isScale, scaleType) {
           let lastW, lastH, lastS=1;		
           window.addEventListener('resize', resizeCanvas);		
           resizeCanvas();		
-          function resizeCanvas() {			
+          function resizeCanvas() {
             var w = lib.properties.width, h = lib.properties.height;			
             var iw = slide_view_div.clientWidth, ih=slide_view_div.clientHeight;			
             var pRatio = window.devicePixelRatio || 1, xRatio=iw/w, yRatio=ih/h, sRatio=1;			
@@ -151,11 +155,9 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
           }
         }
         makeResponsive(true,'both',false,1);
-
-        _t.callBack.emit({loaded:true});
       }
 
-      function playSound(id, loop) {
+      window['playSound']=function (id, loop) {
         return createjs.Sound.play(id, createjs.Sound.INTERRUPT_EARLY, 0, 0, loop);
       }
 
