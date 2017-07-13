@@ -46,8 +46,8 @@ export class ViewComponent implements AfterViewInit {
   c_unit:number;
   c_lesson:number;
 
-  adaptive:boolean;
-  inAdaptiveSession:boolean;
+  adaptive:boolean =false;
+  inAdaptiveSession:boolean =false;
 
   constructor(private http:Http,
     private db:DB, 
@@ -149,9 +149,9 @@ export class ViewComponent implements AfterViewInit {
         //pick a random one
         let quiz = quizes[ Math.floor(quizes.length * Math.random()) ];
 
-        if (quiz.type == "mcq"){
+        if (quiz.qtype == "mcq"){
           this.currentModule = this.loadComponent(new ContentItem(McqComponent, quiz)); 
-        } else if (quiz.type == "dnd"){
+        } else if (quiz.qtype == "dnd"){
           this.currentModule = this.loadComponent(new ContentItem(DragAndDropComponent, {}));
         }
         this.adaptive = false;
