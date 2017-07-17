@@ -22,6 +22,16 @@ export class LessoninfoComponent implements OnInit, InfoContentComponentInterfac
     private route: ActivatedRoute,
     private router: Router,
     private pageService:PageService) {
+
+      this.pageService.route.subscribe(()=>{
+        setTimeout(()=>{
+          this.addAnimation('img-test', 'assets/icons/test.json');
+          this.addAnimation('img-section', 'assets/icons/lesson-section.json');
+          this.addAnimation('img-shortnotes', 'assets/icons/shortnotes.json');
+          this.addAnimation('img-textbook', 'assets/icons/textbook.json');
+          this.addAnimation('img-activity', 'assets/icons/activits.json');
+        });
+      })
   }
 
   ngOnInit() {
@@ -34,18 +44,27 @@ export class LessoninfoComponent implements OnInit, InfoContentComponentInterfac
     });
   }
 
+  ngOnDestroy(){
+    console.log('ngOnDestroy');
+  }
+
   ngAfterViewInit(){
-    setTimeout(()=>{
-      this.addAnimation('img-test', 'assets/icons/test.json');
-      this.addAnimation('img-section', 'assets/icons/lesson-section.json');
-      this.addAnimation('img-shortnotes', 'assets/icons/shortnotes.json');
-      this.addAnimation('img-textbook', 'assets/icons/textbook.json');
-      this.addAnimation('img-activity', 'assets/icons/activits.json');
-    });
+    console.log('ngAfterViewInit');
+  }
+
+  ngOnChanges(){
+    console.log('ngOnChanges');
+  }
+
+  ngAfterContentInit(){
+    console.log('ngAfterContentInit');
+    
+
   }
 
   addAnimation(container, path){
-    let items:any = Array.from(<HTMLCollection>document.getElementsByClassName(container));
+    let info:any = document.getElementsByClassName('home-lessoninfo')[0];
+    let items:any = Array.from(<HTMLCollection>info.getElementsByClassName(container));
     items.forEach(element => {
       bodymovin.loadAnimation({
         container: element, // the dom element that will contain the animation

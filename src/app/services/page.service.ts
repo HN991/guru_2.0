@@ -15,10 +15,11 @@ export class PageService {
      router.events.subscribe(data=>{
       if (data instanceof NavigationEnd){
         console.log(data);
-        let i = data.url.indexOf("/",1);
-        i = i > 0 ? i-1: data.url.length;
-        this._currentPage = data.url.substr(1, i);
-        this._pagedata = data.url.substr(1).split("/");
+        let url = data.urlAfterRedirects ? data.urlAfterRedirects : data.url;
+        let i = url.indexOf("/",1);
+        i = i > 0 ? i-1: url.length;
+        this._currentPage = url.substr(1, i);
+        this._pagedata = url.substr(1).split("/");
         this.route.emit(this._currentPage);
       }
     });

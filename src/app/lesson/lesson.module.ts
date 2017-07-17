@@ -23,6 +23,7 @@ import { AdaptiveLearningService }         from '../services/adaptive-learning.s
 import { McqComponent }         from './activities/mcq/mcq.component';
 import { DragAndDropComponent } from './activities/drag-and-drop/drag-and-drop.component';
 import { DragulaModule } from 'ng2-dragula';
+import { AcceloComponent } from './activities/accelo/accelo.component';
 
 @NgModule({
   imports: [
@@ -44,7 +45,8 @@ import { DragulaModule } from 'ng2-dragula';
     VideoComponent,
     EndComponent,
     McqComponent,
-    DragAndDropComponent
+    DragAndDropComponent,
+    AcceloComponent
   ],
   entryComponents: [ 
     VideoComponent,

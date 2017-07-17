@@ -1,6 +1,6 @@
-<td-layout navigationRoute="/">
+<td-layout navigationRoute="/" layout="row">
     <header-comp #header id="head" [data]="headerData" (callBack)="headerCallBack($event)"></header-comp>
-    <div id="body" [style.height]="style.body.height">
+    <div id="body" [style.height]="style.body.height" [style.padding-top]="style.body.paddingTop">
         <md-sidenav-container>
             <md-sidenav #sidenav mode="side" opened="true" flex="25">
                 <app-home-sidebar #sidebar [appdata]="headerData"  [chapters]="chapters"

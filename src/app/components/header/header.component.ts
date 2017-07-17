@@ -1,8 +1,10 @@
 import { Injectable, Component, Input, Output, EventEmitter, NgZone } from '@angular/core';
 import { Router, ActivatedRoute, Params } from '@angular/router';
-import { PageService } from '../../services/page.service';
 import { Headers, Http } from '@angular/http';
 import { Location } from '@angular/common';
+
+import { PageService } from '../../services/page.service';
+import { IconService } from '../../services/icon.service';
 
 import { DB }                     from '../../services/db.service';
 
@@ -17,7 +19,7 @@ import { BookmarkService }        from '../../components/bookmarks/service/bookm
 export class HeaderComponent {
   @Input() data:any;
   @Output() callBack:EventEmitter<any> = new EventEmitter();
-  current_page;
+  current_page = 'home';
   pageData;
   pageTitle:string = '';
   breadCrumb:any[];
@@ -27,6 +29,7 @@ export class HeaderComponent {
       private db:DB, 
       private bookmarkService: BookmarkService,
       private pageService:PageService,
+      private iconService:IconService,
       private _location: Location,
       private router: Router
       ){
@@ -45,6 +48,17 @@ export class HeaderComponent {
       this.pageTitle = '';
       this.breadCrumb = JSON.parse(val);
     });
+
+    this.iconService.addSvgIcon('s_exam'      , 'assets/icons/s_test.svg');
+    this.iconService.addSvgIcon('s_lesson'    , 'assets/icons/s_lesson-section.svg');
+    this.iconService.addSvgIcon('s_shortnotes', 'assets/icons/s_shortnotes.svg');
+    this.iconService.addSvgIcon('s_textbook'  , 'assets/icons/s_textbook.svg');
+    this.iconService.addSvgIcon('s_acti'      , 'assets/icons/s_acti.svg');
+
+    this.iconService.addSvgIcon('tb_bookmark' , 'assets/icons/tb_bookmark.svg');
+    this.iconService.addSvgIcon('tb_tags'     , 'assets/icons/tb_tags.svg');
+    this.iconService.addSvgIcon('tb_summary'  , 'assets/icons/tb_summary.svg');
+    this.iconService.addSvgIcon('tb_textbook' , 'assets/icons/tb_textbook.svg');
   }
 
   updateSettings(key, value){
@@ -82,7 +96,7 @@ export class HeaderComponent {
     this.callBack.emit("menu");
   }
 
-  menu_settings(){
+  userprofile(){
     //this.callBack.emit("menu_settings");
       this.router.navigate(['/profile']);
   }

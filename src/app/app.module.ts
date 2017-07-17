@@ -62,6 +62,8 @@ import { IntroComponent }       from './intro/intro.component';
 //import { ProfileComponent }   from './pages/profile/profile.component';
 //import { IntroComponent }     from './components/intro/intro.component';
 
+import { Geolocation }            from '@ionic-native/geolocation';
+
 
 @NgModule(
   {
@@ -90,7 +92,8 @@ import { IntroComponent }       from './intro/intro.component';
       PouchDBService,
       QuestionBankDBService,
       BookmarkService,
-      IconService
+      IconService,
+      Geolocation
     ],
     declarations: [
       AppComponent,

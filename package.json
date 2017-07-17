@@ -50,9 +50,11 @@
     "ng2-dragula": "^1.5.0",
     "pouchdb": "^6.2.0",
     "pouchdb-find": "^6.2.0",
-    "rxjs": "^5.4.1",
     "videogular2": "^4.2.0",
     "yuki-createjs": "0.0.3",
+    "@ionic-native/core": "^4.0.0",
+    "@ionic-native/geolocation": "^4.0.0",
+    "rxjs": "^5.4.1",
     "zone.js": "^0.8.12"
   },
   "devDependencies": {

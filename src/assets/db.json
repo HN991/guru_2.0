@@ -33,16 +33,6 @@
 							"content": [
 								{
 									"id": "1",
-									"name": "විභාජක පටක වර්ගීකරණය",
-									"type": "activity",
-									"data": {
-										"id": "slide_05",
-										"url": "html5/slide_05/slide_05.js",
-										"call": "slide_05"
-									}
-								},
-								{
-									"id": "2",
 									"name": "ජීවී පටක හැදින්වීම",
 									"type": "video",
 									"adaptive": true,

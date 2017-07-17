@@ -6,10 +6,6 @@ import { Headers, Http }        from '@angular/http';
 
 import { HeaderComponent }      from './components/header/header.component';
 
-//import { QuizComponent  }       from './pages/quiz/quiz.component';
-
-//import { PageDirective, PageComponentInterface, PageItem }  from './pages/pages';
-
 import { MdIconRegistry }         from '@angular/material';
 import { DomSanitizer }           from '@angular/platform-browser';
 
@@ -21,7 +17,7 @@ import { BookmarkService }        from './components/bookmarks/service/bookmark.
 import { SidebarComponent }       from './components/sidebar/sidebar.component';
 
 import { PageService }            from './services/page.service';
-
+import { Geolocation }            from '@ionic-native/geolocation';
 
 @Component({
   selector: 'app-root',
@@ -45,6 +41,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
   chapters:any = []; 
   selectedChapterId:any; 
   showUnitButtonsOnSideBar:any = false; 
+  oldHeaderHeight:number = 0;
 
   style:any = {
     body:{
@@ -58,8 +55,15 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
         private database: PouchDBService,
         private bookmarkService: BookmarkService,
         private router: Router,
-        private pageService:PageService
-        ){ }
+        private pageService:PageService,
+        private geolocation: Geolocation
+        ){
+          document.addEventListener('DOMContentLoaded', ()=>{
+            geolocation.getCurrentPosition().then(pos => {
+              console.log('lat: ' + pos.coords.latitude + ', lon: ' + pos.coords.longitude);
+            });
+          }, false);
+        }
 
   ngOnChanges() {
       let head = document.getElementById("st-header");
@@ -72,7 +76,8 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
 
       //this.style.body.height = (height-head.offsetHeight-foot.offsetHeight) + "px";
       this.style.body.height = (height-head.offsetHeight) + "px";
-
+      this.style.body.paddingTop = head.offsetHeight + "px";
+      this.oldHeaderHeight = head.offsetHeight;
       console.log(this.style.body.height);
   }
 
@@ -85,6 +90,15 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
             val == 'chapter' ||
             val == 'unit'
             ) this.sidenav.open(); else this.sidenav.close();
+
+        /*let j = 0;
+        let i = setInterval(()=>{
+          this.ngOnChanges();
+          j++;
+          if (j > 10) {
+            clearInterval(i);
+          }
+        }, 100);    */
       }
     );
 
@@ -94,6 +108,10 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
   }
 
   ngAfterViewChecked() {
+    //console.log('update');
+    //let head = document.getElementById("st-header");
+    
+    //setTimeout(()=>{if (head.offsetHeight != this.oldHeaderHeight) this.ngOnChanges()});
   }
 
   headerCallBack(ev){
