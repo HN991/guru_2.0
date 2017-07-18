@@ -115,6 +115,7 @@ ngx-charts-line-chart {
 
 * {
     font-family: 'Malithi Web', RobotoDraft, Roboto, "Helvetica Neue", sans-serif;
+    transition: all .4s;
 }
 
 button {
@@ -218,7 +219,7 @@ app-home{
     height: 100%;
     width: 100%;
     background-color: #62b5f7;
-    background-image: url('./assets/main-back.jpg');
+    background-image: url('assets/main-back.jpg');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;

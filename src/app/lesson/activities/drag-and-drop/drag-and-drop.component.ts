@@ -8,16 +8,16 @@ import { ContentComponentInterface, ContentDirective, ContentItem }    from '../
 })
 export class DragAndDropComponent implements ContentComponentInterface, OnInit {
   @Input() data: any;
-  @Output() callBack:EventEmitter<Object> = new EventEmitter();
+  @Output() callBack: EventEmitter<Object> = new EventEmitter();
 
   constructor() { }
 
   ngOnInit() {
-      setTimeout(()=>{
-      this.callBack.emit({loaded:true});
+      setTimeout(() => {
+      this.callBack.emit({loaded: true});
     });
   }
 
-  
+
 
 }

@@ -7,8 +7,8 @@ import { MdDialog, MdDialogRef, MdInputModule } from '@angular/material';
   styleUrls: ['./add-dialog.component.scss']
 })
 export class AddDialogComponent implements OnInit {
-  public defaultValue:string = "";
-  
+  public defaultValue = '';
+
   constructor(public dialogRef: MdDialogRef<AddDialogComponent>) { }
 
   ngOnInit() {

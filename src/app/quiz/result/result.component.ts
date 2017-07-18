@@ -6,10 +6,10 @@ import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
   styleUrls: ['./result.component.scss']
 })
 export class QuizResultComponent implements OnInit {
-  @Input() data:any = { marks:"0", max_mark:"0", outof:"0/0", percentage:"0", tries:"0", 
-                    isPassed:false, feedback:"ඔබ පරීක්ෂණයෙන් අසමත් වී ඇත" };
-  @Output() callBack:EventEmitter<Object> = new EventEmitter();
-  result="";
+  @Input() data: any = { marks: '0', max_mark: '0', outof: '0/0', percentage: '0', tries: '0',
+                    isPassed: false, feedback: 'ඔබ පරීක්ෂණයෙන් අසමත් වී ඇත' };
+  @Output() callBack: EventEmitter<Object> = new EventEmitter();
+  result= '';
 
   constructor() { }
 
@@ -17,11 +17,11 @@ export class QuizResultComponent implements OnInit {
   }
 
   doRetry(){
-    this.callBack.emit("retry");
+    this.callBack.emit('retry');
   }
 
   doOK(){
-    this.callBack.emit("ok");
+    this.callBack.emit('ok');
   }
 
 }

@@ -1,6 +1,7 @@
 <td-layout navigationRoute="/" layout="row">
     <header-comp #header id="head" [data]="headerData" (callBack)="headerCallBack($event)"></header-comp>
-    <div id="body" [style.height]="style.body.height" [style.padding-top]="style.body.paddingTop">
+    <div id="body" [style.height]="style.body.height" [style.padding-top]="style.body.paddingTop"
+    [style.background-image]="'url(assets/images/main-background.png)'">
         <md-sidenav-container>
             <md-sidenav #sidenav mode="side" opened="true" flex="25">
                 <app-home-sidebar #sidebar [appdata]="headerData"  [chapters]="chapters"
@@ -10,9 +11,6 @@
             <div class="background" flex>
                 <!--<ng-template app-router-outlet></ng-template>-->
                 <router-outlet></router-outlet>
-                <video loop autoplay>
-                    <source src="./assets/images/background_animation.mp4" type="video/mp4">
-                </video>
             </div>
             <md-sidenav #sidenavRight mode="over" align="end" opened="false" flex="25" class="right-side-nav">
                 <app-bookmarks></app-bookmarks>

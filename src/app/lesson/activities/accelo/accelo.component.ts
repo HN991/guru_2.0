@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { DeviceMotion, DeviceMotionAccelerationData, DeviceMotionAccelerometerOptions } from '@ionic-native/device-motion';
 
 @Component({
   selector: 'app-accelo',
@@ -7,9 +8,19 @@ import { Component, OnInit } from '@angular/core';
 })
 export class AcceloComponent implements OnInit {
 
-  constructor() { }
+  accelo_options: DeviceMotionAccelerometerOptions = {
+    frequency: 100
+  };
+  constructor(private deviceMotion: DeviceMotion) {
+    this.deviceMotion.watchAcceleration(this.accelo_options).subscribe(
+      (acceleration: DeviceMotionAccelerationData) => {
+        console.log(acceleration);
+      }
+    );
+  }
 
   ngOnInit() {
+
   }
 
 }

@@ -3,11 +3,11 @@ import { Component, AfterViewInit, ViewChild, Input, Output, ComponentFactoryRes
 import { Headers, Http }  from '@angular/http';
 import { DB }             from '../services/db.service';
 
-import { InfoContentDirective, InfoContentComponentInterface, InfoContentItem } from './info';
+import { PageService }    from '../services/page.service';
 
-import { PageService }    from '../services/page.service';      
+import bodymovin    from 'bodymovin';
 
-import bodymovin    from 'bodymovin';      
+declare var SVGRect;
 
 @Component({
   selector: 'app-home',
@@ -16,21 +16,21 @@ import bodymovin    from 'bodymovin';
 })
 export class HomeComponent implements AfterViewInit {
 
-  constructor(public http:Http, private db:DB, 
+  constructor(public http: Http, private db: DB,
   private _componentFactoryResolver: ComponentFactoryResolver,
-  private pageService:PageService
+  private pageService: PageService
   ){
   }
 
   ngAfterViewInit(){
-    this.pageService.updatePageTitle("");
+    this.pageService.updatePageTitle('');
 
-    bodymovin.loadAnimation({
+    /*bodymovin.loadAnimation({
       container: document.getElementById('img-instruction'), // the dom element that will contain the animation
       renderer: 'svg',
       loop: true,
       autoplay: true,
       path: 'assets/images/instructions.json' // the path to the animation json
-    });
+    });*/
   }
 }

@@ -33,7 +33,7 @@ import { FooterComponent }      from './footer/footer.component';
     SanitizeHtmlPipe,
     FooterComponent
   ],
-  providers:[
+  providers: [
     MCQService
   ]
 })

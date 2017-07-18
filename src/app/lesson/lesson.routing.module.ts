@@ -1,11 +1,13 @@
 import { NgModule }            from '@angular/core';
 import { Routes,
          RouterModule }        from '@angular/router';
-         
+
 import { ViewComponent }        from './view.component';
 import { html5Component }       from './html5/html5.component';
 import { ImageComponent }       from './image/image.component';
 import { VideoComponent }       from './video/video.component';
+
+import { VgFullscreenAPI } from 'videogular2/core';
 
 const routes: Routes = [
   { path: ':chapter/:unit/:id', component: ViewComponent },
@@ -14,6 +16,7 @@ const routes: Routes = [
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
+  providers: [VgFullscreenAPI]
 })
 export class LessonRoutingModule {}

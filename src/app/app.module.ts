@@ -3,7 +3,7 @@ import { NgModule }             from '@angular/core';
 import { FormsModule }          from '@angular/forms';
 import { HttpModule }           from '@angular/http';
 import { MaterialModule }       from '@angular/material';
-import { BrowserAnimationsModule, NoopAnimationsModule } from '@angular/platform-browser/animations'
+import { BrowserAnimationsModule, NoopAnimationsModule } from '@angular/platform-browser/animations';
 
 import { AppComponent }         from './app';
 
@@ -72,11 +72,11 @@ import { Geolocation }            from '@ionic-native/geolocation';
       MaterialModule,
       BrowserAnimationsModule,
       NoopAnimationsModule,
-      
+
       CovalentLayoutModule,
       CovalentHighlightModule,
       CovalentExpansionPanelModule,
-      
+
       BrowserModule,
       FormsModule,
       HttpModule,
@@ -86,9 +86,9 @@ import { Geolocation }            from '@ionic-native/geolocation';
       VgBufferingModule*/
     ],
     providers: [
-      Script, 
-      PageService, 
-      DB, 
+      Script,
+      PageService,
+      DB,
       PouchDBService,
       QuestionBankDBService,
       BookmarkService,
@@ -117,14 +117,14 @@ import { Geolocation }            from '@ionic-native/geolocation';
       AddDialogComponent,
       IntroComponent,
     ],
-    entryComponents: [ 
+    entryComponents: [
       //HomeComponent,
       //ViewComponent,
       //InfoComponent,
       //LessoninfoComponent,
-       
-      /*html5Component, 
-      ImageComponent, 
+
+      /*html5Component,
+      ImageComponent,
       VideoComponent,
       TextbookComponent,*/
       AddDialogComponent

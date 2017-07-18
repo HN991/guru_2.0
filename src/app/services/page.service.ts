@@ -4,22 +4,23 @@ import { Observable, Subscription } from 'rxjs';
 
 @Injectable()
 export class PageService {
-  private _currentPage:string = "";
-  private _pagedata:string[] = [];
+  private _currentPage = '';
+  private _pagedata: string[] = [];
   @Output() route: EventEmitter<string> = new EventEmitter();
   @Output() pageTitle: EventEmitter<string> = new EventEmitter();
   @Output() pageTitleBreadCrumb: EventEmitter<string> = new EventEmitter();
+  @Output() fullscreen: EventEmitter<boolean> = new EventEmitter();
 
   constructor(
-    private router: Router) { 
-     router.events.subscribe(data=>{
+    private router: Router) {
+     router.events.subscribe(data => {
       if (data instanceof NavigationEnd){
         console.log(data);
-        let url = data.urlAfterRedirects ? data.urlAfterRedirects : data.url;
-        let i = url.indexOf("/",1);
-        i = i > 0 ? i-1: url.length;
+        const url = data.urlAfterRedirects ? data.urlAfterRedirects : data.url;
+        let i = url.indexOf('/', 1);
+        i = i > 0 ? i - 1 : url.length;
         this._currentPage = url.substr(1, i);
-        this._pagedata = url.substr(1).split("/");
+        this._pagedata = url.substr(1).split('/');
         this.route.emit(this._currentPage);
       }
     });
@@ -33,11 +34,11 @@ export class PageService {
     return this._pagedata;
   }
 
-  updatePageTitle(title:string){
+  updatePageTitle(title: string){
     this.pageTitle.emit(title);
   }
 
-  updatePageBreadCrumb(items:any[]){
+  updatePageBreadCrumb(items: any[]){
     this.pageTitleBreadCrumb.emit(JSON.stringify(items));
   }
 

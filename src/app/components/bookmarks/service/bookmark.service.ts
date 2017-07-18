@@ -4,9 +4,9 @@ import { MdDialog, MdDialogRef } from '@angular/material';
 import { AddDialogComponent } from './add-dialog/add-dialog.component';
 
 export class Bookmark {
-  name:string;
-  data:any;
-  constructor(_name:string, _data:any){
+  name: string;
+  data: any;
+  constructor(_name: string, _data: any){
     this.name = _name;
     this.data = _data;
   };
@@ -14,12 +14,12 @@ export class Bookmark {
 
 @Injectable()
 export class BookmarkService {
-  bookmarks:Bookmark[];
+  bookmarks: Bookmark[];
 
-  tmpData:any = false;
-  tmpName:string = null;
+  tmpData: any = false;
+  tmpName: string = null;
 
-  constructor(private userDB:PouchDBService, public dialog: MdDialog) {
+  constructor(private userDB: PouchDBService, public dialog: MdDialog) {
     this.getAllBookmarks();
   }
 
@@ -28,7 +28,7 @@ export class BookmarkService {
       if (this.bookmarks){
         resolve(this.bookmarks);
       } else {
-        this.userDB.get("bookmarks").then((result) => {
+        this.userDB.get('bookmarks').then((result) => {
           this.bookmarks = result.data;
           resolve(this.bookmarks);
         }, error => {
@@ -39,21 +39,21 @@ export class BookmarkService {
     });
   }
 
-  public getBookmark(index:number){
+  public getBookmark(index: number){
     return new Promise((resolve, reject) => {
-      this.getAllBookmarks().then((result:Bookmark[]) => {
-          if (result.length > index) 
+      this.getAllBookmarks().then((result: Bookmark[]) => {
+          if (result.length > index)
             resolve(result[index]);
           else
-            resolve(false);            
-      })
+            resolve(false);
+      });
     });
   }
 
-  private append(name:string, link:any){
+  private append(name: string, link: any){
   }
 
-  public setData(data:any, defaultName:string = ""){
+  public setData(data: any, defaultName: string = ''){
     this.tmpData = data;
     this.tmpName = defaultName;
   }
@@ -63,23 +63,23 @@ export class BookmarkService {
       console.log(`No data or name found ${JSON.stringify(this.tmpData)}  ${this.tmpName}`);
       return;
     }
-    let dialogRef = this.dialog.open(AddDialogComponent);
+    const dialogRef = this.dialog.open(AddDialogComponent);
     dialogRef.componentInstance.defaultValue = this.tmpName;
     dialogRef.afterClosed().subscribe(val => {
       if (val) {
         this.bookmarks.push(new Bookmark(val, this.tmpData));
-        this.userDB.put("bookmarks", {data:this.bookmarks});
+        this.userDB.put('bookmarks', {data: this.bookmarks});
       }
     });
   }
 
   public remove(index){
-    this.bookmarks.splice(index,1);
-    this.userDB.put("bookmarks", {data:this.bookmarks});
+    this.bookmarks.splice(index, 1);
+    this.userDB.put('bookmarks', {data: this.bookmarks});
   }
 
   public clear(){
-    this.userDB.put("bookmarks", {data:[]});
+    this.userDB.put('bookmarks', {data: []});
   }
 
 }

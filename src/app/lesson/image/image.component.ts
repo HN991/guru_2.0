@@ -12,9 +12,9 @@ import 'rxjs/Rx';
 export class ImageComponent implements ContentComponentInterface, AfterViewInit, OnDestroy, OnInit {
   @Input() data: any;
   imageObj = new Image();
-  @Output() callBack:EventEmitter<Object> = new EventEmitter();
+  @Output() callBack: EventEmitter<Object> = new EventEmitter();
 
-  constructor(public http:Http){ 
+  constructor(public http: Http){
   }
 
   ngOnInit() {
@@ -25,34 +25,34 @@ export class ImageComponent implements ContentComponentInterface, AfterViewInit,
     this.drawImage();
   }
 
-  drawImage(){    
-    let slide_view_div: HTMLDivElement = <HTMLDivElement>document.getElementsByClassName('slide-view')[0];
-    let canvas: HTMLCanvasElement = <HTMLCanvasElement>document.getElementById('image-canvas');
+  drawImage(){
+    const slide_view_div: HTMLDivElement = <HTMLDivElement>document.getElementsByClassName('slide-view')[0];
+    const canvas: HTMLCanvasElement = <HTMLCanvasElement>document.getElementById('image-canvas');
     canvas.width = slide_view_div.clientWidth;
     canvas.height = slide_view_div.clientHeight;
-    slide_view_div.addEventListener("resize", function(){
+    slide_view_div.addEventListener('resize', function(){
       console.log('resized');
     });
-    
-    let context:CanvasRenderingContext2D = canvas.getContext('2d');
+
+    const context: CanvasRenderingContext2D = canvas.getContext('2d');
     context.clearRect(0, 0, canvas.width, canvas.height);
-    
-    var _t = this;
+
+    const _t = this;
 
     this.imageObj.onload = () => {
       this.data.loaded = true;
-      let wrh = this.imageObj.width / this.imageObj.height;
+      const wrh = this.imageObj.width / this.imageObj.height;
       let newWidth = canvas.width;
       let newHeight = newWidth / wrh;
       if (newHeight > canvas.height) {
           newHeight = canvas.height;
-          newWidth = newHeight*wrh;
+          newWidth = newHeight * wrh;
       }
-      let _x = (canvas.width-newWidth)/2;
-      let _y = (canvas.height-newHeight)/2;
+      const _x = (canvas.width - newWidth) / 2;
+      const _y = (canvas.height - newHeight) / 2;
       context.drawImage(this.imageObj, _x, _y, newWidth, newHeight);
 
-      _t.callBack.emit({loaded:true});
+      _t.callBack.emit({loaded: true});
     };
     this.imageObj.src = this.data.url;
   }
@@ -63,7 +63,7 @@ export class ImageComponent implements ContentComponentInterface, AfterViewInit,
 
   @Output() getBookMark(){
     return {
-      "data"    :this.data,
+      'data'    : this.data,
     };
   }
 }

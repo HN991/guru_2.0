@@ -1,35 +1,35 @@
-import {Injectable} from "@angular/core";
+import {Injectable} from '@angular/core';
 import { Headers, Http } from '@angular/http';
 
 declare var document: any;
 
 @Injectable()
 export class Script {
-    constructor(private http:Http) {}
+    constructor(private http: Http) {}
 
-    removeReference(filename, filetype="js"){
-        var targetelement=(filetype=="js")? "script" : (filetype=="css")? "link" : "none" //determine element type to create nodelist from
-        var targetattr=(filetype=="js")? "src" : (filetype=="css")? "href" : "none" //determine corresponding attribute to test for
-        var allsuspects=document.getElementsByTagName(targetelement)
-        for (var i=allsuspects.length; i>=0; i--){ //search backwards within nodelist for matching elements to remove
-        if (allsuspects[i] && allsuspects[i].getAttribute(targetattr)!=null && allsuspects[i].getAttribute(targetattr).indexOf(filename)!=-1)
-            allsuspects[i].parentNode.removeChild(allsuspects[i]) //remove element by calling parentNode.removeChild()
+    removeReference(filename, filetype= 'js'){
+        const targetelement = (filetype == 'js') ? 'script' : (filetype == 'css') ? 'link' : 'none'; //determine element type to create nodelist from
+        const targetattr = (filetype == 'js') ? 'src' : (filetype == 'css') ? 'href' : 'none'; //determine corresponding attribute to test for
+        const allsuspects = document.getElementsByTagName(targetelement);
+        for (let i = allsuspects.length; i >= 0; i--){ //search backwards within nodelist for matching elements to remove
+        if (allsuspects[i] && allsuspects[i].getAttribute(targetattr) != null && allsuspects[i].getAttribute(targetattr).indexOf(filename) != -1)
+            allsuspects[i].parentNode.removeChild(allsuspects[i]); //remove element by calling parentNode.removeChild()
         }
     }
     removeScript(name: string) {
-        let elem=document.getElementById(name);
+        const elem = document.getElementById(name);
         elem.parentNode.removeChild(elem);
     }
     loadScriptInject(src: string, id: string) {
         return new Promise((resolve, reject) => {
             //load script
-            let script = document.createElement('script');
+            const script = document.createElement('script');
             script.type = 'text/javascript';
             script.id  = id;
             script.src = src;
             if (script.readyState) {  //IE
                 script.onreadystatechange = () => {
-                    if (script.readyState === "loaded" || script.readyState === "complete") {
+                    if (script.readyState === 'loaded' || script.readyState === 'complete') {
                         script.onreadystatechange = null;
                         resolve({script: name, loaded: true, status: 'Loaded'});
                     }
@@ -40,7 +40,7 @@ export class Script {
                 };
             }
             script.onerror = (error: any) => resolve({script: name, loaded: false, status: 'Loaded'});
-            document.getElementsByTagName('scriptloader')[0].innerHTML = "";
+            document.getElementsByTagName('scriptloader')[0].innerHTML = '';
             document.getElementsByTagName('scriptloader')[0].appendChild(script);
         });
     }

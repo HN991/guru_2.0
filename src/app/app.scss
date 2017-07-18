@@ -1,9 +1,14 @@
 #body{
     //padding-top: 146px;   
     height: 100%;
-    //transition: all 0.1s;
+    transition: all .2s;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
 }
+
 md-sidenav-container, router-outlet{
+    background-color: transparent;
     height: 100%;
     md-sidenav{
         background-color: #ebeff2;
@@ -17,12 +22,13 @@ md-sidenav-container, router-outlet{
 }
 
 /deep/ .mat-sidenav-content{
-    background-color: #64b5f6;
+    background-color: transparent;
     overflow: hidden;
 }
 .background{
     height: 100%;
     overflow: auto;
+
     video{
         width: 100%;
         height: auto;

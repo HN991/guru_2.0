@@ -8,9 +8,9 @@ import { MdDialog, MdDialogRef, MdInputModule } from '@angular/material';
 })
 export class EndComponent implements OnInit {
 
-  chapter:number;
-  unit:number;
-  lesson:number;
+  chapter: any;
+  unit: any;
+  lesson: any;
 
   constructor(public dialogRef: MdDialogRef<EndComponent>) { }
 
@@ -18,30 +18,30 @@ export class EndComponent implements OnInit {
   }
 
   ngAfterViewInit() {
-    let bg: HTMLDivElement = <HTMLDivElement>document.getElementById('end-comp');
-    bg.parentElement.parentElement.style.backgroundColor = "#62b5f7";
-    bg.parentElement.parentElement.style.backgroundImage = "url('./assets/endlessonback.png')";
-    bg.parentElement.parentElement.style.backgroundRepeat = "no-repeat";
-    bg.parentElement.parentElement.style.backgroundSize = "cover";
+    const bg: HTMLDivElement = <HTMLDivElement>document.getElementById('end-comp');
+    bg.parentElement.parentElement.style.backgroundColor = '#62b5f7';
+    bg.parentElement.parentElement.style.backgroundImage = 'url(\'assets/endlessonback.png\')';
+    bg.parentElement.parentElement.style.backgroundRepeat = 'no-repeat';
+    bg.parentElement.parentElement.style.backgroundSize = 'cover';
   }
-  
+
   close(page, id){
-    let link:any = false;
+    let link: any = false;
     switch (page){
       case 'exam':
-        link = `exam/${this.chapter}/${this.unit}/${this.lesson}`;
+        link = `exam/${this.chapter.id}/${this.unit.id}/${this.lesson.id}`;
         break;
       case 'shortnote':
-        link = `shortnote/${this.chapter}/${this.unit}/${this.lesson}`;
+        link = `shortnote/${this.chapter.id}/${this.unit.id}/${this.lesson.id}`;
         break;
       case 'activity':
-        link = `activity/${this.chapter}/${this.unit}/${this.lesson}`;
+        link = `activity/${this.chapter.id}/${this.unit.id}/${this.lesson.id}`;
         break;
       case 'lesson':
-        link = `lesson/${this.chapter}/${this.unit}/${this.lesson}`;
+        link = `lesson/${this.chapter.id}/${this.unit.id}/${this.lesson.id}`;
         break;
       case 'textbook':
-        link = `textbook/${this.chapter}/${this.unit}/${this.lesson}`;
+        link = `textbook/${this.chapter.id}/${this.unit.id}/${this.lesson.id}`;
         break;
     }
     this.dialogRef.close(link);

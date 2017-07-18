@@ -17,34 +17,39 @@ import { BookmarkService }        from '../../components/bookmarks/service/bookm
   styleUrls: ['./header.scss']
 })
 export class HeaderComponent {
-  @Input() data:any;
-  @Output() callBack:EventEmitter<any> = new EventEmitter();
+  @Input() data: any;
+  @Output() callBack: EventEmitter<any> = new EventEmitter();
   current_page = 'home';
   pageData;
-  pageTitle:string = '';
-  breadCrumb:any[];
+  pageTitle = '';
+  breadCrumb: any[];
 
-  showBack:Boolean = false;
-  constructor(private zone:NgZone,
-      private db:DB, 
+  public realHeight = 50;
+
+  showBack: Boolean = false;
+  constructor(private zone: NgZone,
+      private db: DB,
       private bookmarkService: BookmarkService,
-      private pageService:PageService,
-      private iconService:IconService,
+      private pageService: PageService,
+      private iconService: IconService,
       private _location: Location,
       private router: Router
       ){
     window['header'] = this;
-    this.data = {settings:{name:"", subname:""}};
-    this.pageService.route.subscribe(val=>{
+    this.data = {settings: {name: '', subname: ''}};
+    this.pageService.route.subscribe(val => {
       this.current_page = val;
+
+      if (val == 'lesson') this.realHeight = 100;
+      else this.realHeight = 50;
     });
 
-    this.pageService.pageTitle.subscribe(val =>{
+    this.pageService.pageTitle.subscribe(val => {
       this.pageTitle = val;
       this.breadCrumb = [];
     });
 
-    this.pageService.pageTitleBreadCrumb.subscribe(val =>{
+    this.pageService.pageTitleBreadCrumb.subscribe(val => {
       this.pageTitle = '';
       this.breadCrumb = JSON.parse(val);
     });
@@ -77,23 +82,23 @@ export class HeaderComponent {
 
   bookmark(){
     //this.callBack.emit("bookmark");
-    let name = "";
+    const name = '';
     /*if (this.current_page == 'lesson'){
       let pageData:string[] = this.pageService.getCurrentPageData();
       this.db.getLessonById(pageData[1],pageData[2],pageData[3]).then((lesson:any)=>{
         this.bookmarkService.add(this._location.path(), this.pageTitle);
       });
-    } else 
+    } else
     this.bookmarkService.add(this._location.path());*/
     this.bookmarkService.add();
   }
 
   showBookmarks(){
-    this.callBack.emit("show_bookmarks");
+    this.callBack.emit('show_bookmarks');
   }
 
   showMenu(){
-    this.callBack.emit("menu");
+    this.callBack.emit('menu');
   }
 
   userprofile(){
@@ -101,9 +106,15 @@ export class HeaderComponent {
       this.router.navigate(['/profile']);
   }
 
-  search(){
-    
-  }
+  search(){}
+  showTags(){}
+  showNotesBookmarks(){}
+  gotoExam(){}
+  gotoLesson(){}
+  gotoShortnotes(){}
+  gotoTextBook(){}
+  gotoActivitiy(){}
+
 }
 
 /*

@@ -7,38 +7,38 @@ import {MdCheckboxModule} from '@angular/material';
   styleUrls: ['./view.component.scss']
 })
 export class QuizViewComponent implements OnInit {
-  @Input() question:any;
-  @Output() callBack:EventEmitter<Object> = new EventEmitter();
+  @Input() question: any;
+  @Output() callBack: EventEmitter<Object> = new EventEmitter();
   @ViewChildren('options') options: QueryList<MdCheckboxModule>;
-  pattern:Array<Number>;
+  pattern: Array<Number>;
   constructor() { }
 
   ngOnInit() {
     this.pattern = [];
     if (this.question && this.question.userAnswer) this.question.userAnswer.forEach((element) => {
-      this.options.toArray().forEach((elem:any)=>{
-        if (element.id == elem.value)elem.checked = true
+      this.options.toArray().forEach((elem: any) => {
+        if (element.id == elem.value)elem.checked = true;
       });
     });
   }
 
   doChange(event){
-    let target = event.source;
-    let checkedIndex = parseInt(target.value);
-    if(this.question.type=="checkbox"){
-      if(target.checked){
+    const target = event.source;
+    const checkedIndex = parseInt(target.value);
+    if (this.question.type == 'checkbox'){
+      if (target.checked){
         this.question.userAnswer.push(checkedIndex);
-        this.pattern.push(checkedIndex);    
+        this.pattern.push(checkedIndex);
       }else{
-        let index = this.question.userAnswer.indexOf(checkedIndex);
-        if(index>-1){
-          this.question.userAnswer.splice(index,1);
+        const index = this.question.userAnswer.indexOf(checkedIndex);
+        if (index > -1){
+          this.question.userAnswer.splice(index, 1);
         }
       }
     }else{
-      this.options.toArray().forEach((elem:any)=>{elem.checked = false});
+      this.options.toArray().forEach((elem: any) => {elem.checked = false; });
       target.checked = true;
-      this.pattern.push(checkedIndex);    
+      this.pattern.push(checkedIndex);
       this.question.userAnswer = [checkedIndex];
     }
   }
@@ -46,7 +46,7 @@ export class QuizViewComponent implements OnInit {
   submitAnswer(){
     this.question.lock = true;
     this.question.pattern = this.pattern;
-    this.callBack.emit("submit");
+    this.callBack.emit('submit');
   }
 
 }

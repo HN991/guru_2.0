@@ -1,6 +1,8 @@
 #view{
     height: 100%;
     background-color: #f5f5f5;
+    overflow: hidden;
+    position: relative;
     
     .slide-navigation {
         text-align: center;
@@ -40,3 +42,84 @@ md-spinner{
 .hidden{
     display: none;
 }
+
+#fsiocn{
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    border-radius: 50% !important;
+    z-index: 10000;
+    background-color: transparent;
+    box-shadow: none;
+}
+
+#thumbs-wrapper{
+    overflow: hidden;
+    overflow-y: auto;
+    
+    .thumbnail{
+        height: 120px;
+
+        .number{
+            height: 42px;
+            width: 42px;
+            border: 1px solid #d3d7da;
+            text-align: center;
+            margin: 10px;
+            border-radius: 30px;
+            display: block;
+            float: left;
+            font-size: 1.4em;
+            line-height: 2em;
+            &.active{
+                background-color: #309ef4;
+                color: #fff;
+            }      
+        }
+        .thumb{
+            display: block;
+            float: left;
+            width: 130px;
+
+            img{
+                width: 120px;
+                height: 67px;
+                background-color: red;
+            }
+            #name{
+
+            }
+        }
+    }
+}
+
+.slide-view{
+    background-color: white;
+
+    &.full{
+        max-width: 100%;
+    }
+
+    .view-wrapper{
+        height: 100%;
+        background-color: white;
+        #title{
+            font-size: 1.5em;
+        }
+    }
+}
+
+.content-list{
+    transition: all .4s;
+    overflow: hidden;
+    position: absolute;
+    right: 0;
+    top: 0;
+    height: 100%;
+    width: 20%;
+    background-color: white;
+    &.hide{
+        right: -25%;
+    }
+}
+
