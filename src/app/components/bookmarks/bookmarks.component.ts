@@ -12,16 +12,16 @@ export class BookmarksComponent implements OnInit {
   allBookmarks = [];
 
   constructor(
-    private bookmarkService:BookmarkService,
+    private bookmarkService: BookmarkService,
     private router: Router
   ) { }
 
   ngOnInit() {
-    this.bookmarkService.getAllBookmarks().then((data:any) => this.allBookmarks = data )
+    this.bookmarkService.getAllBookmarks().then((data: any) => this.allBookmarks = data );
   }
 
-  goto(index:number){
-    this.bookmarkService.getBookmark(index).then((result:any)=>{
+  goto(index: number){
+    this.bookmarkService.getBookmark(index).then((result: any) => {
       console.log(result);
       if (result.data.type == 'lesson'){
         this.router.navigate([`${result.data.url}/${result.data.slide}`]);
@@ -29,8 +29,8 @@ export class BookmarksComponent implements OnInit {
     });
   }
 
-  remove(index:number){
-    this.bookmarkService.remove(index)
+  remove(index: number){
+    this.bookmarkService.remove(index);
   }
 
 }

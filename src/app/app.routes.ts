@@ -7,7 +7,8 @@ import { IntroComponent }                from './intro/intro.component';
 //import { ProfileComponent }    from './pages/profile/profile.component';
 
 export const routes: Routes = [
-  { path: '', redirectTo:'home', pathMatch: 'full' },
+  { path: '', redirectTo: 'login', pathMatch: 'full' },
+  { path: 'login', loadChildren: './user/user.module#UserModule' },
   { path: 'home', loadChildren: './homepage/homepage.module#HomepageModule' },
   { path: 'chapter', loadChildren: './homepage/homepage.module#HomepageModule' },
   { path: 'unit', loadChildren: './homepage/homepage.module#HomepageModule' },

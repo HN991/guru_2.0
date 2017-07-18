@@ -1,20 +1,36 @@
+<button md-mini-fab id="fsiocn" (click)="toggleFullscreen()"><md-icon>{{fsIcon}}</md-icon></button>
+
 <div id="view" layout="row">
-    <div flex="10" 
+    <!--<div flex="10" 
         [ngClass]="{'tc-blue-A200':canGoPrevious&&!inAdaptiveSession, 'tc-blue-grey-400':!canGoPrevious, 'tc-blue-grey-400':inAdaptiveSession}" 
         class="slide-navigation prev" 
         (click)="PreviousSlide()">
         <md-icon>arrow_back</md-icon>
-    </div>
-    <div flex="80" class="slide-view">
+    </div>-->
+    <div flex="80" [ngClass]="{'full':isFullscreen}" layout-padding class="slide-view"> 
+        <!--  *ngClass="{'full':isFullscreen}"   -->
         <md-spinner *ngIf="!loaded"></md-spinner>
-        <div style="height: 100%;" [ngClass]="{'hidden':!loaded}">
+        <div class="view-wrapper" [ngClass]="{'hidden':!loaded}">
+            <div id="title">{{slide.name}}</div>
             <ng-template content-host></ng-template>
         </div>
     </div>
-    <div flex="10" 
+    <div flex="20" layout-padding class="content-list" [ngClass]="{'hide':isFullscreen}">
+        <!--   *ngClass="{'hide':isFullscreen}"  -->
+        <div id="thumbs-wrapper">
+            <div class="thumbnail" *ngFor="let page of this.lesson.content; let i = index" (click)="gotoSlide(i)">
+                <span class="number" [ngClass]="{'active':currentSlide==i}">{{page.id}}</span>
+                <span class="thumb">
+                    <img src="assets/data/{{c_chapter}}/{{c_unit}}/{{c_lesson}}/{{page.id}}.png" />
+                    <div id="name">{{page.name}}</div>
+                </span>
+            </div>
+        </div>
+    </div>
+    <!--<div flex="10" 
         [ngClass]="{'tc-blue-A200':canGoNext&&!inAdaptiveSession, 'tc-blue-grey-400':!canGoNext, 'tc-blue-grey-400':inAdaptiveSession}" 
         class="slide-navigation next"
         (click)="nextSlide()">
         <md-icon>arrow_forward</md-icon>
-    </div>
+    </div>-->
 </div>

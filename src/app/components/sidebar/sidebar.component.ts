@@ -11,35 +11,35 @@ import { TdExpansionPanelComponent } from '@covalent/core';
   styleUrls: ['./sidebar.component.scss']
 })
 export class SidebarComponent implements OnInit {
-  @Input() appdata:any = {view:false, settings:{}, user:{name:"Kasun Jayawardana"}};;
-  @Input() chapters:any = false;
-  @Input() showUnitButtons:any;
-  @Output() callBack:EventEmitter<Object> = new EventEmitter();
-  selectedChapter:any = false;
-  @Input() selectedUnit:any;
+  @Input() appdata: any = {view: false, settings: {}, user: {name: 'Kasun Jayawardana'}}; ;
+  @Input() chapters: any = false;
+  @Input() showUnitButtons: any;
+  @Output() callBack: EventEmitter<Object> = new EventEmitter();
+  selectedChapter: any = false;
+  @Input() selectedUnit: any;
 
-  @ViewChild('courses') courses:TdExpansionPanelComponent;
-  @ViewChild('units') units:TdExpansionPanelComponent;
+  @ViewChild('courses') courses: TdExpansionPanelComponent;
+  @ViewChild('units') units: TdExpansionPanelComponent;
 
   params;
   current_page;
- 
+
   constructor(
-    private db:DB,
-    private pageService:PageService,
+    private db: DB,
+    private pageService: PageService,
     private route: ActivatedRoute,
     private router: Router,
-    private iconService: IconService, 
+    private iconService: IconService,
     ) {
   }
 
   ngOnInit() {
-    this.route.params.subscribe((value:Params)=>{
+    this.route.params.subscribe((value: Params) => {
       this.params = value;
     });
 
-    this.pageService.route.subscribe(val=>{
-      let pageData:string[] = this.pageService.getCurrentPageData();
+    this.pageService.route.subscribe(val => {
+      const pageData: string[] = this.pageService.getCurrentPageData();
       this.current_page = val;
 
       if (pageData[0] == 'chapter'){
@@ -49,7 +49,7 @@ export class SidebarComponent implements OnInit {
       if (pageData[0] == 'unit'){
         this.selectedChapter = false;
         this.db.getChapterById(pageData[1]).then(
-          (chapter:any)=>{
+          (chapter: any) => {
           this.iconService.buildUnitIcon(chapter.icon);
           this.selectedChapter = chapter;
           this.getUnit(Number(pageData[2]));
@@ -58,27 +58,27 @@ export class SidebarComponent implements OnInit {
     });
   }
 
-  unitClick(id:Number){
+  unitClick(id: Number){
     this.getUnit(id);
     //this.callBack.emit({call:"unit", values:[this.selectedChapter.id, id]});
     this.router.navigate(['unit', this.selectedChapter.id, id]);
   }
 
-  getUnit(id:Number){
-    this.db.getUnitById(this.selectedChapter.id, id).then(unit=>{
+  getUnit(id: Number){
+    this.db.getUnitById(this.selectedChapter.id, id).then(unit => {
       this.selectedUnit = unit;
     });
   }
 
-  chapterClick(id:Number){
-    this.getChapter(id);  
+  chapterClick(id: Number){
+    this.getChapter(id);
     //this.callBack.emit({call:"chapter", values:[id]});
     this.router.navigate(['chapter', id]);
   }
 
-  getChapter(id:Number){
+  getChapter(id: Number){
     this.selectedChapter = false;
-    this.db.getChapterById(id).then((chapter:any)=>{
+    this.db.getChapterById(id).then((chapter: any) => {
       this.iconService.buildUnitIcon(chapter.icon);
       this.selectedChapter = chapter;
       this.selectedUnit = false;

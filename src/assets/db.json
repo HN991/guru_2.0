@@ -1,12 +1,12 @@
 {
 	"$schema": "./db.schema.json",
-	"chapters": [
+"chapters": [
 		{
 			"id": 1,
 			"name": "ජීවී ප‍ටක",
 			"icon": "course1.svg",
 			"poster": "original.png",
-			"objective": "<p>බහු ෙසෙලික ජීවිියකුගේ දේහයේ එක් සංවිධාන මට්ටමක් ලෙස පටක පිළිබ`ද ව 10 ශ්‍රේණියේ දී ඔබ අධ්‍යයනය කර ඇත. පටක පිළිබ`ද තවදුරටත් හැදෑරීම මෙම පරිච්ෙඡ්දයේ දී සිදු කෙරේ.</p>",
+			"objective": "<p>බහු ෙසෙලික ජීවිියකුගේ දේහයේ එක් සංවිධාන මට්ටමක් ලෙස පටක පිළිබ`ද ව 10 ශ්‍රේණියේ දී ඔබ අධ්‍යයනය කර ඇත. පටක පිළිබ`ද තවදුරටත් හැදෑරීම මෙම පරිච්ෙඡ්දයේ දී සිදු කෙරේ.</p> <p>බහු ෙසෙලික ජීවිියකුගේ දේහයේ එක් සංවිධාන මට්ටමක් ලෙස පටක පිළිබ`ද ව 10 ශ්‍රේණියේ දී ඔබ අධ්‍යයනය කර ඇත. පටක පිළිබ`ද තවදුරටත් හැදෑරීම මෙම පරිච්ෙඡ්දයේ දී සිදු කෙරේ.</p> <p>බහු ෙසෙලික ජීවිියකුගේ දේහයේ එක් සංවිධාන මට්ටමක් ලෙස පටක පිළිබ`ද ව 10 ශ්‍රේණියේ දී ඔබ අධ්‍යයනය කර ඇත. පටක පිළිබ`ද තවදුරටත් හැදෑරීම මෙම පරිච්ෙඡ්දයේ දී සිදු කෙරේ.</p> <p>බහු ෙසෙලික ජීවිියකුගේ දේහයේ එක් සංවිධාන මට්ටමක් ලෙස පටක පිළිබ`ද ව 10 ශ්‍රේණියේ දී ඔබ අධ්‍යයනය කර ඇත. පටක පිළිබ`ද තවදුරටත් හැදෑරීම මෙම පරිච්ෙඡ්දයේ දී සිදු කෙරේ.</p> <p>බහු ෙසෙලික ජීවිියකුගේ දේහයේ එක් සංවිධාන මට්ටමක් ලෙස පටක පිළිබ`ද ව 10 ශ්‍රේණියේ දී ඔබ අධ්‍යයනය කර ඇත. පටක පිළිබ`ද තවදුරටත් හැදෑරීම මෙම පරිච්ෙඡ්දයේ දී සිදු කෙරේ.</p>",
 			"summary": "<p>බහු ෙසෙලික ජීවිියකුගේ දේහයේ එක් සංවිධාන මට්ටමක් ලෙස පටක පිළිබ`ද ව 10 ශ්‍රේණියේ දී ඔබ අධ්‍යයනය කර ඇත. පටක පිළිබ`ද තවදුරටත් හැදෑරීම මෙම පරිච්ෙඡ්දයේ දී සිදු කෙරේ.</p>",
 			"units": [
 				{
@@ -18,34 +18,15 @@
 							"id": 1,
 							"color": "#62ff00",
 							"name": "ජීවී පටක - හැදින්වීම",
-							"exam": [
-								{
-									"id": "1",
-									"name": "ප්‍රශ්ණ පත්‍රය ",
-									"data": {
-										"url": "quiz/question_bank.xml"
-									}
-								}
-							],
+							"exam": [],
 							"shortnote": 1,
 							"textbook": 5,
 							"activity": [],
 							"content": [
 								{
 									"id": "1",
-									"name": "විභාජක පටක වර්ගීකරණය",
-									"type": "activity",
-									"data": {
-										"id": "slide_05",
-										"url": "html5/slide_05/slide_05.js",
-										"call": "slide_05"
-									}
-								},
-								{
-									"id": "2",
 									"name": "ජීවී පටක හැදින්වීම",
 									"type": "video",
-									"adaptive": true,
 									"data": {
 										"url": [
 											{
@@ -151,7 +132,13 @@
 							"color": "#ff0000",
 							"name": "විභාජක පටක",
 							"exam": [
-								
+								{
+									"id": "1",
+									"name": "ප්‍රශ්ණ පත්‍රය ",
+									"data": {
+										"url": "quiz/question_bank.xml"
+									}
+								}
 							],
 							"shortnote": 3,
 							"textbook": 5,
@@ -1718,12 +1705,329 @@
 		},
 		{
 			"id": 7,
-			"name": "රසායනික ප්‍රතික්‍රියා ආශ්‍රිත තාප විපර්යාස",
-			"poster": "original.jpg",
+			"name": "අම්ල, භස්ම හා ලවණ",
 			"icon": "course7.svg",	
+			"poster": "original.jpg",
 			"objective": "<p></p>",
 			"summary": "<p></p>",
-			"units": []
+			"units": [{
+					"id": 3,
+					"name": "භස්ම",
+					"color": "#ff0000",
+					"lessons": [
+						{
+							"id": 1,
+							"color": "#62ff00",
+							"name": "භස්ම - හැඳින්වීම",
+							"exam": [],
+							"shortnote": 1,
+							"textbook": 5,
+							"activity": [],
+							"content": [
+								{
+                                     
+									"id": "1",
+									"name": "භස්ම - හැඳින්වීම",
+									"type": "video",
+									"data": {
+										"url": [
+											{
+												"src": "videos/slide_01.mp4",
+												"type": "video/mp4"
+											}
+										]
+									}
+								},
+								{
+                                     
+									"id": "2",
+									"name": "භස්ම - හැඳින්වීම",
+									"type": "video",
+									"data": {
+										"url": [
+											{
+												"src": "videos/slide_02.mp4",
+												"type": "video/mp4"
+											}
+										]
+									}
+								},
+								{
+                                     
+									"id": "3",
+									"name": "භස්ම - හැඳින්වීම",
+									"type": "video",
+									"data": {
+										"url": [
+											{
+												"src": "videos/slide_03.mp4",
+												"type": "video/mp4"
+											}
+										]
+									}
+								},
+								{
+                                     
+									"id": "4",
+									"name": "භස්මයක් යනු කුමක් ද?",
+									"type": "video",
+									"data": {
+										"url": [
+											{
+												"src": "videos/slide_04.mp4",
+												"type": "video/mp4"
+											}
+										]
+									}
+								}
+					        ]
+						},
+				        {
+							"id": 2,
+							"color": "#62ff00",
+							"name": "භස්ම",
+							"exam": [],
+							"shortnote": 1,
+							"textbook": 5,
+							"activity": [],
+							"content": [
+								{
+									"id": "1",
+									"name": "ප‍්‍රබල භස්ම",
+									"type": "video",
+									"data": {
+										"url": [
+											{
+												"src": "videos/slide_05.mp4",
+												"type": "video/mp4"
+											}
+										]
+									}
+								},
+								{
+									"id": "2",
+									"name": "දුබල භස්ම",
+									"type": "activity",
+									"data": {
+										"id": "slide_04",
+										"url": "html5/slide_04/slide_06.js",
+										"call": "slide_04"
+									}
+								},                               
+                                {
+									"id": "3",
+									"name": "භස්මවල ගුණ",
+									"type": "video",
+									"data": {
+										"url": [
+											{
+												"src": "videos/slide_07.mp4",
+												"type": "video/mp4"
+											}
+										]
+									}
+                        	    },	
+								{
+									"id": "4",
+									"name": "භස්මවල ගුණ",
+									"type": "video",
+									"data": {
+										"url": [
+											{
+												"src": "videos/slide_08.mp4",
+												"type": "video/mp4"
+											}
+										]
+									}
+                        	    },	
+								{
+									"id": "5",
+									"name": "භස්ම කිහිපයක භාවිත අවස්ථා",
+									"type": "video",
+									"data": {
+										"url": [
+											{
+												"src": "videos/slide_09.mp4",
+												"type": "video/mp4"
+											}
+										]
+									}
+                        	    }	
+                            ]
+                        },
+                        {
+							"id": 3,
+							"color": "#62ff00",
+							"name": "අම්ල භස්ම දර්ශක",
+							"exam": [],
+							"shortnote": 1,
+							"textbook": 5,
+							"activity": [],
+							"content": [
+								{
+                                    
+									"id": "1",
+									"name": "අම්ල භස්ම දර්ශක",
+									"type": "video",
+									"data": {
+										"url": [
+											{
+												"src": "videos/slide_10.mp4",
+												"type": "video/mp4"
+											}
+										]
+									}
+								},
+								{
+                                    
+									"id": "2",
+									"name": "දර්ශක භාවිතයෙන් අම්ල භස්ම හඳුනාගැනීම",
+									"type": "video",
+									"data": {
+										"url": [
+											{
+												"src": "videos/slide_11.mp4",
+												"type": "video/mp4"
+											}
+										]
+									}
+								},
+								{
+                                    
+									"id": "3",
+									"name": "දර්ශක භාවිතයෙන් අම්ල භස්ම හඳුනාගැනීම",
+									"type": "video",
+									"data": {
+										"url": [
+											{
+												"src": "videos/slide_12.mp4",
+												"type": "video/mp4"
+											}
+										]
+									}
+								},
+                                {
+                                    
+									"id": "4",
+									"name": "දර්ශක භාවිතයෙන් අම්ල භස්ම හඳුනාගැනීම",
+									"type": "video",
+									"data": {
+										"url": [
+											{
+												"src": "videos/slide_13.mp4",
+												"type": "video/mp4"
+											}
+										]
+									}
+								}
+					        ]
+                        },
+                         {
+ 
+ 
+							"id": 4,
+							"color": "#62ff00",
+							"name": "pH පරිමාණය",
+							"exam": [],
+							"shortnote": 1,
+							"textbook": 5,
+							"activity": [],
+							"content": [
+
+                                	{
+                                     
+									"id": "1",
+									"name": "pH පරිමාණය",
+									"type": "video",
+									"data": {
+										"url": [
+											{
+												"src": "videos/slide_14.mp4",
+												"type": "video/mp4"
+											}
+										]
+									}
+								}
+					        ]
+
+                        },
+                        {
+ 
+ 
+							"id": 5,
+							"color": "#62ff00",
+							"name": "pH කඩදාසි",
+							"exam": [],
+							"shortnote": 1,
+							"textbook": 5,
+							"activity": [],
+							"content": [
+								{
+                                     
+									"id": "1",
+									"name": "pH කඩදාසි",
+									"type": "video",
+									"data": {
+										"url": [
+											{
+												"src": "videos/slide_15.mp4",
+												"type": "video/mp4"
+											}
+										]
+									}
+								}
+					        ]
+
+                        },
+                        {
+ 
+ 
+							"id": 6,
+							"color": "#62ff00",
+							"name": "භස්ම",
+							"exam": [],
+							"shortnote": 1,
+							"textbook": 5,
+							"activity": [],
+							"content": [
+								{
+                                     
+									"id": "1",
+									"name": "අභ්‍යාසය 1",
+									"type": "activity",
+									"data": {
+										"url": [
+											{
+												"id": "slide_16",
+												"url": "html5/slide_16/slide_16.js",
+												"call": "slide_16"
+											}
+										]
+									}
+								},
+                                {
+                                     
+									"id": "2",
+									"name": "අභ්‍යාසය 2",
+									"type": "activity",
+									"data": {
+										"url": [
+											{
+												"id": "slide_17",
+												"url": "html5/slide_17/slide_17.js",
+												"call": "slide_17"
+											}
+										]
+									}
+								}
+					        ]
+
+                        }
+						
+                       
+                    ]
+                }
+				]
 		},
 		{
 			"id": 8,
@@ -2606,13 +2910,14 @@
 		},
 		{
 			"id": 10,
-			"name": "ඉලෙක්ට්‍රොනික විද්‍යාව",
+			"name": "විද්‍යුත් රසායනය",
 			"icon": "course10.svg",	
 			"poster": "original.jpg",
 			"objective": "<p></p>",
 			"summary": "<p></p>",
 			"units": []
 		},
+		
 		{
 			"id": 11,
 			"name": "විද්‍යුත් රසායනය",

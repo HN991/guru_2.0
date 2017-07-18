@@ -3,7 +3,7 @@ import { NgModule }             from '@angular/core';
 import { FormsModule }          from '@angular/forms';
 import { HttpModule }           from '@angular/http';
 import { MaterialModule }       from '@angular/material';
-import { BrowserAnimationsModule, NoopAnimationsModule } from '@angular/platform-browser/animations'
+import { BrowserAnimationsModule, NoopAnimationsModule } from '@angular/platform-browser/animations';
 
 import { AppComponent }         from './app';
 
@@ -62,6 +62,8 @@ import { IntroComponent }       from './intro/intro.component';
 //import { ProfileComponent }   from './pages/profile/profile.component';
 //import { IntroComponent }     from './components/intro/intro.component';
 
+import { Geolocation }            from '@ionic-native/geolocation';
+
 
 @NgModule(
   {
@@ -70,11 +72,11 @@ import { IntroComponent }       from './intro/intro.component';
       MaterialModule,
       BrowserAnimationsModule,
       NoopAnimationsModule,
-      
+
       CovalentLayoutModule,
       CovalentHighlightModule,
       CovalentExpansionPanelModule,
-      
+
       BrowserModule,
       FormsModule,
       HttpModule,
@@ -84,13 +86,14 @@ import { IntroComponent }       from './intro/intro.component';
       VgBufferingModule*/
     ],
     providers: [
-      Script, 
-      PageService, 
-      DB, 
+      Script,
+      PageService,
+      DB,
       PouchDBService,
       QuestionBankDBService,
       BookmarkService,
-      IconService
+      IconService,
+      Geolocation
     ],
     declarations: [
       AppComponent,
@@ -114,14 +117,14 @@ import { IntroComponent }       from './intro/intro.component';
       AddDialogComponent,
       IntroComponent,
     ],
-    entryComponents: [ 
+    entryComponents: [
       //HomeComponent,
       //ViewComponent,
       //InfoComponent,
       //LessoninfoComponent,
-       
-      /*html5Component, 
-      ImageComponent, 
+
+      /*html5Component,
+      ImageComponent,
       VideoComponent,
       TextbookComponent,*/
       AddDialogComponent

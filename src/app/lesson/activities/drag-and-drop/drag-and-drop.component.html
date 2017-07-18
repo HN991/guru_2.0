@@ -1,3 +1,4 @@
+<<<<<<< HEAD
   
 
   <div >
@@ -8,6 +9,18 @@
       </div>
       <div id="elementDropArea" style="position: absolute;" >
         <div *ngFor="let dropBox of dropBoxes" id={{dropBox.id}} class='container question-answers-box' [style.left]="dropBox.left*scale+'px'" [style.top]="dropBox.top*scale+'px'" [style.width]="dropBox.width*scale+'px'" [style.height]="dropBox.height*scale+'px'"  [style.padding]="dropBox.padding*scale+'px'" [dragula]='"bag-1"'></div>
+=======
+  <div>
+    <div class='wrapper'>
+      <div class='container' [dragula]='"first-bag"'>
+        <div><img src="assets/question/drag-and-drop/1/answers/1.png"></div>
+        <div><img src="assets/question/drag-and-drop/1/answers/2.png"></div>
+        <div><img src="assets/question/drag-and-drop/1/answers/3.png"></div>
+      </div>
+    <div>
+    <img src="assets/question/drag-and-drop/1/question.png">
+      <div class='container' [dragula]='"first-bag"' >
+>>>>>>> bb4fee4a01c07dfe13b559da8e1dda7316d1bb04
       </div>
         <img id="resetImage" (click)="reset_btn()" class="reset-img" [style.width]="(data.resetImage.width*scale)+'px'" [style.height]="(data.resetImage.height*scale)+'px'" [style.top]="data.resetImage.top*scale+'px'" [style.left]="data.resetImage.left*scale+'px'" src="./assets/question/drag-and-drop/{{data.questionid}}/reset.png">      
         <img id="doneImage" (click)="done_btn()" class="done-img" [style.width]="(data.doneImage.width*scale)+'px'" [style.height]="(data.doneImage.height*scale)+'px'" [style.top]="data.doneImage.top*scale+'px'" [style.left]="data.doneImage.left*scale+'px'" src="./assets/question/drag-and-drop/{{data.questionid}}/done.png">      

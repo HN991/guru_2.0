@@ -10,6 +10,7 @@ import { Subscription} from 'rxjs/Subscription';
 })
 export class DragAndDropComponent implements ContentComponentInterface, OnInit {
   @Input() data: any;
+<<<<<<< HEAD
   @Output() callBack:EventEmitter<Object> = new EventEmitter();
   userFeedback : any[] = [];
  
@@ -34,12 +35,16 @@ export class DragAndDropComponent implements ContentComponentInterface, OnInit {
   border:any =1;
   elements:any;
   dropBoxes:any;
+=======
+  @Output() callBack: EventEmitter<Object> = new EventEmitter();
+>>>>>>> bb4fee4a01c07dfe13b559da8e1dda7316d1bb04
 
   constructor(private dragulaService: DragulaService) { 
     
   }
 
   ngOnInit() {
+<<<<<<< HEAD
     this.dragAndDropQtype=this.data.type;
     setTimeout(()=>{this.callBack.emit({loaded:true});});
     console.log("ngOnInit");
@@ -55,6 +60,11 @@ export class DragAndDropComponent implements ContentComponentInterface, OnInit {
       this.onDrop(value.slice(1));
     }));
 
+=======
+      setTimeout(() => {
+      this.callBack.emit({loaded: true});
+    });
+>>>>>>> bb4fee4a01c07dfe13b559da8e1dda7316d1bb04
   }
   ngAfterViewInit(){
     this.userFeedbackCount=0;
@@ -175,6 +185,7 @@ export class DragAndDropComponent implements ContentComponentInterface, OnInit {
         this.userFeedbackCount=this.userFeedbackCount-this.emptyfeedback;
       }
 
+<<<<<<< HEAD
   }
 
   done_btn(){
@@ -249,4 +260,7 @@ export class DragAndDropComponent implements ContentComponentInterface, OnInit {
         return[leftallign,topallign];
   }
 }
+=======
+
+>>>>>>> bb4fee4a01c07dfe13b559da8e1dda7316d1bb04
 

@@ -10,10 +10,10 @@ export class IconService {
   ) { }
 
   buildUnitIcon(icon){
-    this.iconRegistry.addSvgIcon('uniticon', this.sanitizer.bypassSecurityTrustResourceUrl("./assets/icons/"+icon))
+    this.iconRegistry.addSvgIcon('uniticon', this.sanitizer.bypassSecurityTrustResourceUrl('assets/icons/' + icon));
   }
 
-  addSvgIcon(name:string, icon_path:string){
-    this.iconRegistry.addSvgIcon(name, this.sanitizer.bypassSecurityTrustResourceUrl(icon_path))
+  addSvgIcon(name: string, icon_path: string){
+    this.iconRegistry.addSvgIcon(name, this.sanitizer.bypassSecurityTrustResourceUrl(icon_path));
   }
 }

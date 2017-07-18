@@ -7,11 +7,11 @@ export class PouchDBService {
   private databaseName: any;
   private database;
   private listener: EventEmitter<any> = new EventEmitter();
-  private userid=1;
+  private userid= 1;
 
-  public constructor(private zone:NgZone) {
-    if(!this.isInstantiated) {
-        this.databaseName = "smartbook_" + this.userid;
+  public constructor(private zone: NgZone) {
+    if (!this.isInstantiated) {
+        this.databaseName = 'smartbook_' + this.userid;
         this.database = new PouchDB(this.databaseName);
         this.isInstantiated = true;
     }
@@ -28,12 +28,12 @@ export class PouchDBService {
 
   public put(id: string, document: any) {
     document._id = id;
-    document.user = "1";
+    document.user = '1';
     return this.get(id).then(result => {
         document._rev = result._rev;
         return this.database.put(document);
     }, error => {
-        if(error.status == "404") {
+        if (error.status == '404') {
             return this.database.put(document);
         } else {
             return new Promise((resolve, reject) => {
@@ -44,10 +44,10 @@ export class PouchDBService {
   }
 
   public sync(remote: string) {
-    let remoteDatabase = new PouchDB(remote);
+    const remoteDatabase = new PouchDB(remote);
     this.database.sync(remoteDatabase, {
         live: true
-    }).on("change", change => {
+    }).on('change', change => {
         this.listener.emit(change);
     });
   }
@@ -57,9 +57,9 @@ export class PouchDBService {
   }
 
   public init(){
-      this.sync("http://52.187.174.120:5984/"+this.databaseName);
+      this.sync('http://52.187.174.120:5984/' + this.databaseName);
       this.getChangeListener().subscribe(data => {
-        for(let i = 0; i < data.change.docs.length; i++) {
+        for (let i = 0; i < data.change.docs.length; i++) {
             this.zone.run(() => {
                 //this.people.push(data.change.docs[i]);
             });

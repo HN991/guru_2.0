@@ -15,9 +15,9 @@ export class MCQComponent{
   *****current question info****
   */
 
-  current_id = 1;//integer
+  current_id = 1; //integer
   question;
-  options=[];
+  options= [];
   q_type;
   /*
   ****** Show Answer ****
@@ -29,18 +29,18 @@ export class MCQComponent{
 
   isExplained = false;
 
-  @Input() data:any = {};
-  @Output() callBack:EventEmitter<Object> = new EventEmitter();
+  @Input() data: any = {};
+  @Output() callBack: EventEmitter<Object> = new EventEmitter();
 
-  constructor(private sanitizer: DomSanitizer, private mcqService:MCQService, private db:DB){
+  constructor(private sanitizer: DomSanitizer, private mcqService: MCQService, private db: DB){
     this.safeDefaultStyle = this.sanitizer.bypassSecurityTrustStyle('');
     this.safePickStyle = this.sanitizer.bypassSecurityTrustStyle('background-color:#344273;');
     this.safeCorrectStyle = this.sanitizer.bypassSecurityTrustStyle('background-color:green;');
     this.safeWrongStyle = this.sanitizer.bypassSecurityTrustStyle('background-color:red;');
   }
   ngOnInit() {
-    this.data.path = "assets/data/"+this.data.chapterid+"_"+this.data.unitid+"_"+this.data.lessonid+"/";
-    this.db.getLessonById(this.data.chapterid,this.data.unitid,this.data.lessonid).then(lesson => {
+    this.data.path = 'assets/data/' + this.data.chapterid + '_' + this.data.unitid + '_' + this.data.lessonid + '/';
+    this.db.getLessonById(this.data.chapterid, this.data.unitid, this.data.lessonid).then(lesson => {
       this.data.lesson = lesson;
       //load the question bank
       this.loadQuestionBank(this.data.path + this.data.lesson.exam[0].data.url);
@@ -54,25 +54,25 @@ export class MCQComponent{
   */
   //navigate to next question
   doNextQuestion(){
-    if(this.current_id<this.question_bank.length){
-      this.getQuestion(this.current_id+1);
+    if (this.current_id < this.question_bank.length){
+      this.getQuestion(this.current_id + 1);
     }
 
   }
 
   //navigate to previous question
   doPrevQuestion(){
-    if(this.current_id>1){
-      this.getQuestion(this.current_id-1);
+    if (this.current_id > 1){
+      this.getQuestion(this.current_id - 1);
     }
 
   }
 
   //show answer
   doShowAnswer(){
-    if(this.question.userAnswer.length>0){
+    if (this.question.userAnswer.length > 0){
       this.question.userAnswer.sort();
-      if(this.question.userAnswer.join('') === this.question.answers.join('')){
+      if (this.question.userAnswer.join('') === this.question.answers.join('')){
         //alert("Correct Answer");
       }else{
         //alert("Wrong Answer");
@@ -80,7 +80,7 @@ export class MCQComponent{
       this.question.isAnswered = true;
 
     }else{
-      alert("Please select an answer");
+      alert('Please select an answer');
     }
   }
   //show explanation
@@ -89,15 +89,15 @@ export class MCQComponent{
   }
   //select unsect answers
   doChange(event){
-    let target = event.target;
-    let checkedIndex = parseInt(target.value);
-    if(this.q_type=="checkbox"){
-      if(target.checked){
+    const target = event.target;
+    const checkedIndex = parseInt(target.value);
+    if (this.q_type == 'checkbox'){
+      if (target.checked){
         this.question.userAnswer.push(checkedIndex);
       }else{
-        let index = this.question.userAnswer.indexOf(checkedIndex);
-        if(index>-1){
-          this.question.userAnswer.splice(index,1);
+        const index = this.question.userAnswer.indexOf(checkedIndex);
+        if (index > -1){
+          this.question.userAnswer.splice(index, 1);
         }
       }
     }else{
@@ -108,33 +108,33 @@ export class MCQComponent{
   //function to get a new question
   getQuestion(id){
     this.current_id = id;
-    this.question = this.question_bank[this.current_id-1];
+    this.question = this.question_bank[this.current_id - 1];
     this.options = this.question.options;
-    if(this.question.hasMultiAnswers){
-      this.q_type = "checkbox"
+    if (this.question.hasMultiAnswers){
+      this.q_type = 'checkbox';
     }else{
-      this.q_type = "radio"
+      this.q_type = 'radio';
     }
     this.isExplained = false;
   }
 
   // functions which loads questions from xml file and return a json array of questions
   startComponent(data){
-    let json_q = this.mcqService.convertXmlToJson(data);
-    if(json_q.length>0){
+    const json_q = this.mcqService.convertXmlToJson(data);
+    if (json_q.length > 0){
       this.question_bank = json_q;
     }else{
       this.question_bank = [];
     }
     this.getQuestion(this.current_id);
   }
-  
-  loadQuestionBank(url:string){
+
+  loadQuestionBank(url: string){
     //real data
     this.mcqService.getXmlData(url).subscribe(
       data => this.startComponent(data),
       error => alert(error),
-      () => console.log("Finished loading the question bank")
+      () => console.log('Finished loading the question bank')
     );
   }
 }

@@ -10,9 +10,9 @@ export class QuestionBankDBService {
   private database: any;
   private listener: EventEmitter<any> = new EventEmitter();
 
-  public constructor(private zone:NgZone) {
-    if(!this.isInstantiated) {
-        this.databaseName = "stb_science_questionbank";
+  public constructor(private zone: NgZone) {
+    if (!this.isInstantiated) {
+        this.databaseName = 'stb_science_questionbank';
         this.database = new PouchDB(this.databaseName);
         this.createIndex();
         this.isInstantiated = true;
@@ -34,7 +34,7 @@ export class QuestionBankDBService {
         document._rev = result._rev;
         return this.database.put(document);
     }, error => {
-        if(error.status == "404") {
+        if (error.status == '404') {
             return this.database.put(document);
         } else {
             return new Promise((resolve, reject) => {
@@ -45,10 +45,10 @@ export class QuestionBankDBService {
   }
 
   public sync(remote: string) {
-    let remoteDatabase = new PouchDB(remote);
+    const remoteDatabase = new PouchDB(remote);
     this.database.sync(remoteDatabase, {
         live: true
-    }).on("change", change => {
+    }).on('change', change => {
         this.listener.emit(change);
     });
   }
@@ -56,7 +56,7 @@ export class QuestionBankDBService {
   private createIndex(){
     this.database.createIndex({
         index: {
-            fields: ['chapter','unit','lesson','qtype']
+            fields: ['chapter', 'unit', 'lesson', 'qtype']
         }
     }).then(function (result) {
     // yo, a result
@@ -68,12 +68,12 @@ export class QuestionBankDBService {
   public find(_chapter, _unit, _lesson, _slide){
     return new Promise((resolve, reject) => {
         this.database.find({
-            selector:{
+            selector: {
                 chapter: Number(_chapter),
                 unit: Number(_unit),
                 lesson: Number(_lesson),
-                slide:Number(_slide),
-                type:"question",
+                slide: Number(_slide),
+                type: 'question',
                 }
         }).then(function (result) {
             resolve(result);
@@ -90,9 +90,9 @@ export class QuestionBankDBService {
   }
 
   public init(){
-      this.sync("http://52.187.174.120:5984/"+this.databaseName);
+      this.sync('http://52.187.174.120:5984/' + this.databaseName);
       this.getChangeListener().subscribe(data => {
-        for(let i = 0; i < data.change.docs.length; i++) {
+        for (let i = 0; i < data.change.docs.length; i++) {
             this.zone.run(() => {
                 //this.people.push(data.change.docs[i]);
             });

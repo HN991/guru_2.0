@@ -9,15 +9,15 @@ import { IPageChangeEvent } from '@covalent/core';
 export class FooterComponent implements OnInit {
   @Input() currentQuiz;
   @Input() quizCount;
-  @Output() callBack:EventEmitter<Object> = new EventEmitter();
-  @Input() call:EventEmitter<Object> = new EventEmitter();
+  @Output() callBack: EventEmitter<Object> = new EventEmitter();
+  @Input() call: EventEmitter<Object> = new EventEmitter();
   numbers = [];
-  start=0;
-  count=10;
-  
+  start= 0;
+  count= 10;
+
   constructor() {
-    this.call.subscribe(val =>{
-      let v:any = JSON.parse(val);
+    this.call.subscribe(val => {
+      const v: any = JSON.parse(val);
       if (v.key == 'update'){
         this.start = v.value;
         this.updateNumbers();
@@ -26,7 +26,7 @@ export class FooterComponent implements OnInit {
   }
 
   ngOnInit() {
-    
+
   }
 
   ngAfterViewInit(){
@@ -34,10 +34,10 @@ export class FooterComponent implements OnInit {
 
   updateNumbers(){
     this.numbers = [];
-    let max = this.quizCount;
+    const max = this.quizCount;
     //let max = Math.min(this.count, this.start+this.quizCount);
     //max = Math.min(max, this.quizCount);
-    for (let i=1; i < max; i++){
+    for (let i = 1; i < max; i++){
       this.numbers.push(i);
     }
   }
@@ -54,14 +54,14 @@ export class FooterComponent implements OnInit {
   }
 
   goNext(){
-    if (this.currentQuiz == this.quizCount-1) return;    
+    if (this.currentQuiz == this.quizCount - 1) return;
     this.currentQuiz++;
     this.callBack.emit(this.currentQuiz);
   }
 
   /*change(event: IPageChangeEvent): void {
     console.log(event);
-    this.callBack.emit(event.page); 
+    this.callBack.emit(event.page);
   }*/
 
 }

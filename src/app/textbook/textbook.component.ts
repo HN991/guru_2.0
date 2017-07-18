@@ -1,7 +1,7 @@
-import { Component, Input, Output, EventEmitter, 
+import { Component, Input, Output, EventEmitter,
   ViewChild, AfterViewInit, AfterContentChecked, SimpleChanges,
   OnDestroy, OnInit } from '@angular/core';
-  
+
 import { Router, ActivatedRoute, Params } from '@angular/router';
 import { DB }                             from '../services/db.service';
 import { MdButtonToggleGroup }            from '@angular/material';
@@ -16,28 +16,28 @@ import { PageService }                    from '../services/page.service';
 })
 export class TextbookComponent implements AfterContentChecked, AfterViewInit, OnDestroy {
   @Input() data: any;
-  @Output() callBack:EventEmitter<Object> = new EventEmitter;
-  @Input() loaded:boolean = false;
-  @ViewChild('mdgroup') mdgroup:MdButtonToggleGroup;
+  @Output() callBack: EventEmitter<Object> = new EventEmitter;
+  @Input() loaded = false;
+  @ViewChild('mdgroup') mdgroup: MdButtonToggleGroup;
 
-  type = "textbook";
+  type = 'textbook';
 
   pages = [];
-  store = "";
-  img = new Image();  
-  colorPalette:any = [];
+  store = '';
+  img = new Image();
+  colorPalette: any = [];
   color = '255,200,0';
-  GCO = "multiply";
+  GCO = 'multiply';
   opacity = 0.5;
-  
+
   slide_view_div: HTMLDivElement;
   oldWidth;
   oldHeight;
 
-  canvas:HTMLCanvasElement;
-  ctx:CanvasRenderingContext2D;
-  canvasImage:HTMLCanvasElement;
-  ctxImage:CanvasRenderingContext2D;
+  canvas: HTMLCanvasElement;
+  ctx: CanvasRenderingContext2D;
+  canvasImage: HTMLCanvasElement;
+  ctxImage: CanvasRenderingContext2D;
   undos = [];
   lines = [];
   isDrawing = false;
@@ -45,55 +45,55 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
   scrollable = false;
   points = [];
   currentLineWidth = 30;
-  canvas_rect = {x:0, y:0, width:0, height:0};
+  canvas_rect = {x: 0, y: 0, width: 0, height: 0};
   currentPage = 0;
 
-  canGoPrevious = false; 
+  canGoPrevious = false;
   canGoNext = false;
 
   currentTool;
 
   scaleX = 1;
   scaleY = 1;
-  imageWidth=0;
-  imageHeight=0;
-  canvasWidth=0;
-  canvasHeight=0;
+  imageWidth= 0;
+  imageHeight= 0;
+  canvasWidth= 0;
+  canvasHeight= 0;
 
-  constructor(private db:DB, 
-    private userDB:PouchDBService,
+  constructor(private db: DB,
+    private userDB: PouchDBService,
     private route: ActivatedRoute,
     private router: Router,
     private pageService: PageService,
     private iconService: IconService
     ) {
-      iconService.addSvgIcon('brush', './assets/icons/higligter.svg');
+      iconService.addSvgIcon('brush', 'assets/icons/higligter.svg');
 
-    this.pageService.route.subscribe(xpage=>{
+    this.pageService.route.subscribe(xpage => {
       this.type = this.pageService.getCurrentPage();
       if (this.type == 'textbook'){
         this.pageService.updatePageTitle('Textbook');
       } else {
-        this.pageService.updatePageTitle('Short Notes');        
+        this.pageService.updatePageTitle('Short Notes');
       }
 
-      let pageData = this.pageService.getCurrentPageData();
-      let value = {chapter:pageData[0], unit:pageData[1], lesson:pageData[2], page:pageData[3]};
+      const pageData = this.pageService.getCurrentPageData();
+      const value = {chapter: pageData[0], unit: pageData[1], lesson: pageData[2], page: pageData[3]};
 
       if (this.type == 'textbook'){
-          this.db.getTextbook().then((pages:any) => {
+          this.db.getTextbook().then((pages: any) => {
             this.pages = pages;
-            this.db.getTextBookById(value.chapter,value.unit,value.lesson)
-            .then((bookPage:any) => {
+            this.db.getTextBookById(value.chapter, value.unit, value.lesson)
+            .then((bookPage: any) => {
               this.loadPage(bookPage, value.page);
             });
 
           });
         } else {
-          this.db.getShortNotes().then((pages:any) => {
+          this.db.getShortNotes().then((pages: any) => {
             this.pages = pages;
-            this.db.getShortNoteForLesson(value.chapter,value.unit,value.lesson)
-            .then((bookPage:any) => {
+            this.db.getShortNoteForLesson(value.chapter, value.unit, value.lesson)
+            .then((bookPage: any) => {
               this.loadPage(bookPage, 0);
             });
           });
@@ -120,22 +120,22 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
 
     this.slide_view_div = <HTMLDivElement>document.getElementsByClassName('slide-view')[0];
     this.canvas         = <HTMLCanvasElement>document.getElementById('canvas');
-    this.ctx            = <CanvasRenderingContext2D>this.canvas.getContext("2d");
+    this.ctx            = <CanvasRenderingContext2D>this.canvas.getContext('2d');
 
     this.canvasImage    = <HTMLCanvasElement>document.getElementById('canvasImage');
-    this.ctxImage       = <CanvasRenderingContext2D>this.canvasImage.getContext("2d");
+    this.ctxImage       = <CanvasRenderingContext2D>this.canvasImage.getContext('2d');
 
-    this.route.params.subscribe((value:Params)=>{
-        
+    this.route.params.subscribe((value: Params) => {
+
       });
 
     //creating color palette
     this.colorPalette = [
-      "255,000,000",
-      "190,000,255",
-      "255,200,000",
-      "000,090,255",
-      "020,255,000"
+      '255,000,000',
+      '190,000,255',
+      '255,200,000',
+      '000,090,255',
+      '020,255,000'
     ];
     this.color = this.colorPalette[0];
   }
@@ -146,20 +146,20 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
   ngAfterContentChecked(){
     if (this.slide_view_div.clientWidth != this.oldWidth || this.slide_view_div.clientHeight != this.oldHeight){
       this.calcScale();
-      this.initBookPage();  
+      this.initBookPage();
     }
   }
 
   initBookPage(){
-    this.canGoPrevious = (this.currentPage>0);    
-    this.canGoNext = (this.currentPage<this.pages.length-1);
+    this.canGoPrevious = (this.currentPage > 0);
+    this.canGoNext = (this.currentPage < this.pages.length - 1);
 
-    let url = this.pages[this.currentPage].url;
+    const url = this.pages[this.currentPage].url;
 
-    this.store = this.type+"_"+this.currentPage;
-    
-    var _t          = this;
-    var canvasSize  = {width:1000, height: 450};    
+    this.store = this.type + '_' + this.currentPage;
+
+    const _t          = this;
+    const canvasSize  = {width: 1000, height: 450};
 
     this.oldWidth  = this.slide_view_div.clientWidth;
     this.oldHeight = this.slide_view_div.clientHeight;
@@ -169,20 +169,20 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
       //_t.canvas.width  = _t.img.width;
       //_t.canvas.height = _t.img.height;
 
-      let cw = this.slide_view_div.clientWidth;
-      let ch = this.slide_view_div.clientHeight;
+      const cw = this.slide_view_div.clientWidth;
+      const ch = this.slide_view_div.clientHeight;
 
       this.imageWidth = this.img.width;
       this.imageHeight = this.img.height;
 
-      let wrh = this.img.width / this.img.height;
-      let newWidth = cw;
-      let newHeight = newWidth / wrh;
+      const wrh = this.img.width / this.img.height;
+      const newWidth = cw;
+      const newHeight = newWidth / wrh;
       /*if (newHeight > ch) {
           newHeight = ch;
           newWidth = newHeight*wrh;
       }*/
-      let _x = (cw-newWidth)/2;
+      const _x = (cw - newWidth) / 2;
       //let _y = (ch-newHeight)/2;
 
       this.canvas.width = newWidth;
@@ -191,9 +191,9 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
       this.canvasWidth = this.canvasImage.width = newWidth;
       this.canvasHeight = this.canvasImage.height = newHeight;
 
-      this.canvas_rect = {x:_x, y:0, width:newWidth, height:newHeight};
+      this.canvas_rect = {x: _x, y: 0, width: newWidth, height: newHeight};
 
-      if (typeof(Storage) !== "undefined") {
+      if (typeof(Storage) !== 'undefined') {
           //var ls = localStorage.getItem(this.store);
           let lines;
           this.lines = [];
@@ -202,38 +202,38 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
             if (result.width && result.height)
               //this.scaleX = Math.min(this.canvas.width,result.width)/Math.max(this.canvas.width,result.width);
               //this.scaleY = Math.min(this.canvas.height,result.height)/Math.max(this.canvas.height,result.height);
-            if (lines != "") this.lines = lines;
+            if (lines != '') this.lines = lines;
             this.redrawLines();
           }, error => {
             console.log(error);
           });
           this.redrawLines();
       }
-      
+
       this.calcScale();
 
       this.loaded = true;
-    }
-    this.img.src = "assets/"+url;
+    };
+    this.img.src = 'assets/' + url;
   }
 
   calcScale(){
-    this.scaleX = Math.min(this.canvasWidth,this.imageWidth)/Math.max(this.canvas.width,this.imageWidth);
-    this.scaleY = Math.min(this.canvasHeight,this.imageHeight)/Math.max(this.canvas.height,this.imageHeight);
+    this.scaleX = Math.min(this.canvasWidth, this.imageWidth) / Math.max(this.canvas.width, this.imageWidth);
+    this.scaleY = Math.min(this.canvasHeight, this.imageHeight) / Math.max(this.canvas.height, this.imageHeight);
     //this.scaleX = Math.min(this.canvasWidth)/Math.max(this.canvas.width);
     //this.scaleY = Math.min(this.canvasHeight)/Math.max(this.canvas.height);
     console.log(this.scaleX, this.scaleY);
   }
 
   nextPage(){
-    if(this.currentPage<this.pages.length-1){
+    if (this.currentPage < this.pages.length - 1){
       this.currentPage++;
       this.initBookPage();
     }
   }
 
   PreviousPage(){
-    if(this.currentPage>0){
+    if (this.currentPage > 0){
       this.currentPage--;
       this.initBookPage();
     }
@@ -250,23 +250,23 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
     this.currentLineWidth = 2;
     this.opacity = 0.5;
     this.scrollable = false;
-    this.GCO = "multiply"
+    this.GCO = 'multiply';
   }
 
   activate_erasor(e){
     this.currentTool = 'erasor';
     this.currentLineWidth = 30;
     this.opacity = 1;
-    this.scrollable = false;    
-    this.GCO = "destination-out"
+    this.scrollable = false;
+    this.GCO = 'destination-out';
   }
 
   activate_brush(e){
     this.currentTool = 'brush';
     this.currentLineWidth = 30;
-    this.opacity = 0.5;        
+    this.opacity = 0.5;
     this.scrollable = false;
-    this.GCO = "multiply"    
+    this.GCO = 'multiply';
   }
 
   activate_hand(e){
@@ -274,33 +274,37 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
     this.scrollable = true;
   }
 
+  toggleScroll(e){
+    this.scrollable = !this.scrollable;
+  }
+
   increaseBrush(){
     if (this.currentLineWidth < 70) this.currentLineWidth += 5;
   }
 
   decreaseBrush(){
-    if (this.currentLineWidth > 20) this.currentLineWidth -= 5;    
+    if (this.currentLineWidth > 20) this.currentLineWidth -= 5;
   }
 
   canvasMousedown(e) {
     if (this.scrollable) return;
     this.isDrawing = true;
     this.undos = [];
-    var mousePos = this.getMousePos(this.canvas, e);
+    const mousePos = this.getMousePos(this.canvas, e);
     this.points.push({ x: mousePos.x, y: mousePos.y});
     this.lines[this.lines.length] = {
-        points:this.points, 
-        lineWidth:this.currentLineWidth, 
-        color:this.color, 
-        gco:this.GCO,
-        opacity:this.opacity}
+        points: this.points,
+        lineWidth: this.currentLineWidth,
+        color: this.color,
+        gco: this.GCO,
+        opacity: this.opacity};
   }
   canvasMousemove(e) {
     if (this.scrollable) return;
     if (!this.isDrawing) return;
-    var mousePos = this.getMousePos(this.canvas, e);
+    const mousePos = this.getMousePos(this.canvas, e);
     this.points.push({ x: mousePos.x, y: mousePos.y});
-    this.lines[this.lines.length-1].points = this.points;
+    this.lines[this.lines.length - 1].points = this.points;
     this.redrawLines();
   }
   canvasMouseup(e) {
@@ -310,18 +314,18 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
     this.save();
   }
   getMousePos(canvas, evt) {
-    let rect = canvas.getBoundingClientRect();
+    const rect = canvas.getBoundingClientRect();
     return {
-      x: (evt.clientX - rect.left)/this.scaleX,
-      y: (evt.clientY - rect.top)/this.scaleY
+      x: (evt.clientX - rect.left) / this.scaleX,
+      y: (evt.clientY - rect.top) / this.scaleY
     };
   }
 
   canvasTouchstart(e){
     if (this.scrollable) return;
     e.preventDefault();
-    let touch = e.touches[0];
-    let mouseEvent = new MouseEvent("mousedown", {
+    const touch = e.touches[0];
+    const mouseEvent = new MouseEvent('mousedown', {
       clientX: touch.clientX,
       clientY: touch.clientY
     });
@@ -331,8 +335,8 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
   canvasTouchmove(e){
     if (this.scrollable) return;
     e.preventDefault();
-    let touch = e.touches[0];
-    let mouseEvent = new MouseEvent("mousemove", {
+    const touch = e.touches[0];
+    const mouseEvent = new MouseEvent('mousemove', {
       clientX: touch.clientX,
       clientY: touch.clientY
     });
@@ -342,12 +346,12 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
   canvasTouchend(e){
     if (this.scrollable) return;
     e.preventDefault();
-    let mouseEvent = new MouseEvent("mouseup", {});
+    const mouseEvent = new MouseEvent('mouseup', {});
     this.canvas.dispatchEvent(mouseEvent);
   }
 
   getTouchPos(canvasDom, touchEvent) {
-    let rect = canvasDom.getBoundingClientRect();
+    const rect = canvasDom.getBoundingClientRect();
     return {
       x: touchEvent.touches[0].clientX - rect.left,
       y: touchEvent.touches[0].clientY - rect.top
@@ -358,28 +362,28 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
 
   redrawLines(){
       this.clear_canvas();
-      for (var i = 0; i < this.lines.length; i++) {
+      for (let i = 0; i < this.lines.length; i++) {
         if (!this.lines[i])
           this.clear_canvas();
         else
           this.drawLine(this.lines[i].points,
                         this.lines[i].lineWidth,
-                        this.lines[i].color, 
+                        this.lines[i].color,
                         this.lines[i].opacity || .5,
-                        this.lines[i].gco || "multiply"
+                        this.lines[i].gco || 'multiply'
                         );
       }
   }
 
-  drawLine(points, lineWidth=30, color = '255,200,0', opacity = 0.5, globalCompositeOperation){
+  drawLine(points, lineWidth= 30, color = '255,200,0', opacity = 0.5, globalCompositeOperation){
     this.ctx.beginPath();
     this.ctx.lineWidth = lineWidth * this.scaleX;
-    this.ctx.strokeStyle = this.ctx.fillStyle = "rgba("+color+"," + opacity + ")";
-    this.ctx.lineJoin = this.ctx.lineCap = "round";
+    this.ctx.strokeStyle = this.ctx.fillStyle = 'rgba(' + color + ',' + opacity + ')';
+    this.ctx.lineJoin = this.ctx.lineCap = 'round';
     this.ctx.globalCompositeOperation = globalCompositeOperation;
-    
+
     this.ctx.moveTo(points[0].x * this.scaleX, points[0].y * this.scaleY);
-    for (var i = 1; i < points.length; i++) {
+    for (let i = 1; i < points.length; i++) {
         this.ctx.lineTo(points[i].x * this.scaleX, points[i].y * this.scaleY);
     }
     this.ctx.stroke();
@@ -392,41 +396,41 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
   }
   clear_canvas(){
     this.ctx.clearRect(0, 0, this.ctx.canvas.width, this.ctx.canvas.height);
-    this.ctxImage.drawImage(this.img, 
+    this.ctxImage.drawImage(this.img,
       this.canvas_rect.x, this.canvas_rect.y, this.canvas_rect.width, this.canvas_rect.height);
   }
 
   colorBoxClick(event){
-    let _t = event.target || event.srcElement || event.currentTarget;
-    
-    let cbxs:Array<any> = Array.from(document.getElementsByClassName("color-box"));
-    cbxs.forEach((e)=>{
-      e.classList.remove("active");
-    })
+    const _t = event.target || event.srcElement || event.currentTarget;
 
-    _t.classList.add("active");
+    const cbxs: Array<any> = Array.from(document.getElementsByClassName('color-box'));
+    cbxs.forEach((e) => {
+      e.classList.remove('active');
+    });
+
+    _t.classList.add('active');
     let c = _t.style.backgroundColor;
-    c = c.replace("rgb(","");
-    this.color = c.replace(")","");
-   
+    c = c.replace('rgb(', '');
+    this.color = c.replace(')', '');
+
     //_t.classList.contains("erase") ? this.GCO = "xor" : this.GCO = "multiply";
   }
 
   redo(){
-    if(this.undos.length > 0) this.lines[this.lines.length] = this.undos.pop()
+    if (this.undos.length > 0) this.lines[this.lines.length] = this.undos.pop();
     this.redrawLines();
     this.save();
   }
 
   undo(){
-    if(this.lines.length > 0) this.undos[this.undos.length] = this.lines.pop();
+    if (this.lines.length > 0) this.undos[this.undos.length] = this.lines.pop();
     this.redrawLines();
     this.save();
   }
 
   save(clear = false){
-    if (typeof(Storage) !== "undefined") {
-      this.userDB.put(this.store, {height: this.canvas.height, width:this.canvas.width, value:JSON.stringify(clear ? '' : this.lines)});
+    if (typeof(Storage) !== 'undefined') {
+      this.userDB.put(this.store, {height: this.canvas.height, width: this.canvas.width, value: JSON.stringify(clear ? '' : this.lines)});
     }
   }
 

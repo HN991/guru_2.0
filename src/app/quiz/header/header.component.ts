@@ -7,12 +7,12 @@ import { Component, Input, Output, EventEmitter,
   styleUrls: ['./header.component.scss']
 })
 export class QuizHeaderComponent implements OnInit, AfterViewInit, OnDestroy {
-  @Output() callBack:EventEmitter<Object> = new EventEmitter();
+  @Output() callBack: EventEmitter<Object> = new EventEmitter();
   @Input() numbers;
-  @Input() timer = {timerAvailable: false, timerLength:0};
-  _timer:any = 0;
+  @Input() timer = {timerAvailable: false, timerLength: 0};
+  _timer: any = 0;
   timerCurrent = 0;
-  time = "";
+  time = '';
 
   constructor() {
   }
@@ -26,36 +26,36 @@ export class QuizHeaderComponent implements OnInit, AfterViewInit, OnDestroy {
   ngOnDestroy(){
     this.stopTimer();
   }
-  
+
   @Input() stopTimer(){
     clearInterval(this._timer);
   }
   @Input() startTimer(){
     if (this.timer.timerAvailable) {
-      this._timer = setInterval(()=>{this.tick()}, 1000);
+      this._timer = setInterval(() => {this.tick(); }, 1000);
     }
     this.tick();
   }
 
   tick(){
     this.timerCurrent++;
-    let t = this.timer.timerLength - this.timerCurrent;
-    let h = Math.floor(t/3600);
-    let m = Math.floor(t/60);
-    let s = t - ((h*3600) + (m*60));
-    
-    this.time = (h > 0 ? this.pad(h) + ":" : "") + this.pad(m) + ":" + this.pad(s);
+    const t = this.timer.timerLength - this.timerCurrent;
+    const h = Math.floor(t / 3600);
+    const m = Math.floor(t / 60);
+    const s = t - ((h * 3600) + (m * 60));
+
+    this.time = (h > 0 ? this.pad(h) + ':' : '') + this.pad(m) + ':' + this.pad(s);
 
     if (t == 0) {
-      this.callBack.emit("timeout");
-      clearInterval(this._timer);  
+      this.callBack.emit('timeout');
+      clearInterval(this._timer);
     }
   }
 
-  
+
 
   pad(str){
-    return "00".substring(0, 2 - str.toString().length) + str.toString();
+    return '00'.substring(0, 2 - str.toString().length) + str.toString();
   }
 
   showQuestion(data){

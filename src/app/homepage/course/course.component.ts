@@ -3,41 +3,40 @@ import { Router, ActivatedRoute, Params } from '@angular/router';
 
 import { DB }             from '../../services/db.service';
 import { IconService }    from '../../services/icon.service';
-import { PageService }    from '../../services/page.service';      
+import { PageService }    from '../../services/page.service';
 
-import { InfoContentComponentInterface } from '../info';
 
 @Component({
   selector: 'app-home-course',
   templateUrl: './course.component.html',
   styleUrls: ['./course.component.scss']
 })
-export class InfoComponent implements OnInit, InfoContentComponentInterface {
-  @Input() data:any={units:[]};
-  @Output() callBack:EventEmitter<Object> = new EventEmitter();
-  poster:any = "";
+export class InfoComponent implements OnInit {
+  @Input() data: any= {units: []};
+  @Output() callBack: EventEmitter<Object> = new EventEmitter();
+  poster: any = '';
 
-  constructor(private db:DB, 
-    private iconService: IconService, 
+  constructor(private db: DB,
+    private iconService: IconService,
     private route: ActivatedRoute,
     private router: Router,
-    private pageService:PageService
+    private pageService: PageService
   ) { }
 
   ngOnInit() {
-    this.route.params.subscribe((value:Params)=>{
+    this.route.params.subscribe((value: Params) => {
         this.db.getChapterById(value.id).then(data => {
-          this.data = data
+          this.data = data;
           this.pageService.updatePageTitle(this.data.name);
           this.iconService.buildUnitIcon(this.data.icon);
           if (this.data.poster != undefined){
-            this.poster = "assets/data/"+this.data.id+"/"+this.data.poster;
-          } 
+            this.poster = 'assets/data/' + this.data.id + '/' + this.data.poster;
+          }
         });
     });
   }
 
-  showUnit(id:any){
+  showUnit(id: any){
     /*this.db.getUnitById(this.data.id, id).then((unit:any)=>{
       unit.chapterid = this.data.id;
       this.callBack.emit(unit);
