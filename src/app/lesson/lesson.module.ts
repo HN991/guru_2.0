@@ -22,14 +22,8 @@ import { AdaptiveLearningService }         from '../services/adaptive-learning.s
 
 import { McqComponent }         from './activities/mcq/mcq.component';
 import { DragAndDropComponent } from './activities/drag-and-drop/drag-and-drop.component';
-<<<<<<< HEAD
 import { DragulaModule } from 'ng2-dragula';
 import { YesNoComponent } from './activities/yes-no/yes-no.component';
-=======
-import { DragulaModule }        from 'ng2-dragula';
-import { AcceloComponent }      from './activities/accelo/accelo.component';
-import { DeviceMotion }         from '@ionic-native/device-motion';
->>>>>>> bb4fee4a01c07dfe13b559da8e1dda7316d1bb04
 
 @NgModule({
   imports: [
@@ -52,11 +46,7 @@ import { DeviceMotion }         from '@ionic-native/device-motion';
     EndComponent,
     McqComponent,
     DragAndDropComponent,
-<<<<<<< HEAD
     YesNoComponent
-=======
-    AcceloComponent
->>>>>>> bb4fee4a01c07dfe13b559da8e1dda7316d1bb04
   ],
   entryComponents: [
     VideoComponent,
@@ -65,15 +55,10 @@ import { DeviceMotion }         from '@ionic-native/device-motion';
     EndComponent,
     McqComponent,
     DragAndDropComponent,
-<<<<<<< HEAD
     YesNoComponent
-=======
-    AcceloComponent
->>>>>>> bb4fee4a01c07dfe13b559da8e1dda7316d1bb04
   ],
   providers: [
     AdaptiveLearningService,
-    DeviceMotion
   ]
 })
 export class LessonModule { }

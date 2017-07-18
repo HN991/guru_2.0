@@ -26,6 +26,7 @@
 								{
 									"id": "1",
 									"name": "ජීවී පටක හැදින්වීම",
+									"adaptive":true,
 									"type": "video",
 									"data": {
 										"url": [
@@ -38,6 +39,7 @@
 								},
 								{
 									"id": "2",
+									"adaptive":true,
 									"name": "ජීවී පටක හැදින්වීම",
 									"type": "video",
 									"data": {
@@ -51,6 +53,7 @@
 								},
 								{
 									"id": "3",
+									"adaptive":true,
 									"name": "ජීවී පටක හැදින්වීම",
 									"type": "video",
 									"data": {

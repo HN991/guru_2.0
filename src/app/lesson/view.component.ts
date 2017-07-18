@@ -23,13 +23,7 @@ import { EndComponent }                 from './dialogs/end/end.component';
 
 import { AdaptiveLearningService }      from '../services/adaptive-learning.service';
 import { DragAndDropComponent }         from './activities/drag-and-drop/drag-and-drop.component';
-<<<<<<< HEAD
 import { YesNoComponent }         from './activities/yes-no/yes-no.component';
-=======
-import { AcceloComponent } from './activities/accelo/accelo.component';
-
-
->>>>>>> bb4fee4a01c07dfe13b559da8e1dda7316d1bb04
 @Component({
   selector: 'app-view',
   styleUrls: ['./view.component.scss'],
@@ -38,14 +32,9 @@ import { AcceloComponent } from './activities/accelo/accelo.component';
 export class ViewComponent implements AfterViewInit {
   loaded = false;
   currentModule;
-<<<<<<< HEAD
   
   private currentComponent:any;
   private componentRef:any;
-=======
->>>>>>> bb4fee4a01c07dfe13b559da8e1dda7316d1bb04
-
-  private currentComponent: any;
 
   canGoPrevious = false;
   canGoNext = false;
@@ -166,7 +155,6 @@ export class ViewComponent implements AfterViewInit {
         if (quizes.length > 0){
 
         //pick a random one
-<<<<<<< HEAD
         let quiz:any= quizes[ Math.floor(quizes.length * Math.random()) ];
 
         if (quiz.qtype == "mcq"){
@@ -175,16 +163,6 @@ export class ViewComponent implements AfterViewInit {
           this.currentModule = this.loadComponent(new ContentItem(DragAndDropComponent, quiz.data));
         }else if (quiz.qtype == "yesno"){
           this.currentModule = this.loadComponent(new ContentItem(YesNoComponent, quiz.data));
-=======
-        const quiz = quizes[ Math.floor(quizes.length * Math.random()) ];
-
-        if (quiz.qtype == 'mcq'){
-          this.currentModule = this.loadComponent(new ContentItem(McqComponent, quiz));
-        } else if (quiz.qtype == 'dnd'){
-          this.currentModule = this.loadComponent(new ContentItem(DragAndDropComponent, {}));
-        } else if (quiz.qtype == 'accelo'){
-          this.currentModule = this.loadComponent(new ContentItem(AcceloComponent, quiz));
->>>>>>> bb4fee4a01c07dfe13b559da8e1dda7316d1bb04
         }
 
         this.adaptive = false;
@@ -221,22 +199,12 @@ export class ViewComponent implements AfterViewInit {
   }
 
   @ViewChild(ContentDirective) ContetnHost: ContentDirective;
-<<<<<<< HEAD
-  loadComponent(item:ContentItem) {
-    let componentFactory = this._componentFactoryResolver.resolveComponentFactory(item.component);
-    let viewContainerRef = this.ContetnHost.viewContainerRef;
-    if (this.componentRef) this.componentRef.destroy();
-    viewContainerRef.clear();
-    this.componentRef = viewContainerRef.createComponent(componentFactory);
-    let ref:any = (<ContentComponentInterface>this.componentRef.instance)
-=======
   loadComponent(item: ContentItem) {
     const componentFactory = this._componentFactoryResolver.resolveComponentFactory(item.component);
     const viewContainerRef = this.ContetnHost.viewContainerRef;
     viewContainerRef.clear();
     const componentRef = viewContainerRef.createComponent(componentFactory);
     const ref: any = (<ContentComponentInterface>componentRef.instance);
->>>>>>> bb4fee4a01c07dfe13b559da8e1dda7316d1bb04
     this.currentComponent = ref;
     ref.data = item.data;
     this.loaded = false;
