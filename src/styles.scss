@@ -252,3 +252,17 @@ md-icon.md-24 { font-size: 24px; height: 24px; width: 24px; }
 md-icon.md-36 { font-size: 36px; height: 36px; width: 36px; }
 md-icon.md-45 { font-size: 45px; height: 45px; width: 45px; }
 md-icon.md-48 { font-size: 48px; height: 48px; width: 48px; }
+
+
+.gu-mirror{
+   // position: absolute;
+    //z-index: 100000;
+    opacity: 1 !important;
+    img{  
+        cursor: -webkit-grabbing;
+        box-shadow: 0px 1px 6px #cfd2d4;
+        -ms-transform: scale(1.1) !important; /* IE 9 */
+        -webkit-transform: scale(1.1) !important; /* Safari */
+        transform: scale(1.1) !important; /* Standard syntax */
+    }
+}

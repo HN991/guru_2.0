@@ -23,6 +23,7 @@ import { EndComponent }                 from './dialogs/end/end.component';
 
 import { AdaptiveLearningService }      from '../services/adaptive-learning.service';
 import { DragAndDropComponent }         from './activities/drag-and-drop/drag-and-drop.component';
+import { YesNoComponent }         from './activities/yes-no/yes-no.component';
 @Component({
   selector: 'app-view',
   styleUrls: ['./view.component.scss'],
@@ -33,6 +34,7 @@ export class ViewComponent implements AfterViewInit {
   currentModule;
   
   private currentComponent:any;
+  private componentRef:any;
 
   canGoPrevious:boolean = false;
   canGoNext:boolean = false;
@@ -147,13 +149,16 @@ export class ViewComponent implements AfterViewInit {
         if (quizes.length > 0){
         
         //pick a random one
-        let quiz = quizes[ Math.floor(quizes.length * Math.random()) ];
+        let quiz:any= quizes[ Math.floor(quizes.length * Math.random()) ];
 
         if (quiz.qtype == "mcq"){
           this.currentModule = this.loadComponent(new ContentItem(McqComponent, quiz)); 
         } else if (quiz.qtype == "dnd"){
-          this.currentModule = this.loadComponent(new ContentItem(DragAndDropComponent, {}));
+          this.currentModule = this.loadComponent(new ContentItem(DragAndDropComponent, quiz.data));
+        }else if (quiz.qtype == "yesno"){
+          this.currentModule = this.loadComponent(new ContentItem(YesNoComponent, quiz.data));
         }
+
         this.adaptive = false;
         this.inAdaptiveSession = true;
 
@@ -191,9 +196,10 @@ export class ViewComponent implements AfterViewInit {
   loadComponent(item:ContentItem) {
     let componentFactory = this._componentFactoryResolver.resolveComponentFactory(item.component);
     let viewContainerRef = this.ContetnHost.viewContainerRef;
+    if (this.componentRef) this.componentRef.destroy();
     viewContainerRef.clear();
-    let componentRef = viewContainerRef.createComponent(componentFactory);
-    let ref:any = (<ContentComponentInterface>componentRef.instance)
+    this.componentRef = viewContainerRef.createComponent(componentFactory);
+    let ref:any = (<ContentComponentInterface>this.componentRef.instance)
     this.currentComponent = ref;
     ref.data = item.data;
     this.loaded = false;

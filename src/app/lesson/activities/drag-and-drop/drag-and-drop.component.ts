@@ -1,5 +1,7 @@
-import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter ,AfterViewInit,OnDestroy } from '@angular/core';
 import { ContentComponentInterface, ContentDirective, ContentItem }    from '../../contents';
+import { DragulaService } from 'ng2-dragula/ng2-dragula';
+import { Subscription} from 'rxjs/Subscription';
 
 @Component({
   selector: 'app-drag-and-drop',
@@ -9,15 +11,242 @@ import { ContentComponentInterface, ContentDirective, ContentItem }    from '../
 export class DragAndDropComponent implements ContentComponentInterface, OnInit {
   @Input() data: any;
   @Output() callBack:EventEmitter<Object> = new EventEmitter();
+  userFeedback : any[] = [];
+ 
+  private userFeedbackCount:number=0;
+  private feedback :string="";
+  private finalfeedback :number =0;
+  private emptyfeedback:number=0;
+  private perantdarg:any;
+  private dragAndDropQtype:string ="one-to-one"
+  customcss :CSS;
+  padding:any={
+    left :50,
+    top :0
+  };
+  scale:number =0.39
+  elementBoxSize:any = {
+    width : 75,
+    height : 163,
+    padding : 0
+  }
+  subscriptions: Array<Subscription> = []
+  border:any =1;
+  elements:any;
+  dropBoxes:any;
 
-  constructor() { }
-
-  ngOnInit() {
-      setTimeout(()=>{
-      this.callBack.emit({loaded:true});
-    });
+  constructor(private dragulaService: DragulaService) { 
+    
   }
 
-  
+  ngOnInit() {
+    this.dragAndDropQtype=this.data.type;
+    setTimeout(()=>{this.callBack.emit({loaded:true});});
+    console.log("ngOnInit");
+    this.createQuestion(this.data);
 
+    this.subscriptions.push(this.dragulaService.drag.subscribe((value) => {
+      console.log(`drag: ${value[0]}`);
+      this.onDrag(value.slice(1));
+    }));
+
+    this.subscriptions.push(this.dragulaService.drop.subscribe((value) => {
+      console.log(`drop: ${value[0]}`);
+      this.onDrop(value.slice(1));
+    }));
+
+  }
+  ngAfterViewInit(){
+    this.userFeedbackCount=0;
+    this.feedback ="";
+    this.finalfeedback  =0;
+    console.log("ngAfterViewInit => " + this.userFeedbackCount);
+    
+    for(var i=0;i<this.data.dropBoxCount;i++){
+        this.userFeedback[i]="";
+        console.log(this.userFeedback);
+    }
+  }
+  private onDrop(args) {
+    let [e, el] = args; 
+    if(el.id !=='elementArea'){
+      if(this.dragAndDropQtype=="one-to-one"){
+        if(el.children.length==1){
+
+        }else{
+          this.userFeedbackCount--;
+          this.perantdarg.appendChild(el.lastChild);
+        }
+      }else if(this.dragAndDropQtype=="one-to-many"){
+
+      }else if(this.dragAndDropQtype=="many-to-many"){
+          let clone = e.cloneNode(true);
+          clone.id=e.id;
+          clone.classList.remove('gu-transit');
+          el.appendChild(clone);
+          this.perantdarg.appendChild(e);
+
+        let[leftallign,topallign]=this.contentCenter(clone,el);
+        clone.style.left=leftallign+"px";
+        clone.style.top=topallign+"px";
+
+      }else if(this.dragAndDropQtype=="many-to-one"){
+
+        let[leftallign,topallign]=this.contentCenter(e,el);
+        e.style.left=leftallign+"px";
+        e.style.top=topallign+"px";
+
+      }
+     
+    }else{
+        if(this.dragAndDropQtype=="many-to-many"){
+          for(var x=0 ;x<el.children.length;x++){
+            if(e.id==el.children[x].id){
+                el.removeChild(el.children[x]);
+            }
+          }
+          el.appendChild(e);
+        }
+    }
+  }
+
+  private onDrag(args) {
+    let [e, el] = args;
+    this.perantdarg=el;
+    this.userFeedback[el.id]="";
+     if(el.id !=='elementArea'){
+     this.userFeedbackCount--;
+    }
+  }
+
+  checkRespone(){
+
+
+    let a =document.getElementsByClassName("question-answers-box");
+    let b =document.getElementById("elementArea");
+    for(var k=0;k<a.length;k++){
+      let getuserFeedback = a[k].children;
+      
+      if(getuserFeedback.length>0){
+        let getuserFeedbackArray: any[] = [];
+        let correctAnswers : any[] = []; 
+       // let arrayDiff =boolean;
+        for(var x=0;x<getuserFeedback.length;x++){
+          getuserFeedbackArray.push(Number(getuserFeedback[x].id));
+        }
+        correctAnswers = this.data.dropBoxes[a[k].id].elementsid; 
+        console.log(correctAnswers);
+        console.log(getuserFeedbackArray);
+
+        let arrayDiff  = correctAnswers.filter(item => getuserFeedbackArray.indexOf(item) < 0);
+        
+        if(arrayDiff.length>0){
+          this.userFeedback[a[k].id] = false;
+        }else{
+          this.userFeedback[a[k].id] = true;
+        }
+       
+      }
+    }
+    
+     console.log(this.userFeedback);
+     console.log("checkRespone => " + this.userFeedbackCount);
+      this.finalfeedback =0;
+      this.emptyfeedback =0;
+      this.userFeedback.forEach(element => {
+        if(element===false){
+            this.finalfeedback++; 
+        }
+        if(element===""){
+          this.emptyfeedback++; 
+        }
+      });
+      if(this.emptyfeedback==0){
+        if(this.finalfeedback==0){
+          console.log(`feedback: `+this.feedback);
+          this.feedback ="Your answer is correct";
+          this.end()
+        }else{
+          console.log(`feedback: `+this.feedback);
+          this.feedback ="Your answer is in correct";
+          this.end_goback()
+        }
+      }else{
+        this.userFeedbackCount=this.userFeedbackCount-this.emptyfeedback;
+      }
+
+  }
+
+  done_btn(){
+      this.checkRespone()
+  }
+
+  reset_btn(){
+    var a =document.getElementsByClassName("question-answers-box");
+    var b =document.getElementById("elementArea");
+    for(var k=0;k<a.length;k++){
+         if(a[k].children.length>0){
+           var t1=a[k].children.length;
+           for(var x=0; x<t1;x++){
+              b.appendChild(a[k].children[0]);
+           }
+         }
+    }
+    for(var i=1;i<=this.data.dropBoxCount;i++){
+        this.userFeedback[i]="";
+        console.log(this.userFeedback);
+    }
+
+  }
+   end(){
+    this.callBack.emit({adaptive:true, result:true});    
+  }
+
+  end_goback(){
+    this.callBack.emit({adaptive:true, result:false});
+  }
+
+  createQuestion(getData){
+    this.elementBoxSizeCal(getData.elements); 
+    getData.dropBoxes.forEach(element => {
+      element.top=element.top+this.data.elementDropArea.top -this.border;
+      element.left =element.left+this.data.elementDropArea.left -this.border;
+    });
+    this.dropBoxes =getData.dropBoxes;
+    this.elements =getData.elements;
+    return getData;
+  }
+  
+  elementBoxSizeCal(elements){
+    let getSlide:HTMLDivElement =<HTMLDivElement>document.getElementsByClassName("slide-view")[0];
+    this.elementBoxSize.width=this.data.elementArea.width;
+    this.elementBoxSize.height=this.data.elementArea.height;
+    this.elementBoxSize.padding=this.data.elementArea.padding;
+    //this.padding.left =this.elementBoxSize.width +25;
 }
+  ngOnDestroy(): void{
+    this.subscriptions.forEach((subscription: Subscription) => {
+        subscription.unsubscribe();
+    });
+  }
+
+  private contentCenter(e,el){
+      let boxwidth =el.style.width;
+        boxwidth =boxwidth.replace("px","");
+        boxwidth=Number(boxwidth);
+
+        let boxHeight =el.style.height;
+        boxHeight =Number(boxHeight.replace("px",""));
+
+        let elementwidth =e.style.width;
+        elementwidth =Number(elementwidth.replace("px",""));
+
+        let elementHeight =e.style.height;
+        elementHeight =Number(elementHeight.replace("px",""));
+
+        let leftallign=(boxwidth-elementwidth)/2;
+        let topallign=(boxHeight-elementHeight)/2;
+        return[leftallign,topallign];
+  }
+}
+

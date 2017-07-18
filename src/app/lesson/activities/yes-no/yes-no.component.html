@@ -1,0 +1,17 @@
+<div style="width: 100% ;text-align: -webkit-center;">
+<div class="qtype-yno-main" style="position: relative;background-size:cover !important" [style.background] = "qbg" [style.width]="container.width" [style.height]="container.height" >
+    
+    <img src="./assets/question/yes-no/{{ball.y_image}}" class="{{ball.y_class}}" [style.width]="ball.width" style="position: absolute" [style.top] = "ball.y_top" [style.left] = "ball.y_left" />
+    <img src="./assets/question/yes-no/{{ball.n_image}}" class="{{ball.n_class}}" [style.width]="ball.width" style="position: absolute" [style.top] = "ball.n_top" [style.left] = "ball.n_left" />
+    
+    <img src="./assets/question/yes-no/bell.png" class="{{bell.y_class}}" [style.width]="bell.width" style="position: absolute" [style.top] = "response.y_top" [style.left] = "response.y_left" />
+    <img src="./assets/question/yes-no/bell.png" class="{{bell.n_class}}" [style.width]="bell.width" style="position: absolute" [style.top] = "response.n_top" [style.left] = "response.n_left" />
+    <img src="./assets/question/yes-no/hammer.png" [style.width]="hammer.width" style="position: absolute;transform-origin:50% 0%;" [style.transform]="hammer.rotation" [style.top] = "hammer.top" [style.left] = "hammer.left" />
+
+
+    <div class="qcontainer" [style.background]="qcontainer.image" [style.width]="qcontainer.width" [style.height]="qcontainer.height" style="position: absolute" [style.top] = "qcontainer.top" [style.left] = "qcontainer.left">
+    <div class="qtext" style="margin-top: 118px; color: white;">{{data.title}}</div>
+    </div>
+    <img src="./assets/question/yes-no/done.png" style="position:absolute ;bottom: 40px;right:20px;width: 50px;" onclick="done()">
+</div>
+</div>
