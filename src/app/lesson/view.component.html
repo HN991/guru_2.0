@@ -21,7 +21,7 @@
             <div class="thumbnail" *ngFor="let page of this.lesson.content; let i = index" (click)="gotoSlide(i)">
                 <span class="number" [ngClass]="{'active':currentSlide==i}">{{page.id}}</span>
                 <span class="thumb">
-                    <img src="assets/data/{{c_chapter}}/{{c_unit}}/{{c_lesson}}/{{page.id}}.jpg" />
+                    <img src="assets/data/{{c_chapter}}/{{c_unit}}/{{c_lesson}}/{{page.id}}.png" />
                     <div id="name">{{page.name}}</div>
                 </span>
             </div>
