@@ -68,46 +68,40 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
   ngOnChanges() {
       const head = document.getElementById('st-header');
       const body = document.getElementById('body');
-      this.oldHeaderHeight = head.offsetHeight;
+      this.oldHeaderHeight = this.header.realHeight;
       //let foot = document.getElementById("foot");
 
       const B = document.body,
           H = document.documentElement,
           height = Math.max( B.scrollHeight, B.offsetHeight, H.clientHeight, H.scrollHeight, H.offsetHeight );
 
-      //this.style.body.height = (height-head.offsetHeight-foot.offsetHeight) + "px";
+      //this.style.body.height = (height-this.header.realHeight-foot.offsetHeight) + "px";
       window.requestAnimationFrame(() => {
-        this.style.body.height = (height - head.offsetHeight) + 'px';
-        this.style.body.paddingTop = head.offsetHeight + 'px';
+        this.style.body.height = (height - this.header.realHeight) + 'px';
+        this.style.body.paddingTop = this.header.realHeight + 'px';
         console.log(this.style.body.height);
       });
   }
 
   ngOnInit() {
     this.pageService.fullscreen.subscribe((val: boolean) => {
-      const B = document.body,
-          H = document.documentElement,
-          height = Math.max( B.scrollHeight, B.offsetHeight, H.clientHeight, H.scrollHeight, H.offsetHeight );
+      setTimeout(()=> {        
+        const B = document.body,
+            H = document.documentElement,
+            height = Math.max( B.scrollHeight, B.offsetHeight, H.clientHeight, H.scrollHeight, H.offsetHeight );
 
-      const head: HTMLDivElement = <HTMLDivElement>document.getElementById('st-header');
-      if (val){
-        head.style.height = '0';
-        this.style.body.paddingTop = '0';
-        this.style.body.height = height + 'px';
-      } else {
-        head.style.height = this.header.realHeight + 'px';
-        this.style.body.paddingTop = this.header.realHeight + 'px';
-        this.style.body.height = (height - this.header.realHeight) + 'px';
-      }
-      //this.ngOnChanges();
-        /*let j = 0;
-        let i = setInterval(()=>{
-          this.ngOnChanges();
-          j++;
-          if (j > 100) {
-            clearInterval(i);
-          }
-        }, 10);*/
+        const head: HTMLDivElement = <HTMLDivElement>document.getElementById('st-header');
+        if (val){
+          head.style.height = '0';
+          this.style.body.paddingTop = '0';
+          this.style.body.height = height + 'px';
+        } else {
+          head.style.height = this.header.realHeight + 'px';
+          this.style.body.paddingTop = this.header.realHeight + 'px';
+          this.style.body.height = (height - this.header.realHeight) + 'px';
+        }
+      });
+      
     });
 
     this.pageService.route.subscribe(
@@ -118,15 +112,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
             val == 'chapter' ||
             val == 'unit'
             ) this.sidenav.open(); else this.sidenav.close();
-
-        let j = 0;
-        const i = setInterval(() => {
-          this.ngOnChanges();
-          j++;
-          if (j > 5) {
-            clearInterval(i);
-          }
-        }, 100);
+        this.ngOnChanges();
       }
     );
 

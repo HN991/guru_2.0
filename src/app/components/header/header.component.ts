@@ -72,7 +72,7 @@ export class HeaderComponent {
 
   home(){
     //this.callBack.emit("home");
-    this.router.navigate(['']);
+    this.router.navigate(['home']);
   }
 
   back(){
