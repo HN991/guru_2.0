@@ -20,6 +20,7 @@ import { QuestionBankDBService }        from '../services/questionbank.dbservice
 
 import { MdDialog, MdDialogRef }        from '@angular/material';
 import { EndComponent }                 from './dialogs/end/end.component';
+import { ActivityEndComponent }                 from './dialogs/activity-end/activity-end.component';
 
 import { AdaptiveLearningService }      from '../services/adaptive-learning.service';
 import { DragAndDropComponent }         from './activities/drag-and-drop/drag-and-drop.component';
@@ -234,10 +235,33 @@ export class ViewComponent implements AfterViewInit {
       }
     } else if (_data.adaptive && _data.result == true) {
       this.inAdaptiveSession = false;
-      this.nextSlide();
+     // this.nextSlide();
+     
+      const dialogRef = this.dialog.open(ActivityEndComponent);
+      dialogRef.componentInstance.text ="Your answer correct";
+       dialogRef.afterClosed().subscribe(val => {
+            if (val) {
+                this.nextSlide();
+            }else{
+                this.gotoSlide(this.currentSlide);
+            }
+        });
     } else if (_data.adaptive && _data.result == false) {
       this.inAdaptiveSession = false;
-      this.gotoSlide(this.currentSlide);
+      const dialogRef = this.dialog.open(ActivityEndComponent);
+      dialogRef.componentInstance.text ="Your answer wrong";
+     // this.gotoSlide(this.currentSlide);
+     dialogRef.afterClosed().subscribe(val => {
+        if (val) {
+            this.nextSlide();
+        }else{
+            this.gotoSlide(this.currentSlide);
+        } 
+      });
+
+
+
+
     } else {
       this.loaded = (_data && _data.loaded);
     }
