@@ -144,7 +144,7 @@ export class YesNoComponent implements ContentComponentInterface,OnInit {
 
      let divWidth =div.nativeElement.clientWidth;
      let imageWidth = this.container.width;
-     let scaleWidth =divWidth/Number(imageHeight);
+     let scaleWidth =divWidth/Number(imageWidth);
 
      if(scaleHeight >scaleWidth){
        this.scale=scaleWidth
