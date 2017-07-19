@@ -1,8 +1,8 @@
-import { Component, OnInit, Input, Output, EventEmitter ,AfterViewInit,OnDestroy } from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter ,AfterViewInit,OnDestroy ,ViewChild } from '@angular/core';
 import { ContentComponentInterface, ContentDirective, ContentItem }    from '../../contents';
 import { DragulaService } from 'ng2-dragula/ng2-dragula';
 import { Subscription} from 'rxjs/Subscription';
-
+import { PageService } from './../../../services/page.service';
 @Component({
   selector: 'app-drag-and-drop',
   templateUrl: './drag-and-drop.component.html',
@@ -11,10 +11,11 @@ import { Subscription} from 'rxjs/Subscription';
 export class DragAndDropComponent implements ContentComponentInterface, OnInit {
   @Input() data: any;
   @Output() callBack:EventEmitter<Object> = new EventEmitter();
+  @ViewChild("contentDiv") contentDiv:HTMLDivElement; 
   userFeedback : any[] = [];
  
   private userFeedbackCount:number=0;
-  feedback :string="";
+  private feedback :string="";
   private finalfeedback :number =0;
   private emptyfeedback:number=0;
   private perantdarg:any;
@@ -34,12 +35,17 @@ export class DragAndDropComponent implements ContentComponentInterface, OnInit {
   border:any =1;
   elements:any;
   dropBoxes:any;
-
-  constructor(private dragulaService: DragulaService) { 
-    
+  fullscreen:Subscription;
+  constructor(private dragulaService: DragulaService, private pageService: PageService,) { 
+  
   }
 
   ngOnInit() {
+    this.subscriptions.push(this.pageService.fullscreen.subscribe((val: boolean) => {
+      setTimeout(()=> {        
+          this.slideScale();
+      },200);
+    }));
     this.dragAndDropQtype=this.data.type;
     setTimeout(()=>{this.callBack.emit({loaded:true});});
     console.log("ngOnInit");
@@ -57,6 +63,9 @@ export class DragAndDropComponent implements ContentComponentInterface, OnInit {
 
   }
   ngAfterViewInit(){
+     setTimeout(()=> {        
+          this.slideScale();
+      });
     this.userFeedbackCount=0;
     this.feedback ="";
     this.finalfeedback  =0;
@@ -247,6 +256,13 @@ export class DragAndDropComponent implements ContentComponentInterface, OnInit {
         let leftallign=(boxwidth-elementwidth)/2;
         let topallign=(boxHeight-elementHeight)/2;
         return[leftallign,topallign];
+  }
+
+  private slideScale(){
+     let divHeight:any = this.contentDiv;
+     divHeight=divHeight.nativeElement.clientHeight;
+     let imageHeight = this.data.mainImage.height;
+     this.scale =divHeight/imageHeight;
   }
 }
 
