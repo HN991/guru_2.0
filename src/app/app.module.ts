@@ -24,6 +24,7 @@ import { QuestionBankDBService }  from './services/questionbank.dbservice.servic
 import { BookmarkService }        from './components/bookmarks/service/bookmark.service';
 import { IconService }            from './services/icon.service';
 import { UserService }            from './services/user.service';
+import { SoundService }            from './services/sound.service';
 
 import { RouterModule }         from '@angular/router';
 import { routes }               from './app.routes';
@@ -59,7 +60,8 @@ import { IntroComponent }       from './intro/intro.component';
       QuestionBankDBService,
       BookmarkService,
       IconService,
-      UserService
+      UserService,
+      SoundService
     ],
     declarations: [
       AppComponent,

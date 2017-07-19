@@ -17,6 +17,7 @@ import { BookmarkService }        from './components/bookmarks/service/bookmark.
 import { SidebarComponent }       from './components/sidebar/sidebar.component';
 
 import { PageService }            from './services/page.service';
+import { SoundService }            from './services/sound.service';
 
 import { UserService }            from './services/user.service';
 
@@ -61,12 +62,12 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
         private bookmarkService: BookmarkService,
         private router: Router,
         private pageService: PageService,
-        public userService: UserService
+        public userService: UserService,
+        private soundService: SoundService
         ){
           document.addEventListener('DOMContentLoaded', () => {
-            
           }, false);
-        }
+  }
 
   updateHeight(realHeight){
       let head = document.getElementById('st-header');
@@ -135,6 +136,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
 
   //Message Recever function
   ngAfterViewInit() {
+
     window.addEventListener('resize', () => {
       this.ngOnChanges();
     });
