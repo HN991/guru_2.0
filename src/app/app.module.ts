@@ -16,53 +16,23 @@ import { CovalentHighlightModule } from '@covalent/highlight';
 import { HeaderComponent }      from './components/header/header.component';
 
 //service
-import { Script }               from './services/script.service';
-import { PageService }               from './services/page.service';
-import { DB }                   from './services/db.service';
-import { PouchDBService }       from './services/pouchdbservice.service';
-import { QuestionBankDBService }       from './services/questionbank.dbservice.service';
-import { BookmarkService }      from './components/bookmarks/service/bookmark.service';
-import { IconService }           from './services/icon.service';
-
-//Objective components
-/*
-import { ContentDirective }     from './components/contents';
-import { html5Component }       from './components/html5/html5.component';
-import { ImageComponent }       from './components/image/image.component';
-import { VideoComponent }       from './components/video/video.component';
-*/
-
-//Video component
-/*import { VgCoreModule }         from 'videogular2/core';
-import { VgControlsModule }     from 'videogular2/controls';
-import { VgOverlayPlayModule }  from 'videogular2/overlay-play';
-import { VgBufferingModule }    from 'videogular2/buffering';*/
+import { Script }                 from './services/script.service';
+import { PageService }            from './services/page.service';
+import { DB }                     from './services/db.service';
+import { PouchDBService }         from './services/pouchdbservice.service';
+import { QuestionBankDBService }  from './services/questionbank.dbservice.service';
+import { BookmarkService }        from './components/bookmarks/service/bookmark.service';
+import { IconService }            from './services/icon.service';
+import { UserService }            from './services/user.service';
 
 import { RouterModule }         from '@angular/router';
 import { routes }               from './app.routes';
 
-//import { PageDirective }        from './pages/pages';
-
-/*
-//Homepage info component
-import { InfoContentDirective } from './pages/home/info';
-
-import { HomeComponent }        from './pages/home/home.component';
-import { InfoComponent }        from './pages/home/info/info.component';
-import { LessoninfoComponent }  from './pages/home/lessoninfo/lessoninfo.component';
-import { ViewComponent }        from './pages/view/view.component';
-*/
-
 import { SidebarComponent }     from './components/sidebar/sidebar.component';
 
-//import { TextbookComponent }    from './pages/textbook/textbook.component';
 import { BookmarksComponent }   from './components/bookmarks/bookmarks.component';
 import { AddDialogComponent }   from './components/bookmarks/service/add-dialog/add-dialog.component';
 import { IntroComponent }       from './intro/intro.component';
-//import { ProfileComponent }   from './pages/profile/profile.component';
-//import { IntroComponent }     from './components/intro/intro.component';
-
-import { Geolocation }            from '@ionic-native/geolocation';
 
 
 @NgModule(
@@ -80,10 +50,6 @@ import { Geolocation }            from '@ionic-native/geolocation';
       BrowserModule,
       FormsModule,
       HttpModule,
-      /*VgCoreModule,
-      VgControlsModule,
-      VgOverlayPlayModule,
-      VgBufferingModule*/
     ],
     providers: [
       Script,
@@ -93,40 +59,17 @@ import { Geolocation }            from '@ionic-native/geolocation';
       QuestionBankDBService,
       BookmarkService,
       IconService,
-      Geolocation
+      UserService
     ],
     declarations: [
       AppComponent,
-
-      //InfoContentDirective,
-      //HomeComponent,
-      //ViewComponent,
-
-      /*
-      ContentDirective,
-      html5Component,
-      ImageComponent,
-      VideoComponent,*/
-
       HeaderComponent,
-      //InfoComponent,
-      //LessoninfoComponent,
       SidebarComponent,
-      //TextbookComponent,
       BookmarksComponent,
       AddDialogComponent,
       IntroComponent,
     ],
     entryComponents: [
-      //HomeComponent,
-      //ViewComponent,
-      //InfoComponent,
-      //LessoninfoComponent,
-
-      /*html5Component,
-      ImageComponent,
-      VideoComponent,
-      TextbookComponent,*/
       AddDialogComponent
     ],
     bootstrap: [

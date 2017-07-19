@@ -30,11 +30,7 @@ md-sidenav-container, router-outlet{
     overflow: auto;
 
     video{
-        width: 100%;
-        height: auto;
-        position: fixed;
-        bottom: 0;
-        z-index: -1;
+        
     }
 }
 

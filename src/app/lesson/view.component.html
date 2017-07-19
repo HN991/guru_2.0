@@ -1,4 +1,5 @@
-<button md-mini-fab id="fsiocn" (click)="toggleFullscreen()"><md-icon>{{fsIcon}}</md-icon></button>
+<button md-mini-fab id="fsiocn" [ngClass]="{'full':isFullscreen, 'normal':!isFullscreen}"
+    (click)="toggleFullscreen()"><md-icon>{{fsIcon}}</md-icon></button>
 
 <div id="view" layout="row">
     <!--<div flex="10" 
@@ -7,7 +8,7 @@
         (click)="PreviousSlide()">
         <md-icon>arrow_back</md-icon>
     </div>-->
-    <div flex="80" [ngClass]="{'full':isFullscreen}" layout-padding class="slide-view"> 
+    <div flex="80" [ngClass]="{'full':isFullscreen, 'normal':!isFullscreen}" layout-padding class="slide-view"> 
         <!--  *ngClass="{'full':isFullscreen}"   -->
         <md-spinner *ngIf="!loaded"></md-spinner>
         <div class="view-wrapper" [ngClass]="{'hidden':!loaded}">
@@ -15,7 +16,7 @@
             <ng-template content-host></ng-template>
         </div>
     </div>
-    <div flex="20" layout-padding class="content-list" [ngClass]="{'hide':isFullscreen}">
+    <div flex="20" layout-padding class="content-list" [ngClass]="{'hide':isFullscreen, 'show':!isFullscreen}">
         <!--   *ngClass="{'hide':isFullscreen}"  -->
         <div id="thumbs-wrapper">
             <div class="thumbnail" *ngFor="let page of this.lesson.content; let i = index" (click)="gotoSlide(i)">

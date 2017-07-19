@@ -51,6 +51,10 @@ md-spinner{
     z-index: 10000;
     background-color: transparent;
     box-shadow: none;
+
+    .full{
+
+    }
 }
 
 #thumbs-wrapper{
@@ -65,7 +69,7 @@ md-spinner{
             width: 42px;
             border: 1px solid #d3d7da;
             text-align: center;
-            margin: 10px;
+            margin: 4%;
             border-radius: 30px;
             display: block;
             float: left;
@@ -80,10 +84,14 @@ md-spinner{
             display: block;
             float: left;
             width: 130px;
+            width: calc(92% - 50px);
+            padding-bottom: 5%;
 
             img{
                 width: 120px;
                 height: 67px;
+                width: 100%;
+                height: auto;
                 background-color: red;
             }
             #name{
@@ -95,7 +103,11 @@ md-spinner{
 
 .slide-view{
     background-color: white;
+    max-width: 100%;
 
+    &.normal{
+        max-width: 80%;
+    }
     &.full{
         max-width: 100%;
     }
@@ -113,11 +125,15 @@ md-spinner{
     transition: all .4s;
     overflow: hidden;
     position: absolute;
-    right: 0;
+    right: -25%;
     top: 0;
     height: 100%;
     width: 20%;
     background-color: white;
+    &.show{
+        right: 0;
+        padding-top: 30px;
+    }
     &.hide{
         right: -25%;
     }

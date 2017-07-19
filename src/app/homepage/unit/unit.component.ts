@@ -22,7 +22,7 @@ export class LessoninfoComponent implements OnInit {
     private router: Router,
     private pageService: PageService) {
 
-      this.pageService.route.subscribe(() => {
+      /*this.pageService.route.subscribe(() => {
         setTimeout(() => {
           this.addAnimation('img-test', 'assets/icons/test.json');
           this.addAnimation('img-section', 'assets/icons/lesson-section.json');
@@ -30,7 +30,7 @@ export class LessoninfoComponent implements OnInit {
           this.addAnimation('img-textbook', 'assets/icons/textbook.json');
           this.addAnimation('img-activity', 'assets/icons/activits.json');
         });
-      });
+      });*/
   }
 
   ngOnInit() {

@@ -73,14 +73,16 @@
             };
         }
 
-        .other_buttons,
-        .other_buttons /deep/ span{
-            color: #424242;
+        .other_buttons{
+            text-align: right;
+            &,& /deep/ span{
+                color: #424242;
+            }
         }
 
         #user-icon{
-            width: 70px;
-            min-width: 70px;
+            width: 50px;
+            min-width: 50px;
             padding: 0;
 
             img{

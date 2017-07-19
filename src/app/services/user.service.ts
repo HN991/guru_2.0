@@ -1,0 +1,35 @@
+import { Injectable } from '@angular/core';
+import { Router, NavigationEnd } from '@angular/router';
+
+@Injectable()
+export class UserService {
+
+  constructor(
+      private router: Router,
+  ) {
+    this.router.events.subscribe(data => {
+      if (data instanceof NavigationEnd){
+        const url = data.urlAfterRedirects ? data.urlAfterRedirects : data.url;
+        let i = url.indexOf('/', 1);
+        i = i > 0 ? i - 1 : url.length;
+        let _currentPage = url.substr(1, i);
+        if (!this._isLogged && _currentPage != '' && _currentPage != "login")
+          this.router.navigate(['']);
+      }
+    });
+  }
+
+  public _isLogged:boolean = false;
+
+  isLogged(){
+    return this._isLogged;
+  }
+  
+  login(){
+    this._isLogged = true;
+    return new Promise((resolve, reject) => {
+      resolve(this._isLogged);
+    });
+  }
+
+}

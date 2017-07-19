@@ -24,7 +24,8 @@ export class HeaderComponent {
   pageTitle = '';
   breadCrumb: any[];
 
-  public realHeight = 50;
+  @Input() _height = 50;
+  @Input() public realHeight = 50;
 
   showBack: Boolean = false;
   constructor(private zone: NgZone,
@@ -45,8 +46,10 @@ export class HeaderComponent {
     });
 
     this.pageService.pageTitle.subscribe(val => {
-      this.pageTitle = val;
-      this.breadCrumb = [];
+      setTimeout(()=>{
+        this.pageTitle = val;
+        this.breadCrumb = []
+      });
     });
 
     this.pageService.pageTitleBreadCrumb.subscribe(val => {

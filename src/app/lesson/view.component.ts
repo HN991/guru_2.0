@@ -89,7 +89,7 @@ export class ViewComponent implements AfterViewInit {
 
   ngAfterViewInit() {
     this.adaptiveService.test();
-    this.toggleFullscreen();
+    setTimeout(()=>this.toggleFullscreen(), 3000);
   }
 
   createBreadCrumb(){

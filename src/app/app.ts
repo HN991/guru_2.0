@@ -17,7 +17,8 @@ import { BookmarkService }        from './components/bookmarks/service/bookmark.
 import { SidebarComponent }       from './components/sidebar/sidebar.component';
 
 import { PageService }            from './services/page.service';
-import { Geolocation }            from '@ionic-native/geolocation';
+
+import { UserService }            from './services/user.service';
 
 @Component({
   selector: 'app-root',
@@ -44,7 +45,11 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
   oldHeaderHeight = 0;
 
   style: any = {
+    head: {
+      height: 0
+    },
     body: {
+      paddingTop: 0,
       height: 0
     }
   };
@@ -56,187 +61,76 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
         private bookmarkService: BookmarkService,
         private router: Router,
         private pageService: PageService,
-        private geolocation: Geolocation
+        public userService: UserService
         ){
           document.addEventListener('DOMContentLoaded', () => {
-            geolocation.getCurrentPosition().then(pos => {
-              console.log('lat: ' + pos.coords.latitude + ', lon: ' + pos.coords.longitude);
-            });
+            
           }, false);
         }
 
-  ngOnChanges() {
-      const head = document.getElementById('st-header');
-      const body = document.getElementById('body');
-      this.oldHeaderHeight = this.header.realHeight;
-      //let foot = document.getElementById("foot");
+  updateHeight(realHeight){
+      let head = document.getElementById('st-header');
+      let body = document.getElementById('body');
+      this.oldHeaderHeight = realHeight;
 
-      const B = document.body,
+      let B = document.body,
           H = document.documentElement,
           height = Math.max( B.scrollHeight, B.offsetHeight, H.clientHeight, H.scrollHeight, H.offsetHeight );
 
-      //this.style.body.height = (height-this.header.realHeight-foot.offsetHeight) + "px";
       window.requestAnimationFrame(() => {
-        this.style.body.height = (height - this.header.realHeight) + 'px';
-        this.style.body.paddingTop = this.header.realHeight + 'px';
+        this.style.head.height = realHeight + 'px';
+        this.style.body.height = (height - realHeight) + 'px';
+        this.style.body.paddingTop = realHeight + 'px';
         console.log(this.style.body.height);
       });
+  }
+
+  ngOnChanges() {
+    let realHeight = this.header ? this.header.realHeight : 0;
+    this.updateHeight(realHeight);
   }
 
   ngOnInit() {
     this.pageService.fullscreen.subscribe((val: boolean) => {
       setTimeout(()=> {        
-        const B = document.body,
-            H = document.documentElement,
-            height = Math.max( B.scrollHeight, B.offsetHeight, H.clientHeight, H.scrollHeight, H.offsetHeight );
-
-        const head: HTMLDivElement = <HTMLDivElement>document.getElementById('st-header');
-        if (val){
-          head.style.height = '0';
-          this.style.body.paddingTop = '0';
-          this.style.body.height = height + 'px';
-        } else {
-          head.style.height = this.header.realHeight + 'px';
-          this.style.body.paddingTop = this.header.realHeight + 'px';
-          this.style.body.height = (height - this.header.realHeight) + 'px';
-        }
+        let realHeight = this.header ? this.header.realHeight : 0;
+        this.updateHeight(val ? 0 : realHeight);
       });
-      
     });
 
     this.pageService.route.subscribe(
       (val: any) => {
-        this.current_page = val;
-        if (val == '' ||
-            val == 'home' ||
-            val == 'chapter' ||
-            val == 'unit'
-            ) this.sidenav.open(); else this.sidenav.close();
-        this.ngOnChanges();
-      }
-    );
-
-    this.http.get('assets/app.json').toPromise().then(response => {
-        this.header.data.settings = response.json();
+        setTimeout(()=> {  
+          this.current_page = val;
+          if (this.sidenav) 
+            if (val == '' ||
+              val == 'home' ||
+              val == 'chapter' ||
+              val == 'unit'
+              ) this.sidenav.open(); else this.sidenav.close();
+          this.ngOnChanges();
+        });
     });
+
+    /*this.http.get('assets/app.json').toPromise().then(response => {
+        this.header.data.settings = response.json();
+    });*/
   }
 
   ngAfterViewChecked() {
-    //console.log('update');
-    //let head = document.getElementById("st-header");
-
-    //setTimeout(()=>{if (head.offsetHeight != this.oldHeaderHeight) this.ngOnChanges()});
   }
 
   headerCallBack(ev){
     if (ev == 'home'){
-      this.handleViews(['home']);
       this.sidebar.openChaptersPanel();
     } else if (ev == 'bookmark'){
       const bookmark_data = this.currentPage.getBookMark();
-      //this.bookmarkService.add(bookmark_data, bookmark_data.name);
     } else if (ev == 'menu'){
       this.sidenav.toggle();
     } else if (ev == 'show_bookmarks'){
       this.sidenavRight.toggle();
     } else if (ev == 'menu_settings'){
-      this.handleViews(['profile']);
-    } else if (ev == 'back'){
-      if (this.history.length > 0){
-        const h = this.history[this.history.length - 1];
-        for (const f in h){
-          const fn = this[f];
-          fn(h[f]);
-        }
-        this.history.pop();
-      }
-      console.log('back');
     }
-  }
-
-  handleViews(data){
-    this.history.push({handleViews: data});
-
-    if (data[0] == 'view'){
-
-    }
-    //Else Exam page
-    else if (data[0] == 'exam') {
-      /*this.sidenav.close().then(r=>{
-        this.currentPage = this.loadComponent(new PageItem(QuizComponent, data[1]));
-        this.currentPage.callBack.subscribe((_data:Object)=>{
-
-        });
-      });*/
-    }
-    //Else Profile
-    else if (data[0] == 'profile') {
-
-    }
-    //Else Textbook page
-    else if (data[0] == 'textbook') {
-    }
-    //Else Home page
-    else if (data[0] == 'home') {
-
-    }
-    this.header.data.view = data[0];
-  }
-
-  /*@ViewChild(PageDirective) ContetnHost: PageDirective;
-  loadComponent(item:PageItem) {
-
-    this.history.push({loadComponent:item});
-
-    let componentFactory = this._componentFactoryResolver.resolveComponentFactory(item.component);
-    let viewContainerRef = this.ContetnHost.viewContainerRef;
-    viewContainerRef.clear();
-    let componentRef = viewContainerRef.createComponent(componentFactory);
-    let ref:any = (<PageComponentInterface>componentRef.instance);
-    ref.data = item.data;
-    return ref;
-  }*/
-
-  handleSideBarCallbackEvent(data: any){
-    if (data.call == 'chapter'){
-      /*this.selectedChapterId = data.values[0];
-      this.db.getChapterById(this.selectedChapterId).then((response:any) => {
-        let chapterView = this.loadComponent(new InfoContentItem(InfoComponent, response));
-        chapterView.callBack.subscribe((data:Object)=>{
-          this.showUnitButtonsOnSideBar = true;
-          this.sidebar.selectedUnit = data;
-          this.unitView(data);
-        });
-      });*/
-      this.router.navigate(['/chapter', data.values[0]]);
-    } else if (data.call == 'unit'){
-      this.selectedChapterId = data.values[0];
-      const unitId = data.values[1];
-      this.db.getUnitById(this.selectedChapterId, unitId).then((unit: any) => {
-        unit.chapterid = this.selectedChapterId;
-        this.unitView(unit);
-      });
-    }
-    this.header.data.view = 'home';
-  }
-
-  unitView(data){
-      /*data.selectedLessonId = data.lessons[0].id;
-      let unitView = this.loadComponent(new InfoContentItem(LessoninfoComponent, data));
-      unitView.callBack.subscribe((_data:Object)=>{
-        let call = _data[0];
-        let chapterid = _data[1];
-        let unitid = _data[2];
-        let lessonid = _data[3];
-
-        if (call == "lesson"){
-          this.handleViews(["view", {chapterid: chapterid, unitid:unitid, lessonid:lessonid}]);
-        } else if (call == "exam"){
-          this.handleViews(["exam", {chapterid: chapterid, unitid:unitid, lessonid:lessonid}]);
-        } else if (call == "textbook"){
-          this.handleViews(["textbook", {chapterid: chapterid, unitid:unitid, lessonid:lessonid}]);
-        }
-      });*/
   }
 
   //Message Recever function
@@ -246,12 +140,9 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     });
 
     setTimeout(() => {
-
       this.db.getAllChapters().then(response => {
           this.chapters = response;
       });
-
-      //this.handleViews(["home"]);
       this.ngOnChanges();
     }, 1);
 

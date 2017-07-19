@@ -101,17 +101,20 @@ export class YesNoComponent implements ContentComponentInterface,OnInit {
   }
 
   deviceOrientationHandler(evt:any) {
-    if(evt.gamma){
-    //this.orientation.x = evt.beta.toFixed(2);
-      this.orientation.y = evt.gamma.toFixed(2);
-      if(this.orientation.y<-34){
-        this.orientation.y = -34;
+    if (evt.gamma){
+      let maxY = 34;
+      let gamma = evt.gamma;
+      
+      //this.orientation.x = evt.beta.toFixed(2);
+      this.orientation.y = (gamma).toFixed(2);
+      if(this.orientation.y<-maxY){
+        this.orientation.y = -maxY;
         this.bell.y_class = "";
         this.bell.n_class = "bell shake";
         this.ball.n_image = "ball-green.png";
         this.ball.y_image = "ball-black.png";
-      }else if(this.orientation.y>34){
-        this.orientation.y = 34;
+      }else if(this.orientation.y>maxY){
+        this.orientation.y = maxY;
         this.bell.y_class = "bell shake";
         this.bell.n_class = "";
         this.ball.y_image = "ball-green.png";

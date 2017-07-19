@@ -9,7 +9,6 @@ import { Script }                       from '../../services/script.service';
 import * as $ from 'jquery';
 import 'rxjs/Rx';
 import 'yuki-createjs';
-//import 'createjs-easeljs';
 
 declare var createjs;
 declare var lib;

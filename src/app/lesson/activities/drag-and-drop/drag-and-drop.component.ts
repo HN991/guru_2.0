@@ -14,7 +14,7 @@ export class DragAndDropComponent implements ContentComponentInterface, OnInit {
   userFeedback : any[] = [];
  
   private userFeedbackCount:number=0;
-  private feedback :string="";
+  feedback :string="";
   private finalfeedback :number =0;
   private emptyfeedback:number=0;
   private perantdarg:any;

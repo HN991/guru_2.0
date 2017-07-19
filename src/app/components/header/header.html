@@ -1,4 +1,4 @@
-<div id="st-header">
+<div id="st-header" [style.height]="_height">
   
 <md-toolbar [ngClass]="{'large':current_page=='lesson'}">
   <md-toolbar-row class="toolbar1" layout="row" [ngClass]="{'shadow':current_page=='lesson'}">
@@ -27,11 +27,13 @@
       </span>
         
       <span flex>
-        <p *ngIf="pageTitle != ''" class="page_title">{{pageTitle}}</p>
-        <p class="page_title">
-          <a *ngFor="let crumb of breadCrumb; let i = index"
-              routerLink="{{crumb.url}}" routerLinkActive="active">{{crumb.name}}<span *ngIf="i < breadCrumb.length-1" >/</span></a>
-        </p>
+        <span *ngIf="breadCrumb">
+          <p *ngIf="pageTitle != ''" class="page_title">{{pageTitle}}</p>
+          <p class="page_title">
+            <a *ngFor="let crumb of breadCrumb; let i = index"
+                routerLink="{{crumb.url}}" routerLinkActive="active">{{crumb.name}}<span *ngIf="i<breadCrumb.length-1" >/</span></a>
+          </p>
+        </span> 
       </span> 
 
       <span class="other_buttons" flex>
