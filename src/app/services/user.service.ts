@@ -19,7 +19,7 @@ export class UserService {
     });
   }
 
-  public _isLogged:boolean = true;
+  public _isLogged:boolean = false;
 
   isLogged(){
     return this._isLogged;

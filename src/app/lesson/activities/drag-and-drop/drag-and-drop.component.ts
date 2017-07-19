@@ -13,9 +13,10 @@ export class DragAndDropComponent implements ContentComponentInterface, OnInit {
   @Output() callBack:EventEmitter<Object> = new EventEmitter();
   @ViewChild("contentDiv") contentDiv:HTMLDivElement; 
   userFeedback : any[] = [];
+
+  feedback :string="";
  
   private userFeedbackCount:number=0;
-  private feedback :string="";
   private finalfeedback :number =0;
   private emptyfeedback:number=0;
   private perantdarg:any;

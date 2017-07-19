@@ -18,7 +18,13 @@
 							"id": 1,
 							"color": "#62ff00",
 							"name": "ජීවී පටක - හැදින්වීම",
-							"exam": [],
+							"exam": [{
+									"id": "1",
+									"name": "ප්‍රශ්ණ පත්‍රය ",
+									"data": {
+										"url": "quiz/question_bank.xml"
+									}
+								}],
 							"shortnote": 1,
 							"textbook": 5,
 							"activity": [],
@@ -135,13 +141,6 @@
 							"color": "#ff0000",
 							"name": "විභාජක පටක",
 							"exam": [
-								{
-									"id": "1",
-									"name": "ප්‍රශ්ණ පත්‍රය ",
-									"data": {
-										"url": "quiz/question_bank.xml"
-									}
-								}
 							],
 							"shortnote": 3,
 							"textbook": 5,
@@ -1706,6 +1705,10 @@
 			"summary": "<p></p>",
 			"units": []
 		},
+
+
+
+
 		{
 			"id": 7,
 			"name": "අම්ල, භස්ම හා ලවණ",
@@ -1722,7 +1725,13 @@
 							"id": 1,
 							"color": "#62ff00",
 							"name": "භස්ම - හැඳින්වීම",
-							"exam": [],
+							"exam": [{
+									"id": "1",
+									"name": "ප්‍රශ්ණ පත්‍රය ",
+									"data": {
+										"url": "quiz/question_bank.xml"
+									}
+								}],
 							"shortnote": 1,
 							"textbook": 5,
 							"activity": [],
@@ -2028,6 +2037,11 @@
                 }
 				]
 		},
+
+
+
+
+
 		{
 			"id": 8,
 			"name": "තාපය",

@@ -3,7 +3,7 @@
   <div #contentDiv style="width: 100% ; height: 100%; text-align: -webkit-center;">
     <div id="dragDropMainDiv" class='wrapper' [style.width]="(data.mainImage.width*scale)+'px'" >
         <img id="mainImage" class="question-img" [style.width]="(data.mainImage.width*scale)+'px'" [style.height]="(data.mainImage.height*scale)+'px'" [style.top]="data.elementDropArea.top*scale+'px'" [style.left]="data.elementDropArea.left*scale+'px'" src="./assets/question/drag-and-drop/{{data.questionid}}/main.png">      
-      <div id="elementArea"  class='container answers' [dragula]='"bag-1"' [dragulaOptions]="options" [style.top]="(data.elementArea.top*scale)+'px'" [style.left]="data.elementArea.left*scale+'px'" [style.height]="elementBoxSize.height*scale+'px'" [style.width]="elementBoxSize.width*scale+'px'" [style.padding]="elementBoxSize.padding*scale+'px'">
+      <div id="elementArea"  class='container answers' [dragula]='"bag-1"' [style.top]="(data.elementArea.top*scale)+'px'" [style.left]="data.elementArea.left*scale+'px'" [style.height]="elementBoxSize.height*scale+'px'" [style.width]="elementBoxSize.width*scale+'px'" [style.padding]="elementBoxSize.padding*scale+'px'">
         <div *ngFor="let element of elements" class="element" id={{element.id}} [style.width]="element.width*scale+'px'" [style.height]="element.height*scale+'px'"><img src="./assets/question/drag-and-drop/{{data.questionid}}/elements/{{element.id}}.png" [style.height]="element.height*scale+'px'" [style.width]="element.width*scale+'px'" ></div>
       </div>
       <div id="elementDropArea" style="position: absolute;" >
