@@ -45,7 +45,7 @@ export class DragAndDropComponent implements ContentComponentInterface, OnInit {
     this.subscriptions.push(this.pageService.fullscreen.subscribe((val: boolean) => {
       setTimeout(()=> {        
           this.slideScale();
-      },200);
+      },400);
     }));
     this.dragAndDropQtype=this.data.type;
     setTimeout(()=>{this.callBack.emit({loaded:true});});
