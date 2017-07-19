@@ -37,7 +37,7 @@ export class DragAndDropComponent implements ContentComponentInterface, OnInit {
   elements:any;
   dropBoxes:any;
   fullscreen:Subscription;
-  constructor(private dragulaService: DragulaService, private pageService: PageService,) { 
+  constructor(private dragulaService: DragulaService, private pageService: PageService) { 
   
   }
 
