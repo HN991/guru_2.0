@@ -7,15 +7,16 @@ import { IntroComponent }                from './intro/intro.component';
 //import { ProfileComponent }    from './pages/profile/profile.component';
 
 export const routes: Routes = [
-  { path: '', redirectTo: 'login', pathMatch: 'full' },
-  { path: 'login', loadChildren: './user/user.module#UserModule' },
-  { path: 'home', loadChildren: './homepage/homepage.module#HomepageModule' },
-  { path: 'chapter', loadChildren: './homepage/homepage.module#HomepageModule' },
-  { path: 'unit', loadChildren: './homepage/homepage.module#HomepageModule' },
-  { path: 'lesson', loadChildren: './lesson/lesson.module#LessonModule' },
-  { path: 'textbook', loadChildren: './textbook/textbook.module#TextbookModule' },
-  { path: 'shortnote', loadChildren: './textbook/textbook.module#TextbookModule' },
-  { path: 'quiz', loadChildren: './quiz/quiz.module#QuizModule' },
+  { path: ''          , redirectTo: 'login', pathMatch: 'full' },
+  { path: 'login'     , loadChildren: './user/user.module#UserModule' },
+  { path: 'register'  , loadChildren: './user/user.module#UserRegisterModule' },
+  { path: 'home'      , loadChildren: './homepage/homepage.module#HomepageModule' },
+  { path: 'chapter'   , loadChildren: './homepage/homepage.module#HomepageModule' },
+  { path: 'unit'      , loadChildren: './homepage/homepage.module#HomepageModule' },
+  { path: 'lesson'    , loadChildren: './lesson/lesson.module#LessonModule' },
+  { path: 'textbook'  , loadChildren: './textbook/textbook.module#TextbookModule' },
+  { path: 'shortnote' , loadChildren: './textbook/textbook.module#TextbookModule' },
+  { path: 'quiz'      , loadChildren: './quiz/quiz.module#QuizModule' },
 
   /*{ path: 'chapter/:id', loadChildren: './homepage/homepage.module#HomepageModule#InfoComponent' },
   { path: 'unit/:chapter/:id', loadChildren: './homepage/homepage.module#HomepageModule' },

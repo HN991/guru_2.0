@@ -1,15 +1,23 @@
-import { NgModule }            from '@angular/core';
-import { Routes,
-         RouterModule }        from '@angular/router';
+import { NgModule }             from '@angular/core';
+import { Routes, RouterModule } from '@angular/router';
 
-import { LoginComponent } from './login/login.component';
+import { LoginComponent }       from './login/login.component';
+import { RegisterComponent }    from './register/register.component';
 
 const routes: Routes = [
   { path: '', component: LoginComponent }
 ];
-
 @NgModule({
   imports: [RouterModule.forChild(routes)],
   exports: [RouterModule]
 })
-export class UserRoutingModule {}
+export class UserLoginRoutingModule {}
+
+const routes2: Routes = [
+  { path: '', component: RegisterComponent }
+];
+@NgModule({
+  imports: [RouterModule.forChild(routes2)],
+  exports: [RouterModule]
+})
+export class UserRegisterRoutingModule {}
