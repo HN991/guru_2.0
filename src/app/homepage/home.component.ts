@@ -4,8 +4,9 @@ import { Headers, Http }  from '@angular/http';
 import { DB }             from '../services/db.service';
 
 import { PageService }    from '../services/page.service';
+import { SoundService }   from '../services/sound.service';
 
-import bodymovin    from 'bodymovin';
+import bodymovin          from 'bodymovin';
 
 declare var SVGRect;
 
@@ -17,8 +18,10 @@ declare var SVGRect;
 export class HomeComponent implements AfterViewInit {
 
   constructor(public http: Http, private db: DB,
-  private _componentFactoryResolver: ComponentFactoryResolver,
-  private pageService: PageService
+    private _componentFactoryResolver: ComponentFactoryResolver,
+    private pageService: PageService,
+    private soundService: SoundService
+
   ){
   }
 

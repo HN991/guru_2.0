@@ -19,7 +19,11 @@ export class LoginComponent implements OnInit {
 
   login(){
     this.userService.login().then((val)=>{
-      if (val) this.router.navigate(['/home']);
+      if (val) this.router.navigate(['home']);
     });
+  }
+
+  register(){
+    this.router.navigate(['register']);
   }
 }

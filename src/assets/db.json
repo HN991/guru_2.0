@@ -1740,6 +1740,7 @@
                                      
 									"id": "1",
 									"name": "භස්ම - හැඳින්වීම",
+									"adaptive":true,
 									"type": "video",
 									"data": {
 										"url": [
@@ -1754,6 +1755,7 @@
 									"id": "2",
 									"name": "භස්ම - හැඳින්වීම",
 									"type": "video",
+									"adaptive":true,
 									"data": {
 										"url": [
 											{
@@ -1776,6 +1778,7 @@
 								{
 									"id": "4",
 									"name": "භස්ම - හැඳින්වීම",
+									"adaptive":true,
 									"type": "video",
 									"data": {
 										"url": [

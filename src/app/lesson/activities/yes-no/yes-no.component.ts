@@ -77,6 +77,8 @@ export class YesNoComponent implements ContentComponentInterface,OnInit {
       (eventData:any)=>this.deviceOrientationHandler(eventData), false);
   };
 
+  oriantation = {alpha:0, beta:0, gamma:0}
+
   ngOnInit(){
      setTimeout(()=>{this.callBack.emit({loaded:true});});
     this.scale();
@@ -101,13 +103,17 @@ export class YesNoComponent implements ContentComponentInterface,OnInit {
   }
 
   deviceOrientationHandler(evt:any) {
+    this.oriantation.alpha =  evt.alpha;
+    this.oriantation.beta =  evt.beta;
+    this.oriantation.gamma =  evt.gamma;
+    
     if (evt.gamma){
       let maxY = 34;
       var gamma = evt.gamma;
 
-      if(window.innerHeight > window.innerWidth){
+      /*if(window.innerHeight > window.innerWidth){
           gamma = gamma - 90;
-      }
+      }*/
       
       //this.orientation.x = evt.beta.toFixed(2);
       this.orientation.y = (gamma).toFixed(2);

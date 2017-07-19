@@ -1,0 +1,20 @@
+<div id="login-form">
+  <img id="title" src="assets/images/app-title.png" />
+  <div id="form" [style.background-image]="'url(assets/images/register-back.png)'">
+    <div><input mdInput placeholder="Name" value=""></div>
+    <div><input mdInput placeholder="Age" value=""></div>
+    <div><input mdInput placeholder="School" value=""></div>
+    <div><input mdInput placeholder="Grade" value=""></div>
+    <br>
+    <br>
+    <div><input mdInput placeholder="Email" value=""></div>
+    <div><input mdInput placeholder="User name" value=""></div>
+    <div><input mdInput placeholder="Password" value=""></div>
+    <div>
+      <button class="bgc-blue-500 tc-blue-50" style="margin-top: 30px;" md-raised-button (click)="register()">Register</button>
+    </div>
+    <div>
+      <button class="bgc-grey-400" md-raised-button (click)="login()">Sign-in</button>
+    </div>
+  </div>
+</div>
