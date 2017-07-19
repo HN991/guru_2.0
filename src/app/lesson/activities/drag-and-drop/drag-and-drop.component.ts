@@ -260,10 +260,20 @@ export class DragAndDropComponent implements ContentComponentInterface, OnInit {
   }
 
   private slideScale(){
-     let divHeight:any = this.contentDiv;
-     divHeight=divHeight.nativeElement.clientHeight;
+     let div:any = this.contentDiv;
+     let divHeight=div.nativeElement.clientHeight;
      let imageHeight = this.data.mainImage.height;
-     this.scale =divHeight/imageHeight;
+     let scaleHeight =divHeight/imageHeight;
+
+     let divWidth =div.nativeElement.clientWidth;
+     let imageWidth = this.data.mainImage.width;
+     let scaleWidth =divWidth/imageWidth;
+
+     if(scaleHeight >scaleWidth){
+       this.scale=scaleWidth
+     }else{
+       this.scale=scaleHeight
+     }
   }
 }
 
