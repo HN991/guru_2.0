@@ -9,6 +9,8 @@ export class PageService {
   @Output() route: EventEmitter<string> = new EventEmitter();
   @Output() pageTitle: EventEmitter<string> = new EventEmitter();
   @Output() pageTitleBreadCrumb: EventEmitter<string> = new EventEmitter();
+
+  private _isFullscreen:boolean;
   @Output() fullscreen: EventEmitter<boolean> = new EventEmitter();
 
   constructor(
@@ -24,6 +26,14 @@ export class PageService {
         this.route.emit(this._currentPage);
       }
     });
+
+    this.fullscreen.subscribe((val: boolean) => {
+      this._isFullscreen = val;
+    })
+  }
+
+  isFullscreen(){
+    return this._isFullscreen;
   }
 
   getCurrentPage(){

@@ -1742,7 +1742,6 @@
 									}
 								},
 								{
-                                     
 									"id": "2",
 									"name": "භස්ම - හැඳින්වීම",
 									"type": "video",
@@ -1756,8 +1755,17 @@
 									}
 								},
 								{
-                                     
 									"id": "3",
+									"name": "අභ්‍යාසය 1",
+									"type": "activity",
+									"data": {
+										"id": "slide_18",
+										"url": "html5/slide_18/solution1.js",
+										"call": "solution1"
+									}
+								},
+								{
+									"id": "4",
 									"name": "භස්ම - හැඳින්වීම",
 									"type": "video",
 									"data": {
@@ -1770,8 +1778,7 @@
 									}
 								},
 								{
-                                     
-									"id": "4",
+									"id": "5",
 									"name": "භස්මයක් යනු කුමක් ද?",
 									"type": "video",
 									"data": {
@@ -1984,8 +1991,6 @@
                         },
                         {
  
- 
-							"id": 6,
 							"color": "#62ff00",
 							"name": "භස්ම",
 							"exam": [],
@@ -1994,18 +1999,13 @@
 							"activity": [],
 							"content": [
 								{
-                                     
 									"id": "1",
 									"name": "අභ්‍යාසය 1",
 									"type": "activity",
 									"data": {
-										"url": [
-											{
-												"id": "slide_16",
-												"url": "html5/slide_16/slide_16.js",
-												"call": "slide_16"
-											}
-										]
+										"id": "slide_16",
+										"url": "html5/slide_16/slide_16.js",
+										"call": "slide_16"
 									}
 								},
                                 {
@@ -2014,13 +2014,9 @@
 									"name": "අභ්‍යාසය 2",
 									"type": "activity",
 									"data": {
-										"url": [
-											{
-												"id": "slide_17",
-												"url": "html5/slide_17/slide_17.js",
-												"call": "slide_17"
-											}
-										]
+										"id": "slide_17",
+										"url": "html5/slide_17/slide_17.js",
+										"call": "slide_17"
 									}
 								}
 					        ]
