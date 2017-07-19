@@ -81,12 +81,16 @@ export class DragAndDropComponent implements ContentComponentInterface, OnInit {
     let [e, el] = args; 
     if(el.id !=='elementArea'){
       if(this.dragAndDropQtype=="one-to-one"){
+        
         if(el.children.length==1){
 
         }else{
           this.userFeedbackCount--;
           this.perantdarg.appendChild(el.lastChild);
         }
+        let[leftallign,topallign]=this.contentCenter(e,el);
+        e.style.left=leftallign+"px";
+        e.style.top=topallign+"px";
       }else if(this.dragAndDropQtype=="one-to-many"){
 
       }else if(this.dragAndDropQtype=="many-to-many"){
