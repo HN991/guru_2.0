@@ -218,8 +218,8 @@ export class ViewComponent implements AfterViewInit {
     } else if (_data == 'end'){
       if (_data == 'end' && this.currentSlide == this.lesson.content.length - 1){
         const dialogRef = this.dialog.open(EndComponent, {
-          height: '65%',
-          width: '65%',
+          height: '70%',
+          width: '80%',
         });
         dialogRef.componentInstance.chapter = this.c_chapter;
         dialogRef.componentInstance.unit = this.c_unit;
