@@ -1,10 +1,10 @@
 import { Component, NgZone, ComponentFactoryResolver, ViewChild,
     AfterViewInit, AfterViewChecked, OnChanges, OnInit } from '@angular/core';
-import { Router }               from '@angular/router';
-import { DB }                   from './services/db.service';
-import { Headers, Http }        from '@angular/http';
+import { Router }                 from '@angular/router';
+import { DB }                     from './services/db.service';
+import { Headers, Http }          from '@angular/http';
 
-import { HeaderComponent }      from './components/header/header.component';
+import { HeaderComponent }        from './components/header/header.component';
 
 import { MdIconRegistry }         from '@angular/material';
 import { DomSanitizer }           from '@angular/platform-browser';
@@ -17,7 +17,7 @@ import { BookmarkService }        from './components/bookmarks/service/bookmark.
 import { SidebarComponent }       from './components/sidebar/sidebar.component';
 
 import { PageService }            from './services/page.service';
-import { SoundService }            from './services/sound.service';
+import { SoundService }           from './services/sound.service';
 
 import { UserService }            from './services/user.service';
 
@@ -65,6 +65,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
         public userService: UserService,
         private soundService: SoundService
         ){
+          this.userService.login(false);
           document.addEventListener('DOMContentLoaded', () => {
           }, false);
   }

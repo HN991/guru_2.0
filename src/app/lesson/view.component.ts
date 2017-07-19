@@ -217,7 +217,10 @@ export class ViewComponent implements AfterViewInit {
       this.nextSlide();
     } else if (_data == 'end'){
       if (_data == 'end' && this.currentSlide == this.lesson.content.length - 1){
-        const dialogRef = this.dialog.open(EndComponent);
+        const dialogRef = this.dialog.open(EndComponent, {
+          height: '65%',
+          width: '65%',
+        });
         dialogRef.componentInstance.chapter = this.c_chapter;
         dialogRef.componentInstance.unit = this.c_unit;
         dialogRef.componentInstance.lesson = this.c_lesson;

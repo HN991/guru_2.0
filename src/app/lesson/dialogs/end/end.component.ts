@@ -20,7 +20,7 @@ export class EndComponent implements OnInit {
   ngAfterViewInit() {
     const bg: HTMLDivElement = <HTMLDivElement>document.getElementById('end-comp');
     bg.parentElement.parentElement.style.backgroundColor = '#62b5f7';
-    bg.parentElement.parentElement.style.backgroundImage = 'url(\'assets/endlessonback.png\')';
+    bg.parentElement.parentElement.style.backgroundImage = 'url(assets/endlessonback.png)';
     bg.parentElement.parentElement.style.backgroundRepeat = 'no-repeat';
     bg.parentElement.parentElement.style.backgroundSize = 'cover';
   }

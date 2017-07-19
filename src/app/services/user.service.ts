@@ -25,8 +25,8 @@ export class UserService {
     return this._isLogged;
   }
   
-  login(){
-    this._isLogged = true;
+  login(val = true){
+    this._isLogged = val;
     return new Promise((resolve, reject) => {
       resolve(this._isLogged);
     });

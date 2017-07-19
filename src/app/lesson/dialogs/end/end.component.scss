@@ -3,14 +3,23 @@
     color: #fff;
 }
 button{
-    border-radius: 50% !important;
-    height: 180px;
-    width: 180px;
+    //border-radius: 50% !important;
+    height: 100%;
+    width: 100%;
     overflow: hidden;
-    background-color: #fff;
+    //background-color: #fff;
     vertical-align: top;
     position: relative;
-    margin: 0 3em;
+    //margin: 0 3em;
+
+    .icon{   
+        position: absolute;
+        margin: 0 auto;
+    }
+    .back{
+        width: 100%;
+        height: auto;
+    }
 
     &.big{
         height: 250px;
@@ -29,6 +38,10 @@ button{
 .button-container{
     & > div{
         text-align: center;
+    }
+    .back{
+        width: auto;
+        height: 100%;
     }
 }
 
