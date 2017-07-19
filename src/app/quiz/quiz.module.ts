@@ -15,7 +15,7 @@ import { QuizViewComponent }    from './view/view.component';
 import { QuizResultComponent }  from './result/result.component';
 import { FooterComponent }      from './footer/footer.component';
 
-
+import { EndComponent }         from '../lesson/dialogs/end/end.component';
 
 @NgModule({
   imports: [
@@ -31,6 +31,7 @@ import { FooterComponent }      from './footer/footer.component';
     QuizViewComponent,
     QuizResultComponent,
     SanitizeHtmlPipe,
+    EndComponent,
     FooterComponent
   ],
   providers: [

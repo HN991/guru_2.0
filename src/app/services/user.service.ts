@@ -13,13 +13,13 @@ export class UserService {
         let i = url.indexOf('/', 1);
         i = i > 0 ? i - 1 : url.length;
         let _currentPage = url.substr(1, i);
-        if (!this._isLogged && _currentPage != '' && _currentPage != "login" && _currentPage != "register")
-          this.router.navigate(['']);
+        /*if (!this._isLogged && _currentPage != '' && _currentPage != "login" && _currentPage != "register")
+          this.router.navigate(['']);*/
       }
     });
   }
 
-  public _isLogged:boolean = false;
+  public _isLogged:boolean = true;
 
   isLogged(){
     return this._isLogged;
