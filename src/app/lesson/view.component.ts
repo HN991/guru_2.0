@@ -115,6 +115,7 @@ export class ViewComponent implements AfterViewInit {
     this.createBreadCrumb();
 
     this.adaptive = slide.adaptive || false;
+    this.inAdaptiveSession = false;
 
     this.bookmarkService.setData({
       type: 'lesson',
