@@ -53,8 +53,9 @@ Thumbs.db
 /nativescript
 telerik*
 
-phonegap
-/phonegap
+phonegap/platforms
+phonegap/plugins
+phonegap/www
 
 data
 /data
