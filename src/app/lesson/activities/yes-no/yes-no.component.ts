@@ -103,7 +103,11 @@ export class YesNoComponent implements ContentComponentInterface,OnInit {
   deviceOrientationHandler(evt:any) {
     if (evt.gamma){
       let maxY = 34;
-      let gamma = evt.gamma;
+      var gamma = evt.gamma;
+
+      if(window.innerHeight > window.innerWidth){
+          gamma = gamma - 90;
+      }
       
       //this.orientation.x = evt.beta.toFixed(2);
       this.orientation.y = (gamma).toFixed(2);
