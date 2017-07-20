@@ -33,7 +33,6 @@ import { SidebarComponent }     from './components/sidebar/sidebar.component';
 
 import { BookmarksComponent }   from './components/bookmarks/bookmarks.component';
 import { AddDialogComponent }   from './components/bookmarks/service/add-dialog/add-dialog.component';
-import { IntroComponent }       from './intro/intro.component';
 
 
 @NgModule(
@@ -69,7 +68,6 @@ import { IntroComponent }       from './intro/intro.component';
       SidebarComponent,
       BookmarksComponent,
       AddDialogComponent,
-      IntroComponent,
     ],
     entryComponents: [
       AddDialogComponent
