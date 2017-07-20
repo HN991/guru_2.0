@@ -2,13 +2,13 @@
     (click)="toggleFullscreen()"><md-icon>{{fsIcon}}</md-icon></button>
 
 <div id="view" layout="row">
-    <!--<div flex="10" 
-        [ngClass]="{'tc-blue-A200':canGoPrevious&&!inAdaptiveSession, 'tc-blue-grey-400':!canGoPrevious, 'tc-blue-grey-400':inAdaptiveSession}" 
-        class="slide-navigation prev" 
+    <!--<div flex="10"
+        [ngClass]="{'tc-blue-A200':canGoPrevious&&!inAdaptiveSession, 'tc-blue-grey-400':!canGoPrevious, 'tc-blue-grey-400':inAdaptiveSession}"
+        class="slide-navigation prev"
         (click)="PreviousSlide()">
         <md-icon>arrow_back</md-icon>
     </div>-->
-    <div flex="80" [ngClass]="{'full':isFullscreen, 'normal':!isFullscreen}" layout-padding class="slide-view"> 
+    <div flex="80" [ngClass]="{'full':isFullscreen, 'normal':!isFullscreen}" layout-padding class="slide-view">
         <!--  *ngClass="{'full':isFullscreen}"   -->
         <md-spinner *ngIf="!loaded"></md-spinner>
         <div class="view-wrapper" [ngClass]="{'hidden':!loaded}">
@@ -16,20 +16,24 @@
             <ng-template content-host></ng-template>
         </div>
     </div>
+  <!-- =============== lessons sidebar ================ -->
     <div flex="20" layout-padding class="content-list" [ngClass]="{'hide':isFullscreen, 'show':!isFullscreen}">
         <!--   *ngClass="{'hide':isFullscreen}"  -->
         <div id="thumbs-wrapper">
             <div class="thumbnail" *ngFor="let page of this.lesson.content; let i = index" (click)="gotoSlide(i)">
-                <span class="number" [ngClass]="{'active':currentSlide==i}">{{page.id}}</span>
+                <!--<span class="number" [ngClass]="{'active':currentSlide==i}">{{page.id}}</span>-->
                 <span class="thumb">
                     <img src="assets/data/{{c_chapter}}/{{c_unit}}/{{c_lesson}}/{{page.id}}.png" />
-                    <div id="name">{{page.name}}</div>
                 </span>
+              <p id="name">{{page.name}}</p>
+              <span id="duration">8min 45sec</span>
             </div>
         </div>
     </div>
-    <!--<div flex="10" 
-        [ngClass]="{'tc-blue-A200':canGoNext&&!inAdaptiveSession, 'tc-blue-grey-400':!canGoNext, 'tc-blue-grey-400':inAdaptiveSession}" 
+  <!-- =============== end lessons sidebar ================== -->
+
+    <!--<div flex="10"
+        [ngClass]="{'tc-blue-A200':canGoNext&&!inAdaptiveSession, 'tc-blue-grey-400':!canGoNext, 'tc-blue-grey-400':inAdaptiveSession}"
         class="slide-navigation next"
         (click)="nextSlide()">
         <md-icon>arrow_forward</md-icon>

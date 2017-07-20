@@ -1,9 +1,9 @@
 <div #contentDiv style="width: 100% ;height:100%; text-align: -webkit-center;">
     <div class="qtype-yno-main" style="position: relative;background-size:cover !important" [style.background] = "qbg" [style.width]="container.width*scale+'px'" [style.height]="container.height*scale+'px'" >
-        
+
         <img src="./assets/question/yes-no/{{ball.y_image}}" [style.width]="ball.width*scale+'px'" style="position: absolute" [style.top] = "ball.y_top*scale+'px'" [style.left] = "ball.y_left*scale+'px'" />
         <img src="./assets/question/yes-no/{{ball.n_image}}" [style.width]="ball.width*scale+'px'" style="position: absolute" [style.top] = "ball.n_top*scale+'px'" [style.left] = "ball.n_left*scale+'px'" />
-        
+
         <img src="./assets/question/yes-no/bell.png" class="{{bell.y_class}}" [style.width]="bell.width*scale+'px'" style="position: absolute" [style.top] = "bell.y_top*scale+'px'" [style.left] = "bell.y_left*scale+'px'" (click)="bellClick('yes')"/>
         <img src="./assets/question/yes-no/bell.png" class="{{bell.n_class}}" [style.width]="bell.width*scale+'px'" style="position: absolute" [style.top] = "bell.n_top*scale+'px'" [style.left] = "bell.n_left*scale+'px'" (click)="bellClick('no')"/>
         <img src="./assets/question/yes-no/hammer.png" [style.width]="hammer.width*scale+'px'" style="position: absolute;transform-origin:50% 0%;" [style.transform]="hammer.rotation" [style.top] = "hammer.top*scale+'px'" [style.left] = "hammer.left*scale+'px'" />
@@ -17,6 +17,7 @@
             <p>alpha : {{oriantation.alpha}}</p>
             <p>beta : {{oriantation.beta}}</p>
             <p>gamma : {{oriantation.gamma}}</p>
-        </div>--!>
+        </div>-->
+
     </div>
 </div>
