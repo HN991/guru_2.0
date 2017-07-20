@@ -154,9 +154,10 @@ export class YesNoComponent implements ContentComponentInterface,OnInit {
   }
 
   deviceOrientationHandler(evt:any) {
-    this.oriantation.alpha =  evt.alpha;
+    /*this.oriantation.alpha =  evt.alpha;
     this.oriantation.beta =  evt.beta;
     this.oriantation.gamma =  evt.gamma;
+    */
     
     if (evt.gamma){
       let newhammerHight = Number(this.hammer.height)*Number(this.scale);
@@ -167,9 +168,9 @@ export class YesNoComponent implements ContentComponentInterface,OnInit {
       maxY =maxY*180/Math.PI;
       var gamma = evt.gamma;
 
-      /*if(window.innerHeight > window.innerWidth){
-          gamma = gamma - 90;
-      }*/
+      if(window.innerHeight < window.innerWidth){
+          gamma = evt.beta;
+      }
       
       //this.orientation.x = evt.beta.toFixed(2);
       this.orientation.y = (gamma).toFixed(2);
