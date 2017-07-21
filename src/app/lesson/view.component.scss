@@ -153,13 +153,14 @@ md-spinner {
       color: #424242;
       font-weight: 400;
       text-overflow: ellipsis;
-      white-space: nowrap;
+      white-space: normal;
       overflow: hidden;
-      width: 45%;
+      width: 46%;
+      height: 45px;
       margin-bottom: 0px;
     }
     #duration {
-      font-size: 0.85em;
+      font-size: 0.75em;
       margin-left: 10px;
       color: #6E6E6E;
     }

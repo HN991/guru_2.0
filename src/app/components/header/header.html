@@ -1,5 +1,5 @@
 <div id="st-header" [style.height]="_height">
-  
+
 <md-toolbar [ngClass]="{'large':current_page=='lesson'}">
   <md-toolbar-row class="toolbar1" layout="row" [ngClass]="{'shadow':current_page=='lesson'}">
     <!--<div class="toolbar1" layout="row" [style.background-image]="'url(assets/images/top-banner.jpg)'">
@@ -11,9 +11,9 @@
       </span>
 
       <span flex style="text-align: right;">
-        <button md-button  (click)="menu_settings()" > 
-          <img src="assets/propic_tmp.png" 
-          style="height: auto; width: 24px; border: 2px solid #ffffff; border-radius: 50%;">        
+        <button md-button  (click)="menu_settings()" >
+          <img src="assets/propic_tmp.png"
+          style="height: auto; width: 24px; border: 2px solid #ffffff; border-radius: 50%;">
           <span> {{data.user.name}} </span><md-icon >arrow_drop_down</md-icon>
         </button>
       </span>
@@ -21,11 +21,11 @@
     </div>-->
 
       <span flex="25">
-        <button md-icon-button *ngIf="current_page!='home'" (click)="home()"><md-icon class="tc-blue-500">home</md-icon></button>
         <button md-icon-button *ngIf="current_page!='home'" (click)="showMenu()"><md-icon class="tc-blue-500">menu</md-icon></button>
+        <button md-icon-button *ngIf="current_page!='home'" (click)="home()"><md-icon class="tc-blue-500">home</md-icon></button>
         <button md-icon-button *ngIf="current_page!='home'" (click)="back()"><md-icon class="tc-blue-500">chevron_left</md-icon></button>
       </span>
-        
+
       <span flex>
         <span *ngIf="breadCrumb">
           <p *ngIf="pageTitle != ''" class="page_title">{{pageTitle}}</p>
@@ -33,14 +33,14 @@
             <a *ngFor="let crumb of breadCrumb; let i = index"
                 routerLink="{{crumb.url}}" routerLinkActive="active">{{crumb.name}}<span *ngIf="i<breadCrumb.length-1" >/</span></a>
           </p>
-        </span> 
-      </span> 
+        </span>
+      </span>
 
-      <span class="other_buttons" flex>
+      <span flex flex="33" class="other_buttons">
         <button md-button (click)="showTags()"><md-icon class="tc-blue-500">local_offer</md-icon> Tags</button>
         <button md-button (click)="showBookmarks()"><md-icon class="tc-blue-500">folder_special</md-icon> Bookmarks</button>
         <button md-button (click)="showNotesBookmarks()"><md-icon class="tc-blue-500">folder_special</md-icon> Note book</button>
-        <button md-button (click)="userprofile()" id="user-icon" > 
+        <button md-button (click)="userprofile()" id="user-icon" >
           <img src="assets/propic_tmp.png">
           <!--<md-icon class="tc-blue-500">arrow_drop_down</md-icon>-->
         </button>
@@ -51,16 +51,17 @@
       <!--<button md-icon-button *ngIf="data.view == 'home'" (click)="showAllBookmark()">
         <md-icon class="tc-blue-500">collections_bookmark</md-icon></button>
       <span class="verticalLine"></span>-->
-      <span flex>
+      <div flex- class="toolbar2-left-span">
         <button md-icon-button (click)="gotoExam()"><md-icon svgIcon="s_exam"></md-icon></button>
         <button md-icon-button (click)="gotoLesson()"><md-icon svgIcon="s_lesson"></md-icon></button>
         <button md-icon-button (click)="gotoShortnotes()"><md-icon svgIcon="s_shortnotes"></md-icon></button>
         <button md-icon-button (click)="gotoTextBook()"><md-icon svgIcon="s_textbook"></md-icon></button>
         <button md-icon-button (click)="gotoActivitiy()"><md-icon svgIcon="s_acti"></md-icon></button>
-      </span>
+      </div>
+
       <span flex></span>
 
-      <span flex *ngIf="current_page == 'lesson'" id="extra-buttons">
+      <div flex flex="15" *ngIf="current_page == 'lesson'" id="extra-buttons">
         <button md-icon-button (click)="bookmark()"><md-icon class="tc-blue-500" svgIcon="tb_bookmark"></md-icon></button>
         <button md-icon-button (click)="tag()"><md-icon class="tc-blue-500" svgIcon="tb_tags"></md-icon></button>
         <button md-icon-button (click)="summary()"><md-icon class="tc-blue-500" svgIcon="tb_summary"></md-icon></button>
@@ -69,7 +70,7 @@
         <button md-icon-button (click)="home()"><md-icon class="tc-blue-500">subject</md-icon></button>
         <button md-icon-button (click)="home()"><md-icon class="tc-blue-500">book</md-icon></button>
         <button md-icon-button (click)="home()"><md-icon class="tc-blue-500">insert_drive_file</md-icon></button>-->
-      </span>
+      </div>
   </md-toolbar-row>
 
 </md-toolbar>
