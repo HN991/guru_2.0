@@ -6,6 +6,7 @@ import { MdSelect } from '@angular/material';
 
 import { PageService } from '../../services/page.service';
 import { IconService } from '../../services/icon.service';
+import { TextbookService } from '../../services/textbook.service';
 
 import { DB } from '../../services/db.service';
 
@@ -43,6 +44,7 @@ export class HeaderComponent {
       private bookmarkService: BookmarkService,
       private pageService: PageService,
       private iconService: IconService,
+      private textbookService: TextbookService,
       private _location: Location,
       private router: Router
     ) {
@@ -79,16 +81,30 @@ export class HeaderComponent {
     this.iconService.addSvgIcon('tb_tags'     , 'assets/icons/tb_tags.svg');
     this.iconService.addSvgIcon('tb_summary'  , 'assets/icons/tb_summary.svg');
     this.iconService.addSvgIcon('tb_textbook' , 'assets/icons/tb_textbook.svg');
+
+    this.iconService.addSvgIcon('tb_undo'     , 'assets/icons/undo.svg');
+    this.iconService.addSvgIcon('tb_redo'     , 'assets/icons/redo.svg');
+    this.iconService.addSvgIcon('tb_higligter', 'assets/icons/higligter.svg');
+    this.iconService.addSvgIcon('tb_eraser'   , 'assets/icons/eraser.svg');
   }
 
   ngAfterViewInit(){
     setTimeout(() => {
+      let o:any = document.getElementById('optionButtons').getElementsByClassName('mat-select-value-text')[0];
+      this.color = this.colorPalette[0];
+      o.style.backgroundColor = `rgb(${this.color})`;
+      
       this.colorSelect.change.subscribe((e) => {
         console.log(e);
-        let o:any = document.getElementById('optionButtons').getElementsByClassName('mat-select-value-text')[0];
         if (o) o.style.backgroundColor = `rgb(${e.value})`;
+
+        this.textbookService.setColor(e.value);
       })
-    }, 1000)
+    }, 1000);
+  }
+
+  optbtn_activate(type){
+    this.textbookService.trigger(type);
   }
 
   updateSettings(key, value){

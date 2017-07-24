@@ -25,6 +25,8 @@ import { BookmarkService }        from './components/bookmarks/service/bookmark.
 import { IconService }            from './services/icon.service';
 import { UserService }            from './services/user.service';
 import { SoundService }            from './services/sound.service';
+import { TextbookService }   from './services/textbook.service';
+import { SharedservicesModule }   from './services/sharedservices.module';
 
 import { RouterModule }         from '@angular/router';
 import { routes }               from './app.routes';
@@ -35,10 +37,12 @@ import { BookmarksComponent }   from './components/bookmarks/bookmarks.component
 import { AddDialogComponent }   from './components/bookmarks/service/add-dialog/add-dialog.component';
 
 
+
 @NgModule(
   {
     imports: [
       RouterModule.forRoot(routes),
+      SharedservicesModule.forRoot(),
       MaterialModule,
       BrowserAnimationsModule,
       NoopAnimationsModule,
@@ -60,7 +64,7 @@ import { AddDialogComponent }   from './components/bookmarks/service/add-dialog/
       BookmarkService,
       IconService,
       UserService,
-      SoundService
+      SoundService,
     ],
     declarations: [
       AppComponent,
