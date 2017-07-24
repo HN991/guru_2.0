@@ -1,34 +1,40 @@
-<div id="end-comp">
-  <p>
+<div id="end-comp" [style.background-image]="'url(./assets/endlessonback.jpg)'" [style.width]="(mainImage.width*scale)+'px'" [style.height]="(mainImage.height*scale)+'px'" >
+  <!--<img id="mainImage" class="end-img"  src="./assets/endlessonback.jpg">      -->
+  <p class="heading">
     ඊළඟ පියවර තෝරන්න
   </p>
 
-  <div class="button-container" id="button-container" layout="column" layout-padding>
-    <div flex>
+  <!--<div class="button-container" id="button-container" layout="column" layout-padding>
+    <div flex>-->
       <!--Exams-->
-      <button md-raised-button [style.height]="smallImage.height*scale+'px'" [style.width]="smallImage.width*scale+'px'" style="margin-top: 2%;" (click)="close('exam',lesson.id)">
+      <button md-raised-button [style.height]="smallImage.height*scale+'px'" [style.width]="smallImage.width*scale+'px'" [style.top]="212*scale+'px'" [style.left]="152*scale+'px'" (click)="close('exam',lesson.id)">
         <img style="width: 100%;" src="assets/icons/test.gif" />
-        <p class="score">0/100</p>
+        <p class="score">දැනුම පරීක්ෂණය</p>
+        <!--<p class="score">0/100</p>-->
       </button>
       <!--Short note-->
-      <button md-raised-button class="big" [style.height]="bigImage.height*scale+'px'" [style.width]="bigImage.width*scale+'px'" (click)="close('shortnote',lesson.id)">
+      <button md-raised-button class="big" [style.height]="bigImage.height*scale+'px'" [style.width]="bigImage.width*scale+'px'" [style.top]="179*scale+'px'" [style.left]="522*scale+'px'" (click)="close('shortnote',lesson.id)">
         <img style="width: 100%;" src="assets/icons/shortnotes.gif" />
+        <p class="score">කෙටි සටහන් </p>
       </button>
       <!--Activity-->
-      <button md-raised-button [style.height]="smallImage.height*scale+'px'" [style.width]="smallImage.width*scale+'px'" style="margin-top: 2%;" (click)="close('activity',lesson.id)">
+      <button md-raised-button [style.height]="smallImage.height*scale+'px'" [style.width]="smallImage.width*scale+'px'" [style.top]="212*scale+'px'" [style.left]="987*scale+'px'" (click)="close('activity',lesson.id)">
         <img style="width: 100%;" src="assets/icons/activity.gif" />
+        <p class="score">ක්‍රියාකාරකම</p>
       </button>
-    </div>
+    <!--</div>-->
 
-    <div class="buttom" flex>
+    <!--<div class="buttom" flex>-->
         <!--Lesson-->
-      <button md-raised-button class="" [style.height]="smallImage.height*scale+'px'" [style.width]="smallImage.width*scale+'px'" (click)="close('lesson',lesson.id)">
+      <button md-raised-button class="" [style.height]="smallImage.height*scale+'px'" [style.width]="smallImage.width*scale+'px'" [style.top]="513*scale+'px'" [style.left]="275*scale+'px'" (click)="close('lesson',lesson.id)">
         <img style="width: 100%;" src="assets/icons/lesson-section.gif" />
+        <p class="score">අදාළ පාඩම් කොටස</p>
       </button>
       <!--Text book-->
-      <button md-raised-button class="" [style.height]="smallImage.height*scale+'px'" [style.width]="smallImage.width*scale+'px'" (click)="close('textbook',lesson.id)">
+      <button md-raised-button class="" [style.height]="smallImage.height*scale+'px'" [style.width]="smallImage.width*scale+'px'" [style.top]="513*scale+'px'" [style.left]="865*scale+'px'" (click)="close('textbook',lesson.id)">
         <img style="width: 100%;" src="assets/icons/textbook.gif" />
+        <p class="score">පෙළ පොත</p>
       </button>
-    </div>
-  </div>
+   <!-- </div>
+  </div>-->
 </div>
