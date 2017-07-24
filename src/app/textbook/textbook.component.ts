@@ -129,7 +129,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
 
       });
 
-    //creating color palette
+    // creating color palette
     this.colorPalette = [
       '255,000,000',
       '190,000,255',

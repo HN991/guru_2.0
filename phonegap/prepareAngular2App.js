@@ -7,7 +7,7 @@ module.exports = function(context) {
     const baseWWW = basePath + '/www';
 
     console.log(execSync(
-      "ng build --target=production --environment=prod --base-href=./ --output-path phonegap/www",
+      "ng build --base-href=./ --output-path phonegap/www",
       {
         maxBuffer: 1024*1024,
         cwd: basePath + '/..'

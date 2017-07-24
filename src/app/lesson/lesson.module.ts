@@ -16,7 +16,6 @@ import { VgCoreModule }         from 'videogular2/core';
 import { VgControlsModule }     from 'videogular2/controls';
 import { VgOverlayPlayModule }  from 'videogular2/overlay-play';
 import { VgBufferingModule }    from 'videogular2/buffering';
-import { EndComponent }         from './dialogs/end/end.component';
 
 import { AdaptiveLearningService }         from '../services/adaptive-learning.service';
 
@@ -25,6 +24,8 @@ import { DragAndDropComponent } from './activities/drag-and-drop/drag-and-drop.c
 import { DragulaModule } from 'ng2-dragula';
 import { YesNoComponent } from './activities/yes-no/yes-no.component';
 import { ActivityEndComponent } from './dialogs/activity-end/activity-end.component';
+
+import { DialogsModule } from './dialogs/dialogs.module';
 
 @NgModule({
   imports: [
@@ -37,6 +38,8 @@ import { ActivityEndComponent } from './dialogs/activity-end/activity-end.compon
     VgOverlayPlayModule,
     VgBufferingModule,
     DragulaModule,
+
+    DialogsModule,
   ],
   declarations: [
     ContentDirective,
@@ -44,7 +47,6 @@ import { ActivityEndComponent } from './dialogs/activity-end/activity-end.compon
     html5Component,
     ImageComponent,
     VideoComponent,
-    EndComponent,
     McqComponent,
     DragAndDropComponent,
     YesNoComponent,
@@ -54,7 +56,6 @@ import { ActivityEndComponent } from './dialogs/activity-end/activity-end.compon
     VideoComponent,
     html5Component,
     ImageComponent,
-    EndComponent,
     McqComponent,
     DragAndDropComponent,
     YesNoComponent,

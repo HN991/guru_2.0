@@ -1,18 +1,18 @@
-import { Injectable, Component, Input, Output, EventEmitter, NgZone } from '@angular/core';
+import {Injectable, Component, Input, Output, EventEmitter, NgZone, ViewChild} from '@angular/core';
 import { Router, ActivatedRoute, Params } from '@angular/router';
 import { Headers, Http } from '@angular/http';
 import { Location } from '@angular/common';
+import { MdSelect } from '@angular/material';
 
 import { PageService } from '../../services/page.service';
 import { IconService } from '../../services/icon.service';
 
-import { DB }                     from '../../services/db.service';
+import { DB } from '../../services/db.service';
 
-import { BookmarkService }        from '../../components/bookmarks/service/bookmark.service';
-
+import { BookmarkService } from '../../components/bookmarks/service/bookmark.service';
 
 @Component({
-  selector: 'header-comp',
+  selector: 'app-header-comp',
   templateUrl: './header.html',
   styleUrls: ['./header.scss']
 })
@@ -23,9 +23,19 @@ export class HeaderComponent {
   pageData;
   pageTitle = '';
   breadCrumb: any[];
+  color;
+  colorPalette = [
+    '255,000,000',
+    '190,000,255',
+    '255,200,000',
+    '000,090,255',
+    '020,255,000'
+  ];
+  largeHeader: boolean;
 
   @Input() _height = 50;
   @Input() public realHeight = 50;
+  @ViewChild('colorselect') colorSelect:MdSelect;
 
   showBack: Boolean = false;
   constructor(private zone: NgZone,
@@ -35,20 +45,22 @@ export class HeaderComponent {
       private iconService: IconService,
       private _location: Location,
       private router: Router
-      ){
+    ) {
+
+    this.color = this.colorPalette[0];
+
     window['header'] = this;
     this.data = {settings: {name: '', subname: ''}};
     this.pageService.route.subscribe(val => {
       this.current_page = val;
-
-      if (val == 'lesson') this.realHeight = 100;
-      else this.realHeight = 50;
+      this.largeHeader = (val === 'lesson' || val === 'textbook' || val === 'shortnote');
+      this.realHeight = this.largeHeader ? 100 : 50;
     });
 
     this.pageService.pageTitle.subscribe(val => {
-      setTimeout(()=>{
+      setTimeout(() => {
         this.pageTitle = val;
-        this.breadCrumb = []
+        this.breadCrumb = [];
       });
     });
 
@@ -67,6 +79,16 @@ export class HeaderComponent {
     this.iconService.addSvgIcon('tb_tags'     , 'assets/icons/tb_tags.svg');
     this.iconService.addSvgIcon('tb_summary'  , 'assets/icons/tb_summary.svg');
     this.iconService.addSvgIcon('tb_textbook' , 'assets/icons/tb_textbook.svg');
+  }
+
+  ngAfterViewInit(){
+    setTimeout(() => {
+      this.colorSelect.change.subscribe((e) => {
+        console.log(e);
+        let o:any = document.getElementById('optionButtons').getElementsByClassName('mat-select-value-text')[0];
+        if (o) o.style.backgroundColor = `rgb(${e.value})`;
+      })
+    }, 1000)
   }
 
   updateSettings(key, value){
