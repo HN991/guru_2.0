@@ -193,11 +193,11 @@ export class YesNoComponent implements ContentComponentInterface,OnInit {
                 this.finallAnswer =true;
         }
       }else{
-        this.bell.n_class = "";
-        this.bell.y_class = "";
-        this.ball.y_image = "ball-black.png";
-        this.ball.n_image = "ball-black.png";
-        this.finallAnswer =false;
+       // this.bell.n_class = "";
+       // this.bell.y_class = "";
+       // this.ball.y_image = "ball-black.png";
+       // this.ball.n_image = "ball-black.png";
+       // this.finallAnswer =false;
         
       }
       this.hammer.rotation = this.sanitization.bypassSecurityTrustStyle("rotateZ("+ (this.orientation.y * -1) + "deg)")
