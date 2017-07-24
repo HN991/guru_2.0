@@ -1,6 +1,6 @@
-<div id="view" layout="column">
+<div id="view" layout="column" ng>
     <div flex layout="row">
-    
+
         <span flex="10"></span>
         <div flex="80" class="slide-view">
             <div *ngIf="dataFound == true">
@@ -19,20 +19,20 @@
         </div>
         <span flex="10"></span>
 
-    <!--<div flex="10" [ngClass]="{'tc-blue-A200':canGoPrevious, 'tc-blue-grey-400':!canGoPrevious}" 
+    <!--<div flex="10" [ngClass]="{'tc-blue-A200':canGoPrevious, 'tc-blue-grey-400':!canGoPrevious}"
     class="slide-navigation prev" (click)="doPrevQuestion()">
         <md-icon *ngIf="!showResult">arrow_back</md-icon>
     </div>
-    <div flex="10" [ngClass]="{'tc-blue-A200':canGoNext, 'tc-blue-grey-400':!canGoNext}" 
+    <div flex="10" [ngClass]="{'tc-blue-A200':canGoNext, 'tc-blue-grey-400':!canGoNext}"
     class="slide-navigation next" (click)="doNextQuestion()">
         <md-icon *ngIf="!showResult">arrow_forward</md-icon>
     </div>-->
     </div>
 
-    <div id="footer" flex="10" layout="row">
+    <div id="footer" flex="10" layout="row" *ngIf="!showResult">
         <span flex="10"></span>
-        <quiz-footer flex #footer *ngIf="!showResult" 
-                [currentQuiz]="current_id" [quizCount]="question_bank.length" 
+        <quiz-footer flex #footer
+                [currentQuiz]="current_id" [quizCount]="question_bank.length"
                 (callBack)="footerCallBack($event)"></quiz-footer>
         <span flex="10"></span>
     </div>

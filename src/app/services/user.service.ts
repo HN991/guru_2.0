@@ -3,6 +3,7 @@ import { Router, NavigationEnd } from '@angular/router';
 
 @Injectable()
 export class UserService {
+  public _isLogged:boolean = true;
 
   constructor(
       private router: Router,
@@ -13,13 +14,12 @@ export class UserService {
         let i = url.indexOf('/', 1);
         i = i > 0 ? i - 1 : url.length;
         let _currentPage = url.substr(1, i);
-        if (!this._isLogged && _currentPage != '' && _currentPage != "login" && _currentPage != "register")
+        /*if (!this._isLogged && _currentPage != '' && _currentPage != "login" && _currentPage != "register")
           this.router.navigate(['']);
+        */  
       }
     });
   }
-
-  public _isLogged:boolean = false;
 
   isLogged(){
     return this._isLogged;

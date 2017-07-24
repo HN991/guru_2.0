@@ -11,8 +11,9 @@ export class EndComponent implements OnInit {
   @Input() chapter: any;
   @Input() unit: any;
   @Input() lesson: any;
+  public dialogRef: MdDialogRef<EndComponent>
 
-  constructor(public dialogRef: MdDialogRef<EndComponent>) { }
+  constructor() { }
 
   ngOnInit() {
   }

@@ -8,6 +8,7 @@ import { MdButtonToggleGroup }            from '@angular/material';
 import { PouchDBService }                 from '../services/pouchdbservice.service';
 import { IconService }                    from '../services/icon.service';
 import { PageService }                    from '../services/page.service';
+import { TextbookService } from '../services/textbook.service';
 
 @Component({
   selector: 'app-textbook',
@@ -65,6 +66,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
     private route: ActivatedRoute,
     private router: Router,
     private pageService: PageService,
+    private textbookService: TextbookService,
     private iconService: IconService
     ) {
       iconService.addSvgIcon('brush', 'assets/icons/higligter.svg');
@@ -99,6 +101,35 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
           });
         }
     });
+    
+    this.textbookService.onColorChange.subscribe(c=>{
+      this.color=c;
+    });
+    this.textbookService.event.subscribe(type=>{
+      switch (type){
+        case 'pencil':
+          this.activate_pencil(null);
+        break;
+        case 'brush':
+          this.activate_brush(null);
+        break;
+        case 'eraser':
+          this.activate_erasor(null);        
+        break;
+        case 'scroll':
+          this.toggleScroll(null);        
+        break;
+        case 'undo':
+          this.undo();
+        break;
+        case 'redo':
+          this.redo();
+        break;
+        case 'clear':
+          this.clear();        
+        break;
+      }
+    });
   }
 
   loadPage(bookPage, basePage = null){
@@ -129,7 +160,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
 
       });
 
-    //creating color palette
+    // creating color palette
     this.colorPalette = [
       '255,000,000',
       '190,000,255',
@@ -141,6 +172,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
   }
 
   ngAfterViewInit() {
+    
   }
 
   ngAfterContentChecked(){
@@ -323,6 +355,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
 
   canvasTouchstart(e){
     if (this.scrollable) return;
+    if (e.touches.length >= 2) return;
     e.preventDefault();
     const touch = e.touches[0];
     const mouseEvent = new MouseEvent('mousedown', {
@@ -333,6 +366,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
   }
 
   canvasTouchmove(e){
+    if (e.touches.length >= 2) return;
     if (this.scrollable) return;
     e.preventDefault();
     const touch = e.touches[0];
@@ -344,6 +378,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
   }
 
   canvasTouchend(e){
+    if (e.touches.length >= 2) return;
     if (this.scrollable) return;
     e.preventDefault();
     const mouseEvent = new MouseEvent('mouseup', {});
@@ -411,7 +446,9 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
     _t.classList.add('active');
     let c = _t.style.backgroundColor;
     c = c.replace('rgb(', '');
-    this.color = c.replace(')', '');
+    c = c.replace(')', '');
+
+    this.textbookService.setColor(c);
 
     //_t.classList.contains("erase") ? this.GCO = "xor" : this.GCO = "multiply";
   }

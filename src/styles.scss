@@ -160,7 +160,8 @@ vg-player * {
 
 html, body {
     height: 100%;
-    margin:0; padding:0;
+    margin:0; 
+    padding:0;
 }
 /*h1{
     margin: 0;
@@ -240,7 +241,7 @@ app-home{
     }
 }
 
- md-icon.svg.gray {
+md-icon.svg.gray {
     /deep/ *{
         color: #c2c2c2 !important;
         stroke: #c2c2c2 !important;
@@ -258,11 +259,41 @@ md-icon.md-48 { font-size: 48px; height: 48px; width: 48px; }
    // position: absolute;
     //z-index: 100000;
     opacity: 1 !important;
-    img{  
+    img{
         cursor: -webkit-grabbing;
         box-shadow: 0px 1px 6px #cfd2d4;
         -ms-transform: scale(1.1) !important; /* IE 9 */
         -webkit-transform: scale(1.1) !important; /* Safari */
         transform: scale(1.1) !important; /* Standard syntax */
+    }
+}
+
+.header-select-color{
+    .mat-select-underline{
+        display: none;
+    }
+}
+
+.color-box{
+    //border: 2px solid #fff;
+    border-radius: 20px;
+    height: 20px;
+    width: 20px;
+    display: inline-flex;
+    margin: 5px;
+    margin-top: 7px;
+    -webkit-box-shadow: 0px 0px 2px 0px rgba(0,0,0,0.75);
+    -moz-box-shadow: 0px 0px 2px 0px rgba(0,0,0,0.75);
+    box-shadow: 0px 0px 2px 0px rgba(0,0,0,0.75);
+    //float: right;
+    transition: 0.2s ease all;
+
+    &.active{
+        -webkit-box-shadow: 0px 0px 6px 1px rgba(0,0,0,0.75);
+        -moz-box-shadow: 0px 0px 6px 1px rgba(0,0,0,0.75);
+        box-shadow: 0px 0px 6px 1px rgba(0,0,0,0.75);
+        height: 20px;
+        width: 20px;
+        margin-top: 5px;
     }
 }

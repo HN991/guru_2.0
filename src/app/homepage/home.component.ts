@@ -45,7 +45,6 @@ export class HomeComponent implements AfterViewInit {
     if (!this.userService.isLogged) return;
 
     const dialogRef = this.dialog.open(IntroComponent, {
-      height: '70%',
       width: '80%',
     });
     dialogRef.afterClosed().subscribe(val => {

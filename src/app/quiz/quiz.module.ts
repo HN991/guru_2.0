@@ -15,14 +15,15 @@ import { QuizViewComponent }    from './view/view.component';
 import { QuizResultComponent }  from './result/result.component';
 import { FooterComponent }      from './footer/footer.component';
 
-
+import { DialogsModule }        from '../lesson/dialogs/dialogs.module';
 
 @NgModule({
   imports: [
     CommonModule,
     MaterialModule,
     QuizRoutingModule,
-    CovalentPagingModule
+    CovalentPagingModule,
+    DialogsModule
   ],
   declarations: [
     MCQComponent,

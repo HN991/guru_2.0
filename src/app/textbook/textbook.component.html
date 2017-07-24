@@ -7,7 +7,7 @@
         <md-spinner [ngClass]="{'hidden':loaded}"></md-spinner>
         <div style="height: 100%;" [ngClass]="{'hidden':!loaded}">
                         
-            <md-toolbar id="controlers">
+            <!--<md-toolbar id="controlers">
                 <span flex>
                     <span *ngFor="let color of colorPalette; let i = index"
                     class="color-box" 
@@ -33,14 +33,7 @@
                         <md-button-toggle id="hand" value="hand" [checked]="scrollable" (change)="toggleScroll($event)">
                             <md-icon class="tc-light-blue-300">pan_tool</md-icon>
                         </md-button-toggle>
-
                     </md-button-toggle-group>
-                    <!--<button md-icon-button (click)="increaseBrush()">
-                        <md-icon class="tc-light-blue-300">add</md-icon>
-                    </button>
-                    <button md-icon-button (click)="decreaseBrush()">
-                        <md-icon class="tc-light-blue-300">remove</md-icon>
-                    </button>-->
                 </span>
                 <span class="vr"></span>
                 <span flex style="text-align: left;">
@@ -54,7 +47,7 @@
                         <md-icon class="tc-light-blue-300">clear</md-icon>
                     </button>
                 </span>
-            </md-toolbar>
+            </md-toolbar>-->
 
             <!--<span class="color-box erase" style="background-color: rgba(255,255,255,255)" (click)="colorBoxClick()"></span>-->
             <div id="canvas-wrapper" style="position: relative;">

@@ -1,7 +1,8 @@
 #view{
     height: 100%;
-    background-color: #fff;
-    
+    &.in{
+        background-color: #fff;
+    }
     /*.slide-navigation {
         text-align: center;
         vertical-align: middle;
