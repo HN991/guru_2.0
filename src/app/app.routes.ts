@@ -2,7 +2,7 @@ import { Routes } from '@angular/router';
 
 //import { HomeComponent }        from './pages/home/home.component';
 //import { ViewComponent }        from './pages/view/view.component';
-import { IntroComponent }                from './intro/intro.component';
+//import { IntroComponent }                from './intro/intro.component';
 //import { LessoninfoComponent }    from './pages/home/lessoninfo/lessoninfo.component';
 //import { ProfileComponent }    from './pages/profile/profile.component';
 
