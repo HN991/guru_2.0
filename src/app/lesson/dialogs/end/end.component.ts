@@ -11,9 +11,9 @@ export class EndComponent implements OnInit {
   @Input() chapter: any;
   @Input() unit: any;
   @Input() lesson: any;
-  public dialogRef: MdDialogRef<EndComponent>
+  
 
-  constructor() { }
+  constructor(public dialogRef: MdDialogRef<EndComponent>) { }
 
   ngOnInit() {
   }
@@ -66,19 +66,19 @@ private slideScale(){
     let link: any = false;
     switch (page){
       case 'exam':
-        link = `exam/${this.chapter.id}/${this.unit.id}/${this.lesson.id}`;
+        link = `exam/${this.chapter}/${this.unit}/${this.lesson}`;
         break;
       case 'shortnote':
-        link = `shortnote/${this.chapter.id}/${this.unit.id}/${this.lesson.id}`;
+        link = `shortnote/${this.chapter}/${this.unit}/${this.lesson}`;
         break;
       case 'activity':
-        link = `activity/${this.chapter.id}/${this.unit.id}/${this.lesson.id}`;
+        link = `activity/${this.chapter}/${this.unit}/${this.lesson}`;
         break;
       case 'lesson':
-        link = `lesson/${this.chapter.id}/${this.unit.id}/${this.lesson.id}`;
+        link = `lesson/${this.chapter}/${this.unit}/${this.lesson}`;
         break;
       case 'textbook':
-        link = `textbook/${this.chapter.id}/${this.unit.id}/${this.lesson.id}`;
+        link = `textbook/${this.chapter}/${this.unit}/${this.lesson}`;
         break;
     }
     this.dialogRef.close(link);
