@@ -15,16 +15,16 @@ import { McqComponent }                 from './activities/mcq/mcq.component';
 
 import { PageService }                  from '../services/page.service';
 import { BookmarkService }              from '../components/bookmarks/service/bookmark.service';
-import { DB }                           from '../services/db.service';
+import { CourseDBService }              from '../services/coursedb.service';
 import { QuestionBankDBService }        from '../services/questionbank.dbservice.service';
 
 import { MdDialog, MdDialogRef }        from '@angular/material';
 import { EndComponent }                 from './dialogs/end/end.component';
-import { ActivityEndComponent }                 from './dialogs/activity-end/activity-end.component';
+import { ActivityEndComponent }         from './dialogs/activity-end/activity-end.component';
 
 import { AdaptiveLearningService }      from '../services/adaptive-learning.service';
 import { DragAndDropComponent }         from './activities/drag-and-drop/drag-and-drop.component';
-import { YesNoComponent }         from './activities/yes-no/yes-no.component';
+import { YesNoComponent }               from './activities/yes-no/yes-no.component';
 @Component({
   selector: 'app-view',
   styleUrls: ['./view.component.scss'],
@@ -57,7 +57,7 @@ export class ViewComponent implements AfterViewInit {
   fsIcon = 'fullscreen';
 
   constructor(private http: Http,
-    private db: DB,
+    private courseDBService: CourseDBService,
     private questionBankService: QuestionBankDBService,
     private _componentFactoryResolver: ComponentFactoryResolver,
     private route: ActivatedRoute,
@@ -77,7 +77,7 @@ export class ViewComponent implements AfterViewInit {
         this.c_chapter  = value.chapter;
         this.c_unit     = value.unit;
         this.c_lesson   = value.id;
-        this.db.getLessonById(value.chapter, value.unit, value.id).then(data => {
+        this.courseDBService.getLessonById(value.chapter, value.unit, value.id).then(data => {
           this.lesson = data;
           if (value.slide) this.currentSlide = value.slide;
           this.startSlides();
@@ -95,11 +95,11 @@ export class ViewComponent implements AfterViewInit {
 
   createBreadCrumb(){
     const bc = [];
-    this.db.getChapterById(this.c_chapter).then((c: any) => {
+    this.courseDBService.getChapterById(this.c_chapter).then((c: any) => {
       bc.push ( {name: c.name, url: `/chapter/${c.id}`} );
-      this.db.getUnitById(this.c_chapter, this.c_unit).then((u: any) => {
+      this.courseDBService.getUnitById(this.c_chapter, this.c_unit).then((u: any) => {
         bc.push ({name: u.name, url: `/unit/${c.id}/${u.id}`});
-        this.db.getLessonById(this.c_chapter, this.c_unit, this.c_lesson).then((l: any) => {
+        this.courseDBService.getLessonById(this.c_chapter, this.c_unit, this.c_lesson).then((l: any) => {
           const slide = this.lesson.content[this.currentSlide];
           bc.push ({name: l.name, url: `${c.id}/${u.id}/${l.id}`});
           //bc.push ({name: slide.name, url: `${c.id}/${u.id}/${l.id}/${slide.id}`});

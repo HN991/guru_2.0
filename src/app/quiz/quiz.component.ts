@@ -1,7 +1,7 @@
 import { Component, OnInit, Input, Output, EventEmitter, ViewChild } from '@angular/core';
 import { Router, ActivatedRoute, Params } from '@angular/router';
 import { DomSanitizer }                   from '@angular/platform-browser';
-import { DB }                             from '../services/db.service';
+import { CourseDBService }                from '../services/coursedb.service';
 
 import { QuizHeaderComponent }            from './header/header.component';
 import { FooterComponent }                from './footer/footer.component';
@@ -40,7 +40,8 @@ export class QuizComponent implements OnInit {
   @ViewChild('view') view: QuizViewComponent;
   @ViewChild('results') resultsPage: QuizResultComponent;
 
-  constructor(private sanitizer: DomSanitizer, private mcqService: MCQService, private db: DB,
+  constructor(private sanitizer: DomSanitizer, private mcqService: MCQService, 
+    private courseDBService: CourseDBService,
     private route: ActivatedRoute,
     private router: Router) { }
 
@@ -66,7 +67,7 @@ export class QuizComponent implements OnInit {
     this.showResult = false;
     this.questionAttempts++;
     this.pattern = [];
-    this.db.getLessonById(this.data.chapterid, this.data.unitid, this.data.lessonid).then(lesson => {
+    this.courseDBService.getLessonById(this.data.chapterid, this.data.unitid, this.data.lessonid).then(lesson => {
       this.data.lesson = lesson;
       if (this.data.lesson.exam != undefined && this.data.lesson.exam.length > 0){
         this.loadQuestionBank(this.data.path + this.data.lesson.exam[0].data.url);

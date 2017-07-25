@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { PouchDBService }       from '../../../services/pouchdbservice.service';
+import { UserdbService }       from '../../../services/userdb.service';
 import { MdDialog, MdDialogRef } from '@angular/material';
 import { AddDialogComponent } from './add-dialog/add-dialog.component';
 
@@ -19,7 +19,7 @@ export class BookmarkService {
   tmpData: any = false;
   tmpName: string = null;
 
-  constructor(private userDB: PouchDBService, public dialog: MdDialog) {
+  constructor(private userDB: UserdbService, public dialog: MdDialog) {
     this.getAllBookmarks();
   }
 

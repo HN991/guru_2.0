@@ -3,7 +3,6 @@ import { Component, AfterViewInit, ViewChild,
 import { MdDialog, MdDialogRef }        from '@angular/material';
 
 import { Headers, Http }  from '@angular/http';
-import { DB }             from '../services/db.service';
 
 import { PageService }    from '../services/page.service';
 import { UserService }    from '../services/user.service';
@@ -22,7 +21,7 @@ declare var SVGRect;
 })
 export class HomeComponent implements AfterViewInit {
 
-  constructor(public http: Http, private db: DB,
+  constructor(public http: Http, 
     private _componentFactoryResolver: ComponentFactoryResolver,
     private pageService: PageService,
     private dialog: MdDialog,
@@ -33,22 +32,15 @@ export class HomeComponent implements AfterViewInit {
 
   ngAfterViewInit(){
     this.pageService.updatePageTitle('');
-    
-    /*bodymovin.loadAnimation({
-      container: document.getElementById('img-instruction'), // the dom element that will contain the animation
-      renderer: 'svg',
-      loop: true,
-      autoplay: true,
-      path: 'assets/images/instructions.json' // the path to the animation json
-    });*/
 
     if (!this.userService.isLogged) return;
 
-    const dialogRef = this.dialog.open(IntroComponent, {
-      width: '80%',
-    });
-    dialogRef.afterClosed().subscribe(val => {
-      
+    setTimeout(()=>{
+      let dialogRef = this.dialog.open(IntroComponent, {
+        width: '80%',
+      });
+      dialogRef.afterClosed().subscribe(val => {
+      });
     });
   }
 }

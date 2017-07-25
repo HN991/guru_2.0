@@ -1,6 +1,6 @@
 import { Component, OnInit, Input, Output, ViewChild, EventEmitter } from '@angular/core';
 import { Router, ActivatedRoute, Params }               from '@angular/router';
-import { DB } from '../../services/db.service';
+import { CourseDBService }        from '../../services/coursedb.service';
 import { IconService } from '../../services/icon.service';
 import { PageService } from '../../services/page.service';
 import { TdExpansionPanelComponent } from '@covalent/core';
@@ -25,7 +25,7 @@ export class SidebarComponent implements OnInit {
   current_page;
 
   constructor(
-    private db: DB,
+    private courseDBService: CourseDBService,
     private pageService: PageService,
     private route: ActivatedRoute,
     private router: Router,
@@ -48,7 +48,7 @@ export class SidebarComponent implements OnInit {
 
       if (pageData[0] == 'unit'){
         this.selectedChapter = false;
-        this.db.getChapterById(pageData[1]).then(
+        this.courseDBService.getChapterById(pageData[1]).then(
           (chapter: any) => {
           this.iconService.buildUnitIcon(chapter.icon);
           this.selectedChapter = chapter;
@@ -65,7 +65,7 @@ export class SidebarComponent implements OnInit {
   }
 
   getUnit(id: Number){
-    this.db.getUnitById(this.selectedChapter.id, id).then(unit => {
+    this.courseDBService.getUnitById(this.selectedChapter.id, id).then(unit => {
       this.selectedUnit = unit;
     });
   }
@@ -78,7 +78,7 @@ export class SidebarComponent implements OnInit {
 
   getChapter(id: Number){
     this.selectedChapter = false;
-    this.db.getChapterById(id).then((chapter: any) => {
+    this.courseDBService.getChapterById(id).then((chapter: any) => {
       this.iconService.buildUnitIcon(chapter.icon);
       this.selectedChapter = chapter;
       this.selectedUnit = false;

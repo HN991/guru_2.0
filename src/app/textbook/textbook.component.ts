@@ -3,9 +3,9 @@ import { Component, Input, Output, EventEmitter,
   OnDestroy, OnInit } from '@angular/core';
 
 import { Router, ActivatedRoute, Params } from '@angular/router';
-import { DB }                             from '../services/db.service';
+import { CourseDBService }                from '../services/coursedb.service';
 import { MdButtonToggleGroup }            from '@angular/material';
-import { PouchDBService }                 from '../services/pouchdbservice.service';
+import { UserdbService }                  from '../services/userdb.service';
 import { IconService }                    from '../services/icon.service';
 import { PageService }                    from '../services/page.service';
 import { TextbookService } from '../services/textbook.service';
@@ -61,8 +61,8 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
   canvasWidth= 0;
   canvasHeight= 0;
 
-  constructor(private db: DB,
-    private userDB: PouchDBService,
+  constructor(private courseDBService: CourseDBService,
+    private userDB: UserdbService,
     private route: ActivatedRoute,
     private router: Router,
     private pageService: PageService,
@@ -83,18 +83,18 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
       const value = {chapter: pageData[0], unit: pageData[1], lesson: pageData[2], page: pageData[3]};
 
       if (this.type == 'textbook'){
-          this.db.getTextbook().then((pages: any) => {
+          this.courseDBService.getTextbook().then((pages: any) => {
             this.pages = pages;
-            this.db.getTextBookById(value.chapter, value.unit, value.lesson)
+            this.courseDBService.getTextBookById(value.chapter, value.unit, value.lesson)
             .then((bookPage: any) => {
               this.loadPage(bookPage, value.page);
             });
 
           });
         } else {
-          this.db.getShortNotes().then((pages: any) => {
+          this.courseDBService.getShortNotes().then((pages: any) => {
             this.pages = pages;
-            this.db.getShortNoteForLesson(value.chapter, value.unit, value.lesson)
+            this.courseDBService.getShortNoteForLesson(value.chapter, value.unit, value.lesson)
             .then((bookPage: any) => {
               this.loadPage(bookPage, 0);
             });

@@ -1,7 +1,7 @@
 import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 import { Router, ActivatedRoute, Params } from '@angular/router';
 
-import { DB }             from '../../services/db.service';
+import { CourseDBService }        from '../../services/coursedb.service';
 import { IconService }    from '../../services/icon.service';
 import { PageService }    from '../../services/page.service';
 
@@ -16,7 +16,7 @@ export class InfoComponent implements OnInit {
   @Output() callBack: EventEmitter<Object> = new EventEmitter();
   poster: any = '';
 
-  constructor(private db: DB,
+  constructor(private courseDBService: CourseDBService,
     private iconService: IconService,
     private route: ActivatedRoute,
     private router: Router,
@@ -25,7 +25,7 @@ export class InfoComponent implements OnInit {
 
   ngOnInit() {
     this.route.params.subscribe((value: Params) => {
-        this.db.getChapterById(value.id).then(data => {
+        this.courseDBService.getChapterById(value.id).then(data => {
           this.data = data;
           this.pageService.updatePageTitle(this.data.name);
           this.iconService.buildUnitIcon(this.data.icon);
@@ -37,10 +37,6 @@ export class InfoComponent implements OnInit {
   }
 
   showUnit(id: any){
-    /*this.db.getUnitById(this.data.id, id).then((unit:any)=>{
-      unit.chapterid = this.data.id;
-      this.callBack.emit(unit);
-    });*/
     this.router.navigate(['unit', this.data.id,  id ]);
   }
 

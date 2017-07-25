@@ -3,19 +3,27 @@ import * as PouchDB from 'pouchdb';
 
 @Injectable()
 export class PouchDBService {
-  private isInstantiated: boolean;
-  private databaseName: any;
-  private database;
-  private listener: EventEmitter<any> = new EventEmitter();
-  private userid= 1;
+  public isInstantiated: boolean;
+  public databaseName: any
+  public database;
+  public listener: EventEmitter<any> = new EventEmitter();
+  public serverURL = 'http://52.187.174.120:5984/';
 
-  public constructor(private zone: NgZone) {
-    if (!this.isInstantiated) {
-        this.databaseName = 'smartbook_' + this.userid;
+  public constructor(private _zone: NgZone) {}
+
+  public init(){
+    //if (!this.isInstantiated) {
         this.database = new PouchDB(this.databaseName);
-        this.isInstantiated = true;
-    }
-    this.init();
+        //this.isInstantiated = true;
+    //}
+    this.sync(this.serverURL + this.databaseName);
+        this.getChangeListener().subscribe(data => {
+        for (let i = 0; i < data.change.docs.length; i++) {
+            this._zone.run(() => {
+                //this.people.push(data.change.docs[i]);
+            });
+        }
+    });
   }
 
   public fetch() {
@@ -28,7 +36,7 @@ export class PouchDBService {
 
   public put(id: string, document: any) {
     document._id = id;
-    document.user = '1';
+    //document.user = '1';
     return this.get(id).then(result => {
         document._rev = result._rev;
         return this.database.put(document);
@@ -54,17 +62,6 @@ export class PouchDBService {
 
   public getChangeListener() {
     return this.listener;
-  }
-
-  public init(){
-      this.sync('http://52.187.174.120:5984/' + this.databaseName);
-      this.getChangeListener().subscribe(data => {
-        for (let i = 0; i < data.change.docs.length; i++) {
-            this.zone.run(() => {
-                //this.people.push(data.change.docs[i]);
-            });
-        }
-    });
   }
 
 }

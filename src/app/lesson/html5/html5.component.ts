@@ -5,6 +5,7 @@ import { Headers, Http }                from '@angular/http';
 import { ContentComponentInterface, ContentDirective, ContentItem }    from '../contents';
 
 import { Script }                       from '../../services/script.service';
+import { PageService }                  from '../../services/page.service';
 
 import * as $ from 'jquery';
 import 'rxjs/Rx';
@@ -27,24 +28,45 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
   @Output() callBack: EventEmitter<Object> = new EventEmitter();
   stage: any;
 
-  constructor(public http: Http, public script: Script){
+  slide_view_div: HTMLDivElement
+  canvas: HTMLCanvasElement
+  dom_overlay_container: HTMLDivElement
+
+  lastW = 1
+  lastH = 1;
+  lastS = 1;
+  isResp:boolean = false;
+  isScale:boolean = false;
+  respDim:string = "both";
+  scaleType:number = 1;
+
+  constructor(
+      public http: Http, 
+      private pageService: PageService,
+      public script: Script) {
+
     var images = images || {};
     var ss = ss || {};
+
+    this.pageService.fullscreen.subscribe((val: boolean) => {
+      setTimeout(()=> {
+        this.resizeCanvas();
+      }, 400);
+    });
   }
   ngAfterViewInit() {
-    let exportRoot, anim_container, dom_overlay_container, fnStartAnimation;
+    let exportRoot, anim_container, fnStartAnimation;
 
-    const slide_view_div: HTMLDivElement = <HTMLDivElement>document.getElementsByClassName('slide-view')[0];
-    const canvas: HTMLCanvasElement = <HTMLCanvasElement>document.getElementById('html5-canvas');
+    const slide_view_div: HTMLDivElement = this.slide_view_div = <HTMLDivElement>document.getElementsByClassName('slide-view')[0];
+    const canvas: HTMLCanvasElement = this.canvas = <HTMLCanvasElement>document.getElementById('html5-canvas');
 
-	  anim_container = document.getElementById('animation_container');
-	  dom_overlay_container = document.getElementById('dom_overlay_container');
+    anim_container = document.getElementById('animation_container');
+    this.dom_overlay_container = <HTMLDivElement>document.getElementById('dom_overlay_container');
 
-    canvas.width = slide_view_div.clientWidth;
-    canvas.height = slide_view_div.clientHeight - 4;
+    this.canvas.width = slide_view_div.clientWidth - 16;
+    this.canvas.height = slide_view_div.clientHeight - 16;
 
     this.script.loadScriptInject(this.data.url, 'html5' + this.data.id).then(data => {
-      //var lib:any = data;
       const _t = this;
       const _data = this.data;
       const manifest = lib.properties.manifest;
@@ -90,77 +112,87 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
       loader.installPlugin(createjs.Sound);
       if (lib.properties.manifest.length > 0){
         loader.addEventListener('fileload', handleFileLoad);
-        loader.addEventListener('complete', handleComplete);
+        loader.addEventListener('complete', (evt) => this.handleComplete(evt));
         loader.loadManifest(lib.properties.manifest);
       } else {
-        handleComplete();
+        this.handleComplete();
       }
       _t.callBack.emit({loaded: true});
 
       function handleFileLoad(evt) {
         if (evt.item.type == 'image') { images[evt.item.id] = evt.result; }
       }
-      function handleComplete(evt = null) {
-        console.log('complete');
-
-        if (evt != null){
-          let queue, ssMetadata;
-          queue = evt.target;
-          ssMetadata = lib.ssMetadata;
-          for (let i = 0; i < ssMetadata.length; i++) {
-            ss[ssMetadata[i].name] = new createjs.SpriteSheet( {'images': [queue.getResult(ssMetadata[i].name)], 'frames': ssMetadata[i].frames} );
-          }
-        }
-
-        const func = eval('lib.' + _data.call);
-        exportRoot = new func();
-        stage = new createjs.Stage(canvas);
-        _t.stage = stage;
-        stage.addChild(exportRoot);
-        //Registers the "tick" event listener.
-        createjs.Ticker.setFPS(lib.properties.fps);
-        createjs.Ticker.addEventListener('tick', stage);
-
-        function makeResponsive(isResp, respDim, isScale, scaleType) {
-          let lastW, lastH, lastS = 1;
-          window.addEventListener('resize', resizeCanvas);
-          resizeCanvas();
-          function resizeCanvas() {
-            const w = lib.properties.width, h = lib.properties.height;
-            const iw = slide_view_div.clientWidth, ih = slide_view_div.clientHeight;
-            let pRatio = window.devicePixelRatio || 1, xRatio = iw / w, yRatio = ih / h, sRatio = 1;
-            if (isResp) {
-              if ((respDim == 'width' && lastW == iw) || (respDim == 'height' && lastH == ih)) {
-                sRatio = lastS;
-              }
-              else if (!isScale) {
-                if (iw < w || ih < h)
-                  sRatio = Math.min(xRatio, yRatio);
-              }
-              else if (scaleType == 1) {
-                sRatio = Math.min(xRatio, yRatio);
-              }
-              else if (scaleType == 2) {
-                sRatio = Math.max(xRatio, yRatio);
-              }
-            }
-            canvas.width = w * pRatio * sRatio;
-            canvas.height = (h * pRatio * sRatio) - 4;
-            canvas.style.width = dom_overlay_container.style.width = w * sRatio + 'px';
-            canvas.style.height = dom_overlay_container.style.height = h * sRatio + 'px';
-            stage.scaleX = pRatio * sRatio;
-            stage.scaleY = pRatio * sRatio;
-            lastW = iw; lastH = ih; lastS = sRatio;
-          }
-        }
-        makeResponsive(true, 'both', false, 1);
-      }
-
+      
       window['playSound'] = function (id, loop) {
         return createjs.Sound.play(id, createjs.Sound.INTERRUPT_EARLY, 0, 0, loop);
       };
 
     });
+  }
+
+  handleComplete(evt = null) {
+    console.log('complete');
+
+    if (evt != null){
+      let queue, ssMetadata;
+      queue = evt.target;
+      ssMetadata = lib.ssMetadata;
+      for (let i = 0; i < ssMetadata.length; i++) {
+        ss[ssMetadata[i].name] = new createjs.SpriteSheet( {'images': [queue.getResult(ssMetadata[i].name)], 'frames': ssMetadata[i].frames} );
+      }
+    }
+
+    const func = eval('lib.' + this.data.call);
+    let exportRoot = new func();
+    stage = new createjs.Stage(this.canvas);
+    this.stage = stage;
+    stage.addChild(exportRoot);
+    //Registers the "tick" event listener.
+    createjs.Ticker.setFPS(lib.properties.fps);
+    createjs.Ticker.addEventListener('tick', stage);
+
+    window.addEventListener('resize', () => {
+      this.resizeCanvas();
+    });
+
+    this.makeResponsive(true, 'both', false, 1);
+  }
+
+  makeResponsive(isResp, respDim, isScale, scaleType) {
+    this.isResp = isResp;
+    this.respDim = respDim;
+    this.isScale = isScale;
+    this.scaleType = scaleType;
+    this.resizeCanvas();
+
+  }
+
+  resizeCanvas() {
+    const w = lib.properties.width - 16, h = lib.properties.height - 16;
+    const iw = this.slide_view_div.clientWidth - 16, ih = this.slide_view_div.clientHeight - 16;
+    let pRatio = window.devicePixelRatio || 1, xRatio = iw / w, yRatio = ih / h, sRatio = 1;
+    if (this.isResp) {
+      if ((this.respDim == 'width' && this.lastW == iw) || (this.respDim == 'height' && this.lastH == ih)) {
+        sRatio = this.lastS;
+      }
+      else if (!this.isScale) {
+        if (iw < w || ih < h)
+          sRatio = Math.min(xRatio, yRatio);
+      }
+      else if (this.scaleType == 1) {
+        sRatio = Math.min(xRatio, yRatio);
+      }
+      else if (this.scaleType == 2) {
+        sRatio = Math.max(xRatio, yRatio);
+      }
+    }
+    this.canvas.width = w * pRatio * sRatio;
+    this.canvas.height = (h * pRatio * sRatio) - 4;
+    this.canvas.style.width = this.dom_overlay_container.style.width = w * sRatio + 'px';
+    this.canvas.style.height = this.dom_overlay_container.style.height = h * sRatio + 'px';
+    stage.scaleX = pRatio * sRatio;
+    stage.scaleY = pRatio * sRatio;
+    this.lastW = iw; this.lastH = ih; this.lastS = sRatio;
   }
 
   ngOnDestroy() {

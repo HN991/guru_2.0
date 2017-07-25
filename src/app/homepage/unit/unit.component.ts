@@ -1,7 +1,7 @@
 import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 import { Router, ActivatedRoute, Params } from '@angular/router';
 
-import { DB }             from '../../services/db.service';
+import { CourseDBService }        from '../../services/coursedb.service';
 import { PageService }    from '../../services/page.service';
 
 import bodymovin    from 'bodymovin';
@@ -17,7 +17,7 @@ export class LessoninfoComponent implements OnInit {
   @Output() callBack: EventEmitter<any> = new EventEmitter();
   private index: Number = 0;
 
-  constructor(private db: DB,
+  constructor(private courseDBService: CourseDBService,
     private route: ActivatedRoute,
     private router: Router,
     private pageService: PageService) {
@@ -35,7 +35,7 @@ export class LessoninfoComponent implements OnInit {
 
   ngOnInit() {
     this.route.params.subscribe((value: Params) => {
-        this.db.getUnitById(value.chapter, value.id).then(data => {
+        this.courseDBService.getUnitById(value.chapter, value.id).then(data => {
           this.data = data;
           this.data.chapterid = value.chapter;
           this.createBreadCrumb();
@@ -78,7 +78,7 @@ export class LessoninfoComponent implements OnInit {
 
   createBreadCrumb(){
     const bc = [];
-    this.db.getChapterById(this.data.chapterid).then((c: any) => {
+    this.courseDBService.getChapterById(this.data.chapterid).then((c: any) => {
       bc.push ( {name: c.name, url: `/chapter/${c.id}`} );
       bc.push ({name: this.data.name, url: `/unit/${c.id}/${this.data.id}`});
       this.pageService.updatePageBreadCrumb(bc);

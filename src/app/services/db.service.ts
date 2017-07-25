@@ -41,6 +41,7 @@ export class DB {
         });
     }
 
+
     getAllUinits(chapterId: any){
         return new Promise((resolve, reject) => {
             this.getChapterById(chapterId).then((data: any) => {
@@ -48,6 +49,41 @@ export class DB {
             });
         });
     }
+
+    getUnitById(chapterId: any, UnitId: any){
+        return new Promise((resolve, reject) => {
+            this.getAllUinits(chapterId).then((data: any) => {
+                data.forEach((element: any) => {
+                    if (Object(element).id == UnitId) resolve(element);
+                });
+            });
+        });
+    }
+
+
+    getAllLessons(chapterId: any, UnitId: any){
+        return new Promise((resolve, reject) => {
+            this.getUnitById(chapterId, UnitId).then((data: any) => {
+                resolve(data.lessons);
+            });
+        });
+    }
+
+    getLessonById(chapterId: any, UnitId: any, lessonId: any){
+        return new Promise((resolve, reject) => {
+            this.getAllLessons(chapterId, UnitId).then((data: any) => {
+                data.forEach((element: any) => {
+                    if (Object(element).id == lessonId) resolve(element);
+                });
+            });
+        });
+    }
+
+
+
+
+
+    
 
     getTextbook(){
         return new Promise((resolve, reject) => {
@@ -81,34 +117,6 @@ export class DB {
         return new Promise((resolve, reject) => {
             this.getLessonById(chapterId, UnitId, lessonId).then((data: any) => {
                 resolve(Object(data).shortnote);
-            });
-        });
-    }
-
-    getUnitById(chapterId: any, UnitId: any){
-        return new Promise((resolve, reject) => {
-            this.getAllUinits(chapterId).then((data: any) => {
-                data.forEach((element: any) => {
-                    if (Object(element).id == UnitId) resolve(element);
-                });
-            });
-        });
-    }
-
-    getAllLessons(chapterId: any, UnitId: any){
-        return new Promise((resolve, reject) => {
-            this.getUnitById(chapterId, UnitId).then((data: any) => {
-                resolve(data.lessons);
-            });
-        });
-    }
-
-    getLessonById(chapterId: any, UnitId: any, lessonId: any){
-        return new Promise((resolve, reject) => {
-            this.getAllLessons(chapterId, UnitId).then((data: any) => {
-                data.forEach((element: any) => {
-                    if (Object(element).id == lessonId) resolve(element);
-                });
             });
         });
     }

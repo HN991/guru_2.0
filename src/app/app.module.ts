@@ -18,8 +18,7 @@ import { HeaderComponent }      from './components/header/header.component';
 //service
 import { Script }                 from './services/script.service';
 import { PageService }            from './services/page.service';
-import { DB }                     from './services/db.service';
-import { PouchDBService }         from './services/pouchdbservice.service';
+import { UserdbService }          from './services/userdb.service';
 import { QuestionBankDBService }  from './services/questionbank.dbservice.service';
 import { BookmarkService }        from './components/bookmarks/service/bookmark.service';
 import { IconService }            from './services/icon.service';
@@ -27,6 +26,7 @@ import { UserService }            from './services/user.service';
 import { SoundService }            from './services/sound.service';
 import { TextbookService }   from './services/textbook.service';
 import { SharedservicesModule }   from './services/sharedservices.module';
+import { CourseDBService }        from './services/coursedb.service';
 
 import { RouterModule }         from '@angular/router';
 import { routes }               from './app.routes';
@@ -58,13 +58,13 @@ import { AddDialogComponent }   from './components/bookmarks/service/add-dialog/
     providers: [
       Script,
       PageService,
-      DB,
-      PouchDBService,
+      UserdbService,
       QuestionBankDBService,
       BookmarkService,
       IconService,
       UserService,
       SoundService,
+      CourseDBService
     ],
     declarations: [
       AppComponent,

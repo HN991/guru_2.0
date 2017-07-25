@@ -8,8 +8,6 @@ import { PageService } from '../../services/page.service';
 import { IconService } from '../../services/icon.service';
 import { TextbookService } from '../../services/textbook.service';
 
-import { DB } from '../../services/db.service';
-
 import { BookmarkService } from '../../components/bookmarks/service/bookmark.service';
 
 @Component({
@@ -40,7 +38,6 @@ export class HeaderComponent {
 
   showBack: Boolean = false;
   constructor(private zone: NgZone,
-      private db: DB,
       private bookmarkService: BookmarkService,
       private pageService: PageService,
       private iconService: IconService,
@@ -92,14 +89,14 @@ export class HeaderComponent {
     setTimeout(() => {
       let o:any = document.getElementById('optionButtons').getElementsByClassName('mat-select-value-text')[0];
       this.color = this.colorPalette[0];
-      o.style.backgroundColor = `rgb(${this.color})`;
-      
-      this.colorSelect.change.subscribe((e) => {
-        console.log(e);
-        if (o) o.style.backgroundColor = `rgb(${e.value})`;
-
-        this.textbookService.setColor(e.value);
-      })
+      if (o) {
+        o.style.backgroundColor = `rgb(${this.color})`;
+        this.colorSelect.change.subscribe((e) => {
+          console.log(e);
+          if (o) o.style.backgroundColor = `rgb(${e.value})`;
+          this.textbookService.setColor(e.value);
+        });
+      }
     }, 1000);
   }
 

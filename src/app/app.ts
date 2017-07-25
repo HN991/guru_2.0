@@ -1,7 +1,6 @@
 import { Component, NgZone, ComponentFactoryResolver, ViewChild,
     AfterViewInit, AfterViewChecked, OnChanges, OnInit } from '@angular/core';
 import { Router }                 from '@angular/router';
-import { DB }                     from './services/db.service';
 import { Headers, Http }          from '@angular/http';
 
 import { HeaderComponent }        from './components/header/header.component';
@@ -11,7 +10,8 @@ import { DomSanitizer }           from '@angular/platform-browser';
 
 import { MdSidenav }              from '@angular/material';
 
-import { PouchDBService }         from './services/pouchdbservice.service';
+import { UserdbService }          from './services/userdb.service';
+import { CourseDBService }        from './services/coursedb.service';
 
 import { BookmarkService }        from './components/bookmarks/service/bookmark.service';
 import { SidebarComponent }       from './components/sidebar/sidebar.component';
@@ -56,18 +56,23 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
   };
 
   constructor(private _componentFactoryResolver: ComponentFactoryResolver,
-        private zone: NgZone, private db: DB, private http: Http,
+        private zone: NgZone, private http: Http,
         iconRegistry: MdIconRegistry, sanitizer: DomSanitizer,
-        private database: PouchDBService,
+        private database: UserdbService,
+        private courseDB: CourseDBService,
         private bookmarkService: BookmarkService,
         private router: Router,
         private pageService: PageService,
         public userService: UserService,
         private soundService: SoundService
         ){
-          //this.userService.login(false);
+          this.userService.login(false);
           document.addEventListener('DOMContentLoaded', () => {
           }, false);
+
+    this.courseDB.getAllChapters().then(response => {
+      this.chapters = response;
+    });
   }
 
   updateHeight(realHeight){
@@ -141,11 +146,8 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     window.addEventListener('resize', () => {
       this.ngOnChanges();
     });
-
+    
     setTimeout(() => {
-      this.db.getAllChapters().then(response => {
-          this.chapters = response;
-      });
       this.ngOnChanges();
     }, 1);
 
@@ -163,6 +165,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     script.innerHTML = 'function sendToApp(data){window[\'messageHandler\'].zone.run(() => {window[\'messageHandler\'].component.send(data);})}';
     document.getElementsByTagName('head')[0].appendChild(script);
   }
+  
   send(value) {
       console.log('calledFromOutside ' + value);
       this.messages.push({'text': value});
