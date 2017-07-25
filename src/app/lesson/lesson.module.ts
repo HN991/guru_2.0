@@ -59,7 +59,8 @@ import { DialogsModule } from './dialogs/dialogs.module';
     McqComponent,
     DragAndDropComponent,
     YesNoComponent,
-    ActivityEndComponent
+    ActivityEndComponent,
+    
   ],
   providers: [
     AdaptiveLearningService,

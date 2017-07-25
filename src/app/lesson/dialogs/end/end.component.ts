@@ -11,70 +11,74 @@ export class EndComponent implements OnInit {
   @Input() chapter: any;
   @Input() unit: any;
   @Input() lesson: any;
-  public dialogRef: MdDialogRef<EndComponent>
+  
 
-  constructor() { }
+  constructor(public dialogRef: MdDialogRef<EndComponent>) { }
 
   ngOnInit() {
   }
   scale:number =1;
   parentElementHeight :number
-  mainImage={"height": 580}
-  smallImage={"height": 180,
-                "width":180  
-              }
-  bigImage={"height": 250,
+  parentElementWidth :number
+  mainImage={"height": 840,
+              "width": 1390};
+  smallImage={"height": 250,
                 "width":250  
               }
+  bigImage={"height": 350,
+                "width":350  
+              }
+
   ngAfterViewInit() {
     const bg: HTMLDivElement = <HTMLDivElement>document.getElementById('end-comp');
-    bg.parentElement.parentElement.style.backgroundColor = '#62b5f7';
-    bg.parentElement.parentElement.style.backgroundImage = 'url(assets/endlessonback.png)';
-    bg.parentElement.parentElement.style.backgroundRepeat = 'no-repeat';
-    bg.parentElement.parentElement.style.backgroundSize = 'cover';
+     bg.parentElement.parentElement.style.position= 'relative';
+     bg.parentElement.parentElement.style.overflow='hidden';
+     bg.parentElement.parentElement.style.borderRadius= '6px';
+     bg.parentElement.parentElement.style.padding='0px';
+     bg.parentElement.parentElement.style.maxHeight='580px';
+     bg.parentElement.parentElement.style.backgroundColor='#39a8f0';
     this.parentElementHeight =bg.parentElement.parentElement.clientHeight;
+    this.parentElementWidth =bg.parentElement.parentElement.clientWidth;
 
-    setTimeout(()=> {        
+    //setTimeout(()=> {        
           this.slideScale();
-      },100);
+    //  });
   }
 
 private slideScale(){
-     //let div:any = this.contentDiv;
-     let bg: HTMLDivElement = <HTMLDivElement>document.getElementById('button-container');
-     
      let divHeight=this.parentElementHeight;
-     let imageHeight =bg.clientHeight;
+     let imageHeight =this.mainImage.height;
      let scaleHeight =divHeight/imageHeight;
 
-    //  let divWidth =div.nativeElement.clientWidth;
-    //  let imageWidth = this.data.mainImage.width;
-    //  let scaleWidth =divWidth/imageWidth;
+      let divWidth =this.parentElementWidth;
+      let imageWidth = this.mainImage.width;
+      let scaleWidth =divWidth/imageWidth;
       this.scale=scaleHeight
-    //  if(scaleHeight >scaleWidth){
-    //    this.scale=scaleWidth
-    //  }else{
-    //    this.scale=scaleHeight
-    //  }
+      if(scaleHeight >scaleWidth){
+       this.scale=scaleWidth
+      }else{
+        this.scale=scaleHeight
+      }
+     // this.scale=1;
   }
 
   close(page, id){
     let link: any = false;
     switch (page){
       case 'exam':
-        link = `exam/${this.chapter.id}/${this.unit.id}/${this.lesson.id}`;
+        link = `exam/${this.chapter}/${this.unit}/${this.lesson}`;
         break;
       case 'shortnote':
-        link = `shortnote/${this.chapter.id}/${this.unit.id}/${this.lesson.id}`;
+        link = `shortnote/${this.chapter}/${this.unit}/${this.lesson}`;
         break;
       case 'activity':
-        link = `activity/${this.chapter.id}/${this.unit.id}/${this.lesson.id}`;
+        link = `activity/${this.chapter}/${this.unit}/${this.lesson}`;
         break;
       case 'lesson':
-        link = `lesson/${this.chapter.id}/${this.unit.id}/${this.lesson.id}`;
+        link = `lesson/${this.chapter}/${this.unit}/${this.lesson}`;
         break;
       case 'textbook':
-        link = `textbook/${this.chapter.id}/${this.unit.id}/${this.lesson.id}`;
+        link = `textbook/${this.chapter}/${this.unit}/${this.lesson}`;
         break;
     }
     this.dialogRef.close(link);

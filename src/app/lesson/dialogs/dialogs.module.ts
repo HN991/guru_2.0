@@ -11,6 +11,9 @@ import { EndComponent } from './end/end.component';
   ],
   exports:[
     EndComponent
+  ],
+  entryComponents: [
+    EndComponent
   ]
 })
 export class DialogsModule { }
