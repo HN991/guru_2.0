@@ -33,7 +33,14 @@
 }
 .qtext{
   p{
-    font-size: 14px;
+   // font-size: 14px;
     padding: 10px;
   }
+}
+.qtype-text{
+  position: absolute;
+    width: 100%;
+    top: 3%;
+    font-size: 22px;
+    color: #787c7d;
 }
