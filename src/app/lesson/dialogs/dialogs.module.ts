@@ -1,19 +1,23 @@
 import { NgModule }     from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { EndComponent } from './end/end.component';
+import { EndComponent, EndComponentDialog } from './end/end.component';
+import { MaterialModule }       from '@angular/material';
 
 @NgModule({
   imports: [
-    CommonModule
+    CommonModule,
+    MaterialModule
   ],
   declarations: [
-    EndComponent
+    EndComponent,
+    EndComponentDialog
   ],
   exports:[
-    EndComponent
+    EndComponent,
+    EndComponentDialog
   ],
   entryComponents: [
-    EndComponent
+    EndComponentDialog
   ]
 })
 export class DialogsModule { }

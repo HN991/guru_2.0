@@ -1,8 +1,6 @@
 <div id="end-comp" [style.background-image]="'url(./assets/endlessonback.jpg)'" [style.width]="(mainImage.width*scale)+'px'" [style.height]="(mainImage.height*scale)+'px'" >
   <!--<img id="mainImage" class="end-img"  src="./assets/endlessonback.jpg">      -->
-  <p class="heading">
-    ඊළඟ පියවර තෝරන්න
-  </p>
+  <p class="heading" *ngIf="heading != undefined">{{heading}}</p>
 
   <!--<div class="button-container" id="button-container" layout="column" layout-padding>
     <div flex>-->

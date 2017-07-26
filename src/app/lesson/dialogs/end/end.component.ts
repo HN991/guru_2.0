@@ -2,7 +2,7 @@ import { Component, OnInit, AfterViewInit ,Input } from '@angular/core';
 import { MdDialog, MdDialogRef, MdInputModule } from '@angular/material';
 
 @Component({
-  selector: 'app-end',
+  selector: 'app-lesson-end',
   templateUrl: './end.component.html',
   styleUrls: ['./end.component.scss']
 })
@@ -11,9 +11,9 @@ export class EndComponent implements OnInit {
   @Input() chapter: any;
   @Input() unit: any;
   @Input() lesson: any;
-  
+  @Input() heading: string = "ඊළඟ පියවර තෝරන්න";
 
-  constructor(public dialogRef: MdDialogRef<EndComponent>) { }
+  constructor() { }
 
   ngOnInit() {
   }
@@ -31,26 +31,24 @@ export class EndComponent implements OnInit {
 
   ngAfterViewInit() {
     const bg: HTMLDivElement = <HTMLDivElement>document.getElementById('end-comp');
-     bg.parentElement.parentElement.style.position= 'relative';
-     bg.parentElement.parentElement.style.overflow='hidden';
-     bg.parentElement.parentElement.style.borderRadius= '6px';
-     bg.parentElement.parentElement.style.padding='0px';
-     bg.parentElement.parentElement.style.maxHeight='580px';
-     bg.parentElement.parentElement.style.backgroundColor='#39a8f0';
-    this.parentElementHeight =bg.parentElement.parentElement.clientHeight;
-    this.parentElementWidth =bg.parentElement.parentElement.clientWidth;
+    bg.parentElement.parentElement.style.position= 'relative';
+    bg.parentElement.parentElement.style.overflow='hidden';
+    bg.parentElement.parentElement.style.borderRadius= '6px';
+    bg.parentElement.parentElement.style.padding='0px';
+    bg.parentElement.parentElement.style.maxHeight='580px';
+    bg.parentElement.parentElement.style.backgroundColor='#39a8f0';
+    this.parentElementHeight = bg.parentElement.parentElement.clientHeight;
+    this.parentElementWidth = bg.parentElement.parentElement.clientWidth;
 
-    //setTimeout(()=> {        
-          this.slideScale();
-    //  });
+    setTimeout(()=> {        
+      this.slideScale(this.parentElementHeight, this.parentElementWidth);
+    });
   }
 
-private slideScale(){
-     let divHeight=this.parentElementHeight;
+  slideScale(divHeight, divWidth){
      let imageHeight =this.mainImage.height;
      let scaleHeight =divHeight/imageHeight;
 
-      let divWidth =this.parentElementWidth;
       let imageWidth = this.mainImage.width;
       let scaleWidth =divWidth/imageWidth;
       this.scale=scaleHeight
@@ -81,6 +79,21 @@ private slideScale(){
         link = `textbook/${this.chapter}/${this.unit}/${this.lesson}`;
         break;
     }
-    this.dialogRef.close(link);
+    return link;
+  }
+}
+
+@Component({
+  selector: 'app-lesson-end-dialog',
+  templateUrl: './end.component.html',
+  styleUrls: ['./end.component.scss']
+})
+export class EndComponentDialog extends EndComponent implements OnInit {
+  constructor(public dialogRef: MdDialogRef<EndComponent>) { 
+    super();
+  }
+
+  close(page, id){
+    this.dialogRef.close(super.close(page, id));
   }
 }

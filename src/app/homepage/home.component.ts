@@ -30,8 +30,13 @@ export class HomeComponent implements AfterViewInit {
   ){
   }
 
+  view:boolean;
+
   ngAfterViewInit(){
     this.pageService.updatePageTitle('');
+    this.pageService.common.subscribe((e)=>{
+      if (e == 'switchView') this.view = !this.view; 
+    })
 
     if (!this.userService.isLogged) return;
 

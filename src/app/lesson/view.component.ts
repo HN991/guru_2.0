@@ -19,7 +19,7 @@ import { CourseDBService }              from '../services/coursedb.service';
 import { QuestionBankDBService }        from '../services/questionbank.dbservice.service';
 
 import { MdDialog, MdDialogRef }        from '@angular/material';
-import { EndComponent }                 from './dialogs/end/end.component';
+import { EndComponent, EndComponentDialog }           from './dialogs/end/end.component';
 import { ActivityEndComponent }         from './dialogs/activity-end/activity-end.component';
 
 import { AdaptiveLearningService }      from '../services/adaptive-learning.service';
@@ -218,7 +218,7 @@ export class ViewComponent implements AfterViewInit {
       this.nextSlide();
     } else if (_data == 'end'){
       if (_data == 'end' && this.currentSlide == this.lesson.content.length - 1){
-        const dialogRef = this.dialog.open(EndComponent, {
+        const dialogRef = this.dialog.open(EndComponentDialog, {
           // height: '70%',
           // width: '80%',
         });

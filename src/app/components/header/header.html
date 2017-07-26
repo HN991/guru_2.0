@@ -21,6 +21,10 @@
     </div>-->
 
       <span flex="25">
+        <button md-icon-button *ngIf="current_page=='home'" (click)="switchView()">
+          <md-icon class="tc-blue-500">{{view?'list':'view_list'}}</md-icon>
+        </button>
+        
         <button md-icon-button *ngIf="current_page!='home'" (click)="home()"><md-icon class="tc-blue-500">home</md-icon></button>
         <button md-icon-button *ngIf="current_page!='home'" (click)="showMenu()"><md-icon class="tc-blue-500">menu</md-icon></button>
         <button md-icon-button *ngIf="current_page!='home'" (click)="back()"><md-icon class="tc-blue-500">chevron_left</md-icon></button>

@@ -1,6 +1,6 @@
 import { NgModule }             from '@angular/core';
 import { CommonModule }         from '@angular/common';
-import { MaterialModule }       from '@angular/material';
+import { MaterialModule, MdDialogModule }       from '@angular/material';
 
 import { CovalentPagingModule } from '@covalent/core';
 
@@ -21,6 +21,7 @@ import { DialogsModule }        from '../lesson/dialogs/dialogs.module';
   imports: [
     CommonModule,
     MaterialModule,
+    MdDialogModule,
     QuizRoutingModule,
     CovalentPagingModule,
     DialogsModule

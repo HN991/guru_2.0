@@ -1,5 +1,14 @@
 #view{
-    height: 100%;
+    min-height: 100%;
+
+    .slide-view{
+        &.started{
+            background-color: #fff;
+        }
+        padding: 0 4%;
+        padding-bottom: 4%;
+    }
+
     &.in{
         background-color: #fff;
     }
@@ -29,6 +38,36 @@
         visibility: hidden;
         width: 0;
         height: 0;
+    }
+
+    #actions{
+        .btn {
+            width: 100%;
+            padding: 10px 0;
+        }
+        .minbtn-wrapper{
+            padding: 10px;
+            text-align: center;
+
+            .minbtn{
+                background-color: #fff;
+                border: 1px solid;
+                border-radius: 50% !important;
+                overflow: hidden;
+                width: 44px;
+                height: 44px;
+                border-color: #d3d7d8;
+                box-shadow: none;
+                
+                &:hover, &.current{
+                    border-color: #37a0f3;
+                }
+                &.answerd {
+                    color: #fff;
+                    background-color: #37a0f3;
+                }
+            }
+        }
     }
 }
 md-spinner{

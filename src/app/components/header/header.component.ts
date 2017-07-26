@@ -113,6 +113,13 @@ export class HeaderComponent {
     this.router.navigate(['home']);
   }
 
+  view:boolean;
+  switchView(){
+    this.view = !this.view;
+    this.callBack.emit('switchView');
+    this.pageService.common.emit('switchView');    
+  }
+
   back(){
     //this.callBack.emit("back");
     this._location.back();

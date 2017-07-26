@@ -1,5 +1,5 @@
 import { Component, OnInit, Input, Output, EventEmitter, ViewChildren, QueryList } from '@angular/core';
-import {MdCheckboxModule} from '@angular/material';
+import { MdCheckboxModule } from '@angular/material';
 
 @Component({
   selector: 'quiz-view',
@@ -11,14 +11,20 @@ export class QuizViewComponent implements OnInit {
   @Output() callBack: EventEmitter<Object> = new EventEmitter();
   @ViewChildren('options') options: QueryList<MdCheckboxModule>;
   pattern: Array<Number>;
-  constructor() { }
 
   ngOnInit() {
-    this.pattern = [];
-    if (this.question && this.question.userAnswer) this.question.userAnswer.forEach((element) => {
+    setTimeout(()=>{
+      this.pattern = [];
       this.options.toArray().forEach((elem: any) => {
-        if (element.id == elem.value)elem.checked = true;
+          elem.checked = false;
       });
+      
+      if (this.question && this.question.isAnswered) 
+        this.question.userAnswer.forEach((element) => {
+          this.options.toArray().forEach((elem: any) => {
+            if (element == elem.value) elem.checked = true;
+          });
+        });
     });
   }
 
@@ -35,18 +41,29 @@ export class QuizViewComponent implements OnInit {
           this.question.userAnswer.splice(index, 1);
         }
       }
-    }else{
+    } else {
       this.options.toArray().forEach((elem: any) => {elem.checked = false; });
       target.checked = true;
       this.pattern.push(checkedIndex);
       this.question.userAnswer = [checkedIndex];
     }
+    this.question.isAnswered = true;
   }
 
   submitAnswer(){
     this.question.lock = true;
     this.question.pattern = this.pattern;
     this.callBack.emit('submit');
+  }
+
+  goPrev(){
+    this.callBack.emit('prev');
+  }
+  goNext(){
+    this.callBack.emit('next');
+  }
+  goQuest(id){
+    this.callBack.emit(id);
   }
 
 }

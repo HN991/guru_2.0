@@ -66,7 +66,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
         public userService: UserService,
         private soundService: SoundService
         ){
-          this.userService.login(false);
+          //this.userService.login(false);
           document.addEventListener('DOMContentLoaded', () => {
           }, false);
 
@@ -127,6 +127,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
   ngAfterViewChecked() {
   }
 
+  view:boolean;
   headerCallBack(ev){
     if (ev == 'home'){
       this.sidebar.openChaptersPanel();
@@ -137,6 +138,9 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     } else if (ev == 'show_bookmarks'){
       this.sidenavRight.toggle();
     } else if (ev == 'menu_settings'){
+    } else if (ev == 'switchView'){
+      this.view = !this.view;
+      this.sidenav.toggle();
     }
   }
 

@@ -2,6 +2,7 @@ import { Component, OnInit, Input, Output, EventEmitter, ViewChild } from '@angu
 import { Router, ActivatedRoute, Params } from '@angular/router';
 import { DomSanitizer }                   from '@angular/platform-browser';
 import { CourseDBService }                from '../services/coursedb.service';
+import { PageService }                    from '../services/page.service';
 
 import { QuizHeaderComponent }            from './header/header.component';
 import { FooterComponent }                from './footer/footer.component';
@@ -35,6 +36,13 @@ export class QuizComponent implements OnInit {
   questionAttempts = 0;
   pattern: Array<number>= [];
 
+  @Input() quizcount:any = 0;
+  quizcountArray:number[];
+  _t_maxitems = 10;
+  _t_rangestart = 1;
+  _t_rangeend = 10;
+  _t_current = 0;
+
   @ViewChild('header') header: QuizHeaderComponent;
   @ViewChild('footer') footer: FooterComponent;
   @ViewChild('view') view: QuizViewComponent;
@@ -43,9 +51,13 @@ export class QuizComponent implements OnInit {
   constructor(private sanitizer: DomSanitizer, private mcqService: MCQService, 
     private courseDBService: CourseDBService,
     private route: ActivatedRoute,
-    private router: Router) { }
+    private pageService: PageService,
+    private router: Router) { 
+    }
 
   ngOnInit() {
+    this.pageService.updatePageTitle('Quiz');
+
     this.route.params.subscribe((value: Params) => {
       this.data.chapterid = value.chapter;
       this.data.unitid = value.unit;
@@ -89,9 +101,15 @@ export class QuizComponent implements OnInit {
   //function to get a new question
   getQuestion(id){
     this.current_id = id;
+    this._t_current = id;
     this.pattern.push(id);
     this.question = this.question_bank[this.current_id - 1];
     this.question.id = this.current_id;
+    
+    this.view.question = this.question;
+    this.view.ngOnInit();
+    
+    this.update();
     if (this.question.hasMultiAnswers){
       this.question.type = 'checkbox';
     } else {
@@ -99,9 +117,8 @@ export class QuizComponent implements OnInit {
     }
     this.canGoPrevious = this.canGoNext = false;
     if (this.current_id > 1) this.canGoPrevious = true;
-    if (this.current_id < this.question_bank.length - 1) this.canGoNext = true;
-    this.view.ngOnInit();
-    this.footer.call.emit(JSON.stringify({key: 'update', value: id}));
+    if (this.current_id < this.question_bank.length) this.canGoNext = true;
+    //this.footer.call.emit(JSON.stringify({key: 'update', value: id}));
   }
 
   // functions which loads questions from xml file and return a json array of questions
@@ -114,13 +131,15 @@ export class QuizComponent implements OnInit {
       if (this.settings && this.settings.time){
         this.header.timer = {timerAvailable: true, timerLength: this.settings.time * 60};
       }
+      this.quizcount = this.question_bank.length;
+      this.update();
       this.header.startTimer();
     } else {
       this.question_bank = [];
     }
     const length = Math.min(10, this.question_bank.length);
-    this.footer.quizCount = length;
-    this.question_bank_length_array = Array.from(Array(length).keys());
+    //this.footer.quizCount = length;
+    //this.question_bank_length_array = Array.from(Array(length).keys());
     this.getQuestion(this.current_id);
   }
 
@@ -146,35 +165,17 @@ export class QuizComponent implements OnInit {
     this.getQuestion(data);
   }
 
+
   viewCallBack(data){
     if (data == 'submit'){
-      let correct = true;
-
-      const u = this.question.userAnswer;
-      const a = this.question.answers;
-
-      if (u.length != a.length) correct = false;
-      else {
-        let found = 0;
-        for (let i = 0; i < u.length; i++){
-          for (let j = 0; j < a.length; j++){
-            if (u[i] == a[j]){
-              found++;
-              break;
-            }
-          }
-        }
-        if (found != a.length) correct = false;
-      }
-
-      this.question.correct = correct;
-
-      if (this.current_id == this.question_bank.length)
-        this.processResult();
-      else
-        this.doNextQuestion();
+      this.submitAnswer();
+    } else if (data == 'prev'){
+      this.doPrevQuestion();
+    } else if (data == 'next'){
+      this.doNextQuestion();
+    } else if (typeof data == 'number'){
+      this.getQuestion(data);
     }
-
   }
 
   processResult(){
@@ -195,7 +196,9 @@ export class QuizComponent implements OnInit {
             percentage  : this.gradePercentage(corrects, this.question_bank.length),
             tries       : this.questionAttempts,
             isPassed    : isPassed,
-            feedback    : 'ඔබ පරීක්ෂණයෙන් ' + (!isPassed ? 'අ' : '') + 'සමත් වී ඇත' };
+            feedback    : isPassed ? 'සුබ පැතුම්. මෙම පාඩම සම්බන්දයෙන් ඔබගේ දැනුම ඉහල මට්ටමක පවතී.' :
+                                      'මෙම පාඩම සම්බන්දයෙන් ඔබගේ දැනුම සාමාන්‍ය මට්ටමක පවතී.' };
+    this.resultsPage.update();
 
     this.showResult = true;
   }
@@ -211,7 +214,48 @@ export class QuizComponent implements OnInit {
     if (data == 'retry'){
       this.startQuiz();
     } else {
-
+      this.data.chapterid;
+      this.data.unitid;
+      this.router.navigate(['unit', this.data.chapterid, this.data.id ]);
     }
   }
+
+  update(){
+    let h = (this._t_maxitems/2);
+    let step = ((Math.floor((this._t_current-1)/h))*h);
+    step = Math.max(Math.min(step,this.quizcount-this._t_maxitems), 0);
+    
+    let c = Math.min(this.quizcount-step, this._t_maxitems);
+    c = Math.min(c, this.quizcount);
+    this.quizcountArray = Array(<number>c).fill(0).map((x,i)=>i+step+1);
+  }
+
+  submitAnswer(){
+    let correct = true;
+
+    const u = this.question.userAnswer;
+    const a = this.question.answers;
+
+    if (u.length != a.length) correct = false;
+    else {
+      let found = 0;
+      for (let i = 0; i < u.length; i++){
+        for (let j = 0; j < a.length; j++){
+          if (u[i] == a[j]){
+            found++;
+            break;
+          }
+        }
+      }
+      if (found != a.length) correct = false;
+    }
+
+    this.question.correct = correct;
+
+    if (this.current_id == this.question_bank.length)
+      this.processResult();
+    else
+      this.doNextQuestion();
+  }
+
 }

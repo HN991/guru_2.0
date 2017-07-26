@@ -5,10 +5,10 @@
 
     <div id="options-wrapper">
         <md-card id="options" *ngFor="let option of question.options; let i = index">
-            <md-checkbox class="amber" #options (change)="doChange($event)" value="{{i}}">{{option}}</md-checkbox>
+            <md-checkbox class="amber" #options 
+                (change)="doChange($event)" value="{{i}}">{{option}}</md-checkbox>
         </md-card>
     </div>
-  <br/>
-  <button flex md-raised-button primary id="submit" class="bgc-blue-A200 tc-grey-50" (click)="submitAnswer()">තහවුරු කරන්න</button>
+    
 </div>
 </div>
