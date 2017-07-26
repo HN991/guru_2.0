@@ -1,12 +1,9 @@
+:host{
+    background-color: #fff;
+}
 #view{
     position: relative;
     background-color: #fff;
-    //height: 100%;
-    //width: 100%;
-    //padding: 50px;
-    //padding-top: 80px;
-
-    //height: calc(100% - 230px);
     overflow: auto;
 
     #q_number{
@@ -40,10 +37,7 @@
         padding-bottom: 10px;
     }
 
-    #submit{
-        width: 100%;
-        //width: calc(100% - 100px);
-        //position: absolute;
-        //margin-bottom: 30px;
+    /deep/ img{
+        max-width: 100%;
     }
 }

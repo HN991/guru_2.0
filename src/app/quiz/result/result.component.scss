@@ -1,61 +1,42 @@
-#results{
+:host{
     width: 80%;
+}
+app-lesson-end{
+    width: 100%;
+
+    /deep/ #end-comp{
+        background: transparent !important;
+    }   
+}
+#results{
+    width: 100%;
     text-align: center;
     margin: 0 auto;
-    margin-top: 10%;
+    margin-top: 6%;
+    //margin-bottom: -8%;
     background-color: rgba(255, 255, 255, 0.62);
-    padding: 40px 0;
+    padding: 5% 0;
+
+    & > *{
+        width: 80%;
+        margin: 0 auto;
+    }
 
     #header{
-        /*height: 130px;
-        text-align: center;
-        line-height: 130px;
-        background-color: #ee534f;*/
-        font-size: 2em;
+        font-size: 1.4em;
         margin-bottom: 10px;
     }
+    #feedback{
+        font-size: 1.2em;
+    }
     #marks{
-
+        padding: 2%;
     }
-    /*&.pass{
-        #header{
-            background-color: #66bb6a;
-        }
-    }
-    #view{
-        padding: 50px;
-        height: calc(100% - 230px);
-        //background: #fff;
-
-        #feedback{
-            text-align: center;
-            padding-bottom: 40px;
-            font-size: 1.5em;                   
-        }
-
-        table{
-            width: 100%;
-            tr {
-                td {
-                    width: 50%;
-                    padding-bottom: 20px;
-                    &:first-child{
-                        text-align: right;
-                    }
-                }
-            }
-        }
-
-        #buttons{
-            padding-top: 20px;
-            text-align: center;
-            button{
-                width: 25%;
-            }
-        }
-    }*/
-
+    
     button{
         width: 28%;
+        &.active{
+            color: #fff;
+        }
     }
 }

@@ -2,20 +2,65 @@
     <div flex layout="row">
 
         <span flex="10"></span>
-        <div flex="80" class="slide-view">
+        <div flex="80" class="slide-view" [ngClass]="{'started':!showResult}">
             <div *ngIf="dataFound == true">
                 <md-spinner [ngClass]="{'hidden':loaded}"></md-spinner>
                 <div style="height: 100%;" [ngClass]="{'hidden':!loaded || showResult}">
                     <quiz-header #header [numbers]="question_bank_length_array" (callBack)="headerCallBack($event)"></quiz-header>
                     <quiz-view #view [question]="question" (callBack)="viewCallBack($event)"></quiz-view>
+                    <br/>
+                    <div layout="column" id="actions">
+                        <div layout="row" flex="80">
+                            <span flex="20">
+                                <button md-raised-button primary class="btn  tc-grey-50"
+                                [ngClass]="{'bgc-blue-600':canGoPrevious, 'bgc-grey-300':!canGoPrevious}"
+                                (click)="doPrevQuestion()">
+                                    <md-icon class="tc-grey-50" >arrow_back</md-icon>
+                                </button>
+                            </span>
+                            <span flex style="padding: 0 20px;">
+                                <button md-raised-button primary id="submit" class="btn bgc-grey-300" (click)="submitAnswer()">තහවුරු කරන්න</button>
+                            </span>
+                            <span flex="20">
+                                <button md-raised-button primary class="btn tc-grey-50"
+                                [ngClass]="{'bgc-blue-600':canGoNext, 'bgc-grey-300':!canGoNext}"
+                                (click)="doNextQuestion()">
+                                    <md-icon class="tc-grey-50" >arrow_forward</md-icon>
+                                </button>
+                            </span>
+                        </div>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <div layout="row" flex="80">
+                        <span flex></span>
+                        <span flex="10" class="minbtn-wrapper" *ngFor="let i of quizcountArray;">
+                            <button md-fab class="minbtn" 
+                                [ngClass]="{'current':_t_current==i, 'answerd':question_bank[i-1].isAnswered}" 
+                                (click)="getQuestion(i)">{{i}}</button>
+                        </span>
+                        <span flex></span>
+                    </div>
+                    </div>
                 </div>
-                <quiz-result #results [ngClass]="{'hidden':!showResult}" (callBack)="resultCallBack($event)"></quiz-result>
+                <quiz-result #results
+                [ngClass]="{'hidden':!showResult}" 
+                (callBack)="resultCallBack($event)"></quiz-result>
             </div>
             <div *ngIf="dataFound == false" style="height: 100%; position: relative;">
                 <div style="position: absolute; text-align: center; margin: 0 auto; left: 0; right: 0; bottom: 0; top: 50%;">
                     No quiz found.
                 </div>
             </div>
+
+            <!--<div id="footer" flex="10" layout="row" *ngIf="!showResult">
+                <span flex="10"></span>
+                <quiz-footer flex #footer
+                        [currentQuiz]="current_id" [quizCount]="question_bank.length"
+                        (callBack)="footerCallBack($event)"></quiz-footer>
+                <span flex="10"></span>
+            </div>-->
+
         </div>
         <span flex="10"></span>
 
@@ -28,13 +73,4 @@
         <md-icon *ngIf="!showResult">arrow_forward</md-icon>
     </div>-->
     </div>
-
-    <div id="footer" flex="10" layout="row" *ngIf="!showResult">
-        <span flex="10"></span>
-        <quiz-footer flex #footer
-                [currentQuiz]="current_id" [quizCount]="question_bank.length"
-                (callBack)="footerCallBack($event)"></quiz-footer>
-        <span flex="10"></span>
-    </div>
-
 </div>

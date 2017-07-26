@@ -9,6 +9,7 @@ export class PageService {
   @Output() route: EventEmitter<string> = new EventEmitter();
   @Output() pageTitle: EventEmitter<string> = new EventEmitter();
   @Output() pageTitleBreadCrumb: EventEmitter<string> = new EventEmitter();
+  @Output() common: EventEmitter<string> = new EventEmitter();
 
   private _isFullscreen:boolean;
   @Output() fullscreen: EventEmitter<boolean> = new EventEmitter();

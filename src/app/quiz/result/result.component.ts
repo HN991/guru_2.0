@@ -1,4 +1,5 @@
-import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit, Input, Output, ViewChild, EventEmitter } from '@angular/core';
+import { EndComponent } from '../../lesson/dialogs/end/end.component';
 
 @Component({
   selector: 'quiz-result',
@@ -11,9 +12,21 @@ export class QuizResultComponent implements OnInit {
   @Output() callBack: EventEmitter<Object> = new EventEmitter();
   result= '';
 
+  @ViewChild('slideEnd') slideEnd:EndComponent;
+
   constructor() { }
 
   ngOnInit() {
+  }
+
+  update(){
+    const bg: HTMLDivElement = <HTMLDivElement>document.getElementById('results');
+    let parentElementHeight = bg.parentElement.parentElement.clientHeight;
+    let parentElementWidth = bg.parentElement.parentElement.clientWidth;
+    this.slideEnd.heading = undefined;
+    this.slideEnd.updateButtons(this.data.percentage > 69 ? 'shortnote' : 'lesson');
+    this.slideEnd.slideScale(parentElementHeight-100, parentElementWidth);
+    
   }
 
   doRetry(){

@@ -1,11 +1,16 @@
 <div class="center">
-    <img src="assets/images/instruction.gif" />
-    <!--<img *ngIf="SVGRect == 'undefined'" src="assets/instruction.gif" />
-    <div *ngIf="SVGRect != 'undefined'" style="width: 250px; height: 250px; margin: 0 auto;" id="img-instruction"></div>-->
-    <div>
-        <h3>ඔබට පරිශීලනය කිරීමට අවශ්‍ය පාඩම, දී ඇති </h3>
-        <h3>පාඩම් මාලාව අතුරින් තෝරන්න.</h3>
-    </div>
+    <span *ngIf="!view">
+        <img src="assets/images/instruction.gif" />
+        <!--<img *ngIf="SVGRect == 'undefined'" src="assets/instruction.gif" />
+        <div *ngIf="SVGRect != 'undefined'" style="width: 250px; height: 250px; margin: 0 auto;" id="img-instruction"></div>-->
+        <div>
+            <h3>ඔබට පරිශීලනය කිරීමට අවශ්‍ය පාඩම, දී ඇති </h3>
+            <h3>පාඩම් මාලාව අතුරින් තෝරන්න.</h3>
+        </div>
+    </span>
+    <img src="assets/gp.png" *ngIf="view"
+        style="width: 96%; z-index: 100; padding: 0 2%; padding-top: 4%; position: absolute; left: 0; top: 0;" />
+
     <video loop autoplay>
         <source src="assets/images/background_animation.mp4" type="video/mp4">
     </video>
