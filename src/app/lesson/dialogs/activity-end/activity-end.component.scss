@@ -1,23 +1,42 @@
 .maindiv{
-    width: 327px;
+    //width: 327px;
 }
 .text{
-    text-align: center;
+        text-align: center;
     padding: 10px;
+    margin-top: 8%;
+    font-size: 15px;
 }
 .next{
     float: right;
     width: 100px;
     background-color: #3681b3;
-    padding: 10px;
+    padding: 3%;
     text-align: center;
     cursor: pointer;
+    margin-top: 2%;
+    color: white;
 }
 .back{
     float: left;
     width: 100px;
     background-color: #3681b3;
-    padding: 10px;
+    padding: 3%;
     text-align: center; 
     cursor: pointer;
+    margin-top: 2%;
+    color: white;
+}
+.contentArea {
+        position: absolute;
+    top: 0px;
+    left: 0px;
+    width: auto;
+    padding: 3% 23%;
+}
+.img-activity-end{
+    width: 65%;
+}
+.img-activity-div{
+    text-align: center;
 }
