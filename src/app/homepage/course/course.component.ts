@@ -23,8 +23,10 @@ export class InfoComponent implements OnInit {
     private pageService: PageService
   ) { }
 
+  subscriptions = [];
+
   ngOnInit() {
-    this.route.params.subscribe((value: Params) => {
+    this.subscriptions.push(this.route.params.subscribe((value: Params) => {
         this.courseDBService.getChapterById(value.id).then(data => {
           this.data = data;
           this.pageService.updatePageTitle(this.data.name);
@@ -33,11 +35,17 @@ export class InfoComponent implements OnInit {
             this.poster = 'assets/data/' + this.data.id + '/' + this.data.poster;
           }
         });
-    });
+    }));
   }
 
   showUnit(id: any){
     this.router.navigate(['unit', this.data.id,  id ]);
+  }
+
+  ngOnDestroy(){
+    this.subscriptions.forEach(element => {
+      element.unsubscribe();
+    });
   }
 
 }

@@ -54,6 +54,7 @@ export class HeaderComponent {
       this.current_page = val;
       this.largeHeader = (val === 'lesson' || val === 'textbook' || val === 'shortnote');
       this.realHeight = this.largeHeader ? 100 : 50;
+      if (val === 'textbook' || val === 'shortnote') this.updateColorBox();
     });
 
     this.pageService.pageTitle.subscribe(val => {
@@ -68,6 +69,7 @@ export class HeaderComponent {
       this.breadCrumb = JSON.parse(val);
     });
 
+   //----
     this.iconService.addSvgIcon('s_exam'      , 'assets/icons/s_test.svg');
     this.iconService.addSvgIcon('s_lesson'    , 'assets/icons/s_lesson-section.svg');
     this.iconService.addSvgIcon('s_shortnotes', 'assets/icons/s_shortnotes.svg');
@@ -86,6 +88,9 @@ export class HeaderComponent {
   }
 
   ngAfterViewInit(){
+  }
+
+  updateColorBox(){
     setTimeout(() => {
       let o:any = document.getElementById('optionButtons').getElementsByClassName('mat-select-value-text')[0];
       this.color = this.colorPalette[0];
@@ -97,7 +102,7 @@ export class HeaderComponent {
           this.textbookService.setColor(e.value);
         });
       }
-    }, 1000);
+    });
   }
 
   optbtn_activate(type){

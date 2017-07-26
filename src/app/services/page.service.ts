@@ -33,6 +33,10 @@ export class PageService {
     })
   }
 
+  setFullscreen(val){
+    this.fullscreen.emit(val);
+  }
+
   isFullscreen(){
     return this._isFullscreen;
   }

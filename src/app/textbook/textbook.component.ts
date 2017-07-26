@@ -61,6 +61,8 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
   canvasWidth= 0;
   canvasHeight= 0;
 
+  subscriptions = [];
+
   constructor(private courseDBService: CourseDBService,
     private userDB: UserdbService,
     private route: ActivatedRoute,
@@ -71,7 +73,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
     ) {
       iconService.addSvgIcon('brush', 'assets/icons/higligter.svg');
 
-    this.pageService.route.subscribe(xpage => {
+    this.subscriptions.push (this.pageService.route.subscribe(xpage => {
       this.type = this.pageService.getCurrentPage();
       if (this.type == 'textbook'){
         this.pageService.updatePageTitle('Textbook');
@@ -100,12 +102,12 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
             });
           });
         }
-    });
+    }));
     
-    this.textbookService.onColorChange.subscribe(c=>{
+    this.subscriptions.push (this.textbookService.onColorChange.subscribe(c=>{
       this.color=c;
-    });
-    this.textbookService.event.subscribe(type=>{
+    }));
+    this.subscriptions.push (this.textbookService.event.subscribe(type=>{
       switch (type){
         case 'pencil':
           this.activate_pencil(null);
@@ -129,6 +131,12 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
           this.clear();        
         break;
       }
+    }));
+  }
+
+  ngOnDestroy() {
+    this.subscriptions.forEach(element => {
+      element.unsubscribe();  
     });
   }
 
@@ -156,10 +164,6 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
     this.canvasImage    = <HTMLCanvasElement>document.getElementById('canvasImage');
     this.ctxImage       = <CanvasRenderingContext2D>this.canvasImage.getContext('2d');
 
-    this.route.params.subscribe((value: Params) => {
-
-      });
-
     // creating color palette
     this.colorPalette = [
       '255,000,000',
@@ -176,7 +180,9 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
   }
 
   ngAfterContentChecked(){
-    if (this.slide_view_div.clientWidth != this.oldWidth || this.slide_view_div.clientHeight != this.oldHeight){
+    if (this.pages.length > 0 && 
+      (this.slide_view_div.clientWidth != this.oldWidth || 
+        this.slide_view_div.clientHeight != this.oldHeight)){
       this.calcScale();
       this.initBookPage();
     }
@@ -186,7 +192,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
     this.canGoPrevious = (this.currentPage > 0);
     this.canGoNext = (this.currentPage < this.pages.length - 1);
 
-    const url = this.pages[this.currentPage].url;
+    const url = this.pages.length > 0 ? this.pages[this.currentPage].url : '';
 
     this.store = this.type + '_' + this.currentPage;
 
@@ -225,22 +231,18 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
 
       this.canvas_rect = {x: _x, y: 0, width: newWidth, height: newHeight};
 
-      if (typeof(Storage) !== 'undefined') {
-          //var ls = localStorage.getItem(this.store);
-          let lines;
-          this.lines = [];
-          this.userDB.get(this.store).then((result) => {
-            if (result.value) lines = JSON.parse(result.value);
-            if (result.width && result.height)
-              //this.scaleX = Math.min(this.canvas.width,result.width)/Math.max(this.canvas.width,result.width);
-              //this.scaleY = Math.min(this.canvas.height,result.height)/Math.max(this.canvas.height,result.height);
-            if (lines != '') this.lines = lines;
-            this.redrawLines();
-          }, error => {
-            console.log(error);
-          });
-          this.redrawLines();
-      }
+      let lines;
+      this.lines = [];
+      this.userDB.get(this.store).then((result) => {
+        if (result.value) lines = JSON.parse(result.value);
+        if (result.width && result.height)
+          //this.scaleX = Math.min(this.canvas.width,result.width)/Math.max(this.canvas.width,result.width);
+          //this.scaleY = Math.min(this.canvas.height,result.height)/Math.max(this.canvas.height,result.height);
+        if (lines != '') this.lines = lines;
+        this.redrawLines();
+      }, error => {
+        console.log(error);
+      });
 
       this.calcScale();
 
@@ -466,11 +468,6 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
   }
 
   save(clear = false){
-    if (typeof(Storage) !== 'undefined') {
-      this.userDB.put(this.store, {height: this.canvas.height, width: this.canvas.width, value: JSON.stringify(clear ? '' : this.lines)});
-    }
-  }
-
-  ngOnDestroy() {
+    this.userDB.put(this.store, {height: this.canvas.height, width: this.canvas.width, value: JSON.stringify(clear ? [] : this.lines)});
   }
 }

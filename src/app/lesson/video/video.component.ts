@@ -18,6 +18,8 @@ export class VideoComponent implements ContentComponentInterface, OnDestroy {
 
   @ViewChild('player') player: VgPlayer;
 
+  subscriptions = [];
+
   constructor(
     public http: Http,
     ){
@@ -39,6 +41,9 @@ export class VideoComponent implements ContentComponentInterface, OnDestroy {
   }
 
   ngOnDestroy() {
+    this.subscriptions.forEach(element => {
+      element.unsubscribe();
+    });
   }
 
   @Output() getBookMark(){
@@ -48,21 +53,21 @@ export class VideoComponent implements ContentComponentInterface, OnDestroy {
       'volume'      : this.player.api.volume,
     };
   }
-
+    
   onPlayerReady(api: VgAPI) {
     this.api = api;
     this.api.fsAPI.nativeFullscreen = false;
     const video: HTMLVideoElement = <HTMLVideoElement>document.getElementsByTagName('video')[0];
-    this.api.getDefaultMedia().subscriptions.ended.subscribe(
+    this.subscriptions.push(this.api.getDefaultMedia().subscriptions.ended.subscribe(
       () => {
         this.callBack.emit('end');
         if (this.api.fsAPI.isFullscreen) this.api.fsAPI.toggleFullscreen();
       }
-    );
+    ));
 
-    this.api.getDefaultMedia().subscriptions.play.subscribe(() => {
+    this.subscriptions.push(this.api.getDefaultMedia().subscriptions.play.subscribe(() => {
       //if (!this.api.fsAPI.isFullscreen) this.api.fsAPI.toggleFullscreen();
-    });
+    }));
 
   }
 }

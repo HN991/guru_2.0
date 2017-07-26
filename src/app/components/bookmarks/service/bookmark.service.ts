@@ -65,11 +65,12 @@ export class BookmarkService {
     }
     const dialogRef = this.dialog.open(AddDialogComponent);
     dialogRef.componentInstance.defaultValue = this.tmpName;
-    dialogRef.afterClosed().subscribe(val => {
+    let ds = dialogRef.afterClosed().subscribe(val => {
       if (val) {
         this.bookmarks.push(new Bookmark(val, this.tmpData));
         this.userDB.put('bookmarks', {data: this.bookmarks});
       }
+      ds.unsubscribe();
     });
   }
 

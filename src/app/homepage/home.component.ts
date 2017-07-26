@@ -32,11 +32,13 @@ export class HomeComponent implements AfterViewInit {
 
   view:boolean;
 
+  subscriptions = [];
+
   ngAfterViewInit(){
     this.pageService.updatePageTitle('');
-    this.pageService.common.subscribe((e)=>{
+    this.subscriptions.push(this.pageService.common.subscribe((e)=>{
       if (e == 'switchView') this.view = !this.view; 
-    })
+    }))
 
     if (!this.userService.isLogged) return;
 
@@ -44,8 +46,14 @@ export class HomeComponent implements AfterViewInit {
       let dialogRef = this.dialog.open(IntroComponent, {
         width: '80%',
       });
-      dialogRef.afterClosed().subscribe(val => {
-      });
+      /*dialogRef.afterClosed().subscribe(val => {
+      });*/
+    });
+  }
+
+  ngOnDestroy(){
+    this.subscriptions.forEach(element => {
+      element.unsubscribe();
     });
   }
 }

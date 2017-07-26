@@ -22,9 +22,10 @@ export class RegisterComponent implements OnInit {
     let snackBarRef = this.snackBar.open('Registration Successful', 'ok', {
       duration: 3000
     });
-    snackBarRef.afterDismissed().subscribe(() => {
+    let ss = snackBarRef.afterDismissed().subscribe(() => {
       console.log('The snack-bar was dismissed');
       this.login();
+      ss.unsubscribe();
     });
   }
 

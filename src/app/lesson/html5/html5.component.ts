@@ -40,31 +40,39 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
   respDim:string = "both";
   scaleType:number = 1;
 
+  subscriptions = [];
+
   constructor(
-      public http: Http, 
-      private pageService: PageService,
-      public script: Script) {
+    public http: Http, 
+    private pageService: PageService,
+    public script: Script) {
 
     var images = images || {};
     var ss = ss || {};
 
-    this.pageService.fullscreen.subscribe((val: boolean) => {
+    this.subscriptions.push(this.pageService.fullscreen.subscribe((val: boolean) => {
       setTimeout(()=> {
         this.resizeCanvas();
       }, 400);
-    });
+    }));
+
+    window['playSound'] = function (id, loop) {
+      return createjs.Sound.play(id, createjs.Sound.INTERRUPT_EARLY, 0, 0, loop);
+    };
   }
+  
   ngAfterViewInit() {
     let exportRoot, anim_container, fnStartAnimation;
 
-    const slide_view_div: HTMLDivElement = this.slide_view_div = <HTMLDivElement>document.getElementsByClassName('slide-view')[0];
-    const canvas: HTMLCanvasElement = this.canvas = <HTMLCanvasElement>document.getElementById('html5-canvas');
+    this.slide_view_div = <HTMLDivElement>document.getElementsByClassName('slide-view')[0];
+    this.canvas = <HTMLCanvasElement>document.getElementById('html5-canvas');
+    const canvas: HTMLCanvasElement = this.canvas ;
 
     anim_container = document.getElementById('animation_container');
     this.dom_overlay_container = <HTMLDivElement>document.getElementById('dom_overlay_container');
 
-    this.canvas.width = slide_view_div.clientWidth - 16;
-    this.canvas.height = slide_view_div.clientHeight - 16;
+    this.canvas.width = this.slide_view_div.clientWidth - 16;
+    this.canvas.height = this.slide_view_div.clientHeight - 16;
 
     this.script.loadScriptInject(this.data.url, 'html5' + this.data.id).then(data => {
       const _t = this;
@@ -113,19 +121,17 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
       if (lib.properties.manifest.length > 0){
         loader.addEventListener('fileload', handleFileLoad);
         loader.addEventListener('complete', (evt) => this.handleComplete(evt));
+        this.callBack.emit({loaded: true});    
         loader.loadManifest(lib.properties.manifest);
       } else {
         this.handleComplete();
+        this.callBack.emit({loaded: true});
       }
-      _t.callBack.emit({loaded: true});
 
       function handleFileLoad(evt) {
         if (evt.item.type == 'image') { images[evt.item.id] = evt.result; }
       }
       
-      window['playSound'] = function (id, loop) {
-        return createjs.Sound.play(id, createjs.Sound.INTERRUPT_EARLY, 0, 0, loop);
-      };
 
     });
   }
@@ -196,6 +202,11 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
   }
 
   ngOnDestroy() {
+    this.subscriptions.forEach(element => {
+      element.unsubscribe();
+    });
+    window['playSound'] = undefined;
+    window.removeEventListener('resize');
     createjs.Sound.removeAllEventListeners();
     createjs.Sound.removeAllSounds();
     this.script.removeScript('html5' + this.data.id);
@@ -205,12 +216,22 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
     lib.properties.manifest.forEach(element => {
       this.script.removeReference(element.src);
     });
-  }
 
 
-  @Output() getBookMark(){
-    return {
-      'data'    : this.data,
-    };
+    this.data = undefined;
+    this.callBack = new EventEmitter();
+    this.stage = undefined;
+
+    this.slide_view_div = undefined;
+    this.canvas = undefined;
+    this.dom_overlay_container = undefined;
+
+    this.lastW = 1
+    this.lastH = 1;
+    this.lastS = 1;
+    this.isResp = false;
+    this.isScale = false;
+    this.respDim = "both";
+    this.scaleType = 1;
   }
 }

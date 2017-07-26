@@ -5,10 +5,12 @@ import { Router, NavigationEnd } from '@angular/router';
 export class UserService {
   public _isLogged:boolean = true;
 
+  subscriptions = [];
+
   constructor(
       private router: Router,
   ) {
-    this.router.events.subscribe(data => {
+    this.subscriptions.push(this.router.events.subscribe(data => {
       if (data instanceof NavigationEnd){
         const url = data.urlAfterRedirects ? data.urlAfterRedirects : data.url;
         let i = url.indexOf('/', 1);
@@ -17,6 +19,12 @@ export class UserService {
         if (!this._isLogged && _currentPage != '' && _currentPage != "login" && _currentPage != "register")
           this.router.navigate(['']);
       }
+    }));
+  }
+
+  ngOnDestroy() {
+    this.subscriptions.forEach(element => {
+      element.unsubscribe();
     });
   }
 

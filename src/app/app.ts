@@ -99,7 +99,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
 
   ngOnInit() {
     this.pageService.fullscreen.subscribe((val: boolean) => {
-      setTimeout(()=> {        
+      setTimeout(()=> {
         let realHeight = this.header ? this.header.realHeight : 0;
         this.updateHeight(val ? 0 : realHeight);
       });
@@ -107,7 +107,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
 
     this.pageService.route.subscribe(
       (val: any) => {
-        setTimeout(()=> {  
+        setTimeout(()=> {
           this.current_page = val;
           if (this.sidenav) 
             if (val == '' ||
@@ -116,6 +116,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
               val == 'unit'
               ) this.sidenav.open(); else this.sidenav.close();
           this.ngOnChanges();
+          if (val != 'lesson') this.pageService.setFullscreen(false);
         });
     });
 

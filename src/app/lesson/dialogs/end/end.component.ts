@@ -116,7 +116,7 @@ export class EndComponentDialog extends EndComponent implements OnInit {
     this.p_top = 100;
   }
 
-  close(page, id){
+  close(page, id){    
     this.dialogRef.close(super.close(page, id));
   }
 }

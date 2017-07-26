@@ -32,18 +32,23 @@ export class LessoninfoComponent implements OnInit {
         });
       });*/
   }
+  
+  subscriptions = [];
 
   ngOnInit() {
-    this.route.params.subscribe((value: Params) => {
+    this.subscriptions.push(this.route.params.subscribe((value: Params) => {
         this.courseDBService.getUnitById(value.chapter, value.id).then(data => {
           this.data = data;
           this.data.chapterid = value.chapter;
           this.createBreadCrumb();
         });
-    });
+    }));
   }
 
   ngOnDestroy(){
+    this.subscriptions.forEach(element => {
+      element.unsubscribe();
+    });
     console.log('ngOnDestroy');
   }
 
