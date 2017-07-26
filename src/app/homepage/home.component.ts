@@ -42,10 +42,12 @@ export class HomeComponent implements AfterViewInit {
 
     if (!this.userService.isLogged) return;
 
+    if (!window['firsttime'])
     setTimeout(()=>{
       let dialogRef = this.dialog.open(IntroComponent, {
         width: '80%',
       });
+      window['firsttime'] = true;
       /*dialogRef.afterClosed().subscribe(val => {
       });*/
     });

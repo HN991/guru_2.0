@@ -20,14 +20,18 @@
     <div flex="20" layout-padding class="content-list" [ngClass]="{'hide':isFullscreen, 'show':!isFullscreen}">
         <!--   *ngClass="{'hide':isFullscreen}"  -->
         <div id="thumbs-wrapper">
-            <div class="thumbnail" *ngFor="let page of this.lesson.content; let i = index" (click)="gotoSlide(i)">
-                <!--<span class="number" [ngClass]="{'active':currentSlide==i}">{{page.id}}</span>-->
-                <span class="thumb">
-                    <img src="assets/data/{{c_chapter}}/{{c_unit}}/{{c_lesson}}/{{page.id}}.png" />
-                </span>
-              <p id="name">{{page.name}}</p>
-              <span id="duration">8min 45sec</span>
-            </div>
+            <span *ngFor="let page of this.lesson.content; let i = index">
+                <div class="thumbnail"
+                    [ngClass]="{'selected' : i == currentSlide}"
+                    (click)="gotoSlide(i)">
+                    <!--<span class="number" [ngClass]="{'active':currentSlide==i}">{{page.id}}</span>-->
+                    <span class="thumb">
+                        <img src="assets/data/{{c_chapter}}/{{c_unit}}/{{c_lesson}}/{{page.id}}.png" />
+                    </span>
+                <p id="name">{{page.name}}</p>
+                <span id="duration">8min 45sec</span>
+                </div>
+            </span>
         </div>
     </div>
   <!-- =============== end lessons sidebar ================== -->

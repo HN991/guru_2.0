@@ -87,8 +87,8 @@ md-spinner {
 .content-list {
   background-color: #fff;
   box-shadow: 0px 0px 5px #777575;
-  padding-left: 15px;
-  padding-right: 15px;
+  padding-left: 0;
+  padding-right: 0;
   transition: all .4s;
   overflow: hidden;
   position: absolute;
@@ -110,10 +110,17 @@ md-spinner {
     height: 100%;
     overflow: hidden;
     overflow-y: auto;
+    border-bottom: 1px solid transparent;
 
     .thumbnail {
       height: 85px;
+      padding: 10px;
       cursor: pointer;
+
+      &.selected{
+        background-color: #eee;
+        border-bottom: 1px solid #37a0f3;
+      }
 
       .number {
         height: 42px;
