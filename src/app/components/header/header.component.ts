@@ -154,11 +154,27 @@ export class HeaderComponent {
   search(){}
   showTags(){}
   showNotesBookmarks(){}
-  gotoExam(){}
-  gotoLesson(){}
-  gotoShortnotes(){}
-  gotoTextBook(){}
-  gotoActivitiy(){}
+
+  gotoExam(){
+    let pdata = this.pageService.getCurrentPageData();
+    this.router.navigate(['quiz', pdata[1], pdata[2], pdata[3] ]);
+  }
+  gotoLesson(){
+    let pdata = this.pageService.getCurrentPageData();
+    this.router.navigate(['lesson', pdata[1], pdata[2], pdata[3] ]);
+  }
+  gotoShortnotes(){
+    let pdata = this.pageService.getCurrentPageData();
+    this.router.navigate(['shortnote', pdata[1], pdata[2], pdata[3] ]);
+  }
+  gotoTextBook(){
+    let pdata = this.pageService.getCurrentPageData();
+    this.router.navigate(['textbook', pdata[1], pdata[2], pdata[3] ]);
+  }
+  gotoActivitiy(){
+    let pdata = this.pageService.getCurrentPageData();
+    //this.router.navigate(['lesson', pdata[1], pdata[2], pdata[3] ]);
+  }
 
 }
 

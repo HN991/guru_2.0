@@ -13,6 +13,27 @@ export class EndComponent implements OnInit {
   @Input() lesson: any;
   @Input() heading: string = "ඊළඟ පියවර තෝරන්න";
 
+  p_top = 0;
+  
+  buttons = [
+    ['දැනුම පරීක්ෂණය', 'test.gif', 'exam'],
+    ['කෙටි සටහන්', 'shortnotes.gif', 'shortnote'],
+    ['ක්‍රියාකාරකම', 'activity.gif', 'activity'],
+    ['අදාළ පාඩම් කොටස', 'lesson-section.gif', 'lesson'],
+    ['පෙළ පොත', 'textbook.gif', 'textbook'],
+  ];
+  newButtons = [];
+
+  updateButtons(bigOne){
+    let i = 1;
+    this.buttons.forEach((element, index) => {
+      if (element[2] == bigOne) i = index;
+    });
+    let t = this.buttons[1];
+    this.buttons[1] = this.buttons[i];
+    this.buttons[i] = t;
+  }
+
   constructor() { }
 
   ngOnInit() {
@@ -81,6 +102,7 @@ export class EndComponent implements OnInit {
     }
     return link;
   }
+
 }
 
 @Component({
@@ -91,6 +113,7 @@ export class EndComponent implements OnInit {
 export class EndComponentDialog extends EndComponent implements OnInit {
   constructor(public dialogRef: MdDialogRef<EndComponent>) { 
     super();
+    this.p_top = 100;
   }
 
   close(page, id){

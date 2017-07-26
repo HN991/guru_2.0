@@ -66,7 +66,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
         public userService: UserService,
         private soundService: SoundService
         ){
-          //this.userService.login(false);
+          this.userService.login(false);
           document.addEventListener('DOMContentLoaded', () => {
           }, false);
 

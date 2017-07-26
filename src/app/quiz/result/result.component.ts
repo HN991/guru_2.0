@@ -24,7 +24,9 @@ export class QuizResultComponent implements OnInit {
     let parentElementHeight = bg.parentElement.parentElement.clientHeight;
     let parentElementWidth = bg.parentElement.parentElement.clientWidth;
     this.slideEnd.heading = undefined;
+    this.slideEnd.updateButtons(this.data.percentage > 69 ? 'shortnote' : 'lesson');
     this.slideEnd.slideScale(parentElementHeight-100, parentElementWidth);
+    
   }
 
   doRetry(){
