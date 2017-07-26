@@ -1,6 +1,6 @@
 {
    "_id": "maindb",
-   "_rev": "7-6e265e6be9b8e14a2abf435485bb4a80",
+   "_rev": "4-92f2d54791be9a187ba837caa2d583cb",
    "$schema": "./db.schema.json",
    "chapters": [
        {
@@ -3555,12 +3555,9 @@
                                    "name": "බාහිර ශ්වසනය",
                                    "type": "activity",
                                    "data": {
-                                       "url": [
-                                           {
-                                               "src": "videos/slide_06.mp4",
-                                               "type": "video/mp4"
-                                           }
-                                       ]
+                                       "id": "slide_04",
+                                       "url": "html5/slide_04/slide_04.js",
+                                       "call": "slide_04"
                                    }
                                },
                                {
@@ -4728,7 +4725,7 @@
                                    "id": "1",
                                    "name": "ප්‍රශ්ණ පත්‍රය ",
                                    "data": {
-                                       "url": "quiz/mcq_11.xml"
+                                       "url": "quiz/question_bank.xml"
                                    }
                                }
                            ],
@@ -4821,14 +4818,11 @@
                                    "id": "2",
                                    "name": "දුබල භස්ම",
                                    "adaptive": true,
-                                   "type": "video",
+                                   "type": "activity",
                                    "data": {
-                                       "url": [
-                                           {
-                                               "src": "videos/slide_06.mp4",
-                                               "type": "video/mp4"
-                                           }
-                                       ]
+                                       "id": "slide_04",
+                                       "url": "html5/slide_04/slide_04.js",
+                                       "call": "slide_04"
                                    }
                                },
                                {
@@ -4951,7 +4945,7 @@
                            "activity": [
                            ],
                            "content": [
-                               {
+                               	{
                                    "id": "1",
                                    "name": "pH පරිමාණය",
                                    "adaptive": true,
@@ -4964,8 +4958,8 @@
                                            }
                                        ]
                                    }
-                               },
-                               {
+                               	},
+								{
                                    "id": "1",
                                    "name": "pH කඩදාසි",
                                    "type": "video",
@@ -4977,7 +4971,7 @@
                                            }
                                        ]
                                    }
-                               }
+                               	}
                            ]
                        },
                        {
@@ -5009,16 +5003,6 @@
                                        "id": "slide_17",
                                        "url": "html5/slide_17/slide_17.js",
                                        "call": "slide_17"
-                                   }
-                               },
-                               {
-                                   "id": "3",
-                                   "name": "අභ්‍යාසය 3",
-                                   "type": "activity",
-                                   "data": {
-                                       "id": "slide_18",
-                                       "url": "html5/slide_18/slide_18.js",
-                                       "call": "slide_18"
                                    }
                                }
                            ]

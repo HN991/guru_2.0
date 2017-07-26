@@ -10,7 +10,7 @@
 
 
         <div class="qcontainer" [style.background]="qcontainer.image" [style.width]="qcontainer.width*scale+'px'" [style.height]="qcontainer.height*scale+'px'" style="position: absolute" [style.top] = "qcontainer.top*scale+'px'" [style.left] = "qcontainer.left*scale+'px'">
-        <div class="qtext" [style.margin-top]="qcontainer.height/2*scale+'px'" style="margin-top: 118px; color: white;">{{data.title}}</div>
+        <div class="qtext" [style.margin-top]="qcontainer.height/2*scale+'px'" style="margin-top: 118px; color: white;"><p>{{data.title}}</p></div>
         </div>
         <img src="./assets/question/yes-no/done.png" [style.top]="donebtn.top*scale+'px'" [style.left]="donebtn.left*scale+'px'" [style.width]="donebtn.width*scale+'px'" [style.hight]="donebtn.hight*scale+'px'" style="position:absolute;" (click)="done()">
         <!--<div class="oriantation-status" style="position:absolute;margin-left: 23px;">
