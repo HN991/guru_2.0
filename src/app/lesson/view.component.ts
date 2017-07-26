@@ -238,7 +238,7 @@ export class ViewComponent implements AfterViewInit {
      // this.nextSlide();
      
       const dialogRef = this.dialog.open(ActivityEndComponent);
-      dialogRef.componentInstance.text ="Your answer correct";
+      dialogRef.componentInstance.text ="ඔව් ඔබ නිවැරදියි, එහෙමනම් පාඩමේ ඉදිරියට යමු";
        dialogRef.afterClosed().subscribe(val => {
             if (val) {
                 this.nextSlide();
@@ -249,7 +249,7 @@ export class ViewComponent implements AfterViewInit {
     } else if (_data.adaptive && _data.result == false) {
       this.inAdaptiveSession = false;
       const dialogRef = this.dialog.open(ActivityEndComponent);
-      dialogRef.componentInstance.text ="Your answer wrong";
+      dialogRef.componentInstance.text ="කණගාටුයි  ඔබේ පිළිතුර වැරදියි, නැවතත් පෙර කොටසට අවධානය යොමු කරන්න";
      // this.gotoSlide(this.currentSlide);
      dialogRef.afterClosed().subscribe(val => {
         if (val) {
