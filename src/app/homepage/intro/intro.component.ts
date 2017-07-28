@@ -1,5 +1,5 @@
-import { Component, OnInit, AfterViewInit } from '@angular/core';
-import { MdDialog, MdDialogRef, MdInputModule } from '@angular/material';
+import { Component, OnInit, AfterViewInit, ViewChild } from '@angular/core';
+import { MdDialog, MdDialogRef, MdInputModule, MdCheckbox } from '@angular/material';
 
 @Component({
   selector: 'app-intro',
@@ -8,18 +8,22 @@ import { MdDialog, MdDialogRef, MdInputModule } from '@angular/material';
 })
 export class IntroComponent implements OnInit {
 
+  @ViewChild('check') check:MdCheckbox;
+
   constructor(public dialogRef: MdDialogRef<IntroComponent>) { }
 
   ngOnInit() {
   }
 
   ngAfterViewInit(){
-    const bg: HTMLDivElement = <HTMLDivElement>document.getElementById('app-intro');
-    bg.parentElement.parentElement.style.backgroundColor = '#62b5f7';
+    setTimeout(()=>{
+      const bg: HTMLDivElement = <HTMLDivElement>document.getElementById('app-intro');
+      bg.parentElement.parentElement.style.backgroundColor = '#62b5f7';
+    });
   }
 
   close(){
-    this.dialogRef.close()
+    this.dialogRef.close(this.check.checked)
   }
 
 }

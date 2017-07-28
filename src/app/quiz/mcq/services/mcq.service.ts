@@ -56,7 +56,7 @@ export class MCQService {
       return result_array;
 
     }catch (e){
-      alert(e);
+      console.log(e);
       return [];
     }
 
@@ -77,7 +77,7 @@ export class MCQService {
       }
       return result_array;
     }catch (e){
-      alert(e);
+      console.log(e);
       return [];
     }
 

@@ -1,4 +1,6 @@
-import { Component, OnInit, Input, Output, EventEmitter ,AfterViewInit,OnDestroy ,ViewChild } from '@angular/core';
+import { Component, OnInit, Input, Output, 
+  EventEmitter, ChangeDetectionStrategy,
+  AfterViewInit, OnDestroy ,ViewChild } from '@angular/core';
 import { ContentComponentInterface, ContentDirective, ContentItem }    from '../../contents';
 import { DragulaService } from 'ng2-dragula/ng2-dragula';
 import { Subscription} from 'rxjs/Subscription';
@@ -6,7 +8,8 @@ import { PageService } from './../../../services/page.service';
 @Component({
   selector: 'app-drag-and-drop',
   templateUrl: './drag-and-drop.component.html',
-  styleUrls: ['./drag-and-drop.component.scss']
+  styleUrls: ['./drag-and-drop.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class DragAndDropComponent implements ContentComponentInterface, OnInit {
   @Input() data: any;
@@ -64,19 +67,20 @@ export class DragAndDropComponent implements ContentComponentInterface, OnInit {
 
   }
   ngAfterViewInit(){
-     setTimeout(()=> {        
-          this.slideScale();
-      });
-    this.userFeedbackCount=0;
-    this.feedback ="";
-    this.finalfeedback  =0;
-    console.log("ngAfterViewInit => " + this.userFeedbackCount);
-    
-    for(var i=0;i<this.data.dropBoxCount;i++){
-        this.userFeedback[i]="";
-        console.log(this.userFeedback);
-    }
+     setTimeout(() => {
+      this.slideScale();
+      this.userFeedbackCount=0;
+      this.feedback ="";
+      this.finalfeedback  =0;
+      console.log("ngAfterViewInit => " + this.userFeedbackCount);
+      
+      for(var i=0;i<this.data.dropBoxCount;i++){
+          this.userFeedback[i]="";
+          console.log(this.userFeedback);
+      }
+    });
   }
+
   private onDrop(args) {
     let [e, el] = args; 
     if(el.id !=='elementArea'){

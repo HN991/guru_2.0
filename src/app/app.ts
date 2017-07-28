@@ -1,25 +1,26 @@
 import { Component, NgZone, ComponentFactoryResolver, ViewChild,
     AfterViewInit, AfterViewChecked, OnChanges, OnInit } from '@angular/core';
-import { Router }                 from '@angular/router';
-import { Headers, Http }          from '@angular/http';
+import { Router } from '@angular/router';
+import { Headers, Http } from '@angular/http';
+import { environment } from '../environments/environment';
 
-import { HeaderComponent }        from './components/header/header.component';
+import { HeaderComponent } from './components/header/header.component';
 
-import { MdIconRegistry }         from '@angular/material';
-import { DomSanitizer }           from '@angular/platform-browser';
+import { MdIconRegistry } from '@angular/material';
+import { DomSanitizer } from '@angular/platform-browser';
 
-import { MdSidenav }              from '@angular/material';
+import { MdSidenav } from '@angular/material';
 
-import { UserdbService }          from './services/userdb.service';
-import { CourseDBService }        from './services/coursedb.service';
+import { UserdbService } from './services/userdb.service';
+import { CourseDBService } from './services/coursedb.service';
 
-import { BookmarkService }        from './components/bookmarks/service/bookmark.service';
-import { SidebarComponent }       from './components/sidebar/sidebar.component';
+import { BookmarkService } from './components/bookmarks/service/bookmark.service';
+import { SidebarComponent } from './components/sidebar/sidebar.component';
 
-import { PageService }            from './services/page.service';
-import { SoundService }           from './services/sound.service';
+import { PageService } from './services/page.service';
+import { SoundService } from './services/sound.service';
 
-import { UserService }            from './services/user.service';
+import { UserService } from './services/user.service';
 
 @Component({
   selector: 'app-root',
@@ -66,7 +67,9 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
         public userService: UserService,
         private soundService: SoundService
         ){
-          this.userService.login(false);
+
+          if (environment.production) this.userService.login(false);
+          
           document.addEventListener('DOMContentLoaded', () => {
           }, false);
 

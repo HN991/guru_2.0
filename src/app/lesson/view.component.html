@@ -17,21 +17,24 @@
         </div>
     </div>
   <!-- =============== lessons sidebar ================ -->
-    <div flex="20" layout-padding class="content-list" [ngClass]="{'hide':isFullscreen, 'show':!isFullscreen}">
+    <div flex="20" layout-padding class="content-list" 
+        [ngClass]="{'hide':isFullscreen, 'show':!isFullscreen}">
         <!--   *ngClass="{'hide':isFullscreen}"  -->
+        
         <div id="thumbs-wrapper">
-            <span *ngFor="let page of this.lesson.content; let i = index">
-                <div class="thumbnail"
-                    [ngClass]="{'selected' : i == currentSlide}"
-                    (click)="gotoSlide(i)">
-                    <!--<span class="number" [ngClass]="{'active':currentSlide==i}">{{page.id}}</span>-->
-                    <span class="thumb">
-                        <img src="assets/data/{{c_chapter}}/{{c_unit}}/{{c_lesson}}/{{page.id}}.png" />
+            <div *ngFor="let page of this.lesson.content; let i = index"
+                class="thumbnail" [ngClass]="{'selected' : i == currentSlide}"
+                (click)="gotoSlide(i)" layout="row">
+                <!--<span class="number" [ngClass]="{'active':currentSlide==i}">{{page.id}}</span>-->
+                <img flex="40" src="assets/data/{{c_chapter}}/{{c_unit}}/{{c_lesson}}/{{page.id}}.png" />
+                <span id="name" flex="60">
+                    {{page.name}}
+                    <span id="duration">
+                        {{page.type == 'video' ? 
+                        (page.duration != undefined ? page.duration : '0min 00sec') : ''}}
                     </span>
-                <p id="name">{{page.name}}</p>
-                <span id="duration">8min 45sec</span>
-                </div>
-            </span>
+                </span>
+            </div>
         </div>
     </div>
   <!-- =============== end lessons sidebar ================== -->

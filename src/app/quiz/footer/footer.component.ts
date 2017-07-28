@@ -29,9 +29,6 @@ export class FooterComponent implements OnInit {
 
   }
 
-  ngAfterViewInit(){
-  }
-
   updateNumbers(){
     this.numbers = [];
     const max = this.quizCount;

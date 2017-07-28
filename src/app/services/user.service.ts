@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Router, NavigationEnd } from '@angular/router';
+import { environment } from '../../environments/environment';
 
 @Injectable()
 export class UserService {
@@ -16,7 +17,8 @@ export class UserService {
         let i = url.indexOf('/', 1);
         i = i > 0 ? i - 1 : url.length;
         let _currentPage = url.substr(1, i);
-        if (!this._isLogged && _currentPage != '' && _currentPage != "login" && _currentPage != "register")
+        if (environment.production)
+          if (!this._isLogged && _currentPage != '' && _currentPage != "login" && _currentPage != "register")
           this.router.navigate(['']);
       }
     }));

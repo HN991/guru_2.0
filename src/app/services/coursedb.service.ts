@@ -1,9 +1,14 @@
 import { NgZone, Injectable } from '@angular/core';
 import { PouchDBService } from './pouchdbservice.service';
+import { Headers, Http } from '@angular/http';
 
 @Injectable()
 export class CourseDBService extends PouchDBService {
-    constructor(private zone: NgZone) {
+    data: any = false;
+    constructor(
+        private zone: NgZone,
+        private http: Http
+    ) {
         super(zone);
         this.databaseName = "stb_science";
         this.init();
@@ -32,7 +37,15 @@ export class CourseDBService extends PouchDBService {
             this.database.get("maindb").then((result) => {
                 resolve(result);
             }, error => {
-                resolve(error);
+                // If connection or other error try local data for now
+                if (this.data != false) {
+                    resolve(this.data);
+                } else {
+                    this.http.get('assets/db.json?' + Date.now()).toPromise().then(response => {
+                        this.data = response.json();
+                        resolve(this.data);
+                    });
+                }
                 console.log(error);
             });
         });

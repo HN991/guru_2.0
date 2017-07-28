@@ -88,9 +88,15 @@ export class ViewComponent implements AfterViewInit {
   ngOnChanges() {
   }
 
+  fsToggle = -1;
   ngAfterViewInit() {
     this.adaptiveService.test();
-    setTimeout(()=>this.toggleFullscreen(), 3000);
+    this.fsToggle = setTimeout(()=>this.toggleFullscreen(), 3000);
+  }
+
+  ngOnDestroy(){
+    clearInterval(this.fsToggle);
+    this.pageService.setFullscreen(false);
   }
 
   createBreadCrumb(){
@@ -269,7 +275,7 @@ export class ViewComponent implements AfterViewInit {
 
   toggleFullscreen(){
     this.isFullscreen = !this.isFullscreen;
-    this.pageService.fullscreen.emit(this.isFullscreen);
+    this.pageService.setFullscreen(this.isFullscreen);
     this.fsIcon = this.isFullscreen ? 'fullscreen_exit' : 'fullscreen';
   }
 }

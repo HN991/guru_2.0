@@ -8,10 +8,19 @@
             <h3>පාඩම් මාලාව අතුරින් තෝරන්න.</h3>
         </div>
     </span>
-    <img src="assets/gp.png" *ngIf="view"
-        style="width: 96%; z-index: 100; padding: 0 2%; padding-top: 4%; position: absolute; left: 0; top: 0;" />
+    
+    <div id="allCourses" *ngIf="view">
+        <button md-raised-button
+            *ngFor="let chapter of chapters" (click)="chapterClick(chapter.id)"
+            class="btn-chapter">
+            <img src="assets/icons/{{chapter.icon}}" />
+            <br>
+            {{chapter.name}}
+        </button>
+    <!-- <img src="assets/gp.png" /> -->
+    </div>
 
-    <video loop autoplay>
+    <video #video loop autoplay style="display:none">
         <source src="assets/images/background_animation.mp4" type="video/mp4">
     </video>
 </div>

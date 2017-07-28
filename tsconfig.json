@@ -19,6 +19,9 @@
       "electron",
       "docs",
       ".vscode",
-      ".history"
+      ".history",
+      ".idea",
+      "data",
+      "src/assets/data"
   ]
 }

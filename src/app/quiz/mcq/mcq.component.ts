@@ -133,7 +133,7 @@ export class MCQComponent{
     //real data
     this.mcqService.getXmlData(url).subscribe(
       data => this.startComponent(data),
-      error => alert(error),
+      error => console.log(error),
       () => console.log('Finished loading the question bank')
     );
   }

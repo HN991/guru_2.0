@@ -63,6 +63,7 @@ md-spinner {
 .slide-view {
   background-color: white;
   max-width: 100%;
+  overflow: hidden;
 
   &.normal {
     max-width: 77.75%;
@@ -138,20 +139,11 @@ md-spinner {
           color: #fff;
         }
       }
-      .thumb {
-        display: block;
-        float: left;
-        width: 130px;
-        width: calc(70% - 50px);
-        padding-bottom: 2%;
-
-        img {
-          width: 120px;
-          height: 67px;
-          width: 100%;
-          //height: auto;
-          background-color: red;
-        }
+  
+      img {
+        width: 100%;
+        height: auto;
+        background-color: #fff;
       }
     }
     #name {
@@ -162,14 +154,18 @@ md-spinner {
       text-overflow: ellipsis;
       white-space: normal;
       overflow: hidden;
-      width: 46%;
-      height: 50px;
+      width: 100%;
+      height: 100%;
       margin-bottom: 0px;
+      position: relative;
     }
     #duration {
       font-size: 0.75em;
       margin-left: 10px;
       color: #6E6E6E;
+      position: absolute;
+      bottom: 0;
+      left: 0;
     }
   }
 }

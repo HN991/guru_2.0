@@ -27,14 +27,11 @@ export class PageService {
         this.route.emit(this._currentPage);
       }
     });
-
-    this.fullscreen.subscribe((val: boolean) => {
-      this._isFullscreen = val;
-    })
   }
 
   setFullscreen(val){
-    this.fullscreen.emit(val);
+    this._isFullscreen = val;
+    this.fullscreen.next(val);
   }
 
   isFullscreen(){

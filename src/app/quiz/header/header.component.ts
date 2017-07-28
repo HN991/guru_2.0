@@ -1,5 +1,5 @@
 import { Component, Input, Output, EventEmitter,
-         OnInit, AfterViewInit, OnDestroy } from '@angular/core';
+         OnInit, AfterViewInit, OnDestroy} from '@angular/core';
 
 @Component({
   selector: 'quiz-header',

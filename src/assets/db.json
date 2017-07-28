@@ -1,4 +1,6 @@
 {
+   "_id": "maindb",
+   "_rev": "10-2d4951aa5fb1f5e1297e1986c43e7a79",
    "$schema": "./db.schema.json",
    "chapters": [
        {
@@ -4730,7 +4732,7 @@
                                    }
                                }
                            ],
-                           "shortnote": 1,
+                           "shortnote": 2,
                            "textbook": 13,
                            "activity": [
                            ],
@@ -4796,7 +4798,7 @@
                            "name": "භස්ම",
                            "exam": [
                            ],
-                           "shortnote": 1,
+                           "shortnote": 2,
                            "textbook": 14,
                            "activity": [
                            ],
@@ -4878,7 +4880,7 @@
                            "name": "අම්ල භස්ම දර්ශක",
                            "exam": [
                            ],
-                           "shortnote": 1,
+                           "shortnote": 2,
                            "textbook": 11,
                            "activity": [
                            ],
@@ -4944,7 +4946,7 @@
                            "name": "pH පරිමාණය සහ pH කඩදාසි",
                            "exam": [
                            ],
-                           "shortnote": 1,
+                           "shortnote": 2,
                            "textbook": 12,
                            "activity": [
                            ],
@@ -4984,7 +4986,7 @@
                            "name": "අභ්‍යාස",
                            "exam": [
                            ],
-                           "shortnote": 1,
+                           "shortnote": 2,
                            "textbook": 14,
                            "activity": [
                            ],
@@ -6657,7 +6659,11 @@
    "shortnote": [
        {
            "id": "1",
-           "url": "Short-notes.jpg"
+           "url": "1.jpg"
+       },
+       {
+           "id": "2",
+           "url": "2.jpg"
        }
    ]
 }

@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter,
+import { Component, Input, Output, EventEmitter, ChangeDetectionStrategy,
   AfterViewInit, OnDestroy, ViewChild, ElementRef } from '@angular/core';
 import { Headers, Http }                from '@angular/http';
 
@@ -21,7 +21,8 @@ declare var stage;
 @Component({
   selector: 'html5-comp',
   templateUrl: './html5.html',
-  styleUrls: ['./html5.scss']
+  styleUrls: ['./html5.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class html5Component implements ContentComponentInterface, AfterViewInit, OnDestroy {
   @Input() data: any;
@@ -72,7 +73,7 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
     this.dom_overlay_container = <HTMLDivElement>document.getElementById('dom_overlay_container');
 
     this.canvas.width = this.slide_view_div.clientWidth - 16;
-    this.canvas.height = this.slide_view_div.clientHeight - 16;
+    this.canvas.height = this.slide_view_div.clientHeight - 32;
 
     this.script.loadScriptInject(this.data.url, 'html5' + this.data.id).then(data => {
       const _t = this;
@@ -174,8 +175,8 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
   }
 
   resizeCanvas() {
-    const w = lib.properties.width - 16, h = lib.properties.height - 16;
-    const iw = this.slide_view_div.clientWidth - 16, ih = this.slide_view_div.clientHeight - 16;
+    const w = lib.properties.width - 16, h = lib.properties.height - 32;
+    const iw = this.slide_view_div.clientWidth - 16, ih = this.slide_view_div.clientHeight - 32;
     let pRatio = window.devicePixelRatio || 1, xRatio = iw / w, yRatio = ih / h, sRatio = 1;
     if (this.isResp) {
       if ((this.respDim == 'width' && this.lastW == iw) || (this.respDim == 'height' && this.lastH == ih)) {
@@ -217,10 +218,13 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
       this.script.removeReference(element.src);
     });
 
-
     this.data = undefined;
     this.callBack = new EventEmitter();
     this.stage = undefined;
+
+    const context: CanvasRenderingContext2D = this.canvas.getContext('2d');
+    context.clearRect(0, 0, this.canvas.width, this.canvas.height);
+    this.dom_overlay_container.innerHTML = "";
 
     this.slide_view_div = undefined;
     this.canvas = undefined;

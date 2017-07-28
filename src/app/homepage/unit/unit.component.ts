@@ -1,8 +1,9 @@
-import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter, ViewContainerRef, ElementRef } from '@angular/core';
 import { Router, ActivatedRoute, Params } from '@angular/router';
 
 import { CourseDBService }        from '../../services/coursedb.service';
 import { PageService }    from '../../services/page.service';
+import { TdExpansionPanelComponent, TdExpansionPanelGroupComponent }    from '@covalent/core';
 
 import bodymovin    from 'bodymovin';
 
@@ -18,6 +19,8 @@ export class LessoninfoComponent implements OnInit {
   private index: Number = 0;
 
   constructor(private courseDBService: CourseDBService,
+    private viewContainerRef: ViewContainerRef,
+    private elementRef: ElementRef,
     private route: ActivatedRoute,
     private router: Router,
     private pageService: PageService) {
@@ -113,8 +116,8 @@ export class LessoninfoComponent implements OnInit {
 
   }
 
-  expandedEvent(eve){
-    console.log(eve);
+  expandedEvent(e){
+    console.log(e);
     //this.selectedLessonId = eve.id;
   }
 }

@@ -82,20 +82,29 @@ export class QuizComponent implements OnInit {
     this.courseDBService.getLessonById(this.data.chapterid, this.data.unitid, this.data.lessonid).then(lesson => {
       this.data.lesson = lesson;
       if (this.data.lesson.exam != undefined && this.data.lesson.exam.length > 0){
-        this.loadQuestionBank(this.data.path + this.data.lesson.exam[0].data.url);
-        this.dataFound = true;
+        this.loadQuestionBank(this.data.path + this.data.lesson.exam[0].data.url).then(val =>
+          this.dataFound = val
+        );
       }
       this.loaded = true;
     });
   }
 
   loadQuestionBank(url: string){
-    //real data
-    this.mcqService.getXmlData(url).subscribe(
-      data => this.readXMLfile(data),
-      error => alert(error),
-      () => console.log('Finished loading the question bank')
-    );
+    return new Promise<boolean>((resolve, reject)=>{
+      //real data
+      this.mcqService.getXmlData(url).subscribe(
+        data => {
+          this.readXMLfile(data);
+          resolve(true);
+        },
+        error => {
+          console.log(error);
+          resolve(false);
+        },
+        () => console.log('Finished loading the question bank')
+      );
+    });
   }
 
   //function to get a new question

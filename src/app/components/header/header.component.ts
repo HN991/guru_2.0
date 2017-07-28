@@ -87,9 +87,6 @@ export class HeaderComponent {
     this.iconService.addSvgIcon('tb_eraser'   , 'assets/icons/eraser.svg');
   }
 
-  ngAfterViewInit(){
-  }
-
   updateColorBox(){
     setTimeout(() => {
       let o:any = document.getElementById('optionButtons').getElementsByClassName('mat-select-value-text')[0];

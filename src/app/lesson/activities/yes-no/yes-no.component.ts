@@ -1,11 +1,7 @@
-import { Component, OnInit ,EventEmitter,Input, Output,ViewChild} from '@angular/core';
+import { Component, OnInit, EventEmitter, Input, Output, ViewChild,
+         ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import { ContentComponentInterface, ContentDirective, ContentItem }    from '../../contents';
-import {
-    DomSanitizer,
-    SafeHtml,
-    SafeUrl,
-    SafeStyle
-} from '@angular/platform-browser';
+import { DomSanitizer, SafeHtml, SafeUrl, SafeStyle } from '@angular/platform-browser';
 import { Subscription} from 'rxjs/Subscription';
 import { PageService } from './../../../services/page.service';
 /*import { DeviceMotion, DeviceMotionAccelerationData, 
@@ -16,7 +12,8 @@ declare var navigator;
 @Component({
   selector: 'app-yes-no',
   templateUrl: './yes-no.component.html',
-  styleUrls: ['./yes-no.component.scss']
+  styleUrls: ['./yes-no.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class YesNoComponent implements ContentComponentInterface,OnInit {
   
@@ -29,62 +26,69 @@ export class YesNoComponent implements ContentComponentInterface,OnInit {
   qbg = this.sanitization.bypassSecurityTrustStyle("url(./assets/question/yes-no/bg_normal.png)")
   subscriptions: Array<Subscription> = [];
   response = {
-    "y_top" : "295",
-    "y_left" : "526",
-    "n_top" : "295",
-    "n_left" : "134"
+    "y_top" : 295,
+    "y_left" : 526,
+    "n_top" : 295,
+    "n_left" : 134
    };
 
    hammer = {
-     "top" : "493.53",
-     "left" : "913.86",
+     "top" : 493.53,
+     "left" : 913.86,
      "rotation" : this.sanitization.bypassSecurityTrustStyle("rotateZ(0deg)"),
-     "width" : "226",
-     "height" : "702"
+     "width" : 226,
+     "height" : 702
+   }
+
+   hammernail = {
+     "top" : 440,
+     "left" : 960,
+     "width" : 132,
+     "height" : 147
    }
 
    qcontainer = {
-     "top" : "229.81",
-     "left" : "755.69",
+     "top" : 156,
+     "left" : 276,
      "image" : this.sanitization.bypassSecurityTrustStyle("url(./assets/question/yes-no/qcontainer.png)"),
     //  "width" : "240",
     //  "height" : "240"
-     "width" : "560",
-     "height" : "575"
+     "width" : 1512,
+     "height" : 512
    }
 
    container = {
-     "height" : "1288",
-     "width" : "2048"
+     "height" : 1288,
+     "width" : 2048
    }
 
    bell = {
-     "width" : "271",
-     "height" : "286",
+     "width" : 271,
+     "height" : 286,
      "y_class" : "",
-     "y_top" : "869.23",
-     "y_left" : "1415.74",
+     "y_top" : 869.23,
+     "y_left" : 1415.74,
      "n_class" : "",
-     "n_top" : "869.23",
-     "n_left" : "361.54",
+     "n_top" : 869.23,
+     "n_left" : 361.54,
    }
    
    ball = {
-     "width" : "68",
-     "height" : "68",
-     "y_top" : "796.79",
-     "y_left" : "1515.38",
+     "width" : 68,
+     "height" : 68,
+     "y_top" : 796.79,
+     "y_left" : 1515.38,
      "y_image":"ball-black.png",
-     "n_top" : "796.79",
-     "n_left" : "461.538",
+     "n_top" : 796.79,
+     "n_left" :461.538,
      "n_image":"ball-black.png",
    }
 
    donebtn ={
-     "width" : "196",
-     "height" : "196",
-     "top" : "1034",
-     "left" : "1792"
+     "width" : 196,
+     "height" : 196,
+     "top" : 1034,
+     "left" : 1792
    }
 
    qtext ={
@@ -93,10 +97,12 @@ export class YesNoComponent implements ContentComponentInterface,OnInit {
    }
    scale:number =0.39;
    finallAnswer:boolean= false;
+
   constructor(
     //private deviceMotion: DeviceMotion
     private sanitization:DomSanitizer,
-    private pageService: PageService
+    private pageService: PageService,
+    private changeDetectorRef: ChangeDetectorRef
     ) {
     if (window['DeviceOrientationEvent']) window.addEventListener('deviceorientation', 
       (eventData:any)=>this.deviceOrientationHandler(eventData), false);
@@ -151,6 +157,7 @@ export class YesNoComponent implements ContentComponentInterface,OnInit {
      }else{
        this.scale=scaleHeight
      }
+    this.changeDetectorRef.markForCheck();
   }
 
   deviceOrientationHandler(evt:any) {

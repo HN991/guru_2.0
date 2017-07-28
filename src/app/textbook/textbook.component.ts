@@ -82,7 +82,8 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
       }
 
       const pageData = this.pageService.getCurrentPageData();
-      const value = {chapter: pageData[0], unit: pageData[1], lesson: pageData[2], page: pageData[3]};
+      const value = {chapter: pageData[1], unit: pageData[2], lesson: pageData[3], page: null};
+      if (pageData[4] != undefined) value.page = pageData[4];
 
       if (this.type == 'textbook'){
           this.courseDBService.getTextbook().then((pages: any) => {
@@ -144,8 +145,8 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
     {
       let i = 0;
       this.pages.forEach((element) => {
-        i++;
         if (element.id == bookPage) this.currentPage = i;
+        i++;
       });
 
       if (basePage){
@@ -180,7 +181,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
   }
 
   ngAfterContentChecked(){
-    if (this.pages.length > 0 && 
+    if (this.loaded && this.pages.length > 0 && 
       (this.slide_view_div.clientWidth != this.oldWidth || 
         this.slide_view_div.clientHeight != this.oldHeight)){
       this.calcScale();
@@ -243,8 +244,8 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
       }, error => {
         console.log(error);
       });
-
       this.calcScale();
+      this.redrawLines();
 
       this.loaded = true;
     };
