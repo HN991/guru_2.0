@@ -6,7 +6,7 @@
             <div id="poster" [style.background-image]="'url('+poster+')'"></div>
           </div>
           <div flex>
-            <div id="objective" [innerHTML]="data.objective + data.summary"></div>
+            <div id="objective" [innerHTML]="data.summary + data.objective"></div>
           </div>
       </div>
   </div>
@@ -16,7 +16,8 @@
         <div layout="row">
           <div flex="70">
             <md-grid-list cols="2" rowHeight="65px" class="unit-buttons" >
-              <md-grid-tile *ngFor="let unit of data.units">
+              <span *ngFor="let unit of data.units">
+              <md-grid-tile *ngIf="unit">
                 <button md-raised-button flex="95" (click)="showUnit(unit.id)">
                   <!--<img src="assets/icons/{{data.icon}}" />-->
                   <md-icon class="svg md-45 gray" svgIcon="uniticon"></md-icon>
@@ -35,6 +36,7 @@
 
                 </button>
               </md-grid-tile>
+              </span>
             </md-grid-list>
           </div>
           <div flex="30" class="extra-buttons" layout-margin>

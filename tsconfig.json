@@ -21,7 +21,7 @@
       ".vscode",
       ".history",
       ".idea",
-      "data",
+      "assets",
       "src/assets/data"
   ]
 }

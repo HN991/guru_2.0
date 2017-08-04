@@ -2,7 +2,8 @@
   <h3 class="md-headline tc-grey-50">{{data.name}}</h3>
   <div layout="column">
     <div flex *ngFor="let lesson of data.lessons; let i = index">
-        <td-expansion-panel id="exp{{i}}" [expand]="i == 0" (expanded)="expandedEvent(i)">
+        <td-expansion-panel *ngIf="lesson" id="exp{{i}}" [expand]="i == selectedLessonId" 
+        (expanded)="expandedEvent(i)">
           <ng-template td-expansion-panel-label>
             <md-icon class="svg md-45 gray" svgIcon="uniticon"></md-icon>
             <!--<img src="assets/icons/{{data.icon}}" />-->

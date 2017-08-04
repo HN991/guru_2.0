@@ -8,6 +8,8 @@
     </author>
     <content src="index.html" />
     <hook src="prepareAngular2App.js" type="before_prepare" />
+    <hook src="afterRunAngular2App.js" type="after_build" />
+
     <preference name="DisallowOverscroll" value="true" />
     <preference name="android-minSdkVersion" value="14" />
     <preference name="Orientation" value="landscape" />

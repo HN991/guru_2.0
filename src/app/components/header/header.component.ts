@@ -2,7 +2,7 @@ import {Injectable, Component, Input, Output, EventEmitter, NgZone, ViewChild} f
 import { Router, ActivatedRoute, Params } from '@angular/router';
 import { Headers, Http } from '@angular/http';
 import { Location } from '@angular/common';
-import { MdSelect } from '@angular/material';
+import { MdSelect, MdButtonToggle } from '@angular/material';
 
 import { PageService } from '../../services/page.service';
 import { IconService } from '../../services/icon.service';
@@ -35,6 +35,10 @@ export class HeaderComponent {
   @Input() _height = 50;
   @Input() public realHeight = 50;
   @ViewChild('colorselect') colorSelect:MdSelect;
+  @ViewChild('pencil') pencil:MdButtonToggle;
+  @ViewChild('brush') brush:MdButtonToggle;
+  @ViewChild('erase') erase:MdButtonToggle;
+  @ViewChild('hand') hand:MdButtonToggle;
 
   showBack: Boolean = false;
   constructor(private zone: NgZone,
@@ -89,6 +93,13 @@ export class HeaderComponent {
 
   updateColorBox(){
     setTimeout(() => {
+      //default select
+      if (this.pencil.checked) this.optbtn_activate('pencil');
+      else if (this.brush.checked) this.optbtn_activate('brush');
+      else if (this.erase.checked) this.optbtn_activate('eraser');
+      else if (this.hand.checked) this.optbtn_activate('scroll');
+      else this.brush.checked = true;
+      
       let o:any = document.getElementById('optionButtons').getElementsByClassName('mat-select-value-text')[0];
       this.color = this.colorPalette[0];
       if (o) {

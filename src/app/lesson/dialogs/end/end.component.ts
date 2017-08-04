@@ -11,7 +11,7 @@ export class EndComponent implements OnInit {
   @Input() chapter: any;
   @Input() unit: any;
   @Input() lesson: any;
-  @Input() heading: string = "ඊළඟ පියවර තෝරන්න";
+  @Input() heading: string = "";
 
   p_top = 0;
   

@@ -1,25 +1,30 @@
 <div layout="column" id="side-bar">
     <!--<h3 class="md-title">{{appdata.settings.subname}}</h3>-->
-    <td-expansion-panel #courses label="පාඩම් මාලාව" [expand]="this.current_page != 'unit'" 
-                        id="chapters" [ngClass]="{'unit':showUnitButtons}">
+    <td-expansion-panel #courses label="පාඩම් මාලාව" [expand]="!units" 
+                        id="chapters" [ngClass]="{'unit':units}">
         <md-list>
-            <md-list-item *ngFor="let chapter of chapters" (click)="chapterClick(chapter.id)">
-                <button md-raised-button
-                [ngClass]="{'bgc-purple-800 tc-grey-50': chapter.id == selectedChapter.id}" 
-                flex class="btn-chapter">
+            <span *ngFor="let chapter of chapters">
+            <md-list-item *ngIf="chapter" (click)="chapterClick(chapter.id)">
+                <button md-raised-button flex 
+                [ngClass]="{'bgc-purple-800 tc-grey-50': units && chapter.id==selectedChapter.id}" 
+                class="btn-chapter">
                 <img src="assets/icons/{{chapter.icon}}" /> {{chapter.name}}
                 </button>
             </md-list-item>
+            </span>
         </md-list>
     </td-expansion-panel>
-    <td-expansion-panel #units label="{{selectedChapter.name}}" expand="true" 
-            *ngIf="this.current_page == 'unit' || this.current_page == 'lesson' "  id="units">    
+    <td-expansion-panel *ngIf="units"
+            #unitspanel expand="true"
+            label = "{{selectedChapter.name}}" 
+            id="units">    
         <md-list>
-            <md-list-item *ngFor="let unit of selectedChapter.units" 
+            <span *ngFor="let unit of units">
+            <md-list-item *ngIf="unit"
                 class="unit-buttons" (click)="unitClick(unit.id)">
-                <button md-raised-button 
-                [ngClass]="{'bgc-purple-800 tc-grey-50': unit.id == selectedUnit.id}" 
-                    flex class="btn-unit">
+                <button md-raised-button flex 
+                    [ngClass]="{'bgc-purple-800 tc-grey-50': selectedUnit && unit.id == selectedUnit.id}" 
+                    class="btn-unit">
                     <md-icon class="svg md-45 gray" svgIcon="uniticon"></md-icon>
                     {{unit.name}}
                     <span class="item-progress">
@@ -34,6 +39,7 @@
                     </span>
                 </button>
             </md-list-item>
+            </span>
         </md-list>
     </td-expansion-panel>
     

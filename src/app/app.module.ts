@@ -24,9 +24,9 @@ import { BookmarkService }        from './components/bookmarks/service/bookmark.
 import { IconService }            from './services/icon.service';
 import { UserService }            from './services/user.service';
 import { SoundService }            from './services/sound.service';
-import { TextbookService }   from './services/textbook.service';
-import { SharedservicesModule }   from './services/sharedservices.module';
-import { CourseDBService }        from './services/coursedb.service';
+import { TextbookService } from './services/textbook.service';
+import { SharedservicesModule } from './services/sharedservices.module';
+import { CourseDBService } from './services/coursedb.service';
 
 import { RouterModule }         from '@angular/router';
 import { routes }               from './app.routes';

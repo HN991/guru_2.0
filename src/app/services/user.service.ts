@@ -17,9 +17,14 @@ export class UserService {
         let i = url.indexOf('/', 1);
         i = i > 0 ? i - 1 : url.length;
         let _currentPage = url.substr(1, i);
+        
         if (environment.production)
-          if (!this._isLogged && _currentPage != '' && _currentPage != "login" && _currentPage != "register")
-          this.router.navigate(['']);
+          if (!this._isLogged && 
+            _currentPage != '' && 
+            _currentPage != "login" && 
+            _currentPage != "register")
+                this.router.navigate(['']);
+
       }
     }));
   }

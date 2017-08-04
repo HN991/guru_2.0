@@ -72,16 +72,16 @@
             </md-option>
           </md-select>
           <md-button-toggle-group #mdgroup="mdButtonToggleGroup">
-                <md-button-toggle id="pencil" value="pencil" [checked]="!scrollable" (change)="optbtn_activate('pencil')">
+                <md-button-toggle #pencil id="pencil" value="pencil" (change)="optbtn_activate('pencil')">
                     <md-icon class="tc-light-blue-300">edit</md-icon>
                 </md-button-toggle>
-                <md-button-toggle id="brush" value="brush" [checked]="!scrollable" (change)="optbtn_activate('brush')">
+                <md-button-toggle #brush id="brush" value="brush" (change)="optbtn_activate('brush')">
                     <md-icon class="tc-light-blue-300" svgIcon='tb_higligter'></md-icon>
                 </md-button-toggle>
-                <md-button-toggle id="erase" value="erase" [checked]="scrollable" (change)="optbtn_activate('eraser')">
+                <md-button-toggle #erase id="erase" value="erase" (change)="optbtn_activate('eraser')">
                     <md-icon class="tc-light-blue-300" svgIcon='tb_eraser'></md-icon>
                 </md-button-toggle>
-                <md-button-toggle id="hand" value="hand" [checked]="scrollable" (change)="optbtn_activate('scroll')">
+                <md-button-toggle #hand id="hand" value="hand" (change)="optbtn_activate('scroll')">
                     <md-icon class="tc-light-blue-300">pan_tool</md-icon>
                 </md-button-toggle>
             </md-button-toggle-group>

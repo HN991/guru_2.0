@@ -7,8 +7,7 @@
     [style.background-image]="'url(assets/images/main-background.png)'">
         <md-sidenav-container>
             <md-sidenav *ngIf="userService.isLogged()" #sidenav mode="side" opened="true" flex="25">
-                <app-home-sidebar #sidebar [appdata]="headerData"  [chapters]="chapters"
-                    [showUnitButtons]="showUnitButtonsOnSideBar"
+                <app-home-sidebar #sidebar [appdata]="headerData"
                     (callBack)="handleSideBarCallbackEvent($event)"></app-home-sidebar>
             </md-sidenav>
             <div class="background" flex>

@@ -44,3 +44,12 @@
     font-size: 22px;
     color: #787c7d;
 }
+
+button{
+    border-radius: 50% !important;
+    overflow: hidden;
+    padding: 0;
+    img{
+      width: 100%;
+    }
+}

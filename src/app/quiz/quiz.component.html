@@ -3,7 +3,7 @@
 
         <span flex="10"></span>
         <div flex="80" class="slide-view" [ngClass]="{'started':!showResult}">
-            <div *ngIf="dataFound == true">
+            <div [ngClass]="{'hidden':dataFound == false}">
                 <md-spinner [ngClass]="{'hidden':loaded}"></md-spinner>
                 <div style="height: 100%;" [ngClass]="{'hidden':!loaded || showResult}">
                     <quiz-header #header [numbers]="question_bank_length_array" (callBack)="headerCallBack($event)"></quiz-header>
@@ -47,7 +47,7 @@
                 [ngClass]="{'hidden':!showResult}" 
                 (callBack)="resultCallBack($event)"></quiz-result>
             </div>
-            <div *ngIf="dataFound == false" style="height: 100%; position: relative;">
+            <div [ngClass]="{'hidden':dataFound == true}" style="height: 100%; position: relative;">
                 <div style="position: absolute; text-align: center; margin: 0 auto; left: 0; right: 0; bottom: 0; top: 50%;">
                     No quiz found.
                 </div>

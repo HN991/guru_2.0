@@ -40,10 +40,6 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
   @ViewChild('header') header: HeaderComponent;
   public headerData: any = {view: false, settings: {}, user: {name: 'Kasun Jayawardana'}};
   sources: Array<Object>;
-
-  chapters: any = [];
-  selectedChapterId: any;
-  showUnitButtonsOnSideBar: any = false;
   oldHeaderHeight = 0;
 
   style: any = {
@@ -60,22 +56,19 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
         private zone: NgZone, private http: Http,
         iconRegistry: MdIconRegistry, sanitizer: DomSanitizer,
         private database: UserdbService,
-        private courseDB: CourseDBService,
         private bookmarkService: BookmarkService,
         private router: Router,
         private pageService: PageService,
+        private courseDBService: CourseDBService,
         public userService: UserService,
         private soundService: SoundService
         ){
 
           if (environment.production) this.userService.login(false);
+          this.userService.login(false);
           
           document.addEventListener('DOMContentLoaded', () => {
           }, false);
-
-    this.courseDB.getAllChapters().then(response => {
-      this.chapters = response;
-    });
   }
 
   updateHeight(realHeight){

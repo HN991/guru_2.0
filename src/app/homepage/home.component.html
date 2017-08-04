@@ -1,5 +1,5 @@
 <div class="center">
-    <span *ngIf="!view">
+    <span id="info" *ngIf="!view">
         <img src="assets/images/instruction.gif" />
         <!--<img *ngIf="SVGRect == 'undefined'" src="assets/instruction.gif" />
         <div *ngIf="SVGRect != 'undefined'" style="width: 250px; height: 250px; margin: 0 auto;" id="img-instruction"></div>-->
@@ -10,13 +10,15 @@
     </span>
     
     <div id="allCourses" *ngIf="view">
-        <button md-raised-button
-            *ngFor="let chapter of chapters" (click)="chapterClick(chapter.id)"
-            class="btn-chapter">
-            <img src="assets/icons/{{chapter.icon}}" />
-            <br>
-            {{chapter.name}}
-        </button>
+        <span *ngFor="let chapter of chapters" >
+            <button md-raised-button *ngIf="chapter"
+                (click)="chapterClick(chapter.id)"
+                class="btn-chapter">
+                <img src="assets/icons/{{chapter.icon}}" />
+                <br>
+                {{chapter.name}}
+            </button>
+        </span>
     <!-- <img src="assets/gp.png" /> -->
     </div>
 

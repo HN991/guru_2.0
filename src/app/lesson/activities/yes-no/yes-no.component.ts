@@ -13,7 +13,7 @@ declare var navigator;
   selector: 'app-yes-no',
   templateUrl: './yes-no.component.html',
   styleUrls: ['./yes-no.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush
+  //changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class YesNoComponent implements ContentComponentInterface,OnInit {
   
@@ -23,7 +23,7 @@ export class YesNoComponent implements ContentComponentInterface,OnInit {
   orientation:any = {timestamp:0,x:0,y:0,z:0};
   rotate = this.sanitization.bypassSecurityTrustStyle("rotateZ(0deg)")
 
-  qbg = this.sanitization.bypassSecurityTrustStyle("url(./assets/question/yes-no/bg_normal.png)")
+  qbg = this.sanitization.bypassSecurityTrustStyle("url(assets/question/yes-no/bg_normal.png)")
   subscriptions: Array<Subscription> = [];
   response = {
     "y_top" : 295,
@@ -50,7 +50,7 @@ export class YesNoComponent implements ContentComponentInterface,OnInit {
    qcontainer = {
      "top" : 156,
      "left" : 276,
-     "image" : this.sanitization.bypassSecurityTrustStyle("url(./assets/question/yes-no/qcontainer.png)"),
+     "image" : this.sanitization.bypassSecurityTrustStyle("url(assets/question/yes-no/qcontainer.png)"),
     //  "width" : "240",
     //  "height" : "240"
      "width" : 1512,

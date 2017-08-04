@@ -1,7 +1,7 @@
 import { Component, OnInit, Input, Output, EventEmitter, ViewContainerRef, ElementRef } from '@angular/core';
 import { Router, ActivatedRoute, Params } from '@angular/router';
 
-import { CourseDBService }        from '../../services/coursedb.service';
+import { CourseDBService } from '../../services/coursedb.service';
 import { PageService }    from '../../services/page.service';
 import { TdExpansionPanelComponent, TdExpansionPanelGroupComponent }    from '@covalent/core';
 
@@ -42,6 +42,12 @@ export class LessoninfoComponent implements OnInit {
     this.subscriptions.push(this.route.params.subscribe((value: Params) => {
         this.courseDBService.getUnitById(value.chapter, value.id).then(data => {
           this.data = data;
+          for(let i = 0; i < this.data.lessons.length; i++) {
+            if (this.data.lessons[i] && this.selectedLessonId != false){
+              this.selectedLessonId = i; //this.data.lessons[i].id;
+              break;
+            } 
+          }
           this.data.chapterid = value.chapter;
           this.createBreadCrumb();
         });
@@ -118,6 +124,6 @@ export class LessoninfoComponent implements OnInit {
 
   expandedEvent(e){
     console.log(e);
-    //this.selectedLessonId = eve.id;
+    this.selectedLessonId = e;
   }
 }
