@@ -28,7 +28,7 @@ export class BookmarkService {
       if (this.bookmarks){
         resolve(this.bookmarks);
       } else {
-        this.userDB.get('bookmarks').then((result) => {
+        this.userDB.get('bookmarks').then((result:any) => {
           this.bookmarks = result.data;
           resolve(this.bookmarks);
         }, error => {

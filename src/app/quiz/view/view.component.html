@@ -1,12 +1,15 @@
 <div id="view" *ngIf="question!=null">
 <div id="quiz">
     <div id="q_number">Question number {{question.id}}</div>
-    <div id="q_title" [innerHTML] ="question.title"></div>
+    <div id="q_title" [innerHTML] ="question.title | sanitizeHtml"></div>
 
     <div id="options-wrapper">
-        <md-card id="options" *ngFor="let option of question.options; let i = index">
+        <md-card id="options" *ngFor="let option of question.answers; let i = index"
+        (click)="checkMyChild(i)">
             <md-checkbox class="amber" #options 
-                (change)="doChange($event)" value="{{i}}">{{option}}</md-checkbox>
+                [disableRipple]="true" 
+                [checked]="option.checked"
+                (change)="doChange($event)" value="{{i+1}}">{{option}}</md-checkbox>
         </md-card>
     </div>
     

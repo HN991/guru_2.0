@@ -1,8 +1,10 @@
 import { Component, OnInit, Input, Output, EventEmitter, ViewContainerRef, ElementRef } from '@angular/core';
 import { Router, ActivatedRoute, Params } from '@angular/router';
 
-import { CourseDBService } from '../../services/coursedb.service';
-import { PageService }    from '../../services/page.service';
+import { ChaptersDBService, UnitsDBService, LessonsDBService, 
+  TextbookDBService, ShortnoteDBService, Unit, Lesson } from '../../services/coursedb.service';
+import { PageService } from '../../services/page.service';
+import { UserdbService } from '../../services/userdb.service';
 import { TdExpansionPanelComponent, TdExpansionPanelGroupComponent }    from '@covalent/core';
 
 import bodymovin    from 'bodymovin';
@@ -18,38 +20,57 @@ export class LessoninfoComponent implements OnInit {
   @Output() callBack: EventEmitter<any> = new EventEmitter();
   private index: Number = 0;
 
-  constructor(private courseDBService: CourseDBService,
+  constructor(
+    private chaptersDBService: ChaptersDBService,
+    private unitsDBService: UnitsDBService,
+    private lessonsDBService: LessonsDBService,
+    private userdbService: UserdbService,
     private viewContainerRef: ViewContainerRef,
     private elementRef: ElementRef,
     private route: ActivatedRoute,
     private router: Router,
     private pageService: PageService) {
 
-      /*this.pageService.route.subscribe(() => {
-        setTimeout(() => {
-          this.addAnimation('img-test', 'assets/icons/test.json');
-          this.addAnimation('img-section', 'assets/icons/lesson-section.json');
-          this.addAnimation('img-shortnotes', 'assets/icons/shortnotes.json');
-          this.addAnimation('img-textbook', 'assets/icons/textbook.json');
-          this.addAnimation('img-activity', 'assets/icons/activits.json');
-        });
-      });*/
+    /*this.pageService.route.subscribe(() => {
+      setTimeout(() => {
+        this.addAnimation('img-test', 'assets/icons/test.json');
+        this.addAnimation('img-section', 'assets/icons/lesson-section.json');
+        this.addAnimation('img-shortnotes', 'assets/icons/shortnotes.json');
+        this.addAnimation('img-textbook', 'assets/icons/textbook.json');
+        this.addAnimation('img-activity', 'assets/icons/activits.json');
+      });
+    });*/
   }
   
   subscriptions = [];
 
   ngOnInit() {
     this.subscriptions.push(this.route.params.subscribe((value: Params) => {
-        this.courseDBService.getUnitById(value.chapter, value.id).then(data => {
+        this.unitsDBService.getUnitById(value.id).then((data:Unit) => {
           this.data = data;
-          for(let i = 0; i < this.data.lessons.length; i++) {
+          this.selectedLessonId = data.lessons[0]; //this.data.lessons[i].id;
+          /* for(let i = 0; i < this.data.lessons.length; i++) {
             if (this.data.lessons[i] && this.selectedLessonId != false){
               this.selectedLessonId = i; //this.data.lessons[i].id;
               break;
             } 
-          }
+          } */
           this.data.chapterid = value.chapter;
           this.createBreadCrumb();
+          this.lessonsDBService.getLessons(data.lessons).then((data:Array<Lesson>) => {
+            this.data.lessons = data;
+            this.data.lessons.forEach((element:Lesson) => {
+              element.marks = 0;
+              
+              let key:string = 'lesson_exam_'+value.chapter+"_"+value.id+"_"+element.id;
+              this.userdbService.get(key).then((res:any)=>{
+                if (res){
+                  element.marks = Math.ceil(res.marks*100/res.max_mark);
+                } else element.marks = 0;
+              });
+              
+            });
+          });
         });
     }));
   }
@@ -92,7 +113,7 @@ export class LessoninfoComponent implements OnInit {
 
   createBreadCrumb(){
     const bc = [];
-    this.courseDBService.getChapterById(this.data.chapterid).then((c: any) => {
+    this.chaptersDBService.getChapterById(this.data.chapterid).then((c: any) => {
       bc.push ( {name: c.name, url: `/chapter/${c.id}`} );
       bc.push ({name: this.data.name, url: `/unit/${c.id}/${this.data.id}`});
       this.pageService.updatePageBreadCrumb(bc);

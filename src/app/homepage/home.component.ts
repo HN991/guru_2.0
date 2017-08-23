@@ -9,7 +9,8 @@ import { PageService } from '../services/page.service';
 import { UserService } from '../services/user.service';
 import { UserdbService } from '../services/userdb.service';
 import { SoundService } from '../services/sound.service';
-import { CourseDBService } from '../services/coursedb.service';
+import { ChaptersDBService, UnitsDBService, LessonsDBService, 
+  TextbookDBService, ShortnoteDBService } from '../services/coursedb.service';
 
 import { IntroComponent } from './intro/intro.component';
 
@@ -31,7 +32,7 @@ export class HomeComponent implements AfterViewInit {
     private _componentFactoryResolver: ComponentFactoryResolver,
     private router: Router,
     private pageService: PageService,
-    private courseDBService: CourseDBService,
+    private chaptersDBService: ChaptersDBService,
     private dialog: MdDialog,
     private userService: UserService,
     private userdb: UserdbService,
@@ -53,7 +54,7 @@ export class HomeComponent implements AfterViewInit {
         if (e == 'switchView') this.view = !this.view; 
       }))
 
-      this.courseDBService.getAllChapters().then(val => this.chapters = val);
+      this.chaptersDBService.getAllChapters().then(val => this.chapters = val);
 
       if (!this.userService.isLogged) return;
 

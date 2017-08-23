@@ -12,7 +12,8 @@ import { DomSanitizer } from '@angular/platform-browser';
 import { MdSidenav } from '@angular/material';
 
 import { UserdbService } from './services/userdb.service';
-import { CourseDBService } from './services/coursedb.service';
+import { ChaptersDBService, UnitsDBService, LessonsDBService, 
+  TextbookDBService, ShortnoteDBService } from './services/coursedb.service';
 
 import { BookmarkService } from './components/bookmarks/service/bookmark.service';
 import { SidebarComponent } from './components/sidebar/sidebar.component';
@@ -59,7 +60,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
         private bookmarkService: BookmarkService,
         private router: Router,
         private pageService: PageService,
-        private courseDBService: CourseDBService,
+        private chaptersDBService: ChaptersDBService,
         public userService: UserService,
         private soundService: SoundService
         ){

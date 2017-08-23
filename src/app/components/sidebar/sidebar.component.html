@@ -6,7 +6,7 @@
             <span *ngFor="let chapter of chapters">
             <md-list-item *ngIf="chapter" (click)="chapterClick(chapter.id)">
                 <button md-raised-button flex 
-                [ngClass]="{'bgc-purple-800 tc-grey-50': units && chapter.id==selectedChapter.id}" 
+                [ngClass]="{'bgc-purple-800 tc-grey-50': units && selectedChapter && chapter.id==selectedChapter.id}" 
                 class="btn-chapter">
                 <img src="assets/icons/{{chapter.icon}}" /> {{chapter.name}}
                 </button>
@@ -14,7 +14,7 @@
             </span>
         </md-list>
     </td-expansion-panel>
-    <td-expansion-panel *ngIf="units"
+    <td-expansion-panel *ngIf="units && selectedChapter"
             #unitspanel expand="true"
             label = "{{selectedChapter.name}}" 
             id="units">    

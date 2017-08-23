@@ -1,7 +1,9 @@
 import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 import { Router, ActivatedRoute, Params } from '@angular/router';
 
-import { CourseDBService } from '../../services/coursedb.service';
+import { ChaptersDBService, UnitsDBService, LessonsDBService, 
+  TextbookDBService, ShortnoteDBService,
+  Chapter, Unit } from '../../services/coursedb.service';
 import { IconService }    from '../../services/icon.service';
 import { PageService }    from '../../services/page.service';
 
@@ -16,7 +18,9 @@ export class InfoComponent implements OnInit {
   @Output() callBack: EventEmitter<Object> = new EventEmitter();
   poster: any = '';
 
-  constructor(private courseDBService: CourseDBService,
+  constructor(
+    private chaptersDBService: ChaptersDBService,
+    private unitsDBService: UnitsDBService,
     private iconService: IconService,
     private route: ActivatedRoute,
     private router: Router,
@@ -27,13 +31,16 @@ export class InfoComponent implements OnInit {
 
   ngOnInit() {
     this.subscriptions.push(this.route.params.subscribe((value: Params) => {
-        this.courseDBService.getChapterById(value.id).then(data => {
+        this.chaptersDBService.getChapterById(value.id).then((data:Chapter) => {
           this.data = data;
           this.pageService.updatePageTitle(this.data.name);
           this.iconService.buildUnitIcon(this.data.icon);
           if (this.data.poster != undefined){
             this.poster = 'assets/data/' + this.data.id + '/' + this.data.poster;
           }
+          this.unitsDBService.getUnits(data.units).then(data => {
+            this.data.units = data;
+          });
         });
     }));
   }

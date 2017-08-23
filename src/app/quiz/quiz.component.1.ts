@@ -1,0 +1,270 @@
+import { Component, OnInit, Input, Output, EventEmitter, ViewChild } from '@angular/core';
+import { Router, ActivatedRoute, Params } from '@angular/router';
+import { DomSanitizer }                   from '@angular/platform-browser';
+import { ChaptersDBService }                from '../services/coursedb.service';
+import { PageService }                    from '../services/page.service';
+
+import { QuizHeaderComponent }            from './header/header.component';
+import { FooterComponent }                from './footer/footer.component';
+import { QuizViewComponent }              from './view/view.component';
+import { QuizResultComponent }            from './result/result.component';
+
+import { MCQService }                     from './mcq/services/mcq.service';
+
+@Component({
+  selector: 'app-quiz',
+  templateUrl: './quiz.component.html',
+  styleUrls: ['./quiz.component.scss']
+})
+export class QuizComponent1 implements OnInit {
+  @Input() data: any = {};
+  @Output() callBack: EventEmitter<Object> = new EventEmitter();
+  @Input() loaded = false;
+
+  dataFound = false;
+
+  settings: any;
+  question_bank = [];
+  question_bank_length_array = [];
+
+  current_id = 1;
+  question;
+  canGoPrevious = false;
+  canGoNext = false;
+
+  showResult = false;
+  questionAttempts = 0;
+  pattern: Array<number>= [];
+
+  @Input() quizcount:any = 0;
+  quizcountArray:number[];
+  _t_maxitems = 10;
+  _t_rangestart = 1;
+  _t_rangeend = 10;
+  _t_current = 0;
+
+  @ViewChild('header') header: QuizHeaderComponent;
+  @ViewChild('footer') footer: FooterComponent;
+  @ViewChild('view') view: QuizViewComponent;
+  @ViewChild('results') resultsPage: QuizResultComponent;
+
+  constructor(private sanitizer: DomSanitizer, private mcqService: MCQService, 
+    private chaptersDBService: ChaptersDBService,
+    private route: ActivatedRoute,
+    private pageService: PageService,
+    private router: Router) { 
+    }
+
+  ngOnInit() {
+    this.pageService.updatePageTitle('Quiz');
+
+    this.route.params.subscribe((value: Params) => {
+      this.data.chapterid = value.chapter;
+      this.data.unitid = value.unit;
+      this.data.lessonid = value.id;
+      this.data.path = 'assets/data/' + value.chapter + '/' + value.unit + '/' + value.id + '/';
+      this.startQuiz();
+    });
+
+  }
+
+  startQuiz(){
+    this.settings;
+    this.question_bank = [];
+    this.question_bank_length_array = [];
+    this.current_id = 1;
+    this.question;
+    this.canGoPrevious = false;
+    this.canGoNext = false;
+    this.showResult = false;
+    this.questionAttempts++;
+    this.pattern = [];
+    /* this.chaptersDBService.getLessonById(this.data.chapterid, this.data.unitid, this.data.lessonid).then(lesson => {
+      this.data.lesson = lesson;
+      if (this.data.lesson.exam != undefined && this.data.lesson.exam.length > 0){
+        this.loadQuestionBank(this.data.path + this.data.lesson.exam[0].data.url).then(val =>
+          this.dataFound = val
+        );
+      }
+      this.loaded = true;
+    }); */
+  }
+
+  loadQuestionBank(url: string){
+    return new Promise<boolean>((resolve, reject)=>{
+      //real data
+      this.mcqService.getXmlData(url).subscribe(
+        data => {
+          this.readXMLfile(data);
+          resolve(true);
+        },
+        error => {
+          console.log(error);
+          resolve(false);
+        },
+        () => console.log('Finished loading the question bank')
+      );
+    });
+  }
+
+  //function to get a new question
+  getQuestion(id){
+    this.current_id = id;
+    this._t_current = id;
+    this.pattern.push(id);
+    this.question = this.question_bank[this.current_id - 1];
+    this.question.id = this.current_id;
+    
+    this.view.question = this.question;
+    this.view.ngOnInit();
+    
+    this.update();
+    if (this.question.hasMultiAnswers){
+      this.question.type = 'checkbox';
+    } else {
+      this.question.type = 'radio';
+    }
+    this.canGoPrevious = this.canGoNext = false;
+    if (this.current_id > 1) this.canGoPrevious = true;
+    if (this.current_id < this.question_bank.length) this.canGoNext = true;
+    //this.footer.call.emit(JSON.stringify({key: 'update', value: id}));
+  }
+
+  // functions which loads questions from xml file and return a json array of questions
+  readXMLfile(data){
+    const json_q = this.mcqService.convertXmlToJson(data);
+    this.settings = this.mcqService.getXmlSettings(data);
+    this.header.timer = {timerAvailable: false, timerLength: 0};
+    if (json_q.length > 0){
+      this.question_bank = json_q;
+      if (this.settings && this.settings.time){
+        this.header.timer = {timerAvailable: true, timerLength: this.settings.time * 60};
+      }
+      this.quizcount = this.question_bank.length;
+      this.update();
+      this.header.startTimer();
+    } else {
+      this.question_bank = [];
+    }
+    const length = Math.min(10, this.question_bank.length);
+    //this.footer.quizCount = length;
+    //this.question_bank_length_array = Array.from(Array(length).keys());
+    this.getQuestion(this.current_id);
+  }
+
+  //navigate to next question
+  doNextQuestion(){
+    if (!this.showResult && this.current_id < this.question_bank.length){
+      this.getQuestion(this.current_id + 1);
+    }
+  }
+
+  //navigate to previous question
+  doPrevQuestion(){
+    if (!this.showResult && this.current_id > 1){
+      this.getQuestion(this.current_id - 1);
+    }
+  }
+
+  headerCallBack(data){
+    this.getQuestion(data);
+  }
+
+  footerCallBack(data){
+    this.getQuestion(data);
+  }
+
+
+  viewCallBack(data){
+    if (data == 'submit'){
+      this.submitAnswer();
+    } else if (data == 'prev'){
+      this.doPrevQuestion();
+    } else if (data == 'next'){
+      this.doNextQuestion();
+    } else if (typeof data == 'number'){
+      this.getQuestion(data);
+    }
+  }
+
+  processResult(){
+    this.header.stopTimer();
+
+    let corrects = 0;
+    this.question_bank.forEach((e) => {
+      if (e.correct) corrects++;
+    });
+
+    const c_grade = this.grade(corrects, this.question_bank.length, this.settings.maxgrade);
+    const isPassed = c_grade >= this.settings.passgrade;
+
+    this.resultsPage.data = {
+            marks       : c_grade,
+            max_mark    : this.settings.maxgrade,
+            outof       : corrects + '/' + this.question_bank.length,
+            percentage  : this.gradePercentage(corrects, this.question_bank.length),
+            tries       : this.questionAttempts,
+            isPassed    : isPassed,
+            feedback    : isPassed ? 'සුබ පැතුම්. මෙම පාඩම සම්බන්දයෙන් ඔබගේ දැනුම ඉහල මට්ටමක පවතී.' :
+                                      'මෙම පාඩම සම්බන්දයෙන් ඔබගේ දැනුම සාමාන්‍ය මට්ටමක පවතී.' };
+    this.resultsPage.update();
+
+    this.showResult = true;
+  }
+  grade(a, c, m){
+    return Math.round(a * m / c);
+  }
+  gradePercentage(a, m){
+    return Math.round(a * 100 / m).toString() + '%';
+  }
+
+  resultCallBack(data){
+    this.showResult = false;
+    if (data == 'retry'){
+      this.startQuiz();
+    } else {
+      this.data.chapterid;
+      this.data.unitid;
+      this.router.navigate(['unit', this.data.chapterid, this.data.id ]);
+    }
+  }
+
+  update(){
+    let h = (this._t_maxitems/2);
+    let step = ((Math.floor((this._t_current-1)/h))*h);
+    step = Math.max(Math.min(step,this.quizcount-this._t_maxitems), 0);
+    
+    let c = Math.min(this.quizcount-step, this._t_maxitems);
+    c = Math.min(c, this.quizcount);
+    this.quizcountArray = Array(<number>c).fill(0).map((x,i)=>i+step+1);
+  }
+
+  submitAnswer(){
+    let correct = true;
+
+    const u = this.question.userAnswer;
+    const a = this.question.answers;
+
+    if (u.length != a.length) correct = false;
+    else {
+      let found = 0;
+      for (let i = 0; i < u.length; i++){
+        for (let j = 0; j < a.length; j++){
+          if (u[i] == a[j]){
+            found++;
+            break;
+          }
+        }
+      }
+      if (found != a.length) correct = false;
+    }
+
+    this.question.correct = correct;
+
+    if (this.current_id == this.question_bank.length)
+      this.processResult();
+    else
+      this.doNextQuestion();
+  }
+
+}

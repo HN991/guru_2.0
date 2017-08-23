@@ -1,5 +1,6 @@
 import { Component, OnInit, AfterViewInit ,Input } from '@angular/core';
 import { MdDialog, MdDialogRef, MdInputModule } from '@angular/material';
+import { Router, ActivatedRoute, Params } from '@angular/router';
 
 @Component({
   selector: 'app-lesson-end',
@@ -8,9 +9,10 @@ import { MdDialog, MdDialogRef, MdInputModule } from '@angular/material';
 })
 export class EndComponent implements OnInit {
 
-  @Input() chapter: any;
-  @Input() unit: any;
-  @Input() lesson: any;
+  @Input() chapter: number;
+  @Input() unit: number;
+  @Input() lesson: number;
+  @Input() isDialog: boolean = true;
   @Input() heading: string = "";
 
   p_top = 0;
@@ -34,7 +36,7 @@ export class EndComponent implements OnInit {
     this.buttons[i] = t;
   }
 
-  constructor() { }
+  constructor(private router: Router) { }
 
   ngOnInit() {
   }
@@ -100,6 +102,10 @@ export class EndComponent implements OnInit {
         link = `textbook/${this.chapter}/${this.unit}/${this.lesson}`;
         break;
     }
+    if (this.isDialog) {
+      this.router.navigate([link]);
+      return;
+    }
     return link;
   }
 
@@ -111,8 +117,8 @@ export class EndComponent implements OnInit {
   styleUrls: ['./end.component.scss']
 })
 export class EndComponentDialog extends EndComponent implements OnInit {
-  constructor(public dialogRef: MdDialogRef<EndComponent>) { 
-    super();
+  constructor(public dialogRef: MdDialogRef<EndComponent>, private _router: Router) { 
+    super(_router);
     this.p_top = 100;
   }
 

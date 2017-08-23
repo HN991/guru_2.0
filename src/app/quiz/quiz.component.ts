@@ -1,15 +1,17 @@
 import { Component, OnInit, Input, Output, EventEmitter, ViewChild } from '@angular/core';
 import { Router, ActivatedRoute, Params } from '@angular/router';
-import { DomSanitizer }                   from '@angular/platform-browser';
-import { CourseDBService }                from '../services/coursedb.service';
-import { PageService }                    from '../services/page.service';
+import { DomSanitizer } from '@angular/platform-browser';
+import { ChaptersDBService, LessonsDBService } from '../services/coursedb.service';
+import { PageService } from '../services/page.service';
+import { UserdbService } from '../services/userdb.service';
 
-import { QuizHeaderComponent }            from './header/header.component';
-import { FooterComponent }                from './footer/footer.component';
-import { QuizViewComponent }              from './view/view.component';
-import { QuizResultComponent }            from './result/result.component';
+import { QuizHeaderComponent } from './header/header.component';
+import { FooterComponent } from './footer/footer.component';
+import { QuizViewComponent } from './view/view.component';
+import { QuizResultComponent } from './result/result.component';
 
-import { MCQService }                     from './mcq/services/mcq.service';
+import { MCQService } from './mcq/services/mcq.service';
+import { ChapterQuestionBankService, Question } from '../services/chapter-question-bank.service';
 
 @Component({
   selector: 'app-quiz',
@@ -23,18 +25,19 @@ export class QuizComponent implements OnInit {
 
   dataFound = false;
 
-  settings: any;
-  question_bank = [];
+  settings:any;
+  question_bank:Question[] = [];
   question_bank_length_array = [];
 
   current_id = 1;
-  question;
+  question:Question;
   canGoPrevious = false;
   canGoNext = false;
 
   showResult = false;
   questionAttempts = 0;
   pattern: Array<number>= [];
+  answerPattern: Array<Array<number>> = [[]];
 
   @Input() quizcount:any = 0;
   quizcountArray:number[];
@@ -48,8 +51,12 @@ export class QuizComponent implements OnInit {
   @ViewChild('view') view: QuizViewComponent;
   @ViewChild('results') resultsPage: QuizResultComponent;
 
-  constructor(private sanitizer: DomSanitizer, private mcqService: MCQService, 
-    private courseDBService: CourseDBService,
+  constructor(
+    private sanitizer: DomSanitizer, 
+    private mcqService: MCQService, 
+    private userdbService: UserdbService, 
+    private chaptersDBService: ChaptersDBService,
+    private lessonsDBService: LessonsDBService,
     private route: ActivatedRoute,
     private pageService: PageService,
     private router: Router) { 
@@ -69,20 +76,31 @@ export class QuizComponent implements OnInit {
   }
 
   startQuiz(){
-    this.settings;
+    //loading default
+    this.settings = {time:10, maxgrade:100, passgrade:80};
     this.question_bank = [];
     this.question_bank_length_array = [];
     this.current_id = 1;
-    this.question;
+    this.question = undefined;
     this.canGoPrevious = false;
     this.canGoNext = false;
     this.showResult = false;
     this.questionAttempts++;
     this.pattern = [];
-    this.courseDBService.getLessonById(this.data.chapterid, this.data.unitid, this.data.lessonid).then(lesson => {
+
+    let key:string = 'lesson_exam_'+this.data.chapterid+"_"+this.data.unitid+"_"+this.data.lessonid;
+    this.userdbService.get(key).then((res:any)=>{
+      if (res){
+        this.settings = res.settings;
+        this.questionAttempts = res.tries+1;
+      }
+    });
+
+    //Loading question bank
+    this.lessonsDBService.getLessonById(this.data.lessonid).then(lesson => {
       this.data.lesson = lesson;
       if (this.data.lesson.exam != undefined && this.data.lesson.exam.length > 0){
-        this.loadQuestionBank(this.data.path + this.data.lesson.exam[0].data.url).then(val =>
+        this.loadQuestionBank(this.data.chapterid, this.data.unitid, this.data.lessonid).then(val =>
           this.dataFound = val
         );
       }
@@ -90,7 +108,7 @@ export class QuizComponent implements OnInit {
     });
   }
 
-  loadQuestionBank(url: string){
+  /* loadQuestionBank(url: string){
     return new Promise<boolean>((resolve, reject)=>{
       //real data
       this.mcqService.getXmlData(url).subscribe(
@@ -105,33 +123,10 @@ export class QuizComponent implements OnInit {
         () => console.log('Finished loading the question bank')
       );
     });
-  }
-
-  //function to get a new question
-  getQuestion(id){
-    this.current_id = id;
-    this._t_current = id;
-    this.pattern.push(id);
-    this.question = this.question_bank[this.current_id - 1];
-    this.question.id = this.current_id;
-    
-    this.view.question = this.question;
-    this.view.ngOnInit();
-    
-    this.update();
-    if (this.question.hasMultiAnswers){
-      this.question.type = 'checkbox';
-    } else {
-      this.question.type = 'radio';
-    }
-    this.canGoPrevious = this.canGoNext = false;
-    if (this.current_id > 1) this.canGoPrevious = true;
-    if (this.current_id < this.question_bank.length) this.canGoNext = true;
-    //this.footer.call.emit(JSON.stringify({key: 'update', value: id}));
-  }
+  } */
 
   // functions which loads questions from xml file and return a json array of questions
-  readXMLfile(data){
+  /* readXMLfile(data){
     const json_q = this.mcqService.convertXmlToJson(data);
     this.settings = this.mcqService.getXmlSettings(data);
     this.header.timer = {timerAvailable: false, timerLength: 0};
@@ -150,15 +145,72 @@ export class QuizComponent implements OnInit {
     //this.footer.quizCount = length;
     //this.question_bank_length_array = Array.from(Array(length).keys());
     this.getQuestion(this.current_id);
+  } */
+
+  // functions which loads questions from xml file and return a json array of questions
+  loadQuestionBank(chapter:number, unit:number, lesson:number){
+    return new Promise<boolean>((resolve, reject)=>{
+      //const json_q = this.mcqService.convertXmlToJson(data);
+      // thi/s.settings = this.mcqService.getXmlSettings(data);
+      let json_q = [];
+      let CQBService = new ChapterQuestionBankService("stb_science_chap"+chapter+"_qb")
+        CQBService.getQuestions(unit, lesson).then(result => {
+          json_q = <Array<any>>result;
+        this.header.timer = {timerAvailable: false, timerLength: 0};
+        if (json_q.length > 0){
+          this.question_bank = <Question[]>json_q;
+          if (this.settings && this.settings.time){
+            this.header.timer = {timerAvailable: true, timerLength: this.settings.time * 60};
+          }
+          this.quizcount = this.question_bank.length;
+          this.update();
+          this.header.startTimer();
+        } else {
+          this.question_bank = [];
+        }
+        const length = Math.min(10, this.question_bank.length);
+        this.getQuestion(this.current_id);
+        resolve(true);
+      });
+    })
   }
 
+
+
+
+
+
+
+
+  //function to get a new question
+  getQuestion(id){
+    this.current_id = id;
+    this._t_current = id;
+    this.pattern.push(id);
+    this.question = <Question>this.question_bank[this.current_id - 1];
+    if (this.question.userAnswer == undefined) this.question.userAnswer = [];
+    this.question.id = this.current_id;
+    
+    this.view.question = this.question;
+    this.view.ngOnInit();
+    
+    this.update();
+    if (this.question.multiple){
+      this.question.type = 'checkbox';
+    } else {
+      this.question.type = 'radio';
+    }
+    this.canGoPrevious = this.canGoNext = false;
+    if (this.current_id > 1) this.canGoPrevious = true;
+    if (this.current_id < this.question_bank.length) this.canGoNext = true;
+    //this.footer.call.emit(JSON.stringify({key: 'update', value: id}));
+  }
   //navigate to next question
   doNextQuestion(){
     if (!this.showResult && this.current_id < this.question_bank.length){
       this.getQuestion(this.current_id + 1);
     }
   }
-
   //navigate to previous question
   doPrevQuestion(){
     if (!this.showResult && this.current_id > 1){
@@ -174,7 +226,6 @@ export class QuizComponent implements OnInit {
     this.getQuestion(data);
   }
 
-
   viewCallBack(data){
     if (data == 'submit'){
       this.submitAnswer();
@@ -187,37 +238,12 @@ export class QuizComponent implements OnInit {
     }
   }
 
-  processResult(){
-    this.header.stopTimer();
-
-    let corrects = 0;
-    this.question_bank.forEach((e) => {
-      if (e.correct) corrects++;
-    });
-
-    const c_grade = this.grade(corrects, this.question_bank.length, this.settings.maxgrade);
-    const isPassed = c_grade >= this.settings.passgrade;
-
-    this.resultsPage.data = {
-            marks       : c_grade,
-            max_mark    : this.settings.maxgrade,
-            outof       : corrects + '/' + this.question_bank.length,
-            percentage  : this.gradePercentage(corrects, this.question_bank.length),
-            tries       : this.questionAttempts,
-            isPassed    : isPassed,
-            feedback    : isPassed ? 'සුබ පැතුම්. මෙම පාඩම සම්බන්දයෙන් ඔබගේ දැනුම ඉහල මට්ටමක පවතී.' :
-                                      'මෙම පාඩම සම්බන්දයෙන් ඔබගේ දැනුම සාමාන්‍ය මට්ටමක පවතී.' };
-    this.resultsPage.update();
-
-    this.showResult = true;
-  }
   grade(a, c, m){
     return Math.round(a * m / c);
   }
   gradePercentage(a, m){
     return Math.round(a * 100 / m).toString() + '%';
   }
-
   resultCallBack(data){
     this.showResult = false;
     if (data == 'retry'){
@@ -241,30 +267,63 @@ export class QuizComponent implements OnInit {
 
   submitAnswer(){
     let correct = true;
+    let u = this.question.userAnswer;
+    let a = this.question.correct;
 
-    const u = this.question.userAnswer;
-    const a = this.question.answers;
+    this.answerPattern[this.question.id] = this.question.pattern;
 
-    if (u.length != a.length) correct = false;
-    else {
-      let found = 0;
-      for (let i = 0; i < u.length; i++){
-        for (let j = 0; j < a.length; j++){
-          if (u[i] == a[j]){
-            found++;
-            break;
-          }
+    /* if (this.question.multiple)
+    this.question.isCorrect = a.indexOf(u) > -1; */
+    let found = 0;
+    for (let i = 0; i < u.length; i++){
+      for (let j = 0; j < a.length; j++){
+        if (u[i] == a[j]){
+          found++;
+          break;
         }
       }
-      if (found != a.length) correct = false;
     }
-
-    this.question.correct = correct;
-
+    if (found != a.length) correct = false;
+    this.question.isCorrect = correct;
     if (this.current_id == this.question_bank.length)
       this.processResult();
     else
       this.doNextQuestion();
   }
 
+  processResult(){
+    this.header.stopTimer();
+
+    let corrects = 0;
+    this.question_bank.forEach((e:Question) => {
+      if (e.isCorrect) corrects++;
+    });
+
+    const c_grade = this.grade(corrects, this.question_bank.length, this.settings.maxgrade);
+    const isPassed = c_grade >= this.settings.passgrade;
+
+    let o = {
+      marks       : c_grade,
+      max_mark    : this.settings.maxgrade,
+      corrects    : corrects,
+      wrongs      : this.question_bank.length - corrects,
+      outof       : corrects + '/' + this.question_bank.length,
+      percentage  : this.gradePercentage(corrects, this.question_bank.length),
+      tries       : this.questionAttempts,
+      isPassed    : isPassed,
+      pattern     : this.pattern,
+      answerPattern : this.answerPattern,
+      settings    : this.settings,
+      feedback    : isPassed ? 'සුබ පැතුම්. මෙම පාඩම සම්බන්දයෙන් ඔබගේ දැනුම ඉහල මට්ටමක පවතී.' :
+                                'මෙම පාඩම සම්බන්දයෙන් ඔබගේ දැනුම සාමාන්‍ය මට්ටමක පවතී.' 
+    };
+    this.resultsPage.data = o;
+
+    let key:string = 'lesson_exam_'+this.data.chapterid+"_"+this.data.unitid+"_"+this.data.lessonid;
+    this.userdbService.put(key, o);
+    this.resultsPage.update();
+
+    this.showResult = true;
+  }
+  
 }

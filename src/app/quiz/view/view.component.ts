@@ -1,5 +1,6 @@
 import { Component, OnInit, Input, Output, EventEmitter, ViewChildren, QueryList } from '@angular/core';
-import { MdCheckboxModule } from '@angular/material';
+import { MdCheckboxModule, MdCheckbox } from '@angular/material';
+import { Question } from '../../services/chapter-question-bank.service';
 
 @Component({
   selector: 'quiz-view',
@@ -7,7 +8,7 @@ import { MdCheckboxModule } from '@angular/material';
   styleUrls: ['./view.component.scss']
 })
 export class QuizViewComponent implements OnInit {
-  @Input() question: any;
+  @Input() question: Question;
   @Output() callBack: EventEmitter<Object> = new EventEmitter();
   @ViewChildren('options') options: QueryList<MdCheckboxModule>;
   pattern: Array<Number>;
@@ -28,15 +29,21 @@ export class QuizViewComponent implements OnInit {
     });
   }
 
+  checkMyChild(i){
+    let o:MdCheckbox = <MdCheckbox>this.options.toArray()[i]
+    o.checked = !o.checked;
+    this.doChange({source:o});
+  }
+
   doChange(event){
-    const target = event.source;
-    const checkedIndex = parseInt(target.value);
+    let target = event.source;
+    let checkedIndex = parseInt(target.value);
     if (this.question.type == 'checkbox'){
       if (target.checked){
         this.question.userAnswer.push(checkedIndex);
         this.pattern.push(checkedIndex);
       }else{
-        const index = this.question.userAnswer.indexOf(checkedIndex);
+        let index = this.question.userAnswer.indexOf(checkedIndex);
         if (index > -1){
           this.question.userAnswer.splice(index, 1);
         }

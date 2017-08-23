@@ -5,8 +5,8 @@ import { PouchDBService } from './pouchdbservice.service';
 export class UserdbService extends PouchDBService {
   private userid= 1;
 
-  constructor(private zone: NgZone) {
-    super(zone);
+  constructor() {
+    super();
     this.databaseName = 'smartbook_' + this.userid;
     this.init();
   }

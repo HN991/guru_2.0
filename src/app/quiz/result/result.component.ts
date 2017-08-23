@@ -9,6 +9,9 @@ import { EndComponent } from '../../lesson/dialogs/end/end.component';
 export class QuizResultComponent implements OnInit {
   @Input() data: any = { marks: '0', max_mark: '0', outof: '0/0', percentage: '0', tries: '0',
                     isPassed: false, feedback: 'ඔබ පරීක්ෂණයෙන් අසමත් වී ඇත' };
+  @Input() chapterid:number;
+  @Input() unitid:number;
+  @Input() lessonid:number;
   @Output() callBack: EventEmitter<Object> = new EventEmitter();
   result= '';
 
@@ -24,9 +27,8 @@ export class QuizResultComponent implements OnInit {
     let parentElementHeight = bg.parentElement.parentElement.clientHeight;
     let parentElementWidth = bg.parentElement.parentElement.clientWidth;
     this.slideEnd.heading = undefined;
-    this.slideEnd.updateButtons(this.data.percentage > 69 ? 'shortnote' : 'lesson');
+    this.slideEnd.updateButtons((this.data.marks*100/this.data.max_mark) > 69 ? 'shortnote' : 'lesson');
     this.slideEnd.slideScale(parentElementHeight-100, parentElementWidth);
-    
   }
 
   doRetry(){

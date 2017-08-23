@@ -1,7 +1,8 @@
 import { Component, Input, Output, NgModule, EventEmitter } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 import { MCQService } from './services/mcq.service';
-import { CourseDBService } from '../../services/coursedb.service';
+import { ChaptersDBService, UnitsDBService, LessonsDBService, 
+  TextbookDBService, ShortnoteDBService } from '../../services/coursedb.service';
 
 @Component({
   selector: 'mcq-window',
@@ -33,7 +34,9 @@ export class MCQComponent{
   @Output() callBack: EventEmitter<Object> = new EventEmitter();
 
   constructor(private sanitizer: DomSanitizer, private mcqService: MCQService, 
-    private courseDBService: CourseDBService){
+    private chaptersDBService: ChaptersDBService,
+    private lessonsDBService: LessonsDBService
+  ){
     this.safeDefaultStyle = this.sanitizer.bypassSecurityTrustStyle('');
     this.safePickStyle = this.sanitizer.bypassSecurityTrustStyle('background-color:#344273;');
     this.safeCorrectStyle = this.sanitizer.bypassSecurityTrustStyle('background-color:green;');
@@ -41,7 +44,7 @@ export class MCQComponent{
   }
   ngOnInit() {
     this.data.path = 'assets/data/' + this.data.chapterid + '_' + this.data.unitid + '_' + this.data.lessonid + '/';
-    this.courseDBService.getLessonById(this.data.chapterid, this.data.unitid, this.data.lessonid).then(lesson => {
+    this.lessonsDBService.getLessonById(this.data.lessonid).then(lesson => {
       this.data.lesson = lesson;
       //load the question bank
       this.loadQuestionBank(this.data.path + this.data.lesson.exam[0].data.url);

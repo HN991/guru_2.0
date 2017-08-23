@@ -1,152 +1,301 @@
 import { NgZone, Injectable } from '@angular/core';
 import { PouchDBService } from './pouchdbservice.service';
 import { Headers, Http } from '@angular/http';
+import * as PouchDB from 'pouchdb';
 
-@Injectable()
-export class CourseDBService extends PouchDBService {
+export class Chapter{
+    id:number;
+    name:string = '';
+    icon:string = '';
+    poster:string = '';
+    objective:string = '';
+    summary:string = '';
+    units:Array<number>;
+}
+export class Unit{
+    id:number;
+    name:string = '';
+    color:string = '';
+    lessons:Array<number>;
+}
+export class Lesson{
+    id:number;
+    name:string = '';
+    color:string = '';
+    exam:Exam[];
+    shortnote:number;
+    textbook:number;
+    marks:number = 0;
+    activity:Activity[];
+    content:Content[];
+}
+export class Exam{
+    id:number;
+    name:string = '';
+    data:any;
+    lessonId:number;
+    time:number = 10;       //in seconds
+    maxgrade:number = 100;  //in percentage 100%
+    passgrade:number = 80;  //in percentage 80%
+}
+export class Activity{
+    id:number;
+    name:string = '';
+    type:string = '';
+    data:any;
+    lessonId:number;
+}
+export class Content{
+}
+
+export class mainDB extends PouchDBService {
     data: any = false;
-    constructor(
-        private zone: NgZone,
-        private http: Http
-    ) {
-        super(zone);
+    
+    constructor() {
+        super();
         this.databaseName = "stb_science";
         this.init();
     }
-    public find(_chapter, _unit, _lesson, _slide){
+
+    public getData(){
+        return new Promise<any>((resolve, reject) => {
+            this.database.get("chapters").then((result) => {
+                resolve(result);
+            }, error => {
+                reject(false);
+            });
+        });
+    }
+}
+
+@Injectable()
+export class ChaptersDBService extends mainDB {
+    data: any = false;
+    chapters:Chapter[];
+    constructor(private http: Http){ super(); }
+    protected map(json:any){
+        let mapto = [];
+        json.forEach(element => {
+            let o:Chapter = <Chapter>element;
+            mapto[element.id]=o;
+        });
+        return mapto;
+    }
+    public getAllChapters(){
+        return new Promise<any>((resolve, reject) => {
+            this.database.get("chapters")
+            .then( (result:any) =>{
+                this.chapters = this.map(result.chapters);
+                resolve(this.chapters);
+            }, error => {
+                this.http.get('assets/chapters.json?' + Date.now())
+                .toPromise().then((result:any) => {
+                    this.chapters = this.map(result.chapters);
+                    resolve(this.chapters);
+                });
+            })
+        });
+    }
+    /* public getChapterById(id: any){
         return new Promise((resolve, reject) => {
             this.database.find({
                 selector: {
-                    chapter: Number(_chapter),
-                    unit: Number(_unit),
-                    lesson: Number(_lesson),
-                    slide: Number(_slide),
-                    type: 'question',
+                    "chapters" : {
+                        "id": {
+                            "$eq":id
+                        }, 
                     }
+                }
             }).then(function (result) {
-                resolve(result);
-            // yo, a result
+                resolve(result.docs);
             }).catch(function (err) {
-            // ouch, an error
+                resolve(err);
+            });
+        });
+    } */
+    public getChapterById(id: any){
+        return new Promise((resolve, reject) => {
+            this.getAllChapters().then(res => {
+                resolve(this.chapters[id]);
+            });
+        });
+    }
+}
+
+@Injectable()
+export class UnitsDBService extends mainDB {
+    data: any = false;
+    units:Unit[];
+    constructor(private http: Http){ super(); }
+    protected map(json:any){
+        let mapto = [];
+        json.forEach(element => {
+            let o:Unit = <Unit>element;
+            mapto[element.id]=o;
+        });
+        return mapto;
+    }
+    public getAllUinits(){
+        return new Promise<any>((resolve, reject) => {
+            this.database.get("units")
+            .then( (result:any) =>{
+                this.units = this.map(result.units);
+                resolve(this.units);
+            }, error => {
+                this.http.get('assets/units.json?' + Date.now())
+                .toPromise().then((result:any) => {
+                    this.units = this.map(result.units);
+                    resolve(this.units);
+                });
+            })
+        });        
+    }
+    public getUnits(ids:Array<number>){
+        return new Promise((resolve, reject) => {
+            this.getAllUinits().then(res => {
+                let o = [];
+                ids.forEach(element => {
+                    o[element] = this.units[element];
+                });
+                resolve(o);
+            });
+        });
+    }
+    /* public getUnitById(id: any){
+        return new Promise((resolve, reject) => {
+            this.database.find({
+                selector: { "units.id": {"$eq":[Number(id)]} }
+            }).then(function (result) {
+                resolve(result.docs);
+            }).catch(function (err) {
+                resolve(err);
+            });
+        });
+    } */
+    public getUnitById(id: any){
+        return new Promise((resolve, reject) => {
+            this.getAllUinits().then(res => {
+                resolve(this.units[id]);
+            });
+        });
+    }
+}
+
+@Injectable()
+export class LessonsDBService extends mainDB {
+    data: any = false;
+    lessons:Lesson[];
+    constructor(private http: Http){ super(); }
+    protected map(json:any){
+        let mapto = [];
+        json.forEach(element => {
+            let o:Lesson = <Lesson>element;
+            mapto[element.id]=o;
+        });
+        return mapto;
+    }
+    public getAllLessons(){
+        return new Promise<any>((resolve, reject) => {
+            this.database.get("lessons")
+            .then( (result:any) =>{
+                this.lessons = this.map(result.lessons);
+                resolve(this.lessons);
+            }, error => {
+                this.http.get('assets/lessons.json?' + Date.now())
+                .toPromise().then((result:any) => {      
+                    this.lessons = this.map(result.lessons);
+                    resolve(this.lessons);
+                });
+            })
+        });        
+    }
+    /* public getLessonById(id: any){
+        return new Promise((resolve, reject) => {
+            this.database.find({
+                selector: { "lesson.id": {"$eq":[Number(id)]} }
+            }).then(function (result) {
+                resolve(result.docs);
+            }).catch(function (err) {
+                resolve(err);
+            });
+        });
+    } */
+    public getLessons(ids:Array<number>){
+        return new Promise((resolve, reject) => {
+            this.getAllLessons().then(res => {
+                let o = [];
+                ids.forEach(element => {
+                    o[element] = this.lessons[element];
+                });
+                resolve(o);
+            });
+        });
+    }
+    public getLessonById(id: any){
+        return new Promise((resolve, reject) => {
+            this.getAllLessons().then(res => {
+                resolve(this.lessons[id]);
+            });
+        });   
+    }
+}
+
+@Injectable()
+export class TextbookDBService extends mainDB {
+    data: any = false;
+    lessons:Unit[];
+    constructor(private http: Http){ super(); }
+    public getTextbook(){
+        return new Promise<any>((resolve, reject) => {
+            this.getData().then( (result:any) => {
+                resolve(result.textbook);
+            }, error => {
+                this.http.get('assets/textbook.json?' + Date.now()).toPromise().then(response => {
+                    this.data = response.json();
+                    resolve(this.data.textbook);
+                });
+            })
+        });        
+    }
+    public getTextBookById(id: any){
+        return new Promise((resolve, reject) => {
+            this.database.find({
+                selector: { "textbook.id": {"$eq":[Number(id)]} }
+            }).then(function (result) {
+                resolve(result.docs);
+            }).catch(function (err) {
                 resolve(err);
             });
         });
     }
-    private getData(){
-        return new Promise<any>((resolve, reject) => {
-            this.database.get("maindb").then((result) => {
-                resolve(result);
-            }, error => {
-                // If connection or other error try local data for now
-                if (this.data != false) {
-                    resolve(this.data);
-                } else {
-                    this.http.get('assets/db.json?' + Date.now()).toPromise().then(response => {
-                        this.data = response.json();
-                        resolve(this.data);
-                    });
-                }
-                console.log(error);
-            });
-        });
-    }
+}
 
-    public getAllChapters(){
-        return new Promise((resolve, reject) => {
-            this.getData().then((data: any) => {
-                resolve(data.chapters);
-            });
-        });
-    }
-
-    public getChapterById(id: any){
-        return new Promise((resolve, reject) => {
-            this.getAllChapters().then((data: any) => {
-                data.forEach((element: any) => {
-                    if (Object(element).id == id) resolve(element);
-                });
-            });
-        });
-    }
-
-
-    public getAllUinits(chapterId: any){
-        return new Promise((resolve, reject) => {
-            this.getChapterById(chapterId).then((data: any) => {
-                resolve(data.units);
-            });
-        });
-    }
-
-    public getUnitById(chapterId: any, UnitId: any){
-        return new Promise((resolve, reject) => {
-            this.getAllUinits(chapterId).then((data: any) => {
-                data.forEach((element: any) => {
-                    if (Object(element).id == UnitId) resolve(element);
-                });
-            });
-        });
-    }
-
-
-    public getAllLessons(chapterId: any, UnitId: any){
-        return new Promise((resolve, reject) => {
-            this.getUnitById(chapterId, UnitId).then((data: any) => {
-                resolve(data.lessons);
-            });
-        });
-    }
-
-    public getLessonById(chapterId: any, UnitId: any, lessonId: any){
-        return new Promise((resolve, reject) => {
-            this.getAllLessons(chapterId, UnitId).then((data: any) => {
-                data.forEach((element: any) => {
-                    if (Object(element).id == lessonId) resolve(element);
-                });
-            });
-        });
-    }
-
-
-
-
-
-    public getTextbook(){
-        return new Promise((resolve, reject) => {
-            this.getData().then((data: any) => {
-                resolve(data.textbook);
-            });
-        });
-    }
-
-    public getTextBookById(chapterId: any, UnitId: any, lessonId: any){
-        return new Promise((resolve, reject) => {
-            this.getLessonById(chapterId, UnitId, lessonId).then((data: any) => {
-                //data.forEach((element:any) => {
-                    //if (Object(element) == "textbook")
-                    resolve(Object(data).textbook);
-                //});
-            });
-        });
-    }
-
-
+@Injectable()
+export class ShortnoteDBService extends mainDB {
+    data: any = false;
+    lessons:Unit[];
+    constructor(private http: Http){ super(); }
     public getShortNotes(){
+        return new Promise<any>((resolve, reject) => {
+            this.getData().then( (result:any) => {
+                resolve(result.textbook);
+            }, error => {
+                this.http.get('assets/textbook.json?' + Date.now()).toPromise().then(response => {
+                    this.data = response.json();
+                    resolve(this.data.textbook);
+                });
+            })
+        });        
+    }
+    public getShortNoteById(id: any){
         return new Promise((resolve, reject) => {
-            this.getData().then((data: any) => {
-                resolve(data.shortnote);
+            this.database.find({
+                selector: { "textbook.id": {"$eq":[Number(id)]} }
+            }).then(function (result) {
+                resolve(result.docs);
+            }).catch(function (err) {
+                resolve(err);
             });
         });
     }
-
-    public getShortNoteForLesson(chapterId: any, UnitId: any, lessonId: any){
-        return new Promise((resolve, reject) => {
-            this.getLessonById(chapterId, UnitId, lessonId).then((data: any) => {
-                resolve(Object(data).shortnote);
-            });
-        });
-    }
-
-
-
 }

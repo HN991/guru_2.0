@@ -9,4 +9,8 @@
     <button md-raised-button (click)="doRetry()" [ngClass]="{'bgc-blue-500 active':!data.isPassed, 'bcg-grey-300':data.isPassed}">නැවත උත්සහා කරන්න </button>
   </div>-->
 </div>
-<app-lesson-end #slideEnd [chapter]="1" [unit]="1" [lesson]="1"></app-lesson-end>
+<app-lesson-end #slideEnd 
+    [chapter]="chapterid" 
+    [unit]="unitid" 
+    [lesson]="lessonid"
+  ></app-lesson-end>

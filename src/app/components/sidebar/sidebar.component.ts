@@ -1,6 +1,7 @@
 import { Component, OnInit, Input, Output, ViewChild, EventEmitter } from '@angular/core';
 import { Router, ActivatedRoute, Params }               from '@angular/router';
-import { CourseDBService } from '../../services/coursedb.service';
+import { ChaptersDBService, UnitsDBService, LessonsDBService, 
+  TextbookDBService, ShortnoteDBService } from '../../services/coursedb.service';
 import { IconService } from '../../services/icon.service';
 import { PageService } from '../../services/page.service';
 import { TdExpansionPanelComponent } from '@covalent/core';
@@ -24,7 +25,8 @@ export class SidebarComponent implements OnInit {
   current_page;
 
   constructor(
-    private courseDBService: CourseDBService,
+    private chaptersDBService: ChaptersDBService,
+    private unitsDBService: UnitsDBService,
     private pageService: PageService,
     private route: ActivatedRoute,
     private router: Router,
@@ -47,20 +49,22 @@ export class SidebarComponent implements OnInit {
       if  (pageData[0] != 'unit') this.units = undefined;
 
       if (pageData[0] == 'chapter' || pageData[0] == 'unit'){
-        this.courseDBService.getChapterById(pageData[1]).then((chapter: any) => {
+        this.chaptersDBService.getChapterById(Number(pageData[1])).then((chapter: any) => {
           this.iconService.buildUnitIcon(chapter.icon);
           this.selectedChapter = chapter;
-          this.units = chapter.units;
-          if (pageData[0] == 'unit') {
-            this.courseDBService.getUnitById(pageData[1], pageData[2]).then((unit: any) => {
-              this.selectedUnit = unit;
-            }); 
-          }
+          this.unitsDBService.getUnits(chapter.units).then(result =>{
+            this.units = result;
+            if (pageData[0] == 'unit') {
+              this.unitsDBService.getUnitById(pageData[2]).then((unit: any) => {
+                this.selectedUnit = unit;
+              }); 
+            }
+          })
         });
       }
     });
 
-    this.courseDBService.getAllChapters().then(response => {
+    this.chaptersDBService.getAllChapters().then(response => {
       this.chapters = response;
     });
   }

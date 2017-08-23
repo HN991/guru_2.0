@@ -3,7 +3,8 @@ import { Component, Input, Output, EventEmitter,
   OnDestroy, OnInit } from '@angular/core';
 
 import { Router, ActivatedRoute, Params } from '@angular/router';
-import { CourseDBService }                from '../services/coursedb.service';
+import { ChaptersDBService, UnitsDBService, LessonsDBService, 
+  TextbookDBService, ShortnoteDBService } from '../services/coursedb.service';
 import { MdButtonToggleGroup }            from '@angular/material';
 import { UserdbService }                  from '../services/userdb.service';
 import { IconService }                    from '../services/icon.service';
@@ -63,7 +64,11 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
 
   subscriptions = [];
 
-  constructor(private courseDBService: CourseDBService,
+  constructor(
+    private chaptersDBService: ChaptersDBService,
+    private lessonsDBService: LessonsDBService,
+    private textbookDBService: TextbookDBService,
+    private shortnoteDBService: ShortnoteDBService,
     private userDB: UserdbService,
     private route: ActivatedRoute,
     private router: Router,
@@ -86,20 +91,24 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
       if (pageData[4] != undefined) value.page = pageData[4];
 
       if (this.type == 'textbook'){
-          this.courseDBService.getTextbook().then((pages: any) => {
+          this.textbookDBService.getTextbook().then((pages: any) => {
             this.pages = pages;
-            this.courseDBService.getTextBookById(value.chapter, value.unit, value.lesson)
-            .then((bookPage: any) => {
-              this.loadPage(bookPage, value.page);
+            this.lessonsDBService.getLessonById(value.lesson)
+            .then((lesson: any) => {
+              this.textbookDBService.getTextBookById(lesson.textbook).then((bookPage: any) => {
+                this.loadPage(bookPage, value.page);
+              });
             });
-
           });
         } else {
-          this.courseDBService.getShortNotes().then((pages: any) => {
+          this.shortnoteDBService.getShortNotes().then((pages: any) => {
             this.pages = pages;
-            this.courseDBService.getShortNoteForLesson(value.chapter, value.unit, value.lesson)
-            .then((bookPage: any) => {
-              this.loadPage(bookPage, 0);
+            this.lessonsDBService.getLessonById(value.lesson)
+            .then((lesson: any) => {
+              this.shortnoteDBService.getShortNoteById(lesson.shortnote)
+              .then((bookPage: any) => {
+                this.loadPage(bookPage, 0);
+              });
             });
           });
         }
@@ -234,7 +243,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
 
       let lines;
       this.lines = [];
-      this.userDB.get(this.store).then((result) => {
+      this.userDB.get(this.store).then((result:any) => {
         if (result.value) lines = JSON.parse(result.value);
         if (result.width && result.height)
           //this.scaleX = Math.min(this.canvas.width,result.width)/Math.max(this.canvas.width,result.width);

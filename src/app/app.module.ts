@@ -26,7 +26,8 @@ import { UserService }            from './services/user.service';
 import { SoundService }            from './services/sound.service';
 import { TextbookService } from './services/textbook.service';
 import { SharedservicesModule } from './services/sharedservices.module';
-import { CourseDBService } from './services/coursedb.service';
+import { ChaptersDBService, UnitsDBService, LessonsDBService, 
+         TextbookDBService, ShortnoteDBService } from './services/coursedb.service';
 
 import { RouterModule }         from '@angular/router';
 import { routes }               from './app.routes';
@@ -64,7 +65,11 @@ import { AddDialogComponent }   from './components/bookmarks/service/add-dialog/
       IconService,
       UserService,
       SoundService,
-      CourseDBService
+      ChaptersDBService, 
+      UnitsDBService, 
+      LessonsDBService, 
+      TextbookDBService, 
+      ShortnoteDBService
     ],
     declarations: [
       AppComponent,
