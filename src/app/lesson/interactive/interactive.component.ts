@@ -15,6 +15,7 @@ import { McqComponent }                 from './../activities/mcq/mcq.component'
 })
 export class InteractiveComponent implements ContentComponentInterface, OnDestroy {
   @Input() data: any;
+  questionnumber :number=0;
   // @Input() c_chapter;
   // @Input() c_unit;
   // @Input() c_lesson;
@@ -63,7 +64,7 @@ export class InteractiveComponent implements ContentComponentInterface, OnDestro
         if (quizes.length > 0){
 
         //pick a random one
-        let quiz:any= quizes[ Math.floor(quizes.length * Math.random()) ];
+        let quiz:any= quizes[this.questionnumber];
 
         if (this.data.data.type == "mcq"){
           this.currentModule = this.loadComponent(new ContentItem(McqComponent, quiz));
@@ -87,13 +88,29 @@ export class InteractiveComponent implements ContentComponentInterface, OnDestro
    viewCallBack(_data){
 
     if (_data == 'next'){
-      this.callBack.emit('next');
+      if(this.data.data.count>=this.questionnumber){
+          this.questionnumber++;
+           this.loadInteractive()
+      }else{
+        this.callBack.emit('next');
+      }
+      
     } else if (_data == 'end'){
       this.callBack.emit('next');
     } else if (_data.result == true) {
-      this.callBack.emit('next');
+         if(this.data.data.count>=this.questionnumber){
+          this.questionnumber++;
+           this.loadInteractive()
+      }else{
+        this.callBack.emit('next');
+      }
     } else if (_data.result == false) {
-      this.callBack.emit('next');
+         if(this.data.data.count>this.questionnumber){
+          this.questionnumber++;
+           this.loadInteractive()
+      }else{
+        this.callBack.emit('next');
+      }
     } else {
       this.loaded = (_data && _data.loaded);
     }
