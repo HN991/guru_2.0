@@ -1,6 +1,6 @@
 import { Component, OnInit, Input, Output, 
   EventEmitter, ChangeDetectionStrategy,
-  AfterViewInit, OnDestroy ,ViewChild } from '@angular/core';
+  AfterViewInit, OnDestroy ,ViewChild,ChangeDetectorRef } from '@angular/core';
 import { ContentComponentInterface, ContentDirective, ContentItem }    from '../../contents';
 import { DragulaService } from 'ng2-dragula/ng2-dragula';
 import { Subscription} from 'rxjs/Subscription';
@@ -40,7 +40,7 @@ export class DragAndDropComponent implements ContentComponentInterface, OnInit {
   elements:any;
   dropBoxes:any;
   fullscreen:Subscription;
-  constructor(private dragulaService: DragulaService, private pageService: PageService) { 
+  constructor(private dragulaService: DragulaService, private pageService: PageService,private changeDetectorRef: ChangeDetectorRef) { 
   
   }
 
@@ -182,11 +182,11 @@ export class DragAndDropComponent implements ContentComponentInterface, OnInit {
       if(this.emptyfeedback==0){
         if(this.finalfeedback==0){
           console.log(`feedback: `+this.feedback);
-          this.feedback ="Your answer is correct";
+          this.feedback ="";
           this.end()
         }else{
           console.log(`feedback: `+this.feedback);
-          this.feedback ="Your answer is in correct";
+          this.feedback ="";
           this.end_goback()
         }
       }else{
@@ -282,6 +282,7 @@ export class DragAndDropComponent implements ContentComponentInterface, OnInit {
      }else{
        this.scale=scaleHeight
      }
+     this.changeDetectorRef.markForCheck();
   }
 }
 

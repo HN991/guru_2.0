@@ -10,6 +10,7 @@ import { ContentComponentInterface, ContentDirective,
 import { html5Component }               from './html5/html5.component';
 import { ImageComponent }               from './image/image.component';
 import { VideoComponent }               from './video/video.component';
+import { InteractiveComponent }               from './interactive/interactive.component';
 
 import { McqComponent }                 from './activities/mcq/mcq.component';
 
@@ -150,6 +151,9 @@ export class ViewComponent implements AfterViewInit {
         break;
       case 'activity':
         this.currentModule = this.loadComponent(new ContentItem(html5Component, {path: this.path, url: this.path + slide.data.url, id: slide.data.id, call: slide.data.call}));
+        break;
+      case 'interactive':
+        this.currentModule = this.loadComponent(new ContentItem(InteractiveComponent, {data:slide.data,c_chapter:this.c_chapter, c_unit:this.c_unit, c_lesson:this.c_lesson, currentSlide:this.currentSlide}));
         break;
     }
   }
