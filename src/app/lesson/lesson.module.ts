@@ -27,6 +27,7 @@ import { ActivityEndComponent } from './dialogs/activity-end/activity-end.compon
 
 import { DialogsModule } from './dialogs/dialogs.module';
 import { InteractiveComponent } from './interactive/interactive.component';
+import { YesNoType2Component } from './activities/yes-no-type2/yes-no-type2.component';
 
 @NgModule({
   imports: [
@@ -52,7 +53,8 @@ import { InteractiveComponent } from './interactive/interactive.component';
     DragAndDropComponent,
     YesNoComponent,
     ActivityEndComponent,
-    InteractiveComponent
+    InteractiveComponent,
+    YesNoType2Component
   ],
   entryComponents: [
     VideoComponent,
@@ -63,6 +65,7 @@ import { InteractiveComponent } from './interactive/interactive.component';
     YesNoComponent,
     ActivityEndComponent,
     InteractiveComponent,
+    YesNoType2Component
     
   ],
   providers: [

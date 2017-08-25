@@ -27,6 +27,7 @@ import { ActivityEndComponent }         from './dialogs/activity-end/activity-en
 import { AdaptiveLearningService }      from '../services/adaptive-learning.service';
 import { DragAndDropComponent }         from './activities/drag-and-drop/drag-and-drop.component';
 import { YesNoComponent }               from './activities/yes-no/yes-no.component';
+import { YesNoType2Component } from './activities/yes-no-type2/yes-no-type2.component';
 @Component({
   selector: 'app-view',
   styleUrls: ['./view.component.scss'],
