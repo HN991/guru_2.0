@@ -54,7 +54,7 @@ export class InteractiveComponent implements ContentComponentInterface, OnDestro
   }
 
   loadInteractive(){
-   
+
       console.log('Found Interactive');
       this.questionBankService.find(this.data.c_chapter, this.data.c_unit, this.data.c_lesson, this.data.currentSlide+1).then((res: any) => {
         console.log(res);
@@ -65,22 +65,22 @@ export class InteractiveComponent implements ContentComponentInterface, OnDestro
         //pick a random one
         let quiz:any= quizes[ Math.floor(quizes.length * Math.random()) ];
 
-        if (this.data.data.intype == "mcq"){
-          this.currentModule = this.loadComponent(new ContentItem(McqComponent, quiz)); 
-        } else if (this.data.data.intype == "dnd"){
+        if (this.data.data.type == "mcq"){
+          this.currentModule = this.loadComponent(new ContentItem(McqComponent, quiz));
+        } else if (this.data.data.type == "dnd"){
           this.currentModule = this.loadComponent(new ContentItem(DragAndDropComponent, quiz.data));
-        }else if (this.data.data.intype == "yesno"){
-          this.currentModule = this.loadComponent(new ContentItem(YesNoComponent, quiz.data));
-        }else if (this.data.data.intype == "yesno2"){
+        }else if (this.data.data.type == "yesno"){
+          quiz.data.yes =this.data.data.yes;
+          quiz.data.no =this.data.data.no;
           this.currentModule = this.loadComponent(new ContentItem(YesNoType2Component, quiz.data));
         }
 
         } else {
-        
+
         }
       });
 
-  
+
 
   }
 
@@ -92,7 +92,7 @@ export class InteractiveComponent implements ContentComponentInterface, OnDestro
       this.callBack.emit('next');
     } else if (_data.result == true) {
       this.callBack.emit('next');
-    } else if (_data.result == false) {  
+    } else if (_data.result == false) {
       this.callBack.emit('next');
     } else {
       this.loaded = (_data && _data.loaded);
@@ -100,18 +100,18 @@ export class InteractiveComponent implements ContentComponentInterface, OnDestro
 
 
 
-     
+
       //   if (this.data.data.intype == "mcq"){
-          
+
       //   } else if (this.data.data.intype == "dnd"){
       //  //  this.callBack.emit({adaptive:_data.adaptive, result:_data.result});
       //   }else if (this.data.data.intype == "yesno"){
-        
+
       //   }
 
    }
 
 
 
-  
+
 }
