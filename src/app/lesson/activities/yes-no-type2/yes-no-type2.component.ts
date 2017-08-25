@@ -1,5 +1,5 @@
 import { Component, OnInit, Input, Output, EventEmitter,
-ChangeDetectionStrategy } from '@angular/core';
+ChangeDetectionStrategy, AfterViewInit, ViewChild, ChangeDetectorRef } from '@angular/core';
 import { ContentComponentInterface, ContentDirective, ContentItem }    from '../../contents';
 
 @Component({
@@ -11,15 +11,25 @@ export class YesNoType2Component  implements ContentComponentInterface, OnInit {
 
    @Input() data: any;
   @Output() callBack: EventEmitter<Object> = new EventEmitter();
+  @ViewChild("yesnocontent") yesnocontent:HTMLDivElement;
   answerd;
   correct = null;
+  scale:number =0.39
 
-  constructor() { }
+  constructor(private changeDetectorRef: ChangeDetectorRef) { }
 
-  ngOnInit() {}
+  ngOnInit() {
+    console.log("DSdsadsa");
+    console.log(this.data);
+    setTimeout(() => {
+      this.slideScale();
+    }, 400);
+  }
   ngAfterViewInit() {
+
     setTimeout(() => {
       this.callBack.emit({loaded: true});
+      this.slideScale();
     });
   }
 
@@ -37,6 +47,24 @@ export class YesNoType2Component  implements ContentComponentInterface, OnInit {
 
   end_goback(){
     this.callBack.emit({adaptive: true, result: false});
+  }
+
+  private slideScale(){
+    let div:any = this.yesnocontent;
+    let divHeight=div.nativeElement.clientHeight;
+    let imageHeight = this.data.mainImage.height;
+    let scaleHeight =divHeight/imageHeight;
+
+    let divWidth =div.nativeElement.clientWidth;
+    let imageWidth = this.data.mainImage.width;
+    let scaleWidth =divWidth/imageWidth;
+
+    if(scaleHeight >scaleWidth){
+      this.scale=scaleWidth
+    }else{
+      this.scale=scaleHeight
+    }
+    this.changeDetectorRef.markForCheck();
   }
 
 }
