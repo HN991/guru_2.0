@@ -1,16 +1,30 @@
-  
-
-  <div #contentDiv id="contentDiv">
-    <div id="dragDropMainDiv" class='wrapper' [style.width]="(data.mainImage.width*scale)+'px'" >
-        <img id="mainImage" class="question-img" [style.width]="(data.mainImage.width*scale)+'px'" [style.height]="(data.mainImage.height*scale)+'px'" [style.top]="data.elementDropArea.top*scale+'px'" [style.left]="data.elementDropArea.left*scale+'px'" src="assets/question/drag-and-drop/{{data.questionid}}/main.png">      
-      <div id="elementArea"  class='container answers' [dragula]='"bag-1"' [style.top]="(data.elementArea.top*scale)+'px'" [style.left]="data.elementArea.left*scale+'px'" [style.height]="elementBoxSize.height*scale+'px'" [style.width]="elementBoxSize.width*scale+'px'" [style.padding]="elementBoxSize.padding*scale+'px'">
-        <div *ngFor="let element of elements" class="element" id={{element.id}} [style.width]="element.width*scale+'px'" [style.height]="element.height*scale+'px'"><img src="assets/question/drag-and-drop/{{data.questionid}}/elements/{{element.id}}.png" [style.height]="element.height*scale+'px'" [style.width]="element.width*scale+'px'" ></div>
-      </div>
-      <div id="elementDropArea" style="position: absolute;" >
-        <div *ngFor="let dropBox of dropBoxes" id={{dropBox.id}} class='container question-answers-box' [style.left]="dropBox.left*scale+'px'" [style.top]="dropBox.top*scale+'px'" [style.width]="dropBox.width*scale+'px'" [style.height]="dropBox.height*scale+'px'"  [style.padding]="dropBox.padding*scale+'px'" [dragula]='"bag-1"'></div>
-      </div>
-        <img id="resetImage" (click)="reset_btn()" class="reset-img" [style.width]="(data.resetImage.width*scale)+'px'" [style.height]="(data.resetImage.height*scale)+'px'" [style.top]="data.resetImage.top*scale+'px'" [style.left]="data.resetImage.left*scale+'px'" src="assets/question/drag-and-drop/{{data.questionid}}/reset.png">      
-        <img id="doneImage" (click)="done_btn()" class="done-img" [style.width]="(data.doneImage.width*scale)+'px'" [style.height]="(data.doneImage.height*scale)+'px'" [style.top]="data.doneImage.top*scale+'px'" [style.left]="data.doneImage.left*scale+'px'" src="assets/question/drag-and-drop/{{data.questionid}}/done.png">      
-      <div class="feedback">{{feedback}}</div>
+<div #contentDiv id="contentDiv">
+ <div id="dragDropMainDiv" class='wrapper' [style.width]="(data.mainImage.width*scale)+'px'">
+    <img id="mainImage" class="question-img" [style.width]="(data.mainImage.width*scale)+'px'"
+         [style.height]="(data.mainImage.height*scale)+'px'" [style.top]="data.elementDropArea.top*scale+'px'"
+         [style.left]="data.elementDropArea.left*scale+'px'"
+         src="assets/question/drag-and-drop/{{data.questionid}}/main.png">
+    <div id="elementArea" class='container answers' [dragula]='"bag-1"' [style.top]="(data.elementArea.top*scale)+'px'"
+         [style.left]="data.elementArea.left*scale+'px'" [style.height]="elementBoxSize.height*scale+'px'"
+         [style.width]="elementBoxSize.width*scale+'px'" [style.padding]="elementBoxSize.padding*scale+'px'">
+      <div *ngFor="let element of elements" class="element" id={{element.id}} [style.width]="element.width*scale+'px'"
+           [style.height]="element.height*scale+'px'"><img
+        src="assets/question/drag-and-drop/{{data.questionid}}/elements/{{element.id}}.png"
+        [style.height]="element.height*scale+'px'" [style.width]="element.width*scale+'px'"></div>
     </div>
+    <div id="elementDropArea" style="position: absolute;">
+      <div *ngFor="let dropBox of dropBoxes" id={{dropBox.id}} class='container question-answers-box'
+           [style.left]="dropBox.left*scale+'px'" [style.top]="dropBox.top*scale+'px'"
+           [style.width]="dropBox.width*scale+'px'" [style.height]="dropBox.height*scale+'px'"
+           [style.padding]="dropBox.padding*scale+'px'" [dragula]='"bag-1"'></div>
+    </div>
+    <img id="resetImage" (click)="reset_btn()" class="reset-img" [style.width]="(data.resetImage.width*scale)+'px'"
+         [style.height]="(data.resetImage.height*scale)+'px'" [style.top]="data.resetImage.top*scale+'px'"
+         [style.left]="data.resetImage.left*scale+'px'"
+         src="assets/question/drag-and-drop/{{data.questionid}}/reset.png">
+    <img id="doneImage" (click)="done_btn()" class="done-img" [style.width]="(data.doneImage.width*scale)+'px'"
+         [style.height]="(data.doneImage.height*scale)+'px'" [style.top]="data.doneImage.top*scale+'px'"
+         [style.left]="data.doneImage.left*scale+'px'" src="assets/question/drag-and-drop/{{data.questionid}}/done.png">
+    <div class="feedback">{{feedback}}</div>
   </div>
+</div>

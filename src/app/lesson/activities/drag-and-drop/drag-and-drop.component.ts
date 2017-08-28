@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, Output, 
+import { Component, OnInit, Input, Output,
   EventEmitter, ChangeDetectionStrategy,
   AfterViewInit, OnDestroy ,ViewChild,ChangeDetectorRef } from '@angular/core';
 import { ContentComponentInterface, ContentDirective, ContentItem }    from '../../contents';
@@ -14,11 +14,11 @@ import { PageService } from './../../../services/page.service';
 export class DragAndDropComponent implements ContentComponentInterface, OnInit {
   @Input() data: any;
   @Output() callBack:EventEmitter<Object> = new EventEmitter();
-  @ViewChild("contentDiv") contentDiv:HTMLDivElement; 
+  @ViewChild("contentDiv") contentDiv:HTMLDivElement;
   userFeedback : any[] = [];
 
   feedback :string="";
- 
+
   private userFeedbackCount:number=0;
   private finalfeedback :number =0;
   private emptyfeedback:number=0;
@@ -40,13 +40,13 @@ export class DragAndDropComponent implements ContentComponentInterface, OnInit {
   elements:any;
   dropBoxes:any;
   fullscreen:Subscription;
-  constructor(private dragulaService: DragulaService, private pageService: PageService,private changeDetectorRef: ChangeDetectorRef) { 
-  
+  constructor(private dragulaService: DragulaService, private pageService: PageService,private changeDetectorRef: ChangeDetectorRef) {
+
   }
 
   ngOnInit() {
     this.subscriptions.push(this.pageService.fullscreen.subscribe((val: boolean) => {
-      setTimeout(()=> {        
+      setTimeout(()=> {
           this.slideScale();
       },400);
     }));
@@ -73,7 +73,7 @@ export class DragAndDropComponent implements ContentComponentInterface, OnInit {
       this.feedback ="";
       this.finalfeedback  =0;
       console.log("ngAfterViewInit => " + this.userFeedbackCount);
-      
+
       for(var i=0;i<this.data.dropBoxCount;i++){
           this.userFeedback[i]="";
           console.log(this.userFeedback);
@@ -82,10 +82,10 @@ export class DragAndDropComponent implements ContentComponentInterface, OnInit {
   }
 
   private onDrop(args) {
-    let [e, el] = args; 
+    let [e, el] = args;
     if(el.id !=='elementArea'){
       if(this.dragAndDropQtype=="one-to-one"){
-        
+
         if(el.children.length==1){
 
         }else{
@@ -115,7 +115,7 @@ export class DragAndDropComponent implements ContentComponentInterface, OnInit {
         e.style.top=topallign+"px";
 
       }
-     
+
     }else{
         if(this.dragAndDropQtype=="many-to-many"){
           for(var x=0 ;x<el.children.length;x++){
@@ -144,39 +144,39 @@ export class DragAndDropComponent implements ContentComponentInterface, OnInit {
     let b =document.getElementById("elementArea");
     for(var k=0;k<a.length;k++){
       let getuserFeedback = a[k].children;
-      
+
       if(getuserFeedback.length>0){
         let getuserFeedbackArray: any[] = [];
-        let correctAnswers : any[] = []; 
+        let correctAnswers : any[] = [];
        // let arrayDiff =boolean;
         for(var x=0;x<getuserFeedback.length;x++){
           getuserFeedbackArray.push(Number(getuserFeedback[x].id));
         }
-        correctAnswers = this.data.dropBoxes[a[k].id].elementsid; 
+        correctAnswers = this.data.dropBoxes[a[k].id].elementsid;
         console.log(correctAnswers);
         console.log(getuserFeedbackArray);
 
         let arrayDiff  = correctAnswers.filter(item => getuserFeedbackArray.indexOf(item) < 0);
-        
+
         if(arrayDiff.length>0){
           this.userFeedback[a[k].id] = false;
         }else{
           this.userFeedback[a[k].id] = true;
         }
-       
+
       }
     }
-    
+
      console.log(this.userFeedback);
      console.log("checkRespone => " + this.userFeedbackCount);
       this.finalfeedback =0;
       this.emptyfeedback =0;
       this.userFeedback.forEach(element => {
         if(element===false){
-            this.finalfeedback++; 
+            this.finalfeedback++;
         }
         if(element===""){
-          this.emptyfeedback++; 
+          this.emptyfeedback++;
         }
       });
       if(this.emptyfeedback==0){
@@ -217,7 +217,7 @@ export class DragAndDropComponent implements ContentComponentInterface, OnInit {
 
   }
    end(){
-    this.callBack.emit({adaptive:true, result:true});    
+    this.callBack.emit({adaptive:true, result:true});
   }
 
   end_goback(){
@@ -225,7 +225,7 @@ export class DragAndDropComponent implements ContentComponentInterface, OnInit {
   }
 
   createQuestion(getData){
-    this.elementBoxSizeCal(getData.elements); 
+    this.elementBoxSizeCal(getData.elements);
     getData.dropBoxes.forEach(element => {
       element.top=element.top+this.data.elementDropArea.top -this.border;
       element.left =element.left+this.data.elementDropArea.left -this.border;
@@ -234,7 +234,7 @@ export class DragAndDropComponent implements ContentComponentInterface, OnInit {
     this.elements =getData.elements;
     return getData;
   }
-  
+
   elementBoxSizeCal(elements){
     let getSlide:HTMLDivElement =<HTMLDivElement>document.getElementsByClassName("slide-view")[0];
     this.elementBoxSize.width=this.data.elementArea.width;
