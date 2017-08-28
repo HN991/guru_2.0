@@ -1,12 +1,32 @@
-<div  #contentDiv id="contentDiv">
+<div #contentDiv id="contentDiv">
   <div id="yesnocontent" class='wrapper' [style.width]="(mainImage.width*scale)+'px'">
-    <img id="mainImage" class="question-img" [style.width]="(mainImage.width*scale)+'px'"
-         [style.height]="(mainImage.height*scale)+'px'"  src="assets/question/yes-no2/q1.jpg">
-    <div>
-      <p>{{data.title}}</p>
-      <button>{{data.yes}}</button>
-      <button>{{data.no}}</button>
+
+    <div id="mainImage" class="question-img"
+         [style.background-image]="'url(assets/question/yes-no2/'+data.questionid+'/main.png)'"
+         [style.width]="(mainImage.width*scale)+'px'" [style.height]="(mainImage.height*scale)+'px'">
+      <!--<p>{{data.title}}</p>-->
+      <!--<button>{{data.yes}}</button>-->
+      <!--<button>{{data.no}}</button>-->
+      <div class="quiz-div" [style.top]="(qpos.top*scale)+'px'" [style.left]="(qpos.left*scale)+'px'"
+           [style.width]="(qpos.width*scale)+'px'" [style.height]="(qpos.height*scale)+'px'">
+        <p class="question">{{data.title}}</p>
+      </div>
+
+      <div>
+
+        <div id="resetImage" (click)="check(1)" [style.background-image]="'url(assets/question/yes-no2/rest.png)'"
+             class="button-queiz" [style.width]="(resetImage.width*scale)+'px'"
+             [style.height]="(resetImage.height*scale)+'px'" [style.top]="resetImage.top*scale+'px'"
+        ><p>{{data.yes}}</p></div>
+
+        <div id="doneImage" (click)="check(0)" [style.background-image]="'url(assets/question/yes-no2/done.png)'" class="button-queiz"
+             [style.width]="(doneImage.width*scale)+'px'"
+             [style.height]="(doneImage.height*scale)+'px'" [style.top]="doneImage.top*scale+'px'"
+        > <p>{{data.no}}</p></div>
+
+      </div>
     </div>
+
   </div>
 </div>
 
