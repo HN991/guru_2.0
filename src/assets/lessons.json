@@ -71,6 +71,35 @@
 							}
 						]
 					}
+				},
+				{
+					"id": "5",
+					"name": "test ජීවී පටක හැදින්වීම",
+					"type": "interactive",
+					"data": {
+						"type": "dnd",
+						"count": 3
+					}
+				},
+				{
+					"id": "6",
+					"name": "mcq ජීවී පටක හැදින්වීම",
+					"type": "interactive",
+					"data": {
+						"type": "mcq",
+						"count": 5
+					}
+				},
+				{
+					"id": "7",
+					"name": "Yes No ජීවී පටක හැදින්වීම",
+					"type": "interactive",
+					"data": {
+						"type": "yesno",
+						"count": 5,
+						"yes": "Yes",
+						"no": "No"
+					}
 				}
 			],
 			"unit": 1
@@ -561,7 +590,7 @@
 					"data": {
 						"id": "Slide_40_2",
 						"url": "html5/Slide_40_2/Slide_40_2.js",
-						"call": "Slide_40_1"
+						"call": "Slide_40_2"
 					}
 				},
 				{
@@ -972,7 +1001,7 @@
 					"data": {
 						"url": [
 							{
-								"src": "videos/slide_02.mp4",
+								"src": "videos/slide_01.mp4",
 								"type": "video/mp4"
 							}
 						]
@@ -986,6 +1015,19 @@
 						"url": [
 							{
 								"src": "videos/slide_02.mp4",
+								"type": "video/mp4"
+							}
+						]
+					}
+				},
+				{
+					"id": "3",
+					"name": "ප‍්‍රභාසංශ්ලේෂණයේ ඵල - හැඳින්වීම",
+					"type": "video",
+					"data": {
+						"url": [
+							{
+								"src": "videos/slide_03.mp4",
 								"type": "video/mp4"
 							}
 						]
@@ -1010,7 +1052,7 @@
 					"data": {
 						"url": [
 							{
-								"src": "videos/slide_02.mp4",
+								"src": "videos/slide_04.mp4",
 								"type": "video/mp4"
 							}
 						]
@@ -1023,7 +1065,7 @@
 					"data": {
 						"url": [
 							{
-								"src": "videos/slide_02.mp4",
+								"src": "videos/slide_05.mp4",
 								"type": "video/mp4"
 							}
 						]
@@ -1036,7 +1078,7 @@
 					"data": {
 						"url": [
 							{
-								"src": "videos/slide_02.mp4",
+								"src": "videos/slide_06.mp4",
 								"type": "video/mp4"
 							}
 						]
@@ -1061,7 +1103,7 @@
 					"data": {
 						"url": [
 							{
-								"src": "videos/slide_02.mp4",
+								"src": "videos/slide_01.mp4",
 								"type": "video/mp4"
 							}
 						]
@@ -1086,7 +1128,7 @@
 					"data": {
 						"url": [
 							{
-								"src": "videos/slide_02.mp4",
+								"src": "videos/slide_08.mp4",
 								"type": "video/mp4"
 							}
 						]
@@ -1099,7 +1141,7 @@
 					"data": {
 						"url": [
 							{
-								"src": "videos/slide_02.mp4",
+								"src": "videos/slide_09.mp4",
 								"type": "video/mp4"
 							}
 						]
@@ -1112,7 +1154,7 @@
 					"data": {
 						"url": [
 							{
-								"src": "videos/slide_02.mp4",
+								"src": "videos/slide_10.mp4",
 								"type": "video/mp4"
 							}
 						]
@@ -1137,7 +1179,7 @@
 					"data": {
 						"url": [
 							{
-								"src": "videos/slide_02.mp4",
+								"src": "videos/slide_11.mp4",
 								"type": "video/mp4"
 							}
 						]
@@ -1150,7 +1192,7 @@
 					"data": {
 						"url": [
 							{
-								"src": "videos/slide_02.mp4",
+								"src": "videos/slide_12.mp4",
 								"type": "video/mp4"
 							}
 						]
@@ -1175,7 +1217,7 @@
 					"data": {
 						"url": [
 							{
-								"src": "videos/slide_02.mp4",
+								"src": "videos/slide_13.mp4",
 								"type": "video/mp4"
 							}
 						]
@@ -1187,7 +1229,7 @@
 		{
 			"id": 22,
 			"color": "#62ff00",
-			"name": "ප‍්‍රභාසංශ්ලේෂණය සඳහා බලපාන සාධක - අභ්‍යාසය  ",
+			"name": "ප‍්‍රභාසංශ්ලේෂණය සඳහා බලපාන සාධක - අභ්‍යාසය",
 			"exam": [],
 			"shortnote": 1,
 			"textbook": 5,
@@ -1196,14 +1238,11 @@
 				{
 					"id": "1",
 					"name": "ප‍්‍රභාසංශ්ලේෂණය සඳහා බලපාන සාධක - අභ්‍යාසය",
-					"type": "video",
+					"type": "activity",
 					"data": {
-						"url": [
-							{
-								"src": "videos/slide_02.mp4",
-								"type": "video/mp4"
-							}
-						]
+						"id": "slide_14",
+						"url": "html5/slide_14/slide_14.js",
+						"call": "slide_14"
 					}
 				}
 			],
@@ -1225,7 +1264,7 @@
 					"data": {
 						"url": [
 							{
-								"src": "videos/slide_02.mp4",
+								"src": "videos/slide_15.mp4",
 								"type": "video/mp4"
 							}
 						]
@@ -1250,7 +1289,7 @@
 					"data": {
 						"url": [
 							{
-								"src": "videos/slide_02.mp4",
+								"src": "videos/slide_16.mp4",
 								"type": "video/mp4"
 							}
 						]
@@ -1263,7 +1302,7 @@
 					"data": {
 						"url": [
 							{
-								"src": "videos/slide_02.mp4",
+								"src": "videos/slide_17.mp4",
 								"type": "video/mp4"
 							}
 						]
@@ -1276,7 +1315,7 @@
 					"data": {
 						"url": [
 							{
-								"src": "videos/slide_02.mp4",
+								"src": "videos/slide_18.mp4",
 								"type": "video/mp4"
 							}
 						]
@@ -1301,7 +1340,7 @@
 					"data": {
 						"url": [
 							{
-								"src": "videos/slide_02.mp4",
+								"src": "videos/slide_19.mp4",
 								"type": "video/mp4"
 							}
 						]
@@ -1314,7 +1353,7 @@
 					"data": {
 						"url": [
 							{
-								"src": "videos/slide_02.mp4",
+								"src": "videos/slide_20.mp4",
 								"type": "video/mp4"
 							}
 						]
@@ -1327,7 +1366,7 @@
 					"data": {
 						"url": [
 							{
-								"src": "videos/slide_02.mp4",
+								"src": "videos/slide_21.mp4",
 								"type": "video/mp4"
 							}
 						]
@@ -1352,7 +1391,7 @@
 					"data": {
 						"url": [
 							{
-								"src": "videos/slide_02.mp4",
+								"src": "videos/slide_22.mp4",
 								"type": "video/mp4"
 							}
 						]
@@ -1365,7 +1404,7 @@
 					"data": {
 						"url": [
 							{
-								"src": "videos/slide_02.mp4",
+								"src": "videos/slide_23.mp4",
 								"type": "video/mp4"
 							}
 						]
@@ -1390,7 +1429,7 @@
 					"data": {
 						"url": [
 							{
-								"src": "videos/slide_02.mp4",
+								"src": "videos/slide_24.mp4",
 								"type": "video/mp4"
 							}
 						]
@@ -1415,7 +1454,7 @@
 					"data": {
 						"url": [
 							{
-								"src": "videos/slide_02.mp4",
+								"src": "videos/slide_01.mp4",
 								"type": "video/mp4"
 							}
 						]
@@ -1429,6 +1468,19 @@
 						"url": [
 							{
 								"src": "videos/slide_02.mp4",
+								"type": "video/mp4"
+							}
+						]
+					}
+				},
+				{
+					"id": "3",
+					"name": "ප‍්‍රභාසංශ්ලේෂණයේ කාර්යභාරය - හැඳින්වීම",
+					"type": "video",
+					"data": {
+						"url": [
+							{
+								"src": "videos/slide_03.mp4",
 								"type": "video/mp4"
 							}
 						]
@@ -1453,7 +1505,7 @@
 					"data": {
 						"url": [
 							{
-								"src": "videos/slide_02.mp4",
+								"src": "videos/slide_04.mp4",
 								"type": "video/mp4"
 							}
 						]
@@ -1466,7 +1518,7 @@
 					"data": {
 						"url": [
 							{
-								"src": "videos/slide_02.mp4",
+								"src": "videos/slide_05.mp4",
 								"type": "video/mp4"
 							}
 						]
@@ -1479,7 +1531,7 @@
 					"data": {
 						"url": [
 							{
-								"src": "videos/slide_02.mp4",
+								"src": "videos/slide_06.mp4",
 								"type": "video/mp4"
 							}
 						]
@@ -1492,7 +1544,7 @@
 					"data": {
 						"url": [
 							{
-								"src": "videos/slide_02.mp4",
+								"src": "videos/slide_07.mp4",
 								"type": "video/mp4"
 							}
 						]
@@ -1505,7 +1557,7 @@
 					"data": {
 						"url": [
 							{
-								"src": "videos/slide_02.mp4",
+								"src": "videos/slide_08.mp4",
 								"type": "video/mp4"
 							}
 						]
@@ -1518,7 +1570,7 @@
 					"data": {
 						"url": [
 							{
-								"src": "videos/slide_02.mp4",
+								"src": "videos/slide_09.mp4",
 								"type": "video/mp4"
 							}
 						]
@@ -1530,7 +1582,7 @@
 		{
 			"id": 30,
 			"color": "#62ff00",
-			"name": "අභ්‍යාසය  ",
+			"name": "ප‍්‍රභාසංශ්ලේෂණයේ කාර්යභාරය - අභ්‍යාසය",
 			"exam": [],
 			"shortnote": 1,
 			"textbook": 5,
@@ -1538,15 +1590,12 @@
 			"content": [
 				{
 					"id": "1",
-					"name": "ප‍්‍රභාසංශ්ලේෂණයේ කාර්යභාරය ",
-					"type": "video",
+					"name": "ප‍්‍රභාසංශ්ලේෂණයේ කාර්යභාරය",
+					"type": "activity",
 					"data": {
-						"url": [
-							{
-								"src": "videos/slide_02.mp4",
-								"type": "video/mp4"
-							}
-						]
+						"id": "slide_10",
+						"url": "html5/slide_10/slide_10.js",
+						"call": "slide_10"
 					}
 				}
 			],
@@ -1568,7 +1617,7 @@
 					"data": {
 						"url": [
 							{
-								"src": "videos/slide_02.mp4",
+								"src": "videos/slide_11.mp4",
 								"type": "video/mp4"
 							}
 						]
@@ -1626,7 +1675,7 @@
 					}
 				}
 			],
-			"unit": 6
+			"unit": 26
 		},
 		{
 			"id": 33,
@@ -1651,7 +1700,7 @@
 					}
 				}
 			],
-			"unit": 6
+			"unit": 26
 		},
 		{
 			"id": 34,
@@ -1676,7 +1725,7 @@
 					}
 				}
 			],
-			"unit": 6
+			"unit": 26
 		},
 		{
 			"id": 35,
@@ -1714,7 +1763,7 @@
 					}
 				}
 			],
-			"unit": 6
+			"unit": 26
 		},
 		{
 			"id": 36,
@@ -1739,7 +1788,7 @@
 					}
 				}
 			],
-			"unit": 6
+			"unit": 26
 		},
 		{
 			"id": 37,
@@ -1777,7 +1826,7 @@
 					}
 				}
 			],
-			"unit": 6
+			"unit": 26
 		},
 		{
 			"id": 38,
@@ -1802,7 +1851,7 @@
 					}
 				}
 			],
-			"unit": 6
+			"unit": 26
 		},
 		{
 			"id": 39,
@@ -1824,7 +1873,7 @@
 					}
 				}
 			],
-			"unit": 6
+			"unit": 26
 		},
 		{
 			"id": 40,
@@ -1846,7 +1895,7 @@
 					}
 				}
 			],
-			"unit": 6
+			"unit": 26
 		},
 		{
 			"id": 41,
@@ -1910,7 +1959,7 @@
 					}
 				}
 			],
-			"unit": 7
+			"unit": 27
 		},
 		{
 			"id": 42,
@@ -1948,7 +1997,7 @@
 					}
 				}
 			],
-			"unit": 7
+			"unit": 27
 		},
 		{
 			"id": 43,
@@ -1986,7 +2035,7 @@
 					}
 				}
 			],
-			"unit": 7
+			"unit": 27
 		},
 		{
 			"id": 44,
@@ -2011,7 +2060,7 @@
 					}
 				}
 			],
-			"unit": 7
+			"unit": 27
 		},
 		{
 			"id": 45,
@@ -2033,7 +2082,7 @@
 					}
 				}
 			],
-			"unit": 7
+			"unit": 27
 		},
 		{
 			"id": 46,
@@ -2055,7 +2104,7 @@
 					}
 				}
 			],
-			"unit": 7
+			"unit": 27
 		},
 		{
 			"id": 47,
@@ -2106,7 +2155,7 @@
 					}
 				}
 			],
-			"unit": 8
+			"unit": 28
 		},
 		{
 			"id": 48,
@@ -2131,7 +2180,7 @@
 					}
 				}
 			],
-			"unit": 8
+			"unit": 28
 		},
 		{
 			"id": 49,
@@ -2156,7 +2205,7 @@
 					}
 				}
 			],
-			"unit": 8
+			"unit": 28
 		},
 		{
 			"id": 50,
@@ -2220,7 +2269,7 @@
 					}
 				}
 			],
-			"unit": 8
+			"unit": 28
 		},
 		{
 			"id": 51,
@@ -2245,7 +2294,7 @@
 					}
 				}
 			],
-			"unit": 8
+			"unit": 28
 		},
 		{
 			"id": 52,
@@ -2270,7 +2319,7 @@
 					}
 				}
 			],
-			"unit": 8
+			"unit": 28
 		},
 		{
 			"id": 53,
@@ -2321,7 +2370,7 @@
 					}
 				}
 			],
-			"unit": 8
+			"unit": 28
 		},
 		{
 			"id": 54,
@@ -2353,7 +2402,7 @@
 					}
 				}
 			],
-			"unit": 8
+			"unit": 28
 		},
 		{
 			"id": 55,
@@ -2366,26 +2415,45 @@
 			"content": [
 				{
 					"id": "1",
-					"name": "අභ්‍යාසය 1",
-					"type": "activity",
+					"name": "කාච - හැඳින්වීම ",
+					"type": "video",
 					"data": {
-						"id": "slide_11",
-						"url": "html5/slide_11/slide_11.js",
-						"call": "slide_11"
+						"url": [
+							{
+								"src": "videos/slide_01.mp4",
+								"type": "video/mp4"
+							}
+						]
 					}
 				},
 				{
 					"id": "2",
-					"name": "අභ්‍යාසය 2",
-					"type": "activity",
+					"name": "කාච - හැඳින්වීම ",
+					"type": "video",
 					"data": {
-						"id": "slide_12",
-						"url": "html5/slide_12/slide_12.js",
-						"call": "slide_12"
+						"url": [
+							{
+								"src": "videos/slide_02.mp4",
+								"type": "video/mp4"
+							}
+						]
+					}
+				},
+				{
+					"id": "3",
+					"name": "කාච - හැඳින්වීම ",
+					"type": "video",
+					"data": {
+						"url": [
+							{
+								"src": "videos/slide_03.mp4",
+								"type": "video/mp4"
+							}
+						]
 					}
 				}
 			],
-			"unit": 9
+			"unit": 29
 		},
 		{
 			"id": 56,
@@ -2410,7 +2478,7 @@
 					}
 				}
 			],
-			"unit": 9
+			"unit": 29
 		},
 		{
 			"id": 57,
@@ -2461,7 +2529,7 @@
 					}
 				}
 			],
-			"unit": 9
+			"unit": 29
 		},
 		{
 			"id": 58,
@@ -2499,7 +2567,7 @@
 					}
 				}
 			],
-			"unit": 9
+			"unit": 29
 		},
 		{
 			"id": 59,
@@ -2524,7 +2592,7 @@
 					}
 				}
 			],
-			"unit": 9
+			"unit": 29
 		},
 		{
 			"id": 60,
@@ -2542,9 +2610,9 @@
 					"data": {
 						"url": [
 							{
-								"id": "slide_16",
-								"url": "html5/slide_16/slide_16.js",
-								"call": "slide_16"
+								"id": "slide_11",
+								"url": "html5/slide_11/slide_11.js",
+								"call": "slide_11"
 							}
 						]
 					}
@@ -2556,15 +2624,15 @@
 					"data": {
 						"url": [
 							{
-								"id": "slide_17",
-								"url": "html5/slide_17/slide_17.js",
-								"call": "slide_17"
+								"id": "slide_12",
+								"url": "html5/slide_12/slide_12.js",
+								"call": "slide_12"
 							}
 						]
 					}
 				}
 			],
-			"unit": 9
+			"unit": 29
 		},
 		{
 			"id": 61,
@@ -2628,7 +2696,7 @@
 					}
 				}
 			],
-			"unit": 10
+			"unit": 30
 		},
 		{
 			"id": 62,
@@ -2658,7 +2726,7 @@
 					"type": "activity",
 					"data": {
 						"id": "slide_04",
-						"url": "html5/slide_04/slide_04.js",
+						"url": "html5/slide_04/slide_06.js",
 						"call": "slide_04"
 					}
 				},
@@ -2985,7 +3053,7 @@
 					}
 				}
 			],
-			"unit": 10
+			"unit": 30
 		},
 		{
 			"id": 63,
@@ -3020,7 +3088,7 @@
 					}
 				}
 			],
-			"unit": 10
+			"unit": 30
 		},
 		{
 			"id": 64,
@@ -3201,7 +3269,7 @@
 					}
 				}
 			],
-			"unit": 10
+			"unit": 30
 		},
 		{
 			"id": 65,
@@ -3223,7 +3291,7 @@
 					}
 				}
 			],
-			"unit": 10
+			"unit": 30
 		},
 		{
 			"id": 66,
@@ -3274,7 +3342,7 @@
 					}
 				}
 			],
-			"unit": 10
+			"unit": 30
 		},
 		{
 			"id": 67,
@@ -3338,7 +3406,7 @@
 					}
 				}
 			],
-			"unit": 11
+			"unit": 31
 		},
 		{
 			"id": 68,
@@ -3367,12 +3435,9 @@
 					"name": "බාහිර ශ්වසනය",
 					"type": "activity",
 					"data": {
-						"url": [
-							{
-								"src": "videos/slide_06.mp4",
-								"type": "video/mp4"
-							}
-						]
+						"id": "slide_04",
+						"url": "html5/slide_04/slide_06.js",
+						"call": "slide_04"
 					}
 				},
 				{
@@ -3672,7 +3737,7 @@
 					}
 				}
 			],
-			"unit": 11
+			"unit": 31
 		},
 		{
 			"id": 69,
@@ -3808,7 +3873,7 @@
 					}
 				}
 			],
-			"unit": 11
+			"unit": 31
 		},
 		{
 			"id": 70,
@@ -3859,7 +3924,7 @@
 					}
 				}
 			],
-			"unit": 11
+			"unit": 31
 		},
 		{
 			"id": 71,
@@ -3923,7 +3988,7 @@
 					}
 				}
 			],
-			"unit": 12
+			"unit": 32
 		},
 		{
 			"id": 72,
@@ -3961,7 +4026,7 @@
 					}
 				}
 			],
-			"unit": 12
+			"unit": 32
 		},
 		{
 			"id": 73,
@@ -3975,7 +4040,7 @@
 					}
 				]
 			},
-			"unit": 12
+			"unit": 32
 		},
 		{
 			"id": 74,
@@ -4088,7 +4153,7 @@
 					}
 				}
 			],
-			"unit": 12
+			"unit": 32
 		},
 		{
 			"id": 75,
@@ -4152,7 +4217,7 @@
 					}
 				}
 			],
-			"unit": 12
+			"unit": 32
 		},
 		{
 			"id": 76,
@@ -4174,7 +4239,7 @@
 					}
 				}
 			],
-			"unit": 12
+			"unit": 32
 		},
 		{
 			"id": 77,
@@ -4225,7 +4290,7 @@
 					}
 				}
 			],
-			"unit": 12
+			"unit": 32
 		},
 		{
 			"id": 78,
@@ -4263,7 +4328,7 @@
 					}
 				}
 			],
-			"unit": 13
+			"unit": 33
 		},
 		{
 			"id": 79,
@@ -4490,7 +4555,7 @@
 					}
 				}
 			],
-			"unit": 13
+			"unit": 33
 		},
 		{
 			"id": 80,
@@ -4501,17 +4566,18 @@
 					"id": "1",
 					"name": "ප්‍රශ්ණ පත්‍රය ",
 					"data": {
-						"url": "quiz/mcq_11.xml"
+						"url": "quiz/question_bank.xml"
 					}
 				}
 			],
-			"shortnote": 2,
+			"shortnote": 1,
 			"textbook": 13,
 			"activity": [],
 			"content": [
 				{
 					"id": "1",
 					"name": "භස්ම - හැඳින්වීම",
+					"adaptive": true,
 					"type": "video",
 					"data": {
 						"url": [
@@ -4525,6 +4591,7 @@
 				{
 					"id": "2",
 					"name": "භස්ම - හැඳින්වීම",
+					"adaptive": true,
 					"type": "video",
 					"data": {
 						"url": [
@@ -4563,13 +4630,21 @@
 					}
 				}
 			],
-			"unit": 14
+			"unit": 34
 		},
 		{
 			"id": 81,
 			"color": "#62ff00",
 			"name": "භස්ම",
-			"exam": [],
+			"exam": [
+				{
+					"id": "1",
+					"name": "ප්‍රශ්ණ පත්‍රය ",
+					"data": {
+						"url": "quiz/mcq_11.xml"
+					}
+				}
+			],
 			"shortnote": 2,
 			"textbook": 14,
 			"activity": [],
@@ -4577,7 +4652,6 @@
 				{
 					"id": "1",
 					"name": "ප‍්‍රබල භස්ම",
-					"adaptive": true,
 					"type": "video",
 					"data": {
 						"url": [
@@ -4591,21 +4665,16 @@
 				{
 					"id": "2",
 					"name": "දුබල භස්ම",
-					"adaptive": true,
-					"type": "video",
+					"type": "activity",
 					"data": {
-						"url": [
-							{
-								"src": "videos/slide_06.mp4",
-								"type": "video/mp4"
-							}
-						]
+						"id": "slide_04",
+						"url": "html5/slide_04/slide_04.js",
+						"call": "slide_04"
 					}
 				},
 				{
 					"id": "3",
 					"name": "භස්මවල ගුණ",
-					"adaptive": true,
 					"type": "video",
 					"data": {
 						"url": [
@@ -4619,7 +4688,6 @@
 				{
 					"id": "4",
 					"name": "භස්මවල ගුණ",
-					"adaptive": true,
 					"type": "video",
 					"data": {
 						"url": [
@@ -4644,14 +4712,14 @@
 					}
 				}
 			],
-			"unit": 14
+			"unit": 34
 		},
 		{
 			"id": 82,
 			"color": "#62ff00",
 			"name": "අම්ල භස්ම දර්ශක",
 			"exam": [],
-			"shortnote": 2,
+			"shortnote": 1,
 			"textbook": 11,
 			"activity": [],
 			"content": [
@@ -4684,7 +4752,6 @@
 				{
 					"id": "3",
 					"name": "දර්ශක භාවිතයෙන් අම්ල භස්ම හඳුනාගැනීම",
-					"adaptive": true,
 					"type": "video",
 					"data": {
 						"url": [
@@ -4709,21 +4776,20 @@
 					}
 				}
 			],
-			"unit": 14
+			"unit": 34
 		},
 		{
 			"id": 83,
 			"color": "#62ff00",
-			"name": "pH පරිමාණය සහ pH කඩදාසි",
+			"name": "pH පරිමාණය",
 			"exam": [],
-			"shortnote": 2,
+			"shortnote": 1,
 			"textbook": 12,
 			"activity": [],
 			"content": [
 				{
 					"id": "1",
 					"name": "pH පරිමාණය",
-					"adaptive": true,
 					"type": "video",
 					"data": {
 						"url": [
@@ -4733,7 +4799,19 @@
 							}
 						]
 					}
-				},
+				}
+			],
+			"unit": 34
+		},
+		{
+			"id": 84,
+			"color": "#62ff00",
+			"name": "pH කඩදාසි",
+			"exam": [],
+			"shortnote": 1,
+			"textbook": 13,
+			"activity": [],
+			"content": [
 				{
 					"id": "1",
 					"name": "pH කඩදාසි",
@@ -4748,14 +4826,14 @@
 					}
 				}
 			],
-			"unit": 14
+			"unit": 34
 		},
 		{
-			"id": 84,
+			"id": 85,
 			"color": "#62ff00",
-			"name": "අභ්‍යාස",
+			"name": "භස්ම",
 			"exam": [],
-			"shortnote": 2,
+			"shortnote": 1,
 			"textbook": 14,
 			"activity": [],
 			"content": [
@@ -4778,22 +4856,12 @@
 						"url": "html5/slide_17/slide_17.js",
 						"call": "slide_17"
 					}
-				},
-				{
-					"id": "3",
-					"name": "අභ්‍යාසය 3",
-					"type": "activity",
-					"data": {
-						"id": "slide_18",
-						"url": "html5/slide_18/slide_18.js",
-						"call": "slide_18"
-					}
 				}
 			],
-			"unit": 14
+			"unit": 34
 		},
 		{
-			"id": 85,
+			"id": 86,
 			"color": "#62ff00",
 			"name": "ලවණ - හැඳින්වීම",
 			"exam": [],
@@ -4803,7 +4871,7 @@
 			"content": [
 				{
 					"id": "1",
-					"name": "භස්ම - හැඳින්වීම",
+					"name": "ලවණ - හැඳින්වීම",
 					"type": "video",
 					"data": {
 						"url": [
@@ -4816,7 +4884,7 @@
 				},
 				{
 					"id": "2",
-					"name": "භස්ම - හැඳින්වීම",
+					"name": "ලවණ - හැඳින්වීම",
 					"type": "video",
 					"data": {
 						"url": [
@@ -4841,10 +4909,10 @@
 					}
 				}
 			],
-			"unit": 15
+			"unit": 35
 		},
 		{
-			"id": 86,
+			"id": 87,
 			"color": "#62ff00",
 			"name": "ලවණ",
 			"exam": [],
@@ -4902,10 +4970,10 @@
 					}
 				}
 			],
-			"unit": 15
+			"unit": 35
 		},
 		{
-			"id": 87,
+			"id": 88,
 			"color": "#62ff00",
 			"name": "සාරාංශය",
 			"exam": [],
@@ -4927,10 +4995,10 @@
 					}
 				}
 			],
-			"unit": 15
+			"unit": 35
 		},
 		{
-			"id": 88,
+			"id": 89,
 			"color": "#62ff00",
 			"name": "ලවණ",
 			"exam": [],
@@ -4949,10 +5017,10 @@
 					}
 				}
 			],
-			"unit": 15
+			"unit": 35
 		},
 		{
-			"id": 89,
+			"id": 90,
 			"color": "#62ff00",
 			"name": "උදාසීනීකරණය - හැඳින්වීම",
 			"exam": [],
@@ -5000,10 +5068,10 @@
 					}
 				}
 			],
-			"unit": 16
+			"unit": 36
 		},
 		{
-			"id": 90,
+			"id": 91,
 			"color": "#62ff00",
 			"name": "උදාසීනීකරණය",
 			"exam": [],
@@ -5038,10 +5106,10 @@
 					}
 				}
 			],
-			"unit": 16
+			"unit": 36
 		},
 		{
-			"id": 91,
+			"id": 92,
 			"color": "#62ff00",
 			"name": "අම්ල - භස්ම උදාසීනීකරණ ප‍්‍රතික‍්‍රියා",
 			"exam": [],
@@ -5076,10 +5144,10 @@
 					}
 				}
 			],
-			"unit": 16
+			"unit": 36
 		},
 		{
-			"id": 92,
+			"id": 93,
 			"color": "#62ff00",
 			"name": "උදාසීනීකරණය",
 			"exam": [],
@@ -5098,10 +5166,10 @@
 					}
 				}
 			],
-			"unit": 16
+			"unit": 36
 		},
 		{
-			"id": 93,
+			"id": 94,
 			"color": "#62ff00",
 			"name": "විද්‍යුත් උපකරණයක ක්ෂමතාව  - හැඳින්වීම ",
 			"exam": [],
@@ -5136,10 +5204,10 @@
 					}
 				}
 			],
-			"unit": 17
+			"unit": 37
 		},
 		{
-			"id": 94,
+			"id": 95,
 			"color": "#62ff00",
 			"name": "විද්‍යුත් ශක්තිය සෙවීම ",
 			"exam": [],
@@ -5246,10 +5314,10 @@
 					}
 				}
 			],
-			"unit": 17
+			"unit": 37
 		},
 		{
-			"id": 95,
+			"id": 96,
 			"color": "#62ff00",
 			"name": "කිලෝවොට් පැයවලින් විද්‍යුත් ශක්තිය මැනීම",
 			"exam": [],
@@ -5284,10 +5352,10 @@
 					}
 				}
 			],
-			"unit": 17
+			"unit": 37
 		},
 		{
-			"id": 96,
+			"id": 97,
 			"color": "#62ff00",
 			"name": "ප‍්‍රභාසංශ්ලේෂණය සඳහා බලපාන සාධක",
 			"exam": [],
@@ -5361,10 +5429,10 @@
 					}
 				}
 			],
-			"unit": 17
+			"unit": 37
 		},
 		{
-			"id": 97,
+			"id": 98,
 			"color": "#62ff00",
 			"name": "හරිතලවය",
 			"exam": [],
@@ -5386,10 +5454,10 @@
 					}
 				}
 			],
-			"unit": 17
+			"unit": 37
 		},
 		{
-			"id": 98,
+			"id": 99,
 			"color": "#62ff00",
 			"name": "සුර්යාලෝකය සහ හරිතලව අතර ඇති සම්බන්ධය",
 			"exam": [],
@@ -5424,10 +5492,10 @@
 					}
 				}
 			],
-			"unit": 17
+			"unit": 37
 		},
 		{
-			"id": 99,
+			"id": 100,
 			"color": "#62ff00",
 			"name": "සාරාංශය",
 			"exam": [],
@@ -5449,10 +5517,10 @@
 					}
 				}
 			],
-			"unit": 17
+			"unit": 37
 		},
 		{
-			"id": 100,
+			"id": 101,
 			"color": "#62ff00",
 			"name": "ප‍්‍රභාසංශ්ලේෂණයේ ඵල - හැඳින්වීම",
 			"exam": [],
@@ -5487,10 +5555,10 @@
 					}
 				}
 			],
-			"unit": 18
+			"unit": 38
 		},
 		{
-			"id": 101,
+			"id": 102,
 			"color": "#62ff00",
 			"name": "ප‍්‍රභාසංශ්ලේෂණයේ ඵල  ",
 			"exam": [],
@@ -5538,10 +5606,10 @@
 					}
 				}
 			],
-			"unit": 18
+			"unit": 38
 		},
 		{
-			"id": 102,
+			"id": 103,
 			"color": "#62ff00",
 			"name": "ප‍්‍රභාසංශ්ලේෂණ ක‍්‍රියාවලිය  ",
 			"exam": [],
@@ -5563,10 +5631,10 @@
 					}
 				}
 			],
-			"unit": 18
+			"unit": 38
 		},
 		{
-			"id": 103,
+			"id": 104,
 			"color": "#62ff00",
 			"name": "ප‍්‍රභාසංශ්ලේෂණයේදී පිෂ්ටය නිපදවී තිබේදැයි තහවුරු කිරීම  ",
 			"exam": [],
@@ -5614,10 +5682,10 @@
 					}
 				}
 			],
-			"unit": 18
+			"unit": 38
 		},
 		{
-			"id": 104,
+			"id": 105,
 			"color": "#62ff00",
 			"name": "ප‍්‍රභාසංශ්ලේෂණයේදී ඔක්සිජන් නිපදවන බව තහවුරු කිරීම  ",
 			"exam": [],
@@ -5652,10 +5720,10 @@
 					}
 				}
 			],
-			"unit": 18
+			"unit": 38
 		},
 		{
-			"id": 105,
+			"id": 106,
 			"color": "#62ff00",
 			"name": "ප‍්‍රභාසංශ්ලේෂණය සඳහා බලපාන සාධක  ",
 			"exam": [],
@@ -5677,10 +5745,10 @@
 					}
 				}
 			],
-			"unit": 18
+			"unit": 38
 		},
 		{
-			"id": 106,
+			"id": 107,
 			"color": "#62ff00",
 			"name": "ප‍්‍රභාසංශ්ලේෂණය සඳහා බලපාන සාධක - අභ්‍යාසය  ",
 			"exam": [],
@@ -5702,10 +5770,10 @@
 					}
 				}
 			],
-			"unit": 18
+			"unit": 38
 		},
 		{
-			"id": 107,
+			"id": 108,
 			"color": "#62ff00",
 			"name": "ප‍්‍රභාසංශ්ලේෂණය සඳහා බලපාන සාධක   ",
 			"exam": [],
@@ -5727,10 +5795,10 @@
 					}
 				}
 			],
-			"unit": 18
+			"unit": 38
 		},
 		{
-			"id": 108,
+			"id": 109,
 			"color": "#62ff00",
 			"name": "ප‍්‍රභාසංශ්ලේෂණය සඳහා ආලෝක ශක්තිය අවශ්‍ය බව පරීක්ෂා කිරීම   ",
 			"exam": [],
@@ -5778,10 +5846,10 @@
 					}
 				}
 			],
-			"unit": 18
+			"unit": 38
 		},
 		{
-			"id": 109,
+			"id": 110,
 			"color": "#62ff00",
 			"name": "ප‍්‍රභාසංශ්ලේෂණය සඳහා කාබන් ඩයොක්සයිඞ් අවශ්‍ය බව පරීක්ෂා කිරීම   ",
 			"exam": [],
@@ -5829,10 +5897,10 @@
 					}
 				}
 			],
-			"unit": 18
+			"unit": 38
 		},
 		{
-			"id": 110,
+			"id": 111,
 			"color": "#62ff00",
 			"name": "ප්‍රභාසංශ්ලේෂණය සඳහා හරිතප‍්‍රද අවශ්‍ය බව පරීක්ෂා කිරීම   ",
 			"exam": [],
@@ -5867,10 +5935,10 @@
 					}
 				}
 			],
-			"unit": 18
+			"unit": 38
 		},
 		{
-			"id": 111,
+			"id": 112,
 			"color": "#62ff00",
 			"name": "සාරාංශය",
 			"exam": [],
@@ -5892,10 +5960,10 @@
 					}
 				}
 			],
-			"unit": 18
+			"unit": 38
 		},
 		{
-			"id": 112,
+			"id": 113,
 			"color": "#62ff00",
 			"name": "විද්‍යුත් උපකරණයක ක්ෂමතාව  - හැඳින්වීම",
 			"exam": [],
@@ -5930,10 +5998,10 @@
 					}
 				}
 			],
-			"unit": 19
+			"unit": 39
 		},
 		{
-			"id": 113,
+			"id": 114,
 			"color": "#62ff00",
 			"name": "විද්‍යුත් ශක්තිය සෙවීම ",
 			"exam": [],
@@ -6040,10 +6108,10 @@
 					}
 				}
 			],
-			"unit": 19
+			"unit": 39
 		},
 		{
-			"id": 114,
+			"id": 115,
 			"color": "#62ff00",
 			"name": "කිලෝවොට් පැයවලින් විද්‍යුත් ශක්තිය මැනීම - හැඳින්වීම",
 			"exam": [],
@@ -6091,10 +6159,10 @@
 					}
 				}
 			],
-			"unit": 20
+			"unit": 40
 		},
 		{
-			"id": 115,
+			"id": 116,
 			"color": "#62ff00",
 			"name": "කිලෝවොට් පැය - හැඳින්වීම",
 			"exam": [],
@@ -6116,10 +6184,10 @@
 					}
 				}
 			],
-			"unit": 20
+			"unit": 40
 		},
 		{
-			"id": 116,
+			"id": 117,
 			"color": "#62ff00",
 			"name": "විද්‍යුත් ශක්තිය මැනීම",
 			"exam": [],
@@ -6193,10 +6261,10 @@
 					}
 				}
 			],
-			"unit": 20
+			"unit": 40
 		},
 		{
-			"id": 117,
+			"id": 118,
 			"color": "#62ff00",
 			"name": "කිලෝවොට් පැයවලින් විද්‍යුත් ශක්තිය මැනීම",
 			"exam": [],
@@ -6215,7 +6283,7 @@
 					}
 				}
 			],
-			"unit": 20
+			"unit": 40
 		}
 	]
 }

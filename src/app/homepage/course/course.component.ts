@@ -49,6 +49,10 @@ export class InfoComponent implements OnInit {
     this.router.navigate(['unit', this.data.id,  id ]);
   }
 
+  lessonExam(id: any){
+    this.router.navigate(['quiz', this.data.id ]);
+  }
+
   ngOnDestroy(){
     this.subscriptions.forEach(element => {
       element.unsubscribe();

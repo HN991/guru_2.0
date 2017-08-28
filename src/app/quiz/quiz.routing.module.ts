@@ -4,6 +4,7 @@ import { Routes, RouterModule }   from '@angular/router';
 import { QuizComponent }          from './quiz.component';
 
 const routes: Routes = [
+  { path: ':chapter', component: QuizComponent },
   { path: ':chapter/:unit/:id', component: QuizComponent }
 ];
 

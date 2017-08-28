@@ -45,8 +45,6 @@
                 </div>
                 <quiz-result #results
                 [chapterid]="data.chapterid"
-                [unitid]="data.unitid"
-                [lessonid]="data.lessonid"
                 [ngClass]="{'hidden':!showResult}" 
                 (callBack)="resultCallBack($event)"></quiz-result>
             </div>

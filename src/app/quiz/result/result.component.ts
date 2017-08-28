@@ -10,8 +10,8 @@ export class QuizResultComponent implements OnInit {
   @Input() data: any = { marks: '0', max_mark: '0', outof: '0/0', percentage: '0', tries: '0',
                     isPassed: false, feedback: 'ඔබ පරීක්ෂණයෙන් අසමත් වී ඇත' };
   @Input() chapterid:number;
-  @Input() unitid:number;
-  @Input() lessonid:number;
+  @Input() unitid:number = 0;
+  @Input() lessonid:number = 0;
   @Output() callBack: EventEmitter<Object> = new EventEmitter();
   result= '';
 

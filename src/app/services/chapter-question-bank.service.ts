@@ -40,6 +40,10 @@ export class ChapterQuestionBankService extends PouchDBService {
     });
   }
 
+  public getAllQuestions(){
+    return this.fetch();
+  }
+
   public getQuestions(unit:number, lesson:number){
     let ret:Question[] = [];
     return new Promise((resolve, reject) => {
