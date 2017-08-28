@@ -134,7 +134,9 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     } else if (ev == 'menu'){
       this.sidenav.toggle();
     } else if (ev == 'show_bookmarks'){
-      this.sidenavRight.toggle();
+      this.sidenavRight.open();
+    } else if (ev == 'hide_bookmarks'){
+      this.sidenavRight.close();
     } else if (ev == 'menu_settings'){
     } else if (ev == 'switchView'){
       this.view = !this.view;
@@ -144,7 +146,6 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
 
   //Message Recever function
   ngAfterViewInit() {
-
     window.addEventListener('resize', () => {
       this.ngOnChanges();
     });

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Output, EventEmitter } from '@angular/core';
 import { BookmarkService } from './service/bookmark.service';
 import { Router, ActivatedRoute, Params } from '@angular/router';
 
@@ -9,6 +9,8 @@ import { Router, ActivatedRoute, Params } from '@angular/router';
 })
 export class BookmarksComponent implements OnInit {
 
+  @Output() callBack: EventEmitter<any> = new EventEmitter();
+  
   allBookmarks = [];
 
   constructor(
@@ -23,6 +25,7 @@ export class BookmarksComponent implements OnInit {
   goto(index: number){
     this.bookmarkService.getBookmark(index).then((result: any) => {
       console.log(result);
+      this.callBack.emit('hide_bookmarks');
       if (result.data.type == 'lesson'){
         this.router.navigate([`${result.data.url}/${result.data.slide}`]);
       }
