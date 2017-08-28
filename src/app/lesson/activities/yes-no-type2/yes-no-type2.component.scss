@@ -2,4 +2,29 @@
   width: 100% ;
   height: calc(100% - 25px);
   text-align: -webkit-center;
+
+  .question-img{
+    background-size: contain;
+  }
+
+  .quiz-div{
+    position: relative;
+    .question{
+      text-align: center;
+    }
+  }
+  .button-queiz{
+    position: relative;
+    margin-right: 5px;
+    margin-left: 5px;
+    display: inline-block;
+    background-size: contain;
+    cursor: pointer;
+    p{
+      margin-top: 34%;
+      color: #fff;
+      font-size: 1.2em;
+      font-weight: 400;
+    }
+  }
 }
