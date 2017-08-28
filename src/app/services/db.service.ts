@@ -93,7 +93,7 @@ export class DB {
         });
     }
 
-    getTextBookById(chapterId: any, UnitId: any, lessonId: any){
+    getTextbookById(chapterId: any, UnitId: any, lessonId: any){
         return new Promise((resolve, reject) => {
             this.getLessonById(chapterId, UnitId, lessonId).then((data: any) => {
                 //data.forEach((element:any) => {

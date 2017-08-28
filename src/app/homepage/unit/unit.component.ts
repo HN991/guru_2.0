@@ -30,7 +30,6 @@ export class LessoninfoComponent implements OnInit {
     private route: ActivatedRoute,
     private router: Router,
     private pageService: PageService) {
-
     /*this.pageService.route.subscribe(() => {
       setTimeout(() => {
         this.addAnimation('img-test', 'assets/icons/test.json');
@@ -48,27 +47,23 @@ export class LessoninfoComponent implements OnInit {
     this.subscriptions.push(this.route.params.subscribe((value: Params) => {
         this.unitsDBService.getUnitById(value.id).then((data:Unit) => {
           this.data = data;
-          this.selectedLessonId = data.lessons[0]; //this.data.lessons[i].id;
-          /* for(let i = 0; i < this.data.lessons.length; i++) {
-            if (this.data.lessons[i] && this.selectedLessonId != false){
-              this.selectedLessonId = i; //this.data.lessons[i].id;
-              break;
-            } 
-          } */
+          this.userdbService.get(`settings.unit_selectedLessonId_${value.chapter}_${value.id}`)
+          .then((r:any)=>
+            this.selectedLessonId = r.value)
+          .catch(e=>
+            this.selectedLessonId = data.lessons[0]);
           this.data.chapterid = value.chapter;
           this.createBreadCrumb();
           this.lessonsDBService.getLessons(data.lessons).then((data:Array<Lesson>) => {
             this.data.lessons = data;
             this.data.lessons.forEach((element:Lesson) => {
               element.marks = 0;
-              
               let key:string = 'lesson_exam_'+value.chapter+"_"+value.id+"_"+element.id;
               this.userdbService.get(key).then((res:any)=>{
-                if (res){
-                  element.marks = Math.ceil(res.marks*100/res.max_mark);
-                } else element.marks = 0;
+                element.marks = Math.ceil(res.marks*100/res.max_mark);
+              }).catch(()=>{
+                element.marks = 0;
               });
-              
             });
           });
         });
@@ -76,6 +71,7 @@ export class LessoninfoComponent implements OnInit {
   }
 
   ngOnDestroy(){
+    this.userdbService.put(`settings.unit_selectedLessonId_${this.data.chapterid}_${this.data.id}`, {value:this.selectedLessonId})    
     this.subscriptions.forEach(element => {
       element.unsubscribe();
     });
@@ -117,12 +113,16 @@ export class LessoninfoComponent implements OnInit {
       bc.push ( {name: c.name, url: `/chapter/${c.id}`} );
       bc.push ({name: this.data.name, url: `/unit/${c.id}/${this.data.id}`});
       this.pageService.updatePageBreadCrumb(bc);
-
     });
   }
 
   startLesson(id: any){
     this.router.navigate(['lesson', this.data.chapterid, this.data.id, id ]);
+    //this.callBack.emit(["lesson",this.data.chapterid, this.data.id, id]);
+  }
+
+  startActivities(id: any){
+    this.router.navigate(['activities', this.data.chapterid, this.data.id, id ]);
     //this.callBack.emit(["lesson",this.data.chapterid, this.data.id, id]);
   }
 

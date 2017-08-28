@@ -7,8 +7,8 @@ import { Routes } from '@angular/router';
 //import { ProfileComponent }    from './pages/profile/profile.component';
 
 export const routes: Routes = [
-  { path: ''          , redirectTo: 'login', pathMatch: 'full' },
-  { path: 'login'     , loadChildren: './user/user.module#UserModule' },
+  //{ path: ''          , redirectTo: 'login', pathMatch: 'full' },
+  { path: ''          , loadChildren: './user/user.module#UserModule', pathMatch: 'full'  },
   { path: 'register'  , loadChildren: './user/user.module#UserRegisterModule' },
   { path: 'home'      , loadChildren: './homepage/homepage.module#HomepageModule' },
   { path: 'chapter'   , loadChildren: './homepage/homepage.module#HomepageModule' },
@@ -16,6 +16,7 @@ export const routes: Routes = [
   { path: 'lesson'    , loadChildren: './lesson/lesson.module#LessonModule' },
   { path: 'textbook'  , loadChildren: './textbook/textbook.module#TextbookModule' },
   { path: 'shortnote' , loadChildren: './textbook/textbook.module#TextbookModule' },
+  { path: 'activities', loadChildren: './lesson/lesson.module#LessonModule' },
   { path: 'quiz'      , loadChildren: './quiz/quiz.module#QuizModule' },
 
   /*{ path: 'chapter/:id', loadChildren: './homepage/homepage.module#HomepageModule#InfoComponent' },

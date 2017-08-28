@@ -47,6 +47,14 @@ export class Activity{
 }
 export class Content{
 }
+export class Textbook{
+    id:number;
+    url:string;
+}
+export class Shortnote{
+    id:number;
+    url:string;
+}
 
 export class mainDB extends PouchDBService {
     data: any = false;
@@ -207,7 +215,7 @@ export class LessonsDBService extends mainDB {
                     resolve(this.lessons);
                 });
             })
-        });        
+        });
     }
     /* public getLessonById(id: any){
         return new Promise((resolve, reject) => {
@@ -243,21 +251,23 @@ export class LessonsDBService extends mainDB {
 @Injectable()
 export class TextbookDBService extends mainDB {
     data: any = false;
-    lessons:Unit[];
+    textbook:Textbook[];
     constructor(private http: Http){ super(); }
-    public getTextbook(){
+    /* public getTextbook(){
         return new Promise<any>((resolve, reject) => {
             this.getData().then( (result:any) => {
                 resolve(result.textbook);
             }, error => {
-                this.http.get('assets/textbook.json?' + Date.now()).toPromise().then(response => {
+                this.http.get('assets/textbook.json?' + Date.now())
+                .toPromise()
+                .then(response => {
                     this.data = response.json();
                     resolve(this.data.textbook);
                 });
             })
         });        
-    }
-    public getTextBookById(id: any){
+    } */
+    /* public getTextBookById(id: any){
         return new Promise((resolve, reject) => {
             this.database.find({
                 selector: { "textbook.id": {"$eq":[Number(id)]} }
@@ -267,22 +277,116 @@ export class TextbookDBService extends mainDB {
                 resolve(err);
             });
         });
+    } */
+    
+    protected map(json:any){
+        let mapto = [];
+        json.forEach(element => {
+            let o:Textbook = <Textbook>element;
+            mapto[element.id]=o;
+        });
+        return mapto;
     }
+    public getTextbook(){
+        return new Promise<any>((resolve, reject) => {
+            this.database.get("textbook")
+            .then( (result:any) =>{
+                this.textbook = this.map(result.textbook);
+                resolve(this.textbook);
+            }, error => {
+                this.http.get('assets/textbook.json?' + Date.now())
+                .toPromise().then((result:any) => {      
+                    this.textbook = this.map(result.textbook);
+                    resolve(this.textbook);
+                });
+            })
+        });
+    }
+
+    public getTextbookById(id: any){
+        /* return new Promise((resolve, reject) => {
+            this.database.find({
+                selector: { "textbook.id": {"$eq":[Number(id)]} }
+            }).then(function (result) {
+                resolve(result.docs);
+            }).catch(function (err) {
+                this.textbook.forEach(element => {
+                    if (element.id == id) resolve(element);
+                });
+            });
+        }); */
+
+        return new Promise((resolve, reject) => {
+            this.getTextbook().then(res => {
+                this.textbook.forEach(element => {
+                    if (element.id == id) resolve(element);
+                });
+            });
+        });
+    }
+
+
 }
 
 @Injectable()
 export class ShortnoteDBService extends mainDB {
     data: any = false;
-    lessons:Unit[];
+    shortnote:Shortnote[];
     constructor(private http: Http){ super(); }
+
+    protected map(json:any){
+        let mapto = [];
+        json.forEach(element => {
+            let o:Shortnote = <Shortnote>element;
+            mapto[element.id]=o;
+        });
+        return mapto;
+    }
     public getShortNotes(){
         return new Promise<any>((resolve, reject) => {
-            this.getData().then( (result:any) => {
-                resolve(result.textbook);
+            this.database.get("shortnote")
+            .then( (result:any) =>{
+                this.shortnote = this.map(result.shortnote);
+                resolve(this.shortnote);
             }, error => {
-                this.http.get('assets/textbook.json?' + Date.now()).toPromise().then(response => {
+                this.http.get('assets/shortnote.json?' + Date.now())
+                .toPromise().then((result:any) => {      
+                    this.shortnote = this.map(result.shortnote);
+                    resolve(this.shortnote);
+                });
+            })
+        });
+    }
+
+    public getShortNoteById(id: any){
+        /* return new Promise((resolve, reject) => {
+            this.database.find({
+                selector: { "shortnote.id": {"$eq":[Number(id)]} }
+            }).then(function (result) {
+                resolve(result.docs);
+            }).catch(function (err) {
+                this.shortnote.forEach(element => {
+                    if (element.id == id) resolve(element);
+                });
+            });
+        }); */
+        return new Promise((resolve, reject) => {
+            this.getShortNotes().then(res => {
+                this.shortnote.forEach(element => {
+                    if (element.id == id) resolve(element);
+                });
+            });
+        });
+    }
+
+/*     public getShortNotes(){
+        return new Promise<any>((resolve, reject) => {
+            this.getData().then( (result:any) => {
+                resolve(result.shortnote);
+            }, error => {
+                this.http.get('assets/shortnote.json?' + Date.now()).toPromise().then(response => {
                     this.data = response.json();
-                    resolve(this.data.textbook);
+                    resolve(this.data.shortnote);
                 });
             })
         });        
@@ -290,12 +394,12 @@ export class ShortnoteDBService extends mainDB {
     public getShortNoteById(id: any){
         return new Promise((resolve, reject) => {
             this.database.find({
-                selector: { "textbook.id": {"$eq":[Number(id)]} }
+                selector: { "shortnote.id": {"$eq":[Number(id)]} }
             }).then(function (result) {
                 resolve(result.docs);
             }).catch(function (err) {
                 resolve(err);
             });
         });
-    }
+    } */
 }

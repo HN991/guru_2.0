@@ -40,16 +40,22 @@ export class PouchDBService {
     }
 
     public get(id: string) {
-        return this.database.get(id);
+        return new Promise((resolve, reject) => {
+            let r = this.database.get(id).then(ret => {
+                resolve(ret);
+            }).catch(ret=>{
+                reject(ret);
+            });
+        })
     }
 
     public put(id: string, document: any) {
         document._id = id;
         //document.user = '1';
-        return this.get(id).then(result => {
+        return this.get(id).then((result:any) => {
             document._rev = result._rev;
             return this.database.put(document);
-        }, error => {
+        }).catch(error => {
             if (error.status == '404') {
                 return this.database.put(document);
             } else {

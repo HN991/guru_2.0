@@ -72,7 +72,14 @@ export class QuizComponent implements OnInit {
       this.data.path = 'assets/data/' + value.chapter + '/' + value.unit + '/' + value.id + '/';
       this.startQuiz();
     });
+  }
 
+  ngAfterViewChecked(){
+    if (!this.showResult) return;
+    let endComp = document.getElementById('end-comp');
+    let w1 = document.getElementById('results').offsetWidth;
+    let w2 = endComp.offsetWidth;
+    endComp.style.zoom = String(w1/w2);
   }
 
   startQuiz(){

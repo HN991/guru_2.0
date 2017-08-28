@@ -95,7 +95,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
             this.pages = pages;
             this.lessonsDBService.getLessonById(value.lesson)
             .then((lesson: any) => {
-              this.textbookDBService.getTextBookById(lesson.textbook).then((bookPage: any) => {
+              this.textbookDBService.getTextbookById(lesson.textbook).then((bookPage: any) => {
                 this.loadPage(bookPage, value.page);
               });
             });
@@ -201,6 +201,10 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
   initBookPage(){
     this.canGoPrevious = (this.currentPage > 0);
     this.canGoNext = (this.currentPage < this.pages.length - 1);
+
+    if (this.pages[this.currentPage] == undefined) {
+      this.nextPage();
+    }
 
     const url = this.pages.length > 0 ? this.pages[this.currentPage].url : '';
 
