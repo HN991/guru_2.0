@@ -5,6 +5,7 @@ import { environment } from '../../environments/environment';
 @Injectable()
 export class UserService {
   public _isLogged:boolean = true;
+  private static redirectAfterLogin:string='home';
 
   subscriptions = [];
 
@@ -22,9 +23,10 @@ export class UserService {
           if (!this._isLogged && 
             _currentPage != '' && 
             _currentPage != "login" && 
-            _currentPage != "register")
-                this.router.navigate(['']);
-
+            _currentPage != "register"){
+              UserService.redirectAfterLogin = url;
+              this.router.navigate(['']);
+            }
       }
     }));
   }

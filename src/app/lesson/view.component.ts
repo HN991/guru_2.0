@@ -59,6 +59,9 @@ export class ViewComponent implements AfterViewInit {
   isFullscreen = false;
   fsIcon = 'fullscreen';
 
+  subscriptions = [];
+  type;// = 'lesson';
+
   constructor(private http: Http,
     private chaptersDBService: ChaptersDBService,
     private unitsDBService: UnitsDBService,
@@ -72,10 +75,24 @@ export class ViewComponent implements AfterViewInit {
     private location: Location,
     private dialog: MdDialog,
     private adaptiveService: AdaptiveLearningService,
-    ){}
+    ){
+      this.subscriptions.push (
+        this.pageService.route.subscribe(xpage => {
+          this.type = this.pageService.getCurrentPage();
+          if (this.type == 'lesson'){
+            //this.pageService.updatePageTitle('');
+          } else {
+            this.pageService.updatePageTitle('Activities');
+          }
+          const pageData = this.pageService.getCurrentPageData();
+          const value = {chapter: pageData[1], unit: pageData[2], lesson: pageData[3], page: null};
+          if (pageData[4] != undefined) value.page = pageData[4];
+        })
+      );
+    }
 
   ngOnInit() {
-    this.route.params.subscribe((value: Params) => {
+    this.subscriptions.push (this.route.params.subscribe((value: Params) => {
         this.currentSlide = 0;
         this.tmpUrl = `${value.chapter}/${value.unit}/${value.id}/`;
         this.path = `assets/data/${this.tmpUrl}`;
@@ -87,9 +104,9 @@ export class ViewComponent implements AfterViewInit {
           if (value.slide) this.currentSlide = value.slide;
           this.startSlides();
         });
-    });
+    }));
   }
-
+  
   ngOnChanges() {
   }
 
@@ -99,9 +116,13 @@ export class ViewComponent implements AfterViewInit {
     this.fsToggle = setTimeout(()=>this.toggleFullscreen(), 3000);
   }
 
+  
   ngOnDestroy(){
     clearInterval(this.fsToggle);
     this.pageService.setFullscreen(false);
+    this.subscriptions.forEach(element => {
+      element.unsubscribe();  
+    });
   }
 
   createBreadCrumb(){
@@ -139,9 +160,11 @@ export class ViewComponent implements AfterViewInit {
     this.canGoPrevious = this.currentSlide > 0;
     switch (slide.type){
       case 'image':
+        if (this.type == 'activities') {this.nextSlide(); return;}
         this.currentModule = this.loadComponent(new ContentItem(ImageComponent, {url: this.path + slide.data.url}));
         break;
       case 'video':
+        if (this.type == 'activities') {this.nextSlide(); return;}
         const sources = [];
         slide.data.url.forEach(element => {
           const elem = Object.assign({}, element);
@@ -224,7 +247,7 @@ export class ViewComponent implements AfterViewInit {
     this.currentComponent = ref;
     ref.data = item.data;
     this.loaded = false;
-    ref.callBack.subscribe((_data) => {this.viewCallBack(_data); });
+    this.subscriptions.push (ref.callBack.subscribe((_data) => {this.viewCallBack(_data); }));
   }
 
   viewCallBack(_data){
@@ -239,11 +262,11 @@ export class ViewComponent implements AfterViewInit {
         dialogRef.componentInstance.chapter = this.c_chapter;
         dialogRef.componentInstance.unit = this.c_unit;
         dialogRef.componentInstance.lesson = this.c_lesson;
-        dialogRef.afterClosed().subscribe(val => {
+        this.subscriptions.push (dialogRef.afterClosed().subscribe(val => {
           if (val) {
             this.router.navigate([val]);
           }
-        });
+        }));
       } else {
         this.nextSlide();
       }
@@ -253,25 +276,25 @@ export class ViewComponent implements AfterViewInit {
      
       const dialogRef = this.dialog.open(ActivityEndComponent);
       dialogRef.componentInstance.text ="ඔව් ඔබ නිවැරදියි, එහෙමනම් පාඩමේ ඉදිරියට යමු";
-       dialogRef.afterClosed().subscribe(val => {
+      this.subscriptions.push (dialogRef.afterClosed().subscribe(val => {
             if (val) {
                 this.nextSlide();
             }else{
                 this.gotoSlide(this.currentSlide);
             }
-        });
+        }));
     } else if (_data.adaptive && _data.result == false) {
       this.inAdaptiveSession = false;
       const dialogRef = this.dialog.open(ActivityEndComponent);
       dialogRef.componentInstance.text ="කණගාටුයි  ඔබේ පිළිතුර වැරදියි, නැවතත් පෙර කොටසට අවධානය යොමු කරන්න";
      // this.gotoSlide(this.currentSlide);
-     dialogRef.afterClosed().subscribe(val => {
+     this.subscriptions.push (dialogRef.afterClosed().subscribe(val => {
         if (val) {
             this.nextSlide();
         }else{
             this.gotoSlide(this.currentSlide);
         } 
-      });
+      }));
 
 
 

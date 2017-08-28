@@ -12,7 +12,7 @@ import { DomSanitizer } from '@angular/platform-browser';
 import { MdSidenav } from '@angular/material';
 
 import { UserdbService } from './services/userdb.service';
-import { ChaptersDBService, UnitsDBService, LessonsDBService, 
+import { ChaptersDBService, UnitsDBService, LessonsDBService,
   TextbookDBService, ShortnoteDBService } from './services/coursedb.service';
 
 import { BookmarkService } from './components/bookmarks/service/bookmark.service';
@@ -65,9 +65,9 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
         private soundService: SoundService
         ){
 
-          if (environment.production) this.userService.login(false);
-          this.userService.login(false);
-          
+          //if (environment.production) this.userService.login(false);
+          //this.userService.login(false);
+
           document.addEventListener('DOMContentLoaded', () => {
           }, false);
   }
@@ -106,7 +106,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
       (val: any) => {
         setTimeout(()=> {
           this.current_page = val;
-          if (this.sidenav) 
+          if (this.sidenav)
             if (val == '' ||
               val == 'home' ||
               val == 'chapter' ||
@@ -148,7 +148,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     window.addEventListener('resize', () => {
       this.ngOnChanges();
     });
-    
+
     setTimeout(() => {
       this.ngOnChanges();
     }, 1);
@@ -167,7 +167,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     script.innerHTML = 'function sendToApp(data){window[\'messageHandler\'].zone.run(() => {window[\'messageHandler\'].component.send(data);})}';
     document.getElementsByTagName('head')[0].appendChild(script);
   }
-  
+
   send(value) {
       console.log('calledFromOutside ' + value);
       this.messages.push({'text': value});

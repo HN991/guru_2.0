@@ -3,8 +3,8 @@ import { Component, Input, Output, EventEmitter,
   OnDestroy, OnInit } from '@angular/core';
 
 import { Router, ActivatedRoute, Params } from '@angular/router';
-import { ChaptersDBService, UnitsDBService, LessonsDBService, 
-  TextbookDBService, ShortnoteDBService } from '../services/coursedb.service';
+import { ChaptersDBService, UnitsDBService, LessonsDBService,
+ TextbookDBService, ShortnoteDBService } from '../services/coursedb.service';
 import { MdButtonToggleGroup }            from '@angular/material';
 import { UserdbService }                  from '../services/userdb.service';
 import { IconService }                    from '../services/icon.service';
@@ -95,7 +95,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
             this.pages = pages;
             this.lessonsDBService.getLessonById(value.lesson)
             .then((lesson: any) => {
-              this.textbookDBService.getTextBookById(lesson.textbook).then((bookPage: any) => {
+              this.textbookDBService.getTextbookById(lesson.textbook).then((bookPage: any) => {
                 this.loadPage(bookPage, value.page);
               });
             });
@@ -113,7 +113,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
           });
         }
     }));
-    
+
     this.subscriptions.push (this.textbookService.onColorChange.subscribe(c=>{
       this.color=c;
     }));
@@ -126,10 +126,10 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
           this.activate_brush(null);
         break;
         case 'eraser':
-          this.activate_erasor(null);        
+          this.activate_erasor(null);
         break;
         case 'scroll':
-          this.toggleScroll(null);        
+          this.toggleScroll(null);
         break;
         case 'undo':
           this.undo();
@@ -138,7 +138,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
           this.redo();
         break;
         case 'clear':
-          this.clear();        
+          this.clear();
         break;
       }
     }));
@@ -146,7 +146,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
 
   ngOnDestroy() {
     this.subscriptions.forEach(element => {
-      element.unsubscribe();  
+      element.unsubscribe();
     });
   }
 
@@ -186,12 +186,12 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
   }
 
   ngAfterViewInit() {
-    
+
   }
 
   ngAfterContentChecked(){
-    if (this.loaded && this.pages.length > 0 && 
-      (this.slide_view_div.clientWidth != this.oldWidth || 
+    if (this.loaded && this.pages.length > 0 &&
+      (this.slide_view_div.clientWidth != this.oldWidth ||
         this.slide_view_div.clientHeight != this.oldHeight)){
       this.calcScale();
       this.initBookPage();
@@ -201,6 +201,10 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
   initBookPage(){
     this.canGoPrevious = (this.currentPage > 0);
     this.canGoNext = (this.currentPage < this.pages.length - 1);
+
+    if (this.pages[this.currentPage] == undefined) {
+      this.nextPage();
+    }
 
     const url = this.pages.length > 0 ? this.pages[this.currentPage].url : '';
 

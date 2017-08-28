@@ -56,7 +56,7 @@ export class HeaderComponent {
     this.data = {settings: {name: '', subname: ''}};
     this.pageService.route.subscribe(val => {
       this.current_page = val;
-      this.largeHeader = (val === 'lesson' || val === 'textbook' || val === 'shortnote');
+      this.largeHeader = (val === 'lesson' || val === 'activities' || val === 'textbook' || val === 'shortnote');
       this.realHeight = this.largeHeader ? 100 : 50;
       if (val === 'textbook' || val === 'shortnote') this.updateColorBox();
     });
@@ -186,7 +186,7 @@ export class HeaderComponent {
   }
   gotoActivitiy(){
     let pdata = this.pageService.getCurrentPageData();
-    //this.router.navigate(['lesson', pdata[1], pdata[2], pdata[3] ]);
+    this.router.navigate(['activities', pdata[1], pdata[2], pdata[3] ]);
   }
 
 }
