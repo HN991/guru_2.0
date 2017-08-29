@@ -8,6 +8,7 @@ import { DragAndDropComponent }         from './../activities/drag-and-drop/drag
 import { YesNoComponent }               from './../activities/yes-no/yes-no.component';
 import { YesNoType2Component }               from './../activities/yes-no-type2/yes-no-type2.component';
 import { McqComponent }                 from './../activities/mcq/mcq.component';
+import { ShortAnswerComponent }                 from './../activities/short-answer/short-answer.component';
 @Component({
   selector: 'app-interactive',
   templateUrl: './interactive.component.html',
@@ -64,17 +65,21 @@ export class InteractiveComponent implements ContentComponentInterface, OnDestro
         if (quizes.length > 0){
 
         //pick a random one
-        let quiz:any= quizes[this.questionnumber];
-
-        if (this.data.data.type == "mcq"){
-          this.currentModule = this.loadComponent(new ContentItem(McqComponent, quiz));
-        } else if (this.data.data.type == "dnd"){
-          this.currentModule = this.loadComponent(new ContentItem(DragAndDropComponent, quiz.data));
-        }else if (this.data.data.type == "yesno"){
-          quiz.data.yes =this.data.data.yes;
-          quiz.data.no =this.data.data.no;
-          this.currentModule = this.loadComponent(new ContentItem(YesNoType2Component, quiz.data));
-        }
+          let quiz:any= quizes[this.questionnumber];
+          quiz.data.review =true;
+          if (this.data.data.type == "mcq"){
+            this.currentModule = this.loadComponent(new ContentItem(McqComponent, quiz.data));
+          } else if (this.data.data.type == "dnd"){
+            this.currentModule = this.loadComponent(new ContentItem(DragAndDropComponent, quiz.data));
+          }else if (this.data.data.type == "yesno"){
+            quiz.data.yes =this.data.data.yes;
+            quiz.data.no =this.data.data.no;
+            this.currentModule = this.loadComponent(new ContentItem(YesNoType2Component, quiz.data));
+          }else if (this.data.data.type == "shortanswer"){
+            quiz.data.yes =this.data.data.yes;
+            quiz.data.no =this.data.data.no;
+            this.currentModule = this.loadComponent(new ContentItem(ShortAnswerComponent, quiz.data));
+          }
 
         } else {
 
@@ -88,7 +93,7 @@ export class InteractiveComponent implements ContentComponentInterface, OnDestro
    viewCallBack(_data){
 
     if (_data == 'next'){
-      if(this.data.data.count>=this.questionnumber){
+      if(this.data.data.count>this.questionnumber){
           this.questionnumber++;
            this.loadInteractive()
       }else{
@@ -98,7 +103,7 @@ export class InteractiveComponent implements ContentComponentInterface, OnDestro
     } else if (_data == 'end'){
       this.callBack.emit('next');
     } else if (_data.result == true) {
-         if(this.data.data.count>=this.questionnumber){
+         if(this.data.data.count>this.questionnumber){
           this.questionnumber++;
            this.loadInteractive()
       }else{
@@ -115,16 +120,6 @@ export class InteractiveComponent implements ContentComponentInterface, OnDestro
       this.loaded = (_data && _data.loaded);
     }
 
-
-
-
-      //   if (this.data.data.intype == "mcq"){
-
-      //   } else if (this.data.data.intype == "dnd"){
-      //  //  this.callBack.emit({adaptive:_data.adaptive, result:_data.result});
-      //   }else if (this.data.data.intype == "yesno"){
-
-      //   }
 
    }
 

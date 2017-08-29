@@ -1,0 +1,12 @@
+<div #contentDiv id="contentDiv">
+    <div id="dragDropMainDiv" class='wrapper' [style.width]="(data.mainImage.width*scale)+'px'" >
+        <img id="mainImage" class="question-img" [style.width]="(data.mainImage.width*scale)+'px'" [style.height]="(data.mainImage.height*scale)+'px'" src="assets/question/short-answer/{{data.questionid}}/main.png">      
+
+      <div id="elementDropArea" style="" >
+        <input type="text" *ngFor="let answerBox of data.answerBoxes" id={{answerBox.id}} class='container question-answers-box' [style.left]="answerBox.left*scale+'px'" [style.top]="answerBox.top*scale+'px'" [style.width]="answerBox.width*scale+'px'" [style.height]="answerBox.height*scale+'px'"  [style.padding]="answerBox.padding*scale+'px'"/>
+      </div>
+        <!--<img id="resetImage" (click)="reset_btn()" class="reset-img" [style.width]="(data.resetImage.width*scale)+'px'" [style.height]="(data.resetImage.height*scale)+'px'" [style.top]="data.resetImage.top*scale+'px'" [style.left]="data.resetImage.left*scale+'px'" src="assets/question/short-answer/{{data.questionid}}/reset.png">      
+        <img id="doneImage" (click)="done_btn()" class="done-img" [style.width]="(data.doneImage.width*scale)+'px'" [style.height]="(data.doneImage.height*scale)+'px'" [style.top]="data.doneImage.top*scale+'px'" [style.left]="data.doneImage.left*scale+'px'" src="assets/question/short-answer/{{data.questionid}}/done.png">      
+      <div class="feedback">{{feedback}}</div>-->
+    </div>
+</div>

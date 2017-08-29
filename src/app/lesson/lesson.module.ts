@@ -28,6 +28,7 @@ import { ActivityEndComponent } from './dialogs/activity-end/activity-end.compon
 import { DialogsModule } from './dialogs/dialogs.module';
 import { InteractiveComponent } from './interactive/interactive.component';
 import { YesNoType2Component } from './activities/yes-no-type2/yes-no-type2.component';
+import { ShortAnswerComponent } from './activities/short-answer/short-answer.component';
 
 @NgModule({
   imports: [
@@ -54,7 +55,8 @@ import { YesNoType2Component } from './activities/yes-no-type2/yes-no-type2.comp
     YesNoComponent,
     ActivityEndComponent,
     InteractiveComponent,
-    YesNoType2Component
+    YesNoType2Component,
+    ShortAnswerComponent
   ],
   entryComponents: [
     VideoComponent,
@@ -65,7 +67,8 @@ import { YesNoType2Component } from './activities/yes-no-type2/yes-no-type2.comp
     YesNoComponent,
     ActivityEndComponent,
     InteractiveComponent,
-    YesNoType2Component
+    YesNoType2Component,
+    ShortAnswerComponent
     
   ],
   providers: [
