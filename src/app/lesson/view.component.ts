@@ -99,7 +99,7 @@ export class ViewComponent implements AfterViewInit {
         this.c_chapter  = value.chapter;
         this.c_unit     = value.unit;
         this.c_lesson   = value.id;
-        this.lessonsDBService.getLessonById(value.id).then(data => {
+        this.lessonsDBService.getLessonById(value.chapter,value.unit,value.id).then(data => {
           this.lesson = data;
           if (value.slide) this.currentSlide = value.slide;
           this.startSlides();
@@ -129,9 +129,9 @@ export class ViewComponent implements AfterViewInit {
     const bc = [];
     this.chaptersDBService.getChapterById(this.c_chapter).then((c: any) => {
       bc.push ( {name: c.name, url: `/chapter/${c.id}`} );
-      this.unitsDBService.getUnitById(this.c_unit).then((u: any) => {
+      this.unitsDBService.getUnitById(this.c_chapter, this.c_unit).then((u: any) => {
         bc.push ({name: u.name, url: `/unit/${c.id}/${u.id}`});
-        this.lessonsDBService.getLessonById(this.c_lesson).then((l: any) => {
+        this.lessonsDBService.getLessonById(this.c_chapter, this.c_unit, this.c_lesson).then((l: any) => {
           const slide = this.lesson.content[this.currentSlide];
           bc.push ({name: l.name, url: `${c.id}/${u.id}/${l.id}`});
           //bc.push ({name: slide.name, url: `${c.id}/${u.id}/${l.id}/${slide.id}`});

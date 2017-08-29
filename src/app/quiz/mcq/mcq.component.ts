@@ -44,7 +44,7 @@ export class MCQComponent{
   }
   ngOnInit() {
     this.data.path = 'assets/data/' + this.data.chapterid + '_' + this.data.unitid + '_' + this.data.lessonid + '/';
-    this.lessonsDBService.getLessonById(this.data.lessonid).then(lesson => {
+    this.lessonsDBService.getLessonById(this.data.chapterid, this.data.unitid, this.data.lessonid).then(lesson => {
       this.data.lesson = lesson;
       //load the question bank
       this.loadQuestionBank(this.data.path + this.data.lesson.exam[0].data.url);

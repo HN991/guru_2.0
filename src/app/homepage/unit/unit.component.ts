@@ -45,7 +45,7 @@ export class LessoninfoComponent implements OnInit {
 
   ngOnInit() {
     this.subscriptions.push(this.route.params.subscribe((value: Params) => {
-        this.unitsDBService.getUnitById(value.id).then((data:Unit) => {
+        this.unitsDBService.getUnitById(value.chapter, value.id).then((data:Unit) => {
           this.data = data;
           this.userdbService.get(`settings.unit_selectedLessonId_${value.chapter}_${value.id}`)
           .then((r:any)=>
@@ -54,7 +54,7 @@ export class LessoninfoComponent implements OnInit {
             this.selectedLessonId = data.lessons[0]);
           this.data.chapterid = value.chapter;
           this.createBreadCrumb();
-          this.lessonsDBService.getLessons(data.lessons).then((data:Array<Lesson>) => {
+          this.lessonsDBService.getLessons(value.chapter, value.id).then((data:Array<Lesson>) => {
             this.data.lessons = data;
             this.data.lessons.forEach((element:Lesson) => {
               element.marks = 0;
