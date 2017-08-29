@@ -93,7 +93,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
       if (this.type == 'textbook'){
           this.textbookDBService.getTextbook().then((pages: any) => {
             this.pages = pages;
-            this.lessonsDBService.getLessonById(value.lesson)
+            this.lessonsDBService.getLessonById(Number(value.chapter), Number(value.unit), Number(value.lesson))
             .then((lesson: any) => {
               this.textbookDBService.getTextbookById(lesson.textbook).then((bookPage: any) => {
                 this.loadPage(bookPage, value.page);
@@ -103,7 +103,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
         } else {
           this.shortnoteDBService.getShortNotes().then((pages: any) => {
             this.pages = pages;
-            this.lessonsDBService.getLessonById(value.lesson)
+            this.lessonsDBService.getLessonById(Number(value.chapter), Number(value.unit), Number(value.lesson))
             .then((lesson: any) => {
               this.shortnoteDBService.getShortNoteById(lesson.shortnote)
               .then((bookPage: any) => {

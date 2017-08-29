@@ -1,0 +1,901 @@
+{
+    "_id": "chapter_7",
+    "units": [
+        {
+            "id": 1,
+            "name": "අම්ල",
+            "color": "#ff0000",
+            "lessons": [
+                {
+                    "id": 1,
+                    "color": "#62ff00",
+                    "name": "අම්ල - හැඳින්වීම",
+                    "exam": [],
+                    "shortnote": 1,
+                    "textbook": 11,
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "අම්ල - හැඳින්වීම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_01.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "2",
+                            "name": "අම්ල - හැඳින්වීම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_02.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "id": 2,
+                    "color": "#62ff00",
+                    "name": "අම්ල",
+                    "exam": [],
+                    "shortnote": 1,
+                    "textbook": 12,
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "අම්ලයක් යනු කුමක් ද?",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_03.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "2",
+                            "name": "ප‍්‍රබල අම්ල",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_04.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "3",
+                            "name": "ප‍්‍රබල අම්ල",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_05.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "4",
+                            "name": "දුබල අම්ල",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_06.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "5",
+                            "name": "සාන්ද්‍ර අම්ල සහ තනුක අම්ල",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_07.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "6",
+                            "name": "සාන්ද්‍ර අම්ල සහ තනුක අම්ල",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_08.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "7",
+                            "name": "අම්ලවල ගුණ",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_09.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "8",
+                            "name": "අම්ලවල ගුණ",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_10.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "9",
+                            "name": "අම්ලවල ගුණ",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_11.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "10",
+                            "name": "අම්ලවල ගුණ",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_12.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "11",
+                            "name": "අම්ල කිහිපයක භාවිත අවස්ථා",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_13.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "12",
+                            "name": "අම්ල කිහිපයක භාවිත අවස්ථා",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_14.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "13",
+                            "name": "අම්ල කිහිපයක භාවිත අවස්ථා",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_15.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "14",
+                            "name": "අම්ල කිහිපයක භාවිත අවස්ථා",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_16.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "15",
+                            "name": "සාරාංශය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_17.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "16",
+                            "name": "අභ්‍යාසය 1",
+                            "type": "activity",
+                            "data": {
+                                "id": "slide_18",
+                                "url": "html5\/slide_18\/slide_18.js",
+                                "call": "slide_18"
+                            }
+                        },
+                        {
+                            "id": "17",
+                            "name": "අභ්‍යාසය 2",
+                            "type": "activity",
+                            "data": {
+                                "id": "slide_19",
+                                "url": "html5\/slide_19\/slide_19.js",
+                                "call": "slide_19"
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": 2,
+            "name": "භස්ම",
+            "color": "#ff0000",
+            "lessons": [
+                {
+                    "id": 1,
+                    "color": "#62ff00",
+                    "name": "භස්ම - හැඳින්වීම",
+                    "exam": [
+                        {
+                            "id": "1",
+                            "name": "ප්‍රශ්ණ පත්‍රය ",
+                            "data": {
+                                "url": "quiz\/question_bank.xml"
+                            }
+                        }
+                    ],
+                    "shortnote": 1,
+                    "textbook": 13,
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "භස්ම - හැඳින්වීම",
+                            "adaptive": true,
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_01.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "2",
+                            "name": "භස්ම - හැඳින්වීම",
+                            "adaptive": true,
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_02.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "3",
+                            "name": "භස්ම - හැඳින්වීම",
+                            "adaptive": true,
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_03.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "4",
+                            "name": "භස්මයක් යනු කුමක් ද?",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_04.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "id": 2,
+                    "color": "#62ff00",
+                    "name": "භස්ම",
+                    "exam": [],
+                    "shortnote": 1,
+                    "textbook": 14,
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "ප‍්‍රබල භස්ම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_05.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "2",
+                            "name": "දුබල  භස්ම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_06.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "3",
+                            "name": "භස්මවල ගුණ",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_07.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "4",
+                            "name": "භස්මවල ගුණ",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_08.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "5",
+                            "name": "භස්ම කිහිපයක භාවිත අවස්ථා",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_09.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "id": 3,
+                    "color": "#62ff00",
+                    "name": "අම්ල භස්ම දර්ශක",
+                    "exam": [],
+                    "shortnote": 1,
+                    "textbook": 11,
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "අම්ල භස්ම දර්ශක",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_10.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "2",
+                            "name": "දර්ශක භාවිතයෙන් අම්ල භස්ම හඳුනාගැනීම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_11.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "3",
+                            "name": "දර්ශක භාවිතයෙන් අම්ල භස්ම හඳුනාගැනීම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_12.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "4",
+                            "name": "දර්ශක භාවිතයෙන් අම්ල භස්ම හඳුනාගැනීම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_13.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "id": 4,
+                    "color": "#62ff00",
+                    "name": "pH පරිමාණය",
+                    "exam": [],
+                    "shortnote": 1,
+                    "textbook": 12,
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "pH පරිමාණය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_14.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "id": 5,
+                    "color": "#62ff00",
+                    "name": "pH කඩදාසි",
+                    "exam": [],
+                    "shortnote": 1,
+                    "textbook": 13,
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "pH කඩදාසි",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_15.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "id": 6,
+                    "color": "#62ff00",
+                    "name": "භස්ම",
+                    "exam": [],
+                    "shortnote": 1,
+                    "textbook": 14,
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "අභ්‍යාසය 1",
+                            "type": "activity",
+                            "data": {
+                                "id": "slide_16",
+                                "url": "html5\/slide_16\/slide_16.js",
+                                "call": "slide_16"
+                            }
+                        },
+                        {
+                            "id": "2",
+                            "name": "අභ්‍යාසය 2",
+                            "type": "activity",
+                            "data": {
+                                "id": "slide_17",
+                                "url": "html5\/slide_17\/slide_17.js",
+                                "call": "slide_17"
+                            }
+                        },
+                        {
+                            "id": "3",
+                            "name": "අභ්‍යාසය 3",
+                            "type": "activity",
+                            "data": {
+                                "id": "slide_18",
+                                "url": "html5\/slide_18\/slide_18.js",
+                                "call": "slide_18"
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": 3,
+            "name": "ලවණ ",
+            "color": "#ff0000",
+            "lessons": [
+                {
+                    "id": 1,
+                    "color": "#62ff00",
+                    "name": "ලවණ - හැඳින්වීම",
+                    "exam": [],
+                    "shortnote": 1,
+                    "textbook": 11,
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "ලවණ - හැඳින්වීම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_01.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "2",
+                            "name": "ලවණ - හැඳින්වීම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_02.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "3",
+                            "name": "ලවණ - හැඳින්වීම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_03.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "id": 2,
+                    "color": "#62ff00",
+                    "name": "ලවණ",
+                    "exam": [],
+                    "shortnote": 1,
+                    "textbook": 12,
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "ලවණවල ආම්ලික භාස්මික ස්වභාවය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_04.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "2",
+                            "name": "",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_05.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "3",
+                            "name": "ලවණ කිහිපයක භාවිත අවස්ථා",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_06.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "4",
+                            "name": "ලවණ කිහිපයක භාවිත අවස්ථා",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_07.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "id": 3,
+                    "color": "#62ff00",
+                    "name": "සාරාංශය",
+                    "exam": [],
+                    "shortnote": 1,
+                    "textbook": 13,
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "සාරාංශය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_08.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "id": 4,
+                    "color": "#62ff00",
+                    "name": "ලවණ",
+                    "exam": [],
+                    "shortnote": 1,
+                    "textbook": 14,
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "අභ්‍යාසය 1",
+                            "type": "activity",
+                            "data": {
+                                "id": "slide_16",
+                                "url": "html5\/slide_16\/slide_16.js",
+                                "call": "slide_16"
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": 4,
+            "name": "උදාසීනීකරණය ",
+            "color": "#ff0000",
+            "lessons": [
+                {
+                    "id": 1,
+                    "color": "#62ff00",
+                    "name": "උදාසීනීකරණය - හැඳින්වීම",
+                    "exam": [],
+                    "shortnote": 1,
+                    "textbook": 11,
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "උදාසීනීකරණය - හැඳින්වීම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_01.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "2",
+                            "name": "උදාසීනීකරණය - හැඳින්වීම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_02.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "2",
+                            "name": "උදාසීනීකරණය - හැඳින්වීම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_03.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "id": 2,
+                    "color": "#62ff00",
+                    "name": "උදාසීනීකරණය",
+                    "exam": [],
+                    "shortnote": 1,
+                    "textbook": 12,
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "උදාසීනීකරණය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_04.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "2",
+                            "name": "උදාසීනීකරණය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_05.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "id": 3,
+                    "color": "#62ff00",
+                    "name": "අම්ල - භස්ම උදාසීනීකරණ ප‍්‍රතික‍්‍රියා",
+                    "exam": [],
+                    "shortnote": 1,
+                    "textbook": 13,
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "අම්ල - භස්ම උදාසීනීකරණ ප‍්‍රතික‍්‍රියා භාවිතයේ යෙදෙන අවස්ථා",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_6.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "2",
+                            "name": "අම්ල - භස්ම උදාසීනීකරණ ප‍්‍රතික‍්‍රියා භාවිතයේ යෙදෙන අවස්ථා",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_7.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "id": 4,
+                    "color": "#62ff00",
+                    "name": "උදාසීනීකරණය",
+                    "exam": [],
+                    "shortnote": 1,
+                    "textbook": 14,
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "අභ්‍යාසය 1",
+                            "type": "activity",
+                            "data": {
+                                "id": "slide_16",
+                                "url": "html5\/slide_16\/slide_16.js",
+                                "call": "slide_16"
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

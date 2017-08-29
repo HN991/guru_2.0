@@ -108,7 +108,7 @@ export class QuizComponent implements OnInit {
       if (this.data.lessonid) {
         subPath += "_"+this.data.lessonid
         //Loading question bank
-        this.lessonsDBService.getLessonById(this.data.lessonid).then(lesson => {
+        this.lessonsDBService.getLessonById(this.data.chapterid, this.data.unitid, this.data.lessonid).then(lesson => {
           this.data.lesson = lesson;
           if (this.data.lesson.exam != undefined && this.data.lesson.exam.length > 0){
             this.loadQuestionBank(this.data.chapterid, this.data.unitid, this.data.lessonid).then(val =>

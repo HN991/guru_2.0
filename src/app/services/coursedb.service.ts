@@ -98,30 +98,13 @@ export class ChaptersDBService extends mainDB {
             }, error => {
                 this.http.get('assets/chapters.json?' + Date.now())
                 .toPromise().then((result:any) => {
-                    this.chapters = this.map(result.chapters);
+                    this.chapters = this.map(result.json().chapters);
                     resolve(this.chapters);
                 });
             })
         });
     }
-    /* public getChapterById(id: any){
-        return new Promise((resolve, reject) => {
-            this.database.find({
-                selector: {
-                    "chapters" : {
-                        "id": {
-                            "$eq":id
-                        }, 
-                    }
-                }
-            }).then(function (result) {
-                resolve(result.docs);
-            }).catch(function (err) {
-                resolve(err);
-            });
-        });
-    } */
-    public getChapterById(id: any){
+    public getChapterById(id: number){
         return new Promise((resolve, reject) => {
             this.getAllChapters().then(res => {
                 resolve(this.chapters[id]);
@@ -143,22 +126,24 @@ export class UnitsDBService extends mainDB {
         });
         return mapto;
     }
-    public getAllUinits(){
+    public getAllUinits(chapter_Id: number){
         return new Promise<any>((resolve, reject) => {
-            this.database.get("units")
-            .then( (result:any) =>{
+            let dbName = `chapter_${chapter_Id}`;
+            this.database.get(dbName)
+            .then( (result: any) =>{
                 this.units = this.map(result.units);
                 resolve(this.units);
-            }, error => {
-                this.http.get('assets/units.json?' + Date.now())
-                .toPromise().then((result:any) => {
-                    this.units = this.map(result.units);
+            }).catch(error => {
+                this.http.get(`assets/${dbName}.json?` + Date.now())
+                .toPromise().then((result: any) => {
+                    this.units = this.map(result.json().units);
                     resolve(this.units);
                 });
             })
         });        
     }
-    public getUnits(ids:Array<number>){
+
+    /* public getUnits(ids:Array<number>){
         return new Promise((resolve, reject) => {
             this.getAllUinits().then(res => {
                 let o = [];
@@ -168,21 +153,11 @@ export class UnitsDBService extends mainDB {
                 resolve(o);
             });
         });
-    }
-    /* public getUnitById(id: any){
-        return new Promise((resolve, reject) => {
-            this.database.find({
-                selector: { "units.id": {"$eq":[Number(id)]} }
-            }).then(function (result) {
-                resolve(result.docs);
-            }).catch(function (err) {
-                resolve(err);
-            });
-        });
     } */
-    public getUnitById(id: any){
+
+    public getUnitById(chapter_Id: number, id: number){
         return new Promise((resolve, reject) => {
-            this.getAllUinits().then(res => {
+            this.getAllUinits(chapter_Id).then(res => {
                 resolve(this.units[id]);
             });
         });
@@ -193,7 +168,7 @@ export class UnitsDBService extends mainDB {
 export class LessonsDBService extends mainDB {
     data: any = false;
     lessons:Lesson[];
-    constructor(private http: Http){ super(); }
+    constructor(private http: Http, private unitsDBService: UnitsDBService){ super(); }
     protected map(json:any){
         let mapto = [];
         json.forEach(element => {
@@ -202,46 +177,19 @@ export class LessonsDBService extends mainDB {
         });
         return mapto;
     }
-    public getAllLessons(){
+    public getLessons(chapter_id: number, unit_id: number){
         return new Promise<any>((resolve, reject) => {
-            this.database.get("lessons")
-            .then( (result:any) =>{
+            this.unitsDBService.getUnitById(chapter_id, unit_id)
+            .then((result:any) =>{
                 this.lessons = this.map(result.lessons);
                 resolve(this.lessons);
-            }, error => {
-                this.http.get('assets/lessons.json?' + Date.now())
-                .toPromise().then((result:any) => {      
-                    this.lessons = this.map(result.lessons);
-                    resolve(this.lessons);
-                });
             })
         });
     }
-    /* public getLessonById(id: any){
+
+    public getLessonById(chapter_id: number, unit_id: number, id: any){
         return new Promise((resolve, reject) => {
-            this.database.find({
-                selector: { "lesson.id": {"$eq":[Number(id)]} }
-            }).then(function (result) {
-                resolve(result.docs);
-            }).catch(function (err) {
-                resolve(err);
-            });
-        });
-    } */
-    public getLessons(ids:Array<number>){
-        return new Promise((resolve, reject) => {
-            this.getAllLessons().then(res => {
-                let o = [];
-                ids.forEach(element => {
-                    o[element] = this.lessons[element];
-                });
-                resolve(o);
-            });
-        });
-    }
-    public getLessonById(id: any){
-        return new Promise((resolve, reject) => {
-            this.getAllLessons().then(res => {
+            this.getLessons(chapter_id, unit_id).then(res => {
                 resolve(this.lessons[id]);
             });
         });   
@@ -296,7 +244,7 @@ export class TextbookDBService extends mainDB {
             }, error => {
                 this.http.get('assets/textbook.json?' + Date.now())
                 .toPromise().then((result:any) => {      
-                    this.textbook = this.map(result.textbook);
+                    this.textbook = this.map(result.json().textbook);
                     resolve(this.textbook);
                 });
             })
@@ -351,7 +299,7 @@ export class ShortnoteDBService extends mainDB {
             }, error => {
                 this.http.get('assets/shortnote.json?' + Date.now())
                 .toPromise().then((result:any) => {      
-                    this.shortnote = this.map(result.shortnote);
+                    this.shortnote = this.map(result.json().shortnote);
                     resolve(this.shortnote);
                 });
             })
@@ -359,17 +307,6 @@ export class ShortnoteDBService extends mainDB {
     }
 
     public getShortNoteById(id: any){
-        /* return new Promise((resolve, reject) => {
-            this.database.find({
-                selector: { "shortnote.id": {"$eq":[Number(id)]} }
-            }).then(function (result) {
-                resolve(result.docs);
-            }).catch(function (err) {
-                this.shortnote.forEach(element => {
-                    if (element.id == id) resolve(element);
-                });
-            });
-        }); */
         return new Promise((resolve, reject) => {
             this.getShortNotes().then(res => {
                 this.shortnote.forEach(element => {
@@ -378,28 +315,4 @@ export class ShortnoteDBService extends mainDB {
             });
         });
     }
-
-/*     public getShortNotes(){
-        return new Promise<any>((resolve, reject) => {
-            this.getData().then( (result:any) => {
-                resolve(result.shortnote);
-            }, error => {
-                this.http.get('assets/shortnote.json?' + Date.now()).toPromise().then(response => {
-                    this.data = response.json();
-                    resolve(this.data.shortnote);
-                });
-            })
-        });        
-    }
-    public getShortNoteById(id: any){
-        return new Promise((resolve, reject) => {
-            this.database.find({
-                selector: { "shortnote.id": {"$eq":[Number(id)]} }
-            }).then(function (result) {
-                resolve(result.docs);
-            }).catch(function (err) {
-                resolve(err);
-            });
-        });
-    } */
 }

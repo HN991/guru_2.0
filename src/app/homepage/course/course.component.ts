@@ -38,7 +38,7 @@ export class InfoComponent implements OnInit {
           if (this.data.poster != undefined){
             this.poster = 'assets/data/' + this.data.id + '/' + this.data.poster;
           }
-          this.unitsDBService.getUnits(data.units).then(data => {
+          this.unitsDBService.getAllUinits(this.data.id).then(data => {
             this.data.units = data;
           });
         });

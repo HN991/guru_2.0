@@ -52,10 +52,10 @@ export class SidebarComponent implements OnInit {
         this.chaptersDBService.getChapterById(Number(pageData[1])).then((chapter: any) => {
           this.iconService.buildUnitIcon(chapter.icon);
           this.selectedChapter = chapter;
-          this.unitsDBService.getUnits(chapter.units).then(result =>{
+          this.unitsDBService.getAllUinits(chapter.id).then(result =>{
             this.units = result;
             if (pageData[0] == 'unit') {
-              this.unitsDBService.getUnitById(pageData[2]).then((unit: any) => {
+              this.unitsDBService.getUnitById(chapter.id, Number(pageData[2])).then((unit: any) => {
                 this.selectedUnit = unit;
               }); 
             }
