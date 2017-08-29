@@ -11,7 +11,7 @@ export class EndComponent implements OnInit {
 
   @Input() chapter: number;
   @Input() unit: number;
-  @Input() lesson: number;
+  @Input() lesson: any;
   @Input() isDialog: boolean = true;
   @Input() heading: string = "";
 
