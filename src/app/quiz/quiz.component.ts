@@ -25,6 +25,8 @@ export class QuizComponent implements OnInit {
 
   dataFound = false;
 
+  lesson:any;
+
   settings:any;
   question_bank:Question[] = [];
   question_bank_length_array = [];
@@ -356,6 +358,7 @@ export class QuizComponent implements OnInit {
                                 'මෙම පාඩම සම්බන්දයෙන් ඔබගේ දැනුම සාමාන්‍ය මට්ටමක පවතී.' 
     };
     this.resultsPage.data = o;
+    this.resultsPage.lesson = this.lesson;
     this.resultsPage.unitid   = this.data.unitid;;
     this.resultsPage.lessonid = this.data.lessonid;;
 

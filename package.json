@@ -6,6 +6,7 @@
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
+    "prod": "ng build --target=production --environment=prod --base-href=./",
     "build-phonegap": "ng build --output-path 'phonegap/www' --prod && cp -r phonegap/res phonegap/www/ && cd phonegap && phonegap build android",
     "test-android": "npm run build-phonegap && cd phonegap/platforms/android/build/outputs/apk && adb install -r android-debug.apk",
     "test": "ng test",
