@@ -16,13 +16,16 @@ export class McqComponent implements ContentComponentInterface, OnInit {
   @Output() callBack: EventEmitter<Object> = new EventEmitter();
   @ViewChild("contentDiv") contentDiv:HTMLDivElement;
   @ViewChildren('options') options: QueryList<MdCheckboxModule>;
-  answerd;
+  answerd:boolean = false;
+  correctTick:boolean = false;
   correct = null;
   scale: number = 1;
   pattern: Array<Number>;
   review: boolean = false;
   // data.review = true;
   subscriptions: Array<Subscription> = []
+
+  cssClasses: Array<String> = [];
 
   constructor(private pageService: PageService,private changeDetectorRef: ChangeDetectorRef) { }
 
@@ -94,23 +97,56 @@ export class McqComponent implements ContentComponentInterface, OnInit {
   doChange(event){
     let target = event.source;
     let checkedIndex = parseInt(target.value);
-    this.options.toArray().forEach((elem: any) => {elem.checked = false; });
+    this.correctTick = false;
+    console.log("tick index is : " + checkedIndex + " Correct answer is : " + this.data.correct);
+    if(checkedIndex == this.data.correct){
+      this.correctTick = true;
+      console.log("tick true");
+    }
+    this.options.toArray().forEach((elem: any) => {elem.checked = false;this.cssClasses[elem.value-1] = ""; });
     target.checked = true;
     this.pattern.push(checkedIndex);
+    
   }
 
   checkAnswer(){
+    this.answerd = true;
+    //let a =document.getElementsByClassName('answers');
+    var i = 0;
     let answer = this.options.toArray().forEach((elem: any) => {
-      if(elem.checked){
-        console.log(elem.value);
-        if(elem.value == this.data.correct){
-          console.log('Answer is true');
-        }
-        else{
-          console.log('Answer is wrong. Data are : ' + this.data.correct);
+      if(elem.checked && elem.value != this.data.correct){
+          // console.log('Answer is true : ' + `qanswers${elem.value}`);
+          // let divToChange = document.getElementById(`qanswers${elem.value}`);
+          // divToChange.className = "true-answer";
+          this.cssClasses[i] = "wrong-answer";
+          this.cssClasses[this.data.correct-1] = "true-answer";
+      }
+      else if(elem.checked && elem.value == this.data.correct){
+        this.cssClasses[i] = "true-answer";
+      }
+      i++;
+    });
+  }
+
+  cssClass(answerid,tick){
+    return this.cssClasses[answerid];
+    /*
+    let cssClasses;
+    if(this.answerd && tick){
+      console.log("Answered to the question");
+      if(answerid == this.data.correct){
+        cssClasses = {
+        'true-answer': true,
         }
       }
-    });
+      else{
+        cssClasses = {
+        'wrong-answer': true,
+        }
+      }
+      return cssClasses;
+    }
+    */
   }
 
 }

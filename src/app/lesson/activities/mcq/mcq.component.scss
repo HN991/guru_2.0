@@ -48,6 +48,10 @@
     color: white;
 }
 
-/deep/ .mat-checkbox-background{
-    background-color: yellow !important;
+.true-answer /deep/ .mat-checkbox-background{
+    background-color: green !important;
+}
+
+.wrong-answer /deep/ .mat-checkbox-background{
+    background-color: red !important;
 }

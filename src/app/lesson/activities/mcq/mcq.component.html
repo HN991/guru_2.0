@@ -10,7 +10,7 @@
           </p>
         </md-radio-group>-->
         <div *ngFor="let ans of data.answer; let i = index;" >
-          <md-checkbox class="amber" #options 
+          <md-checkbox class="answers" id="qanswers{{i+1}}" #options [ngClass]="cssClass(i)"
                 [disableRipple]="true" 
                 [checked]="ans.checked"
                 (change)="doChange($event)" value="{{i+1}}">{{ans.text}}
