@@ -1,12 +1,33 @@
-<p>
-  <md-radio-group>
-    <div *ngFor="let ans of data.data.answer; let i = index;" >
-      <md-radio-button value="{{i}}" (click)="answer(i)">{{ans}}</md-radio-button>
+<div #contentDiv id="contentDiv">
+  <div id="dragDropMainDiv" class='wrapper' [style.width]="(data.mainImage.width*scale)+'px'" >
+    <img id="mainImage" class="question-img" [style.width]="(data.mainImage.width*scale)+'px'" [style.height]="(data.mainImage.height*scale)+'px'" [style.top]="0" [style.left]="0" src="assets/question/mcq/1/main.png"> 
+    <div class="questions">
+      <div class="question-header" [style.width]="990*scale+'px'" [style.height]="137*scale+'px'" [style.top]="149*scale+'px'" [style.left]="666*scale+'px'">{{data.title}}</div>
+      <div class="question-answers" [style.width]="980*scale+'px'" [style.height]="564*scale+'px'" [style.top]="347*scale+'px'" [style.left]="666*scale+'px'">
+        <!--<md-radio-group>
+          <p *ngFor="let ans of data.data.answer; let i = index;" >
+            <md-radio-button value="{{i}}" (click)="answer(i)">{{ans.text}}</md-radio-button>
+          </p>
+        </md-radio-group>-->
+        <div *ngFor="let ans of data.answer; let i = index;" >
+          <md-checkbox class="amber" #options 
+                [disableRipple]="true" 
+                [checked]="ans.checked"
+                (change)="doChange($event)" value="{{i+1}}">{{ans.text}}
+          </md-checkbox>
+        </div>
+
+        <!--<button md-button *ngIf="correct === null" (click)="check()">Check</button>
+
+        <button md-button *ngIf="correct === true" (click)="end()">Correct</button>
+        <button md-button *ngIf="correct === false" (click)="end_goback()">Incorrect</button>-->
+      </div>
     </div>
-  </md-radio-group>
-
-  <button md-button *ngIf="correct === null" (click)="check()">Check</button>
-
-  <button md-button *ngIf="correct === true" (click)="end()">Correct</button>
-  <button md-button *ngIf="correct === false" (click)="end_goback()">Incorrect</button>
-</p>
+    <div *ngIf="review">
+      <img hidden id="resetImage" (click)="reset_btn()" class="reset-img" [style.width]="(data.resetImage.width*scale)+'px'" [style.height]="(data.resetImage.height*scale)+'px'" [style.top]="data.resetImage.top*scale+'px'" [style.left]="data.resetImage.left*scale+'px'" src="assets/question/mcq/1/reset.png"> 
+      <img id="doneImage" (click)="done()" class="done-img" [style.width]="(data.doneImage.width*scale)+'px'" [style.height]="(data.doneImage.height*scale)+'px'" [style.top]="data.doneImage.top*scale+'px'" [style.left]="data.doneImage.left*scale+'px'" src="assets/question/mcq/1/done.png">
+    </div>  
+    <img id="resetImage" (click)="end_goback()" class="reset-img" [style.width]="(data.backImage.width*scale)+'px'" [style.height]="(data.backImage.height*scale)+'px'" [style.top]="data.backImage.top*scale+'px'" [style.left]="data.backImage.left*scale+'px'" src="assets/question/mcq/1/back.png"> 
+    <img id="doneImage" (click)="end()" class="done-img" [style.width]="(data.nextImage.width*scale)+'px'" [style.height]="(data.nextImage.height*scale)+'px'" [style.top]="data.nextImage.top*scale+'px'" [style.left]="data.nextImage.left*scale+'px'" src="assets/question/mcq/1/next.png">
+  </div>
+</div>

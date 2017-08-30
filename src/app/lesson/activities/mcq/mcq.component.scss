@@ -1,0 +1,53 @@
+#contentDiv{
+    width: 100% ; 
+    height: calc(100% - 25px); 
+    // text-align: -webkit-center;
+}
+
+#dragDropMainDiv{
+    position: relative;
+    margin: 0 auto
+}
+
+.question-img{
+     //   margin-left: 100px;
+   // width: 508px;
+    position: absolute;
+}
+
+.done-img{
+    cursor: pointer;
+    position: absolute;
+    box-shadow: 1px 6px 8px #5a5d5d;
+    border-radius: 362px;
+}
+
+.reset-img{
+    cursor: pointer;
+    position: absolute;
+    box-shadow: 1px 6px 8px #5a5d5d;
+    border-radius: 362px;
+    
+}
+
+#subImage{
+    position: absolute;
+}
+
+.questions{
+    position: absolute;
+}
+
+.question-header{
+    position: absolute;
+    color: white;
+}
+
+.question-answers{
+    position: absolute;
+    color: white;
+}
+
+/deep/ .mat-checkbox-background{
+    background-color: yellow !important;
+}
