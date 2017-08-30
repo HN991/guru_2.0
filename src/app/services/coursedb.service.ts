@@ -2,6 +2,7 @@ import { NgZone, Injectable } from '@angular/core';
 import { PouchDBService } from './pouchdbservice.service';
 import { Headers, Http } from '@angular/http';
 import * as PouchDB from 'pouchdb';
+import 'rxjs/add/operator/toPromise'
 
 export class Chapter{
     id:number;
@@ -91,17 +92,21 @@ export class ChaptersDBService extends mainDB {
     }
     public getAllChapters(){
         return new Promise<any>((resolve, reject) => {
-            this.database.get("chapters")
-            .then( (result:any) =>{
-                this.chapters = this.map(result.chapters);
+            if (this.chapters){
                 resolve(this.chapters);
-            }, error => {
-                this.http.get('assets/chapters.json?' + Date.now())
-                .toPromise().then((result:any) => {
-                    this.chapters = this.map(result.json().chapters);
+            } else {
+                this.database.get("chapters")
+                .then( (result:any) =>{
+                    this.chapters = this.map(result.chapters);
                     resolve(this.chapters);
-                });
-            })
+                }, error => {
+                    this.http.get('assets/chapters.json?' + Date.now())
+                    .toPromise().then((result:any) => {
+                        this.chapters = this.map(result.json().chapters);
+                        resolve(this.chapters);
+                    });
+                })
+            }
         });
     }
     public getChapterById(id: number){
@@ -116,7 +121,8 @@ export class ChaptersDBService extends mainDB {
 @Injectable()
 export class UnitsDBService extends mainDB {
     data: any = false;
-    units:Unit[];
+    units: Array<Unit[]> = new Array(); //[Unit[]];
+    chapter: number;
     constructor(private http: Http){ super(); }
     protected map(json:any){
         let mapto = [];
@@ -128,18 +134,26 @@ export class UnitsDBService extends mainDB {
     }
     public getAllUinits(chapter_Id: number){
         return new Promise<any>((resolve, reject) => {
-            let dbName = `chapter_${chapter_Id}`;
-            this.database.get(dbName)
-            .then( (result: any) =>{
-                this.units = this.map(result.units);
-                resolve(this.units);
-            }).catch(error => {
-                this.http.get(`assets/${dbName}.json?` + Date.now())
-                .toPromise().then((result: any) => {
-                    this.units = this.map(result.json().units);
-                    resolve(this.units);
-                });
-            })
+            if (this.chapter == chapter_Id && this.units[chapter_Id]){
+                resolve(this.units[chapter_Id]);
+            } else {
+                let dbName = `chapter_${chapter_Id}`;
+                this.database.get(dbName)
+                .then( (result: any) =>{
+                    let units = this.map(result.units);
+                    this.units[chapter_Id] = units;
+                    this.chapter = chapter_Id;
+                    resolve(units);
+                }).catch(error => {
+                    this.http.get(`assets/${dbName}.json?` + Date.now())
+                    .toPromise().then((result: any) => {
+                        let units = this.map(result.json().units);
+                        this.units[chapter_Id] = units;
+                        this.chapter = chapter_Id;
+                        resolve(this.units[chapter_Id]);
+                    });
+                })
+            }
         });        
     }
 
@@ -158,7 +172,7 @@ export class UnitsDBService extends mainDB {
     public getUnitById(chapter_Id: number, id: number){
         return new Promise((resolve, reject) => {
             this.getAllUinits(chapter_Id).then(res => {
-                resolve(this.units[id]);
+                resolve(this.units[chapter_Id][id]);
             });
         });
     }
@@ -168,6 +182,8 @@ export class UnitsDBService extends mainDB {
 export class LessonsDBService extends mainDB {
     data: any = false;
     lessons:Lesson[];
+    chapter: number;
+    unit: number;
     constructor(private http: Http, private unitsDBService: UnitsDBService){ super(); }
     protected map(json:any){
         let mapto = [];
@@ -177,13 +193,19 @@ export class LessonsDBService extends mainDB {
         });
         return mapto;
     }
-    public getLessons(chapter_id: number, unit_id: number){
+    public getLessons(chapter_Id: number, unit_Id: number){
         return new Promise<any>((resolve, reject) => {
-            this.unitsDBService.getUnitById(chapter_id, unit_id)
-            .then((result:any) =>{
-                this.lessons = this.map(result.lessons);
+            if (this.chapter == chapter_Id && this.unit == unit_Id &&this.lessons){
                 resolve(this.lessons);
-            })
+            } else {
+                this.unitsDBService.getUnitById(chapter_Id, unit_Id)
+                .then((result:any) =>{
+                    this.lessons = this.map(result.lessons);
+                    this.chapter = chapter_Id;
+                    this.unit = unit_Id;
+                    resolve(this.lessons);
+                })
+            }
         });
     }
 

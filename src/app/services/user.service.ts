@@ -1,11 +1,13 @@
-import { Injectable } from '@angular/core';
+import { Injectable, EventEmitter } from '@angular/core';
 import { Router, NavigationEnd } from '@angular/router';
 import { environment } from '../../environments/environment';
 
 @Injectable()
 export class UserService {
-  public _isLogged:boolean = true;
+  private static _isLogged:boolean = false;
   private static redirectAfterLogin:string='home';
+
+  public static loginEvent:EventEmitter<any> = new EventEmitter();
 
   subscriptions = [];
 
@@ -19,8 +21,7 @@ export class UserService {
         i = i > 0 ? i - 1 : url.length;
         let _currentPage = url.substr(1, i);
         
-        if (environment.production)
-          if (!this._isLogged && 
+          if (!UserService.isLogged() && 
             _currentPage != '' && 
             _currentPage != "login" && 
             _currentPage != "register"){
@@ -37,15 +38,16 @@ export class UserService {
     });
   }
 
-  isLogged(){
-    return this._isLogged;
+  static isLogged(){
+    return UserService._isLogged;
   }
-  
-  login(val = true){
-    this._isLogged = val;
-    return new Promise((resolve, reject) => {
-      resolve(this._isLogged);
-    });
+   
+  static login(val = true){
+    UserService._isLogged = val;
+    UserService.loginEvent.emit(val);
+    /* return new Promise((resolve, reject) => {
+      resolve(UserService._isLogged);
+    }); */
   }
 
 }

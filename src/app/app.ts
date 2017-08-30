@@ -34,6 +34,8 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
   private history: Array<any>= [];
   current_page;
 
+  userLoggerd:Boolean;
+
   @ViewChild('sidenav') sidenav: MdSidenav;
   @ViewChild('sidenavRight') sidenavRight: MdSidenav;
   @ViewChild('sidebar') sidebar: SidebarComponent;
@@ -65,9 +67,11 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
         private soundService: SoundService
         ){
 
-          //if (environment.production) this.userService.login(false);
-          //this.userService.login(false);
-
+          UserService.login(false);
+          UserService.loginEvent.subscribe(val =>{
+            this.userLoggerd = val;    
+          })
+          
           document.addEventListener('DOMContentLoaded', () => {
           }, false);
   }
@@ -95,6 +99,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
   }
 
   ngOnInit() {
+
     this.pageService.fullscreen.subscribe((val: boolean) => {
       setTimeout(()=> {
         let realHeight = this.header ? this.header.realHeight : 0;

@@ -7,6 +7,7 @@
     "start": "ng serve",
     "build": "ng build",
     "prod": "ng build --target=production --environment=prod --base-href=./",
+    "prod-dist": "ng build --target=production --environment=prod --base-href=./ && rm -rf electron/dist/assets/data && zip dist.zip electron/dist/* -r && scp -i ~/serverkeys/headstart_lms.pem dist.zip  ubuntu@52.74.20.17:~/",
     "build-phonegap": "ng build --output-path 'phonegap/www' --prod && cp -r phonegap/res phonegap/www/ && cd phonegap && phonegap build android",
     "test-android": "npm run build-phonegap && cd phonegap/platforms/android/build/outputs/apk && adb install -r android-debug.apk",
     "test": "ng test",

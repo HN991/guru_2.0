@@ -56,7 +56,7 @@ export class HomeComponent implements AfterViewInit {
 
       this.chaptersDBService.getAllChapters().then(val => this.chapters = val);
 
-      if (!this.userService.isLogged) return;
+      if (!UserService.isLogged()) return;
 
       this.userdb.get('firsttime_dialog').then((res:any)=>{
           if ((res.value == undefined || !res.value) && !window['firsttime']) this.showDialog();

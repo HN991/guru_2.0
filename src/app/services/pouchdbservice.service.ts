@@ -1,5 +1,6 @@
 import { NgZone, Injectable, EventEmitter } from '@angular/core';
 import * as PouchDB from 'pouchdb';
+import 'rxjs/add/operator/toPromise'
 
 @Injectable()
 export class PouchDBService {

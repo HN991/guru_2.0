@@ -43,13 +43,13 @@ export class SidebarComponent implements OnInit {
       const pageData: string[] = this.pageService.getCurrentPageData();
       this.current_page = val;
 
-      this.selectedChapter = undefined;
+      this.selectedChapter = Number(pageData[1]);
       this.selectedUnit = undefined;
 
-      if  (pageData[0] != 'unit') this.units = undefined;
+      if (pageData[0] != 'unit') this.units = undefined;
 
       if (pageData[0] == 'chapter' || pageData[0] == 'unit'){
-        this.chaptersDBService.getChapterById(Number(pageData[1])).then((chapter: any) => {
+        this.chaptersDBService.getChapterById(this.selectedChapter).then((chapter: any) => {
           this.iconService.buildUnitIcon(chapter.icon);
           this.selectedChapter = chapter;
           this.unitsDBService.getAllUinits(chapter.id).then(result =>{

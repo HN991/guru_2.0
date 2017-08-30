@@ -1,12 +1,12 @@
 <td-layout navigationRoute="/" layout="row">
-    <app-header-comp *ngIf="userService.isLogged()" #header
+    <app-header-comp *ngIf="userLoggerd" #header
     id="head" [data]="headerData" (callBack)="headerCallBack($event)"
     [_height]="style.head.height"
     ></app-header-comp>
     <div id="body" [style.height]="style.body.height" [style.padding-top]="style.body.paddingTop"
     [style.background-image]="'url(assets/images/main-background.png)'">
         <md-sidenav-container>
-            <md-sidenav *ngIf="userService.isLogged()" #sidenav mode="side" opened="true" flex="25">
+            <md-sidenav *ngIf="userLoggerd" #sidenav mode="side" opened="true" flex="25">
                 <app-home-sidebar #sidebar [appdata]="headerData"
                     (callBack)="handleSideBarCallbackEvent($event)"></app-home-sidebar>
             </md-sidenav>

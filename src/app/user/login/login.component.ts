@@ -14,15 +14,17 @@ export class LoginComponent implements OnInit {
   constructor(
     private router: Router,
     private userService: UserService,
-  ) { }
+  ) {
+    UserService.loginEvent.subscribe((val)=>{
+      if (val) this.router.navigate(['home']);
+    });
+  }
 
   ngOnInit() {
   }
 
   login(){
-    this.userService.login().then((val)=>{
-      if (val) this.router.navigate(['home']);
-    });
+    UserService.login(true);
   }
 
   register(){
