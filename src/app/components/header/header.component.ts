@@ -161,7 +161,7 @@ export class HeaderComponent {
 
   userprofile(){
     //this.callBack.emit("menu_settings");
-      this.router.navigate(['/profile']);
+      this.router.navigate(['profile']);
   }
 
   search(){}

@@ -128,18 +128,18 @@ export class LessoninfoComponent implements OnInit {
 
   startExam(id: any){
     //this.callBack.emit(["exam",this.data.chapterid, this.data.id, id]);
-    this.router.navigate(['/quiz', this.data.chapterid, this.data.id, id ]);
+    this.router.navigate(['quiz', this.data.chapterid, this.data.id, id ]);
   }
 
   startTextBook(id: any){
     //this.callBack.emit(["textbook",this.data.chapterid, this.data.id, id]);
-    this.router.navigate(['/textbook', this.data.chapterid, this.data.id, id ]);
+    this.router.navigate(['textbook', this.data.chapterid, this.data.id, id ]);
 
   }
 
   startShortNote(id: any){
     //this.callBack.emit(["textbook",this.data.chapterid, this.data.id, id]);
-    this.router.navigate(['/shortnote', this.data.chapterid, this.data.id, id ]);
+    this.router.navigate(['shortnote', this.data.chapterid, this.data.id, id ]);
 
   }
 
