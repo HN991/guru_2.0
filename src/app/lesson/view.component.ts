@@ -28,6 +28,8 @@ import { AdaptiveLearningService }      from '../services/adaptive-learning.serv
 import { DragAndDropComponent }         from './activities/drag-and-drop/drag-and-drop.component';
 import { YesNoComponent }               from './activities/yes-no/yes-no.component';
 import { YesNoType2Component } from './activities/yes-no-type2/yes-no-type2.component';
+import { ShortAnswerComponent }                 from './activities/short-answer/short-answer.component';
+
 @Component({
   selector: 'app-view',
   styleUrls: ['./view.component.scss'],
@@ -202,6 +204,8 @@ export class ViewComponent implements AfterViewInit {
           this.currentModule = this.loadComponent(new ContentItem(DragAndDropComponent, quiz.data));
         }else if (quiz.qtype == "yesno"){
           this.currentModule = this.loadComponent(new ContentItem(YesNoComponent, quiz.data));
+        }else if(quiz.qtype=="shortanswer"){
+            this.currentModule = this.loadComponent(new ContentItem(ShortAnswerComponent, quiz.data));
         }
 
         this.adaptive = false;

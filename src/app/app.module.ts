@@ -20,6 +20,7 @@ import { Script }                 from './services/script.service';
 import { PageService }            from './services/page.service';
 import { UserdbService }          from './services/userdb.service';
 import { QuestionBankDBService }  from './services/questionbank.dbservice.service';
+import { InteractiveDBService }  from './services/interactive.dbservice.service';
 import { BookmarkService }        from './components/bookmarks/service/bookmark.service';
 import { IconService }            from './services/icon.service';
 import { UserService }            from './services/user.service';
@@ -69,7 +70,8 @@ import { AddDialogComponent }   from './components/bookmarks/service/add-dialog/
       UnitsDBService, 
       LessonsDBService, 
       TextbookDBService, 
-      ShortnoteDBService
+      ShortnoteDBService,
+      InteractiveDBService
     ],
     declarations: [
       AppComponent,

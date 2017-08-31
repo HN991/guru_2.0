@@ -1,7 +1,8 @@
 import { Component, Input, Output, EventEmitter,
   OnInit, AfterViewInit, OnDestroy, ViewChild, ElementRef ,ComponentFactoryResolver} from '@angular/core';
 import { Headers, Http }                from '@angular/http';
-import { QuestionBankDBService }        from '../../services/questionbank.dbservice.service';
+
+import { InteractiveDBService }  from '../../services/interactive.dbservice.service';
 import 'rxjs/Rx';
 import { ContentComponentInterface, ContentDirective, ContentItem }  from './../contents';
 import { DragAndDropComponent }         from './../activities/drag-and-drop/drag-and-drop.component';
@@ -29,7 +30,7 @@ export class InteractiveComponent implements ContentComponentInterface, OnDestro
   loaded = false;
   private currentComponent:any;
 
-  constructor(public http: Http,private questionBankService: QuestionBankDBService, private _componentFactoryResolver: ComponentFactoryResolver,) { }
+  constructor(public http: Http,private questionBankService: InteractiveDBService, private _componentFactoryResolver: ComponentFactoryResolver,) { }
 
   ngOnInit() {
     console.log(this.data);
@@ -65,19 +66,27 @@ export class InteractiveComponent implements ContentComponentInterface, OnDestro
         if (quizes.length > 0){
 
         //pick a random one
+        
           let quiz:any= quizes[this.questionnumber];
+
+          if((quizes.length-1)==this.questionnumber){
+            quiz.data.next=true;
+          }else{
+            quiz.data.next=false;
+          }
+          if(0==this.questionnumber){
+            quiz.data.back=true;
+          }else{
+            quiz.data.back=false;
+          }
           quiz.data.review =true;
           if (this.data.data.type == "mcq"){
             this.currentModule = this.loadComponent(new ContentItem(McqComponent, quiz.data));
           } else if (this.data.data.type == "dnd"){
             this.currentModule = this.loadComponent(new ContentItem(DragAndDropComponent, quiz.data));
           }else if (this.data.data.type == "yesno"){
-            quiz.data.yes =this.data.data.yes;
-            quiz.data.no =this.data.data.no;
             this.currentModule = this.loadComponent(new ContentItem(YesNoType2Component, quiz.data));
-          }else if (this.data.data.type == "shortanswer"){
-            quiz.data.yes =this.data.data.yes;
-            quiz.data.no =this.data.data.no;
+          }else if (this.data.data.type == "shortanswer"){ 
             this.currentModule = this.loadComponent(new ContentItem(ShortAnswerComponent, quiz.data));
           }
 
@@ -92,31 +101,30 @@ export class InteractiveComponent implements ContentComponentInterface, OnDestro
 
    viewCallBack(_data){
 
-    if (_data == 'next'){
-      if(this.data.data.count>this.questionnumber){
+    if (_data.result == true) {
+         if(this.data.data.count-1>this.questionnumber){
           this.questionnumber++;
            this.loadInteractive()
-      }else{
-        this.callBack.emit('next');
-      }
-      
-    } else if (_data == 'end'){
-      this.callBack.emit('next');
-    } else if (_data.result == true) {
-         if(this.data.data.count>this.questionnumber){
-          this.questionnumber++;
-           this.loadInteractive()
-      }else{
-        this.callBack.emit('next');
       }
     } else if (_data.result == false) {
-         if(this.data.data.count>this.questionnumber){
+         if(this.data.data.count-1>this.questionnumber){
           this.questionnumber++;
            this.loadInteractive()
-      }else{
-        this.callBack.emit('next');
-      }
-    } else {
+        }
+    }else if (_data == 'next') {
+         if(this.data.data.count-1>this.questionnumber){
+          this.questionnumber++;
+           this.loadInteractive()
+        }
+    }else if (_data == 'back') {
+      
+         if(0<this.questionnumber){
+           this.questionnumber--;
+           this.loadInteractive()
+        }
+    } else if (_data == 'end') {
+        this.callBack.emit('end');
+    }else {
       this.loaded = (_data && _data.loaded);
     }
 

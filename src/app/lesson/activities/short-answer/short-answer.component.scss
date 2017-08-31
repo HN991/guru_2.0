@@ -21,11 +21,68 @@
         }   
     }
 
-.question-answers-box{
-   // border: 1px black solid;
-    // width: 73px;
-    // min-height: 50px;
-   // background-color: whitesmoke;
+.question-answers-box {
+  
     position: absolute;
     float: left;
+    
+}
+.question-feedback-box{
+    position: absolute;
+    float: left;
+
+     /deep/ img{
+    width: 20px;
+    float: left;
+        }
+}
+
+
+.done-img{
+    cursor: pointer;
+    position: absolute;
+    box-shadow: 1px 6px 8px #5a5d5d;
+    border-radius: 362px;
+}
+.done-img:active {
+     -ms-transform: scale(1.1) !important; /* IE 9 */
+    -webkit-transform: scale(1.1) !important; /* Safari */
+    transform: scale(1.1) !important; /* Standard syntax */
+    box-shadow: 1px 6px 8px #5a5d5d;
+    border-radius: 362px;
+}
+
+.reset-img{
+    cursor: pointer;
+    position: absolute;
+    box-shadow: 1px 6px 8px #5a5d5d;
+    border-radius: 362px;
+    
+}
+.back-img,.next-img{
+    cursor: pointer;
+    position: absolute;
+    box-shadow: 1px 6px 8px #5a5d5d;
+    border-radius: 362px;
+    
+}
+.back-img,.next-img {
+     -ms-transform: scale(1.1) !important; /* IE 9 */
+    -webkit-transform: scale(1.1) !important; /* Safari */
+    transform: scale(1.1) !important; /* Standard syntax */
+    box-shadow: 1px 6px 8px #5a5d5d;
+    border-radius: 362px;
+    
+}
+.reset-img:active {
+     -ms-transform: scale(1.1) !important; /* IE 9 */
+    -webkit-transform: scale(1.1) !important; /* Safari */
+    transform: scale(1.1) !important; /* Standard syntax */
+    box-shadow: 1px 6px 8px #5a5d5d;
+    border-radius: 362px;
+    
+}
+
+.btn-disabled{
+    opacity: 0.1;
 }

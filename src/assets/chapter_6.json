@@ -30,7 +30,7 @@
                         },
                         {
                             "id": "2",
-                            "name": "මිනිසාගේ ආහාර ජීරණ ක‍්‍රියාවලිය -හැඳින්වීම ",
+                            "name": "මානව දේහ ක‍්‍රියාවලි - හැඳින්වීම ",
                             "type": "video",
                             "data": {
                                 "url": [
@@ -43,7 +43,7 @@
                         },
                         {
                             "id": "3",
-                            "name": "මිනිසාගේ ආහාර ජීරණ ක‍්‍රියාවලිය හැඳින්වීම ",
+                            "name": "මිනිසාගේ ආහාර ජීරණ ක‍්‍රියාවලිය -හැඳින්වීම",
                             "type": "video",
                             "data": {
                                 "url": [
@@ -56,7 +56,7 @@
                         },
                         {
                             "id": "4",
-                            "name": "මිනිසාගේ ආහාර ජීරණ ක‍්‍රියාවලිය හැඳින්වීම ",
+                            "name": "මිනිසාගේ ආහාර ජීරණ ක‍්‍රියාවලිය හැඳින්වීම",
                             "type": "video",
                             "data": {
                                 "url": [
@@ -79,20 +79,9 @@
                                     }
                                 ]
                             }
-                        }
-                    ]
-                },
-                {
-                    "id": 2,
-                    "color": "#62ff00",
-                    "name": "මිනිසාගේ ආහාර ජීරණ ක‍්‍රියාවලිය",
-                    "exam": [],
-                    "shortnote": 1,
-                    "textbook": 5,
-                    "activity": [],
-                    "content": [
+                        },
                         {
-                            "id": "1",
+                            "id": "5",
                             "name": "මිනිසාගේ ආහාර ජීරණ ක‍්‍රියාවලිය",
                             "type": "video",
                             "data": {
@@ -105,17 +94,20 @@
                             }
                         },
                         {
-                            "id": "2",
+                            "id": "6",
                             "name": "මිනිසාගේ ආහාර ජීරණ ක‍්‍රියාවලිය",
-                            "type": "activity",
+                            "type": "video",
                             "data": {
-                                "id": "slide_04",
-                                "url": "html5\/slide_04\/slide_06.js",
-                                "call": "slide_04"
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_06.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
                             }
                         },
                         {
-                            "id": "3",
+                            "id": "7",
                             "name": "මිනිසාගේ ආහාර ජීරණ ක‍්‍රියාවලිය",
                             "type": "video",
                             "data": {
@@ -128,7 +120,7 @@
                             }
                         },
                         {
-                            "id": "4",
+                            "id": "8",
                             "name": "මිනිසාගේ ආහාර ජීරණ ක‍්‍රියාවලිය",
                             "type": "video",
                             "data": {
@@ -139,10 +131,21 @@
                                     }
                                 ]
                             }
-                        },
+                        }
+                    ]
+                },
+                {
+                    "id": 2,
+                    "color": "#62ff00",
+                    "name": "මිනිසාගේ ආහාර ජීරණ පද්ධතිය",
+                    "exam": [],
+                    "shortnote": 1,
+                    "textbook": 5,
+                    "activity": [],
+                    "content": [
                         {
-                            "id": "5",
-                            "name": "මිනිසාගේ ආහාර ජීරණ ක‍්‍රියාවලිය",
+                            "id": "1",
+                            "name": "මිනිසාගේ ආහාර ජීරණ පද්ධතියේ කෘත්‍ය",
                             "type": "video",
                             "data": {
                                 "url": [
@@ -154,9 +157,9 @@
                             }
                         },
                         {
-                            "id": "6",
-                            "name": "මිනිසාගේ ආහාර ජීරණ ක‍්‍රියාවලිය",
-                            "type": "video",
+                            "id": "2",
+                            "name": "මිනිසාගේ ආහාර ජීරණ පද්ධතිය - මුඛය හා ග්‍රසනිකාව",
+                            "type": "activity",
                             "data": {
                                 "url": [
                                     {
@@ -167,8 +170,8 @@
                             }
                         },
                         {
-                            "id": "7",
-                            "name": "මිනිසාගේ ආහාර ජීරණ ක‍්‍රියාවලිය",
+                            "id": "3",
+                            "name": "මිනිසාගේ ආහාර ජීරණ පද්ධතිය - අපිජිහ්විකාව",
                             "type": "video",
                             "data": {
                                 "url": [
@@ -180,8 +183,8 @@
                             }
                         },
                         {
-                            "id": "8",
-                            "name": "මිනිසාගේ ආහාර ජීරණ ක‍්‍රියාවලිය",
+                            "id": "4",
+                            "name": "මිනිසාගේ ආහාර ජීරණ පද්ධතිය - අන්නස්‍රෝතය",
                             "type": "video",
                             "data": {
                                 "url": [
@@ -193,8 +196,8 @@
                             }
                         },
                         {
-                            "id": "9",
-                            "name": "මිනිසාගේ ආහාර ජීරණ ක‍්‍රියාවලිය",
+                            "id": "5",
+                            "name": "මිනිසාගේ ආහාර ජීරණ පද්ධතිය - ආමාශය",
                             "type": "video",
                             "data": {
                                 "url": [
@@ -206,8 +209,8 @@
                             }
                         },
                         {
-                            "id": "10",
-                            "name": "මිනිසාගේ ආහාර ජීරණ ක‍්‍රියාවලිය",
+                            "id": "6",
+                            "name": "මිනිසාගේ ආහාර ජීරණ පද්ධතිය - ක්ෂුද්‍රාන්තය",
                             "type": "video",
                             "data": {
                                 "url": [
@@ -219,8 +222,8 @@
                             }
                         },
                         {
-                            "id": "11",
-                            "name": "මිනිසාගේ ආහාර ජීරණ ක‍්‍රියාවලිය",
+                            "id": "7",
+                            "name": "මිනිසාගේ ආහාර ජීරණ පද්ධතිය- ක්ෂුද්‍රාන්තය",
                             "type": "video",
                             "data": {
                                 "url": [
@@ -232,8 +235,8 @@
                             }
                         },
                         {
-                            "id": "12",
-                            "name": "මිනිසාගේ ආහාර ජීරණ ක‍්‍රියාවලිය",
+                            "id": "8",
+                            "name": "මිනිසාගේ ආහාර ජීරණ පද්ධතිය - මහාන්ත්‍රය",
                             "type": "video",
                             "data": {
                                 "url": [
@@ -245,8 +248,8 @@
                             }
                         },
                         {
-                            "id": "13",
-                            "name": "මිනිසාගේ ආහාර ජීරණ ක‍්‍රියාවලිය",
+                            "id": "9",
+                            "name": "මිනිසාගේ ආහාර ජීරණ පද්ධතිය-ග්‍රන්ථි",
                             "type": "video",
                             "data": {
                                 "url": [
@@ -256,9 +259,20 @@
                                     }
                                 ]
                             }
-                        },
+                        }
+                    ]
+                },
+                {
+                    "id": 3,
+                    "color": "#62ff00",
+                    "name": "මිනිසාගේ ආහාර ජීරණ ක‍්‍රියාවලිය",
+                    "exam": [],
+                    "shortnote": 1,
+                    "textbook": 5,
+                    "activity": [],
+                    "content": [
                         {
-                            "id": "14",
+                            "id": "1",
                             "name": "මුඛ කුහරය තුළ සිදුවන ආහාර ජීරණය",
                             "type": "video",
                             "data": {
@@ -271,7 +285,7 @@
                             }
                         },
                         {
-                            "id": "15",
+                            "id": "2",
                             "name": "මුඛ කුහරය තුළ සිදුවන ආහාර ජීරණය",
                             "type": "video",
                             "data": {
@@ -284,7 +298,7 @@
                             }
                         },
                         {
-                            "id": "16",
+                            "id": "3",
                             "name": "ආමාශයේ දී සිදුවන ආහාර ජීරණය",
                             "type": "video",
                             "data": {
@@ -297,7 +311,7 @@
                             }
                         },
                         {
-                            "id": "17",
+                            "id": "4",
                             "name": "ආමාශයේ දී සිදුවන ආහාර ජීරණය",
                             "type": "video",
                             "data": {
@@ -310,7 +324,7 @@
                             }
                         },
                         {
-                            "id": "18",
+                            "id": "5",
                             "name": "ආමාශයේ දී සිදුවන ආහාර ජීරණය",
                             "type": "video",
                             "data": {
@@ -323,7 +337,7 @@
                             }
                         },
                         {
-                            "id": "19",
+                            "id": "6",
                             "name": "ක්ෂුද්‍රාන්ත‍්‍රයේ දී සිදුවන ආහාර ජීරණය",
                             "type": "video",
                             "data": {
@@ -336,7 +350,7 @@
                             }
                         },
                         {
-                            "id": "20",
+                            "id": "7",
                             "name": "ක්ෂුද්‍රාන්ත‍්‍රයේ දී සිදුවන ආහාර ජීරණය",
                             "type": "activity",
                             "data": {
@@ -346,7 +360,7 @@
                             }
                         },
                         {
-                            "id": "21",
+                            "id": "8",
                             "name": "ක්ෂුද්‍රාන්ත‍්‍රයේ දී සිදුවන ආහාර ජීරණය",
                             "type": "video",
                             "data": {
@@ -359,7 +373,7 @@
                             }
                         },
                         {
-                            "id": "22",
+                            "id": "9",
                             "name": "ජීරණ ක‍්‍රියාවලියේ අන්තඵලවලට කුමක් සිදුවේ ද?",
                             "type": "video",
                             "data": {
@@ -372,7 +386,7 @@
                             }
                         },
                         {
-                            "id": "23",
+                            "id": "10",
                             "name": "ජීරණ ක‍්‍රියාවලියේ අන්තඵලවලට කුමක් සිදුවේ ද?",
                             "type": "video",
                             "data": {
@@ -385,7 +399,7 @@
                             }
                         },
                         {
-                            "id": "24",
+                            "id": "11",
                             "name": "ජීරණ ක‍්‍රියාවලියේ අන්තඵලවලට කුමක් සිදුවේ ද?",
                             "type": "video",
                             "data": {
@@ -398,7 +412,7 @@
                             }
                         },
                         {
-                            "id": "25",
+                            "id": "12",
                             "name": "ජීරණ ක‍්‍රියාවලියේ අන්තඵලවලට කුමක් සිදුවේ ද?",
                             "type": "video",
                             "data": {
@@ -411,7 +425,7 @@
                             }
                         },
                         {
-                            "id": "26",
+                            "id": "13",
                             "name": "ජීරණ ක‍්‍රියාවලියේ අන්තඵලවලට කුමක් සිදුවේ ද?",
                             "type": "video",
                             "data": {
@@ -424,7 +438,7 @@
                             }
                         },
                         {
-                            "id": "27",
+                            "id": "14",
                             "name": "මහාන්ත‍්‍රයේ දී සිදුවන ක‍්‍රියාවලිය",
                             "type": "video",
                             "data": {
@@ -435,39 +449,15 @@
                                     }
                                 ]
                             }
-                        }
-                    ]
-                },
-                {
-                    "id": 3,
-                    "color": "#62ff00",
-                    "name": "ආහාර ජීරණ පද්ධතිය ",
-                    "exam": [],
-                    "shortnote": 1,
-                    "textbook": 5,
-                    "activity": [],
-                    "content": [
+                        },
                         {
-                            "id": "32",
-                            "name": "අභ්‍යාසය 1",
+                            "id": "15",
+                            "name": "ක්‍රියාකාරකම",
                             "type": "activity",
                             "data": {
                                 "id": "slide_32",
                                 "url": "html5\/slide_32\/slide_32.js",
                                 "call": "slide_32"
-                            }
-                        },
-                        {
-                            "id": "2",
-                            "name": "ආහාර ජීරණ පද්ධතිය ආශ‍්‍රිත රෝග හා ආබාධ",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "video/slide_33.mp4",
-                                        "type": "video/mp4"
-                                    }
-                                ]
                             }
                         }
                     ]
@@ -483,6 +473,19 @@
                     "content": [
                         {
                             "id": "1",
+                            "name": "ආහාර ජීරණ පද්ධතිය ආශ‍්‍රිත රෝග හා ආබාධ",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "video/slide_33.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "2",
                             "name": "ගැස්ට‍්‍රයිටිස්",
                             "type": "video",
                             "data": {
@@ -495,7 +498,7 @@
                             }
                         },
                         {
-                            "id": "2",
+                            "id": "3",
                             "name": "ගැස්ට‍්‍රයිටිස්",
                             "type": "video",
                             "data": {
@@ -508,7 +511,7 @@
                             }
                         },
                         {
-                            "id": "3",
+                            "id": "4",
                             "name": "මල බද්ධය",
                             "type": "video",
                             "data": {
@@ -521,7 +524,7 @@
                             }
                         },
                         {
-                            "id": "4",
+                            "id": "5",
                             "name": "මල බද්ධය",
                             "type": "video",
                             "data": {
@@ -534,7 +537,7 @@
                             }
                         },
                         {
-                            "id": "5",
+                            "id": "6",
                             "name": "මල බද්ධය",
                             "type": "video",
                             "data": {
@@ -547,7 +550,7 @@
                             }
                         },
                         {
-                            "id": "6",
+                            "id": "7",
                             "name": "උණසන්නිපාතය",
                             "type": "video",
                             "data": {
@@ -560,7 +563,7 @@
                             }
                         },
                         {
-                            "id": "7",
+                            "id": "8",
                             "name": "උණසන්නිපාතය",
                             "type": "video",
                             "data": {
@@ -573,7 +576,7 @@
                             }
                         },
                         {
-                            "id": "8",
+                            "id": "9",
                             "name": "උණසන්නිපාතය",
                             "type": "video",
                             "data": {
@@ -586,7 +589,7 @@
                             }
                         },
                         {
-                            "id": "9",
+                            "id": "10",
                             "name": "උණසන්නිපාතය",
                             "type": "video",
                             "data": {
@@ -599,7 +602,7 @@
                             }
                         },
                         {
-                            "id": "10",
+                            "id": "11",
                             "name": "පාචනය",
                             "type": "video",
                             "data": {
@@ -612,7 +615,7 @@
                             }
                         },
                         {
-                            "id": "11",
+                            "id": "12",
                             "name": "පාචනය",
                             "type": "video",
                             "data": {
@@ -625,7 +628,7 @@
                             }
                         },
                         {
-                            "id": "12",
+                            "id": "13",
                             "name": "පාචනය",
                             "type": "video",
                             "data": {
@@ -638,7 +641,7 @@
                             }
                         },
                         {
-                            "id": "13",
+                            "id": "14",
                             "name": "පාචනය",
                             "type": "video",
                             "data": {
@@ -649,13 +652,67 @@
                                     }
                                 ]
                             }
+                        },
+                        {
+                            "id": "15",
+                            "name": "මිනිසාගේ ආහාර ජීරණ ක‍්‍රියාවලිය - සාරාංශය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+<<<<<<< HEAD
+                                        "src": "video/slide_48.mp4",
+                                        "type": "video/mp4"
+=======
+                                        "src": "videos\/slide_47.mp4",
+                                        "type": "video\/mp4"
+>>>>>>> 1db4b734d1734f0b08a9dfcfb93d52b2119ff6b4
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "16",
+                            "name": "මිනිසාගේ ආහාර ජීරණ ක‍්‍රියාවලිය - සාරාංශය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+<<<<<<< HEAD
+                                        "src": "video/slide_49.mp4",
+                                        "type": "video/mp4"
+=======
+                                        "src": "videos\/slide_48.mp4",
+                                        "type": "video\/mp4"
+>>>>>>> 1db4b734d1734f0b08a9dfcfb93d52b2119ff6b4
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "17",
+                            "name": "මිනිසාගේ ආහාර ජීරණ ක‍්‍රියාවලිය - සාරාංශය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+<<<<<<< HEAD
+                                        "src": "video/slide_50.mp4",
+                                        "type": "video/mp4"
+=======
+                                        "src": "videos\/slide_49.mp4",
+                                        "type": "video\/mp4"
+>>>>>>> 1db4b734d1734f0b08a9dfcfb93d52b2119ff6b4
+                                    }
+                                ]
+                            }
                         }
                     ]
                 },
                 {
                     "id": 5,
                     "color": "#62ff00",
-                    "name": "මිනිසාගේ ආහාර ජීරණ ක‍්‍රියාවලිය",
+                    "name": "ක්‍රියාකාරකම",
                     "exam": [],
                     "shortnote": 1,
                     "textbook": 5,
@@ -663,62 +720,22 @@
                     "content": [
                         {
                             "id": "1",
-                            "name": "අභ්‍යාසය 2",
+                            "name": "ක්‍රියාකාරකම",
                             "type": "activity",
                             "data": {
-                                "id": "slide_47",
-                                "url": "html5\/slide_47\/slide_47.js",
-                                "call": "slide_47"
-                            }
-                        }
-                    ]
-                },
-                {
-                    "id": 6,
-                    "color": "#62ff00",
-                    "name": "සාරාංශය",
-                    "exam": [],
-                    "shortnote": 1,
-                    "textbook": 5,
-                    "activity": [],
-                    "content": [
-                        {
-                            "id": "1",
-                            "name": "සාරාංශය",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "video/slide_48.mp4",
-                                        "type": "video/mp4"
-                                    }
-                                ]
+                                "id": "slide_50",
+                                "url": "html5\/slide_50\/slide_50.js",
+                                "call": "slide_50"
                             }
                         },
                         {
                             "id": "2",
-                            "name": "සාරාංශය",
-                            "type": "video",
+                            "name": "ක්‍රියාකාරකම",
+                            "type": "activity",
                             "data": {
-                                "url": [
-                                    {
-                                        "src": "video/slide_49.mp4",
-                                        "type": "video/mp4"
-                                    }
-                                ]
-                            }
-                        },
-                        {
-                            "id": "3",
-                            "name": "සාරාංශය",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "video/slide_50.mp4",
-                                        "type": "video/mp4"
-                                    }
-                                ]
+                                "id": "slide_32",
+                                "url": "html5\/slide_32\/slide_32.js",
+                                "call": "slide_32"
                             }
                         }
                     ]
@@ -733,7 +750,7 @@
                 {
                     "id": 1,
                     "color": "#62ff00",
-                    "name": "මිනිසාගේ ශ්වසන ක‍්‍රියාවලිය හැඳින්වීම ",
+                    "name": "හැඳින්වීම ",
                     "exam": [],
                     "shortnote": 1,
                     "textbook": 5,
@@ -741,7 +758,7 @@
                     "content": [
                         {
                             "id": "1",
-                            "name": "මිනිසාගේ ශ්වසන ක‍්‍රියාවලිය හැඳින්වීම ",
+                            "name": "",
                             "type": "video",
                             "data": {
                                 "url": [
@@ -1103,13 +1120,14 @@
                         },
                         {
                             "id": "24",
-                            "name": "අභ්‍යාසය -01",
+                            "name": "ක්‍රියාකාරකම",
                             "type": "activity",
                             "data": {
                                 "id": "Slide_28",
                                 "url": "html5\/Slide_28\/Slide_28.js",
                                 "call": "Slide_28"
                             }
+<<<<<<< HEAD
                         },
                         {
                             "id": "25",
@@ -1123,6 +1141,8 @@
                                     }
                                 ]
                             }
+=======
+>>>>>>> 1db4b734d1734f0b08a9dfcfb93d52b2119ff6b4
                         }
                     ]
                 },
@@ -1137,13 +1157,18 @@
                     "content": [
                         {
                             "id": "1",
-                            "name": "ක්ෂය රෝගය",
+                            "name": "ශ්වසන පද්ධතිය ආශ‍්‍රිත රෝග",
                             "type": "video",
                             "data": {
                                 "url": [
                                     {
+<<<<<<< HEAD
                                         "src": "video/slide_30.mp4",
                                         "type": "video/mp4"
+=======
+                                        "src": "videos\/slide_29.mp4",
+                                        "type": "video\/mp4"
+>>>>>>> 1db4b734d1734f0b08a9dfcfb93d52b2119ff6b4
                                     }
                                 ]
                             }
@@ -1155,21 +1180,31 @@
                             "data": {
                                 "url": [
                                     {
+<<<<<<< HEAD
                                         "src": "video/slide_31.mp4",
                                         "type": "video/mp4"
+=======
+                                        "src": "videos\/slide_30.mp4",
+                                        "type": "video\/mp4"
+>>>>>>> 1db4b734d1734f0b08a9dfcfb93d52b2119ff6b4
                                     }
                                 ]
                             }
                         },
                         {
                             "id": "3",
-                            "name": "දුම්පානය නිසා ඇතිවිය හැකි රෝගාබාධ",
+                            "name": "ක්ෂය රෝගය",
                             "type": "video",
                             "data": {
                                 "url": [
                                     {
+<<<<<<< HEAD
                                         "src": "video/slide_32.mp4",
                                         "type": "video/mp4"
+=======
+                                        "src": "videos\/slide_31.mp4",
+                                        "type": "video\/mp4"
+>>>>>>> 1db4b734d1734f0b08a9dfcfb93d52b2119ff6b4
                                     }
                                 ]
                             }
@@ -1181,8 +1216,13 @@
                             "data": {
                                 "url": [
                                     {
+<<<<<<< HEAD
                                         "src": "video/slide_33.mp4",
                                         "type": "video/mp4"
+=======
+                                        "src": "videos\/slide_32.mp4",
+                                        "type": "video\/mp4"
+>>>>>>> 1db4b734d1734f0b08a9dfcfb93d52b2119ff6b4
                                     }
                                 ]
                             }
@@ -1194,8 +1234,13 @@
                             "data": {
                                 "url": [
                                     {
+<<<<<<< HEAD
                                         "src": "video/slide_34.mp4",
                                         "type": "video/mp4"
+=======
+                                        "src": "videos\/slide_33.mp4",
+                                        "type": "video\/mp4"
+>>>>>>> 1db4b734d1734f0b08a9dfcfb93d52b2119ff6b4
                                     }
                                 ]
                             }
@@ -1207,8 +1252,13 @@
                             "data": {
                                 "url": [
                                     {
+<<<<<<< HEAD
                                         "src": "video/slide_35.mp4",
                                         "type": "video/mp4"
+=======
+                                        "src": "videos\/slide_34.mp4",
+                                        "type": "video\/mp4"
+>>>>>>> 1db4b734d1734f0b08a9dfcfb93d52b2119ff6b4
                                     }
                                 ]
                             }
@@ -1220,21 +1270,31 @@
                             "data": {
                                 "url": [
                                     {
+<<<<<<< HEAD
                                         "src": "video/slide_36.mp4",
                                         "type": "video/mp4"
+=======
+                                        "src": "videos\/slide_35.mp4",
+                                        "type": "video\/mp4"
+>>>>>>> 1db4b734d1734f0b08a9dfcfb93d52b2119ff6b4
                                     }
                                 ]
                             }
                         },
                         {
                             "id": "8",
-                            "name": "ශ්වසන පද්ධතිය ආශ‍්‍රිත රෝග",
+                            "name": "දුම්පානය නිසා ඇතිවිය හැකි රෝගාබාධ",
                             "type": "video",
                             "data": {
                                 "url": [
                                     {
+<<<<<<< HEAD
                                         "src": "video/slide_37.mp4",
                                         "type": "video/mp4"
+=======
+                                        "src": "videos\/slide_36.mp4",
+                                        "type": "video\/mp4"
+>>>>>>> 1db4b734d1734f0b08a9dfcfb93d52b2119ff6b4
                                     }
                                 ]
                             }
@@ -1246,20 +1306,82 @@
                             "data": {
                                 "url": [
                                     {
+<<<<<<< HEAD
                                         "src": "video/slide_38.mp4",
                                         "type": "video/mp4"
+=======
+                                        "src": "videos\/slide_37.mp4",
+                                        "type": "video\/mp4"
+>>>>>>> 1db4b734d1734f0b08a9dfcfb93d52b2119ff6b4
                                     }
                                 ]
                             }
                         },
                         {
                             "id": "10",
-                            "name": "අභ්‍යාසය - 02",
-                            "type": "activity",
+                            "name": "ශ්වසන පද්ධතිය ආශ‍්‍රිත රෝග",
+                            "type": "video",
                             "data": {
-                                "id": "Slide_39",
-                                "url": "html5\/Slide_39\/Slide_39.js",
-                                "call": "Slide_39"
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_38.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "11",
+                            "name": "මිනිසාගේ ශ්වසන ක‍්‍රියාවලිය - සාරාංශය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+<<<<<<< HEAD
+                                        "src": "video/slide_40.mp4",
+                                        "type": "video/mp4"
+=======
+                                        "src": "videos\/slide_39.mp4",
+                                        "type": "video\/mp4"
+>>>>>>> 1db4b734d1734f0b08a9dfcfb93d52b2119ff6b4
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "12",
+                            "name": "මිනිසාගේ ශ්වසන ක‍්‍රියාවලිය - සාරාංශය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+<<<<<<< HEAD
+                                        "src": "video/slide_41.mp4",
+                                        "type": "video/mp4"
+=======
+                                        "src": "videos\/slide_40.mp4",
+                                        "type": "video\/mp4"
+>>>>>>> 1db4b734d1734f0b08a9dfcfb93d52b2119ff6b4
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "13",
+                            "name": "මිනිසාගේ ශ්වසන ක‍්‍රියාවලිය - සාරාංශය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+<<<<<<< HEAD
+                                        "src": "video/slide_42.mp4",
+                                        "type": "video/mp4"
+=======
+                                        "src": "videos\/slide_41.mp4",
+                                        "type": "video\/mp4"
+>>>>>>> 1db4b734d1734f0b08a9dfcfb93d52b2119ff6b4
+                                    }
+                                ]
                             }
                         }
                     ]
@@ -1267,7 +1389,7 @@
                 {
                     "id": 4,
                     "color": "#62ff00",
-                    "name": "සාරාංශය",
+                    "name": "ක්‍රියාකාරකම",
                     "exam": [],
                     "shortnote": 1,
                     "textbook": 5,
@@ -1275,41 +1397,22 @@
                     "content": [
                         {
                             "id": "1",
-                            "name": "සාරාංශය",
-                            "type": "video",
+                            "name": "ක්‍රියාකාරකම",
+                            "type": "activity",
                             "data": {
-                                "url": [
-                                    {
-                                        "src": "video/slide_40.mp4",
-                                        "type": "video/mp4"
-                                    }
-                                ]
+                                "id": "Slide_42",
+                                "url": "html5\/Slide_42\/Slide_42.js",
+                                "call": "Slide_42"
                             }
                         },
                         {
                             "id": "2",
-                            "name": "සාරාංශය",
-                            "type": "video",
+                            "name": "ක්‍රියාකාරකම",
+                            "type": "activity",
                             "data": {
-                                "url": [
-                                    {
-                                        "src": "video/slide_41.mp4",
-                                        "type": "video/mp4"
-                                    }
-                                ]
-                            }
-                        },
-                        {
-                            "id": "3",
-                            "name": "සාරාංශය",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "video/slide_42.mp4",
-                                        "type": "video/mp4"
-                                    }
-                                ]
+                                "id": "Slide_28",
+                                "url": "html5\/Slide_28\/Slide_28.js",
+                                "call": "Slide_28"
                             }
                         }
                     ]
@@ -1324,7 +1427,7 @@
                 {
                     "id": 1,
                     "color": "#62ff00",
-                    "name": "මිනිසාගේ බහිිස්ස‍්‍රාවී ක‍්‍රියාවලිය හැඳින්වීම",
+                    "name": "හැඳින්වීම",
                     "exam": [],
                     "shortnote": 1,
                     "textbook": 5,
@@ -1332,7 +1435,7 @@
                     "content": [
                         {
                             "id": "1",
-                            "name": "මිනිසාගේ බහිිස්ස‍්‍රාවී ක‍්‍රියාවලිය හැඳින්වීම",
+                            "name": "",
                             "type": "video",
                             "data": {
                                 "url": [
@@ -1445,7 +1548,7 @@
                     "content": [
                         {
                             "id": "1",
-                            "name": "අභ්‍යාසය 1",
+                            "name": "ක්‍රියාකාරකම",
                             "type": "activity",
                             "data": {
                                 "id": "slide_08",
@@ -1606,13 +1709,67 @@
                                     }
                                 ]
                             }
+                        },
+                        {
+                            "id": "5",
+                            "name": "මිනිසාගේ බහිිස්ස‍්‍රාවී ක‍්‍රියාවලිය - සාරාංශය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+<<<<<<< HEAD
+                                        "src": "video/slide_21.mp4",
+                                        "type": "video/mp4"
+=======
+                                        "src": "videos\/slide_20.mp4",
+                                        "type": "video\/mp4"
+>>>>>>> 1db4b734d1734f0b08a9dfcfb93d52b2119ff6b4
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "6",
+                            "name": "මිනිසාගේ බහිිස්ස‍්‍රාවී ක‍්‍රියාවලිය - සාරාංශය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+<<<<<<< HEAD
+                                        "src": "video/slide_22.mp4",
+                                        "type": "video/mp4"
+=======
+                                        "src": "videos\/slide_20.mp4",
+                                        "type": "video\/mp4"
+>>>>>>> 1db4b734d1734f0b08a9dfcfb93d52b2119ff6b4
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "7",
+                            "name": "මිනිසාගේ බහිිස්ස‍්‍රාවී ක‍්‍රියාවලිය - සාරාංශය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+<<<<<<< HEAD
+                                        "src": "video/slide_23.mp4",
+                                        "type": "video/mp4"
+=======
+                                        "src": "videos\/slide_20.mp4",
+                                        "type": "video\/mp4"
+>>>>>>> 1db4b734d1734f0b08a9dfcfb93d52b2119ff6b4
+                                    }
+                                ]
+                            }
                         }
                     ]
                 },
                 {
                     "id": 5,
                     "color": "#62ff00",
-                    "name": "මිනිසාගේ බහිිස්ස‍්‍රාවී ක‍්‍රියාවලිය",
+                    "name": "ක්‍රියාකාරකම",
                     "exam": [],
                     "shortnote": 1,
                     "textbook": 5,
@@ -1620,62 +1777,22 @@
                     "content": [
                         {
                             "id": "1",
-                            "name": "අභ්‍යාසය 2",
+                            "name": "ක්‍රියාකාරකම",
                             "type": "activity",
                             "data": {
-                                "id": "slide_20",
-                                "url": "html5\/slide_20\/slide_20.js",
-                                "call": "slide_20"
-                            }
-                        }
-                    ]
-                },
-                {
-                    "id": 6,
-                    "color": "#62ff00",
-                    "name": "සාරාංශය",
-                    "exam": [],
-                    "shortnote": 1,
-                    "textbook": 5,
-                    "activity": [],
-                    "content": [
-                        {
-                            "id": "1",
-                            "name": "සාරාංශය",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "video/slide_21.mp4",
-                                        "type": "video/mp4"
-                                    }
-                                ]
+                                "id": "slide_23",
+                                "url": "html5\/slide_23\/slide_23.js",
+                                "call": "slide_23"
                             }
                         },
                         {
                             "id": "2",
-                            "name": "සාරාංශය",
-                            "type": "video",
+                            "name": "ක්‍රියාකාරකම",
+                            "type": "activity",
                             "data": {
-                                "url": [
-                                    {
-                                        "src": "video/slide_22.mp4",
-                                        "type": "video/mp4"
-                                    }
-                                ]
-                            }
-                        },
-                        {
-                            "id": "3",
-                            "name": "සාරාංශය",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "video/slide_23.mp4",
-                                        "type": "video/mp4"
-                                    }
-                                ]
+                                "id": "slide_08",
+                                "url": "html5\/slide_08\/slide_08.js",
+                                "call": "slide_08"
                             }
                         }
                     ]

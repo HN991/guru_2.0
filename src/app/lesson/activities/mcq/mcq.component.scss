@@ -15,20 +15,6 @@
     position: absolute;
 }
 
-.done-img{
-    cursor: pointer;
-    position: absolute;
-    box-shadow: 1px 6px 8px #5a5d5d;
-    border-radius: 362px;
-}
-
-.reset-img{
-    cursor: pointer;
-    position: absolute;
-    box-shadow: 1px 6px 8px #5a5d5d;
-    border-radius: 362px;
-    
-}
 
 #subImage{
     position: absolute;
@@ -48,6 +34,60 @@
     color: white;
 }
 
-/deep/ .mat-checkbox-background{
-    background-color: yellow !important;
+.true-answer /deep/ .mat-checkbox-background{
+    background-color: green !important;
+}
+
+.wrong-answer /deep/ .mat-checkbox-background{
+    background-color: red !important;
+}
+
+
+.done-img{
+    cursor: pointer;
+    position: absolute;
+    box-shadow: 1px 6px 8px #5a5d5d;
+    border-radius: 362px;
+}
+.done-img:active {
+     -ms-transform: scale(1.1) !important; /* IE 9 */
+    -webkit-transform: scale(1.1) !important; /* Safari */
+    transform: scale(1.1) !important; /* Standard syntax */
+    box-shadow: 1px 6px 8px #5a5d5d;
+    border-radius: 362px;
+}
+
+.reset-img{
+    cursor: pointer;
+    position: absolute;
+    box-shadow: 1px 6px 8px #5a5d5d;
+    border-radius: 362px;
+    
+}
+.back-img,.next-img{
+    cursor: pointer;
+    position: absolute;
+    box-shadow: 1px 6px 8px #5a5d5d;
+    border-radius: 362px;
+    
+}
+.back-img,.next-img {
+     -ms-transform: scale(1.1) !important; /* IE 9 */
+    -webkit-transform: scale(1.1) !important; /* Safari */
+    transform: scale(1.1) !important; /* Standard syntax */
+    box-shadow: 1px 6px 8px #5a5d5d;
+    border-radius: 362px;
+    
+}
+.reset-img:active {
+     -ms-transform: scale(1.1) !important; /* IE 9 */
+    -webkit-transform: scale(1.1) !important; /* Safari */
+    transform: scale(1.1) !important; /* Standard syntax */
+    box-shadow: 1px 6px 8px #5a5d5d;
+    border-radius: 362px;
+    
+}
+
+.btn-disabled{
+    opacity: 0.1;
 }
