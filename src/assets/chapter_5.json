@@ -9,7 +9,7 @@
                 {
                     "id": 1,
                     "color": "#62ff00",
-                    "name": "ආලෝක පරාවර්තනය - හැඳින්වීම",
+                    "name": "හැඳින්වීම",
                     "exam": [],
                     "shortnote": 1,
                     "textbook": 5,
@@ -17,13 +17,13 @@
                     "content": [
                         {
                             "id": "1",
-                            "name": "ආලෝක පරාවර්තනය - හැඳින්වීම",
+                            "name": " ",
                             "type": "video",
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_01.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_01.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -35,21 +35,21 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_02.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_02.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
                         },
                         {
                             "id": "3",
-                            "name": "ආලෝක පරාවර්තනය ",
+                            "name": "ආලෝක පරාවර්තනය - හැඳින්වීම",
                             "type": "video",
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_03.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_03.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -59,7 +59,7 @@
                 {
                     "id": 2,
                     "color": "#62ff00",
-                    "name": "ආලෝක කදම්බ වර්ග",
+                    "name": "ආලෝකය ගමන් කරන ආකාරය",
                     "exam": [],
                     "shortnote": 1,
                     "textbook": 5,
@@ -72,8 +72,21 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_04.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_04.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "2",
+                            "name": "වස්තූන් තුළින් ආලෝකය ගමන් කරන ආකාරය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_05.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -82,30 +95,6 @@
                 },
                 {
                     "id": 3,
-                    "color": "#62ff00",
-                    "name": "වස්තූන් තුළින් ආලෝකය ගමන් කරන ආකාරය",
-                    "exam": [],
-                    "shortnote": 1,
-                    "textbook": 5,
-                    "activity": [],
-                    "content": [
-                        {
-                            "id": "1",
-                            "name": "වස්තූන් තුළින් ආලෝකය ගමන් කරන ආකාරය",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "videos\/slide_05.mp4",
-                                        "type": "video\/mp4"
-                                    }
-                                ]
-                            }
-                        }
-                    ]
-                },
-                {
-                    "id": 4,
                     "color": "#62ff00",
                     "name": "ආලෝක පරාවර්තනය",
                     "exam": [],
@@ -120,8 +109,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_06.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_06.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -133,32 +122,21 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_07.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_07.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
-                        }
-                    ]
-                },
-                {
-                    "id": 5,
-                    "color": "#62ff00",
-                    "name": "පරාවර්තන නියම ",
-                    "exam": [],
-                    "shortnote": 1,
-                    "textbook": 5,
-                    "activity": [],
-                    "content": [
+                        },
                         {
-                            "id": "1",
+                            "id": "3",
                             "name": "පරාවර්තන නියම ",
                             "type": "video",
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_08.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_08.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -166,7 +144,7 @@
                     ]
                 },
                 {
-                    "id": 6,
+                    "id": 4,
                     "color": "#62ff00",
                     "name": "තල දර්පණ",
                     "exam": [],
@@ -176,26 +154,39 @@
                     "content": [
                         {
                             "id": "1",
-                            "name": "තල දර්පණයක ප‍්‍රතිබිම්බයේ ලක්ෂණ ",
+                            "name": "තල දර්පණයකින් සෑදෙන ප‍්‍රතිබිම්බවල ලක්ෂණ",
                             "type": "video",
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_09.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_09.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
                         },
                         {
                             "id": "2",
-                            "name": "තල දර්පණයකින් සෑදෙන ප‍්‍රතිබිම්බවල ලක්ෂණ ",
+                            "name": "තල දර්පණයකින් සෑදෙන ප‍්‍රතිබිම්බවල ලක්ෂණ",
                             "type": "video",
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_10.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_10.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "3",
+                            "name": "පාර්ශ්වික අපවර්තනය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_11.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -203,9 +194,9 @@
                     ]
                 },
                 {
-                    "id": 7,
+                    "id": 5,
                     "color": "#62ff00",
-                    "name": "පාර්ශ්වික අපවර්තනය",
+                    "name": "ක්‍රියාකාරකම",
                     "exam": [],
                     "shortnote": 1,
                     "textbook": 5,
@@ -213,56 +204,21 @@
                     "content": [
                         {
                             "id": "1",
-                            "name": "පාර්ශ්වික අපවර්තනය ",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "videos\/slide_11.mp4",
-                                        "type": "video\/mp4"
-                                    }
-                                ]
-                            }
-                        }
-                    ]
-                },
-                {
-                    "id": 8,
-                    "color": "#62ff00",
-                    "name": "ආලෝක පරාවර්තනය - අභ්‍යාසය 1",
-                    "exam": [],
-                    "shortnote": 1,
-                    "textbook": 5,
-                    "activity": [],
-                    "content": [
-                        {
-                            "id": "1",
-                            "name": "අභ්‍යාසය 1",
+                            "name": "ක්‍රියාකාරකම",
                             "type": "activity",
                             "data": {
                                 "id": "slide_12",
-                                "url": "html5\/slide_12\/slide_12.js",
+                                "url": "html5/slide_12/slide_12.js",
                                 "call": "slide_12"
                             }
-                        }
-                    ]
-                },
-                {
-                    "id": 9,
-                    "color": "#62ff00",
-                    "name": "ආලෝක පරාවර්තනය - අභ්‍යාසය 2",
-                    "exam": [],
-                    "shortnote": 1,
-                    "textbook": 5,
-                    "activity": [],
-                    "content": [
+                        },
                         {
-                            "id": "1",
-                            "name": "අභ්‍යාසය 2",
+                            "id": "2",
+                            "name": "ක්‍රියාකාරකම",
                             "type": "activity",
                             "data": {
                                 "id": "slide_13",
-                                "url": "html5\/slide_13\/slide_13.js",
+                                "url": "html5/slide_13/slide_13.js",
                                 "call": "slide_13"
                             }
                         }
@@ -286,13 +242,13 @@
                     "content": [
                         {
                             "id": "1",
-                            "name": "වක‍්‍ර දර්පණ - හැඳින්වීම",
+                            "name": "",
                             "type": "video",
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_01.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_01.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -304,8 +260,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_02.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_02.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -317,8 +273,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_03.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_03.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -330,8 +286,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_04.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_04.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -354,8 +310,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_05.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_05.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -367,8 +323,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_06.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_06.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -391,8 +347,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_07.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_07.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -404,8 +360,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_08.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_08.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -428,8 +384,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_09.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_09.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -439,7 +395,7 @@
                 {
                     "id": 5,
                     "color": "#62ff00",
-                    "name": "වක‍්‍ර දර්පණ - අභ්‍යාසය 1",
+                    "name": "ක්‍රියාකාරකම",
                     "exam": [],
                     "shortnote": 1,
                     "textbook": 5,
@@ -447,32 +403,21 @@
                     "content": [
                         {
                             "id": "1",
-                            "name": "අභ්‍යාසය 1",
+                            "name": "ක්‍රියාකාරකම",
                             "type": "activity",
                             "data": {
                                 "id": "slide_10",
-                                "url": "html5\/slide_10\/slide_10.js",
+                                "url": "html5/slide_10/slide_10.js",
                                 "call": "slide_10"
                             }
-                        }
-                    ]
-                },
-                {
-                    "id": 6,
-                    "color": "#62ff00",
-                    "name": "වක‍්‍ර දර්පණ - අභ්‍යාසය 2",
-                    "exam": [],
-                    "shortnote": 1,
-                    "textbook": 5,
-                    "activity": [],
-                    "content": [
+                        },
                         {
-                            "id": "1",
-                            "name": "අභ්‍යාසය 2",
+                            "id": "2",
+                            "name": "ක්‍රියාකාරකම",
                             "type": "activity",
                             "data": {
                                 "id": "slide_11",
-                                "url": "html5\/slide_11\/slide_11.js",
+                                "url": "html5/slide_11/slide_11.js",
                                 "call": "slide_11"
                             }
                         }
@@ -488,7 +433,7 @@
                 {
                     "id": 1,
                     "color": "#62ff00",
-                    "name": "ආලෝකයේ වර්තනය - හැඳින්වීම  ",
+                    "name": "හැඳින්වීම",
                     "exam": [],
                     "shortnote": 1,
                     "textbook": 5,
@@ -496,13 +441,13 @@
                     "content": [
                         {
                             "id": "1",
-                            "name": "ආලෝකයේ වර්තනය - හැඳින්වීම ",
+                            "name": " ",
                             "type": "video",
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_01.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_01.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -514,8 +459,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_02.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_02.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -527,8 +472,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_03.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_03.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -538,7 +483,7 @@
                 {
                     "id": 2,
                     "color": "#62ff00",
-                    "name": "ගහනතර මාධ්‍යය හා විරලතර මාධ්‍යය",
+                    "name": "ආලෝකයේ වර්තනය",
                     "exam": [],
                     "shortnote": 1,
                     "textbook": 5,
@@ -551,40 +496,30 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_04.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_04.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
-                        }
-                    ]
-                },
-                {
-                    "id": 3,
-                    "color": "#62ff00",
-                    "name": "ආලෝකයේ වර්තනය සිදුවන ආකාරය",
-                    "exam": [],
-                    "shortnote": 1,
-                    "textbook": 5,
-                    "activity": [],
-                    "content": [
+                        },
                         {
-                            "id": "1",
+                            "id": "2",
                             "name": "ආලෝකයේ වර්තනය සිදුවන ආකාරය ",
                             "type": "video",
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_05.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_05.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
                         }
                     ]
                 },
+
                 {
-                    "id": 4,
+                    "id": 3,
                     "color": "#62ff00",
                     "name": "ආලෝකයේ වර්තන නියම ",
                     "exam": [],
@@ -594,76 +529,65 @@
                     "content": [
                         {
                             "id": "1",
-                            "name": "ආලෝකයේ වර්තන නියම ",
+                            "name": "ආලෝකයේ වර්තන නියම",
                             "type": "video",
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_06.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_06.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
                         },
                         {
                             "id": "2",
-                            "name": "ආලෝකයේ වර්තන නියම 01 ",
+                            "name": "ආලෝකයේ වර්තන නියම - පළමුවන නියමය",
                             "type": "video",
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_07.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_07.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
                         },
                         {
                             "id": "3",
-                            "name": "ආලෝකයේ වර්තන නියම 02 ",
+                            "name": "ආලෝකයේ වර්තන නියම - දෙවන නියමය",
                             "type": "video",
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_08.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_08.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
                         },
                         {
                             "id": "4",
-                            "name": "ආලෝකයේ වර්තන නියම 02 ",
+                            "name": "ආලෝකයේ වර්තන නියම - දෙවන නියමය",
                             "type": "video",
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_09.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_09.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
-                        }
-                    ]
-                },
-                {
-                    "id": 5,
-                    "color": "#62ff00",
-                    "name": "වර්තනාංකය",
-                    "exam": [],
-                    "shortnote": 1,
-                    "textbook": 5,
-                    "activity": [],
-                    "content": [
+                        },
                         {
-                            "id": "1",
+                            "id": "5",
                             "name": "වර්තනාංකය",
                             "type": "video",
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_10.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_10.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -671,7 +595,7 @@
                     ]
                 },
                 {
-                    "id": 6,
+                    "id": 4,
                     "color": "#62ff00",
                     "name": "අවධි කෝණය ",
                     "exam": [],
@@ -686,8 +610,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_11.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_11.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -695,7 +619,7 @@
                     ]
                 },
                 {
-                    "id": 7,
+                    "id": 5,
                     "color": "#62ff00",
                     "name": "පූර්ණ අභ්‍යන්තර පරාවර්තනය",
                     "exam": [],
@@ -710,8 +634,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_12.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_12.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -723,8 +647,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_13.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_13.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -736,8 +660,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_14.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_14.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -745,9 +669,9 @@
                     ]
                 },
                 {
-                    "id": 8,
+                    "id": 6,
                     "color": "#62ff00",
-                    "name": "ආලෝකයේ වර්තනය - අභ්‍යාසය ",
+                    "name": "ක්‍රියාකාරකම",
                     "exam": [],
                     "shortnote": 1,
                     "textbook": 5,
@@ -755,21 +679,21 @@
                     "content": [
                         {
                             "id": "1",
-                            "name": "අභ්‍යාසය 1",
+                            "name": "ක්‍රියාකාරකම",
                             "type": "activity",
                             "data": {
                                 "id": "slide_15",
-                                "url": "html5\/slide_15\/slide_15.js",
+                                "url": "html5/slide_15/slide_15.js",
                                 "call": "slide_15"
                             }
                         },
                         {
                             "id": "2",
-                            "name": "අභ්‍යාසය 2",
+                            "name": "ක්‍රියාකාරකම",
                             "type": "activity",
                             "data": {
                                 "id": "slide_16",
-                                "url": "html5\/slide_16\/slide_16.js",
+                                "url": "html5/slide_16/slide_16.js",
                                 "call": "slide_16"
                             }
                         }
@@ -785,7 +709,7 @@
                 {
                     "id": 1,
                     "color": "#62ff00",
-                    "name": "කාච - හැඳින්වීම ",
+                    "name": "හැඳින්වීම",
                     "exam": [],
                     "shortnote": 1,
                     "textbook": 5,
@@ -793,13 +717,13 @@
                     "content": [
                         {
                             "id": "1",
-                            "name": "කාච - හැඳින්වීම ",
+                            "name": "",
                             "type": "video",
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_01.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_01.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -811,8 +735,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_02.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_02.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -824,40 +748,30 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_03.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_03.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
-                        }
-                    ]
-                },
-                {
-                    "id": 2,
-                    "color": "#62ff00",
-                    "name": "කාච වර්ග",
-                    "exam": [],
-                    "shortnote": 1,
-                    "textbook": 5,
-                    "activity": [],
-                    "content": [
+                        },
                         {
-                            "id": "1",
+                            "id": "4",
                             "name": "කාච වර්ග",
                             "type": "video",
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_04.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_04.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
                         }
                     ]
                 },
+                
                 {
-                    "id": 3,
+                    "id": 2,
                     "color": "#62ff00",
                     "name": "උත්තල කාච",
                     "exam": [],
@@ -872,8 +786,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_05.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_05.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -885,8 +799,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_06.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_06.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -898,8 +812,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_07.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_07.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -907,7 +821,7 @@
                     ]
                 },
                 {
-                    "id": 4,
+                    "id": 3,
                     "color": "#62ff00",
                     "name": "අවතල කාච",
                     "exam": [],
@@ -922,21 +836,21 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_08.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_08.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
                         },
                         {
                             "id": "2",
-                            "name": "අවතල කාචවල සෑදෙන ප‍්‍රතිබිම්බ",
+                            "name": "අවතල කාචවලින් සෑදෙන ප‍්‍රතිබිම්බ",
                             "type": "video",
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_09.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_09.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -944,7 +858,7 @@
                     ]
                 },
                 {
-                    "id": 5,
+                    "id": 4,
                     "color": "#62ff00",
                     "name": "ආලෝකයේ ප‍්‍රතිවර්ත්‍යතා මුලධර්මය",
                     "exam": [],
@@ -959,8 +873,32 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_10.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_10.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "id": 5,
+                    "color": "#62ff00",
+                    "name": "සරල අන්වීක්ෂය",
+                    "exam": [],
+                    "shortnote": 1,
+                    "textbook": 5,
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "සරල අන්වීක්ෂය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_11.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -970,7 +908,7 @@
                 {
                     "id": 6,
                     "color": "#62ff00",
-                    "name": "කාච",
+                    "name": "ක්‍රියාකාරකම",
                     "exam": [],
                     "shortnote": 1,
                     "textbook": 5,
@@ -978,28 +916,28 @@
                     "content": [
                         {
                             "id": "1",
-                            "name": "අභ්‍යාසය 1",
+                            "name": "ක්‍රියාකාරකම",
                             "type": "activity",
                             "data": {
                                 "url": [
                                     {
-                                        "id": "slide_11",
-                                        "url": "html5\/slide_11\/slide_11.js",
-                                        "call": "slide_11"
+                                        "id": "slide_12",
+                                        "url": "html5/slide_12/slide_12.js",
+                                        "call": "slide_12"
                                     }
                                 ]
                             }
                         },
                         {
                             "id": "2",
-                            "name": "අභ්‍යාසය 2",
+                            "name": "ක්‍රියාකාරකම",
                             "type": "activity",
                             "data": {
                                 "url": [
                                     {
-                                        "id": "slide_12",
-                                        "url": "html5\/slide_12\/slide_12.js",
-                                        "call": "slide_12"
+                                        "id": "slide_13",
+                                        "url": "html5/slide_13/slide_13.js",
+                                        "call": "slide_13"
                                     }
                                 ]
                             }

@@ -9,7 +9,7 @@
                 {
                     "id": 1,
                     "color": "#62ff00",
-                    "name": "විද්‍යුත් උපකරණයක ක්ෂමතාව  - හැඳින්වීම",
+                    "name": "හැඳින්වීම",
                     "exam": [],
                     "shortnote": 1,
                     "textbook": 5,
@@ -17,13 +17,13 @@
                     "content": [
                         {
                             "id": "1",
-                            "name": "විද්‍යුත් උපකරණයක ක්ෂමතාව  - හැඳින්වීම",
+                            "name": " ",
                             "type": "video",
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_01.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_01.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -53,13 +53,26 @@
                                     }
                                 ]
                             }
+                        },
+                        {
+                            "id": "4",
+                            "name": "විද්‍යුත් ශක්තිය - ශක්ති පරිවර්තනය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_04.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
                         }
                     ]
                 },
                 {
                     "id": 2,
                     "color": "#62ff00",
-                    "name": "විද්‍යුත් ශක්තිය - ශක්ති පරිවර්තනය",
+                    "name": "විද්‍යුත් උපකරණයක ක්ෂමතාව",
                     "exam": [],
                     "shortnote": 1,
                     "textbook": 5,
@@ -185,30 +198,6 @@
                                     }
                                 }
                             ]
-                        }
-                    ]
-                },
-                {
-                    "id": 2,
-                    "color": "#62ff00",
-                    "name": "විද්‍යුත් උපකරණයක ක්ෂමතාව",
-                    "exam": [],
-                    "shortnote": 1,
-                    "textbook": 5,
-                    "activity": [],
-                    "content": [
-                        {
-                            "id": "1",
-                            "name": "සාරාංශය  ",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "videos\/slide_05.mp4",
-                                        "type": "video\/mp4"
-                                    }
-                                ]
-                            }
                         }
                     ]
                 }
