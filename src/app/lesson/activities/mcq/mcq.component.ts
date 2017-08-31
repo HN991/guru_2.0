@@ -27,6 +27,37 @@ export class McqComponent implements ContentComponentInterface, OnInit {
 
   cssClasses: Array<String> = [];
 
+backImage:any ={
+       "width": 86,
+       "height": 86,
+       "top": 1001,
+       "left": 268
+      }
+nextImage:any= {
+          "width": 86,
+           "height": 86,
+           "top": 1001,
+           "left": 1788
+}
+finished:any= {
+          "width": 206,
+    "height": 207,
+    "top": 992,
+    "left": 1060
+}
+doneImage:any ={
+    "width": 206,
+    "height": 207,
+    "top": 992,
+    "left": 846
+}
+resetImage:any ={
+    "width": 206,
+    "height": 207,
+    "top": 992,
+    "left": 579
+}
+
   constructor(private pageService: PageService,private changeDetectorRef: ChangeDetectorRef) { }
 
   ngOnInit() {
@@ -74,6 +105,16 @@ export class McqComponent implements ContentComponentInterface, OnInit {
 
   end_goback(){
     this.callBack.emit({adaptive: true, result: false});
+  }
+
+  next(){
+      this.callBack.emit('next');
+  }
+  back(){
+    this.callBack.emit('back');
+  }
+  finished_btn(){
+    this.callBack.emit('end');
   }
 
   private slideScale(){

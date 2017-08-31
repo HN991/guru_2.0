@@ -23,11 +23,19 @@
         <button md-button *ngIf="correct === false" (click)="end_goback()">Incorrect</button>-->
       </div>
     </div>
-    <div *ngIf="review">
+    <!--<div *ngIf="review">
       <img hidden id="resetImage" (click)="reset_btn()" class="reset-img" [style.width]="(data.resetImage.width*scale)+'px'" [style.height]="(data.resetImage.height*scale)+'px'" [style.top]="data.resetImage.top*scale+'px'" [style.left]="data.resetImage.left*scale+'px'" src="assets/question/mcq/1/reset.png"> 
       <img id="doneImage" (click)="done()" class="done-img" [style.width]="(data.doneImage.width*scale)+'px'" [style.height]="(data.doneImage.height*scale)+'px'" [style.top]="data.doneImage.top*scale+'px'" [style.left]="data.doneImage.left*scale+'px'" src="assets/question/mcq/1/done.png">
     </div>  
     <img id="resetImage" (click)="end_goback()" class="reset-img" [style.width]="(data.backImage.width*scale)+'px'" [style.height]="(data.backImage.height*scale)+'px'" [style.top]="data.backImage.top*scale+'px'" [style.left]="data.backImage.left*scale+'px'" src="assets/question/mcq/1/back.png"> 
-    <img id="doneImage" (click)="end()" class="done-img" [style.width]="(data.nextImage.width*scale)+'px'" [style.height]="(data.nextImage.height*scale)+'px'" [style.top]="data.nextImage.top*scale+'px'" [style.left]="data.nextImage.left*scale+'px'" src="assets/question/mcq/1/next.png">
+    <img id="doneImage" (click)="end()" class="done-img" [style.width]="(data.nextImage.width*scale)+'px'" [style.height]="(data.nextImage.height*scale)+'px'" [style.top]="data.nextImage.top*scale+'px'" [style.left]="data.nextImage.left*scale+'px'" src="assets/question/mcq/1/next.png">-->
+ 
+
+    <img id="doneImage" (click)="done()" class="done-img" [style.width]="(doneImage.width*scale)+'px'" [style.height]="(doneImage.height*scale)+'px'" [style.top]="doneImage.top*scale+'px'" [style.left]="doneImage.left*scale+'px'" src="assets/question/mcq/confirm.png">            
+    <img *ngIf="this.review" id="finishedImage" (click)="finished_btn()" class="done-img" [style.width]="(finished.width*scale)+'px'" [style.height]="(finished.height*scale)+'px'" [style.top]="finished.top*scale+'px'" [style.left]="finished.left*scale+'px'" src="assets/question/mcq/done.png">            
+    <img *ngIf="this.review" id="backImage" (click)="back()" class="back-img" [ngClass]="{'btn-disabled':data.back}" [style.width]="(backImage.width*scale)+'px'" [style.height]="(backImage.height*scale)+'px'" [style.top]="backImage.top*scale+'px'" [style.left]="backImage.left*scale+'px'" src="assets/question/mcq/1/back.png"> 
+    <img *ngIf="this.review" id="nextImage" (click)="next()" class="next-img" [ngClass]="{'btn-disabled':data.next}" [style.width]="(nextImage.width*scale)+'px'" [style.height]="(nextImage.height*scale)+'px'" [style.top]="nextImage.top*scale+'px'" [style.left]="nextImage.left*scale+'px'" src="assets/question/mcq/1/next.png">
+ 
+ 
   </div>
 </div>
