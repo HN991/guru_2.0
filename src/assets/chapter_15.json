@@ -22,8 +22,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_01.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_01.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -35,8 +35,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_02.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_02.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -48,8 +48,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_03.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_03.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -61,8 +61,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_04.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_04.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -85,8 +85,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_05.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_05.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -98,8 +98,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_06.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_06.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -122,8 +122,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_07.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_07.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -135,8 +135,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_08.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_08.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -148,8 +148,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_09.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_09.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -161,8 +161,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_10.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_10.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -174,8 +174,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_11.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_11.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -187,8 +187,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_12.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_12.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -200,8 +200,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_13.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_13.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -224,8 +224,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_14.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_14.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -237,8 +237,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_15.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_15.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -250,8 +250,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_16.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_16.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -274,8 +274,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_17.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_17.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -287,8 +287,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_18.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_18.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -300,8 +300,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_19.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_19.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -313,8 +313,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_20.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_20.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -335,8 +335,8 @@
                                     "data": {
                                         "url": [
                                             {
-                                                "src": "videos\/slide_21.mp4",
-                                                "type": "video\/mp4"
+                                                "src": "videos/slide_21.mp4",
+                                                "type": "video/mp4"
                                             }
                                         ]
                                     }
@@ -347,7 +347,7 @@
                                     "type": "activity",
                                     "data": {
                                         "id": "slide_22",
-                                        "url": "html5\/slide_22\/slide_22.js",
+                                        "url": "html5/slide_22/slide_22.js",
                                         "call": "slide_22"
                                     }
                                 },
@@ -358,8 +358,8 @@
                                     "data": {
                                         "url": [
                                             {
-                                                "src": "videos\/slide_23.mp4",
-                                                "type": "video\/mp4"
+                                                "src": "videos/slide_23.mp4",
+                                                "type": "video/mp4"
                                             }
                                         ]
                                     }

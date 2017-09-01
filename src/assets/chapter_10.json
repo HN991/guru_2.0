@@ -35,8 +35,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_02.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_02.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -48,8 +48,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_03.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_03.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -61,8 +61,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_04.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_04.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -85,8 +85,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_05.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_05.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -98,8 +98,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_06.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_06.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -111,8 +111,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_07.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_07.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -124,8 +124,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_08.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_08.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -137,8 +137,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_09.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_09.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -160,7 +160,7 @@
                             "type": "activity",
                             "data": {
                                 "id": "slide_10",
-                                "url": "html5\/slide_10\/slide_10.js",
+                                "url": "html5/slide_10/slide_10.js",
                                 "call": "slide_10"
                             }
                         }
@@ -170,7 +170,7 @@
             ]
         },
         {
-            "id": 1,
+            "id": 2,
             "name": "විද්‍යුත් උපකරණවල දී වැයවෙන විද්‍යුත් ශක්තිය",
             "color": "#ff0000",
             "lessons": [
@@ -190,8 +190,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_01.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_01.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -203,8 +203,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_02.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_02.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -228,8 +228,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_03.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_03.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -241,8 +241,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_04.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_04.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -254,8 +254,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_05.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_05.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -267,8 +267,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_06.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_06.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -280,8 +280,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_07.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_07.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -293,8 +293,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_08.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_08.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -318,7 +318,7 @@
                             "type": "activity",
                             "data": {
                                 "id": "slide_09",
-                                "url": "html5\/slide_09\/slide_09.js",
+                                "url": "html5/slide_09/slide_09.js",
                                 "call": "slide_09"
                             }
                         },
@@ -328,7 +328,7 @@
                             "type": "activity",
                             "data": {
                                 "id": "slide_10",
-                                "url": "html5\/slide_10\/slide_10.js",
+                                "url": "html5/slide_10/slide_10.js",
                                 "call": "slide_10"
                             }
                         }
@@ -357,8 +357,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_01.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_01.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -370,8 +370,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_02.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_02.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -383,8 +383,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_03.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_03.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -407,8 +407,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_04.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_04.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -420,8 +420,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_05.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_05.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -433,8 +433,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_06.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_06.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -444,7 +444,7 @@
                 {
                     "id": 3,
                     "color": "#62ff00",
-                    "name": "බලශක්ති සංරක්ෂණය   ",
+                    "name": "බලශක්ති සංරක්ෂණය",
                     "exam": [],
                     "shortnote": 1,
                     "textbook": 5,
@@ -453,25 +453,22 @@
                         {
                             "id": "1",
                             "name": "බලශක්ති සංරක්ෂණය   ",
-                            "type": "video",
+                            "type": "activity",
                             "data": {
-                                "url": [
-                                    {
-                                        "src": "videos\/slide_07.mp4",
-                                        "type": "video\/mp4"
-                                    }
-                                ]
+                                "id": "slide_07",
+                                "url": "html5/slide_07/slide_07.js",
+                                "call": "slide_07"
                             }
                         },
                         {
                             "id": "2",
-                            "name": "බලශක්ති සංරක්ෂණය   ",
+                            "name": "බලශක්ති සංරක්ෂණය",
                             "type": "video",
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_08.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_08.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -490,17 +487,13 @@
                         {
                             "id": "1",
                             "name": "ක්‍රියාකාරකම ",
-                            "type": "video",
+                            "type": "activity",
                             "data": {
-                                "url": [
-                                    {
-                                        "src": "videos\/slide_09.mp4",
-                                        "type": "video\/mp4"
-                                    }
-                                ]
+                                "id": "slide_09",
+                                "url": "html5/slide_09/slide_09.js",
+                                "call": "slide_09"
                             }
                         }
-                        
                     ]
                 }
             ]
@@ -526,8 +519,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_01.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_01.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -539,8 +532,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_02.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_02.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -563,8 +556,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_03.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_03.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -587,8 +580,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_04.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_04.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -611,8 +604,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_05.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_05.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -624,8 +617,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_06.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_06.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -637,21 +630,21 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_07.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_07.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
                         },
                         {
                             "id": "4",
-                            "name": "වෙන්කරණය \/ ප‍්‍රධාන සවිච්චය  ",
+                            "name": "වෙන්කරණය / ප‍්‍රධාන සවිච්චය  ",
                             "type": "video",
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_08.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_08.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -663,8 +656,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_09.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_09.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -676,8 +669,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_10.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_10.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -689,8 +682,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_11.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_11.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -702,8 +695,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_12.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_12.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -715,8 +708,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_13.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_13.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -728,8 +721,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_14.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_14.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -752,8 +745,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_15.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_15.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -773,7 +766,7 @@
                                     "type": "activity",
                                     "data": {
                                         "id": "slide_16",
-                                        "url": "html5\/slide_16\/slide_16.js",
+                                        "url": "html5/slide_16/slide_16.js",
                                         "call": "slide_16"
                                     }
                                 }
@@ -795,8 +788,8 @@
                                     "data": {
                                         "url": [
                                             {
-                                                "src": "videos\/slide_17.mp4",
-                                                "type": "video\/mp4"
+                                                "src": "videos/slide_17.mp4",
+                                                "type": "video/mp4"
                                             }
                                         ]
                                     }
@@ -808,8 +801,8 @@
                                     "data": {
                                         "url": [
                                             {
-                                                "src": "videos\/slide_18.mp4",
-                                                "type": "video\/mp4"
+                                                "src": "videos/slide_18.mp4",
+                                                "type": "video/mp4"
                                             }
                                         ]
                                     }
@@ -832,8 +825,8 @@
                                     "data": {
                                         "url": [
                                             {
-                                                "src": "videos\/slide_19.mp4",
-                                                "type": "video\/mp4"
+                                                "src": "videos/slide_19.mp4",
+                                                "type": "video/mp4"
                                             }
                                         ]
                                     }
@@ -845,8 +838,8 @@
                                     "data": {
                                         "url": [
                                             {
-                                                "src": "videos\/slide_20.mp4",
-                                                "type": "video\/mp4"
+                                                "src": "videos/slide_20.mp4",
+                                                "type": "video/mp4"
                                             }
                                         ]
                                     }
@@ -869,8 +862,8 @@
                                     "data": {
                                         "url": [
                                             {
-                                                "src": "videos\/slide_21.mp4",
-                                                "type": "video\/mp4"
+                                                "src": "videos/slide_21.mp4",
+                                                "type": "video/mp4"
                                             }
                                         ]
                                     }
@@ -892,7 +885,7 @@
                                     "type": "activity",
                                     "data": {
                                         "id": "slide_22",
-                                        "url": "html5\/slide_22\/slide_22.js",
+                                        "url": "html5/slide_22/slide_22.js",
                                         "call": "slide_22"
                                     }
                                 }
@@ -918,13 +911,13 @@
                     "content": [
                         {
                             "id": "1",
-                            "name": "කිලෝවොට් පැයවලින් විද්‍යුත් ශක්තිය මැනීම - හැඳින්වීම",
+                            "name": "",
                             "type": "video",
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_01.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_01.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -936,8 +929,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_02.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_02.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -949,8 +942,21 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_03.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_03.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "4",
+                            "name": "කිලෝවොට් පැයවලින් විද්‍යුත් ශක්තිය මැනීම - හැඳින්වීම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_04.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -958,7 +964,7 @@
                     ]
                 },
                 {
-                    "id": 1,
+                    "id": 2,
                     "color": "#62ff00",
                     "name": " හැඳින්වීම",
                     "exam": [],
@@ -973,8 +979,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_01.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_05.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -986,8 +992,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_02.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_06.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -999,8 +1005,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_03.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_07.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -1012,73 +1018,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_04.mp4",
-                                        "type": "video\/mp4"
-                                    }
-                                ]
-                            }
-                        }
-
-                    ]
-                },
-
-                {
-                    "id": 2,
-                    "color": "#62ff00",
-                    "name": "විද්‍යුත් ශක්තිය මැනීම",
-                    "exam": [],
-                    "shortnote": 1,
-                    "textbook": 5,
-                    "activity": [],
-                    "content": [
-                        {
-                            "id": "1",
-                            "name": "විද්‍යුත් ශක්තිය මැනීම",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "videos\/slide_5.mp4",
-                                        "type": "video\/mp4"
-                                    }
-                                ]
-                            }
-                        },
-                        {
-                            "id": "2",
-                            "name": "විද්‍යුත් ශක්තිය මැනීම- ගැටලූ",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "videos\/slide_6.mp4",
-                                        "type": "video\/mp4"
-                                    }
-                                ]
-                            }
-                        },
-                        {
-                            "id": "3",
-                            "name": "විද්‍යුත් ශක්තිය මැනීම- ගැටලූ",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "videos\/slide_7.mp4",
-                                        "type": "video\/mp4"
-                                    }
-                                ]
-                            }
-                        },
-                        {
-                            "id": "4",
-                            "name": "විද්‍යුත් ශක්තිය මැනීම- ගැටලූ",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "videos\/slide_8.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_08.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -1090,12 +1031,13 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_9.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_09.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
                         }
+
                     ]
                 },
                 {
@@ -1113,7 +1055,7 @@
                             "type": "activity",
                             "data": {
                                 "id": "slide_10",
-                                "url": "html5\/slide_16\/slide_10.js",
+                                "url": "html5/slide_10/slide_10.js",
                                 "call": "slide_10"
                             }
                         }

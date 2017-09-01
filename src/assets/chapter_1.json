@@ -9,7 +9,7 @@
                 {
                     "id": 1,
                     "color": "#62ff00",
-                    "name": "ජීවී පටක - හැදින්වීම",
+                    "name": "හැදින්වීම",
                     "exam": [
                         {
                             "id": "1",
@@ -25,8 +25,22 @@
                     "content": [
                         {
                             "id": "1",
-                            "name": "ජීවී පටක හැදින්වීම",
+                            "name": "",
                             "adaptive": true,
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_01.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "2",
+                            "adaptive": true,
+                            "name": "ජීවී පටක - හැදින්වීම",
                             "type": "video",
                             "data": {
                                 "url": [
@@ -38,9 +52,9 @@
                             }
                         },
                         {
-                            "id": "2",
+                            "id": "3",
                             "adaptive": true,
-                            "name": "ජීවී පටක හැදින්වීම",
+                            "name": "ජීවී පටක - හැදින්වීම",
                             "type": "video",
                             "data": {
                                 "url": [
@@ -52,9 +66,8 @@
                             }
                         },
                         {
-                            "id": "3",
-                            "adaptive": true,
-                            "name": "ජීවී පටක හැදින්වීම",
+                            "id": "4",
+                            "name": "ජීවී පටක - හැදින්වීම",
                             "type": "video",
                             "data": {
                                 "url": [
@@ -65,9 +78,9 @@
                                 ]
                             }
                         },
-                        {
-                            "id": "4",
-                            "name": "ජීවී පටක හැදින්වීම",
+                         {
+                            "id": "5",
+                            "name": "ජීවී පටක - හැදින්වීම",
                             "type": "video",
                             "data": {
                                 "url": [
@@ -79,7 +92,7 @@
                             }
                         },
                         {
-                            "id": "5",
+                            "id": "6",
                             "name": "test ජීවී පටක හැදින්වීම",
                             "type": "interactive",
                             "data": {
@@ -88,7 +101,7 @@
                             }
                         },
                         {
-                            "id": "6",
+                            "id": "7",
                             "name": "mcq ජීවී පටක හැදින්වීම",
                             "type": "interactive",
                             "data": {
@@ -97,7 +110,7 @@
                             }
                         },
                         {
-                            "id": "7",
+                            "id": "8",
                             "name": "Yes No ජීවී පටක හැදින්වීම",
                             "type": "interactive",
                             "data": {
@@ -108,7 +121,7 @@
                             }
                         },
                         {
-                            "id": "8",
+                            "id": "9",
                             "name": "short answer ජීවී පටක හැදින්වීම",
                             "type": "interactive",
                             "data": {
@@ -231,7 +244,7 @@
                 {
                     "id": 4,
                     "color": "#62ff00",
-                    "name": "ස්ථිර පටක",
+                    "name": "සරල ස්ථිර පටක",
                     "exam": [],
                     "shortnote": 4,
                     "textbook": 5,
@@ -457,9 +470,20 @@
                                     }
                                 ]
                             }
-                        },
+                        }
+                    ]
+                },
+                {
+                    "id": 5,
+                    "color": "#62ff00",
+                    "name": "සංකීර්ණ ස්ථිර පටක",
+                    "exam": [],
+                    "shortnote": 4,
+                    "textbook": 5,
+                    "activity": [],
+                    "content": [
                         {
-                            "id": "18",
+                            "id": "1",
                             "name": "සංකීර්ණ ස්ථිර පටක",
                             "type": "video",
                             "data": {
@@ -472,7 +496,7 @@
                             }
                         },
                         {
-                            "id": "19",
+                            "id": "2",
                             "name": "ශෛලම පටකය",
                             "type": "video",
                             "data": {
@@ -485,7 +509,7 @@
                             }
                         },
                         {
-                            "id": "20",
+                            "id": "3",
                             "name": "ශෛලම පටකය",
                             "type": "video",
                             "data": {
@@ -498,7 +522,7 @@
                             }
                         },
                         {
-                            "id": "21",
+                            "id": "4",
                             "name": "ශෛලම පටකය",
                             "type": "activity",
                             "data": {
@@ -508,7 +532,7 @@
                             }
                         },
                         {
-                            "id": "22",
+                            "id": "5",
                             "name": "ශෛලම පටක වල කෘත්‍ය",
                             "type": "video",
                             "data": {
@@ -521,7 +545,7 @@
                             }
                         },
                         {
-                            "id": "23",
+                            "id": "6",
                             "name": "ශෛලම පටක වල කෘත්‍ය",
                             "type": "video",
                             "data": {
@@ -534,7 +558,7 @@
                             }
                         },
                         {
-                            "id": "24",
+                            "id": "7",
                             "name": "ප්ලෝයම පටකය",
                             "type": "video",
                             "data": {
@@ -547,7 +571,7 @@
                             }
                         },
                         {
-                            "id": "25",
+                            "id": "8",
                             "name": "ප්ලෝයම පටකය",
                             "type": "video",
                             "data": {
@@ -560,7 +584,7 @@
                             }
                         },
                         {
-                            "id": "26",
+                            "id": "9",
                             "name": "ප්ලෝයම පටකය",
                             "type": "video",
                             "data": {
@@ -573,7 +597,7 @@
                             }
                         },
                         {
-                            "id": "27",
+                            "id": "10",
                             "name": "ප්ලෝයම පටක වල කෘත්‍ය",
                             "type": "video",
                             "data": {
@@ -586,66 +610,38 @@
                             }
                         },
                         {
-                            "id": "28",
-                            "name": "අභ්‍යාසය - ප‍්‍රශ්න අංක 01",
-                            "type": "activity",
-                            "data": {
-                                "id": "Slide_40_1",
-                                "url": "html5\/Slide_40_1\/Slide_40_1.js",
-                                "call": "Slide_40_1"
-                            }
-                        },
-                        {
-                            "id": "29",
-                            "name": "අභ්‍යාසය - ප‍්‍රශ්න අංක 02",
-                            "type": "activity",
-                            "data": {
-                                "id": "Slide_40_2",
-                                "url": "html5\/Slide_40_2\/Slide_40_2.js",
-                                "call": "Slide_40_2"
-                            }
-                        },
-                        {
-                            "id": "30",
-                            "name": "අභ්‍යාසය - ප‍්‍රශ්න අංක 03",
-                            "type": "activity",
-                            "data": {
-                                "id": "Slide_40_3",
-                                "url": "html5\/Slide_40_3\/Slide_40_3.js",
-                                "call": "Slide_40_3"
-                            }
-                        },
-                        {
-                            "id": "31",
-                            "name": "අභ්‍යාසය - ප‍්‍රශ්න අංක 04",
-                            "type": "activity",
-                            "data": {
-                                "id": "Slide_40_4",
-                                "url": "html5\/slide_40_4\/Slide_40_4.js",
-                                "call": "Slide_40_4"
-                            }
-                        },
-                        {
-                            "id": "32",
-                            "name": "අභ්‍යාසය - ප‍්‍රශ්න අංක 05",
-                            "type": "activity",
-                            "data": {
-                                "id": "Slide_40_5",
-                                "url": "html5\/slide_40_5\/Slide_40_5.js",
-                                "call": "slide_40_5"
-                            }
-                        },
-                        {
-                            "id": "33",
-                            "name": "ශාක පටක - සාරංශය",
+                            "id": "11",
+                            "name": "ශාක පටක - සාරංශය ",
                             "type": "video",
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_41.mp4",
+                                        "src": "videos\/slide_40.mp4",
                                         "type": "video\/mp4"
                                     }
                                 ]
+                            }
+                        }
+                        
+                    ]
+                },
+                {
+                    "id": 6,
+                    "color": "#ff0000",
+                    "name": "ක්‍රියාකාරකම",
+                    "exam": [],
+                    "shortnote": 7,
+                    "textbook": 5,
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "ක්‍රියාකාරකම",
+                            "type": "activity",
+                            "data": {
+                                "id": "slide_41",
+                                "url": "html5\/slide_41\/slide_41.js",
+                                "call": "slide_41"
                             }
                         }
                     ]
