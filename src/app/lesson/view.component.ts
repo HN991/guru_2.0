@@ -114,7 +114,7 @@ export class ViewComponent implements AfterViewInit {
 
   fsToggle = -1;
   ngAfterViewInit() {
-    this.adaptiveService.test();
+    //this.adaptiveService.test();
     this.fsToggle = setTimeout(()=>this.toggleFullscreen(), 3000);
   }
 
