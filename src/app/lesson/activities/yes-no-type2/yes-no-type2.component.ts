@@ -107,7 +107,7 @@ resetImage:any ={
   // answer(i) {
   //   this.answerd = i;
   // }
-private done_btn(){
+  done_btn(){
    
     if(!this.review){
       if(this.correct){
