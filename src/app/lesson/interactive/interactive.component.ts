@@ -69,16 +69,23 @@ export class InteractiveComponent implements ContentComponentInterface, OnDestro
         
           let quiz:any= quizes[this.questionnumber];
 
-          if((quizes.length-1)==this.questionnumber){
-            quiz.data.next=true;
+          if(quizes.length==1){
+                    quiz.data.next=true;
+                    quiz.data.back=true;
           }else{
-            quiz.data.next=false;
+                    if((quizes.length-1)==this.questionnumber){
+                      quiz.data.next=true;
+                    }else{
+                      quiz.data.next=false;
+                    }
+                    if(0==this.questionnumber){
+                      quiz.data.back=true;
+                    }else{
+                      quiz.data.back=false;
+                    }
+                  
           }
-          if(0==this.questionnumber){
-            quiz.data.back=true;
-          }else{
-            quiz.data.back=false;
-          }
+         
           quiz.data.review =true;
           if (this.data.data.type == "mcq"){
             this.currentModule = this.loadComponent(new ContentItem(McqComponent, quiz.data));

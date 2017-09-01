@@ -199,7 +199,7 @@ export class ViewComponent implements AfterViewInit {
         let quiz:any= quizes[ Math.floor(quizes.length * Math.random()) ];
 
         if (quiz.qtype == "mcq"){
-          this.currentModule = this.loadComponent(new ContentItem(McqComponent, quiz)); 
+          this.currentModule = this.loadComponent(new ContentItem(McqComponent, quiz.data)); 
         } else if (quiz.qtype == "dnd"){
           this.currentModule = this.loadComponent(new ContentItem(DragAndDropComponent, quiz.data));
         }else if (quiz.qtype == "yesno"){

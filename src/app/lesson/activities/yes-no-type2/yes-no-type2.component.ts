@@ -22,7 +22,7 @@ export class YesNoType2Component implements ContentComponentInterface, OnInit {
     top: 0
   };
   scale: number = 0.39
-
+review=false;
   mainImage: any = {
     width: 2048,
     height: 1288
@@ -30,23 +30,57 @@ export class YesNoType2Component implements ContentComponentInterface, OnInit {
   qpos: any = {
     width: 1445,
     height: 449,
-    top: 500,
+    top: 325,
     left: 0,
   };
-
-  resetImage: any = {
+feedbackArea: any = {
+    width: 1445,
+    height: 100,
+    top: 774,
+    left: 0,
+  };
+  yes: any = {
     width: 227,
     height: 227,
-    top: 500,
+   // top: 500,
   };
 
-  doneImage: any = {
+  no: any = {
     width: 227,
     height: 227,
-    top: 500,
+  //  top: 500,
   };
 
-
+backImage:any ={
+       "width": 86,
+       "height": 86,
+       "top": 1001,
+       "left": 268
+      }
+nextImage:any= {
+          "width": 86,
+           "height": 86,
+           "top": 1001,
+           "left": 1788
+}
+finished:any= {
+          "width": 206,
+    "height": 207,
+    "top": 992,
+    "left": 1060
+}
+doneImage:any ={
+    "width": 206,
+    "height": 207,
+    "top": 992,
+    "left": 846
+}
+resetImage:any ={
+    "width": 206,
+    "height": 207,
+    "top": 992,
+    "left": 579
+}
   subscriptions: Array<Subscription> = []
 
   constructor(private changeDetectorRef: ChangeDetectorRef, private pageService: PageService) {
@@ -55,6 +89,7 @@ export class YesNoType2Component implements ContentComponentInterface, OnInit {
   ngOnInit() {
     console.log("DSdsadsa");
     console.log(this.data);
+    this.review =this.data.review
     this.subscriptions.push(this.pageService.fullscreen.subscribe((val: boolean) => {
       setTimeout(() => {
         this.slideScale();
@@ -69,30 +104,40 @@ export class YesNoType2Component implements ContentComponentInterface, OnInit {
 
   }
 
-  answer(i) {
-    this.answerd = i;
-  }
+  // answer(i) {
+  //   this.answerd = i;
+  // }
+private done_btn(){
+   
+    if(!this.review){
+      if(this.correct){
+        this.end_goback();
+      }else{
+        this.end();
+      }
+    }else{
+let a =document.getElementById('feedbackArea');
+     if(this.correct){
+        a.innerHTML="ඔබ නිවැරදියි";
+      }else{
+        a.innerHTML="කණගාටුයි  ඔබේ පිළිතුර වැරදියි";
+      }
+    }
+}
+
 
   check(i) {
     console.log(i);
-    this.correct = (this.answerd == this.data.correct);
-    this.callBack.emit({adaptive: true, result: this.correct});
-  }
+    this.correct = (i == this.data.correct);
+    console.log(this.correct);
 
-  // end() {
-  //   this.callBack.emit({adaptive: true, result: true});
-  // }
-  //
-  // end_goback() {
-  //   this.callBack.emit({adaptive: true, result: false});
-  // }
+  }
 
   private slideScale() {
     let div: any = this.yesnocontent;
     let divHeight = div.nativeElement.clientHeight;
     let imageHeight = this.mainImage.height;
     let scaleHeight = divHeight / imageHeight;
-
     let divWidth = div.nativeElement.clientWidth;
     let imageWidth = this.mainImage.width;
     let scaleWidth = divWidth / imageWidth;
@@ -111,5 +156,22 @@ export class YesNoType2Component implements ContentComponentInterface, OnInit {
     });
   }
 
+  end(){
+    this.callBack.emit({adaptive:true, result:true});    
+  }
+
+  end_goback(){
+    this.callBack.emit({adaptive:true, result:false});
+  }
+
+  next(){
+      this.callBack.emit('next');
+  }
+  back(){
+    this.callBack.emit('back');
+  }
+  finished_btn(){
+    this.callBack.emit('end');
+  }
 
 }

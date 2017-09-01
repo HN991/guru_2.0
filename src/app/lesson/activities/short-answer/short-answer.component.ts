@@ -59,16 +59,7 @@ resetImage:any ={
 
 ngOnInit() {
     this.review=this.data.review;
-    if(this.data.back){
-        let back:HTMLElement =document.getElementById('backImage');
-       // console.log(back.);
-    }else{
-
-    }
-    if(this.data.next){
-      let next:HTMLElement =document.getElementById('nextImage');
-      
-    }
+   
     setTimeout(()=>{this.callBack.emit({loaded:true});});
       setTimeout(()=> {        
             this.slideScale();
