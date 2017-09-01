@@ -32,14 +32,18 @@ export class Script {
                     if (script.readyState === 'loaded' || script.readyState === 'complete') {
                         script.onreadystatechange = null;
                         resolve({script: name, loaded: true, status: 'Loaded'});
+                    } else {
+                        reject({script: name, loaded: false, status: 'Loaded'});
                     }
                 };
             } else {  //Others
                 script.onload = () => {
                     resolve({script: name, loaded: true, status: 'Loaded'});
                 };
+                script.onerror = () => {
+                    reject({script: name, loaded: false, status: 'Loaded'});
+                }
             }
-            script.onerror = (error: any) => resolve({script: name, loaded: false, status: 'Loaded'});
             document.getElementsByTagName('scriptloader')[0].innerHTML = '';
             document.getElementsByTagName('scriptloader')[0].appendChild(script);
         });

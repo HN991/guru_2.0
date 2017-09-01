@@ -9,7 +9,7 @@
                 {
                     "id": 1,
                     "color": "#62ff00",
-                    "name": "අම්ල - හැඳින්වීම",
+                    "name": "හැඳින්වීම",
                     "exam": [],
                     "shortnote": 1,
                     "textbook": 11,
@@ -17,13 +17,13 @@
                     "content": [
                         {
                             "id": "1",
-                            "name": "අම්ල - හැඳින්වීම",
+                            "name": "",
                             "type": "video",
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_01.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_01.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -35,8 +35,21 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_02.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_02.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                         {
+                            "id": "3",
+                            "name": "අම්ල - හැඳින්වීම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_03.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -59,8 +72,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_03.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_04.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -72,8 +85,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_04.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_05.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -85,8 +98,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_05.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_06.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -98,8 +111,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_06.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_07.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -111,25 +124,27 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_07.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_08.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
-                        },
-                        {
-                            "id": "6",
-                            "name": "සාන්ද්‍ර අම්ල සහ තනුක අම්ල",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "videos\/slide_08.mp4",
-                                        "type": "video\/mp4"
-                                    }
-                                ]
-                            }
-                        },
+                        }
+                       
+                      
+                       
+                    ]
+                },
+                 {
+                    "id": 3,
+                    "color": "#62ff00",
+                    "name": "අම්ලවල ගුණ",
+                    "exam": [],
+                    "shortnote": 1,
+                    "textbook": 12,
+                    "activity": [],
+                    "content": [
+                  
                         {
                             "id": "7",
                             "name": "අම්ලවල ගුණ",
@@ -137,8 +152,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_09.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_09.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -150,8 +165,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_10.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_10.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -163,8 +178,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_11.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_11.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -176,99 +191,126 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_12.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_12.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
-                        },
-                        {
-                            "id": "11",
+                        }
+                   
+                    ]
+                },
+                     {
+                    "id": 4,
+                    "color": "#62ff00",
+                    "name": "අම්ල කිහිපයක භාවිත අවස්ථා",
+                    "exam": [],
+                    "shortnote": 1,
+                    "textbook": 12,
+                    "activity": [],
+                    "content": [
+                  
+                         {
+                            "id": "1",
                             "name": "අම්ල කිහිපයක භාවිත අවස්ථා",
                             "type": "video",
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_13.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_13.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
                         },
                         {
-                            "id": "12",
+                            "id": "2",
                             "name": "අම්ල කිහිපයක භාවිත අවස්ථා",
                             "type": "video",
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_14.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_14.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
                         },
                         {
-                            "id": "13",
+                            "id": "3",
                             "name": "අම්ල කිහිපයක භාවිත අවස්ථා",
                             "type": "video",
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_15.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_15.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
                         },
                         {
-                            "id": "14",
+                            "id": "4",
                             "name": "අම්ල කිහිපයක භාවිත අවස්ථා",
                             "type": "video",
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_16.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_16.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
                         },
                         {
-                            "id": "15",
-                            "name": "සාරාංශය",
+                            "id": "5",
+                            "name": "අම්ල- සාරාංශය",
                             "type": "video",
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_17.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_17.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
-                        },
-                        {
-                            "id": "16",
-                            "name": "අභ්‍යාසය 1",
+                        }
+                   
+                    ]
+                },
+                 {
+                    "id": 5,
+                    "color": "#62ff00",
+                    "name": "ක්‍රියාකාරකම",
+                    "exam": [],
+                    "shortnote": 1,
+                    "textbook": 12,
+                    "activity": [],
+                    "content": [
+                   {
+                            "id": "1",
+                            "name": "ක්‍රියාකාරකම",
                             "type": "activity",
                             "data": {
                                 "id": "slide_18",
-                                "url": "html5\/slide_18\/slide_18.js",
+                                "url": "html5/slide_18/slide_18.js",
                                 "call": "slide_18"
                             }
                         },
                         {
-                            "id": "17",
-                            "name": "අභ්‍යාසය 2",
+                            "id": "2",
+                            "name": "ක්‍රියාකාරකම",
                             "type": "activity",
                             "data": {
                                 "id": "slide_19",
-                                "url": "html5\/slide_19\/slide_19.js",
+                                "url": "html5/slide_19/slide_19.js",
                                 "call": "slide_19"
                             }
                         }
+                   
                     ]
                 }
+
             ]
         },
         {
@@ -279,13 +321,13 @@
                 {
                     "id": 1,
                     "color": "#62ff00",
-                    "name": "භස්ම - හැඳින්වීම",
+                    "name": " හැඳින්වීම",
                     "exam": [
                         {
                             "id": "1",
                             "name": "ප්‍රශ්ණ පත්‍රය ",
                             "data": {
-                                "url": "quiz\/question_bank.xml"
+                                "url": "quiz/question_bank.xml"
                             }
                         }
                     ],
@@ -295,14 +337,14 @@
                     "content": [
                         {
                             "id": "1",
-                            "name": "භස්ම - හැඳින්වීම",
+                            "name": "",
                             "adaptive": true,
                             "type": "video",
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_01.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_01.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -315,8 +357,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_02.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_02.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -329,25 +371,13 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_03.mp4",
-                                        "type": "video\/mp4"
-                                    }
-                                ]
-                            }
-                        },
-                        {
-                            "id": "4",
-                            "name": "භස්මයක් යනු කුමක් ද?",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "videos\/slide_04.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_03.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
                         }
+                       
                     ]
                 },
                 {
@@ -359,41 +389,41 @@
                     "textbook": 14,
                     "activity": [],
                     "content": [
-                        {
+                         {
                             "id": "1",
-                            "name": "ප‍්‍රබල භස්ම",
+                            "name": "භස්මයක් යනු කුමක් ද?",
                             "type": "video",
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_05.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_04.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
                         },
                         {
                             "id": "2",
-                            "name": "දුබල  භස්ම",
+                            "name": "ප‍්‍රබල භස්ම",
                             "type": "video",
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_06.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_05.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
                         },
                         {
                             "id": "3",
-                            "name": "භස්මවල ගුණ",
+                            "name": "දුබල  භස්ම",
                             "type": "video",
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_07.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_06.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -405,21 +435,34 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_08.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_07.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
                         },
                         {
                             "id": "5",
+                            "name": "භස්මවල ගුණ",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_08.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "6",
                             "name": "භස්ම කිහිපයක භාවිත අවස්ථා",
                             "type": "video",
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_09.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_09.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -442,8 +485,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_10.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_10.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -455,8 +498,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_11.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_11.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -468,8 +511,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_12.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_12.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -481,8 +524,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_13.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_13.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -492,7 +535,7 @@
                 {
                     "id": 4,
                     "color": "#62ff00",
-                    "name": "pH පරිමාණය",
+                    "name": "pH පරිමාණය සහ pH කඩදාසි",
                     "exam": [],
                     "shortnote": 1,
                     "textbook": 12,
@@ -505,42 +548,32 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_14.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_14.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
-                        }
-                    ]
-                },
-                {
-                    "id": 5,
-                    "color": "#62ff00",
-                    "name": "pH කඩදාසි",
-                    "exam": [],
-                    "shortnote": 1,
-                    "textbook": 13,
-                    "activity": [],
-                    "content": [
+                        },
                         {
-                            "id": "1",
+                            "id": "2",
                             "name": "pH කඩදාසි",
                             "type": "video",
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_15.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_15.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
                         }
                     ]
                 },
+               
                 {
-                    "id": 6,
+                    "id": 5,
                     "color": "#62ff00",
-                    "name": "භස්ම",
+                    "name": "ක්‍රියාකාරකම",
                     "exam": [],
                     "shortnote": 1,
                     "textbook": 14,
@@ -548,31 +581,31 @@
                     "content": [
                         {
                             "id": "1",
-                            "name": "අභ්‍යාසය 1",
+                            "name": "ක්‍රියාකාරකම",
                             "type": "activity",
                             "data": {
                                 "id": "slide_16",
-                                "url": "html5\/slide_16\/slide_16.js",
+                                "url": "html5/slide_16/slide_16.js",
                                 "call": "slide_16"
                             }
                         },
                         {
                             "id": "2",
-                            "name": "අභ්‍යාසය 2",
+                            "name": "ක්‍රියාකාරකම",
                             "type": "activity",
                             "data": {
                                 "id": "slide_17",
-                                "url": "html5\/slide_17\/slide_17.js",
+                                "url": "html5/slide_17/slide_17.js",
                                 "call": "slide_17"
                             }
                         },
                         {
                             "id": "3",
-                            "name": "අභ්‍යාසය 3",
+                            "name": "ක්‍රියාකාරකම",
                             "type": "activity",
                             "data": {
                                 "id": "slide_18",
-                                "url": "html5\/slide_18\/slide_18.js",
+                                "url": "html5/slide_18/slide_18.js",
                                 "call": "slide_18"
                             }
                         }
@@ -588,7 +621,7 @@
                 {
                     "id": 1,
                     "color": "#62ff00",
-                    "name": "ලවණ - හැඳින්වීම",
+                    "name": "හැඳින්වීම",
                     "exam": [],
                     "shortnote": 1,
                     "textbook": 11,
@@ -596,13 +629,13 @@
                     "content": [
                         {
                             "id": "1",
-                            "name": "ලවණ - හැඳින්වීම",
+                            "name": "",
                             "type": "video",
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_01.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_01.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -614,8 +647,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_02.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_02.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -627,8 +660,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_03.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_03.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -651,8 +684,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_04.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_04.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -664,44 +697,19 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_05.mp4",
-                                        "type": "video\/mp4"
-                                    }
-                                ]
-                            }
-                        },
-                        {
-                            "id": "3",
-                            "name": "ලවණ කිහිපයක භාවිත අවස්ථා",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "videos\/slide_06.mp4",
-                                        "type": "video\/mp4"
-                                    }
-                                ]
-                            }
-                        },
-                        {
-                            "id": "4",
-                            "name": "ලවණ කිහිපයක භාවිත අවස්ථා",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "videos\/slide_07.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_05.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
                         }
+                       
                     ]
                 },
                 {
                     "id": 3,
                     "color": "#62ff00",
-                    "name": "සාරාංශය",
+                    "name": "ලවණ කිහිපයක භාවිත අවස්ථා",
                     "exam": [],
                     "shortnote": 1,
                     "textbook": 13,
@@ -709,13 +717,39 @@
                     "content": [
                         {
                             "id": "1",
-                            "name": "සාරාංශය",
+                            "name": "ලවණ කිහිපයක භාවිත අවස්ථා",
                             "type": "video",
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_08.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_06.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "2",
+                            "name": "ලවණ කිහිපයක භාවිත අවස්ථා",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_07.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "3",
+                            "name": "ලවණ-සාරාංශය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_08.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -725,7 +759,7 @@
                 {
                     "id": 4,
                     "color": "#62ff00",
-                    "name": "ලවණ",
+                    "name": "ක්‍රියාකාරකම",
                     "exam": [],
                     "shortnote": 1,
                     "textbook": 14,
@@ -733,12 +767,12 @@
                     "content": [
                         {
                             "id": "1",
-                            "name": "අභ්‍යාසය 1",
+                            "name": "ක්‍රියාකාරකම",
                             "type": "activity",
                             "data": {
-                                "id": "slide_16",
-                                "url": "html5\/slide_16\/slide_16.js",
-                                "call": "slide_16"
+                                "id": "slide_09",
+                                "url": "html5/slide_09/slide_09.js",
+                                "call": "slide_09"
                             }
                         }
                     ]
@@ -753,7 +787,7 @@
                 {
                     "id": 1,
                     "color": "#62ff00",
-                    "name": "උදාසීනීකරණය - හැඳින්වීම",
+                    "name": " හැඳින්වීම",
                     "exam": [],
                     "shortnote": 1,
                     "textbook": 11,
@@ -761,13 +795,13 @@
                     "content": [
                         {
                             "id": "1",
-                            "name": "උදාසීනීකරණය - හැඳින්වීම",
+                            "name": "",
                             "type": "video",
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_01.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_01.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -779,8 +813,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_02.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_02.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -792,8 +826,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_03.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_03.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -816,8 +850,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_04.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_04.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -829,8 +863,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_05.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_05.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -853,8 +887,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_6.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_06.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -866,8 +900,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_7.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_07.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -877,7 +911,7 @@
                 {
                     "id": 4,
                     "color": "#62ff00",
-                    "name": "උදාසීනීකරණය",
+                    "name": "ක්‍රියාකාරකම",
                     "exam": [],
                     "shortnote": 1,
                     "textbook": 14,
@@ -885,12 +919,12 @@
                     "content": [
                         {
                             "id": "1",
-                            "name": "අභ්‍යාසය 1",
+                            "name": "ක්‍රියාකාරකම",
                             "type": "activity",
                             "data": {
-                                "id": "slide_16",
-                                "url": "html5\/slide_16\/slide_16.js",
-                                "call": "slide_16"
+                                "id": "slide_08",
+                                "url": "html5/slide_8/slide_8.js",
+                                "call": "slide_08"
                             }
                         }
                     ]

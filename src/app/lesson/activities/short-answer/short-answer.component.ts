@@ -89,7 +89,7 @@ private slideScale(){
      this.changeDetectorRef.markForCheck();
 }
 
-private done_btn(){
+done_btn(){
    let a =document.getElementsByClassName("question-answers-box");
    let b =document.getElementsByClassName("question-feedback-box");
     for(var k=0;k<a.length;k++){

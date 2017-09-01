@@ -14,7 +14,7 @@
     "lint": "ng lint",
     "e2e": "ng e2e",
     "electron": "electron ./electron",
-    "electron-build": "ng build && electron ./electron",
+    "electron-build": "ng prod && electron ./electron",
     "package-linux": "electron-packager ./electron/ smart-book --platform=linux --out=./output --overwrite",
     "package-win32": "electron-packager ./electron/ smart-book --platform=win32 --out=./output --overwrite",
     "start.ios": "cd nativescript && tns emulate ios",
