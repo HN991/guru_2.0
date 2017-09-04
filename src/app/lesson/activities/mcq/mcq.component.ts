@@ -26,6 +26,7 @@ export class McqComponent implements ContentComponentInterface, OnInit {
   subscriptions: Array<Subscription> = []
 
   cssClasses: Array<String> = [];
+  cssClasses2: Array<String> = [];
 
 backImage:any ={
        "width": 86,
@@ -144,7 +145,7 @@ resetImage:any ={
       this.correctTick = true;
       console.log("tick true");
     }
-    this.options.toArray().forEach((elem: any) => {elem.checked = false;this.cssClasses[elem.value-1] = ""; });
+    this.options.toArray().forEach((elem: any) => {elem.checked = false;this.cssClasses[elem.value-1] = ""; this.cssClasses2[elem.value-1] = "";});
     target.checked = true;
     this.pattern.push(checkedIndex);
     
@@ -161,9 +162,15 @@ resetImage:any ={
           // divToChange.className = "true-answer";
           this.cssClasses[i] = "wrong-answer";
           this.cssClasses[this.data.correct-1] = "true-answer";
+          this.cssClasses2[i] = "wrong-answer-card";
+          this.cssClasses2[this.data.correct-1] = "true-answer-card";
+          // document.getElementById(`card${elem.value}`).classList.add('wrong-answer-card');
+          // document.getElementById(`card${this.data.correct-1}`).classList.add('true-answer-card');
       }
       else if(elem.checked && elem.value == this.data.correct){
         this.cssClasses[i] = "true-answer";
+        this.cssClasses2[this.data.correct-1] = "true-answer-card";
+        // document.getElementById(`card${elem.value}`).classList.add('true-answer-card');
       }
       i++;
     });
@@ -188,6 +195,10 @@ resetImage:any ={
       return cssClasses;
     }
     */
+  }
+
+  cssClass2(answerid){
+    return this.cssClasses2[answerid];
   }
 
 }
