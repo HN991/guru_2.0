@@ -59,16 +59,7 @@ resetImage:any ={
 
 ngOnInit() {
     this.review=this.data.review;
-    if(this.data.back){
-        let back:HTMLElement =document.getElementById('backImage');
-       // console.log(back.);
-    }else{
-
-    }
-    if(this.data.next){
-      let next:HTMLElement =document.getElementById('nextImage');
-      
-    }
+   
     setTimeout(()=>{this.callBack.emit({loaded:true});});
       setTimeout(()=> {        
             this.slideScale();
@@ -98,7 +89,7 @@ private slideScale(){
      this.changeDetectorRef.markForCheck();
 }
 
-private done_btn(){
+done_btn(){
    let a =document.getElementsByClassName("question-answers-box");
    let b =document.getElementsByClassName("question-feedback-box");
     for(var k=0;k<a.length;k++){

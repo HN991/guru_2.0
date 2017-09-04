@@ -1,7 +1,12 @@
+#yesnocontent {
+    position: relative;
+    margin: 0 auto;
+}
 #contentDiv{
   width: 100% ;
   height: calc(100% - 25px);
-  text-align: -webkit-center;
+  //text-align: -webkit-center;
+  text-align: center;
 
   .question-img{
     background-size: contain;
@@ -9,11 +14,13 @@
 
   .quiz-div{
     position: relative;
+    margin: 0 auto;
+    padding-top: 9px;
     .question{
       text-align: center;
     }
   }
-  .button-queiz{
+  .button-yesno{
     position: relative;
     margin-right: 5px;
     margin-left: 5px;
@@ -27,4 +34,52 @@
       font-weight: 400;
     }
   }
+}
+
+.done-img{
+    cursor: pointer;
+    position: absolute;
+    box-shadow: 1px 6px 8px #5a5d5d;
+    border-radius: 362px;
+}
+.done-img:active {
+     -ms-transform: scale(1.1) !important; /* IE 9 */
+    -webkit-transform: scale(1.1) !important; /* Safari */
+    transform: scale(1.1) !important; /* Standard syntax */
+    box-shadow: 1px 6px 8px #5a5d5d;
+    border-radius: 362px;
+}
+
+.reset-img{
+    cursor: pointer;
+    position: absolute;
+    box-shadow: 1px 6px 8px #5a5d5d;
+    border-radius: 362px;
+    
+}
+.back-img,.next-img{
+    cursor: pointer;
+    position: absolute;
+    box-shadow: 1px 6px 8px #5a5d5d;
+    border-radius: 362px;
+    
+}
+.back-img,.next-img {
+     -ms-transform: scale(1.1) !important; /* IE 9 */
+    -webkit-transform: scale(1.1) !important; /* Safari */
+    transform: scale(1.1) !important; /* Standard syntax */
+    box-shadow: 1px 6px 8px #5a5d5d;
+    border-radius: 362px;
+    
+}
+.reset-img:active {
+     -ms-transform: scale(1.1) !important; /* IE 9 */
+    -webkit-transform: scale(1.1) !important; /* Safari */
+    transform: scale(1.1) !important; /* Standard syntax */
+    box-shadow: 1px 6px 8px #5a5d5d;
+    border-radius: 362px;
+    
+}
+.btn-disabled{
+    opacity: 0.1;
 }

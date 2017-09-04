@@ -75,7 +75,8 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
     this.canvas.width = this.slide_view_div.clientWidth - 16;
     this.canvas.height = this.slide_view_div.clientHeight - 32;
 
-    this.script.loadScriptInject(this.data.url, 'html5' + this.data.id).then(data => {
+    this.script.loadScriptInject(this.data.url, 'html5' + this.data.id)
+    .then(data => {
       const _t = this;
       const _data = this.data;
       const manifest = lib.properties.manifest;
@@ -134,6 +135,9 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
       }
       
 
+    })
+    .catch(error =>{
+      console.log(error);
     });
   }
 
@@ -175,6 +179,7 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
   }
 
   resizeCanvas() {
+    if (!lib && !this.slide_view_div) return;
     const w = lib.properties.width - 16, h = lib.properties.height - 32;
     const iw = this.slide_view_div.clientWidth - 16, ih = this.slide_view_div.clientHeight - 32;
     let pRatio = window.devicePixelRatio || 1, xRatio = iw / w, yRatio = ih / h, sRatio = 1;

@@ -9,7 +9,7 @@
                 {
                     "id": 1,
                     "color": "#62ff00",
-                    "name": "විද්‍යුත් උපකරණයක ක්ෂමතාව  - හැඳින්වීම",
+                    "name": "හැඳින්වීම",
                     "exam": [],
                     "shortnote": 1,
                     "textbook": 5,
@@ -17,13 +17,13 @@
                     "content": [
                         {
                             "id": "1",
-                            "name": "විද්‍යුත් උපකරණයක ක්ෂමතාව  - හැඳින්වීම",
+                            "name": " ",
                             "type": "video",
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_01.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_01.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -35,8 +35,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_02.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_02.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -48,8 +48,21 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_03.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_03.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "4",
+                            "name": "විද්‍යුත් ශක්තිය - ශක්ති පරිවර්තනය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_04.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -58,30 +71,6 @@
                 },
                 {
                     "id": 2,
-                    "color": "#62ff00",
-                    "name": "විද්‍යුත් ශක්තිය - ශක්ති පරිවර්තනය",
-                    "exam": [],
-                    "shortnote": 1,
-                    "textbook": 5,
-                    "activity": [],
-                    "content": [
-                        {
-                            "id": "1",
-                            "name": "විද්‍යුත් ශක්තිය - ශක්ති පරිවර්තනය",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "videos\/slide_04.mp4",
-                                        "type": "video\/mp4"
-                                    }
-                                ]
-                            }
-                        }
-                    ]
-                },
-                {
-                    "id": 3,
                     "color": "#62ff00",
                     "name": "විද්‍යුත් උපකරණයක ක්ෂමතාව  ",
                     "exam": [],
@@ -96,8 +85,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_05.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_05.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -109,34 +98,47 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_06.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_06.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
                         },
                         {
                             "id": "3",
-                            "name": "ගැටලූ 1 ",
+                            "name": "විද්‍යුත් උපකරණයක ක්ෂමතාව - ගැටලූ  ",
                             "type": "video",
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_07.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_07.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
                         },
                         {
                             "id": "4",
-                            "name": "ගැටලූ 2 ",
+                            "name": "විද්‍යුත් උපකරණයක ක්ෂමතාව - ගැටලූ  ",
                             "type": "video",
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_08.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_08.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "5",
+                            "name": "විද්‍යුත් උපකරණයක ක්ෂමතාව -සාරාංශය   ",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_09.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -144,54 +146,9 @@
                     ]
                 },
                 {
-                    "id": 4,
+                    "id": 3,
                     "color": "#62ff00",
-                    "name": "සාරාංශය ",
-                    "exam": [],
-                    "shortnote": 1,
-                    "textbook": 5,
-                    "activity": [],
-                    "content": [
-                        {
-                            "id": "4",
-                            "name": "සාරාංශය ",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "videos\/slide_09.mp4",
-                                        "type": "video\/mp4"
-                                    }
-                                ]
-                            }
-                        },
-                        {
-                            "id": 5,
-                            "color": "#62ff00",
-                            "name": "විද්‍යුත් උපකරණයක ක්ෂමතාව ",
-                            "exam": [],
-                            "shortnote": 1,
-                            "textbook": 5,
-                            "activity": [],
-                            "content": [
-                                {
-                                    "id": "1",
-                                    "name": "අභ්‍යාසය 1",
-                                    "type": "activity",
-                                    "data": {
-                                        "id": "slide_10",
-                                        "url": "html5\/slide_10\/slide_10.js",
-                                        "call": "slide_10"
-                                    }
-                                }
-                            ]
-                        }
-                    ]
-                },
-                {
-                    "id": 2,
-                    "color": "#62ff00",
-                    "name": "විද්‍යුත් උපකරණයක ක්ෂමතාව",
+                    "name": "ක්‍රියාකාරකම ",
                     "exam": [],
                     "shortnote": 1,
                     "textbook": 5,
@@ -199,17 +156,15 @@
                     "content": [
                         {
                             "id": "1",
-                            "name": "සාරාංශය  ",
-                            "type": "video",
+                            "name": "ක්‍රියාකාරකම ",
+                            "type": "activity",
                             "data": {
-                                "url": [
-                                    {
-                                        "src": "videos\/slide_05.mp4",
-                                        "type": "video\/mp4"
-                                    }
-                                ]
+                                "id": "slide_10",
+                                "url": "html5/slide_10/slide_10.js",
+                                "call": "slide_10"
                             }
                         }
+                    
                     ]
                 }
             ]
@@ -222,7 +177,7 @@
                 {
                     "id": 1,
                     "color": "#62ff00",
-                    "name": "විද්‍යුත් උපකරණයක ක්ෂමතාව  - හැඳින්වීම",
+                    "name": "හැඳින්වීම",
                     "exam": [],
                     "shortnote": 1,
                     "textbook": 5,
@@ -230,26 +185,13 @@
                     "content": [
                         {
                             "id": "1",
-                            "name": "විද්‍යුත් උපකරණයක ක්ෂමතාව  - හැඳින්වීම",
+                            "name": "",
                             "type": "video",
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_01.mp4",
-                                        "type": "video\/mp4"
-                                    }
-                                ]
-                            }
-                        },
-                        {
-                            "id": "1",
-                            "name": "විද්‍යුත් උපකරණයක ක්ෂමතාව  - හැඳින්වීම",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "videos\/slide_01.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_01.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -261,12 +203,13 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_02.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_02.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
-                        }
+                        } 
+                        
                     ]
                 },
                 {
@@ -285,8 +228,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_03.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_03.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -298,81 +241,94 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_04.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_04.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
                         },
                         {
                             "id": "3",
-                            "name": "ගැටලූ 1 ",
+                            "name": "විද්‍යුත් ශක්තිය සෙවීම -ගැටලූ  ",
                             "type": "video",
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_05.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_05.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
                         },
                         {
                             "id": "4",
-                            "name": "ගැටලූ 2 ",
+                            "name": "විද්‍යුත් ශක්තිය සෙවීම -ගැටලූ  ",
                             "type": "video",
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_06.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_06.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
                         },
                         {
                             "id": "5",
-                            "name": "ගැටලූ 3 ",
+                            "name": "විද්‍යුත් ශක්තිය සෙවීම -ගැටලූ ",
                             "type": "video",
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_07.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_07.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
                         },
                         {
                             "id": "6",
-                            "name": "ගැටලූ 4 ",
+                            "name": "විද්‍යුත් ශක්තිය සෙවීම -ගැටලූ ",
                             "type": "video",
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_08.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_08.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
-                        },
+                        }
+
+                    ]
+                },
+                {
+                    "id": 3,
+                    "color": "#62ff00",
+                    "name": "ක්‍රියාකාරකම",
+                    "exam": [],
+                    "shortnote": 1,
+                    "textbook": 5,
+                    "activity": [],
+                    "content": [
+
                         {
-                            "id": "7",
-                            "name": "අභ්‍යාසය 1",
+                            "id": "1",
+                            "name": "ක්‍රියාකාරකම",
                             "type": "activity",
                             "data": {
                                 "id": "slide_09",
-                                "url": "html5\/slide_09\/slide_09.js",
+                                "url": "html5/slide_09/slide_09.js",
                                 "call": "slide_09"
                             }
                         },
                         {
-                            "id": "1",
-                            "name": "අභ්‍යාසය 2",
+                            "id": "2",
+                            "name": "ක්‍රියාකාරකම",
                             "type": "activity",
                             "data": {
                                 "id": "slide_10",
-                                "url": "html5\/slide_10\/slide_10.js",
+                                "url": "html5/slide_10/slide_10.js",
                                 "call": "slide_10"
                             }
                         }
@@ -396,13 +352,13 @@
                     "content": [
                         {
                             "id": "1",
-                            "name": "විද්‍යුත් උපකරණවල කාර්යක්ෂමතාව හා බලශක්ති සංරක්ෂණය -හැඳින්වීම",
+                            "name": "",
                             "type": "video",
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_01.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_01.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -414,8 +370,21 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_02.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_02.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "3",
+                            "name": "විද්‍යුත් උපකරණවල කාර්යක්ෂමතාව හා බලශක්ති සංරක්ෂණය -හැඳින්වීම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_03.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -425,7 +394,7 @@
                 {
                     "id": 2,
                     "color": "#62ff00",
-                    "name": "විද්‍යුත් උපකරණවල කාර්යක්ෂමතාව හා බලශක්ති සංරක්ෂණය",
+                    "name": "උපකරණවල ක්ෂමතා පරිභෝජනය    ",
                     "exam": [],
                     "shortnote": 1,
                     "textbook": 5,
@@ -433,50 +402,26 @@
                     "content": [
                         {
                             "id": "1",
-                            "name": "උපකරණවල ක්ෂමතා පරිභෝජනය",
+                            "name": "උපකරණවල ක්ෂමතා පරිභෝජනය- විදුලි බල්බ   ",
                             "type": "video",
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_03.mp4",
-                                        "type": "video\/mp4"
-                                    }
-                                ]
-                            }
-                        }
-                    ]
-                },
-                {
-                    "id": 3,
-                    "color": "#62ff00",
-                    "name": "උපකරණවල ක්ෂමතා පරිභෝජනය   ",
-                    "exam": [],
-                    "shortnote": 1,
-                    "textbook": 5,
-                    "activity": [],
-                    "content": [
-                        {
-                            "id": "1",
-                            "name": "විද්‍යුත් ශක්තිය සෙවීම   ",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "videos\/slide_04.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_04.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
                         },
                         {
                             "id": "2",
-                            "name": "උපකරණවල ක්ෂමතා පරිභෝජනය   ",
+                            "name": "උපකරණවල ක්ෂමතා පරිභෝජනය    ",
                             "type": "video",
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_05.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_05.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -488,8 +433,42 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_06.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_06.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "id": 3,
+                    "color": "#62ff00",
+                    "name": "බලශක්ති සංරක්ෂණය",
+                    "exam": [],
+                    "shortnote": 1,
+                    "textbook": 5,
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "බලශක්ති සංරක්ෂණය   ",
+                            "type": "activity",
+                            "data": {
+                                "id": "slide_07",
+                                "url": "html5/slide_07/slide_07.js",
+                                "call": "slide_07"
+                            }
+                        },
+                        {
+                            "id": "2",
+                            "name": "බලශක්ති සංරක්ෂණය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_08.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -499,7 +478,7 @@
                 {
                     "id": 4,
                     "color": "#62ff00",
-                    "name": "බලශක්ති සංරක්ෂණය   ",
+                    "name": "ක්‍රියාකාරකම ",
                     "exam": [],
                     "shortnote": 1,
                     "textbook": 5,
@@ -507,74 +486,13 @@
                     "content": [
                         {
                             "id": "1",
-                            "name": "බලශක්ති සංරක්ෂණය   ",
-                            "type": "video",
+                            "name": "ක්‍රියාකාරකම ",
+                            "type": "activity",
                             "data": {
-                                "url": [
-                                    {
-                                        "src": "videos\/slide_07.mp4",
-                                        "type": "video\/mp4"
-                                    }
-                                ]
+                                "id": "slide_09",
+                                "url": "html5/slide_09/slide_09.js",
+                                "call": "slide_09"
                             }
-                        },
-                        {
-                            "id": "2",
-                            "name": "බලශක්ති සංරක්ෂණය   ",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "videos\/slide_08.mp4",
-                                        "type": "video\/mp4"
-                                    }
-                                ]
-                            }
-                        }
-                    ]
-                },
-                {
-                    "id": 5,
-                    "color": "#62ff00",
-                    "name": "සාරාංශය ",
-                    "exam": [],
-                    "shortnote": 1,
-                    "textbook": 5,
-                    "activity": [],
-                    "content": [
-                        {
-                            "id": "1",
-                            "name": "සාරාංශය ",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "videos\/slide_09.mp4",
-                                        "type": "video\/mp4"
-                                    }
-                                ]
-                            }
-                        },
-                        {
-                            "id": 6,
-                            "color": "#62ff00",
-                            "name": "විද්‍යුත් උපකරණවල කාර්යක්ෂමතාව හා බලශක්ති සංරක්ෂණය ",
-                            "exam": [],
-                            "shortnote": 1,
-                            "textbook": 5,
-                            "activity": [],
-                            "content": [
-                                {
-                                    "id": "1",
-                                    "name": "අභ්‍යාසය 1",
-                                    "type": "activity",
-                                    "data": {
-                                        "id": "slide_10",
-                                        "url": "html5\/slide_10\/slide_10.js",
-                                        "call": "slide_10"
-                                    }
-                                }
-                            ]
                         }
                     ]
                 }
@@ -601,8 +519,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_01.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_01.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -614,8 +532,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_02.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_02.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -638,8 +556,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_03.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_03.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -662,8 +580,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_04.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_04.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -686,8 +604,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_05.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_05.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -699,8 +617,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_06.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_06.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -712,21 +630,21 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_07.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_07.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
                         },
                         {
                             "id": "4",
-                            "name": "වෙන්කරණය \/ ප‍්‍රධාන සවිච්චය  ",
+                            "name": "වෙන්කරණය / ප‍්‍රධාන සවිච්චය  ",
                             "type": "video",
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_08.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_08.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -738,8 +656,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_09.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_09.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -751,8 +669,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_10.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_10.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -764,8 +682,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_11.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_11.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -777,8 +695,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_12.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_12.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -790,8 +708,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_13.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_13.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -803,8 +721,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_14.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_14.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -827,8 +745,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_15.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_15.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -848,7 +766,7 @@
                                     "type": "activity",
                                     "data": {
                                         "id": "slide_16",
-                                        "url": "html5\/slide_16\/slide_16.js",
+                                        "url": "html5/slide_16/slide_16.js",
                                         "call": "slide_16"
                                     }
                                 }
@@ -870,8 +788,8 @@
                                     "data": {
                                         "url": [
                                             {
-                                                "src": "videos\/slide_17.mp4",
-                                                "type": "video\/mp4"
+                                                "src": "videos/slide_17.mp4",
+                                                "type": "video/mp4"
                                             }
                                         ]
                                     }
@@ -883,8 +801,8 @@
                                     "data": {
                                         "url": [
                                             {
-                                                "src": "videos\/slide_18.mp4",
-                                                "type": "video\/mp4"
+                                                "src": "videos/slide_18.mp4",
+                                                "type": "video/mp4"
                                             }
                                         ]
                                     }
@@ -907,8 +825,8 @@
                                     "data": {
                                         "url": [
                                             {
-                                                "src": "videos\/slide_19.mp4",
-                                                "type": "video\/mp4"
+                                                "src": "videos/slide_19.mp4",
+                                                "type": "video/mp4"
                                             }
                                         ]
                                     }
@@ -920,8 +838,8 @@
                                     "data": {
                                         "url": [
                                             {
-                                                "src": "videos\/slide_20.mp4",
-                                                "type": "video\/mp4"
+                                                "src": "videos/slide_20.mp4",
+                                                "type": "video/mp4"
                                             }
                                         ]
                                     }
@@ -944,8 +862,8 @@
                                     "data": {
                                         "url": [
                                             {
-                                                "src": "videos\/slide_21.mp4",
-                                                "type": "video\/mp4"
+                                                "src": "videos/slide_21.mp4",
+                                                "type": "video/mp4"
                                             }
                                         ]
                                     }
@@ -967,7 +885,7 @@
                                     "type": "activity",
                                     "data": {
                                         "id": "slide_22",
-                                        "url": "html5\/slide_22\/slide_22.js",
+                                        "url": "html5/slide_22/slide_22.js",
                                         "call": "slide_22"
                                     }
                                 }
@@ -993,13 +911,13 @@
                     "content": [
                         {
                             "id": "1",
-                            "name": "කිලෝවොට් පැයවලින් විද්‍යුත් ශක්තිය මැනීම - හැඳින්වීම",
+                            "name": "",
                             "type": "video",
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_01.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_01.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -1011,8 +929,8 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_02.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_02.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -1024,8 +942,21 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_03.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_03.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "4",
+                            "name": "කිලෝවොට් පැයවලින් විද්‍යුත් ශක්තිය මැනීම - හැඳින්වීම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_04.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
@@ -1035,7 +966,7 @@
                 {
                     "id": 2,
                     "color": "#62ff00",
-                    "name": "කිලෝවොට් පැය - හැඳින්වීම",
+                    "name": " හැඳින්වීම",
                     "exam": [],
                     "shortnote": 1,
                     "textbook": 5,
@@ -1043,99 +974,76 @@
                     "content": [
                         {
                             "id": "1",
-                            "name": "කිලෝවොට් පැය - හැඳින්වීම",
+                            "name": "",
                             "type": "video",
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_04.mp4",
-                                        "type": "video\/mp4"
-                                    }
-                                ]
-                            }
-                        }
-                    ]
-                },
-                {
-                    "id": 3,
-                    "color": "#62ff00",
-                    "name": "විද්‍යුත් ශක්තිය මැනීම",
-                    "exam": [],
-                    "shortnote": 1,
-                    "textbook": 5,
-                    "activity": [],
-                    "content": [
-                        {
-                            "id": "1",
-                            "name": "විද්‍යුත් ශක්තිය මැනීම",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "videos\/slide_5.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_05.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
                         },
                         {
                             "id": "2",
-                            "name": "උදාහරණ ගැටලූ",
+                            "name": "කිලෝවොට් පැයවලින් විද්‍යුත් ශක්තිය මැනීම - හැඳින්වීම",
                             "type": "video",
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_6.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_06.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
                         },
                         {
                             "id": "3",
-                            "name": "උදාහරණ ගැටලූ",
+                            "name": "කිලෝවොට් පැයවලින් විද්‍යුත් ශක්තිය මැනීම - හැඳින්වීම",
                             "type": "video",
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_7.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_07.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
                         },
                         {
                             "id": "4",
-                            "name": "උදාහරණ ගැටලූ",
+                            "name": "කිලෝවොට් පැයවලින් විද්‍යුත් ශක්තිය මැනීම - හැඳින්වීම",
                             "type": "video",
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_8.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_08.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
                         },
                         {
                             "id": "5",
-                            "name": "සාරාංශය ",
+                            "name": "කිලෝවොට් පැයවලින් විද්‍යුත් ශක්තිය මැනීම - සාරාංශය ",
                             "type": "video",
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_9.mp4",
-                                        "type": "video\/mp4"
+                                        "src": "videos/slide_09.mp4",
+                                        "type": "video/mp4"
                                     }
                                 ]
                             }
                         }
+
                     ]
                 },
                 {
-                    "id": 4,
+                    "id": 3,
                     "color": "#62ff00",
-                    "name": "කිලෝවොට් පැයවලින් විද්‍යුත් ශක්තිය මැනීම",
+                    "name": "ක්‍රියාකාරකම",
                     "exam": [],
                     "shortnote": 1,
                     "textbook": 5,
@@ -1143,12 +1051,12 @@
                     "content": [
                         {
                             "id": "1",
-                            "name": "අභ්‍යාසය 1",
+                            "name": "ක්‍රියාකාරකම",
                             "type": "activity",
                             "data": {
-                                "id": "slide_16",
-                                "url": "html5\/slide_16\/slide_16.js",
-                                "call": "slide_16"
+                                "id": "slide_10",
+                                "url": "html5/slide_10/slide_10.js",
+                                "call": "slide_10"
                             }
                         }
                     ]

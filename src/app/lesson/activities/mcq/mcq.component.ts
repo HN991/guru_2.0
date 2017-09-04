@@ -58,7 +58,7 @@ resetImage:any ={
     "top": 992,
     "left": 579
 }
-
+userFeedback  =false;
   constructor(private pageService: PageService,private changeDetectorRef: ChangeDetectorRef) { }
 
   ngOnInit() {
@@ -97,7 +97,15 @@ resetImage:any ={
 
   done(){
     // this.end();
-    this.checkAnswer();
+     this.checkAnswer();
+    if(!this.review){
+        if(this.userFeedback){
+          this.end();
+        }else{
+          this.end_goback();
+        }
+    }
+   
   }
 
   end(){
@@ -160,17 +168,26 @@ resetImage:any ={
           // console.log('Answer is true : ' + `qanswers${elem.value}`);
           // let divToChange = document.getElementById(`qanswers${elem.value}`);
           // divToChange.className = "true-answer";
+          if(this.review){
           this.cssClasses[i] = "wrong-answer";
           this.cssClasses[this.data.correct-1] = "true-answer";
+
           this.cssClasses2[i] = "wrong-answer-card";
           this.cssClasses2[this.data.correct-1] = "true-answer-card";
           // document.getElementById(`card${elem.value}`).classList.add('wrong-answer-card');
           // document.getElementById(`card${this.data.correct-1}`).classList.add('true-answer-card');
+
+          }
+
       }
       else if(elem.checked && elem.value == this.data.correct){
+        if(this.review){
         this.cssClasses[i] = "true-answer";
+
         this.cssClasses2[this.data.correct-1] = "true-answer-card";
         // document.getElementById(`card${elem.value}`).classList.add('true-answer-card');
+        }
+        this.userFeedback  =true;
       }
       i++;
     });
