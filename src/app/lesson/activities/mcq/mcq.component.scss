@@ -184,3 +184,18 @@
 .button-groups-button{
     position: absolute;
 }
+
+md-checkbox{
+    position: relative;
+}
+
+md-icon{
+    position: absolute;
+    left: 0px;
+    font-size: 20px;
+    color: white;
+}
+
+*{
+    transition: none;
+}

@@ -18,6 +18,7 @@ export class McqComponent implements ContentComponentInterface, OnInit {
   @ViewChildren('options') options: QueryList<MdCheckboxModule>;
   answerd:boolean = false;
   correctTick:boolean = false;
+  clickedcorrect:Array<boolean> = [];
   correct = null;
   scale: number = 1;
   pattern: Array<Number>;
@@ -89,11 +90,21 @@ buttonGroup :any ={
     }
   }
 contentDivWidth:number =0;
- buttonScale :number=0;
+buttonScale :number=0;
 userFeedback  =false;
-  constructor(private pageService: PageService,private changeDetectorRef: ChangeDetectorRef) { }
+correctImagesrc;
+backImagesrc;
+  constructor(private pageService: PageService,private changeDetectorRef: ChangeDetectorRef) { 
+    this.correctImagesrc = "assets/question/buttonGroup/theme1/disable.png";
+  }
 
   ngOnInit() {
+    if(this.data.back){
+      this.backImagesrc = "assets/question/buttonGroup/theme1/backDisable.png";
+    }
+    else{
+      this.backImagesrc = "assets/question/buttonGroup/theme1/back.png";
+    }
     if(this.data.review){
       this.review = this.data.review;
       console.log(this.review);
@@ -113,14 +124,6 @@ userFeedback  =false;
     setTimeout(() => {
       this.slideScale();
     });
-  }
-
-  answer(i){
-    this.answerd = i;
-  }
-
-  check(){
-    this.correct = (this.answerd == this.data.correct);
   }
 
   reset_btn(){
@@ -191,58 +194,56 @@ userFeedback  =false;
       this.correctTick = true;
       console.log("tick true");
     }
-    this.options.toArray().forEach((elem: any) => {elem.checked = false;this.cssClasses[elem.value-1] = ""; this.cssClasses2[elem.value-1] = "";});
+    this.options.toArray().forEach((elem: any) => {elem.checked = false;this.cssClasses[elem.value-1] = ""; this.cssClasses2[elem.value-1] = "";this.clickedcorrect[elem.value-1] = false;});
     target.checked = true;
     this.pattern.push(checkedIndex);
     
   }
 
   checkAnswer(){
-    this.answerd = true;
-    //let a =document.getElementsByClassName('answers');
     var i = 0;
     let answer = this.options.toArray().forEach((elem: any) => {
       if(elem.checked && elem.value != this.data.correct){
-          // console.log('Answer is true : ' + `qanswers${elem.value}`);
-          // let divToChange = document.getElementById(`qanswers${elem.value}`);
-          // divToChange.className = "true-answer";
+          this.answerd = true;
+          this.correctImagesrc = "assets/question/buttonGroup/theme1/correctAnswer.png";
+          console.log("wrong");
           if(this.review){
-          this.cssClasses[i] = "wrong-answer";
-          this.cssClasses[this.data.correct-1] = "true-answer";
-
-          this.cssClasses2[i] = "wrong-answer-card";
-          this.cssClasses2[this.data.correct-1] = "true-answer-card";
-          // document.getElementById(`card${elem.value}`).classList.add('wrong-answer-card');
-          // document.getElementById(`card${this.data.correct-1}`).classList.add('true-answer-card');
-
+            this.cssClasses[i] = "wrong-answer";
+            this.cssClasses2[i] = "wrong-answer-card";
           }
-
       }
       else if(elem.checked && elem.value == this.data.correct){
-        if(this.review){
-        this.cssClasses[i] = "true-answer";
-
-        this.cssClasses2[this.data.correct-1] = "true-answer-card";
-        // document.getElementById(`card${elem.value}`).classList.add('true-answer-card');
-        }
-        this.userFeedback  =true;
+          this.answerd = true;
+          console.log("correct");
+          if(this.review){
+            this.cssClasses[i] = "true-answer";
+            this.cssClasses2[this.data.correct-1] = "true-answer-card";
+          }
+          this.userFeedback  =true;
       }
       i++;
     });
   }
 correctAnswer(){
-  this.answerd = true;
-    //let a =document.getElementsByClassName('answers');
     var i = 0;
     let answer = this.options.toArray().forEach((elem: any) => {
-      if( elem.value == this.data.correct){
-        if(this.review){
-        this.cssClasses[i] = "true-answer";
-
-        this.cssClasses2[this.data.correct-1] = "true-answer-card";
-        // document.getElementById(`card${elem.value}`).classList.add('true-answer-card');
+      if(this.review && this.answerd){
+        if(elem.checked && elem.value == this.data.correct){
+          this.cssClasses[i] = "true-answer";
+          this.cssClasses2[this.data.correct-1] = "true-answer-card";
         }
-        this.userFeedback  =true;
+        else if(elem.checked && elem.value != this.data.correct){
+          this.cssClasses[i] = "wrong-answer";
+          this.cssClasses2[i] = "wrong-answer-card";
+          this.cssClasses[this.data.correct-1] = "true-answer";
+          this.cssClasses2[this.data.correct-1] = "true-answer-card";
+          elem.checked = false;
+          this.clickedcorrect[i] = true;
+        }
+        if(elem.value == this.data.correct){
+          elem.checked = true;
+        }
+          this.userFeedback  =true;
       }
       i++;
     });
@@ -270,6 +271,16 @@ correctAnswer(){
 
   cssClass2(answerid){
     return this.cssClasses2[answerid];
+  }
+
+  clickCard(cardid){
+    this.options.toArray().forEach((elem: any) => {elem.checked = false;this.cssClasses[elem.value-1] = ""; this.cssClasses2[elem.value-1] = "";});
+    console.log("clicked card");
+    let answer = this.options.toArray().forEach((elem: any) => {
+      if(elem.value == cardid){
+        elem.checked = true;
+      }
+    });
   }
 
 }
