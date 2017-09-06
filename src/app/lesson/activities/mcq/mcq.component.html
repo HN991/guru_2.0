@@ -23,38 +23,82 @@
 </div>-->
 
 <div #contentDiv id="contentDiv" [style.background-image]="'url(assets/question/mcq/6/main.png)'">
-  <div id="dragDropMainDiv" class='wrapper'  [style.width]="(data.mainImage.width*scale)+'px'">
-    <div class="questions">
-    <md-card class="question-header">
-      <md-card class="question-header-inner">
-      {{data.title}}
+  <div id="dragDropMainDiv" class='wrapper'  >
+    <div class="questions"  [style.height]="(data.mainImage.height*scale-100)+'px'">
+      <md-card class="question-header">
+        <md-card class="question-header-inner">
+        {{data.title}}
+        </md-card>
       </md-card>
-    </md-card>
-    <div *ngFor="let ans of data.answer; let i = index;">
-      <md-card id="card{{i+1}}" class="question-answers" [ngClass]="cssClass2(i)">
-        <table width="100%">
-        <tr><td width="10%" align="center">
-        <md-checkbox class="answers" id="qanswers{{i+1}}" #options [ngClass]="cssClass(i)"
-                [disableRipple]="true" 
-                [checked]="ans.checked"
-                (change)="doChange($event)" value="{{i+1}}">
-        </md-checkbox>
-        </td><td width="90%">
-        <md-card class="question-answers-inner">
+      <div *ngFor="let ans of data.answer; let i = index;">
+        <md-card id="card{{i+1}}" class="question-answers" [ngClass]="cssClass2(i)">
           <table width="100%">
-        <tr><td width="5%" align="center">
-          {{i+1}}.
-          </td><td width="95%">
-           {{ans.text}}
-           </td></tr>
+          <tr><td width="10%" align="center">
+          <md-checkbox class="answers" id="qanswers{{i+1}}" #options [ngClass]="cssClass(i)"
+                  [disableRipple]="true" 
+                  [checked]="ans.checked"
+                  (change)="doChange($event)" value="{{i+1}}">
+          </md-checkbox>
+          </td><td width="90%">
+          <md-card class="question-answers-inner">
+            <table width="100%">
+          <tr><td width="5%" align="center">
+            {{i+1}}.
+            </td><td width="95%">
+            {{ans.text}}
+            </td></tr>
+            </table>
+          </md-card>
+          </td></tr>
           </table>
         </md-card>
-        </td></tr>
-        </table>
-      </md-card>
+      </div>
     </div>
-    <img (click)="done()" [style.width]="(132*scale)+'px'" [style.height]="(132*scale)+'px'" [style.top]="(1115*scale)+'px'" [style.left]="(615*scale)+'px'" src="assets/question/mcq/6/back.png">
+  </div>
+  <div *ngIf="this.review" class="button-group"  [style.width]="contentDivWidth+'px'" [style.height]="(buttonGroup.height*buttonScale)+'px'" [style.background-image]="'url(assets/question/buttonGroup/theme1/buttonConnector.png)'">
+  
+    <div class="button-groups-button-div">
+        <img  class="button-mainImg" 
+         [style.width]="(data.mainImage.width*buttonScale)+'px'" 
+         src="assets/question/buttonGroup/theme1/buttonImg.png">
+
+    <img  (click)="back()" class="button-groups-button" [ngClass]="{'btn-disabled':data.back}"
+          [style.width]="(buttonGroup.back.width*buttonScale)+'px'"
+          [style.height]="(buttonGroup.back.height*buttonScale)+'px'" 
+          [style.top]="buttonGroup.back.top*buttonScale+'px'"
+          [style.left]="buttonGroup.back.left*buttonScale+'px'"
+          src="assets/question/buttonGroup/theme1/back.png">
+    
+      <img  (click)="next()" class="button-groups-button" [ngClass]="{'btn-disabled':data.next}"
+            [style.width]="(buttonGroup.next.width*buttonScale)+'px'"
+            [style.height]="(buttonGroup.next.height*buttonScale)+'px'" 
+            [style.top]="buttonGroup.next.top*buttonScale+'px'"
+            [style.left]="buttonGroup.next.left*buttonScale+'px'"
+            src="assets/question/buttonGroup/theme1/next.png">
+
+      <img   (click)="finished_btn()" *ngIf="data.next" class="button-groups-button"
+            [style.width]="(buttonGroup.next.width*buttonScale)+'px'"
+            [style.height]="(buttonGroup.next.height*buttonScale)+'px'" 
+            [style.top]="buttonGroup.next.top*buttonScale+'px'"
+            [style.left]="buttonGroup.next.left*buttonScale+'px'"
+            src="assets/question/buttonGroup/theme1/next.png">
+
+      <img   (click)="checkAnswer()" class="button-groups-button"
+            [style.width]="(buttonGroup.confirm.width*buttonScale)+'px'"
+            [style.height]="(buttonGroup.confirm.height*buttonScale)+'px'" 
+            [style.top]="buttonGroup.confirm.top*buttonScale+'px'"
+            [style.left]="buttonGroup.confirm.left*buttonScale+'px'"
+            src="assets/question/buttonGroup/theme1/confirm.png">
+
+      <img  (click)="correctAnswer()" class="button-groups-button"
+            [style.width]="(buttonGroup.correctAnswer.width*buttonScale)+'px'"
+            [style.height]="(buttonGroup.correctAnswer.height*buttonScale)+'px'" 
+            [style.top]="buttonGroup.correctAnswer.top*buttonScale+'px'"
+            [style.left]="buttonGroup.correctAnswer.left*buttonScale+'px'"
+            src="assets/question/buttonGroup/theme1/correctAnswer.png">
+      
     </div>
+ 
   </div>
   <!--<img class="bottom-bar" [style.width]="(2048*scale)+'px'" [style.height]="(292*scale)+'px'" src="assets/question/mcq/6/bottom-bar.png">-->
 </div>

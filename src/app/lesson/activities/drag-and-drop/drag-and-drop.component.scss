@@ -1,10 +1,13 @@
 #dragDropMainDiv{
     position: relative;
-    margin: 0 auto
+    margin: 0 auto;
+    z-index: 10;
 }
 #contentDiv{
     width: 100% ; 
     height: calc(100% - 25px); 
+    position: relative;
+    overflow: hidden;
    // text-align: -webkit-center;
 }
 .answers{
@@ -87,4 +90,25 @@
     box-shadow: 1px 6px 8px #5a5d5d;
     border-radius: 362px;
     
+}
+
+.button-group{
+    text-align: center;
+    background-size: contain;
+    position: absolute;
+    bottom: 0px;
+
+
+}
+.button-mainImg{
+    width: 772px;
+    bottom: 0;
+    position: relative;
+}
+.button-groups-button-div{
+    position: absolute;
+    z-index: 12;
+}
+.button-groups-button{
+    position: absolute;
 }

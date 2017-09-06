@@ -58,6 +58,38 @@ resetImage:any ={
     "top": 992,
     "left": 579
 }
+
+buttonGroup :any ={
+    width : 2048,
+    height : 292,
+    back :{ width : 132,
+            height : 132,
+            top:120,
+            left:615
+    },
+    next :{ width : 132,
+            height : 132,
+            top:120,
+            left:1301
+    },
+    confirm :{ width : 177,
+            height : 177,
+            top:76 ,
+            left:814
+    },
+    correctAnswer:{ width : 177,
+            height : 177,
+            top:76,
+            left:1058
+    },
+     skip:{ width : 132,
+            height : 132,
+            top:114,
+            left:1857
+    }
+  }
+contentDivWidth:number =0;
+ buttonScale :number=0;
 userFeedback  =false;
   constructor(private pageService: PageService,private changeDetectorRef: ChangeDetectorRef) { }
 
@@ -129,20 +161,26 @@ userFeedback  =false;
   private slideScale(){
      let div:any = this.contentDiv;
      let divHeight=div.nativeElement.clientHeight;
-     let imageHeight = this.data.mainImage.height;
+     let imageHeight = 1288 +this.buttonGroup.height;
+
      let scaleHeight =divHeight/imageHeight;
 
      let divWidth =div.nativeElement.clientWidth;
-     let imageWidth = this.data.mainImage.width;
+     let imageWidth = 2048;
      let scaleWidth =divWidth/imageWidth;
-
+     this.contentDivWidth=divWidth;
      if(scaleHeight >scaleWidth){
-       this.scale=scaleWidth
+       this.scale=scaleWidth;
+       this.buttonScale =scaleWidth;
      }else{
-       this.scale=scaleHeight
+       
+       this.buttonScale =scaleHeight ;
+       this.scale=scaleHeight;
+       
      }
      this.changeDetectorRef.markForCheck();
   }
+
 
   doChange(event){
     let target = event.source;
@@ -192,7 +230,23 @@ userFeedback  =false;
       i++;
     });
   }
+correctAnswer(){
+  this.answerd = true;
+    //let a =document.getElementsByClassName('answers');
+    var i = 0;
+    let answer = this.options.toArray().forEach((elem: any) => {
+      if( elem.value == this.data.correct){
+        if(this.review){
+        this.cssClasses[i] = "true-answer";
 
+        this.cssClasses2[this.data.correct-1] = "true-answer-card";
+        // document.getElementById(`card${elem.value}`).classList.add('true-answer-card');
+        }
+        this.userFeedback  =true;
+      }
+      i++;
+    });
+}
   cssClass(answerid,tick){
     return this.cssClasses[answerid];
     /*
