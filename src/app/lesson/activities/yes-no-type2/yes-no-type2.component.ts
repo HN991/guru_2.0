@@ -13,7 +13,7 @@ import {PageService} from './../../../services/page.service';
 export class YesNoType2Component implements ContentComponentInterface, OnInit {
   @Input() data: any;
   @Output() callBack: EventEmitter<Object> = new EventEmitter();
-  @ViewChild("contentDiv") yesnocontent: HTMLDivElement;
+  @ViewChild("contentDiv") contentDiv: HTMLDivElement;
   answerd;
   correct = null;
   customcss: CSS;
@@ -75,20 +75,53 @@ doneImage:any ={
     "top": 992,
     "left": 846
 }
-resetImage:any ={
-    "width": 206,
-    "height": 207,
-    "top": 992,
-    "left": 579
-}
-  subscriptions: Array<Subscription> = []
 
+buttonGroup :any ={
+    width : 2048,
+    height : 292,
+    back :{ width : 132,
+            height : 132,
+            top:120,
+            left:615
+    },
+    next :{ width : 132,
+            height : 132,
+            top:120,
+            left:1301
+    },
+    confirm :{ width : 177,
+            height : 177,
+            top:76 ,
+            left:814
+    },
+    correctAnswer:{ width : 177,
+            height : 177,
+            top:76,
+            left:1058
+    },
+     skip:{ width : 132,
+            height : 132,
+            top:114,
+            left:1857
+    },
+    alert:{
+      left: 700
+    }
+  }
+  contentDivWidth:number =0;
+  buttonScale :number=0;
+  subscriptions: Array<Subscription> = []
+  backImagesrc:string="";
   constructor(private changeDetectorRef: ChangeDetectorRef, private pageService: PageService) {
   }
 
   ngOnInit() {
-    console.log("DSdsadsa");
-    console.log(this.data);
+    if(this.data.back){
+      this.backImagesrc = "assets/question/buttonGroup/theme1/backDisable.png";
+    }
+    else{
+      this.backImagesrc = "assets/question/buttonGroup/theme1/back.png";
+    }
     this.review =this.data.review
     this.subscriptions.push(this.pageService.fullscreen.subscribe((val: boolean) => {
       setTimeout(() => {
@@ -98,9 +131,9 @@ resetImage:any ={
   }
 
   ngAfterViewInit() {
-    // setTimeout(() => {
-    //   this.slideScale();
-    // });
+    setTimeout(() => {
+      this.slideScale();
+    });
 
   }
 
@@ -116,7 +149,7 @@ resetImage:any ={
         this.end();
       }
     }else{
-let a =document.getElementById('feedbackArea');
+      let a =document.getElementById('feedbackArea');
      if(this.correct){
         a.innerHTML="ඔබ නිවැරදියි";
       }else{
@@ -130,24 +163,30 @@ let a =document.getElementById('feedbackArea');
     console.log(i);
     this.correct = (i == this.data.correct);
     console.log(this.correct);
-
+    this.done_btn();
   }
 
-  private slideScale() {
-    let div: any = this.yesnocontent;
-    let divHeight = div.nativeElement.clientHeight;
-    let imageHeight = this.mainImage.height;
-    let scaleHeight = divHeight / imageHeight;
-    let divWidth = div.nativeElement.clientWidth;
-    let imageWidth = this.mainImage.width;
-    let scaleWidth = divWidth / imageWidth;
+  private slideScale(){
+     let div:any = this.contentDiv;
+     let divHeight=div.nativeElement.clientHeight;
+     let imageHeight = this.mainImage.height +this.buttonGroup.height;
 
-    if (scaleHeight > scaleWidth) {
-      this.scale = scaleWidth;
-    } else {
-      this.scale = scaleHeight;
-    }
-    this.changeDetectorRef.markForCheck();
+     let scaleHeight =divHeight/imageHeight;
+
+     let divWidth =div.nativeElement.clientWidth;
+     let imageWidth = this.mainImage.width;
+     let scaleWidth =divWidth/imageWidth;
+     this.contentDivWidth=divWidth;
+     if(scaleHeight >scaleWidth){
+       this.scale=scaleWidth;
+       this.buttonScale =scaleWidth;
+     }else{
+       
+       this.buttonScale =scaleHeight ;
+       this.scale=scaleHeight;
+       
+     }
+     this.changeDetectorRef.markForCheck();
   }
 
   ngOnDestroy(): void {

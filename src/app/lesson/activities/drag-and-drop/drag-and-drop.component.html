@@ -1,5 +1,8 @@
-<div #contentDiv id="contentDiv">
- <div id="dragDropMainDiv" class='wrapper' [style.width]="(data.mainImage.width*scale)+'px'">
+<div #contentDiv id="contentDiv" [style.background-image]="'url(assets/question/backgroundImg/background1.png)'">
+  
+  <!--<img id="backgroundImage" class="" 
+         src="assets/question/drag-and-drop/6/background.png">-->
+ <div id="dragDropMainDiv" class='wrapper' [style.width]="(data.mainImage.width*scale)+'px'" [style.height]="(data.mainImage.height*scale)+'px'">
     <img id="mainImage" class="question-img" [style.width]="(data.mainImage.width*scale)+'px'"
          [style.height]="(data.mainImage.height*scale)+'px'" [style.top]="data.elementDropArea.top*scale+'px'"
          [style.left]="data.elementDropArea.left*scale+'px'"
@@ -18,13 +21,66 @@
            [style.width]="dropBox.width*scale+'px'" [style.height]="dropBox.height*scale+'px'"
            [style.padding]="dropBox.padding*scale+'px'" [dragula]='"bag-1"'></div>
     </div>
-    <img id="resetImage" (click)="reset_btn()" class="reset-img" [style.width]="(data.resetImage.width*scale)+'px'"
+    <img *ngIf="!this.review" id="resetImage" (click)="reset_btn()" class="reset-img" [style.width]="(data.resetImage.width*scale)+'px'"
          [style.height]="(data.resetImage.height*scale)+'px'" [style.top]="data.resetImage.top*scale+'px'"
          [style.left]="data.resetImage.left*scale+'px'"
          src="assets/question/drag-and-drop/{{data.questionid}}/reset.png">
-    <img id="doneImage" (click)="done_btn()" class="done-img" [style.width]="(data.doneImage.width*scale)+'px'"
+    <img *ngIf="!this.review" id="doneImage" (click)="done_btn()" class="done-img" [style.width]="(data.doneImage.width*scale)+'px'"
          [style.height]="(data.doneImage.height*scale)+'px'" [style.top]="data.doneImage.top*scale+'px'"
          [style.left]="data.doneImage.left*scale+'px'" src="assets/question/drag-and-drop/{{data.questionid}}/done.png">
     <div class="feedback">{{feedback}}</div>
+  </div>
+  <md-chip class="button-groups-alert" id ="confirm-alert"
+        color="accent" 
+        selected="true"
+        >
+        ක්‍රියකාරකම අසම්පූර්ණයි. නැවත උත්සාහ කරන්න
+      </md-chip>
+  <div *ngIf="this.review" class="button-group"  [style.width]="contentDivWidth+'px'" [style.height]="(buttonGroup.height*buttonScale)+'px'" [style.background-image]="'url(assets/question/buttonGroup/theme1/buttonConnector.png)'">  
+   <div class="button-groups-button-div">
+        <img  class="button-mainImg" 
+         [style.width]="(data.mainImage.width*buttonScale)+'px'" 
+         src="assets/question/buttonGroup/theme1/buttonImg.png">
+
+    <img  (click)="back()" class="button-groups-button"
+          [style.width]="(buttonGroup.back.width*buttonScale)+'px'"
+          [style.height]="(buttonGroup.back.height*buttonScale)+'px'" 
+          [style.top]="buttonGroup.back.top*buttonScale+'px'"
+          [style.left]="buttonGroup.back.left*buttonScale+'px'"
+          [src]="backImagesrc" >
+    
+      <img  (click)="next()" class="button-groups-button" [ngClass]="{'btn-disabled':data.next}"
+            [style.width]="(buttonGroup.next.width*buttonScale)+'px'"
+            [style.height]="(buttonGroup.next.height*buttonScale)+'px'" 
+            [style.top]="buttonGroup.next.top*buttonScale+'px'"
+            [style.left]="buttonGroup.next.left*buttonScale+'px'"
+            src="assets/question/buttonGroup/theme1/next.png">
+            
+       <img   (click)="finished_btn()" *ngIf="data.next" class="button-groups-button"
+            [style.width]="(buttonGroup.next.width*buttonScale)+'px'"
+            [style.height]="(buttonGroup.next.height*buttonScale)+'px'" 
+            [style.top]="buttonGroup.next.top*buttonScale+'px'"
+            [style.left]="buttonGroup.next.left*buttonScale+'px'"
+            src="assets/question/buttonGroup/theme1/next.png">
+
+      <img   (click)="done_btn()" class="button-groups-button"
+            [style.width]="(buttonGroup.confirm.width*buttonScale)+'px'"
+            [style.height]="(buttonGroup.confirm.height*buttonScale)+'px'" 
+            [style.top]="buttonGroup.confirm.top*buttonScale+'px'"
+            [style.left]="buttonGroup.confirm.left*buttonScale+'px'"
+            src="assets/question/buttonGroup/theme1/confirm.png">
+      
+    
+      
+
+      <img  class="button-groups-button"
+            [style.width]="(buttonGroup.correctAnswer.width*buttonScale)+'px'"
+            [style.height]="(buttonGroup.correctAnswer.height*buttonScale)+'px'" 
+            [style.top]="buttonGroup.correctAnswer.top*buttonScale+'px'"
+            [style.left]="buttonGroup.correctAnswer.left*buttonScale+'px'"
+            [src]="correctImagesrc">
+
+    </div>
+ 
   </div>
 </div>

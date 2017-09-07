@@ -5,6 +5,7 @@
 #contentDiv{
     width: 100% ; 
     height: calc(100% - 25px); 
+    position: relative;
    // text-align: -webkit-center;
 }
 .question-answers-box{
@@ -85,4 +86,58 @@
 
 .btn-disabled{
     opacity: 0.1;
+}
+
+.button-group{
+    text-align: center;
+    background-size: contain;
+    position: absolute;
+    bottom: 0px;
+
+
+}
+.button-mainImg{
+    width: 772px;
+    bottom: 0;
+    position: relative;
+}
+.button-groups-button-div{
+    position: absolute;
+    z-index: 12;
+}
+.button-groups-button{
+    position: absolute;
+}
+.button-groups-alert{
+    position: absolute;
+    border-radius: 12px;
+    top: 36%;
+    left: 35%;
+    padding: 28px;
+    z-index: 999;
+    display: none;
+}
+.button-groups-alert-view{
+    position: absolute;
+    border-radius: 12px;
+    top: 36%;
+    left: 35%;
+    padding: 28px;
+    z-index: 999;
+}
+
+.btn-disabled{
+    opacity: 0.1;
+
+}
+
+.answers-wrong{
+border: 1px red solid;
+}
+.answers-correct{
+border: 1px blue solid;
+}
+
+*{
+    transition: none;
 }

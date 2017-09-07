@@ -18,6 +18,7 @@ export class McqComponent implements ContentComponentInterface, OnInit {
   @ViewChildren('options') options: QueryList<MdCheckboxModule>;
   answerd:boolean = false;
   correctTick:boolean = false;
+  clickedcorrect:Array<boolean> = [];
   correct = null;
   scale: number = 1;
   pattern: Array<Number>;
@@ -26,6 +27,7 @@ export class McqComponent implements ContentComponentInterface, OnInit {
   subscriptions: Array<Subscription> = []
 
   cssClasses: Array<String> = [];
+  cssClasses2: Array<String> = [];
 
 backImage:any ={
        "width": 86,
@@ -57,10 +59,52 @@ resetImage:any ={
     "top": 992,
     "left": 579
 }
+
+buttonGroup :any ={
+    width : 2048,
+    height : 292,
+    back :{ width : 132,
+            height : 132,
+            top:120,
+            left:615
+    },
+    next :{ width : 132,
+            height : 132,
+            top:120,
+            left:1301
+    },
+    confirm :{ width : 177,
+            height : 177,
+            top:76 ,
+            left:814
+    },
+    correctAnswer:{ width : 177,
+            height : 177,
+            top:76,
+            left:1058
+    },
+     skip:{ width : 132,
+            height : 132,
+            top:114,
+            left:1857
+    }
+  }
+contentDivWidth:number =0;
+buttonScale :number=0;
 userFeedback  =false;
-  constructor(private pageService: PageService,private changeDetectorRef: ChangeDetectorRef) { }
+correctImagesrc;
+backImagesrc;
+  constructor(private pageService: PageService,private changeDetectorRef: ChangeDetectorRef) { 
+    this.correctImagesrc = "assets/question/buttonGroup/theme1/correctAnswerDisable.png";
+  }
 
   ngOnInit() {
+    if(this.data.back){
+      this.backImagesrc = "assets/question/buttonGroup/theme1/backDisable.png";
+    }
+    else{
+      this.backImagesrc = "assets/question/buttonGroup/theme1/back.png";
+    }
     if(this.data.review){
       this.review = this.data.review;
       console.log(this.review);
@@ -80,14 +124,6 @@ userFeedback  =false;
     setTimeout(() => {
       this.slideScale();
     });
-  }
-
-  answer(i){
-    this.answerd = i;
-  }
-
-  check(){
-    this.correct = (this.answerd == this.data.correct);
   }
 
   reset_btn(){
@@ -128,20 +164,26 @@ userFeedback  =false;
   private slideScale(){
      let div:any = this.contentDiv;
      let divHeight=div.nativeElement.clientHeight;
-     let imageHeight = this.data.mainImage.height;
+     let imageHeight = 1288 +this.buttonGroup.height;
+
      let scaleHeight =divHeight/imageHeight;
 
      let divWidth =div.nativeElement.clientWidth;
-     let imageWidth = this.data.mainImage.width;
+     let imageWidth = 2048;
      let scaleWidth =divWidth/imageWidth;
-
+     this.contentDivWidth=divWidth;
      if(scaleHeight >scaleWidth){
-       this.scale=scaleWidth
+       this.scale=scaleWidth;
+       this.buttonScale =scaleWidth;
      }else{
-       this.scale=scaleHeight
+       
+       this.buttonScale =scaleHeight ;
+       this.scale=scaleHeight;
+       
      }
      this.changeDetectorRef.markForCheck();
   }
+
 
   doChange(event){
     let target = event.source;
@@ -152,36 +194,70 @@ userFeedback  =false;
       this.correctTick = true;
       console.log("tick true");
     }
-    this.options.toArray().forEach((elem: any) => {elem.checked = false;this.cssClasses[elem.value-1] = ""; });
+    this.options.toArray().forEach((elem: any) => {elem.checked = false;this.cssClasses[elem.value-1] = ""; this.cssClasses2[elem.value-1] = "";this.clickedcorrect[elem.value-1] = false;});
     target.checked = true;
     this.pattern.push(checkedIndex);
     
   }
 
   checkAnswer(){
-    this.answerd = true;
-    //let a =document.getElementsByClassName('answers');
     var i = 0;
     let answer = this.options.toArray().forEach((elem: any) => {
       if(elem.checked && elem.value != this.data.correct){
-          // console.log('Answer is true : ' + `qanswers${elem.value}`);
-          // let divToChange = document.getElementById(`qanswers${elem.value}`);
-          // divToChange.className = "true-answer";
+          this.answerd = true;
+          this.correctImagesrc = "assets/question/buttonGroup/theme1/correctAnswer.png";
+          console.log("wrong");
           if(this.review){
-          this.cssClasses[i] = "wrong-answer";
-          this.cssClasses[this.data.correct-1] = "true-answer";
+            this.cssClasses[i] = "wrong-answer";
+            this.cssClasses2[i] = "wrong-answer-card";
           }
       }
       else if(elem.checked && elem.value == this.data.correct){
-        if(this.review){
-        this.cssClasses[i] = "true-answer";
-        }
-        this.userFeedback  =true;
+          this.answerd = true;
+          console.log("correct");
+          if(this.review){
+            this.cssClasses[i] = "true-answer";
+            this.cssClasses2[this.data.correct-1] = "true-answer-card";
+          }
+          this.userFeedback  =true;
       }
       i++;
     });
+    if(!this.answerd) {
+        let c =document.getElementById("confirm-alert");
+         c.classList.add ("button-groups-alert-view");
+         c.classList.remove ("button-groups-alert");
+        
+        setTimeout(()=>{
+           c.classList.remove ("button-groups-alert-view");
+           c.classList.add ("button-groups-alert");
+        },1000);
+    }
   }
-
+correctAnswer(){
+    var i = 0;
+    let answer = this.options.toArray().forEach((elem: any) => {
+      if(this.review && this.answerd){
+        if(elem.checked && elem.value == this.data.correct){
+          this.cssClasses[i] = "true-answer";
+          this.cssClasses2[this.data.correct-1] = "true-answer-card";
+        }
+        else if(elem.checked && elem.value != this.data.correct){
+          this.cssClasses[i] = "wrong-answer";
+          this.cssClasses2[i] = "wrong-answer-card";
+          this.cssClasses[this.data.correct-1] = "true-answer";
+          this.cssClasses2[this.data.correct-1] = "true-answer-card";
+          elem.checked = false;
+          this.clickedcorrect[i] = true;
+        }
+        if(elem.value == this.data.correct){
+          elem.checked = true;
+        }
+          this.userFeedback  =true;
+      }
+      i++;
+    });
+}
   cssClass(answerid,tick){
     return this.cssClasses[answerid];
     /*
@@ -201,6 +277,20 @@ userFeedback  =false;
       return cssClasses;
     }
     */
+  }
+
+  cssClass2(answerid){
+    return this.cssClasses2[answerid];
+  }
+
+  clickCard(cardid){
+    this.options.toArray().forEach((elem: any) => {elem.checked = false;this.cssClasses[elem.value-1] = ""; this.cssClasses2[elem.value-1] = "";});
+    console.log("clicked card");
+    let answer = this.options.toArray().forEach((elem: any) => {
+      if(elem.value == cardid){
+        elem.checked = true;
+      }
+    });
   }
 
 }
