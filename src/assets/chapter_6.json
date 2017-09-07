@@ -709,8 +709,8 @@
                             "type": "activity",
                             "data": {
                                 "id": "slide_50",
-                                "url": "html5/slide_50/slide_50.js",
-                                "call": "slide_50"
+                                "url": "html5/slide_50/slide_47.js",
+                                "call": "slide_47"
                             }
                         },
                         {
@@ -1244,14 +1244,11 @@
                         {
                             "id": "10",
                             "name": "ශ්වසන පද්ධතිය ආශ‍්‍රිත රෝග",
-                            "type": "video",
+                            "type": "activity",
                             "data": {
-                                "url": [
-                                    {
-                                        "src": "videos/slide_38.mp4",
-                                        "type": "video/mp4"
-                                    }
-                                ]
+                                "id": "slide_38",
+                                "url": "html5/slide_38/slide_38.js",
+                                "call": "slide_38"
                             }
                         },
                         {
@@ -1309,9 +1306,9 @@
                             "name": "ක්‍රියාකාරකම",
                             "type": "activity",
                             "data": {
-                                "id": "Slide_42",
-                                "url": "html5/Slide_42/Slide_42.js",
-                                "call": "Slide_42"
+                                "id": "slide_42",
+                                "url": "html5/slide_42/slide_39.js",
+                                "call": "slide_39"
                             }
                         },
                         {
@@ -1675,8 +1672,8 @@
                             "type": "activity",
                             "data": {
                                 "id": "slide_23",
-                                "url": "html5/slide_23/slide_23.js",
-                                "call": "slide_23"
+                                "url": "html5/slide_23/slide_20.js",
+                                "call": "slide_20"
                             }
                         },
                         {

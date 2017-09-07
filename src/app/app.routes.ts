@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { DatatestComponent } from './datatest/datatest.component';
 
 //import { HomeComponent }        from './pages/home/home.component';
 //import { ViewComponent }        from './pages/view/view.component';
@@ -9,6 +10,7 @@ import { Routes } from '@angular/router';
 export const routes: Routes = [
   //{ path: ''          , redirectTo: 'login', pathMatch: 'full' },
   { path: ''          , loadChildren: './user/user.module#UserModule', pathMatch: 'full'  },
+  { path: 'data'      , component: DatatestComponent },
   { path: 'register'  , loadChildren: './user/user.module#UserRegisterModule' },
   { path: 'home'      , loadChildren: './homepage/homepage.module#HomepageModule' },
   { path: 'chapter'   , loadChildren: './homepage/homepage.module#HomepageModule' },
