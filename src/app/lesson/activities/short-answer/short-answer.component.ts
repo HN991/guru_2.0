@@ -140,28 +140,89 @@ private slideScale(){
 done_btn(){
    let a =document.getElementsByClassName("question-answers-box");
    let b =document.getElementsByClassName("question-feedback-box");
-    for(var k=0;k<a.length;k++){
-      let getuserFeedback:any = a[k];
-      console.log(getuserFeedback.id);
-      console.log(getuserFeedback.value);
-      let setfeedback:any= b[k];
-      if(this.data.answerBoxes[k].answer[0]==getuserFeedback.value){
-        if(this.review){
-          setfeedback.innerHTML='<img src="assets/question/short-answer/correct.png"/><div></div>';
+   let checkEmptyFeedBack=false;
+   for(var k=0;k<a.length;k++){
+        let getuserFeedback:any = a[k];
+        if(getuserFeedback.value  ==""){
+            checkEmptyFeedBack=true;
+            break;
+            
         }
-      }else{
-        this.finalfeedback++;
-         if(this.review){
-            setfeedback.innerHTML='<img src="assets/question/short-answer/wrong.png"/><div>'+this.data.answerBoxes[k].answer[0]+'</div>';
-         }
+   }
+   if(!checkEmptyFeedBack){
+      for(var k=0;k<a.length;k++){
+        let getuserFeedback:any = a[k];
+        let setfeedback:any= b[k];
+        if(getuserFeedback.value  !=""){
+          if(this.data.answerBoxes[k].answer[0]==getuserFeedback.value){
+            if(this.review){
+              setfeedback.innerHTML='<img src="assets/question/short-answer/correct.png"/><div></div>';
+            }
+          }else{
+            this.finalfeedback++;
+            if(this.review){
+                setfeedback.innerHTML='<img src="assets/question/short-answer/wrong.png"/>';
+          //<div>'+this.data.answerBoxes[k].answer[0]+'</div>  
+          }
+          }
+        }
       }
+      
+    }else{
 
+          let c =document.getElementById("confirm-alert");
+          c.classList.add ("button-groups-alert-view");
+          c.classList.remove ("button-groups-alert");
+          
+          setTimeout(()=>{
+            c.classList.remove ("button-groups-alert-view");
+            c.classList.add ("button-groups-alert");
+          },1000);
+          
     }
+
     if(!this.review){
       if(this.finalfeedback>0){
         this.end_goback();
       }else{
         this.end();
+      }
+    }else{
+       this.correctImagesrc = "assets/question/buttonGroup/theme1/correctAnswer.png";
+    }
+}
+
+correct_answer(){
+   let a =document.getElementsByClassName("question-answers-box");
+   let b =document.getElementsByClassName("question-feedback-box");
+   let checkEmptyFeedBack=false;
+   for(var k=0;k<a.length;k++){
+        let getuserFeedback:any = a[k];
+        if(getuserFeedback.value  ==""){
+            checkEmptyFeedBack=true;
+            break;
+            
+        }
+   }
+   if(!checkEmptyFeedBack){
+      for(var k=0;k<a.length;k++){
+        let getuserFeedback:any = a[k];
+        let setfeedback:any= b[k];
+        getuserFeedback.value = this.data.answerBoxes[k].answer[0];
+        getuserFeedback.disabled =true;
+        // if(getuserFeedback.value  !=""){
+        //   if(this.data.answerBoxes[k].answer[0]==getuserFeedback.value){
+        //     if(this.review){
+              
+        //     }
+        //   }else{
+        //     this.finalfeedback++;
+        //     if(this.review){
+        //         setfeedback.innerHTML='<img src="assets/question/short-answer/wrong.png"/>';
+        //   //<div>'+this.data.answerBoxes[k].answer[0]+'</div>  
+        //   }
+        //   }
+        // }
       }
     }
 }
