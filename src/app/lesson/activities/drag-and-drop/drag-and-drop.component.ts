@@ -72,7 +72,7 @@ contentDivWidth:number =0;
 backImagesrc:string="";
 correctImagesrc:string="";
 buttonScale :number=0;
-
+confirm:boolean=false;
   subscriptions: Array<Subscription> = []
   border:any =1;
   elements:any;
@@ -190,7 +190,7 @@ buttonScale :number=0;
 
 
     let a =document.getElementsByClassName("question-answers-box");
-    let b =document.getElementById("elementArea");
+    //let b =document.getElementById("elementArea");
     for(var k=0;k<a.length;k++){
       let getuserFeedback = a[k].children;
 
@@ -260,6 +260,8 @@ buttonScale :number=0;
               this.end_goback()
            }
         }
+        this.confirm=true;
+         this.correctImagesrc = "assets/question/buttonGroup/theme1/correctAnswer.png";
       }else{
         this.userFeedbackCount=this.userFeedbackCount-this.emptyfeedback;
        
@@ -295,6 +297,31 @@ buttonScale :number=0;
     for(var i=1;i<=this.data.dropBoxCount;i++){
         this.userFeedback[i]="";
         console.log(this.userFeedback);
+    }
+
+  }
+
+  correct_answer(){
+    if(this.confirm){
+      this.reset_btn();
+
+      let a =document.getElementsByClassName("question-answers-box");
+      let b =document.getElementsByClassName("element");
+      for(var k=0;k<a.length;k++){
+        
+        let correctAnswers = this.data.dropBoxes[a[k].id].elementsid;
+
+        for (var i=0;i<correctAnswers.length;i++){
+          for(var l=0;l<b.length;l++){
+            if(b[l].id==correctAnswers[i]){
+              a[k].appendChild(b[l]);
+              a[k].classList.remove("answers-wrong");
+              a[k].classList.remove("answers-correct");
+            }
+          }
+        }
+          
+      }
     }
 
   }
@@ -369,6 +396,7 @@ buttonScale :number=0;
        this.scale=scaleHeight;
        
      }
+     //this.scale=1;
      this.changeDetectorRef.markForCheck();
   }
 
