@@ -56,25 +56,25 @@ backImage:any ={
        "height": 86,
        "top": 1001,
        "left": 268
-      }
+      };
 nextImage:any= {
           "width": 86,
            "height": 86,
            "top": 1001,
            "left": 1788
-}
+};
 finished:any= {
           "width": 206,
     "height": 207,
     "top": 992,
     "left": 1060
-}
+};
 doneImage:any ={
     "width": 206,
     "height": 207,
     "top": 992,
     "left": 846
-}
+};
 
 buttonGroup :any ={
     width : 2048,
@@ -107,12 +107,32 @@ buttonGroup :any ={
     alert:{
       left: 700
     }
+  };
+
+  answerButtons: any = {
+    width: 803,
+    height: 304,
+    left: {
+      top:781,
+      left:186
+    },
+    right: {
+      top:781,
+      left:1059
+    }
   }
+
   contentDivWidth:number =0;
   buttonScale :number=0;
   subscriptions: Array<Subscription> = []
   backImagesrc:string="";
+
+leftButton;
+rightButton;
+
   constructor(private changeDetectorRef: ChangeDetectorRef, private pageService: PageService) {
+    this.leftButton = "assets/question/yes-no2/default-left.png";
+    this.rightButton = "assets/question/yes-no2/default-right.png";
   }
 
   ngOnInit() {
@@ -122,6 +142,7 @@ buttonGroup :any ={
     else{
       this.backImagesrc = "assets/question/buttonGroup/theme1/back.png";
     }
+    console.log(this.answerButtons.left.top);
     this.review =this.data.review
     this.subscriptions.push(this.pageService.fullscreen.subscribe((val: boolean) => {
       setTimeout(() => {
@@ -140,8 +161,9 @@ buttonGroup :any ={
   // answer(i) {
   //   this.answerd = i;
   // }
-  done_btn(){
-   
+
+done_btn(side){
+  
     if(!this.review){
       if(this.correct){
         this.end_goback();
@@ -149,21 +171,35 @@ buttonGroup :any ={
         this.end();
       }
     }else{
-      let a =document.getElementById('feedbackArea');
+      // let a =document.getElementById('feedbackArea');
      if(this.correct){
-        a.innerHTML="ඔබ නිවැරදියි";
+       if(side == 0){
+           this.leftButton = "assets/question/yes-no2/correct-left.png";
+       }
+       else{
+           this.rightButton = "assets/question/yes-no2/correct-right.png";
+       }
+        // a.innerHTML="ඔබ නිවැරදියි";
       }else{
-        a.innerHTML="කණගාටුයි  ඔබේ පිළිතුර වැරදියි";
+        if(side == 0){
+          this.leftButton = "assets/question/yes-no2/incorrect-left.png";
+       }
+       else{
+          this.rightButton = "assets/question/yes-no2/incorrect-right.png";
+       }
+        // a.innerHTML="කණගාටුයි  ඔබේ පිළිතුර වැරදියි";
       }
     }
 }
 
 
-  check(i) {
+  check(i,side) {
+    this.leftButton = "assets/question/yes-no2/default-left.png";
+    this.rightButton = "assets/question/yes-no2/default-right.png";
     console.log(i);
     this.correct = (i == this.data.correct);
     console.log(this.correct);
-    this.done_btn();
+    this.done_btn(side);
   }
 
   private slideScale(){

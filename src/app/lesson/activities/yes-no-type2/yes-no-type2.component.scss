@@ -2,12 +2,99 @@
     position: relative;
     margin: 0 auto;
 }
+
+td{
+    text-align: center;
+}
+
 #contentDiv{
   width: 100% ;
   height: calc(100% - 25px);
   //text-align: -webkit-center;
   text-align: center;
   position: relative;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  .answer-no{
+    left: 0;
+    position:absolute;
+    text-align:center;
+    // top: 30px;
+    // width: 100%
+    font-size: 20px;
+    top: 38%;
+    width: 50%;
+    color: white;
+  }
+
+  .answer-yes{
+    left: 0;
+    position:absolute;
+    text-align:center;
+    // top: 30px;
+    // width: 100%
+    font-size: 20px;
+    top: 38%;
+    width: 140%;
+    color: white;
+  }
+
+  .question-header{
+    // position: absolute;
+    // text-align: center;
+    height: auto;
+    border-radius: 1em;
+    color: black;
+    background-color: #5C6BC0;
+    margin: 0 auto;
+    padding: 5px;
+    position: relative;
+    opacity: 0.9;
+  }
+
+  .question-header-inner{
+    background-color: #BBDEFB;
+    opacity: 0.95;
+    // margin: 0 auto;
+    border-radius: 0.8em;
+    width: auto;
+    height: auto;
+    margin: 0 auto;
+    padding: 10px;
+    position: relative;
+    padding: 21px 10px;
+    // width: calc(100% - 25px); 
+  }
+
+  .question-header2{
+    // position: absolute;
+    // text-align: center;
+    width: 90%;
+    height: auto;
+    border-radius: 1em;
+    color: black;
+    background-color: #5C6BC0;
+    margin: 0 auto;
+    padding: 5px;
+    position: relative;
+    opacity: 0.9;
+  }
+
+  .question-header-inner2{
+    background-color: #BBDEFB;
+    opacity: 0.95;
+    // margin: 0 auto;
+    border-radius: 0.8em;
+    width: auto;
+    height: auto;
+    margin: 0 auto;
+    padding: 10px;
+    position: relative;
+    padding: 60px 10px;
+    // width: calc(100% - 25px); 
+  }
 
   .question-img{
     background-size: contain;
@@ -137,4 +224,8 @@ border: 1px blue solid;
 
 *{
     transition: none;
+}
+
+.ans-button{
+  position: relative;
 }
