@@ -199,3 +199,20 @@ md-icon{
 *{
     transition: none;
 }
+.button-groups-alert{
+    position: absolute;
+    border-radius: 12px;
+    top: 36%;
+    left: 35%;
+    padding: 28px;
+    z-index: 999;
+    display: none;
+}
+.button-groups-alert-view{
+    position: absolute;
+    border-radius: 12px;
+    top: 36%;
+    left: 35%;
+    padding: 28px;
+    z-index: 999;
+}

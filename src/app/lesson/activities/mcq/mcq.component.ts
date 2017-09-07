@@ -95,7 +95,7 @@ userFeedback  =false;
 correctImagesrc;
 backImagesrc;
   constructor(private pageService: PageService,private changeDetectorRef: ChangeDetectorRef) { 
-    this.correctImagesrc = "assets/question/buttonGroup/theme1/disable.png";
+    this.correctImagesrc = "assets/question/buttonGroup/theme1/correctAnswerDisable.png";
   }
 
   ngOnInit() {
@@ -223,6 +223,16 @@ backImagesrc;
       }
       i++;
     });
+    if(!this.answerd) {
+        let c =document.getElementById("confirm-alert");
+         c.classList.add ("button-groups-alert-view");
+         c.classList.remove ("button-groups-alert");
+        
+        setTimeout(()=>{
+           c.classList.remove ("button-groups-alert-view");
+           c.classList.add ("button-groups-alert");
+        },1000);
+    }
   }
 correctAnswer(){
     var i = 0;

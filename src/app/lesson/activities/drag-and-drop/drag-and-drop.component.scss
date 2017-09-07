@@ -19,7 +19,7 @@
     z-index: 999;
     .element{
         float: left;
-        padding: 5px;
+        padding: 3px;
        
         img:active{
             cursor: -webkit-grabbing;
@@ -111,4 +111,37 @@
 }
 .button-groups-button{
     position: absolute;
+}
+.button-groups-alert{
+    position: absolute;
+    border-radius: 12px;
+    top: 36%;
+    left: 35%;
+    padding: 28px;
+    z-index: 999;
+    display: none;
+}
+.button-groups-alert-view{
+    position: absolute;
+    border-radius: 12px;
+    top: 36%;
+    left: 35%;
+    padding: 28px;
+    z-index: 999;
+}
+
+.btn-disabled{
+    opacity: 0.1;
+
+}
+
+.answers-wrong{
+border: 1px red solid;
+}
+.answers-correct{
+border: 1px blue solid;
+}
+
+*{
+    transition: none;
 }

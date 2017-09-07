@@ -63,21 +63,33 @@ export class DragAndDropComponent implements ContentComponentInterface, OnInit {
             height : 132,
             top:114,
             left:1857
+    },
+    alert:{
+      left: 700
     }
   }
 contentDivWidth:number =0;
+backImagesrc:string="";
+correctImagesrc:string="";
+buttonScale :number=0;
 
   subscriptions: Array<Subscription> = []
   border:any =1;
   elements:any;
   dropBoxes:any;
-  buttonScale :number=0;
   fullscreen:Subscription;
-  constructor(private dragulaService: DragulaService, private pageService: PageService,private changeDetectorRef: ChangeDetectorRef) {
 
+  constructor(private dragulaService: DragulaService, private pageService: PageService,private changeDetectorRef: ChangeDetectorRef) {
+ this.correctImagesrc = "assets/question/buttonGroup/theme1/correctAnswerDisable.png";
   }
 
   ngOnInit() {
+     if(this.data.back){
+      this.backImagesrc = "assets/question/buttonGroup/theme1/backDisable.png";
+    }
+    else{
+      this.backImagesrc = "assets/question/buttonGroup/theme1/back.png";
+    }
      if(this.data.review){
       this.review = this.data.review;
       console.log(this.review);
@@ -197,8 +209,10 @@ contentDivWidth:number =0;
 
         if(arrayDiff.length>0){
           this.userFeedback[a[k].id] = false;
+           
         }else{
           this.userFeedback[a[k].id] = true;
+        
         }
 
       }
@@ -217,25 +231,56 @@ contentDivWidth:number =0;
         }
       });
       if(this.emptyfeedback==0){
+
+          //fsdfdsf
+           for(var k=0;k<a.length;k++){
+              if(this.userFeedback[a[k].id]){
+                if(this.review){
+                 a[k].classList.remove("answers-wrong");
+                   a[k].classList.add("answers-correct");
+                }
+              }else{
+                if(this.review){
+                   a[k].classList.remove("answers-correct");
+                   a[k].classList.add("answers-wrong");
+                  }
+              }
+          }
+
         if(this.finalfeedback==0){
           console.log(`feedback: `+this.feedback);
           this.feedback ="";
-          this.end()
+          if(!this.review){
+                this.end();
+           }
         }else{
           console.log(`feedback: `+this.feedback);
           this.feedback ="";
-          this.end_goback()
+           if(!this.review){
+              this.end_goback()
+           }
         }
       }else{
         this.userFeedbackCount=this.userFeedbackCount-this.emptyfeedback;
-      }
+       
+         let c =document.getElementById("confirm-alert");
+         c.classList.add ("button-groups-alert-view");
+         c.classList.remove ("button-groups-alert");
+        
+        setTimeout(()=>{
+           c.classList.remove ("button-groups-alert-view");
+           c.classList.add ("button-groups-alert");
+        },1000);
+    }
 
   }
 
   done_btn(){
       this.checkRespone()
   }
+  confirm_btn(){
 
+  }
   reset_btn(){
     var a =document.getElementsByClassName("question-answers-box");
     var b =document.getElementById("elementArea");

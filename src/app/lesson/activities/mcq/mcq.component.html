@@ -1,4 +1,4 @@
-<div #contentDiv id="contentDiv" [style.background-image]="'url(assets/question/mcq/6/main.png)'">
+<div #contentDiv id="contentDiv" [style.background-image]="'url(assets/question/backgroundImg/theme1/background.png)'">
   <div id="dragDropMainDiv" class='wrapper'  >
     <div class="questions"  [style.height]="(data.mainImage.height*scale-100)+'px'">
       <md-card class="question-header">
@@ -38,6 +38,12 @@
       </div>
     </div>
   </div>
+  <md-chip class="button-groups-alert" id ="confirm-alert"
+        color="accent" 
+        selected="true"
+        >
+        ක්‍රියකාරකම අසම්පූර්ණයි. නැවත උත්සාහ කරන්න
+      </md-chip>
   <div *ngIf="this.review" class="button-group"  [style.width]="contentDivWidth+'px'" [style.height]="(buttonGroup.height*buttonScale)+'px'" [style.background-image]="'url(assets/question/buttonGroup/theme1/buttonConnector.png)'">
   
     <div class="button-groups-button-div">
