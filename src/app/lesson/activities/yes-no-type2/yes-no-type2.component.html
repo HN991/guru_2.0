@@ -1,18 +1,71 @@
 <div #contentDiv id="contentDiv" [style.background-image]="'url(assets/question/backgroundImg/background2.png)'">
-  <div id="yesnocontent" class='wrapper' [style.width]="(mainImage.width*scale)+'px'" [style.height]="(mainImage.height*scale)+'px'">
+  <div id="yesnocontent" class='wrapper' [style.width]="(mainImage.width*scale)+'px'" [style.height]="(mainImage.height*scale-100)+'px'">
     <div id="mainImage" class="question-img"
-         [style.background-image]="'url(assets/question/yes-no2/'+data.questionid+'/main.png)'"
          [style.width]="(mainImage.width*scale)+'px'" 
          [style.height]="(mainImage.height*scale)+'px'">
+
+         <md-card class="question-header">
+           <md-card class="question-header-inner">
+            {{data.instruction}}
+           </md-card>
+          </md-card>
+
+          <md-card class="question-header2">
+           <md-card class="question-header-inner2">
+            {{data.title}}
+           </md-card>
+          </md-card>
+
+          <!--<table style="width:100%">
+            <tr>
+              <td style="width:50%">
+                <img  (click)="check(0,0)" 
+                  [style.width]="(answerButtons.width*buttonScale)+'px'"
+                  [style.height]="(answerButtons.height*buttonScale)+'px'"
+                  [src]="leftButton" >
+              </td>
+              <td style="width:50%">
+                <img  (click)="check(1,1)"
+                  [style.width]="(answerButtons.width*buttonScale)+'px'"
+                  [style.height]="(answerButtons.height*buttonScale)+'px'"
+                  [src]="rightButton" >
+              </td>
+            </tr>
+          </table>
+
+          <div class="answer-no"
+          [style.top]="(930*buttonScale)+'px'" 
+          [style.left]="(586*buttonScale)+'px'">
+            {{data.no}}
+          </div>
+          <div class="answer-yes"
+          [style.top]="(answerButtons.left.top*buttonScale)+'px'" 
+          [style.left]="(answerButtons.left.left*buttonScale)+'px'">
+            {{data.yes}}
+          </div>-->
+ <div class="ans-button">
+          <img  (click)="check(0,0)"
+          [style.width]="(answerButtons.width*buttonScale)+'px'"
+          [style.height]="(answerButtons.height*buttonScale)+'px'"
+          style.float="left"
+          [src]="leftButton" >
+          <div class="answer-no">{{data.no}}</div>
+          <img  (click)="check(1,1)"
+          [style.width]="(answerButtons.width*buttonScale)+'px'"
+          [style.height]="(answerButtons.height*buttonScale)+'px'"
+          style.float="left"
+          [src]="rightButton" >
+          <div class="answer-yes">{{data.yes}}</div>
+</div>
     
-      <div class="quiz-div" [style.top]="(qpos.top*scale)+'px'" 
+      <!--<div class="quiz-div" [style.top]="(qpos.top*scale)+'px'" 
             [style.left]="(qpos.left*scale)+'px'"
            [style.width]="(qpos.width*scale)+'px'" 
            [style.height]="(qpos.height*scale)+'px'">
               <p class="question">{{data.title}}</p>
-      </div>
+      </div>-->
 
-      <div>
+      <!--<div>
         <div id="yes" (click)="check(1)" 
               [style.background-image]="'url(assets/question/yes-no2/yes.png)'"
              class="button-yesno" [style.width]="(yes.width*scale)+'px'"
@@ -25,13 +78,13 @@
              [style.height]="(no.height*scale)+'px'" [style.top]="no.top*scale+'px'" > 
              <p>{{data.no}}</p>
         </div>
-      </div>
+      </div>-->
 
-      <div id="feedbackArea" [style.top]="(feedbackArea.top*scale)+'px'" 
+      <!--<div id="feedbackArea" [style.top]="(feedbackArea.top*scale)+'px'" 
             [style.left]="(feedbackArea.left*scale)+'px'"
            [style.width]="(feedbackArea.width*scale)+'px'" 
            [style.height]="(feedbackArea.height*scale)+'px'">
-      </div>
+      </div>-->
       <img id="doneImage" *ngIf="!this.review" (click)="done_btn()" class="done-img" [style.width]="(doneImage.width*scale)+'px'" [style.height]="(doneImage.height*scale)+'px'" [style.top]="doneImage.top*scale+'px'" [style.left]="doneImage.left*scale+'px'" src="assets/question/short-answer/{{data.questionid}}/confirm.png">            
     
 
