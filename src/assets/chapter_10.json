@@ -456,8 +456,8 @@
                             "type": "activity",
                             "data": {
                                 "id": "slide_07",
-                                "url": "html5/slide_07/slide_07.js",
-                                "call": "slide_07"
+                                "url": "html5/slide_07/slide_08.js",
+                                "call": "slide_08"
                             }
                         },
                         {
@@ -490,8 +490,8 @@
                             "type": "activity",
                             "data": {
                                 "id": "slide_09",
-                                "url": "html5/slide_09/slide_09.js",
-                                "call": "slide_09"
+                                "url": "html5/slide_09/slide_10.js",
+                                "call": "slide_10"
                             }
                         }
                     ]
