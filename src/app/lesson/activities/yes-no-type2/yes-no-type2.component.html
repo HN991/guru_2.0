@@ -44,18 +44,19 @@
             {{data.yes}}
           </div>-->
  <div class="ans-button">
-          <img  (click)="check(0,0)"
-          [style.width]="(answerButtons.width*buttonScale)+'px'"
-          [style.height]="(answerButtons.height*buttonScale)+'px'"
-          style.float="left"
-          [src]="leftButton" >
-          <div class="answer-no">{{data.no}}</div>
-          <img  (click)="check(1,1)"
-          [style.width]="(answerButtons.width*buttonScale)+'px'"
-          [style.height]="(answerButtons.height*buttonScale)+'px'"
-          style.float="left"
-          [src]="rightButton" >
-          <div class="answer-yes">{{data.yes}}</div>
+          <div  class="button-feedback" (click)="check(0,0)"
+            [style.width]="(answerButtons.width*buttonScale)+'px'"
+            [style.height]="(answerButtons.height*buttonScale)+'px'"
+            [style.background-image]="'url('+leftButton+')'" style="float: left" >
+            
+              <p (click)="check(0,0)" class="answer-no">{{data.no}}</p>
+          </div>
+          <div  class="button-feedback"(click)="check(1,1)"
+            [style.width]="(answerButtons.width*buttonScale)+'px'"
+            [style.height]="(answerButtons.height*buttonScale)+'px'"
+            [style.background-image]="'url('+rightButton+')'" style="float: right">
+            <p class="answer-yes" (click)="check(1,1)">{{data.yes}}</p>
+          </div>
 </div>
     
       <!--<div class="quiz-div" [style.top]="(qpos.top*scale)+'px'" 
@@ -98,7 +99,8 @@
         ක්‍රියකාරකම අසම්පූර්ණයි. නැවත උත්සාහ කරන්න
       </md-chip>
   <div *ngIf="this.review" class="button-group"  [style.width]="contentDivWidth+'px'" [style.height]="(buttonGroup.height*buttonScale)+'px'" [style.background-image]="'url(assets/question/buttonGroup/theme1/buttonConnector.png)'">  
-   <div class="button-groups-button-div">
+   <div class="button-groups-button-div"
+    [style.width]="(mainImage.width*buttonScale)+'px'">
         <img  class="button-mainImg" 
          [style.width]="(mainImage.width*buttonScale)+'px'" 
          src="assets/question/buttonGroup/theme1/buttonImg.png">
