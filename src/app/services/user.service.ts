@@ -23,6 +23,7 @@ export class UserService {
         
           if (!UserService.isLogged() && 
             _currentPage != '' && 
+            _currentPage != "data" && 
             _currentPage != "login" && 
             _currentPage != "register"){
               UserService.redirectAfterLogin = url;

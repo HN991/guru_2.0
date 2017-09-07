@@ -9,6 +9,10 @@
     // text-align: -webkit-center;
 }
 
+.mat-card{
+    font-family: 'Malithi Web', RobotoDraft, Roboto, "Helvetica Neue", sans-serif;
+}
+
 #dragDropMainDiv{
     position: relative;
     margin: 0 auto
@@ -178,7 +182,8 @@
     position: relative;
 }
 .button-groups-button-div{
-    position: absolute;
+    position: relative;
+    margin: 0 auto;
     z-index: 12;
 }
 .button-groups-button{

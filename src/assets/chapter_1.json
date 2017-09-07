@@ -526,9 +526,9 @@
                             "name": "ශෛලම පටකය",
                             "type": "activity",
                             "data": {
-                                "id": "Slide_33",
-                                "url": "html5\/Slide_33\/Slide_33.js",
-                                "call": "Slide_33"
+                                "id": "slide_33",
+                                "url": "html5\/slide_33\/slide_33.js",
+                                "call": "slide_33"
                             }
                         },
                         {

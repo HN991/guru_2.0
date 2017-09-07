@@ -37,6 +37,7 @@ import { SidebarComponent }     from './components/sidebar/sidebar.component';
 
 import { BookmarksComponent }   from './components/bookmarks/bookmarks.component';
 import { AddDialogComponent }   from './components/bookmarks/service/add-dialog/add-dialog.component';
+import { DatatestComponent } from './datatest/datatest.component';
 
 
 
@@ -79,6 +80,7 @@ import { AddDialogComponent }   from './components/bookmarks/service/add-dialog/
       SidebarComponent,
       BookmarksComponent,
       AddDialogComponent,
+      DatatestComponent,
     ],
     entryComponents: [
       AddDialogComponent

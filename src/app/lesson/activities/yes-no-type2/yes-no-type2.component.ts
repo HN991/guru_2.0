@@ -161,8 +161,9 @@ rightButton;
   // answer(i) {
   //   this.answerd = i;
   // }
-private done_btn(side){
-   
+
+done_btn(side){
+  
     if(!this.review){
       if(this.correct){
         this.end_goback();

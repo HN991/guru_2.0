@@ -692,7 +692,7 @@
                         },
                         {
                             "id": "2",
-                            "name": "",
+                            "name": "ලවණවල ගුණ",
                             "type": "video",
                             "data": {
                                 "url": [
@@ -923,8 +923,8 @@
                             "type": "activity",
                             "data": {
                                 "id": "slide_08",
-                                "url": "html5/slide_8/slide_8.js",
-                                "call": "slide_08"
+                                "url": "html5/slide_08/slide_8.js",
+                                "call": "slide_8"
                             }
                         }
                     ]
