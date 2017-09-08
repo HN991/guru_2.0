@@ -94,6 +94,9 @@ confirm:boolean=false;
       this.review = this.data.review;
       console.log(this.review);
     }
+    if(!this.data.background){
+      this.data.background ="background1";
+    }
     this.subscriptions.push(this.pageService.fullscreen.subscribe((val: boolean) => {
       setTimeout(()=> {
           this.slideScale();

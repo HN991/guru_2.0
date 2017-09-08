@@ -102,7 +102,9 @@ ngOnInit() {
       this.backImagesrc = "assets/question/buttonGroup/theme1/back.png";
     }
     this.review=this.data.review;
-   
+   if(!this.data.background){
+      this.data.background ="background1";
+    }
     setTimeout(()=>{this.callBack.emit({loaded:true});});
       setTimeout(()=> {        
             this.slideScale();
