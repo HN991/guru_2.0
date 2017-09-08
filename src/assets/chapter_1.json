@@ -78,7 +78,7 @@
                                 ]
                             }
                         },
-                         {
+                        {
                             "id": "5",
                             "name": "ජීවී පටක - හැදින්වීම",
                             "type": "video",
@@ -89,44 +89,6 @@
                                         "type": "video\/mp4"
                                     }
                                 ]
-                            }
-                        },
-                        {
-                            "id": "6",
-                            "name": "test ජීවී පටක හැදින්වීම",
-                            "type": "interactive",
-                            "data": {
-                                "type": "dnd",
-                                "count": 3
-                            }
-                        },
-                        {
-                            "id": "7",
-                            "name": "mcq ජීවී පටක හැදින්වීම",
-                            "type": "interactive",
-                            "data": {
-                                "type": "mcq",
-                                "count": 5
-                            }
-                        },
-                        {
-                            "id": "8",
-                            "name": "Yes No ජීවී පටක හැදින්වීම",
-                            "type": "interactive",
-                            "data": {
-                                "type": "yesno",
-                                "count": 1,
-                                "yes": "Yes",
-                                "no": "No"
-                            }
-                        },
-                        {
-                            "id": "9",
-                            "name": "short answer ජීවී පටක හැදින්වීම",
-                            "type": "interactive",
-                            "data": {
-                                "type": "shortanswer",
-                                "count": 1
                             }
                         }
                     ]

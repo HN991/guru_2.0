@@ -1,4 +1,5 @@
 import { NgZone, Injectable, EventEmitter } from '@angular/core';
+import { AppDefaultsService } from './app-defaults.service';
 import * as PouchDB from 'pouchdb';
 import 'rxjs/add/operator/toPromise'
 
@@ -26,14 +27,19 @@ export class PouchDBService {
             this.database = new PouchDB(this.databaseName);
             //this.isInstantiated = true;
         //}
-        this.sync(this.serverURL + this.databaseName);
-            this.getChangeListener().subscribe(data => {
-            for (let i = 0; i < data.change.docs.length; i++) {
-                /* this._zone.run(() => {
-                    //this.people.push(data.change.docs[i]);
-                }); */
-            }
+        AppDefaultsService.getSettings().then( (val:any) => {
+            console.log(val);
+            if (!val || val.offline == true) return;
+            this.sync(this.serverURL + this.databaseName);
+                this.getChangeListener().subscribe(data => {
+                for (let i = 0; i < data.change.docs.length; i++) {
+                    /* this._zone.run(() => {
+                        //this.people.push(data.change.docs[i]);
+                    }); */
+                }
+            });
         });
+        
     }
 
     public fetch() {
@@ -66,6 +72,18 @@ export class PouchDBService {
             }
         });
     }
+
+    /* public find(selector){
+        return new Promise((resolve, reject) => {
+            this.database.find({
+                selector: selector
+            }).then(function (result) {
+                resolve(result);
+            }).catch(function (err) {
+                resolve(err);
+            });
+        });
+    } */
 
     public sync(remote: string) {
         const remoteDatabase = new PouchDB(remote);

@@ -22,6 +22,8 @@ import { PageService } from './services/page.service';
 import { SoundService } from './services/sound.service';
 
 import { UserService } from './services/user.service';
+import { AppDefaultsService }            from './services/app-defaults.service';
+
 
 @Component({
   selector: 'app-root',
@@ -64,7 +66,8 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
         private pageService: PageService,
         private chaptersDBService: ChaptersDBService,
         public userService: UserService,
-        private soundService: SoundService
+        private soundService: SoundService,
+        private appDefaultsService: AppDefaultsService
         ){
 
           UserService.login(false);

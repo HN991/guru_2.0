@@ -1,5 +1,6 @@
 {
     "name":"SMART TEXT BOOK",
     "subname":"11 ශ්‍ර‍ේණිය විද්‍යාව",
-    "userdb":"http://localhost:5984/smartbook"
+    "host":"http://52.187.174.120:5984/",
+    "offline": false
 }
