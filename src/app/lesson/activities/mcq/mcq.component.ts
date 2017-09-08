@@ -208,11 +208,11 @@ backImagesrc;
   }
 
   checkAnswer(){
+    this.correctImagesrc = "assets/question/buttonGroup/theme1/correctAnswer.png";
     var i = 0;
     let answer = this.options.toArray().forEach((elem: any) => {
       if(elem.checked && elem.value != this.data.correct){
           this.answerd = true;
-          this.correctImagesrc = "assets/question/buttonGroup/theme1/correctAnswer.png";
           console.log("wrong");
           if(this.review){
             this.cssClasses[i] = "wrong-answer";

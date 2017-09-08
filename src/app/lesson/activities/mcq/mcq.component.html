@@ -1,9 +1,12 @@
 <div #contentDiv id="contentDiv" [style.background-image]="'url(assets/question/backgroundImg/'+data.background+'.png)'">
   <div id="dragDropMainDiv" class='wrapper'  >
-    <div class="questions"  [style.height]="(mainImage.height*scale-100)+'px'">
+    <div class="questions">
       <md-card class="question-header">
         <md-card class="question-header-inner">
           {{data.title}}
+            <div *ngIf="data.optional" class="question-header-inner2">
+              <div *ngFor="let opt of data.optional; let i = index;"> <p>{{opt.text}}<p></div>
+            </div>
         </md-card>
       </md-card>
       <div *ngFor="let ans of data.answer; let i = index;">
