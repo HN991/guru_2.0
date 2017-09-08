@@ -1,6 +1,6 @@
 <div #contentDiv id="contentDiv" [style.background-image]="'url(assets/question/backgroundImg/background1.png)'">
     <div id="dragDropMainDiv" class='wrapper' [style.width]="(data.mainImage.width*scale)+'px'" >
-        <img id="mainImage" class="question-img" [style.width]="(data.mainImage.width*scale)+'px'" [style.height]="(data.mainImage.height*scale)+'px'" src="assets/question/short-answer/{{data.questionid}}/main.png">      
+        <img id="mainImage" class="question-img" [style.width]="(data.mainImage.width*scale)+'px'" [style.height]="(data.mainImage.height*scale)+'px'" src="assets/question/short-answer/{{data.questionid}}.png">      
 
       <div id="elementDropArea" style="" >
         <input type="text" *ngFor="let answerBox of data.answerBoxes" id={{answerBox.id}} class='container question-answers-box' [style.left]="answerBox.left*scale+'px'" [style.top]="answerBox.top*scale+'px'" [style.width]="answerBox.width*scale+'px'" [style.height]="answerBox.height*scale+'px'"  [style.padding]="answerBox.padding*scale+'px'"/>
@@ -19,7 +19,8 @@
         ක්‍රියකාරකම අසම්පූර්ණයි. නැවත උත්සාහ කරන්න
       </md-chip>
   <div *ngIf="this.review" class="button-group"  [style.width]="contentDivWidth+'px'" [style.height]="(buttonGroup.height*buttonScale)+'px'" [style.background-image]="'url(assets/question/buttonGroup/theme1/buttonConnector.png)'">  
-   <div class="button-groups-button-div">
+   <div class="button-groups-button-div"
+   [style.width]="(data.mainImage.width*buttonScale)+'px'">
         <img  class="button-mainImg" 
          [style.width]="(data.mainImage.width*buttonScale)+'px'" 
          src="assets/question/buttonGroup/theme1/buttonImg.png">
@@ -55,7 +56,7 @@
     
       
 
-      <img  class="button-groups-button"
+      <img  class="button-groups-button" (click)="correct_answer()"
             [style.width]="(buttonGroup.correctAnswer.width*buttonScale)+'px'"
             [style.height]="(buttonGroup.correctAnswer.height*buttonScale)+'px'" 
             [style.top]="buttonGroup.correctAnswer.top*buttonScale+'px'"

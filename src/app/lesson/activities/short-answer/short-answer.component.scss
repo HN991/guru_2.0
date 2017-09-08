@@ -38,7 +38,14 @@
         }
 }
 
-
+input:focus {
+    border: none !important;
+    outline: none;
+}
+input{
+    border: none;
+    text-align: center;
+}
 .done-img{
     cursor: pointer;
     position: absolute;
@@ -102,7 +109,8 @@
     position: relative;
 }
 .button-groups-button-div{
-    position: absolute;
+    position: relative;
+    margin: 0 auto;
     z-index: 12;
 }
 .button-groups-button{

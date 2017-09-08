@@ -68,12 +68,18 @@ export class InteractiveComponent implements ContentComponentInterface, OnDestro
         //pick a random one
         
           let quiz:any= quizes[this.questionnumber];
+          let count=0;
+          if(this.data.data.count <quizes.length){
+                count=this.data.data.count;
+          }else{
+                count=quizes.length;
+          }
 
-          if(quizes.length==1){
+          if(count==1 ){
                     quiz.data.next=true;
                     quiz.data.back=true;
           }else{
-                    if((quizes.length-1)==this.questionnumber){
+                    if((count-1)==this.questionnumber){
                       quiz.data.next=true;
                     }else{
                       quiz.data.next=false;

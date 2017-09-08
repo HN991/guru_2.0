@@ -32,7 +32,7 @@
 }
     .question-answers-box{
         .element{
-            position: absolute;
+            //position: absolute;
             
             img:active{
                 cursor: -webkit-grabbing;
@@ -106,7 +106,8 @@
     position: relative;
 }
 .button-groups-button-div{
-    position: absolute;
+    position: relative;
+    margin: 0 auto;
     z-index: 12;
 }
 .button-groups-button{
@@ -136,10 +137,10 @@
 }
 
 .answers-wrong{
-border: 1px red solid;
+border: 3px red solid;
 }
 .answers-correct{
-border: 1px blue solid;
+    border: 3px #036538 solid;
 }
 
 *{
