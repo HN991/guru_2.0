@@ -44,14 +44,14 @@
             {{data.yes}}
           </div>-->
  <div class="ans-button">
-          <div  class="button-feedback" (click)="check(0,0)"
+          <div  class="button-feedback left" (click)="check(0,0)"
             [style.width]="(answerButtons.width*buttonScale)+'px'"
             [style.height]="(answerButtons.height*buttonScale)+'px'"
             [style.background-image]="'url('+leftButton+')'" style="float: left" >
             
               <p (click)="check(0,0)" class="answer-no">{{data.no}}</p>
           </div>
-          <div  class="button-feedback"(click)="check(1,1)"
+          <div  class="button-feedback right"(click)="check(1,1)"
             [style.width]="(answerButtons.width*buttonScale)+'px'"
             [style.height]="(answerButtons.height*buttonScale)+'px'"
             [style.background-image]="'url('+rightButton+')'" style="float: right">

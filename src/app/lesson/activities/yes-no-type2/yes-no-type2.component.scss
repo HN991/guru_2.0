@@ -19,7 +19,8 @@ td{
   background-repeat: no-repeat;
 
   .answer-no{
-        left: 0;
+    left: 0;
+    margin-top: 14%;
     /* position: absolute; */
     text-align: center;
     font-size: 20px;
@@ -27,21 +28,31 @@ td{
     /* width: 50%; */
     color: white;
   }
-.button-feedback{
+
+  .answer-yes{
+    left: 0;
+    margin-top: 14%;
+    /* position: absolute; */
+    text-align: center;
+    font-size: 20px;
+    /* top: 44%; */
+    /* width: 50%; */
+    color: white;
+  }
+
+  .button-feedback{
     background-size: cover;
     background-repeat: no-repeat;
     text-align: center;
-
-}
-  .answer-yes{
-        left: 0;
-    /* position: absolute; */
-    text-align: center;
-    font-size: 20px;
-    /* top: 44%; */
-    /* width: 50%; */
-    color: white;
   }
+
+  .left{
+    margin-left: 10%;
+  }
+        
+    .right{
+        margin-right: 10%;
+    }
 
   .question-header{
     // position: absolute;
