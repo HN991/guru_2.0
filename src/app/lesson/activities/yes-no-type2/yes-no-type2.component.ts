@@ -136,6 +136,9 @@ rightButton;
   }
 
   ngOnInit() {
+    if(!this.data.background){
+      this.data.background = "background2";
+    }
     if(this.data.back){
       this.backImagesrc = "assets/question/buttonGroup/theme1/backDisable.png";
     }

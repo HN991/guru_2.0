@@ -1,6 +1,6 @@
-<div #contentDiv id="contentDiv" [style.background-image]="'url(assets/question/backgroundImg/background1.png)'">
+<div #contentDiv id="contentDiv" [style.background-image]="'url(assets/question/backgroundImg/'+data.background+'.png)'">
   <div id="dragDropMainDiv" class='wrapper'  >
-    <div class="questions"  [style.height]="(data.mainImage.height*scale-100)+'px'">
+    <div class="questions"  [style.height]="(mainImage.height*scale-100)+'px'">
       <md-card class="question-header">
         <md-card class="question-header-inner">
           {{data.title}}
@@ -51,9 +51,9 @@
   [style.background-image]="'url(assets/question/buttonGroup/theme1/buttonConnector.png)'">
   
     <div class="button-groups-button-div"
-    [style.width]="(data.mainImage.width*buttonScale)+'px'">
+    [style.width]="(mainImage.width*buttonScale)+'px'">
         <img  class="button-mainImg" 
-         [style.width]="(data.mainImage.width*buttonScale)+'px'"
+         [style.width]="(mainImage.width*buttonScale)+'px'"
          src="assets/question/buttonGroup/theme1/buttonImg.png">
       <img  (click)="back()" class="button-groups-button"
           [style.width]="(buttonGroup.back.width*buttonScale)+'px'"

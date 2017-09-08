@@ -29,6 +29,10 @@ export class McqComponent implements ContentComponentInterface, OnInit {
   cssClasses: Array<String> = [];
   cssClasses2: Array<String> = [];
 
+mainImage: any = {
+    width: 2048,
+    height: 1288
+};
 backImage:any ={
        "width": 86,
        "height": 86,
@@ -99,6 +103,9 @@ backImagesrc;
   }
 
   ngOnInit() {
+    if(!this.data.background){
+      this.data.background = "background1";
+    }
     if(this.data.back){
       this.backImagesrc = "assets/question/buttonGroup/theme1/backDisable.png";
     }
