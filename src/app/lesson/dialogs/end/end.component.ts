@@ -38,8 +38,6 @@ export class EndComponent implements OnInit {
 
   constructor(private router: Router) { }
 
-  ngOnInit() {
-  }
   scale:number =1;
   parentElementHeight :number
   parentElementWidth :number
@@ -52,6 +50,8 @@ export class EndComponent implements OnInit {
                 "width":350  
               }
 
+  ngOnInit() {
+  }
   ngAfterViewInit() {
     const bg: HTMLDivElement = <HTMLDivElement>document.getElementById('end-comp');
     bg.parentElement.parentElement.style.position= 'relative';
@@ -69,11 +69,11 @@ export class EndComponent implements OnInit {
   }
 
   slideScale(divHeight, divWidth){
-     let imageHeight =this.mainImage.height;
-     let scaleHeight =divHeight/imageHeight;
+     let imageHeight = this.mainImage.height;
+     let scaleHeight = divHeight/imageHeight;
 
       let imageWidth = this.mainImage.width;
-      let scaleWidth =divWidth/imageWidth;
+      let scaleWidth = divWidth/imageWidth;
       this.scale=scaleHeight
       if(scaleHeight >scaleWidth){
        this.scale=scaleWidth

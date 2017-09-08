@@ -28,7 +28,9 @@
                 (click)="gotoSlide(i)" layout="row"
                 >
                 <!--<span class="number" [ngClass]="{'active':currentSlide==i}">{{page.id}}</span>-->
-                <img flex="40" src="assets/data/{{c_chapter}}/{{c_unit}}/{{c_lesson}}/{{page.id}}.png" />
+                <div id="img" flex="40" 
+                [style.background-image]="'url('+'assets/data/'+c_chapter+'/'+c_unit+'/'+c_lesson+'/'+page.id+'.png)'"
+                ></div>
                 <span id="name" flex="60">
                     {{page.name}}
                     <span id="duration">

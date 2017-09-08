@@ -117,7 +117,6 @@ export class ViewComponent implements AfterViewInit {
     //this.adaptiveService.test();
     this.fsToggle = setTimeout(()=>this.toggleFullscreen(), 3000);
   }
-
   
   ngOnDestroy(){
     clearInterval(this.fsToggle);
@@ -184,42 +183,63 @@ export class ViewComponent implements AfterViewInit {
     }
   }
 
-  nextSlide(){
-    if (this.inAdaptiveSession) return;
-    if (this.adaptive){
-      console.log('Found adaptive');
-      this.questionBankService.find(this.c_chapter, this.c_unit, this.c_lesson, this.currentSlide + 1).then((res: any) => {
+  testAdaptive(){
+    //return new Promise((resolve, reject) => {
+      if (this.inAdaptiveSession) {
+        //reject(false);
+        this._startNextSlide();
+        return;
+      }
+      this.questionBankService.find(this.c_chapter, this.c_unit, this.c_lesson, this.currentSlide + 1)
+      .then((res: any) => {
         console.log(res);
-
         const quizes = res.docs;
-
         if (quizes.length > 0){
 
-        //pick a random one
-        let quiz:any= quizes[ Math.floor(quizes.length * Math.random()) ];
+          //pick a random one
+          let quiz:any= quizes[ Math.floor(quizes.length * Math.random()) ];
 
-        if (quiz.qtype == "mcq"){
-          this.currentModule = this.loadComponent(new ContentItem(McqComponent, quiz.data)); 
-        } else if (quiz.qtype == "dnd"){
-          this.currentModule = this.loadComponent(new ContentItem(DragAndDropComponent, quiz.data));
-        }else if (quiz.qtype == "yesno"){
-          this.currentModule = this.loadComponent(new ContentItem(YesNoComponent, quiz.data));
-        }else if(quiz.qtype=="shortanswer"){
-            this.currentModule = this.loadComponent(new ContentItem(ShortAnswerComponent, quiz.data));
-        }
-
-        this.adaptive = false;
-        this.inAdaptiveSession = true;
-
+          if (quiz.qtype == "mcq"){
+            this.currentModule = this.loadComponent(new ContentItem(McqComponent, quiz.data)); 
+          } else if (quiz.qtype == "dnd"){
+            this.currentModule = this.loadComponent(new ContentItem(DragAndDropComponent, quiz.data));
+          }else if (quiz.qtype == "yesno"){
+            this.currentModule = this.loadComponent(new ContentItem(YesNoComponent, quiz.data));
+          }else if(quiz.qtype=="shortanswer"){
+              this.currentModule = this.loadComponent(new ContentItem(ShortAnswerComponent, quiz.data));
+          }
+          
+          this.inAdaptiveSession = true;
+          //resolve(true);
         } else {
-          this.nextSlide();
-          this.adaptive = false;
-          this.inAdaptiveSession = false;
+          //this.inAdaptiveSession = false;
+          //reject(false);
+          //this.nextSlide();
+          this._startNextSlide();
         }
+      //}).catch(()=>{
+        //this.inAdaptiveSession = false;
+        //reject(false);
+        //this.nextSlide();
       });
+    //});
+  }
 
-      return;
+  nextSlide(){
+    if (!this.inAdaptiveSession) {
+      this.testAdaptive()
+      /* .then((val:boolean)=>{
+        //this.inAdaptiveSession = val;
+      }).catch(()=>{
+        this._startNextSlide();    
+      }); */
+    } else {
+      this._startNextSlide();
     }
+  }
+
+  _startNextSlide(){
+    this.inAdaptiveSession = false;
     if (this.currentSlide + 1 >= this.lesson.content.length) return;
     this.canGoNext = true;
     this.currentSlide++;
@@ -260,8 +280,8 @@ export class ViewComponent implements AfterViewInit {
     } else if (_data == 'end'){
       if (_data == 'end' && this.currentSlide == this.lesson.content.length - 1){
         const dialogRef = this.dialog.open(EndComponentDialog, {
-          // height: '70%',
-          // width: '80%',
+          //height: '60%',
+          //width: '60%'
         });
         dialogRef.componentInstance.chapter = this.c_chapter;
         dialogRef.componentInstance.unit = this.c_unit;
@@ -275,7 +295,7 @@ export class ViewComponent implements AfterViewInit {
         this.nextSlide();
       }
     } else if (_data.adaptive && _data.result == true) {
-      this.inAdaptiveSession = false;
+      //this.inAdaptiveSession = false;
      // this.nextSlide();
      
       const dialogRef = this.dialog.open(ActivityEndComponent);
@@ -288,7 +308,7 @@ export class ViewComponent implements AfterViewInit {
             }
         }));
     } else if (_data.adaptive && _data.result == false) {
-      this.inAdaptiveSession = false;
+      //this.inAdaptiveSession = false;
       const dialogRef = this.dialog.open(ActivityEndComponent);
       dialogRef.componentInstance.text ="කණගාටුයි  ඔබේ පිළිතුර වැරදියි, නැවතත් පෙර කොටසට අවධානය යොමු කරන්න";
      // this.gotoSlide(this.currentSlide);

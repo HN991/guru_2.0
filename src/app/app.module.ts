@@ -29,6 +29,7 @@ import { TextbookService } from './services/textbook.service';
 import { SharedservicesModule } from './services/sharedservices.module';
 import { ChaptersDBService, UnitsDBService, LessonsDBService, 
          TextbookDBService, ShortnoteDBService } from './services/coursedb.service';
+import { AppDefaultsService }            from './services/app-defaults.service';
 
 import { RouterModule }         from '@angular/router';
 import { routes }               from './app.routes';
@@ -72,7 +73,8 @@ import { DatatestComponent } from './datatest/datatest.component';
       LessonsDBService, 
       TextbookDBService, 
       ShortnoteDBService,
-      InteractiveDBService
+      InteractiveDBService,
+      AppDefaultsService
     ],
     declarations: [
       AppComponent,
