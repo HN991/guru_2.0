@@ -15,7 +15,7 @@
             [style.width]="elementBoxSize.width*scale+'px'" 
             [style.padding]="elementBoxSize.padding*scale+'px'">
 
-            <div *ngFor="let element of elements" class="element" id={{element.id}} 
+            <div *ngFor="let element of elements" class="element" id={{element.id}} style="float:left"
                   [style.width]="element.width*scale+'px'"
                   [style.height]="element.height*scale+'px'">
                   <img
