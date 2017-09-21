@@ -54,6 +54,7 @@ export class QuizViewComponent implements OnInit {
       this.pattern.push(checkedIndex);
       this.question.userAnswer = [checkedIndex];
     }
+    this.question.pattern = this.pattern;
     this.question.isAnswered = true;
   }
 

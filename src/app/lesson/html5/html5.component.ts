@@ -7,7 +7,9 @@ import { ContentComponentInterface, ContentDirective, ContentItem }    from '../
 import { Script }                       from '../../services/script.service';
 import { PageService }                  from '../../services/page.service';
 
-import * as $ from 'jquery';
+import * as jquery from 'jquery';
+window['jQuery'] = window['$'] = jquery;
+
 import 'rxjs/Rx';
 import 'yuki-createjs';
 

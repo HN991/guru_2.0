@@ -15,7 +15,7 @@ export class Question{
   lock        : boolean;
   pattern     : Array<any>;
   correct     : Array<number>;
-  userAnswer  : Array<number> = [];
+  userAnswer  : Array<number>;
   isAnswered  : boolean;
 }
 
@@ -42,7 +42,7 @@ export class ChapterQuestionBankService extends PouchDBService {
     });
   }
 
-  public getAllQuestions(filter){
+  public getAllQuestions(filter:any){
     return new Promise((resolve, reject) => {
       if (filter == undefined){
         resolve(this.fetch());
@@ -72,7 +72,7 @@ export class ChapterQuestionBankService extends PouchDBService {
     });
   }
 
-  public _getAllQuestions(filter){
+  public _getAllQuestions(filter:any){
     return new Promise((resolve, reject) => {
       if (filter == undefined){
         resolve(this.fetch());
@@ -130,6 +130,8 @@ export class ChapterQuestionBankService extends PouchDBService {
         this.findMyQuestions(unit, lesson).then((result2:any) =>{
           ret = ret.concat(<Question[]>result2.docs);
           resolve(ret);
+        }).catch(r=>{
+          resolve(ret);          
         })
       })
     });
