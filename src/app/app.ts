@@ -59,15 +59,16 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
 
   constructor(private _componentFactoryResolver: ComponentFactoryResolver,
         private zone: NgZone, private http: Http,
-        iconRegistry: MdIconRegistry, sanitizer: DomSanitizer,
+        iconRegistry: MdIconRegistry, 
+        sanitizer: DomSanitizer,
+        private appDefaultsService: AppDefaultsService,
         private database: UserdbService,
         private bookmarkService: BookmarkService,
         private router: Router,
         private pageService: PageService,
         private chaptersDBService: ChaptersDBService,
-        public userService: UserService,
-        private soundService: SoundService,
-        private appDefaultsService: AppDefaultsService
+        private userService: UserService,
+        private soundService: SoundService
         ){
 
           UserService.login(false);

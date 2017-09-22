@@ -10,9 +10,14 @@ export class PouchDBService {
     protected database:PouchDB.Database<{}>;
     protected serverURL = 'http://52.187.174.120:5984/';
     public listener: EventEmitter<any> = new EventEmitter();
+    public static offline:boolean = true;
 
     //public constructor(private _zone: NgZone) {}
-    public constructor() {}
+    public constructor() {
+        AppDefaultsService.getSettings().then( (val:any) => {
+            PouchDBService.offline = (val && val.offline == true);
+        });
+    }
 
     public set databaseName(value:string){
         this._databaseName = value;
@@ -27,17 +32,16 @@ export class PouchDBService {
             this.database = new PouchDB(this.databaseName);
             //this.isInstantiated = true;
         //}
-        AppDefaultsService.getSettings().then( (val:any) => {
-            console.log(val);
-            if (!val || val.offline == true) return;
-            this.sync(this.serverURL + this.databaseName);
-                this.getChangeListener().subscribe(data => {
-                for (let i = 0; i < data.change.docs.length; i++) {
-                    /* this._zone.run(() => {
-                        //this.people.push(data.change.docs[i]);
-                    }); */
-                }
-            });
+        
+        this.sync(this.serverURL + this.databaseName);
+
+        this.getChangeListener().subscribe(data => {
+            if (PouchDBService.offline) return;
+            for (let i = 0; i < data.change.docs.length; i++) {
+                /* this._zone.run(() => {
+                    //this.people.push(data.change.docs[i]);
+                }); */
+            }
         });
         
     }
@@ -58,18 +62,30 @@ export class PouchDBService {
 
     public put(id: string, document: any) {
         document._id = id;
-        //document.user = '1';
-        return this.get(id).then((result:any) => {
-            document._rev = result._rev;
-            return this.database.put(document);
-        }).catch(error => {
-            if (error.status == '404') {
-                return this.database.put(document);
-            } else {
-                return new Promise((resolve, reject) => {
+        return new Promise((resolve, reject) => {
+            this.get(id)
+            .then((result:any) => {
+                document._rev = result._rev;
+                this.database.put(document)
+                .then((result)=>{
+                    resolve(result);
+                })
+                .catch((error)=>{
                     reject(error);
                 });
-            }
+            }).catch(error => {
+                if (error.status == '404') {
+                    this.database.put(document)
+                    .then((result)=>{
+                        resolve(result);
+                    })
+                    .catch((error)=>{
+                        reject(error);
+                    });
+                } else {
+                    reject(error);
+                }
+            });
         });
     }
 

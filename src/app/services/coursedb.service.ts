@@ -11,6 +11,7 @@ export class Chapter{
     poster:string = '';
     objective:string = '';
     summary:string = '';
+    exam:any = '';
     units:Array<number>;
 }
 export class Unit{
@@ -195,7 +196,7 @@ export class LessonsDBService extends mainDB {
     }
     public getLessons(chapter_Id: number, unit_Id: number){
         return new Promise<any>((resolve, reject) => {
-            if (this.chapter == chapter_Id && this.unit == unit_Id &&this.lessons){
+            if (this.chapter == chapter_Id && this.unit == unit_Id && this.lessons){
                 resolve(this.lessons);
             } else {
                 this.unitsDBService.getUnitById(chapter_Id, unit_Id)

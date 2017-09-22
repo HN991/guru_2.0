@@ -15,6 +15,7 @@ export class AppDefaultsService {
         resolve(this.Settings);
       } else {
         if (this.http){
+          
           this.http.get('assets/app.json').toPromise().then(response => {
             this.Settings = response.json();
             resolve(this.Settings);

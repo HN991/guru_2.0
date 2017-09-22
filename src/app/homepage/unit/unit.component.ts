@@ -71,6 +71,7 @@ export class LessoninfoComponent implements OnInit {
   }
 
   ngOnDestroy(){
+    if (!this.data.chapterid || !this.data.id || !this.selectedLessonId) return
     this.userdbService.put(`settings.unit_selectedLessonId_${this.data.chapterid}_${this.data.id}`, {value:this.selectedLessonId})    
     this.subscriptions.forEach(element => {
       element.unsubscribe();

@@ -15,15 +15,17 @@ export class Question{
   lock        : boolean;
   pattern     : Array<any>;
   correct     : Array<number>;
-  userAnswer  : Array<number> = [];
+  userAnswer  : Array<number>;
   isAnswered  : boolean;
 }
 
 @Injectable()
 export class ChapterQuestionBankService extends PouchDBService {
-
   private data: any = false;
-  
+  private _allQuizes:Array<any>=[];
+  private keys:Array<any>=[];
+  private vals:Array<any>=[];
+
   constructor(dbname:string) {
     super();
     this.databaseName = dbname;
@@ -40,8 +42,84 @@ export class ChapterQuestionBankService extends PouchDBService {
     });
   }
 
-  public getAllQuestions(){
-    return this.fetch();
+  public getAllQuestions(filter:any){
+    return new Promise((resolve, reject) => {
+      if (filter == undefined){
+        resolve(this.fetch());
+      } else {
+        let quizes:Array<any> = [];
+        let keys:Array<any> = [];
+        let limits:Array<any> = [];
+        let vals:Array<any> = [];
+        for(let key in filter){
+          keys.push(key);
+          limits.push(filter[key]);
+          vals.push([]);
+        };
+        
+        let data = this.fetch().then((r:any)=>{
+          r.rows.forEach(element => {
+            for (let i=0; i< keys.length; i++){
+              if (element.doc.unit.indexOf(keys[i]) && Number(limits[i]) < vals[i].length) vals[i].push(element.doc);  
+            };
+          });
+          vals.forEach(element => {
+            quizes.push(element);
+          });
+          resolve(quizes);
+        });
+      }
+    });
+  }
+
+  public _getAllQuestions(filter:any){
+    return new Promise((resolve, reject) => {
+      if (filter == undefined){
+        resolve(this.fetch());
+      } else {
+        this._allQuizes = [];
+        this.keys = [];
+        this.vals = [];
+        let i = 0;
+        for(let key in filter){
+          this.keys.push(key);
+          this.vals.push(filter[key]);
+        };
+        this.getUnitQuestions(i)
+        .then(r=>{
+          resolve(this._allQuizes);
+        }).catch(e=>{
+          console.log(e);
+        });
+      }
+    });
+  }
+
+  private getUnitQuestions(id:number){
+    let unit:number = this.keys[id];
+    let limit:number = this.vals[id];
+    return new Promise((resolve, reject) => {
+      this.database.find({
+          selector: {
+            unit: {"$in":[unit]},
+          },
+          limit: limit
+      }).then((result) => {
+        //this._allQuizes.concat(result.docs);
+        result.docs.forEach(element => {
+          this._allQuizes.push(element);
+        });
+        //resolve(result);
+        id++;
+        if (id < this.keys.length) this.getUnitQuestions(id);
+        else resolve(this._allQuizes);
+      }).catch((err) => {
+        id++;
+        if (id < this.keys.length) this.getUnitQuestions(id);
+        else resolve(this._allQuizes);
+        //resolve(err);
+      });
+    });
   }
 
   public getQuestions(unit:number, lesson:number){
@@ -52,6 +130,8 @@ export class ChapterQuestionBankService extends PouchDBService {
         this.findMyQuestions(unit, lesson).then((result2:any) =>{
           ret = ret.concat(<Question[]>result2.docs);
           resolve(ret);
+        }).catch(r=>{
+          resolve(ret);          
         })
       })
     });
@@ -61,13 +141,13 @@ export class ChapterQuestionBankService extends PouchDBService {
     return new Promise((resolve, reject) => {
         this.database.find({
             selector: {
-              unit: {"$in":[Number(unit)]},
-              lesson: {"$eq":[Number(unit+"."+lesson)]},
+              unit: {"$in":[unit]},
+              lesson: {"$eq":[unit+"."+lesson]},
             }
-        }).then(function (result) {
-            resolve(result);
-        }).catch(function (err) {
-            resolve(err);
+        }).then((result) => {
+          resolve(result);
+        }).catch((err) => {
+          reject(err);
         });
     });
   }
@@ -76,15 +156,15 @@ export class ChapterQuestionBankService extends PouchDBService {
     return new Promise((resolve, reject) => {
       this.database.find({
           selector: {
-            unit: {"$in":[Number(unit)]},
-            lesson: {"$in":[Number(unit+"."+lesson)], "$ne":[Number(unit+"."+lesson)]},
+            unit: {"$in":[unit]},
+            lesson: {"$in":[unit+"."+lesson], "$ne":[unit+"."+lesson]},
           }
-      }).then(function (result) {
-          resolve(result);
-      }).catch(function (err) {
-          resolve(err);
+      }).then((result) => {
+        resolve(result);
+      }).catch((err) => {
+        reject(err);
       });
     });
-  }    
+  }
 
 }
