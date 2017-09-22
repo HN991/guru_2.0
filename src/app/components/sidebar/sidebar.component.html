@@ -1,12 +1,12 @@
 <div layout="column" id="side-bar">
     <!--<h3 class="md-title">{{appdata.settings.subname}}</h3>-->
-    <td-expansion-panel #courses label="පාඩම් මාලාව" [expand]="true" 
+    <td-expansion-panel #courses label="පාඩම් මාලාව" [expand]="true"
                         id="chapters" [ngClass]="{'unit':selectedChapter}">
         <md-list>
             <span *ngFor="let chapter of chapters">
             <md-list-item *ngIf="chapter" (click)="chapterClick(chapter.id)">
-                <button md-raised-button flex 
-                [ngClass]="{'bgc-purple-800 tc-grey-50': units && selectedChapter && chapter.id==selectedChapter.id}" 
+                <button md-raised-button flex
+                [ngClass]="{'bgc-purple-800 tc-grey-50': units && selectedChapter && chapter.id==selectedChapter.id}"
                 class="btn-chapter">
                 <img src="assets/icons/{{chapter.icon}}" /> {{chapter.name}}
                 </button>
@@ -16,22 +16,22 @@
     </td-expansion-panel>
     <td-expansion-panel *ngIf="selectedChapter"
             #unitspanel expand="true"
-            label = "{{selectedChapter.name}}" 
-            id="units">    
+            label = "{{selectedChapter.name}}"
+            id="units">
         <md-list *ngIf="units">
             <span *ngFor="let unit of units">
             <md-list-item *ngIf="unit"
                 class="unit-buttons" (click)="unitClick(unit.id)">
-                <button md-raised-button flex 
-                    [ngClass]="{'bgc-purple-800 tc-grey-50': selectedUnit && unit.id == selectedUnit.id}" 
+                <button md-raised-button flex
+                    [ngClass]="{'bgc-purple-800 tc-grey-50': selectedUnit && unit.id == selectedUnit.id}"
                     class="btn-unit">
                     <md-icon class="svg md-45 gray" svgIcon="uniticon"></md-icon>
-                    {{unit.name}}
+                  <p>{{unit.name}}</p>
                     <span class="item-progress">
                         <svg class="progressDummy" preserveAspectRatio="xMidYMid meet" viewBox="0 0 100 100">
                         <path d="M50,10A40,40 0 1,1 49.99301868302746,10.000000609234839" style="stroke-width: 10;"></path>
                         </svg>
-                        <md-progress-spinner 
+                        <md-progress-spinner
                         [color]="black"
                         [mode]="determinate"
                         [value]="50">
@@ -42,5 +42,5 @@
             </span>
         </md-list>
     </td-expansion-panel>
-    
+
 </div>

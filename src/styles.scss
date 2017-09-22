@@ -4,8 +4,8 @@
 @include mat-core();
 
 $primary: mat-palette($mat-light-blue, 700);
-$accent:  mat-palette($mat-amber, 800, A100, A400);
-$warn:    mat-palette($mat-red, 600);
+$accent: mat-palette($mat-amber, 800, A100, A400);
+$warn: mat-palette($mat-red, 600);
 $theme: mat-light-theme($primary, $accent, $warn);
 
 // Include theme styles for core and each component used in your app.
@@ -13,7 +13,6 @@ $theme: mat-light-theme($primary, $accent, $warn);
 // that you are using.
 @include angular-material-theme($theme);
 @include covalent-theme($theme);
-
 
 // Define an alternate dark theme.
 /*$amber-primary: mat-palette($mat-light-blue, 700);
@@ -24,47 +23,49 @@ $amber-theme:   mat-dark-theme($amber-primary, $amber-accent, $amber-warn);
 
 // Active icon color in list nav
 md-nav-list {
-    [md-list-item].active {
-        md-icon[md-list-avatar] {
-            background-color: mat-color($accent);
-            color: mat-color($accent, default-contrast)
-        }
-        md-icon[md-list-icon] {
-            color: mat-color($accent);
-        }
+  [md-list-item].active {
+    md-icon[md-list-avatar] {
+      background-color: mat-color($accent);
+      color: mat-color($accent, default-contrast)
     }
+    md-icon[md-list-icon] {
+      color: mat-color($accent);
+    }
+  }
 }
 
 // Custom theme examples
 .white-orange {
-    $primary2: mat-palette($mat-grey, 50);
-    $accent2:  mat-palette($mat-orange, 800);
-    $warn2:    mat-palette($mat-red, 600);
+  $primary2: mat-palette($mat-grey, 50);
+  $accent2: mat-palette($mat-orange, 800);
+  $warn2: mat-palette($mat-red, 600);
 
-    $white-orange: mat-light-theme($primary2, $accent2, $warn2);
+  $white-orange: mat-light-theme($primary2, $accent2, $warn2);
 
-    @include angular-material-theme($white-orange);
-    @include covalent-theme($white-orange);
+  @include angular-material-theme($white-orange);
+  @include covalent-theme($white-orange);
 }
+
 .dark-grey-blue {
-    $primary3: mat-palette($mat-blue-grey, 800);
-    $accent3:  mat-palette($mat-teal, 500);
-    $warn3:    mat-palette($mat-red, 600);
+  $primary3: mat-palette($mat-blue-grey, 800);
+  $accent3: mat-palette($mat-teal, 500);
+  $warn3: mat-palette($mat-red, 600);
 
-    $dark-grey-blue: mat-dark-theme($primary3, $accent3, $warn3);
+  $dark-grey-blue: mat-dark-theme($primary3, $accent3, $warn3);
 
-    @include angular-material-theme($dark-grey-blue);
-    @include covalent-theme($dark-grey-blue);
+  @include angular-material-theme($dark-grey-blue);
+  @include covalent-theme($dark-grey-blue);
 }
+
 .light-blue-red {
-    $primary4: mat-palette($mat-light-blue, 700);
-    $accent4:  mat-palette($mat-red, 700);
-    $warn4:    mat-palette($mat-deep-orange, 800);
+  $primary4: mat-palette($mat-light-blue, 700);
+  $accent4: mat-palette($mat-red, 700);
+  $warn4: mat-palette($mat-deep-orange, 800);
 
-    $light-blue-red: mat-light-theme($primary4, $accent4, $warn4);
+  $light-blue-red: mat-light-theme($primary4, $accent4, $warn4);
 
-    @include angular-material-theme($light-blue-red);
-    @include covalent-theme($light-blue-red);
+  @include angular-material-theme($light-blue-red);
+  @include covalent-theme($light-blue-red);
 }
 
 /* ------------------------------------------------------------------------------- */
@@ -75,225 +76,264 @@ $background: map-get($theme, background);
 
 // NGX Charts
 [ngx-charts-axis-label] text {
-    fill: mat-color($foreground, secondary-text);
+  fill: mat-color($foreground, secondary-text);
 }
+
 .tick text {
-    fill: mat-color($foreground, disabled);
+  fill: mat-color($foreground, disabled);
 }
+
 .gridline-path {
-    &.gridline-path-horizontal,
-    &.gridline-path-vertical {
-        stroke: rgba(black, 0.06);
-    }
+  &.gridline-path-horizontal,
+  &.gridline-path-vertical {
+    stroke: rgba(black, 0.06);
+  }
 }
+
 .legend-title-text {
-    color: mat-color($foreground, secondary-text);
+  color: mat-color($foreground, secondary-text);
 }
+
 ngx-charts-line-chart,
 ngx-charts-area-chart,
 ngx-charts-area-chart-stacked {
-    .gridline-path {
-        &.gridline-path-vertical {
-            display: none;
-        }
+  .gridline-path {
+    &.gridline-path-vertical {
+      display: none;
     }
-}
-ngx-charts-line-chart {
-    .line-series {
-        .line {
-            stroke-width: 2;
-        }
-    }
+  }
 }
 
+ngx-charts-line-chart {
+  .line-series {
+    .line {
+      stroke-width: 2;
+    }
+  }
+}
 
 /* Application commons */
 @font-face {
-    font-family: 'Malithi Web';
-    src: url('assets/fonts/FM-MalithiUW46.ttf');
+  font-family: 'Malithi Web';
+  src: url('assets/fonts/FM-MalithiUW46.ttf');
 }
 
 * {
-    font-family: 'Malithi Web', RobotoDraft, Roboto, "Helvetica Neue", sans-serif;
-    transition: all .4s;
+  font-family: 'Malithi Web', RobotoDraft, Roboto, "Helvetica Neue", sans-serif;
+  transition: all .4s;
 }
 
 button {
-    border-radius: 4px !important;
+  border-radius: 4px !important;
 }
 
-.hr{
-    width: 100%;
-    height: 1px;
-    border-bottom: 1px solid rgba(128, 128, 128, 0.4);
-    display: block;
+.hr {
+  width: 100%;
+  height: 1px;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.4);
+  display: block;
 }
 
-.vr{
-    width: 1px;
-    height: 100%;
-    background-color: rgba(128, 128, 128, 0.4);
-    border-bottom: 1px solid rgba(128, 128, 128, 0.4);
-    display: block;
+.vr {
+  width: 1px;
+  height: 100%;
+  background-color: rgba(128, 128, 128, 0.4);
+  border-bottom: 1px solid rgba(128, 128, 128, 0.4);
+  display: block;
 }
 
-.item-progress{
-    .progressDummy, md-progress-spinner{
-        position: absolute;
-        right: 10px;
-        height: 30px;
-        width: 30px;
-        top: 10px;
+.item-progress {
+  .progressDummy, md-progress-spinner {
+    position: absolute;
+    right: 10px;
+    height: 30px;
+    width: 30px;
+    top: 10px;
+  }
+  .progressDummy {
+    path {
+      stroke: #cfd8dd;
+      stroke-width: 10px;
+      fill: transparent;
     }
-    .progressDummy{
-        path{
-            stroke: #cfd8dd;
-            stroke-width: 10px;
-            fill: transparent;
-        }
-    }
+  }
 }
 
 vg-player * {
-    font-family: 'videogular';
+  font-family: 'videogular';
 }
 
 html, body {
-    height: 100%;
-    margin:0; 
-    padding:0;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+
+  /deep/ .mat-button, .mat-raised-button, .mat-icon-button {
+    font-size: 16px;
+  }
 }
+
 /*h1{
     margin: 0;
     padding: 0;
 }*/
 
 ::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
+  width: 6px;
+  height: 6px;
 }
+
 ::-webkit-scrollbar-button {
 }
+
 ::-webkit-scrollbar-thumb {
-    -webkit-border-radius: 10px;
-    border-radius: 10px;
-    background: #969696;
+  -webkit-border-radius: 10px;
+  border-radius: 10px;
+  background: #969696;
 }
+
 ::-webkit-scrollbar-thumb:hover {
 }
+
 ::-webkit-scrollbar-thumb:active {
 }
 
 ::-webkit-scrollbar-track {
-    box-shadow: inset 0 0 6px rgba(71, 71, 71, 0.3);
-    -webkit-box-shadow: inset 0 0 6px rgba(71, 71, 71, 0.3);
-    -webkit-border-radius: 10px;
-    border-radius: 10px;
+  box-shadow: inset 0 0 6px rgba(71, 71, 71, 0.3);
+  -webkit-box-shadow: inset 0 0 6px rgba(71, 71, 71, 0.3);
+  -webkit-border-radius: 10px;
+  border-radius: 10px;
 }
+
 ::-webkit-scrollbar-track:hover {
 }
+
 ::-webkit-scrollbar-track:active {
 }
 
 ::-webkit-scrollbar-corner {
-    background: transparent;
+  background: transparent;
 }
 
-.md-icon-lg{
-    height: 85px !important;
-    width: 85px !important;
+.md-icon-lg {
+  height: 85px !important;
+  width: 85px !important;
 }
 
-td-layout-footer{
-    position: absolute;
-    width: 100%;
-    bottom: 0;
+td-layout-footer {
+  position: absolute;
+  width: 100%;
+  bottom: 0;
 }
 
-app-home{
-    height: 100%;
-    display: block;
-    overflow: hidden;
+app-home {
+  height: 100%;
+  display: block;
+  overflow: hidden;
 }
 
-#into-load{
-    height: 100%;
-    width: 100%;
-    background-color: #62b5f7;
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    position: relative;
-    vertical-align: middle;
+#into-load {
+  height: 100%;
+  width: 100%;
+  background-color: #62b5f7;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+  vertical-align: middle;
+  text-align: center;
+
+  #header {
     text-align: center;
-
-    #header{
-        text-align: center;
-        color:#fff;
-        font-size: 4em;
-        height: 100px;
-        margin: auto;
-        position: absolute;
-        left: 0;
-        right: 0;
-        top: 0;
-        bottom: 0;
-    }
+    color: #fff;
+    font-size: 4em;
+    height: 100px;
+    margin: auto;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+  }
 }
 
 md-icon.svg.gray {
-    /deep/ *{
-        color: #c2c2c2 !important;
-        stroke: #c2c2c2 !important;
-        fill: #c2c2c2 !important;
-    }
-}
-md-icon.md-18 { font-size: 18px; height: 18px; width: 18px; }
-md-icon.md-24 { font-size: 24px; height: 24px; width: 24px; }
-md-icon.md-36 { font-size: 36px; height: 36px; width: 36px; }
-md-icon.md-45 { font-size: 45px; height: 45px; width: 45px; }
-md-icon.md-48 { font-size: 48px; height: 48px; width: 48px; }
-
-
-.gu-mirror{
-   // position: absolute;
-    //z-index: 100000;
-    opacity: 1 !important;
-    img{
-        cursor: -webkit-grabbing;
-        box-shadow: 0px 1px 6px #cfd2d4;
-        -ms-transform: scale(1.1) !important; /* IE 9 */
-        -webkit-transform: scale(1.1) !important; /* Safari */
-        transform: scale(1.1) !important; /* Standard syntax */
-    }
+  /deep/ * {
+    color: #c2c2c2 !important;
+    stroke: #c2c2c2 !important;
+    fill: #c2c2c2 !important;
+  }
 }
 
-.header-select-color{
-    .mat-select-underline{
-        display: none;
-    }
+md-icon.md-18 {
+  font-size: 18px;
+  height: 18px;
+  width: 18px;
 }
 
-.color-box{
-    //border: 2px solid #fff;
-    border-radius: 20px;
+md-icon.md-24 {
+  font-size: 24px;
+  height: 24px;
+  width: 24px;
+}
+
+md-icon.md-36 {
+  font-size: 36px;
+  height: 36px;
+  width: 36px;
+}
+
+md-icon.md-45 {
+  font-size: 45px;
+  height: 45px;
+  width: 45px;
+}
+
+md-icon.md-48 {
+  font-size: 48px;
+  height: 48px;
+  width: 48px;
+}
+
+.gu-mirror {
+  // position: absolute;
+  //z-index: 100000;
+  opacity: 1 !important;
+  img {
+    cursor: -webkit-grabbing;
+    box-shadow: 0px 1px 6px #cfd2d4;
+    -ms-transform: scale(1.1) !important; /* IE 9 */
+    -webkit-transform: scale(1.1) !important; /* Safari */
+    transform: scale(1.1) !important; /* Standard syntax */
+  }
+}
+
+.header-select-color {
+  .mat-select-underline {
+    display: none;
+  }
+}
+
+.color-box {
+  //border: 2px solid #fff;
+  border-radius: 20px;
+  height: 20px;
+  width: 20px;
+  display: inline-flex;
+  margin: 5px;
+  margin-top: 7px;
+  -webkit-box-shadow: 0px 0px 2px 0px rgba(0, 0, 0, 0.75);
+  -moz-box-shadow: 0px 0px 2px 0px rgba(0, 0, 0, 0.75);
+  box-shadow: 0px 0px 2px 0px rgba(0, 0, 0, 0.75);
+  //float: right;
+  transition: 0.2s ease all;
+
+  &.active {
+    -webkit-box-shadow: 0px 0px 6px 1px rgba(0, 0, 0, 0.75);
+    -moz-box-shadow: 0px 0px 6px 1px rgba(0, 0, 0, 0.75);
+    box-shadow: 0px 0px 6px 1px rgba(0, 0, 0, 0.75);
     height: 20px;
     width: 20px;
-    display: inline-flex;
-    margin: 5px;
-    margin-top: 7px;
-    -webkit-box-shadow: 0px 0px 2px 0px rgba(0,0,0,0.75);
-    -moz-box-shadow: 0px 0px 2px 0px rgba(0,0,0,0.75);
-    box-shadow: 0px 0px 2px 0px rgba(0,0,0,0.75);
-    //float: right;
-    transition: 0.2s ease all;
-
-    &.active{
-        -webkit-box-shadow: 0px 0px 6px 1px rgba(0,0,0,0.75);
-        -moz-box-shadow: 0px 0px 6px 1px rgba(0,0,0,0.75);
-        box-shadow: 0px 0px 6px 1px rgba(0,0,0,0.75);
-        height: 20px;
-        width: 20px;
-        margin-top: 5px;
-    }
+    margin-top: 5px;
+  }
 }
