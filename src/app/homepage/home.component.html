@@ -1,28 +1,29 @@
 <div class="center">
     <span id="info" *ngIf="!view">
-        <img src="assets/images/instruction.gif" />
-        <!--<img *ngIf="SVGRect == 'undefined'" src="assets/instruction.gif" />
-        <div *ngIf="SVGRect != 'undefined'" style="width: 250px; height: 250px; margin: 0 auto;" id="img-instruction"></div>-->
+        <img src="assets/images/instruction.gif"/>
+      <!--<img *ngIf="SVGRect == 'undefined'" src="assets/instruction.gif" />
+      <div *ngIf="SVGRect != 'undefined'" style="width: 250px; height: 250px; margin: 0 auto;" id="img-instruction"></div>-->
         <div>
             <h3>ඔබට පරිශීලනය කිරීමට අවශ්‍ය පාඩම, දී ඇති </h3>
             <h3>පාඩම් මාලාව අතුරින් තෝරන්න.</h3>
         </div>
     </span>
-    
-    <div id="allCourses" *ngIf="view">
-        <span *ngFor="let chapter of chapters" >
-            <button md-raised-button *ngIf="chapter"
-                (click)="chapterClick(chapter.id)"
-                class="btn-chapter">
-                <img src="assets/icons/{{chapter.icon}}" />
-                <br>
-                {{chapter.name}}
-            </button>
+
+  <div id="allCourses" *ngIf="view">
+        <span *ngFor="let chapter of chapters">
+            <div md-raised-button *ngIf="chapter"
+                 (click)="chapterClick(chapter.id)"
+                 class="btn-chapter">
+              <div layout="row" style="margin-top: 0px">
+               <div flex="20" style="margin-top: 5px"><img src="assets/icons/{{chapter.icon}}"/></div>
+               <p>{{chapter.name}}</p>
+                </div>
+            </div>
         </span>
     <!-- <img src="assets/gp.png" /> -->
-    </div>
+  </div>
 
-    <video #video loop autoplay style="display:none">
-        <source src="assets/images/background_animation.mp4" type="video/mp4">
-    </video>
+  <video #video loop autoplay style="display:none">
+    <source src="assets/images/background_animation.mp4" type="video/mp4">
+  </video>
 </div>
