@@ -31,7 +31,6 @@
         text-align: left;
         overflow: hidden;
         text-overflow: ellipsis;
-        padding: 0px;
         img {
           padding: 0 5px;
         }
@@ -68,13 +67,6 @@
       text-overflow: ellipsis;
       max-width: 200px;
       display: inline;
-    }
-  }
-  .btn-unit{
-    &:hover {
-      background-color: #5d128a !important;
-      font-weight: 600;
-      color: #ffffff !important;
     }
   }
 }

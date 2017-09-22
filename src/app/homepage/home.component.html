@@ -13,13 +13,11 @@
         <span *ngFor="let chapter of chapters">
             <div md-raised-button *ngIf="chapter"
                  (click)="chapterClick(chapter.id)"
-                 class="btn-chapter" tapSound="button">
-              <!--<div layout="row" style="margin-top: 0px">-->
-                <!--<div style="width: 20%; margin-top: 0px"> <img src="assets/icons/{{chapter.icon}}"/></div>-->
-              <!--<div style="width: 80%; margin-top: 0px"><p>{{chapter.name}}</p></div>-->
-                <!--</div>-->
-              <img src="assets/icons/{{chapter.icon}}"/>
-    <p>{{chapter.name}}</p>
+                 class="btn-chapter">
+              <div layout="row" style="margin-top: 0px">
+               <div flex="20" style="margin-top: 5px"><img src="assets/icons/{{chapter.icon}}"/></div>
+               <p>{{chapter.name}}</p>
+                </div>
             </div>
         </span>
     <!-- <img src="assets/gp.png" /> -->
