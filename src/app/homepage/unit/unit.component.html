@@ -2,7 +2,7 @@
   <h3 class="md-headline tc-grey-50">{{data.name}}</h3>
   <div layout="column">
     <div flex *ngFor="let lesson of data.lessons; let i = index">
-        <td-expansion-panel *ngIf="lesson" id="exp{{i}}" [expand]="i == selectedLessonId" 
+        <td-expansion-panel *ngIf="lesson" id="exp{{i}}" [expand]="i == selectedLessonId"
         (expanded)="expandedEvent(i)">
           <ng-template td-expansion-panel-label>
             <md-icon class="svg md-45 gray" svgIcon="uniticon"></md-icon>
@@ -13,7 +13,7 @@
               <svg class="progressDummy" preserveAspectRatio="xMidYMid meet" viewBox="0 0 100 100">
                 <path d="M50,10A40,40 0 1,1 49.99301868302746,10.000000609234839" style="stroke-width: 10;"></path>
               </svg>
-              <md-progress-spinner 
+              <md-progress-spinner
                 [color]="black"
                 [mode]="determinate"
                 [value]="lesson.marks">
@@ -38,7 +38,7 @@
                 <img src="assets/icons/lesson-section.gif" />
                 <!--<img *ngIf="SVGRect == 'undefined'" src="assets/icons/lesson-section.gif" />
                 <div *ngIf="SVGRect != 'undefined'" class="svg img-section"></div>-->
-                <span>අදාළ පාඩම් කොටස</span>
+                <span>පාඩම් කොටස</span>
               </button>
               </div>
               <div class="button-wrap" flex>
@@ -73,4 +73,4 @@
     </div>
   </div>
 </div>
-    
+
