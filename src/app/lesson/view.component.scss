@@ -131,7 +131,10 @@ md-spinner {
         background-color: #eee;
         border-bottom: 1px solid #37a0f3;
       }
-
+      &:hover{
+        background-color: #eee;
+        border-bottom: 1px solid #37a0f3;
+      }
       .number {
         height: 42px;
         width: 42px;
@@ -148,7 +151,7 @@ md-spinner {
           color: #fff;
         }
       }
-  
+
       img {
         width: 100%;
         height: auto;

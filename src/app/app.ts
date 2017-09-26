@@ -59,7 +59,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
 
   constructor(private _componentFactoryResolver: ComponentFactoryResolver,
         private zone: NgZone, private http: Http,
-        iconRegistry: MdIconRegistry, 
+        iconRegistry: MdIconRegistry,
         sanitizer: DomSanitizer,
         private appDefaultsService: AppDefaultsService,
         private database: UserdbService,
@@ -73,9 +73,9 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
 
           UserService.login(false);
           UserService.loginEvent.subscribe(val =>{
-            this.userLoggerd = val;    
+            this.userLoggerd = val;
           })
-          
+
           document.addEventListener('DOMContentLoaded', () => {
           }, false);
   }
