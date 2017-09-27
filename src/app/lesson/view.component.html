@@ -1,5 +1,5 @@
 <button md-mini-fab id="fsiocn" [ngClass]="{'full':isFullscreen, 'normal':!isFullscreen}"
-    (click)="toggleFullscreen()"><md-icon>{{fsIcon}}</md-icon></button>
+    (click)="toggleFullscreen()" [mdTooltip]="{'full':isFullscreen, 'normal':!isFullscreen}"><md-icon>{{fsIcon}}</md-icon></button>
 
 <div id="view" layout="row">
     <!--<div flex="10"
@@ -17,18 +17,18 @@
         </div>
     </div>
   <!-- =============== lessons sidebar ================ -->
-    <div flex="20" layout-padding class="content-list" 
+    <div flex="20" layout-padding class="content-list"
         [ngClass]="{'hide':isFullscreen, 'show':!isFullscreen}">
         <!--   *ngClass="{'hide':isFullscreen}"  -->
-        
+
         <div id="thumbs-wrapper">
             <div *ngFor="let page of this.lesson.content; let i = index"
-                class="thumbnail" 
+                class="thumbnail"
                 [ngClass]="{'selected' : i == currentSlide, 'hidden':this.type=='activities'&&page.type=='video'}"
                 (click)="gotoSlide(i)" layout="row"
                 >
                 <!--<span class="number" [ngClass]="{'active':currentSlide==i}">{{page.id}}</span>-->
-                <div id="img" flex="40" 
+                <div id="img" flex="40"
                 [style.background-image]="'url('+'assets/data/'+c_chapter+'/'+c_unit+'/'+c_lesson+'/'+page.id+'.png)'"
                 ></div>
                 <span id="name" flex="60">

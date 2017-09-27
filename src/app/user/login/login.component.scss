@@ -1,25 +1,80 @@
-#login-form{
+#login-form {
+  text-align: center;
+  //padding-top: 8%;
+  padding-top: 20px;
+
+  #form {
+    background-color: rgba(255, 255, 255, 0.5);
+    width: 490px;
+    padding: 15px;
+    margin: 0 auto;
+    border-radius: 10px;
     text-align: center;
-    //padding-top: 8%;
-    padding-top: 20px;
+    margin-top: 30px;
+    color: #555;
 
-    #form{
-        width: 600px;
-        height: 400px;
-        margin: 0 auto;
-        background-repeat: no-repeat;
-        background-position: top;
-        background-size: contain;
-        margin-top: 10px;
-        padding-top: 40px;
+    .login-tittle{
+      margin: 0 0 15px;
     }
 
-    .form-container{
-        margin: 0 auto;
-        width: 350px;
+    .input-filed {
+      display: block;
+      width: 80%;
+      padding: 0px 0px;
+      margin: 0px auto;
+      font-size: 1rem;
+      text-align: center;
+      line-height: 1.25;
+      color: #495057;
+      background-image: none;
+      background-clip: padding-box;
+      border: 0px solid rgba(0, 0, 0, .15);
+      border-radius: .25rem;
+
+      /deep/ .mat-input-flex {
+        background-color: #fff;
+        padding: 5px 0px 0px;
+        border-radius: 5px;
+        .mat-input-element{
+          text-align: center;
+
+          ::-webkit-input-placeholder { /* Chrome/Opera/Safari */
+            font-size: 11px;
+          }
+          ::-moz-placeholder { /* Firefox 19+ */
+            font-size: 11px;
+          }
+          :-ms-input-placeholder { /* IE 10+ */
+            font-size: 11px;
+          }
+          :-moz-placeholder { /* Firefox 18- */
+            font-size: 11px;
+          }
+        }
+      }
     }
 
-    .full-width{
-        width: 100%;
+    .btn {
+      width: 80%;
+      font-size: 12px;
+      color: #fff;
+      height: 50px;
     }
+
+    .login-intro{
+      font-size: 12px;
+      margin: 0px auto 15px;
+      width: 80%;
+      font-weight: 400;
+    }
+  }
+
+  .form-container {
+    margin: 0 auto;
+    width: 350px;
+  }
+
+  .full-width {
+    width: 100%;
+  }
 }
