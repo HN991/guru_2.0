@@ -1,14 +1,11 @@
 .home-info{
-    padding: 0 30px;
+    padding: 0 15px;
 
     #section1{
         max-height: 300px;
     }
-    #section2{
 
-    }
-
-    md-card-header {
+  md-card-header {
         margin-bottom: 0;
     }
     md-card-title {
@@ -24,17 +21,22 @@
         background-position: center;
     }
     .extra-buttons {
-        text-align: center;
+        text-align: right;
         line-height: 20px;
         button{
-            width: 180px;
-            height: 140px;
+            width: 155px;
+            //height: 140px;
             line-height: 20px;
             margin-bottom: 20px;
-            margin-left: 20px;
-            margin-right: 20px;
+            //margin-left: 20px;
+            //margin-right: 20px;
             white-space: normal;
+          &:hover{
+            background-color: #5d128a;
+            color: #ffffff;
+          }
         }
+
     }
     .unit-buttons{
         button{
@@ -56,7 +58,7 @@
 
     #objective, #summary{
         min-height: 100px;
-        max-height: 150px;
+        max-height: 175px;
         overflow-y: auto;
         color: #fff;
     }
@@ -65,7 +67,7 @@
     float: left;
     text-align: left;
     width: 100%;
-    margin: 2%;
+    margin: 4%;
     color: #333;
     min-height: 50px;
     box-shadow: 0 3px 1px -2px rgba(0, 0, 0, .2), 0 2px 2px 0 rgba(0, 0, 0, .14), 0 1px 5px 0 rgba(0, 0, 0, .12);

@@ -14,7 +14,7 @@
   <div id="section2" flex>
     <h3 class="md-headline tc-grey-50">පාඩමේ අනු කොටස්</h3>
     <div layout="row">
-      <div flex="70">
+      <div flex="80">
         <md-grid-list cols="2" rowHeight="65px" class="unit-buttons">
               <span *ngFor="let unit of data.units">
               <md-grid-tile *ngIf="unit">
@@ -40,7 +40,7 @@
                  <div md-raised-button (click)="showUnit(unit.id)" class="btn-chapter">
               <md-icon class="svg md-45 gray" svgIcon="uniticon"></md-icon>
                     <div layout="row" style="margin-top: 0px">
-               <div flex="20">
+               <div flex="15">
                  <span class="item-progress">
               <svg class="progressDummy" preserveAspectRatio="xMidYMid meet" viewBox="0 0 100 100">
                       <path d="M50,10A40,40 0 1,1 49.99301868302746,10.000000609234839"
@@ -53,7 +53,7 @@
                     </md-progress-spinner>
                  </span>
                  </div>
-                      <div flex="60" style="margin-top: -35px;">
+                      <div flex="70" style="margin-top: -35px;">
                         <p>{{unit.name}}</p>
                       </div>
                         </div>
@@ -83,7 +83,7 @@
         <!--</div>-->
 
       </div>
-      <div flex="30" class="extra-buttons" layout-margin>
+      <div flex="20" class="extra-buttons" layout-margin>
         <button md-raised-button class="bgc-gray-300" (click)="lessonExam(data.id)">
           <img src="assets/icons/main_exam.svg"/><br>පාඩම් පරීකෂනය
         </button>
