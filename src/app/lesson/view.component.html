@@ -1,3 +1,5 @@
+<button md-mini-fab id="fsiocn" [ngClass]="{'full':isFullscreen, 'normal':!isFullscreen}"
+    (click)="toggleFullscreen()" [mdTooltip]="{'full':isFullscreen, 'normal':!isFullscreen}"><md-icon>{{fsIcon}}</md-icon></button>
 
 <div id="view" layout="row">
     <!--<div flex="10"

@@ -21,13 +21,13 @@
     </div>-->
 
       <span flex="25" class="left-btnset">
-        <button md-icon-button *ngIf="current_page=='home'" (click)="switchView()">
+        <button md-icon-button *ngIf="current_page=='home'" (click)="switchView()" [mdTooltip]="view?'view_list':'view_module'">
           <md-icon class="tc-blue-500">{{view?'view_list':'view_module'}}</md-icon>
         </button>
 
-        <button md-icon-button *ngIf="current_page!='home'" (click)="home()"><md-icon class="tc-blue-500">home</md-icon></button>
-        <button md-icon-button *ngIf="current_page!='home'" (click)="showMenu()"><md-icon class="tc-blue-500">menu</md-icon></button>
-        <button md-icon-button *ngIf="current_page!='home'" (click)="back()"><md-icon class="tc-blue-500">chevron_left</md-icon></button>
+        <button md-icon-button *ngIf="current_page!='home'" (click)="home()" mdTooltip="Home"><md-icon class="tc-blue-500">home</md-icon></button>
+        <button md-icon-button *ngIf="current_page!='home'" (click)="showMenu()" mdTooltip="Menu"><md-icon class="tc-blue-500">menu</md-icon></button>
+        <button md-icon-button *ngIf="current_page!='home'" (click)="back()" mdTooltip="Back"><md-icon class="tc-blue-500">chevron_left</md-icon></button>
       </span>
 
       <span flex>
@@ -35,7 +35,7 @@
           <p *ngIf="pageTitle != ''" class="page_title">{{pageTitle}}</p>
           <p class="page_title">
             <a *ngFor="let crumb of breadCrumb; let i = index"
-                routerLink="{{crumb.url}}" routerLinkActive="active" class="pagetitle-link">{{crumb.name}}<span *ngIf="i<breadCrumb.length-1" > <i class="material-icons" style="vertical-align: middle">keyboard_arrow_right</i> </span></a>
+                routerLink="{{crumb.url}}" routerLinkActive="active" class="pagetitle-link">{{crumb.name}}<span *ngIf="i<breadCrumb.length-1" > <i class="material-icons" style="vertical-align: middle; font-size: 18px">keyboard_arrow_right</i> </span></a>
           </p>
         </span>
       </span>
