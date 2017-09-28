@@ -38,10 +38,9 @@ export class QuizHeaderComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   tick(){
-    this.timerCurrent++;
     const t = this.timer.timerLength - this.timerCurrent;
     const h = Math.floor(t / 3600);
-    const m = Math.floor(t / 60);
+    const m = Math.floor((t - (h * 3600)) / 60);
     const s = t - ((h * 3600) + (m * 60));
 
     this.time = (h > 0 ? this.pad(h) + ':' : '') + this.pad(m) + ':' + this.pad(s);
@@ -50,6 +49,7 @@ export class QuizHeaderComponent implements OnInit, AfterViewInit, OnDestroy {
       this.callBack.emit('timeout');
       clearInterval(this._timer);
     }
+    this.timerCurrent++;
   }
 
 

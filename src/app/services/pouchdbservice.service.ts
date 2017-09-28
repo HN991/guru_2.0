@@ -33,16 +33,16 @@ export class PouchDBService {
             //this.isInstantiated = true;
         //}
         
-        this.sync(this.serverURL + this.databaseName);
+        if (PouchDBService.offline) this.sync(this.serverURL + this.databaseName);
 
-        this.getChangeListener().subscribe(data => {
+        /* this.getChangeListener().subscribe(data => {
             if (PouchDBService.offline) return;
-            for (let i = 0; i < data.change.docs.length; i++) {
+            for (let i = 0; i < data.change.docs.length; i++) { */
                 /* this._zone.run(() => {
                     //this.people.push(data.change.docs[i]);
                 }); */
-            }
-        });
+            /* }
+        }); */
         
     }
 

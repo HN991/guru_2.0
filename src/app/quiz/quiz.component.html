@@ -5,73 +5,66 @@
         <div flex="80" class="slide-view" [ngClass]="{'started':!showResult}">
             <div [ngClass]="{'hidden':dataFound == false}">
                 <md-spinner [ngClass]="{'hidden':loaded}"></md-spinner>
+
+                <!-- Questions View -->
                 <div style="height: 100%;" [ngClass]="{'hidden':!loaded || showResult}">
-                    <quiz-header #header [numbers]="question_bank_length_array" (callBack)="headerCallBack($event)"></quiz-header>
+                    <quiz-header #header (callBack)="headerCallBack($event)"></quiz-header>
                     <quiz-view #view [question]="question" (callBack)="viewCallBack($event)"></quiz-view>
                     <br/>
                     <div layout="column" id="actions">
                         <div layout="row" flex="80">
-                            <span flex="20">
-                                <button md-raised-button primary class="btn  tc-grey-50"
-                                [ngClass]="{'bgc-blue-600':canGoPrevious, 'bgc-grey-300':!canGoPrevious}"
-                                (click)="doPrevQuestion()">
-                                    <md-icon class="tc-grey-50" >arrow_back</md-icon>
-                                </button>
-                            </span>
                             <span flex style="padding: 0 20px;">
-                                <button md-raised-button primary id="submit" class="btn bgc-grey-300" (click)="submitAnswer()">තහවුරු කරන්න</button>
-                            </span>
-                            <span flex="20">
-                                <button md-raised-button primary class="btn tc-grey-50"
-                                [ngClass]="{'bgc-blue-600':canGoNext, 'bgc-grey-300':!canGoNext}"
-                                (click)="doNextQuestion()">
-                                    <md-icon class="tc-grey-50" >arrow_forward</md-icon>
-                                </button>
+                                <button md-raised-button primary id="submit" 
+                                class="btn bgc-grey-300" 
+                                [ngClass]="{'bgc-blue-600 selected':question.isAnswered, 'bgc-grey-300':!question.isAnswered}"
+                                (click)="submitAnswer()">තහවුරු කරන්න</button>
                             </span>
                         </div>
                         <br/>
-                        <br/>
-                        <br/>
-                        <div layout="row" flex="80">
-                        <span flex></span>
-                        <span flex="10" class="minbtn-wrapper" *ngFor="let i of quizcountArray;">
-                            <button md-fab class="minbtn" 
-                                [ngClass]="{'current':_t_current==i, 'answerd':question_bank[i-1].isAnswered}" 
-                                (click)="getQuestion(i)">{{i}}</button>
-                        </span>
-                        <span flex></span>
-                    </div>
                     </div>
                 </div>
-                <quiz-result #results
+
+                
+
+                <!-- Results View -->
+                <!-- <quiz-result #results
                 [chapterid]="data.chapterid"
-                [ngClass]="{'hidden':!showResult}" 
-                (callBack)="resultCallBack($event)"></quiz-result>
+                [unitid]="data.unitid"
+                [lesson]="data.lesson"
+                [ngClass]="{'hidden':!showResult}"
+                (callBack)="resultCallBack($event)"></quiz-result> -->
+
+                <div id="results" [ngClass]="{'hidden':!showResult}">
+                    <div id="results_text">
+                        <div id="header">{{resultsData.feedback}}</div>
+                        <div id="feedback">
+                        සුහුරු පෙළ පොත මගින් ඔබට නිර්දේශනය කොට ඇති කොටස වෙත යොමු වී ඔබගේ දැනුම වර්ධනය කර ගැනීමට උනන්දු වන්න 
+                        </div>
+                        <p id="marks">ඔබේ ලකුණු : {{resultsData.percentage}}</p>
+                    </div>
+                   <!-- <div id="buttons">
+                      <button md-raised-button (click)="doOK()" [ngClass]="{'bgc-blue-500 active':data.isPassed, 'bcg-grey-300':!data.isPassed}">හරි</button>
+                      <button md-raised-button (click)="doRetry()" [ngClass]="{'bgc-blue-500 active':!data.isPassed, 'bcg-grey-300':data.isPassed}">නැවත උත්සහා කරන්න </button>
+                    </div>-->
+                    <div id="result_endslide">
+                        <app-lesson-end #slideEnd
+                            [chapter]="data.chapterid"
+                            [unit]="data.unitid"
+                            [lesson]="data.lesson">
+                        </app-lesson-end>
+                    </div>
+                </div>
+
             </div>
+
             <div [ngClass]="{'hidden':dataFound == true}" style="height: 100%; position: relative;">
                 <div style="position: absolute; text-align: center; margin: 0 auto; left: 0; right: 0; bottom: 0; top: 50%;">
                     {{status}}
                 </div>
             </div>
 
-            <!--<div id="footer" flex="10" layout="row" *ngIf="!showResult">
-                <span flex="10"></span>
-                <quiz-footer flex #footer
-                        [currentQuiz]="current_id" [quizCount]="question_bank.length"
-                        (callBack)="footerCallBack($event)"></quiz-footer>
-                <span flex="10"></span>
-            </div>-->
-
         </div>
         <span flex="10"></span>
 
-    <!--<div flex="10" [ngClass]="{'tc-blue-A200':canGoPrevious, 'tc-blue-grey-400':!canGoPrevious}"
-    class="slide-navigation prev" (click)="doPrevQuestion()">
-        <md-icon *ngIf="!showResult">arrow_back</md-icon>
-    </div>
-    <div flex="10" [ngClass]="{'tc-blue-A200':canGoNext, 'tc-blue-grey-400':!canGoNext}"
-    class="slide-navigation next" (click)="doNextQuestion()">
-        <md-icon *ngIf="!showResult">arrow_forward</md-icon>
-    </div>-->
     </div>
 </div>
