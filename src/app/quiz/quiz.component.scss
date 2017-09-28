@@ -87,3 +87,57 @@ md-spinner{
 #footer{
     background-color: #82b1ff;
 }
+
+#submit.selected{
+    color: white;
+}
+
+#results{
+    width: 100%;
+    text-align: center;
+    margin: 0 auto;
+    margin-top: 4%;
+    background-color: transparent !important;
+    //padding: 5% 0 0 0;
+
+    #results_text{
+        background-color: rgba(255, 255, 255, 0.62);
+        padding: 5% 5% 1%;
+        //width: 100%
+    }
+
+    #result_endslide{
+        background-color: transparent !important;
+    }
+
+    & > *{
+        //width: 80%;
+        margin: 0 auto;
+    }
+
+    #header{
+        font-size: 1.4em;
+        margin-bottom: 10px;
+    }
+    #feedback{
+        font-size: 1.2em;
+    }
+    #marks{
+        padding: 2%;
+    }
+    
+    button{
+        width: 28%;
+        &.active{
+            color: #fff;
+        }
+    }
+}
+
+app-lesson-end{
+    width: 100%;
+
+    /deep/ #end-comp{
+        background: transparent !important;
+    }
+}
