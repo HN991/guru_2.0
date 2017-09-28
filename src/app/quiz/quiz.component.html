@@ -16,7 +16,7 @@
                             <span flex style="padding: 0 20px;">
                                 <button md-raised-button primary id="submit" 
                                 class="btn bgc-grey-300" 
-                                [ngClass]="{'bgc-blue-600 selected':question.isAnswered, 'bgc-grey-300':!question.isAnswered}"
+                                [ngClass]="{'bgc-blue-600 selected':question && question.isAnswered != undefined && question.isAnswered == true, 'bgc-grey-300':question && question.isAnswered != undefined && !question.isAnswered}"
                                 (click)="submitAnswer()">තහවුරු කරන්න</button>
                             </span>
                         </div>
