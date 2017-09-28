@@ -90,8 +90,11 @@ import { StudenttextbookDBService }  from './services/studenttextbook.dbservice.
       BookmarksComponent,
       AddDialogComponent,
       DatatestComponent,
+<<<<<<< HEAD
       TagsComponent,
       TagsAddComponent,
+=======
+>>>>>>> updates
       NotebookComponent,
       StudenttextbookComponent,
     ],
