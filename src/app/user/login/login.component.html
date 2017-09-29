@@ -52,3 +52,40 @@
   </div>
 </div>
 
+
+  <div id="form" [style.background-image]="'url(assets/images/login-back.png)'">
+
+    <table class="form-container" cellspacing="0">
+      <tr>
+        <td style="color:red">
+          {{errormsg}}
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <md-input-container class="full-width">
+            <input mdInput placeholder="පරිශීලක නම*" type="Email" value="" id="uname">
+          </md-input-container>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <md-input-container class="full-width">
+            <input mdInput placeholder="මුර පදය*" type="Password" value="" id="password">
+          </md-input-container>
+        </td>
+      </tr>
+    </table>
+
+    <br />
+
+      <button class="bgc-blue-500 tc-blue-50" style="width:30%; margin-top: 5px;"
+        md-raised-button (click)="login()">ඇතුල් වන්න</button>
+
+      <br />
+
+      <button class="bgc-grey-400" style="margin-top: 50px; width:30%;" 
+        md-raised-button (click)="register()">ලියාපදිංචි වන්න</button>
+
+    </div>
+</div>

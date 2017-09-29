@@ -45,6 +45,9 @@ import { NotebookComponent } from './notebook/notebook/notebook.component';
 import { DirectivesModule } from './directives/directives.module';
 import { StudenttextbookComponent } from './notebook/studenttextbook/studenttextbook.component';
 import { StudenttextbookDBService }  from './services/studenttextbook.dbservice.service';
+import { PouchDBService } from './services/pouchdbservice.service';
+
+
 
 @NgModule(
   {
@@ -81,7 +84,8 @@ import { StudenttextbookDBService }  from './services/studenttextbook.dbservice.
       ShortnoteDBService,
       InteractiveDBService,
       AppDefaultsService,
-      StudenttextbookDBService
+      StudenttextbookDBService,
+      PouchDBService
     ],
     declarations: [
       AppComponent,

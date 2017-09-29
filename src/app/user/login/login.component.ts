@@ -10,6 +10,7 @@ import { UserService } from '../../services/user.service';
 export class LoginComponent implements OnInit {
   email = '';
   password = '';
+  errormsg = '';
 
   constructor(
     private router: Router,
@@ -24,7 +25,25 @@ export class LoginComponent implements OnInit {
   }
 
   login(){
-    UserService.login(true);
+    this.errormsg = '';
+    let uname = (<HTMLInputElement>document.getElementById("uname")).value;
+    let password = (<HTMLInputElement>document.getElementById("password")).value;
+    if(uname == ""){
+      this.errormsg = "Username required";
+    }
+    else if(password == ""){
+      this.errormsg = "Password required";
+    }
+    else{
+      console.log("User name is : " + uname + " and password : " + password);
+      let credentials:Array<any> = [uname,password];
+      UserService.login(credentials).then(data=>{
+        if(!data){
+          this.errormsg = "Invaid username or password";
+        }
+      });
+    // UserService.login(true);
+    }
   }
 
   register(){
