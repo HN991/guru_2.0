@@ -217,6 +217,8 @@ backImagesrc;
           if(this.review){
             this.cssClasses[i] = "wrong-answer";
             this.cssClasses2[i] = "wrong-answer-card";
+          }else{
+             this.end_goback()
           }
       }
       else if(elem.checked && elem.value == this.data.correct){
@@ -225,6 +227,8 @@ backImagesrc;
           if(this.review){
             this.cssClasses[i] = "true-answer";
             this.cssClasses2[this.data.correct-1] = "true-answer-card";
+          }else{
+            this.end();
           }
           this.userFeedback  =true;
       }

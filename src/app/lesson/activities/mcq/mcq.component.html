@@ -48,7 +48,7 @@
         ක්‍රියකාරකම අසම්පූර්ණයි. නැවත උත්සාහ කරන්න
   </md-chip>
   
-  <div *ngIf="this.review" class="button-group" 
+  <div  class="button-group" 
   [style.width]="contentDivWidth+'px'" 
   [style.height]="(buttonGroup.height*buttonScale)+'px'" 
   [style.background-image]="'url(assets/question/buttonGroup/theme1/buttonConnector.png)'">
@@ -58,35 +58,35 @@
         <img  class="button-mainImg" 
          [style.width]="(mainImage.width*buttonScale)+'px'"
          src="assets/question/buttonGroup/theme1/buttonImg.png">
-      <img  (click)="back()" class="button-groups-button"
+      <img  (click)="back()" *ngIf="this.review" class="button-groups-button"
           [style.width]="(buttonGroup.back.width*buttonScale)+'px'"
           [style.height]="(buttonGroup.back.height*buttonScale)+'px'" 
           [style.top]="buttonGroup.back.top*buttonScale+'px'"
           [style.left]="buttonGroup.back.left*buttonScale+'px'"
           [src]="backImagesrc" />
     
-      <img  (click)="next()" class="button-groups-button" [ngClass]="{'btn-disabled':data.next}"
+      <img  (click)="next()" *ngIf="this.review" class="button-groups-button" [ngClass]="{'btn-disabled':data.next}"
             [style.width]="(buttonGroup.next.width*buttonScale)+'px'"
             [style.height]="(buttonGroup.next.height*buttonScale)+'px'" 
             [style.top]="buttonGroup.next.top*buttonScale+'px'"
             [style.left]="buttonGroup.next.left*buttonScale+'px'"
             src="assets/question/buttonGroup/theme1/next.png" />
 
-      <img   (click)="finished_btn()" *ngIf="data.next" class="button-groups-button"
+      <img   (click)="finished_btn()" *ngIf="data.next && this.review" class="button-groups-button"
             [style.width]="(buttonGroup.next.width*buttonScale)+'px'"
             [style.height]="(buttonGroup.next.height*buttonScale)+'px'" 
             [style.top]="buttonGroup.next.top*buttonScale+'px'"
             [style.left]="buttonGroup.next.left*buttonScale+'px'"
             src="assets/question/buttonGroup/theme1/next.png" />
 
-      <img   (click)="checkAnswer()" class="button-groups-button"
+      <img   (click)="checkAnswer()"  class="button-groups-button"
             [style.width]="(buttonGroup.confirm.width*buttonScale)+'px'"
             [style.height]="(buttonGroup.confirm.height*buttonScale)+'px'" 
             [style.top]="buttonGroup.confirm.top*buttonScale+'px'"
             [style.left]="buttonGroup.confirm.left*buttonScale+'px'"
             src="assets/question/buttonGroup/theme1/confirm.png" />
 
-      <img  (click)="correctAnswer()" class="button-groups-button"
+      <img  (click)="correctAnswer()" *ngIf="this.review" class="button-groups-button"
             [style.width]="(buttonGroup.correctAnswer.width*buttonScale)+'px'"
             [style.height]="(buttonGroup.correctAnswer.height*buttonScale)+'px'" 
             [style.top]="buttonGroup.correctAnswer.top*buttonScale+'px'"

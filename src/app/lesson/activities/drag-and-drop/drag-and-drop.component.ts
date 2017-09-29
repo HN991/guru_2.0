@@ -24,6 +24,7 @@ export class DragAndDropComponent implements ContentComponentInterface, OnInit {
   private emptyfeedback:number=0;
   private perantdarg:any;
   private dragAndDropQtype:string ="one-to-one"
+  private emptyFeedback:boolean=false;
   customcss :CSS;
   review: boolean = false;
   padding:any={
@@ -97,6 +98,9 @@ confirm:boolean=false;
     if(!this.data.background){
       this.data.background ="background1";
     }
+    if(this.data.emptyfeedback){
+      this.emptyFeedback =this.data.emptyfeedback;
+    }
     this.subscriptions.push(this.pageService.fullscreen.subscribe((val: boolean) => {
       setTimeout(()=> {
           this.slideScale();
@@ -148,14 +152,37 @@ confirm:boolean=false;
         e.style.left=leftallign+"px";
         e.style.top=topallign+"px";
       }else if(this.dragAndDropQtype=="one-to-many"){
+        let clone =null;
+        if(el.children.length==1){
 
-      }else if(this.dragAndDropQtype=="many-to-many"){
-          let clone = e.cloneNode(true);
+        }else{
+         this.userFeedbackCount--;
+         el.removeChild(el.lastChild);
+         el.removeChild(el.firstChild);
+        }
+        if(this.perantdarg.id=='elementArea'){
+          clone = e.cloneNode(true);
           clone.id=e.id;
           clone.classList.remove('gu-transit');
           el.appendChild(clone);
           this.perantdarg.appendChild(e);
-
+        }else{
+          clone = e;
+        }
+        let[leftallign,topallign]=this.contentCenter(clone,el);
+        clone.style.left=leftallign+"px";
+        clone.style.top=topallign+"px";
+      }else if(this.dragAndDropQtype=="many-to-many"){
+         let clone =null;
+         if(this.perantdarg.id=='elementArea'){
+          clone = e.cloneNode(true);
+          clone.id=e.id;
+          clone.classList.remove('gu-transit');
+          el.appendChild(clone);
+          this.perantdarg.appendChild(e);
+        }else{
+          clone = e;
+        }
         let[leftallign,topallign]=this.contentCenter(clone,el);
         clone.style.left=leftallign+"px";
         clone.style.top=topallign+"px";
@@ -169,7 +196,7 @@ confirm:boolean=false;
       }
 
     }else{
-        if(this.dragAndDropQtype=="many-to-many"){
+        if(this.dragAndDropQtype=="many-to-many" ||this.dragAndDropQtype=="one-to-many"){
           for(var x=0 ;x<el.children.length;x++){
             if(e.id==el.children[x].id){
                 el.removeChild(el.children[x]);
@@ -190,152 +217,173 @@ confirm:boolean=false;
   }
 
   checkRespone(){
-
-
     let a =document.getElementsByClassName("question-answers-box");
-    //let b =document.getElementById("elementArea");
     for(var k=0;k<a.length;k++){
       let getuserFeedback = a[k].children;
-
-      if(getuserFeedback.length>0){
-        let getuserFeedbackArray: any[] = [];
-        let correctAnswers : any[] = [];
-       // let arrayDiff =boolean;
-        for(var x=0;x<getuserFeedback.length;x++){
-          getuserFeedbackArray.push(Number(getuserFeedback[x].id));
-        }
-        correctAnswers = this.data.dropBoxes[a[k].id].elementsid;
-        console.log(correctAnswers);
-        console.log(getuserFeedbackArray);
-
-        let arrayDiff  = correctAnswers.filter(item => getuserFeedbackArray.indexOf(item) < 0);
-
-        if(arrayDiff.length>0){
-          this.userFeedback[a[k].id] = false;
-           
+      let getuserFeedbackArray: any[] = [];
+      let correctAnswers : any[] = [];
+      correctAnswers = this.data.dropBoxes[a[k].id].elementsid;
+      if(correctAnswers[0]==-1){
+        if(getuserFeedback.length>0){
+            this.userFeedback[a[k].id] = false;
         }else{
-          this.userFeedback[a[k].id] = true;
-        
+            this.userFeedback[a[k].id] = true;
         }
-
+      }else{
+        if(getuserFeedback.length>0 || this.emptyFeedback){
+          for(var x=0;x<getuserFeedback.length;x++){
+            getuserFeedbackArray.push(Number(getuserFeedback[x].id));
+          }
+          let arrayDiff  = correctAnswers.filter(item => getuserFeedbackArray.indexOf(item) < 0);
+          if(arrayDiff.length>0){
+            this.userFeedback[a[k].id] = false;
+          }else{
+            this.userFeedback[a[k].id] = true;
+          }
+        }
       }
     }
-
-     console.log(this.userFeedback);
-     console.log("checkRespone => " + this.userFeedbackCount);
-      this.finalfeedback =0;
-      this.emptyfeedback =0;
-      this.userFeedback.forEach(element => {
-        if(element===false){
-            this.finalfeedback++;
-        }
-        if(element===""){
-          this.emptyfeedback++;
-        }
-      });
-      if(this.emptyfeedback==0){
-
-          //fsdfdsf
-           for(var k=0;k<a.length;k++){
-              if(this.userFeedback[a[k].id]){
-                if(this.review){
-                 a[k].classList.remove("answers-wrong");
-                   a[k].classList.add("answers-correct");
-                }
-              }else{
-                if(this.review){
-                   a[k].classList.remove("answers-correct");
-                   a[k].classList.add("answers-wrong");
-                  }
-              }
+    this.finalfeedback =0;
+    this.emptyfeedback =0;
+    this.userFeedback.forEach(element => {
+      if(element===false){
+          this.finalfeedback++;
+      }
+      if(element===""){
+        this.emptyfeedback++;
+      }
+    });
+    if(this.emptyfeedback==0){
+      for(var k=0;k<a.length;k++){
+        if(this.userFeedback[a[k].id]){
+          if(this.review){
+            a[k].classList.remove("answers-wrong");
+              a[k].classList.add("answers-correct");
           }
-
-        if(this.finalfeedback==0){
-          console.log(`feedback: `+this.feedback);
-          this.feedback ="";
-          if(!this.review){
-                this.end();
-           }
         }else{
-          console.log(`feedback: `+this.feedback);
-          this.feedback ="";
-           if(!this.review){
-              this.end_goback()
-           }
+          if(this.review){
+              a[k].classList.remove("answers-correct");
+              a[k].classList.add("answers-wrong");
+            }
         }
-        this.confirm=true;
-         this.correctImagesrc = "assets/question/buttonGroup/theme1/correctAnswer.png";
+      }
+      if(this.finalfeedback==0){
+        this.feedback ="";
+        if(!this.review){
+              this.end();
+        }
       }else{
-        this.userFeedbackCount=this.userFeedbackCount-this.emptyfeedback;
-       
-         let c =document.getElementById("confirm-alert");
-         c.classList.add ("button-groups-alert-view");
-         c.classList.remove ("button-groups-alert");
-        
-        setTimeout(()=>{
-           c.classList.remove ("button-groups-alert-view");
-           c.classList.add ("button-groups-alert");
-        },1000);
+        this.feedback ="";
+        if(!this.review){
+          this.end_goback()
+        }
+      }
+      this.confirm=true;
+      this.correctImagesrc = "assets/question/buttonGroup/theme1/correctAnswer.png";
+    }else{
+      this.userFeedbackCount=this.userFeedbackCount-this.emptyfeedback;
+      let c =document.getElementById("confirm-alert");
+      c.classList.add ("button-groups-alert-view");
+      c.classList.remove ("button-groups-alert");
+      setTimeout(()=>{
+        c.classList.remove ("button-groups-alert-view");
+        c.classList.add ("button-groups-alert");
+      },1000);
     }
-
   }
 
   done_btn(){
       this.checkRespone()
   }
   confirm_btn(){
-
   }
   reset_btn(){
     var a =document.getElementsByClassName("question-answers-box");
     var b =document.getElementById("elementArea");
     for(var k=0;k<a.length;k++){
-         if(a[k].children.length>0){
-           var t1=a[k].children.length;
-           for(var x=0; x<t1;x++){
+        if(a[k].children.length>0){
+          var t1=a[k].children.length;
+          for(var x=0; x<t1;x++){
+            if(this.dragAndDropQtype=="one-to-one"){
               b.appendChild(a[k].children[0]);
-           }
-         }
+            }else if(this.dragAndDropQtype=="one-to-many"){
+              a[k].removeChild(a[k].children[x]);
+            }else if(this.dragAndDropQtype=="many-to-many"){
+              a[k].removeChild(a[k].children[x]);
+            }else if(this.dragAndDropQtype=="many-to-one"){
+                b.appendChild(a[k].children[0]);
+            } 
+          }
+        }
     }
     for(var i=1;i<=this.data.dropBoxCount;i++){
         this.userFeedback[i]="";
         console.log(this.userFeedback);
     }
-
   }
-
   correct_answer(){
     if(this.confirm){
       this.reset_btn();
 
       let a =document.getElementsByClassName("question-answers-box");
       let b =document.getElementsByClassName("element");
-      for(var k=0;k<a.length;k++){
-        
-        let correctAnswers = this.data.dropBoxes[a[k].id].elementsid;
+     
 
-        for (var i=0;i<correctAnswers.length;i++){
-          for(var l=0;l<b.length;l++){
-            if(b[l].id==correctAnswers[i]){
-              a[k].appendChild(b[l]);
-              a[k].classList.remove("answers-wrong");
-              a[k].classList.remove("answers-correct");
-            }
+      if(this.dragAndDropQtype=="one-to-one"){
+          for(var k=0;k<a.length;k++){
+            let correctAnswers = this.data.dropBoxes[a[k].id].elementsid;
+            for (var i=0;i<correctAnswers.length;i++){
+              for(var l=0;l<b.length;l++){
+                if(b[l].id==correctAnswers[i]){
+                  a[k].appendChild(b[l]);
+                  a[k].classList.remove("answers-wrong");
+                  a[k].classList.remove("answers-correct");
+                }
+              }
+            }  
           }
-        }
-          
+
+      }else if(this.dragAndDropQtype=="one-to-many"){
+         var c =document.getElementById("elementArea");
+         var d =c.children;
+             for(var k=0;k<a.length;k++){
+             let correctAnswers = this.data.dropBoxes[a[k].id].elementsid;
+             console.log("correct answer"+correctAnswers);
+              for (var i=0;i<correctAnswers.length;i++){       
+                for(var l=0;l<d.length;l++){
+                  if(b[l].id==correctAnswers[i]){
+                     a[k].appendChild(b[l].cloneNode(true));
+                     a[k].classList.remove("answers-wrong");
+                     a[k].classList.remove("answers-correct");
+                  }
+                }
+              }  
+           }
+      }else if(this.dragAndDropQtype=="many-to-many"){
+
+      }else if(this.dragAndDropQtype=="many-to-one"){
+          for(var k=0;k<a.length;k++){
+            let correctAnswers = this.data.dropBoxes[a[k].id].elementsid;
+            for (var i=0;i<correctAnswers.length;i++){
+              for(var l=0;l<b.length;l++){
+                if(b[l].id==correctAnswers[i]){
+                  a[k].appendChild(b[l]);
+                  a[k].classList.remove("answers-wrong");
+                  a[k].classList.remove("answers-correct");
+                }
+              }
+            }  
+          }
       }
     }
 
   }
-   end(){
+  end(){
     this.callBack.emit({adaptive:true, result:true});
   }
-
   end_goback(){
     this.callBack.emit({adaptive:true, result:false});
   }
-
   createQuestion(getData){
     this.elementBoxSizeCal(getData.elements);
     getData.dropBoxes.forEach(element => {
@@ -346,13 +394,11 @@ confirm:boolean=false;
     this.elements =getData.elements;
     return getData;
   }
-
   elementBoxSizeCal(elements){
     let getSlide:HTMLDivElement =<HTMLDivElement>document.getElementsByClassName("slide-view")[0];
     this.elementBoxSize.width=this.data.elementArea.width;
     this.elementBoxSize.height=this.data.elementArea.height;
     this.elementBoxSize.padding=this.data.elementArea.padding;
-    //this.padding.left =this.elementBoxSize.width +25;
 }
   ngOnDestroy(): void{
     this.subscriptions.forEach((subscription: Subscription) => {
@@ -380,27 +426,22 @@ confirm:boolean=false;
   }
 
   private slideScale(){
-     let div:any = this.contentDiv;
-     let divHeight=div.nativeElement.clientHeight;
-     let imageHeight = this.data.mainImage.height +this.buttonGroup.height;
-
-     let scaleHeight =divHeight/imageHeight;
-
-     let divWidth =div.nativeElement.clientWidth;
-     let imageWidth = this.data.mainImage.width;
-     let scaleWidth =divWidth/imageWidth;
-     this.contentDivWidth=divWidth;
-     if(scaleHeight >scaleWidth){
-       this.scale=scaleWidth;
-       this.buttonScale =scaleWidth;
-     }else{
-       
-       this.buttonScale =scaleHeight ;
-       this.scale=scaleHeight;
-       
-     }
-     //this.scale=1;
-     this.changeDetectorRef.markForCheck();
+    let div:any = this.contentDiv;
+    let divHeight=div.nativeElement.clientHeight;
+    let imageHeight = this.data.mainImage.height +this.buttonGroup.height;
+    let scaleHeight =divHeight/imageHeight;
+    let divWidth =div.nativeElement.clientWidth;
+    let imageWidth = this.data.mainImage.width;
+    let scaleWidth =divWidth/imageWidth;
+    this.contentDivWidth=divWidth;
+    if(scaleHeight >scaleWidth){
+      this.scale=scaleWidth;
+      this.buttonScale =scaleWidth;
+    }else{      
+      this.buttonScale =scaleHeight ;
+      this.scale=scaleHeight;
+    }
+    this.changeDetectorRef.markForCheck();
   }
 
   next(){
