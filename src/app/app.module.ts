@@ -41,6 +41,8 @@ import { DatatestComponent } from './datatest/datatest.component';
 import { TagsComponent } from './components/tags/tags.component';
 import { TagsAddComponent } from './components/tags/service/tags-add-dialog/tags-add/tags-add.component';
 import {TagsService} from "./components/tags/service/tags-add-dialog.service";
+import { NotebookComponent } from './notebook/notebook/notebook.component';
+
 
 @NgModule(
   {
@@ -86,6 +88,7 @@ import {TagsService} from "./components/tags/service/tags-add-dialog.service";
       DatatestComponent,
       TagsComponent,
       TagsAddComponent
+      NotebookComponent,
     ],
     entryComponents: [
       AddDialogComponent

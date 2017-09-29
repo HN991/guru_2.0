@@ -42,8 +42,25 @@ export class ChapterQuestionBankService extends PouchDBService {
     });
   }
 
-  public getAllQuestions(filter:any){
+  public getAllQuestions(filter:Array<number>){
+    let units:Array<any> = [];
+    for(let f in filter){
+      units.push(f);
+    }
     return new Promise((resolve, reject) => {
+      this.database.find({
+          selector: {
+            unit: {"$in": units}
+          }
+      }).then((result:any) => {
+        resolve(<Question[]>result.docs);
+      }).catch((err) => {
+        reject(err);
+      });
+    });
+
+
+    /* return new Promise((resolve, reject) => {
       if (filter == undefined){
         resolve(this.fetch());
       } else {
@@ -58,18 +75,16 @@ export class ChapterQuestionBankService extends PouchDBService {
         };
         
         let data = this.fetch().then((r:any)=>{
-          r.rows.forEach(element => {
+          for (let j=0; j< r.rows.length; j++){
+            let element = r.rows[j]
             for (let i=0; i< keys.length; i++){
               if (element.doc.unit.indexOf(keys[i]) && Number(limits[i]) < vals[i].length) vals[i].push(element.doc);  
             };
-          });
-          vals.forEach(element => {
-            quizes.push(element);
-          });
-          resolve(quizes);
+          };
+          resolve(vals);
         });
       }
-    });
+    }); */
   }
 
   public _getAllQuestions(filter:any){
