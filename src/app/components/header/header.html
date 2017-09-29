@@ -43,7 +43,7 @@
       <span class="other_buttons" flex>
         <button md-button (click)="showTags()"><md-icon class="tc-blue-500">local_offer</md-icon> Tags</button>
         <button md-button (click)="showBookmarks()"><md-icon class="tc-blue-500">folder_special</md-icon> Bookmarks</button>
-        <button md-button (click)="showNotesBookmarks()"><md-icon class="tc-blue-500">folder_special</md-icon> Note book</button>
+        <button md-button (click)="showNotesBookmarks()"> <img src="assets/icons/notebook.svg" style="width: 18px"> Note book</button>
         <button md-button (click)="userprofile()" id="user-icon" >
           <img src="assets/propic_tmp.png">
           <!--<md-icon class="tc-blue-500">arrow_drop_down</md-icon>-->
@@ -64,7 +64,6 @@
       </span>
 
       <span flex id="optionButtons">
-
         <div *ngIf="current_page === 'textbook' || current_page === 'shortnote'">
           <md-select #colorselect floatPlaceholder="never" [(ngModel)]="color" class="header-select-color">
             <md-option *ngFor="let color of colorPalette; let i = index" [value]="color">
@@ -100,7 +99,7 @@
 
       <span flex *ngIf="largeHeader" id="extra-buttons">
         <button md-icon-button (click)="bookmark()" mdTooltip="Bookmarks"><md-icon class="tc-blue-500" svgIcon="tb_bookmark"></md-icon></button>
-        <button md-icon-button (click)="tag()" mdTooltip="Tag"><md-icon class="tc-blue-500" svgIcon="tb_tags"></md-icon></button>
+        <button md-icon-button (click)="tags()" mdTooltip="Tags"><md-icon class="tc-blue-500" svgIcon="tb_tags"></md-icon></button>
         <button md-icon-button (click)="summary()" mdTooltip="Summary"><md-icon class="tc-blue-500" svgIcon="tb_summary"></md-icon></button>
         <button md-icon-button (click)="textbook()" mdTooltip="Textbook"><md-icon class="tc-blue-500" svgIcon="tb_textbook"></md-icon></button>
         <!--<button md-icon-button (click)="home()"><md-icon class="tc-blue-500">local_offer</md-icon></button>

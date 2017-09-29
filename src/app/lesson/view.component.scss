@@ -47,14 +47,12 @@ md-spinner {
 }
 
 #fsiocn {
-  position: absolute;
-  right: 10px;
-  top: 10px;
+  float: right;
   border-radius: 50% !important;
-  z-index: 10000;
   background-color: transparent;
   box-shadow: none;
-
+  margin: -10px;
+  color: #2196f3;
   .full {
 
   }
@@ -102,7 +100,7 @@ md-spinner {
   width: 20%;
   &.show {
     right: 0;
-    padding-top: 35px;
+    padding-top: 0px;
   }
   &.hide {
     right: -25%;

@@ -64,6 +64,8 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
 
   subscriptions = [];
 
+  iconClass = '';
+
   constructor(
     private chaptersDBService: ChaptersDBService,
     private lessonsDBService: LessonsDBService,
@@ -118,6 +120,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
       this.color=c;
     }));
     this.subscriptions.push (this.textbookService.event.subscribe(type=>{
+      this.iconClass = type;
       switch (type){
         case 'pencil':
           this.activate_pencil(null);
@@ -310,7 +313,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
   }
 
   activate_brush(e){
-    this.currentTool = 'brush';
+    this.currentTool = '';
     this.currentLineWidth = 30;
     this.opacity = 0.5;
     this.scrollable = false;

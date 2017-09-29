@@ -1,14 +1,16 @@
 import {Injectable, Component, Input, Output, EventEmitter, NgZone, ViewChild} from '@angular/core';
-import { Router, ActivatedRoute, Params } from '@angular/router';
-import { Headers, Http } from '@angular/http';
-import { Location } from '@angular/common';
-import { MdSelect, MdButtonToggle } from '@angular/material';
+import {Router, ActivatedRoute, Params} from '@angular/router';
+import {Headers, Http} from '@angular/http';
+import {Location} from '@angular/common';
+import {MdSelect, MdButtonToggle} from '@angular/material';
 
-import { PageService } from '../../services/page.service';
-import { IconService } from '../../services/icon.service';
-import { TextbookService } from '../../services/textbook.service';
+import {PageService} from '../../services/page.service';
+import {IconService} from '../../services/icon.service';
+import {TextbookService} from '../../services/textbook.service';
 
-import { BookmarkService } from '../../components/bookmarks/service/bookmark.service';
+import {BookmarkService} from '../../components/bookmarks/service/bookmark.service';
+import {TagsService} from '../../components/tags/service/tags-add-dialog.service';
+
 
 @Component({
   selector: 'app-header-comp',
@@ -34,21 +36,22 @@ export class HeaderComponent {
 
   @Input() _height = 50;
   @Input() public realHeight = 50;
-  @ViewChild('colorselect') colorSelect:MdSelect;
-  @ViewChild('pencil') pencil:MdButtonToggle;
-  @ViewChild('brush') brush:MdButtonToggle;
-  @ViewChild('erase') erase:MdButtonToggle;
-  @ViewChild('hand') hand:MdButtonToggle;
+  @ViewChild('colorselect') colorSelect: MdSelect;
+  @ViewChild('pencil') pencil: MdButtonToggle;
+  @ViewChild('brush') brush: MdButtonToggle;
+  @ViewChild('erase') erase: MdButtonToggle;
+  @ViewChild('hand') hand: MdButtonToggle;
 
   showBack: Boolean = false;
+
   constructor(private zone: NgZone,
-      private bookmarkService: BookmarkService,
-      private pageService: PageService,
-      private iconService: IconService,
-      private textbookService: TextbookService,
-      private _location: Location,
-      private router: Router
-    ) {
+              private bookmarkService: BookmarkService,
+              private tagsService: TagsService,
+              private pageService: PageService,
+              private iconService: IconService,
+              private textbookService: TextbookService,
+              private _location: Location,
+              private router: Router) {
 
     this.color = this.colorPalette[0];
 
@@ -73,25 +76,25 @@ export class HeaderComponent {
       this.breadCrumb = JSON.parse(val);
     });
 
-   //----
-    this.iconService.addSvgIcon('s_exam'      , 'assets/icons/s_test.svg');
-    this.iconService.addSvgIcon('s_lesson'    , 'assets/icons/s_lesson-section.svg');
+    //----
+    this.iconService.addSvgIcon('s_exam', 'assets/icons/s_test.svg');
+    this.iconService.addSvgIcon('s_lesson', 'assets/icons/s_lesson-section.svg');
     this.iconService.addSvgIcon('s_shortnotes', 'assets/icons/s_shortnotes.svg');
-    this.iconService.addSvgIcon('s_textbook'  , 'assets/icons/s_textbook.svg');
-    this.iconService.addSvgIcon('s_acti'      , 'assets/icons/s_acti.svg');
+    this.iconService.addSvgIcon('s_textbook', 'assets/icons/s_textbook.svg');
+    this.iconService.addSvgIcon('s_acti', 'assets/icons/s_acti.svg');
 
-    this.iconService.addSvgIcon('tb_bookmark' , 'assets/icons/tb_bookmark.svg');
-    this.iconService.addSvgIcon('tb_tags'     , 'assets/icons/tb_tags.svg');
-    this.iconService.addSvgIcon('tb_summary'  , 'assets/icons/tb_summary.svg');
-    this.iconService.addSvgIcon('tb_textbook' , 'assets/icons/tb_textbook.svg');
+    this.iconService.addSvgIcon('tb_bookmark', 'assets/icons/tb_bookmark.svg');
+    this.iconService.addSvgIcon('tb_tags', 'assets/icons/tb_tags.svg');
+    this.iconService.addSvgIcon('tb_summary', 'assets/icons/tb_summary.svg');
+    this.iconService.addSvgIcon('tb_textbook', 'assets/icons/tb_textbook.svg');
 
-    this.iconService.addSvgIcon('tb_undo'     , 'assets/icons/undo.svg');
-    this.iconService.addSvgIcon('tb_redo'     , 'assets/icons/redo.svg');
+    this.iconService.addSvgIcon('tb_undo', 'assets/icons/undo.svg');
+    this.iconService.addSvgIcon('tb_redo', 'assets/icons/redo.svg');
     this.iconService.addSvgIcon('tb_higligter', 'assets/icons/higligter.svg');
-    this.iconService.addSvgIcon('tb_eraser'   , 'assets/icons/eraser.svg');
+    this.iconService.addSvgIcon('tb_eraser', 'assets/icons/eraser.svg');
   }
 
-  updateColorBox(){
+  updateColorBox() {
     setTimeout(() => {
       //default select
       if (this.pencil.checked) this.optbtn_activate('pencil');
@@ -99,8 +102,8 @@ export class HeaderComponent {
       else if (this.erase.checked) this.optbtn_activate('eraser');
       else if (this.hand.checked) this.optbtn_activate('scroll');
       else this.brush.checked = true;
-      
-      let o:any = document.getElementById('optionButtons').getElementsByClassName('mat-select-value-text')[0];
+
+      let o: any = document.getElementById('optionButtons').getElementsByClassName('mat-select-value-text')[0];
       this.color = this.colorPalette[0];
       if (o) {
         o.style.backgroundColor = `rgb(${this.color})`;
@@ -113,91 +116,106 @@ export class HeaderComponent {
     });
   }
 
-  optbtn_activate(type){
+  optbtn_activate(type) {
     this.textbookService.trigger(type);
   }
 
-  updateSettings(key, value){
+  updateSettings(key, value) {
     this[key] = value;
   }
 
-  home(){
+  home() {
     //this.callBack.emit("home");
     this.router.navigate(['home']);
   }
 
-  view:boolean;
-  switchView(){
+  view: boolean;
+
+  switchView() {
     this.view = !this.view;
     this.callBack.emit('switchView');
-    this.pageService.common.emit('switchView');    
+    this.pageService.common.emit('switchView');
   }
 
-  back(){
+  back() {
     //this.callBack.emit("back");
     this._location.back();
   }
 
-  bookmark(){
+  bookmark() {
     //this.callBack.emit("bookmark");
     const name = '';
     /*if (this.current_page == 'lesson'){
-      let pageData:string[] = this.pageService.getCurrentPageData();
-      this.db.getLessonById(pageData[1],pageData[2],pageData[3]).then((lesson:any)=>{
-        this.bookmarkService.add(this._location.path(), this.pageTitle);
-      });
-    } else
-    this.bookmarkService.add(this._location.path());*/
+     let pageData:string[] = this.pageService.getCurrentPageData();
+     this.db.getLessonById(pageData[1],pageData[2],pageData[3]).then((lesson:any)=>{
+     this.bookmarkService.add(this._location.path(), this.pageTitle);
+     });
+     } else
+     this.bookmarkService.add(this._location.path());*/
     this.bookmarkService.add();
   }
 
-  showBookmarks(){
+  tags() {
+    const name = '';
+    this.tagsService.add();
+  }
+
+  showBookmarks() {
     this.callBack.emit('show_bookmarks');
   }
 
-  showMenu(){
+  showMenu() {
     this.callBack.emit('menu');
   }
 
-  userprofile(){
+  userprofile() {
     //this.callBack.emit("menu_settings");
-      this.router.navigate(['profile']);
+    this.router.navigate(['profile']);
   }
 
-  search(){}
-  showTags(){}
-  showNotesBookmarks(){}
+  search() {
+  }
 
-  gotoExam(){
-    let pdata = this.pageService.getCurrentPageData();
-    this.router.navigate(['quiz', pdata[1], pdata[2], pdata[3] ]);
+  showTags() {
   }
-  gotoLesson(){
-    let pdata = this.pageService.getCurrentPageData();
-    this.router.navigate(['lesson', pdata[1], pdata[2], pdata[3] ]);
+
+  showNotesBookmarks() {
   }
-  gotoShortnotes(){
+
+  gotoExam() {
     let pdata = this.pageService.getCurrentPageData();
-    this.router.navigate(['shortnote', pdata[1], pdata[2], pdata[3] ]);
+    this.router.navigate(['quiz', pdata[1], pdata[2], pdata[3]]);
   }
-  gotoTextBook(){
+
+  gotoLesson() {
     let pdata = this.pageService.getCurrentPageData();
-    this.router.navigate(['textbook', pdata[1], pdata[2], pdata[3] ]);
+    this.router.navigate(['lesson', pdata[1], pdata[2], pdata[3]]);
   }
-  gotoActivitiy(){
+
+  gotoShortnotes() {
     let pdata = this.pageService.getCurrentPageData();
-    this.router.navigate(['activities', pdata[1], pdata[2], pdata[3] ]);
+    this.router.navigate(['shortnote', pdata[1], pdata[2], pdata[3]]);
+  }
+
+  gotoTextBook() {
+    let pdata = this.pageService.getCurrentPageData();
+    this.router.navigate(['textbook', pdata[1], pdata[2], pdata[3]]);
+  }
+
+  gotoActivitiy() {
+    let pdata = this.pageService.getCurrentPageData();
+    this.router.navigate(['activities', pdata[1], pdata[2], pdata[3]]);
   }
 
 }
 
 /*
-@Injectable()
-export class HeaderComponentSettings {
-  constructor(private http:Http) { }
-  updateSettings(key, value){
-    window['header'].zone.run(() => {
-      window['header'].updateSettings(key, value);
-    });
-  }
-}*/
+ @Injectable()
+ export class HeaderComponentSettings {
+ constructor(private http:Http) { }
+ updateSettings(key, value){
+ window['header'].zone.run(() => {
+ window['header'].updateSettings(key, value);
+ });
+ }
+ }*/

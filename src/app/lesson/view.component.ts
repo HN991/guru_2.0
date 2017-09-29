@@ -16,7 +16,8 @@ import { McqComponent }                 from './activities/mcq/mcq.component';
 
 import { PageService }                  from '../services/page.service';
 import { BookmarkService }              from '../components/bookmarks/service/bookmark.service';
-import { ChaptersDBService, UnitsDBService, LessonsDBService, 
+import { TagsService }              from '../components/tags/service/tags-add-dialog.service';
+import { ChaptersDBService, UnitsDBService, LessonsDBService,
   TextbookDBService, ShortnoteDBService } from '../services/coursedb.service';
 import { QuestionBankDBService }        from '../services/questionbank.dbservice.service';
 
@@ -38,7 +39,7 @@ import { ShortAnswerComponent }                 from './activities/short-answer/
 export class ViewComponent implements AfterViewInit {
   loaded = false;
   currentModule;
-  
+
   private currentComponent:any;
   private componentRef:any;
 
@@ -59,7 +60,7 @@ export class ViewComponent implements AfterViewInit {
   inAdaptiveSession = false;
 
   isFullscreen = false;
-  fsIcon = 'fullscreen';
+  fsIcon = 'zoom_out_map';
 
   subscriptions = [];
   type;// = 'lesson';
@@ -74,6 +75,7 @@ export class ViewComponent implements AfterViewInit {
     private router: Router,
     private pageService: PageService,
     private bookmarkService: BookmarkService,
+    private tagsService: TagsService,
     private location: Location,
     private dialog: MdDialog,
     private adaptiveService: AdaptiveLearningService,
@@ -108,21 +110,21 @@ export class ViewComponent implements AfterViewInit {
         });
     }));
   }
-  
+
   ngOnChanges() {
   }
 
   fsToggle = -1;
   ngAfterViewInit() {
     //this.adaptiveService.test();
-    this.fsToggle = setTimeout(()=>this.toggleFullscreen(), 3000);
+  //  this.fsToggle = setTimeout(()=>this.toggleFullscreen(), 3000);
   }
-  
+
   ngOnDestroy(){
     clearInterval(this.fsToggle);
     this.pageService.setFullscreen(false);
     this.subscriptions.forEach(element => {
-      element.unsubscribe();  
+      element.unsubscribe();
     });
   }
 
@@ -152,6 +154,12 @@ export class ViewComponent implements AfterViewInit {
     this.inAdaptiveSession = false;
 
     this.bookmarkService.setData({
+      type: 'lesson',
+      url: `lesson/${this.tmpUrl}`,
+      slide: this.currentSlide
+    }, slide.name);
+
+    this.tagsService.setData({
       type: 'lesson',
       url: `lesson/${this.tmpUrl}`,
       slide: this.currentSlide
@@ -200,7 +208,7 @@ export class ViewComponent implements AfterViewInit {
           let quiz:any= quizes[ Math.floor(quizes.length * Math.random()) ];
 
           if (quiz.qtype == "mcq"){
-            this.currentModule = this.loadComponent(new ContentItem(McqComponent, quiz.data)); 
+            this.currentModule = this.loadComponent(new ContentItem(McqComponent, quiz.data));
           } else if (quiz.qtype == "dnd"){
             this.currentModule = this.loadComponent(new ContentItem(DragAndDropComponent, quiz.data));
           }else if (quiz.qtype == "yesno"){
@@ -208,7 +216,7 @@ export class ViewComponent implements AfterViewInit {
           }else if(quiz.qtype=="shortanswer"){
               this.currentModule = this.loadComponent(new ContentItem(ShortAnswerComponent, quiz.data));
           }
-          
+
           this.inAdaptiveSession = true;
           //resolve(true);
         } else {
@@ -231,7 +239,7 @@ export class ViewComponent implements AfterViewInit {
       /* .then((val:boolean)=>{
         //this.inAdaptiveSession = val;
       }).catch(()=>{
-        this._startNextSlide();    
+        this._startNextSlide();
       }); */
     } else {
       this._startNextSlide();
@@ -297,7 +305,7 @@ export class ViewComponent implements AfterViewInit {
     } else if (_data.adaptive && _data.result == true) {
       //this.inAdaptiveSession = false;
      // this.nextSlide();
-     
+
       const dialogRef = this.dialog.open(ActivityEndComponent);
       dialogRef.componentInstance.text ="ඔව් ඔබ නිවැරදියි, එහෙමනම් පාඩමේ ඉදිරියට යමු";
       this.subscriptions.push (dialogRef.afterClosed().subscribe(val => {
@@ -317,7 +325,7 @@ export class ViewComponent implements AfterViewInit {
             this.nextSlide();
         }else{
             this.gotoSlide(this.currentSlide);
-        } 
+        }
       }));
 
 
@@ -331,6 +339,6 @@ export class ViewComponent implements AfterViewInit {
   toggleFullscreen(){
     this.isFullscreen = !this.isFullscreen;
     this.pageService.setFullscreen(this.isFullscreen);
-    this.fsIcon = this.isFullscreen ? 'fullscreen_exit' : 'fullscreen';
+    this.fsIcon = this.isFullscreen ? 'fullscreen_exit' : 'zoom_out_map';
   }
 }

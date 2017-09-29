@@ -1,5 +1,4 @@
 <md-list>
-  <p style="text-align: center">My Bookmarks</p>
   <md-list-item *ngFor="let bookmark of allBookmarks; let i=index">
       <button md-button class="bookmark" (click)="goto(i)">{{bookmark.name}}</button>
       <button md-button class="remove" (click)="remove(i)">

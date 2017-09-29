@@ -1,0 +1,7 @@
+<md-list>
+  <md-list-item *ngFor="let tags of alltags; let i=index">
+    <button md-button class="bookmark" (click)="goto(i)">{{tags.name}}</button>
+    <button md-button class="remove" (click)="remove(i)">
+      <md-icon class="remove">remove_circle</md-icon></button>
+  </md-list-item>
+</md-list>

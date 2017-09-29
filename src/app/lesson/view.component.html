@@ -1,5 +1,3 @@
-<button md-mini-fab id="fsiocn" [ngClass]="{'full':isFullscreen, 'normal':!isFullscreen}"
-    (click)="toggleFullscreen()" [mdTooltip]="{'full':isFullscreen, 'normal':!isFullscreen}"><md-icon>{{fsIcon}}</md-icon></button>
 
 <div id="view" layout="row">
     <!--<div flex="10"
@@ -9,7 +7,10 @@
         <md-icon>arrow_back</md-icon>
     </div>-->
     <div flex="80" [ngClass]="{'full':isFullscreen, 'normal':!isFullscreen}" layout-padding class="slide-view">
-        <!--  *ngClass="{'full':isFullscreen}"   -->
+      <button md-mini-fab id="fsiocn" [ngClass]="{'full':isFullscreen, 'normal':!isFullscreen}"
+              (click)="toggleFullscreen()" [mdTooltip]="{'full':isFullscreen, 'normal':!isFullscreen}"><md-icon>{{fsIcon}}</md-icon></button>
+
+      <!--  *ngClass="{'full':isFullscreen}"   -->
         <md-spinner *ngIf="!loaded"></md-spinner>
         <div class="view-wrapper" [ngClass]="{'hidden':!loaded}">
             <div id="title">{{slide.name}}</div>

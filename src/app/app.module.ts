@@ -27,7 +27,7 @@ import { UserService }            from './services/user.service';
 import { SoundService }            from './services/sound.service';
 import { TextbookService } from './services/textbook.service';
 import { SharedservicesModule } from './services/sharedservices.module';
-import { ChaptersDBService, UnitsDBService, LessonsDBService, 
+import { ChaptersDBService, UnitsDBService, LessonsDBService,
          TextbookDBService, ShortnoteDBService } from './services/coursedb.service';
 import { AppDefaultsService }            from './services/app-defaults.service';
 
@@ -35,12 +35,12 @@ import { RouterModule }         from '@angular/router';
 import { routes }               from './app.routes';
 
 import { SidebarComponent }     from './components/sidebar/sidebar.component';
-
 import { BookmarksComponent }   from './components/bookmarks/bookmarks.component';
 import { AddDialogComponent }   from './components/bookmarks/service/add-dialog/add-dialog.component';
 import { DatatestComponent } from './datatest/datatest.component';
-
-
+import { TagsComponent } from './components/tags/tags.component';
+import { TagsAddComponent } from './components/tags/service/tags-add-dialog/tags-add/tags-add.component';
+import {TagsService} from "./components/tags/service/tags-add-dialog.service";
 
 @NgModule(
   {
@@ -65,13 +65,14 @@ import { DatatestComponent } from './datatest/datatest.component';
       UserdbService,
       QuestionBankDBService,
       BookmarkService,
+      TagsService,
       IconService,
       UserService,
       SoundService,
-      ChaptersDBService, 
-      UnitsDBService, 
-      LessonsDBService, 
-      TextbookDBService, 
+      ChaptersDBService,
+      UnitsDBService,
+      LessonsDBService,
+      TextbookDBService,
       ShortnoteDBService,
       InteractiveDBService,
       AppDefaultsService
@@ -83,6 +84,8 @@ import { DatatestComponent } from './datatest/datatest.component';
       BookmarksComponent,
       AddDialogComponent,
       DatatestComponent,
+      TagsComponent,
+      TagsAddComponent
     ],
     entryComponents: [
       AddDialogComponent
