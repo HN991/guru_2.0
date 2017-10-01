@@ -24,13 +24,14 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
 
   type = 'textbook';
 
+
   pages = [];
   store = '';
   img = new Image();
   colorPalette: any = [];
   color = '255,200,0';
   GCO = 'multiply';
-  opacity = 0.5;
+  opacity = 0.01;
 
   slide_view_div: HTMLDivElement;
   oldWidth;
@@ -299,7 +300,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
   activate_pencil(e){
     this.currentTool = 'pencil';
     this.currentLineWidth = 2;
-    this.opacity = 0.5;
+    this.opacity = 1;
     this.scrollable = false;
     this.GCO = 'multiply';
   }
@@ -315,7 +316,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
   activate_brush(e){
     this.currentTool = '';
     this.currentLineWidth = 30;
-    this.opacity = 0.5;
+    this.opacity = 0.01;
     this.scrollable = false;
     this.GCO = 'multiply';
   }
@@ -337,6 +338,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
     if (this.currentLineWidth > 20) this.currentLineWidth -= 5;
   }
 
+  prev;
   canvasMousedown(e) {
     if (this.scrollable) return;
     this.isDrawing = true;
@@ -349,19 +351,54 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
         color: this.color,
         gco: this.GCO,
         opacity: this.opacity};
+
+
+        this.ctx.beginPath();
+        this.ctx.lineWidth = Math.max(2 , this.currentLineWidth * this.scaleX);
+        this.ctx.strokeStyle = this.ctx.fillStyle = 'rgba(' + this.color + ',' + this.opacity + ')';
+        this.ctx.lineJoin = this.ctx.lineCap = 'round';
+        this.ctx.globalCompositeOperation = this.GCO;
+    
+        this.ctx.miterLimit = 10;
+    
+        this.ctx.moveTo(mousePos.x * this.scaleX, mousePos.y * this.scaleY);
+    
+        this.prev = { x: mousePos.x, y: mousePos.y};
   }
   canvasMousemove(e) {
     if (this.scrollable) return;
     if (!this.isDrawing) return;
     const mousePos = this.getMousePos(this.canvas, e);
-    this.points.push({ x: mousePos.x, y: mousePos.y});
+
     this.lines[this.lines.length - 1].points = this.points;
-    this.redrawLines();
+  
+    //this.redrawLines();
+
+    const rawDist = this.lineDistance(mousePos.x, mousePos.y, this.prev.x, this.prev.y);
+    const smoothingFactor = Math.min(0.87, 0.85 + (rawDist - 60) / 3000);
+    const x = mousePos.x - (mousePos.x - this.prev.x) * smoothingFactor;
+    const y = mousePos.y - (mousePos.y - this.prev.y) * smoothingFactor;
+
+    this.ctx.quadraticCurveTo(
+      this.prev.x * this.scaleX, this.prev.y * this.scaleY,
+      x * this.scaleX, y * this.scaleY
+    );
+
+    this.points.push({ x: x, y: y});
+
+    this.prev.x = x;
+    this.prev.y = y;
+
+    this.ctx.stroke();
+
   }
   canvasMouseup(e) {
-    if (this.scrollable) return;
+    if (this.scrollable){
+      return;
+    }
     this.isDrawing = false;
     this.points = [];
+    this.ctx.closePath();
     this.save();
   }
   getMousePos(canvas, evt) {
@@ -373,8 +410,9 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
   }
 
   canvasTouchstart(e){
-    if (this.scrollable) return;
-    if (e.touches.length >= 2) return;
+    if (this.scrollable || e.touches.length >= 2){
+      return;
+    }
     e.preventDefault();
     const touch = e.touches[0];
     const mouseEvent = new MouseEvent('mousedown', {
@@ -385,8 +423,9 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
   }
 
   canvasTouchmove(e){
-    if (e.touches.length >= 2) return;
-    if (this.scrollable) return;
+    if (this.scrollable || e.touches.length >= 2){
+      return;
+    }
     e.preventDefault();
     const touch = e.touches[0];
     const mouseEvent = new MouseEvent('mousemove', {
@@ -397,8 +436,9 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
   }
 
   canvasTouchend(e){
-    if (e.touches.length >= 2) return;
-    if (this.scrollable) return;
+    if (this.scrollable || e.touches.length >= 2){
+      return;
+    }
     e.preventDefault();
     const mouseEvent = new MouseEvent('mouseup', {});
     this.canvas.dispatchEvent(mouseEvent);
@@ -417,30 +457,46 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
   redrawLines(){
       this.clear_canvas();
       for (let i = 0; i < this.lines.length; i++) {
-        if (!this.lines[i])
+        if (!this.lines[i]){
           this.clear_canvas();
-        else
+        }else{
           this.drawLine(this.lines[i].points,
                         this.lines[i].lineWidth,
                         this.lines[i].color,
-                        this.lines[i].opacity || .5,
+                        this.lines[i].opacity || 0.01,
                         this.lines[i].gco || 'multiply'
                         );
+        }
       }
   }
 
-  drawLine(points, lineWidth= 30, color = '255,200,0', opacity = 0.5, globalCompositeOperation){
+  drawLine(points, lineWidth= 30, color = '255,200,0', opacity = 0.01, globalCompositeOperation){
     this.ctx.beginPath();
-    this.ctx.lineWidth = lineWidth * this.scaleX;
+    this.ctx.lineWidth = Math.max(2 , lineWidth * this.scaleX);
     this.ctx.strokeStyle = this.ctx.fillStyle = 'rgba(' + color + ',' + opacity + ')';
     this.ctx.lineJoin = this.ctx.lineCap = 'round';
     this.ctx.globalCompositeOperation = globalCompositeOperation;
 
+    this.ctx.miterLimit = 10;
+
     this.ctx.moveTo(points[0].x * this.scaleX, points[0].y * this.scaleY);
+
     for (let i = 1; i < points.length; i++) {
-        this.ctx.lineTo(points[i].x * this.scaleX, points[i].y * this.scaleY);
+      this.ctx.quadraticCurveTo(
+        points[i-1].x * this.scaleX, points[i-1].y * this.scaleY,
+        points[i].x * this.scaleX, points[i].y * this.scaleY
+      );
+      this.ctx.stroke();
     }
-    this.ctx.stroke();
+
+    this.ctx.closePath();
+  }
+
+  lineDistance(x1, y1, x2, y2) {
+    // calculate euclidean distance between (x1, y1) and (x2, y2)
+    const xs = Math.pow((x2 - x1) * this.scaleX, 2);
+    const ys = Math.pow((y2 - y1) * this.scaleY, 2);
+    return Math.sqrt(xs + ys);
   }
 
   clear(){
