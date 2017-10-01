@@ -1,9 +1,10 @@
 import { Component, OnInit, Input, Output, EventEmitter, ViewChild } from '@angular/core';
 import { Router, ActivatedRoute, Params } from '@angular/router';
 import { DomSanitizer } from '@angular/platform-browser';
-import { ChaptersDBService, LessonsDBService } from '../services/coursedb.service';
+import { Chapter, Unit, Lesson, ChaptersDBService, UnitsDBService, LessonsDBService } from '../services/coursedb.service';
 import { PageService } from '../services/page.service';
 import { UserdbService } from '../services/userdb.service';
+import { AdaptiveLearningService } from '../services/adaptive-learning.service';
 
 import { QuizHeaderComponent } from './header/header.component';
 import { FooterComponent } from './footer/footer.component';
@@ -25,15 +26,18 @@ export class QuizComponent implements OnInit {
   @Output() callBack: EventEmitter<Object> = new EventEmitter();
   @Input() loaded = false;
 
-  dataFound = false;
+  chapterid :number;
+  unitid    :number;
+  lessonid  :number;
+  lesson    :Lesson;
 
-  lesson:any;
+  dataFound = false;
 
   settings:any;
   question_bank_pool:Question[] = [];     // Pool for randomly pick a question. Pop out will happen using this pool.
   userQuestion:Question[] = [];           // Questions that gives to user
   question_maxitems_count = 10;
-  
+
   current_id = 1;
   question:Question;
   canGoPrevious = false;
@@ -41,7 +45,6 @@ export class QuizComponent implements OnInit {
 
   showResult = false;
   questionAttempts = 0;
-  pattern: Array<number>= [];
   answerPattern: Array<Array<number>> = [[]];
 
   @Input() quizcount:any = 0;
@@ -49,22 +52,31 @@ export class QuizComponent implements OnInit {
   status:string = "Loading ..."
 
   quizExceptions:Array<any> = [];
-  servedQuestionCount:number;
+  servedQuestionCount:number;AdaptiveLearningService
 
   @ViewChild('header') header: QuizHeaderComponent;
   @ViewChild('footer') footer: FooterComponent;
   @ViewChild('view') view: QuizViewComponent;
-
+  @ViewChild('slideEnd') slideEnd:EndComponent;
+  
   userKey="lesson_exam_";
 
   resultsData:any={};
+
+  /* Adaptive learning values */
+  strake:number = 0; // Number of continuous correct responses
+  timeSpentOnQuiz:number = 0;
+  C:number = 0;
+  H:number = 0;
 
   constructor(
     private sanitizer: DomSanitizer, 
     private mcqService: MCQService, 
     private userdbService: UserdbService, 
     private chaptersDBService: ChaptersDBService,
+    private unitsDBService: UnitsDBService,
     private lessonsDBService: LessonsDBService,
+    private adaptiveLearningService: AdaptiveLearningService, 
     private route: ActivatedRoute,
     private pageService: PageService,
     private router: Router) { 
@@ -72,24 +84,26 @@ export class QuizComponent implements OnInit {
 
   ngOnInit() {
     this.pageService.updatePageTitle('Quiz');
-
-    this.route.params.subscribe((value: Params) => {
-      let subPath:string = value.chapter;
-
-      this.data.chapterid = value.chapter;
-      
-      this.data.unitid = value.unit;
-      if (value.unit) subPath +=  '/' + value.unit;
-
-      this.data.lessonid = value.id;
-      if (value.id) subPath +=  '/' + value.id;
-      
-      this.data.path = 'assets/data/' + subPath + '/';
-      this.startQuiz();
-    });
   }
 
   ngAfterViewInit(){
+    setTimeout(()=>{
+      this.route.params.subscribe((value: Params) => {
+        let subPath:string = value.chapter;
+
+        this.chapterid = this.chapterid = value.chapter;
+        
+        this.unitid = this.unitid = value.unit;
+        if (value.unit) subPath +=  '/' + value.unit;
+
+        this.lessonid = this.lessonid = value.id;
+        if (value.id) subPath +=  '/' + value.id;
+        
+        this.data.path = 'assets/data/' + subPath + '/';
+        this.startQuiz();
+      });
+    });
+
     this.updateResultView();
   }
 
@@ -99,6 +113,20 @@ export class QuizComponent implements OnInit {
     let w1 = document.getElementById('results').offsetWidth;
     let w2 = endComp.offsetWidth;
     endComp.style.zoom = String(w1/w2);
+  }
+
+  private getComplexity(){
+    return new Promise((resolve, reject) => {
+      let U = 0;
+      let L = 0;
+      this.chaptersDBService.getChapterById(this.chapterid).then((r:Chapter)=>{
+        U = r.units.length;                   // get units count for the specific chapter
+        r.units.forEach((element:any) => {
+            L += element.lessons.length;      // get lessons count for the specific chapter
+        });
+        resolve(L + Math.pow(U, 2));                     // calculate and return complexity value based on (C = L + U^2)
+      });
+    });
   }
 
   startQuiz(){
@@ -113,26 +141,31 @@ export class QuizComponent implements OnInit {
     this.canGoNext = false;
     this.showResult = false;
     this.questionAttempts++;
-    this.pattern = [];
     this.servedQuestionCount = 0;
     
-    let subPath:string = this.data.chapterid;
-    if (this.data.unitid) {
-      // Lesson evaluation
+    let subPath:string = this.chapterid.toString();
+
+    // get complexity for this quiz
+    this.getComplexity().then((r:number)=>{
+      this.C = r;
+    });
+
+    if (this.unitid) {
+      // db key for Lesson evaluation
       this.userKey = "lesson_exam_";
       
-      subPath += "_"+this.data.unitid
-      if (this.data.lessonid) {
-        subPath += "_"+this.data.lessonid
-        //Loading question bank
-        this.lessonsDBService.getLessonById(this.data.chapterid, this.data.unitid, this.data.lessonid)
+      subPath += "_"+this.unitid
+      if (this.lessonid) {
+        subPath += "_"+this.lessonid
+        // Loading question bank
+        this.lessonsDBService.getLessonById(this.chapterid, this.unitid, this.lessonid)
         .then((lesson:any) => {
           this.data.lesson = lesson;
           if (lesson.exam){
             if (lesson.exam.max) this.question_maxitems_count = lesson.exam.max;
             if (lesson.exam.time) this.settings.time = this.parseTime(lesson.exam.time);
           }
-          this.loadQuestionBank(this.data.chapterid, this.data.unitid, this.data.lessonid).then(val =>{
+          this.loadQuestionBank(this.chapterid, this.unitid, this.lessonid).then(val =>{
             this.dataFound = val;
             this.status = '';
           });
@@ -143,12 +176,13 @@ export class QuizComponent implements OnInit {
       this.userdbService.get(this.userKey+subPath).then((res:any)=>{
         if (res){
           this.settings = res.settings;
-          this.questionAttempts = res.tries+1;
+          if (res.tries) this.questionAttempts = res.tries+1;
+          if (res.strake) this.strake = res.strake;
         }
       });
-    } else if (this.data.chapterid) {
-      // Chapter evaluation
-      this.loadQuestionBank(this.data.chapterid, null, null).then(val =>{
+    } else if (this.chapterid) {
+      // db key for Chapter evaluation
+      this.loadQuestionBank(this.chapterid, null, null).then(val =>{
         this.dataFound = val;
         this.loaded = true;
         this.status = '';
@@ -157,7 +191,8 @@ export class QuizComponent implements OnInit {
       this.userdbService.get(this.userKey+subPath).then((res:any)=>{
         if (res){
           this.settings = res.settings;
-          this.questionAttempts = res.tries+1;
+          if (res.tries) this.questionAttempts = res.tries+1;
+          if (res.strake) this.strake = res.strake;
         }
       });
     } else {
@@ -170,9 +205,9 @@ export class QuizComponent implements OnInit {
       let CQBService = new ChapterQuestionBankService("stb_science_chap"+chapter+"_qb")
       if (unit)
         CQBService.getQuestions(unit, lesson)
-        .then(result =>
-          this.renderQuestions(result).then(r=>resolve(r)).catch(r=>reject(r))
-        );
+        .then(result =>{
+            this.renderQuestions(result).then(r=>resolve(r)).catch(r=>reject(r));
+        });
       else
         this.chaptersDBService.getChapterById(chapter)
         .then((data:any)=>{
@@ -182,9 +217,9 @@ export class QuizComponent implements OnInit {
             if (data.exam.time) this.settings.time = this.parseTime(data.exam.time);
           }
           CQBService.getAllQuestions(filter)
-          .then(result =>
+          .then(result => {
             this.renderQuestions(result).then(r=>resolve(r)).catch(r=>reject(r))
-          );
+          });
         });
     });
   }
@@ -234,28 +269,68 @@ export class QuizComponent implements OnInit {
       this.processResult();
     }
 
-    this.question = this.pickARandomQuestion();
-    this.question.id = this.userQuestion.length + 1;
-    this.userQuestion.push(this.question);
-    if (this.question.userAnswer == undefined) this.question.userAnswer = [];
+    let quest = this.pickARandomQuestion();
+    quest.id = this.userQuestion.length + 1;
+    this.userQuestion.push(quest);
+    if (quest.userAnswer == undefined) quest.userAnswer = [];
     
-    if (this.question.multiple){
-      this.question.type = 'checkbox';
+    if (quest.multiple){
+      quest.type = 'checkbox';
     } else {
-      this.question.type = 'radio';
+      quest.type = 'radio';
     }
      
-    this.view.question = this.question;
+    this.view.question = quest;
     this.view.ngOnInit();
     //this.update();
   
+    this.timeSpentOnQuiz = Date.now();
+    this.question = quest;
+
+    let T:number = 0;
+    let qid = this.chapterid + "_" + this.question._id;
+    this.userdbService.get('quiz_log').then((res:any)=>{
+      if (res[qid] == undefined) {
+        res[qid] = [];
+        T = 1;
+      } else {
+        let l = res[qid];
+        let d = l[l.length-1].date;
+        T = this.dateDiffInDays(new Date(d), new Date()) + 1;
+      }
+      this.updateAdaptiveValues(this.question, qid, T, res);
+    }).catch(r=>{
+      let res = {};
+      res[qid] = [];
+      T = 1;
+      this.updateAdaptiveValues(this.question, qid, T, res);
+    });
+
   }
+
+  private updateAdaptiveValues(quest:Question, qid:any, T:any, resourse:any){
+    // Calculate adaptive weight for a question - Weighted Moving average
+    let timespent = Math.floor((Date.now() - this.timeSpentOnQuiz)/1000);
+    quest.adaptive_weight = AdaptiveLearningService.calculateWeight(T, this.C);
+    quest.adaptive_days = T;
+    quest.timespent = timespent;
+    resourse[qid].push({
+      date: Date.now(),
+      attempt:this.questionAttempts,
+      weight: quest.adaptive_weight,
+      timespent: timespent
+    });
+    this.userdbService.put('quiz_log', resourse);
+  }
+
+
   //navigate to next question
   doNextQuestion(){
     /* if (!this.showResult && this.current_id < this.quizcount){
       this.getQuestion(this.current_id + 1);
     } */
   }
+
   //navigate to previous question
   doPrevQuestion(){
     /* if (!this.showResult && this.current_id > 1){
@@ -283,22 +358,7 @@ export class QuizComponent implements OnInit {
     }
   }
 
-  grade(a, c, m){
-    return Math.round(a * m / c);
-  }
-  gradePercentage(a, m){
-    return Math.round(a * 100 / m).toString() + '%';
-  }
-  resultCallBack(data){
-    this.showResult = false;
-    if (data == 'retry'){
-      this.startQuiz();
-    } else {
-      this.data.chapterid;
-      this.data.unitid;
-      this.router.navigate(['unit', this.data.chapterid, this.data.id ]);
-    }
-  }
+
 
   // Updating the pageination
   /* update(){
@@ -311,15 +371,17 @@ export class QuizComponent implements OnInit {
     this.quizcountArray = Array(<number>c).fill(0).map((x,i)=>i+step+1); 
   }*/
 
-  submitAnswer(){
+  private submitAnswer(){
     let correct = true;
     let u = this.question.userAnswer;
     let a = this.question.correct;
 
-    this.answerPattern[this.question.id] = this.question.pattern;
+    this.answerPattern[this.question._id] = this.question.pattern;
 
     /* if (this.question.multiple)
     this.question.isCorrect = a.indexOf(u) > -1; */
+    
+    // Mark mcq
     let found = 0;
     for (let i = 0; i < u.length; i++){
       for (let j = 0; j < a.length; j++){
@@ -331,19 +393,36 @@ export class QuizComponent implements OnInit {
     }
     if (found != a.length) correct = false;
     this.question.isCorrect = correct;
-    /* if (this.current_id == this.quizcount)
-      this.processResult();
-    else
-      this.doNextQuestion(); */
 
+    if (correct) this.strake++; else this.strake = 0;
+
+    // Get next question
     this.getQuestion();
   }
 
-  processResult(){
+  
+  private processResult(){
     this.header.stopTimer();
 
+    let X1 = 0, X2 = 0, X3 = 0, X4 = 0, X5 = 0;
+    let Z = 0;
+    
+    let W1 = AdaptiveLearningService.adaptive_w1;
+    let W2 = AdaptiveLearningService.adaptive_w2;
+    let W3 = AdaptiveLearningService.adaptive_w3;
+    let W4 = AdaptiveLearningService.adaptive_w4;
+    let W5 = AdaptiveLearningService.adaptive_w5;
+
+    let X2Data = [];
+    
     let corrects = 0;
+    
+    let questionList:Array<any> = [];
+    
     this.userQuestion.forEach((e:Question) => {
+      questionList.push(e._id);
+      // days, complexity, isCorrect
+      X2Data.push([ e.adaptive_days, this.C, e.isCorrect ? 1 : 0]);
       if (e.isCorrect) corrects++;
     });
 
@@ -351,48 +430,80 @@ export class QuizComponent implements OnInit {
     const isPassed = c_grade >= this.settings.passgrade;
 
     this.resultsData = {
-      marks       : c_grade,
-      max_mark    : this.settings.maxgrade,
-      corrects    : corrects,
-      wrongs      : this.quizcount - corrects,
-      outof       : corrects + '/' + this.quizcount,
-      percentage  : this.gradePercentage(corrects, this.quizcount),
-      tries       : this.questionAttempts,
-      isPassed    : isPassed,
-      pattern     : this.pattern,
+      marks         : c_grade,
+      max_mark      : this.settings.maxgrade,
+      corrects      : corrects,
+      wrongs        : this.quizcount - corrects,
+      outof         : corrects + '/' + this.quizcount,
+      percentage    : this.percentage(corrects, this.quizcount),
+      tries         : this.questionAttempts,
+      isPassed      : isPassed,
+      questions     : questionList,
+      strake        : this.strake,
+      settings      : this.settings,
       answerPattern : this.answerPattern,
-      settings    : this.settings,
-      feedback    : isPassed ? 'සුබ පැතුම්. මෙම පාඩම සම්බන්දයෙන් ඔබගේ දැනුම ඉහල මට්ටමක පවතී.' :
+      feedback      : isPassed ? 'සුබ පැතුම්. මෙම පාඩම සම්බන්දයෙන් ඔබගේ දැනුම ඉහල මට්ටමක පවතී.' :
                                 'මෙම පාඩම සම්බන්දයෙන් ඔබගේ දැනුම සාමාන්‍ය මට්ටමක පවතී.' 
     };
-    /* this.resultsPage.data = this.resultsData;
-    this.resultsPage.lesson = this.lesson;
-    this.resultsPage.unitid   = this.data.unitid;
-    this.resultsPage.lessonid = this.data.lessonid; */
 
-    let subPath:string = this.data.chapterid;
-    if (this.data.unitid) subPath += "_"+this.data.unitid
-    if (this.data.lessonid) subPath += "_"+this.data.lessonid
+    let subPath:string = this.chapterid.toString();
+    if (this.unitid) subPath += "_"+this.unitid
+    if (this.lessonid) subPath += "_"+this.lessonid
 
     let key:string = this.userKey+subPath;
     this.userdbService.put(key, this.resultsData);
-    //this.resultsPage.update();
+    /* this.resultsPage.update(); */
+    
+    // Calculating adaptive weight --------------
+    X1 = this.strake;
+    X2 = AdaptiveLearningService.calculateX2(X2Data);
+    X3 = this.userQuestion.length;
+    X4 = corrects;
+    X5 = this.percentage(corrects, this.quizcount);
+
+    Z = (W1*X1 + W2*X2 + W3*X3 + W4*X4 + W5*X5) / (W1+W2+W3+W4+W5);
+
+    let Knowladge = 1/ (1 - Math.pow(Math.E, -Z) ) * 100;
+    
+    // ------------------------------------------
 
     this.showResult = true;
     this.updateResultView();
   }
 
-  @ViewChild('slideEnd') slideEnd:EndComponent;
-  updateResultView(){
+
+  private updateResultView(){
     const bg: HTMLDivElement = <HTMLDivElement>document.getElementById('results');
     let parentElementHeight = bg.parentElement.parentElement.clientHeight;
     let parentElementWidth = bg.parentElement.parentElement.clientWidth;
+    this.slideEnd.chapter = this.chapterid;
+    this.slideEnd.unit = this.unitid;
+    this.slideEnd.lesson = this.lesson;
     this.slideEnd.heading = undefined;
     this.slideEnd.updateButtons((this.data.marks*100/this.data.max_mark) > 69 ? 'shortnote' : 'lesson');
     this.slideEnd.slideScale(parentElementHeight-100, parentElementWidth);
   }
 
-  parseTime(timestamp:any){
+  private resultCallBack(data){
+    this.showResult = false;
+    if (data == 'retry'){
+      this.startQuiz();
+    } else {
+      this.chapterid;
+      this.unitid;
+      this.router.navigate(['unit', this.chapterid, this.data.id ]);
+    }
+  }
+
+
+  // support functions
+  private grade(a, c, m){
+    return Math.round(a * m / c);
+  }
+  private percentage(val, max){
+    return Math.round(val * 100 / max);
+  }
+  private parseTime(timestamp:any){
     if (typeof timestamp == "number"){
       return timestamp;
     } else if (typeof timestamp == "string"){
@@ -411,4 +522,11 @@ export class QuizComponent implements OnInit {
       return finalTime;
     }
   }
+  private dateDiffInDays(a, b) {
+    let _MS_PER_DAY = 1000 * 60 * 60 * 24;
+    let utc1 = Date.UTC(a.getFullYear(), a.getMonth(), a.getDate());
+    let utc2 = Date.UTC(b.getFullYear(), b.getMonth(), b.getDate());
+    return Math.floor((utc2 - utc1) / _MS_PER_DAY);
+  }
+
 }

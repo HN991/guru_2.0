@@ -16,6 +16,7 @@ import { QuizResultComponent }  from './result/result.component';
 import { FooterComponent }      from './footer/footer.component';
 
 import { DialogsModule }        from '../lesson/dialogs/dialogs.module';
+import { AdaptiveLearningService } from '../services/adaptive-learning.service';
 
 @NgModule({
   imports: [
@@ -36,7 +37,8 @@ import { DialogsModule }        from '../lesson/dialogs/dialogs.module';
     FooterComponent
   ],
   providers: [
-    MCQService
+    MCQService,
+    AdaptiveLearningService
   ]
 })
 export class QuizModule { }
