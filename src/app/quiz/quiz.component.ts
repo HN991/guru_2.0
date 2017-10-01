@@ -37,7 +37,7 @@ export class QuizComponent implements OnInit {
   question_bank_pool:Question[] = [];     // Pool for randomly pick a question. Pop out will happen using this pool.
   userQuestion:Question[] = [];           // Questions that gives to user
   question_maxitems_count = 10;
-  
+
   current_id = 1;
   question:Question;
   canGoPrevious = false;
