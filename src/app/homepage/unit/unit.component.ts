@@ -61,6 +61,7 @@ export class LessoninfoComponent implements OnInit {
               let key:string = 'lesson_exam_'+value.chapter+"_"+value.id+"_"+element.id;
               this.userdbService.get(key).then((res:any)=>{
                 element.marks = Math.ceil(res.marks*100/res.max_mark);
+                element.knowladge = res.knowladge;                
               }).catch(()=>{
                 element.marks = 0;
               });

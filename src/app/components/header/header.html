@@ -21,13 +21,13 @@
     </div>-->
 
       <span flex="25" class="left-btnset">
-        <button md-icon-button *ngIf="current_page=='home'" (click)="switchView()" [mdTooltip]="view?'view_list':'view_module'" tapSound="button">
+        <button md-icon-button *ngIf="current_page=='home'" (click)="switchView()" [mdTooltip]="view?'view_list':'view_module'">
           <md-icon class="tc-blue-500">{{view?'view_list':'view_module'}}</md-icon>
         </button>
 
-        <button md-icon-button *ngIf="current_page!='home'" (click)="home()" mdTooltip="Home" tapSound="button"><md-icon class="tc-blue-500">home</md-icon></button>
-        <button md-icon-button *ngIf="current_page!='home'" (click)="showMenu()" mdTooltip="Menu" tapSound="button"><md-icon class="tc-blue-500">menu</md-icon></button>
-        <button md-icon-button *ngIf="current_page!='home'" (click)="back()" mdTooltip="Back" tapSound="button"><md-icon class="tc-blue-500">chevron_left</md-icon></button>
+        <button md-icon-button *ngIf="current_page!='home'" (click)="home()" mdTooltip="Home"><md-icon class="tc-blue-500">home</md-icon></button>
+        <button md-icon-button *ngIf="current_page!='home'" (click)="showMenu()" mdTooltip="Menu"><md-icon class="tc-blue-500">menu</md-icon></button>
+        <button md-icon-button *ngIf="current_page!='home'" (click)="back()" mdTooltip="Back"><md-icon class="tc-blue-500">chevron_left</md-icon></button>
       </span>
 
       <span flex>
@@ -35,7 +35,7 @@
           <p *ngIf="pageTitle != ''" class="page_title">{{pageTitle}}</p>
           <p class="page_title">
             <a *ngFor="let crumb of breadCrumb; let i = index"
-                routerLink="{{crumb.url}}" tapSound="button" routerLinkActive="active" class="pagetitle-link">{{crumb.name}} <span *ngIf="i<breadCrumb.length-1" > <i class="material-icons" style="vertical-align: middle; font-size: 18px">keyboard_arrow_right</i> </span></a>
+                routerLink="{{crumb.url}}" routerLinkActive="active" class="pagetitle-link">{{crumb.name}}<span *ngIf="i<breadCrumb.length-1" > <i class="material-icons" style="vertical-align: middle; font-size: 18px">keyboard_arrow_right</i> </span></a>
           </p>
         </span>
       </span>
@@ -99,10 +99,10 @@ setColor
       </span>
 
       <span flex *ngIf="largeHeader" id="extra-buttons">
-        <button md-icon-button (click)="bookmark()" tapSound="button" mdTooltip="Bookmarks"><md-icon class="tc-blue-500" svgIcon="tb_bookmark"></md-icon></button>
-        <button md-icon-button (click)="tags()" tapSound="button" mdTooltip="Tags"><md-icon class="tc-blue-500" svgIcon="tb_tags"></md-icon></button>
-        <button md-icon-button (click)="summary()" tapSound="button" mdTooltip="Summary"><md-icon class="tc-blue-500" svgIcon="tb_summary"></md-icon></button>
-        <button md-icon-button (click)="textbook()" tapSound="button" mdTooltip="Textbook"><md-icon class="tc-blue-500" svgIcon="tb_textbook"></md-icon></button>
+        <button md-icon-button (click)="bookmark()" mdTooltip="Bookmarks"><md-icon class="tc-blue-500" svgIcon="tb_bookmark"></md-icon></button>
+        <button md-icon-button (click)="tag()" mdTooltip="Tag"><md-icon class="tc-blue-500" svgIcon="tb_tags"></md-icon></button>
+        <button md-icon-button (click)="summary()" mdTooltip="Summary"><md-icon class="tc-blue-500" svgIcon="tb_summary"></md-icon></button>
+        <button md-icon-button (click)="textbook()" mdTooltip="Textbook"><md-icon class="tc-blue-500" svgIcon="tb_textbook"></md-icon></button>
         <!--<button md-icon-button (click)="home()"><md-icon class="tc-blue-500">local_offer</md-icon></button>
         <button md-icon-button (click)="home()"><md-icon class="tc-blue-500">subject</md-icon></button>
         <button md-icon-button (click)="home()"><md-icon class="tc-blue-500">book</md-icon></button>

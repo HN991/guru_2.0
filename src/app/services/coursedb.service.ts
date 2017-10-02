@@ -11,6 +11,7 @@ export class Chapter{
     poster:string = '';
     objective:string = '';
     summary:string = '';
+    knowladge:number = 0;
     exam:any = '';
     units:Array<number>;
 }
@@ -18,6 +19,7 @@ export class Unit{
     id:number;
     name:string = '';
     color:string = '';
+    knowladge:number = 0;
     lessons:Array<number>;
 }
 export class Lesson{
@@ -28,6 +30,7 @@ export class Lesson{
     shortnote:number;
     textbook:number;
     marks:number = 0;
+    knowladge:number = 0;
     activity:Activity[];
     content:Content[];
 }

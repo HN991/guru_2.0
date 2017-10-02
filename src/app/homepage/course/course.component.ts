@@ -4,8 +4,9 @@ import { Router, ActivatedRoute, Params } from '@angular/router';
 import { ChaptersDBService, UnitsDBService, LessonsDBService, 
   TextbookDBService, ShortnoteDBService,
   Chapter, Unit } from '../../services/coursedb.service';
-import { IconService }    from '../../services/icon.service';
-import { PageService }    from '../../services/page.service';
+import { IconService } from '../../services/icon.service';
+import { PageService } from '../../services/page.service';
+import { UserdbService } from '../../services/userdb.service';
 
 
 @Component({
@@ -17,12 +18,14 @@ export class InfoComponent implements OnInit {
   @Input() data: any= {units: []};
   @Output() callBack: EventEmitter<Object> = new EventEmitter();
   poster: any = '';
-
+  
   constructor(
     private chaptersDBService: ChaptersDBService,
     private unitsDBService: UnitsDBService,
+    private lessonsDBService: LessonsDBService,
     private iconService: IconService,
     private route: ActivatedRoute,
+    private userdbService: UserdbService,
     private router: Router,
     private pageService: PageService
   ) { }
@@ -40,6 +43,16 @@ export class InfoComponent implements OnInit {
           }
           this.unitsDBService.getAllUinits(this.data.id).then(data => {
             this.data.units = data;
+            data.forEach(u => {
+              u.knowladge = 0;
+              u.lessons.forEach(l => {
+                  let key:string = 'lesson_exam_'+this.data.id+"_"+u.id+"_"+l.id;
+                  this.userdbService.get(key).then((res:any)=>{
+                    this.data.units[u.id].knowladge += res.knowladge;                
+                  }).catch(()=>{
+                  });
+              });
+            });
           });
         });
     }));

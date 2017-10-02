@@ -3,7 +3,7 @@ import { Component, Input, Output, EventEmitter,
 import { Headers, Http }                from '@angular/http';
 import { VgCoreModule, VgAPI, VgPlayer, VgMedia, VgEvents, VgFullscreenAPI } from 'videogular2/core';
 import { ContentComponentInterface }    from '../contents';
-
+import { StudenttextbookDBService }  from '../../services/studenttextbook.dbservice.service';
 import 'rxjs/Rx';
 
 @Component({
@@ -22,6 +22,7 @@ export class VideoComponent implements ContentComponentInterface, OnDestroy {
 
   constructor(
     public http: Http,
+    public studenttextbookDBService: StudenttextbookDBService
     ){
   }
   onChangeFullscreen(){
@@ -38,6 +39,17 @@ export class VideoComponent implements ContentComponentInterface, OnDestroy {
     video.addEventListener('loadeddata', function() {
         _t.callBack.emit({loaded: true});
     }, false);
+    this.subscriptions.push(
+      this.studenttextbookDBService.studentTextBook$.subscribe(data=>{
+        if(data){
+            console.log(data);
+            this.api.pause();
+        }else{
+            console.log(data);
+            this.api.play();
+        }
+      })
+    );
   }
 
   ngOnDestroy() {
