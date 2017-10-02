@@ -52,7 +52,7 @@
             <!--<span class="color-box erase" style="background-color: rgba(255,255,255,255)" (click)="colorBoxClick()"></span>-->
             <div id="canvas-wrapper" style="position: relative;" [ngClass]="iconClass">
                 <canvas id="canvas" [ngClass]="{'scroll':scrollable==true}"
-                    style="background-color: transparent; position: absolute; top: 0; left: 0;"
+                    style="background-color: transparent; position: absolute; top: 0; left: 0;opacity:0.7"
                     (mousedown)  = "canvasMousedown($event)"
                     (mousemove)  = "canvasMousemove($event)"
                     (mouseup)    = "canvasMouseup($event)"

@@ -2,18 +2,28 @@ import { Injectable } from '@angular/core';
 
 @Injectable()
 export class SoundService {
-  private sound:any
+  private sounds = [];
+
+  private clips = [
+    "click1",
+    "click2"
+  ]
 
   constructor() {
-    this.sound = new Audio();
+    this.clips.forEach(clip => {
+      this.sounds[clip] = new Audio();
+      this.sounds[clip].src = './assets/sounds/' + clip + ".mp3";
+      this.sounds[clip].load();
+    });
   }
 
   load(src:string, type:string="audio/mpeg", autoplay:boolean = true){
-    this.sound.src = src;    
-    this.sound.setAttribute("src",src);
-    this.sound.load();
-    if (autoplay){
-      this.sound.play();
+  }
+
+  play(clip: string){
+    if(this.sounds[clip] !== undefined){
+      //this.sounds[clip].stop();
+      this.sounds[clip].play();
     }
   }
 
