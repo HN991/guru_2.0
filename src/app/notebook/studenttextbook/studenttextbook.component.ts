@@ -68,7 +68,6 @@ private addeditor(){
     document.getElementById("my-notetextbox").innerText=this.getdataTextbook.data;
     tinymce.init({
       selector: '#my-notetextbox',
-      plugins: ['link', 'paste', 'table'],
       skin_url: '/assets/skins/lightgray',
       setup: editor => {
         this.editor = editor;
