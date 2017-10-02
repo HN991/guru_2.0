@@ -21,6 +21,7 @@ export class StudenttextbookComponent implements OnInit {
 
 @Input() elementId: String;
 @Output() onEditorKeyup = new EventEmitter<any>();
+
 chapter:string;
 units:string;
 lesson:string;
@@ -31,6 +32,7 @@ getdataTextbook:any={
 "units":"",
 "lesson":"",
 "data":""};
+
 
   constructor(public dialogRef: MdDialogRef<StudenttextbookComponent>
   ,public http: Http,private studenttextbookDBService: StudenttextbookDBService, ) { }
@@ -66,6 +68,7 @@ getdataTextbook:any={
 private addeditor(){
     console.log(this.getdataTextbook.data);
     document.getElementById("my-notetextbox").innerText=this.getdataTextbook.data;
+    this.studenttextbookDBService.studentTextBook$.emit(true);
     tinymce.init({
       selector: '#my-notetextbox',
       skin_url: '/assets/skins/lightgray',
@@ -82,6 +85,7 @@ private addeditor(){
 ngOnDestroy() {
     this.savenotebook()
     tinymce.remove(this.editor);
+    this.studenttextbookDBService.studentTextBook$.emit(false);
   }
 // private schedule(seconds){
 //   let timer = Observable.timer(seconds);

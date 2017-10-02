@@ -1,4 +1,4 @@
-import { NgZone, Injectable } from '@angular/core';
+import { NgZone, Injectable ,EventEmitter} from '@angular/core';
 import { PouchDBService } from './pouchdbservice.service';
 import { Headers, Http } from '@angular/http';
 import * as PouchDB from 'pouchdb';
@@ -13,7 +13,7 @@ export class StudenttextbookDBService extends PouchDBService {
   //private databaseName: any;
   //private database: any;
   //private listener: EventEmitter<any> = new EventEmitter();
-
+public studentTextBook$ : EventEmitter<any>=new EventEmitter();
   public constructor(private zone: NgZone) {
     /*
     if (!this.isInstantiated) {

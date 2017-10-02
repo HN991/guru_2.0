@@ -59,90 +59,6 @@
         height: 50px;
       }
     }
-<<<<<<< HEAD
-  }
-
-  .separator {
-    width: 1px;
-    height: 50px;
-    //display: inline-flex;
-    display: block;
-    float: left;
-    border-left: 1px solid #777777
-  }
-
-  #colors {
-    display: inline-flex;
-    float: left;
-  }
-  #toggles {
-    display: inline-flex;
-    float: left;
-  }
-  #ctrls {
-    display: inline-flex;
-    float: left;
-
-    /deep/ button {
-      width: 50px;
-    }
-  }
-
-  /deep/ md-button-toggle-group {
-    box-shadow: none;
-    float: left;
-    /deep/ md-button-toggle {
-      width: 40px;
-      height: 40px;
-      flex-shrink: 0;
-      padding: 6px;
-
-      .mat-button-toggle-label {
-        /deep/ .mat-button-toggle-label-content {
-          padding: 0 8px;
-        }
-        .mat-button-toggle-label-content :hover{
-          background-color: #00E676;
-        }
-      }
-
-      &.mat-button-toggle-checked {
-        background-color: #626262;
-      }
-    }
-  }
-
-  /deep/ .mat-icon-button {
-    margin: 0;
-  }
-
-  #brush:hover{
-    background-color: #626262;
-  }
-
-  #canvas-wrapper.eraser {
-    cursor: url('../../assets/tools/eraser.png') 4 12, auto;
-  }
-
-  #canvas-wrapper.pencil {
-    cursor: url('../../assets/tools/pencil.png') 4 12, auto;
-  }
-
-  #canvas-wrapper.brush {
-    cursor: url('../../assets/tools/brush.png') 4 12, auto;
-  }
-
-  #canvas-wrapper.scroll {
-    cursor: url('../../assets/tools/hand.png') 4 12, auto;
-  }
-
-  #canvas-wrapper {
-    height: 100%;
-    overflow: hidden;
-    overflow-y: auto;
-  }
-
-=======
 
     .separator {
       width: 1px;
@@ -206,7 +122,6 @@
     overflow-y: auto;
   }
 
->>>>>>> ui improvement
   md-spinner {
     height: 100%;
     position: absolute;
