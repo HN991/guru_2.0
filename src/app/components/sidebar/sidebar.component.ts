@@ -1,6 +1,6 @@
 import { Component, OnInit, Input, Output, ViewChild, EventEmitter } from '@angular/core';
 import { Router, ActivatedRoute, Params }               from '@angular/router';
-import { ChaptersDBService, UnitsDBService, LessonsDBService, 
+import { ChaptersDBService, UnitsDBService, LessonsDBService,
   TextbookDBService, ShortnoteDBService } from '../../services/coursedb.service';
 import { IconService } from '../../services/icon.service';
 import { PageService } from '../../services/page.service';
@@ -57,7 +57,7 @@ export class SidebarComponent implements OnInit {
             if (pageData[0] == 'unit') {
               this.unitsDBService.getUnitById(chapter.id, Number(pageData[2])).then((unit: any) => {
                 this.selectedUnit = unit;
-              }); 
+              });
             }
           })
         });

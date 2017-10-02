@@ -1,6 +1,6 @@
 <div #contentDiv id="contentDiv" [style.background-image]="'url(assets/question/backgroundImg/'+data.background+'.png)'">
     <div id="dragDropMainDiv" class='wrapper' [style.width]="(data.mainImage.width*scale)+'px'" >
-        <img id="mainImage" class="question-img" [style.width]="(data.mainImage.width*scale)+'px'" [style.height]="(data.mainImage.height*scale)+'px'" src="assets/question/short-answer/{{data.questionid}}.png">      
+        <img id="mainImage" class="question-img" [style.width]="(data.mainImage.width*scale)+'px'" [style.height]="(data.mainImage.height*scale)+'px'" src="assets/question/short-answer/{{data.questionid}}.png">
 
       <div id="elementDropArea" style="" >
         <input type="text" *ngFor="let answerBox of data.answerBoxes" id={{answerBox.id}} class='container question-answers-box' [style.left]="answerBox.left*scale+'px'" [style.top]="answerBox.top*scale+'px'" [style.width]="answerBox.width*scale+'px'" [style.height]="answerBox.height*scale+'px'"  [style.padding]="answerBox.padding*scale+'px'"/>
@@ -10,60 +10,60 @@
         <div *ngFor="let feedbackBox of data.feedbackBoxes" id={{feedbackBox.id}} class='container question-feedback-box' [style.left]="feedbackBox.left*scale+'px'" [style.top]="feedbackBox.top*scale+'px'" [style.width]="feedbackBox.width*scale+'px'" [style.height]="feedbackBox.height*scale+'px'"  [style.padding]="feedbackBox.padding*scale+'px'"></div>
       </div>
 
-    <img id="doneImage" *ngIf="!this.review" (click)="done_btn()" class="done-img" [style.width]="(doneImage.width*scale)+'px'" [style.height]="(doneImage.height*scale)+'px'" [style.top]="doneImage.top*scale+'px'" [style.left]="doneImage.left*scale+'px'" src="assets/question/short-answer/{{data.questionid}}/confirm.png">            
+    <img id="doneImage" *ngIf="!this.review" (click)="done_btn()" class="done-img" [style.width]="(doneImage.width*scale)+'px'" [style.height]="(doneImage.height*scale)+'px'" [style.top]="doneImage.top*scale+'px'" [style.left]="doneImage.left*scale+'px'" src="assets/question/short-answer/{{data.questionid}}/confirm.png">
     </div>
     <md-chip class="button-groups-alert" id ="confirm-alert"
-        color="accent" 
+        color="accent"
         selected="true"
         >
         ක්‍රියකාරකම අසම්පූර්ණයි. නැවත උත්සාහ කරන්න
       </md-chip>
-  <div *ngIf="this.review" class="button-group"  [style.width]="contentDivWidth+'px'" [style.height]="(buttonGroup.height*buttonScale)+'px'" [style.background-image]="'url(assets/question/buttonGroup/theme1/buttonConnector.png)'">  
+  <div *ngIf="this.review" class="button-group"  [style.width]="contentDivWidth+'px'" [style.height]="(buttonGroup.height*buttonScale)+'px'" [style.background-image]="'url(assets/question/buttonGroup/theme1/buttonConnector.png)'">
    <div class="button-groups-button-div"
    [style.width]="(data.mainImage.width*buttonScale)+'px'">
-        <img  class="button-mainImg" 
-         [style.width]="(data.mainImage.width*buttonScale)+'px'" 
+        <img  class="button-mainImg"
+         [style.width]="(data.mainImage.width*buttonScale)+'px'"
          src="assets/question/buttonGroup/theme1/buttonImg.png">
 
-    <img  (click)="back()" class="button-groups-button"
+    <img  (click)="back()" class="button-groups-button" tapSound="lesson" tapSound="lesson"
           [style.width]="(buttonGroup.back.width*buttonScale)+'px'"
-          [style.height]="(buttonGroup.back.height*buttonScale)+'px'" 
+          [style.height]="(buttonGroup.back.height*buttonScale)+'px'"
           [style.top]="buttonGroup.back.top*buttonScale+'px'"
           [style.left]="buttonGroup.back.left*buttonScale+'px'"
           [src]="backImagesrc" >
-    
-      <img  (click)="next()" class="button-groups-button" [ngClass]="{'btn-disabled':data.next}"
+
+      <img  (click)="next()" class="button-groups-button" [ngClass]="{'btn-disabled':data.next}" tapSound="lesson"
             [style.width]="(buttonGroup.next.width*buttonScale)+'px'"
-            [style.height]="(buttonGroup.next.height*buttonScale)+'px'" 
-            [style.top]="buttonGroup.next.top*buttonScale+'px'"
-            [style.left]="buttonGroup.next.left*buttonScale+'px'"
-            src="assets/question/buttonGroup/theme1/next.png">
-            
-       <img   (click)="finished_btn()" *ngIf="data.next" class="button-groups-button"
-            [style.width]="(buttonGroup.next.width*buttonScale)+'px'"
-            [style.height]="(buttonGroup.next.height*buttonScale)+'px'" 
+            [style.height]="(buttonGroup.next.height*buttonScale)+'px'"
             [style.top]="buttonGroup.next.top*buttonScale+'px'"
             [style.left]="buttonGroup.next.left*buttonScale+'px'"
             src="assets/question/buttonGroup/theme1/next.png">
 
-      <img   (click)="done_btn()" class="button-groups-button"
+       <img   (click)="finished_btn()" *ngIf="data.next" class="button-groups-button" tapSound="lesson"
+            [style.width]="(buttonGroup.next.width*buttonScale)+'px'"
+            [style.height]="(buttonGroup.next.height*buttonScale)+'px'"
+            [style.top]="buttonGroup.next.top*buttonScale+'px'"
+            [style.left]="buttonGroup.next.left*buttonScale+'px'"
+            src="assets/question/buttonGroup/theme1/next.png">
+
+      <img   (click)="done_btn()" class="button-groups-button" tapSound="lesson"
             [style.width]="(buttonGroup.confirm.width*buttonScale)+'px'"
-            [style.height]="(buttonGroup.confirm.height*buttonScale)+'px'" 
+            [style.height]="(buttonGroup.confirm.height*buttonScale)+'px'"
             [style.top]="buttonGroup.confirm.top*buttonScale+'px'"
             [style.left]="buttonGroup.confirm.left*buttonScale+'px'"
             src="assets/question/buttonGroup/theme1/confirm.png">
-      
-    
-      
 
-      <img  class="button-groups-button" (click)="correct_answer()"
+
+
+
+      <img  class="button-groups-button" (click)="correct_answer()" tapSound="lesson"
             [style.width]="(buttonGroup.correctAnswer.width*buttonScale)+'px'"
-            [style.height]="(buttonGroup.correctAnswer.height*buttonScale)+'px'" 
+            [style.height]="(buttonGroup.correctAnswer.height*buttonScale)+'px'"
             [style.top]="buttonGroup.correctAnswer.top*buttonScale+'px'"
             [style.left]="buttonGroup.correctAnswer.left*buttonScale+'px'"
             [src]="correctImagesrc">
 
     </div>
- 
+
   </div>
 </div>

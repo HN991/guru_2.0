@@ -1,12 +1,22 @@
-<p>
-  Bookmark
-</p>
+<div>
 
-<!--<md-input-container>-->
-  <!--<input mdInput placeholder="Name" value="" #bookmarkName>-->
-<!--</md-input-container>-->
+  <p>Add a Tag</p>
 
-<!--<p>-->
-  <!--<button md-button (click)=""><md-icon>add</md-icon> Add</button>-->
-  <!--<button md-button (click)="">Cancel</button>-->
-<!--</p>-->
+  <md-input-container class="full-width">
+    <input mdInput placeholder="Create New" value="">
+  </md-input-container>
+
+  <md-select #colorselect floatPlaceholder="never" [(ngModel)]="color" class="header-select-color" tapSound="button">
+    <md-option *ngFor="let color of colorPalette; let i = index" [value]="color">
+                <span class="color-box" [style.backgroundColor]="'rgb('+color+')'" >
+                </span>
+    </md-option>
+  </md-select>
+
+  <p>
+    <button md-button >Add</button>
+    <button md-button >Cancel</button>
+  </p>
+
+
+</div>

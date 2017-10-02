@@ -16,6 +16,7 @@ import { QuizResultComponent }  from './result/result.component';
 import { FooterComponent }      from './footer/footer.component';
 
 import { DialogsModule }        from '../lesson/dialogs/dialogs.module';
+import { DirectivesModule } from '../directives/directives.module';
 
 @NgModule({
   imports: [
@@ -24,7 +25,8 @@ import { DialogsModule }        from '../lesson/dialogs/dialogs.module';
     MdDialogModule,
     QuizRoutingModule,
     CovalentPagingModule,
-    DialogsModule
+    DialogsModule,
+    DirectivesModule
   ],
   declarations: [
     MCQComponent,

@@ -14,17 +14,17 @@
                     <div layout="column" id="actions">
                         <div layout="row" flex="80">
                             <span flex style="padding: 0 20px;">
-                                <button md-raised-button primary id="submit" 
-                                class="btn bgc-grey-300" 
+                                <button md-raised-button primary id="submit"
+                                class="btn bgc-grey-300"
                                 [ngClass]="{'bgc-blue-600 selected':question && question.isAnswered != undefined && question.isAnswered == true, 'bgc-grey-300':question && question.isAnswered != undefined && !question.isAnswered}"
-                                (click)="submitAnswer()">තහවුරු කරන්න</button>
+                                (click)="submitAnswer()" tapSound="button">තහවුරු කරන්න</button>
                             </span>
                         </div>
                         <br/>
                     </div>
                 </div>
 
-                
+
 
                 <!-- Results View -->
                 <!-- <quiz-result #results
@@ -38,7 +38,7 @@
                     <div id="results_text">
                         <div id="header">{{resultsData.feedback}}</div>
                         <div id="feedback">
-                        සුහුරු පෙළ පොත මගින් ඔබට නිර්දේශනය කොට ඇති කොටස වෙත යොමු වී ඔබගේ දැනුම වර්ධනය කර ගැනීමට උනන්දු වන්න 
+                        සුහුරු පෙළ පොත මගින් ඔබට නිර්දේශනය කොට ඇති කොටස වෙත යොමු වී ඔබගේ දැනුම වර්ධනය කර ගැනීමට උනන්දු වන්න
                         </div>
                         <p id="marks">ඔබේ ලකුණු : {{resultsData.percentage}}</p>
                     </div>

@@ -2,11 +2,13 @@ import { NgModule }     from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { EndComponent, EndComponentDialog } from './end/end.component';
 import { MaterialModule }       from '@angular/material';
+import { DirectivesModule } from '../../directives/directives.module';
 
 @NgModule({
   imports: [
     CommonModule,
-    MaterialModule
+    MaterialModule,
+    DirectivesModule
   ],
   declarations: [
     EndComponent,

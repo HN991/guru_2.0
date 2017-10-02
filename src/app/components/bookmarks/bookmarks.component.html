@@ -1,7 +1,7 @@
 <md-list>
   <md-list-item *ngFor="let bookmark of allBookmarks; let i=index">
-      <button md-button class="bookmark" (click)="goto(i)">{{bookmark.name}}</button>
-      <button md-button class="remove" (click)="remove(i)">
+      <button md-button class="bookmark" (click)="goto(i)" tapSound="button">{{bookmark.name}}</button>
+      <button md-button class="remove" (click)="remove(i)" tapSound="button">
           <md-icon class="remove">remove_circle</md-icon></button>
   </md-list-item>
 </md-list>

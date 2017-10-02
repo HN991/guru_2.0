@@ -5,12 +5,14 @@ import { MaterialModule }       from '@angular/material';
 import { RegisterComponent } from './register/register.component';
 
 import { UserLoginRoutingModule, UserRegisterRoutingModule } from './user.routing';
+import { DirectivesModule } from '../directives/directives.module';
 
 @NgModule({
   imports: [
     CommonModule,
     UserLoginRoutingModule,
-    MaterialModule
+    MaterialModule,
+    DirectivesModule
   ],
   declarations: [
     LoginComponent,

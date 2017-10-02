@@ -30,6 +30,9 @@ import { InteractiveComponent } from './interactive/interactive.component';
 import { YesNoType2Component } from './activities/yes-no-type2/yes-no-type2.component';
 import { ShortAnswerComponent } from './activities/short-answer/short-answer.component';
 
+import { DirectivesModule } from '../directives/directives.module';
+
+
 @NgModule({
   imports: [
     LessonRoutingModule,
@@ -41,7 +44,7 @@ import { ShortAnswerComponent } from './activities/short-answer/short-answer.com
     VgOverlayPlayModule,
     VgBufferingModule,
     DragulaModule,
-
+    DirectivesModule,
     DialogsModule,
   ],
   declarations: [
@@ -69,7 +72,7 @@ import { ShortAnswerComponent } from './activities/short-answer/short-answer.com
     InteractiveComponent,
     YesNoType2Component,
     ShortAnswerComponent
-    
+
   ],
   providers: [
     AdaptiveLearningService,

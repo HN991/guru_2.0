@@ -11,6 +11,7 @@ import { LessoninfoComponent }   from './unit/unit.component';
 import { IntroComponent }   from './intro/intro.component';
 
 import { CovalentLayoutModule, CovalentExpansionPanelModule } from '@covalent/core';
+import { DirectivesModule } from '../directives/directives.module';
 
 @NgModule({
   imports: [
@@ -19,7 +20,7 @@ import { CovalentLayoutModule, CovalentExpansionPanelModule } from '@covalent/co
 
     CovalentLayoutModule,
     CovalentExpansionPanelModule,
-
+    DirectivesModule,
     MaterialModule
   ],
   declarations: [

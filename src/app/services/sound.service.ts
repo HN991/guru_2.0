@@ -6,7 +6,9 @@ export class SoundService {
 
   private clips = [
     "click1",
-    "click2"
+    "click2",
+    "lesson",
+    "button"
   ]
 
   constructor() {

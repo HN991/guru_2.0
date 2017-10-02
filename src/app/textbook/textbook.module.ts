@@ -6,13 +6,15 @@ import { TextbookRoutingModule } from './textbook.routing.module';
 import { TextbookComponent }   from './textbook.component';
 import { TextbookService }   from '../services/textbook.service';
 import { SharedservicesModule }   from '../services/sharedservices.module';
+import { DirectivesModule } from '../directives/directives.module';
 
 @NgModule({
   imports: [
     CommonModule,
     SharedservicesModule,
     MaterialModule,
-    TextbookRoutingModule
+    TextbookRoutingModule,
+    DirectivesModule,
   ],
   declarations: [
     TextbookComponent

@@ -3,7 +3,7 @@
   <div layout="column">
     <div flex *ngFor="let lesson of data.lessons; let i = index">
         <td-expansion-panel *ngIf="lesson" id="exp{{i}}" [expand]="i == selectedLessonId"
-        (expanded)="expandedEvent(i)">
+        (expanded)="expandedEvent(i)" tapSound="button">
           <ng-template td-expansion-panel-label>
             <md-icon class="svg md-45 gray" svgIcon="uniticon"></md-icon>
             <!--<img src="assets/icons/{{data.icon}}" />-->
@@ -24,7 +24,7 @@
           <div class="button-container" layout="row">
               <!--Exams-->
               <div class="button-wrap" flex>
-                <button md-raised-button class="text-upper" (click)="startExam(lesson.id)">
+                <button md-raised-button class="text-upper" (click)="startExam(lesson.id)" tapSound="button">
                   <img src="assets/icons/test.gif" />
                   <!--<img *ngIf="SVGRect == 'undefined'" src="assets/icons/test.gif" />
                   <div *ngIf="SVGRect != 'undefined'" class="svg img-test"></div>-->
@@ -34,7 +34,7 @@
               </div>
               <div class="button-wrap" flex>
               <!--Lesson-->
-              <button md-raised-button class="text-upper" (click)="startLesson(lesson.id)">
+              <button md-raised-button class="text-upper" (click)="startLesson(lesson.id)" tapSound="button">
                 <img src="assets/icons/lesson-section.gif" />
                 <!--<img *ngIf="SVGRect == 'undefined'" src="assets/icons/lesson-section.gif" />
                 <div *ngIf="SVGRect != 'undefined'" class="svg img-section"></div>-->
@@ -43,7 +43,7 @@
               </div>
               <div class="button-wrap" flex>
               <!--Short note-->
-              <button md-raised-button class="text-upper" (click)="startShortNote(lesson.id)">
+              <button md-raised-button class="text-upper" (click)="startShortNote(lesson.id)" tapSound="button">
                 <img src="assets/icons/shortnotes.gif" />
                 <!--<img *ngIf="SVGRect == 'undefined'" src="assets/icons/shortnotes.gif" />
                 <div *ngIf="SVGRect != 'undefined'" class="svg img-shortnotes"></div>-->
@@ -52,7 +52,7 @@
               </div>
               <div class="button-wrap" flex>
               <!--Text book-->
-              <button md-raised-button class="text-upper" (click)="startTextBook(lesson.id)">
+              <button md-raised-button class="text-upper" (click)="startTextBook(lesson.id)" tapSound="button">
                 <img src="assets/icons/textbook.gif" />
                 <!--<img *ngIf="SVGRect == 'undefined'" src="assets/icons/textbook.gif" />
                 <div *ngIf="SVGRect != 'undefined'" class="svg img-textbook"></div>-->
@@ -61,7 +61,7 @@
               </div>
               <div class="button-wrap" flex>
               <!--Activity-->
-              <button md-raised-button class="text-upper" (click)="startActivities(lesson.id)">
+              <button md-raised-button class="text-upper" (click)="startActivities(lesson.id)" tapSound="button">
                 <img src="assets/icons/activity.gif" />
                 <!--<img *ngIf="SVGRect == 'undefined'" src="assets/icons/activity.gif" />
                 <div *ngIf="SVGRect != 'undefined'" class="svg img-activity"></div>-->

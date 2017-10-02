@@ -42,7 +42,7 @@ import { TagsComponent } from './components/tags/tags.component';
 import { TagsAddComponent } from './components/tags/service/tags-add-dialog/tags-add/tags-add.component';
 import {TagsService} from "./components/tags/service/tags-add-dialog.service";
 import { NotebookComponent } from './notebook/notebook/notebook.component';
-
+import { DirectivesModule } from './directives/directives.module';
 
 @NgModule(
   {
@@ -60,6 +60,7 @@ import { NotebookComponent } from './notebook/notebook/notebook.component';
       BrowserModule,
       FormsModule,
       HttpModule,
+      DirectivesModule,
     ],
     providers: [
       Script,
@@ -91,7 +92,8 @@ import { NotebookComponent } from './notebook/notebook/notebook.component';
       NotebookComponent,
     ],
     entryComponents: [
-      AddDialogComponent
+      AddDialogComponent,
+      TagsAddComponent,
     ],
     bootstrap: [
       AppComponent,
