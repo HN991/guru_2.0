@@ -33,7 +33,7 @@ export class PouchDBService {
             //this.isInstantiated = true;
         //}
         
-        if (PouchDBService.offline) this.sync(this.serverURL + this.databaseName);
+        if (!PouchDBService.offline) this.sync(this.serverURL + this.databaseName);
 
         /* this.getChangeListener().subscribe(data => {
             if (PouchDBService.offline) return;

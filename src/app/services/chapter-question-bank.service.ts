@@ -3,6 +3,7 @@ import { PouchDBService } from './pouchdbservice.service';
 import { Headers, Http } from '@angular/http';
 
 export class Question{
+  _id         : string;
   id          : number;
   unit        : Array<number>;
   lesson      : Array<number>;
@@ -17,6 +18,9 @@ export class Question{
   correct     : Array<number>;
   userAnswer  : Array<number>;
   isAnswered  : boolean;
+  adaptive_weight   : number;
+  adaptive_days     : number;
+  timespent         : number;
 }
 
 @Injectable()

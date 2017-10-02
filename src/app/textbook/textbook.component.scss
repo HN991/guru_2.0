@@ -3,12 +3,6 @@
   height: 100%;
   background-color: #f5f5f5;
 
-  //canvas {
-  //  &.scroll {
-  //    cursor: move;
-  //  }
-  //}
-
   .slide-navigation {
     text-align: center;
     vertical-align: middle;
@@ -59,60 +53,60 @@
         height: 50px;
       }
     }
+  }
 
-    .separator {
-      width: 1px;
-      height: 50px;
-      //display: inline-flex;
-      display: block;
-      float: left;
-      border-left: 1px solid #777777
+  .separator {
+    width: 1px;
+    height: 50px;
+    //display: inline-flex;
+    display: block;
+    float: left;
+    border-left: 1px solid #777777
+  }
+
+  #colors {
+    display: inline-flex;
+    float: left;
+  }
+  #toggles {
+    display: inline-flex;
+    float: left;
+  }
+  #ctrls {
+    display: inline-flex;
+    float: left;
+
+    /deep/ button {
+      width: 50px;
     }
+  }
 
-    #colors {
-      display: inline-flex;
-      float: left;
-    }
-    #toggles {
-      display: inline-flex;
-      float: left;
-    }
-    #ctrls {
-      display: inline-flex;
-      float: left;
+  /deep/ md-button-toggle-group {
+    box-shadow: none;
+    float: left;
+    /deep/ md-button-toggle {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      padding: 6px;
 
-      /deep/ button {
-        width: 50px;
-      }
-    }
-
-    /deep/ md-button-toggle-group {
-      box-shadow: none;
-      float: left;
-      /deep/ md-button-toggle {
-        width: 40px;
-        height: 40px;
-        flex-shrink: 0;
-        padding: 6px;
-
-        .mat-button-toggle-label {
-          /deep/ .mat-button-toggle-label-content {
-            padding: 0 8px;
-          }
-          .mat-button-toggle-label-content :hover{
-            background-color: #00E676;
-          }
+      .mat-button-toggle-label {
+        /deep/ .mat-button-toggle-label-content {
+          padding: 0 8px;
         }
-
-        &.mat-button-toggle-checked {
-          background-color: #626262;
+        .mat-button-toggle-label-content :hover{
+          background-color: #00E676;
         }
       }
-    }
 
-    /deep/ .mat-icon-button {
-      margin: 0;
+      &.mat-button-toggle-checked {
+        background-color: #626262;
+      }
     }
+  }
+
+  /deep/ .mat-icon-button {
+    margin: 0;
   }
 
   #brush:hover{

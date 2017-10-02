@@ -51,6 +51,7 @@
     "pouchdb": "6.2.0",
     "pouchdb-find": "6.2.0",
     "rxjs": "^5.4.1",
+    "tinymce": "^4.6.7",
     "videogular2": "^4.2.0",
     "web-animations-js": "^2.3.1",
     "yuki-createjs": "0.0.3",

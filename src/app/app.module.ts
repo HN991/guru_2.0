@@ -43,6 +43,8 @@ import { TagsAddComponent } from './components/tags/service/tags-add-dialog/tags
 import {TagsService} from "./components/tags/service/tags-add-dialog.service";
 import { NotebookComponent } from './notebook/notebook/notebook.component';
 import { DirectivesModule } from './directives/directives.module';
+import { StudenttextbookComponent } from './notebook/studenttextbook/studenttextbook.component';
+import { StudenttextbookDBService }  from './services/studenttextbook.dbservice.service';
 
 @NgModule(
   {
@@ -78,7 +80,8 @@ import { DirectivesModule } from './directives/directives.module';
       TextbookDBService,
       ShortnoteDBService,
       InteractiveDBService,
-      AppDefaultsService
+      AppDefaultsService,
+      StudenttextbookDBService
     ],
     declarations: [
       AppComponent,
@@ -90,10 +93,12 @@ import { DirectivesModule } from './directives/directives.module';
       TagsComponent,
       TagsAddComponent,
       NotebookComponent,
+      StudenttextbookComponent,
     ],
     entryComponents: [
       AddDialogComponent,
       TagsAddComponent,
+      StudenttextbookComponent
     ],
     bootstrap: [
       AppComponent,
