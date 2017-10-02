@@ -456,6 +456,15 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
 
   redrawLines(){
       this.clear_canvas();
+      this.lines.forEach(async (line) => {
+        this.drawLine(line.points,
+          line.lineWidth,
+          line.color,
+          line.opacity || 0.01,
+          line.gco || 'multiply'
+        );
+      })
+      /*
       for (let i = 0; i < this.lines.length; i++) {
         if (!this.lines[i]){
           this.clear_canvas();
@@ -468,6 +477,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
                         );
         }
       }
+      */
   }
 
   drawLine(points, lineWidth= 30, color = '255,200,0', opacity = 0.01, globalCompositeOperation){
