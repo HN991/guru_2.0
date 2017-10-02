@@ -358,18 +358,6 @@ export class QuizComponent implements OnInit {
     }
   }
 
-
-  // Updating the pageination
-  /* update(){
-    let h = (this._t_maxitems/2);
-    let step = ((Math.floor((this._t_current-1)/h))*h);
-    step = Math.max(Math.min(step,this.quizcount-this._t_maxitems), 0);
-    
-    let c = Math.min(this.quizcount-step, this._t_maxitems);
-    c = Math.min(c, this.quizcount);
-    this.quizcountArray = Array(<number>c).fill(0).map((x,i)=>i+step+1); 
-  }*/
-
   private submitAnswer(){
     let correct = true;
     let u = this.question.userAnswer;
@@ -377,9 +365,6 @@ export class QuizComponent implements OnInit {
 
     this.answerPattern[this.question._id] = this.question.pattern;
 
-    /* if (this.question.multiple)
-    this.question.isCorrect = a.indexOf(u) > -1; */
-    
     // Mark mcq
     let found = 0;
     for (let i = 0; i < u.length; i++){
@@ -402,16 +387,6 @@ export class QuizComponent implements OnInit {
   
   private processResult(){
     this.header.stopTimer();
-
-    let X1 = 0, X2 = 0, X3 = 0, X4 = 0, X5 = 0;
-    let Z = 0;
-    
-    let W1 = AdaptiveLearningService.adaptive_w1;
-    let W2 = AdaptiveLearningService.adaptive_w2;
-    let W3 = AdaptiveLearningService.adaptive_w3;
-    let W4 = AdaptiveLearningService.adaptive_w4;
-    let W5 = AdaptiveLearningService.adaptive_w5;
-
     let X2Data = [];
     
     let corrects = 0;
@@ -425,16 +400,16 @@ export class QuizComponent implements OnInit {
       if (e.isCorrect) corrects++;
     });
 
-    const c_grade = this.grade(corrects, this.quizcount, this.settings.maxgrade);
+    const c_grade = this.grade(corrects, this.userQuestion.length, this.settings.maxgrade);
     const isPassed = c_grade >= this.settings.passgrade;
 
     this.resultsData = {
       marks         : c_grade,
       max_mark      : this.settings.maxgrade,
       corrects      : corrects,
-      wrongs        : this.quizcount - corrects,
-      outof         : corrects + '/' + this.quizcount,
-      percentage    : this.percentage(corrects, this.quizcount),
+      wrongs        : this.userQuestion.length - corrects,
+      outof         : corrects + '/' + this.userQuestion.length,
+      percentage    : this.percentage(corrects, this.userQuestion.length),
       tries         : this.questionAttempts,
       isPassed      : isPassed,
       questions     : questionList,
@@ -446,25 +421,20 @@ export class QuizComponent implements OnInit {
     };
 
     let subPath:string = this.chapterid.toString();
-    if (this.unitid) subPath += "_"+this.unitid
-    if (this.lessonid) subPath += "_"+this.lessonid
-
-    let key:string = this.userKey+subPath;
-    this.userdbService.put(key, this.resultsData);
-    /* this.resultsPage.update(); */
+    if (this.unitid) subPath += "_"+this.unitid;
+    if (this.lessonid) subPath += "_"+this.lessonid;
     
     // Calculating adaptive weight --------------
-    X1 = this.strake;
-    X2 = AdaptiveLearningService.calculateX2(X2Data);
-    X3 = this.userQuestion.length;
-    X4 = corrects;
-    X5 = this.percentage(corrects, this.quizcount);
-
-    Z = (W1*X1 + W2*X2 + W3*X3 + W4*X4 + W5*X5) / (W1+W2+W3+W4+W5);
-
-    let Knowladge = 1/ (1 - Math.pow(Math.E, -Z) ) * 100;
-    
+    let Knowladge = AdaptiveLearningService.calculateKnowladge([
+      this.strake, X2Data, this.userQuestion.length, corrects
+    ]);
     // ------------------------------------------
+
+
+    let key:string = this.userKey+subPath;
+    this.resultsData.knowladge = Knowladge;
+    this.userdbService.put(key, this.resultsData);
+    /* this.resultsPage.update(); */
 
     this.showResult = true;
     this.updateResultView();
@@ -497,10 +467,10 @@ export class QuizComponent implements OnInit {
 
   // support functions
   private grade(a, c, m){
-    return Math.round(a * m / c);
+    return Math.ceil(a * m / c);
   }
   private percentage(val, max){
-    return Math.round(val * 100 / max);
+    return Math.ceil(val * 100 / max);
   }
   private parseTime(timestamp:any){
     if (typeof timestamp == "number"){

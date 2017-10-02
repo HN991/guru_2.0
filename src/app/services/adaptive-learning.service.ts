@@ -28,11 +28,46 @@ export class AdaptiveLearningService {
         );
     }
 
+    static MaxLimit = 25
+
+    /* Calculate knowladge
+       ---------------------
+
+       This method is use to calculate knowlage value of a student usin algorythm
+
+       @data - Array
+            [   X1 - Strake, 
+                X2, X3, X4, X5 ]
+
+    */
+    static calculateKnowladge(data){
+        let W1 = 10, W2 = 20, W3 = 10, W4 = 10, W5 = 0, W6 = 50;
+        let X1 = 0, X2 = 0, X3 = 0, X4 = 0, X5 = 0, X6 = 0;
+        let X2Data = [];
+        let Z = 0;
+    
+        let corrects = 0;
+        data[1].forEach(e => {
+          corrects += e[2]
+        });
+        
+        X1 = Math.min(this.MaxLimit, data[0]);
+        X2 = this.calculateX2(data[1]);
+        X3 = Math.log(data[1].length);
+        X4 = Math.log(corrects);
+        X5 = Math.ceil(corrects * 100 / Math.min(this.MaxLimit, data[1].length));
+        X6 = this.calculateX6(data[1]);
+        
+        Z = (W1*X1 + W2*X2 + W3*X3 + W4*X4 + W5*X5 + W6*X6) / (W1+W2+W3+W4+W5+W6);
+        
+        return (1/ (1 + Math.pow(Math.E, -Z) )) * 100;
+    }
+    
     static calculateX2(data){
         // days, complexity, isCorrect
-
+    
         let count = data.length;
-        if(count>25) count = 25;
+        if(count>this.MaxLimit) count = this.MaxLimit;
         
         let total = 0, weights= 0;
         
@@ -41,11 +76,24 @@ export class AdaptiveLearningService {
             weights += w;
             total += (w * data[i][2]);
         }
-        
-        // Returning X2
+    
         return total / weights;
     }
 
+    static calculateX6(data){
+        let count = data.length;
+        let start = 0;
+        if(count>this.MaxLimit) start = count - this.MaxLimit;
+        
+        let ewma = 1;
+        let w = 2/ (count - start +1);
+        for(let i=start; i<count; i++){
+            ewma = (w * data[i][2]) + (1-w)*ewma;
+        }
+    
+        return ewma;
+    }
+    
     static calculateWeight(T, C){
         return C/AdaptiveLearningService.adaptive_k*T;
     }
