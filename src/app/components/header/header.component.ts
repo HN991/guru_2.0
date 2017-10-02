@@ -11,6 +11,8 @@ import {TextbookService} from '../../services/textbook.service';
 import {BookmarkService} from '../../components/bookmarks/service/bookmark.service';
 import {TagsService} from '../../components/tags/service/tags-add-dialog.service';
 
+import { MdDialog, MdDialogRef }        from '@angular/material';
+import { StudenttextbookComponent } from '../../notebook/studenttextbook/studenttextbook.component';
 
 @Component({
   selector: 'app-header-comp',
@@ -51,7 +53,8 @@ export class HeaderComponent {
               private iconService: IconService,
               private textbookService: TextbookService,
               private _location: Location,
-              private router: Router) {
+              private router: Router,
+              private dialog: MdDialog) {
 
     this.color = this.colorPalette[0];
 
@@ -205,6 +208,20 @@ export class HeaderComponent {
   gotoActivitiy() {
     let pdata = this.pageService.getCurrentPageData();
     this.router.navigate(['activities', pdata[1], pdata[2], pdata[3]]);
+  }
+
+  textbook() {
+    
+    let pdata = this.pageService.getCurrentPageData();
+    console.log(pdata);
+    const dialogRef = this.dialog.open(StudenttextbookComponent);
+    dialogRef.componentInstance.chapter=pdata[1];
+    dialogRef.componentInstance.units=pdata[2];
+    dialogRef.componentInstance.lesson=pdata[3];
+
+    dialogRef.afterClosed().subscribe(val => {
+          
+        });
   }
 
 }
