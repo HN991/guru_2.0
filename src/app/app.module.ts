@@ -87,7 +87,7 @@ import { NotebookComponent } from './notebook/notebook/notebook.component';
       AddDialogComponent,
       DatatestComponent,
       TagsComponent,
-      TagsAddComponent
+      TagsAddComponent,
       NotebookComponent,
     ],
     entryComponents: [
