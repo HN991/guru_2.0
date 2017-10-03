@@ -67,9 +67,30 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
 
   iconClass = '';
 
+  breadCrumb: any[];
+  c_chapter=0;
+  c_unit=0;
+  c_lesson=0;
+
+  createBreadCrumb(name){
+    const bc = [];
+    this.chaptersDBService.getChapterById(this.c_chapter).then((c: any) => {
+      bc.push ( {name: c.name, url: `/chapter/${c.id}`} );
+      this.unitsDBService.getUnitById(this.c_chapter, this.c_unit).then((u: any) => {
+        bc.push ({name: u.name, url: `/unit/${c.id}/${u.id}`});
+        this.lessonsDBService.getLessonById(this.c_chapter, this.c_unit, this.c_lesson).then((l: any) => {
+          //const slide = this.lesson.content[this.currentSlide];
+          bc.push ({name: l.name, url: `${c.id}/${u.id}/${l.id}`});
+          bc.push ({name: name, url: `${c.id}/${u.id}/${l.id}`});
+          this.pageService.updatePageBreadCrumb(bc);
+        });
+      });
+    });
+  }
   constructor(
     private chaptersDBService: ChaptersDBService,
     private lessonsDBService: LessonsDBService,
+    private unitsDBService: UnitsDBService,
     private textbookDBService: TextbookDBService,
     private shortnoteDBService: ShortnoteDBService,
     private userDB: UserdbService,
@@ -83,15 +104,24 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
 
     this.subscriptions.push (this.pageService.route.subscribe(xpage => {
       this.type = this.pageService.getCurrentPage();
-      if (this.type == 'textbook'){
-        this.pageService.updatePageTitle('Textbook');
-      } else {
-        this.pageService.updatePageTitle('Short Notes');
-      }
+
 
       const pageData = this.pageService.getCurrentPageData();
+      this.c_chapter = Number(pageData[1]);
+      this.c_unit = Number(pageData[2]);
+      this.c_lesson = Number(pageData[3]);
       const value = {chapter: pageData[1], unit: pageData[2], lesson: pageData[3], page: null};
       if (pageData[4] != undefined) value.page = pageData[4];
+
+      if (this.type == 'textbook'){
+        //this.pageService.updatePageTitle('පෙළ පොත');
+        this.createBreadCrumb('පෙළ පොත');
+      } else {
+        //this.pageService.updatePageTitle('කෙටි සටහන් ');
+        this.createBreadCrumb('කෙටි සටහන් ');
+
+        this.breadCrumb = [];
+      }
 
       if (this.type == 'textbook'){
           this.textbookDBService.getTextbook().then((pages: any) => {
@@ -358,11 +388,11 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
         this.ctx.strokeStyle = this.ctx.fillStyle = 'rgba(' + this.color + ',' + this.opacity + ')';
         this.ctx.lineJoin = this.ctx.lineCap = 'round';
         this.ctx.globalCompositeOperation = this.GCO;
-    
+
         this.ctx.miterLimit = 10;
-    
+
         this.ctx.moveTo(mousePos.x * this.scaleX, mousePos.y * this.scaleY);
-    
+
         this.prev = { x: mousePos.x, y: mousePos.y};
   }
   canvasMousemove(e) {
@@ -371,7 +401,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
     const mousePos = this.getMousePos(this.canvas, e);
 
     this.lines[this.lines.length - 1].points = this.points;
-  
+
     //this.redrawLines();
 
     const rawDist = this.lineDistance(mousePos.x, mousePos.y, this.prev.x, this.prev.y);
