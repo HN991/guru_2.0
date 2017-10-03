@@ -56,7 +56,7 @@ export class LessoninfoComponent implements OnInit {
           this.createBreadCrumb();
           this.lessonsDBService.getLessons(value.chapter, value.id).then((data:Array<Lesson>) => {
             this.data.lessons = data;
-            this.data.lessons.forEach((element:Lesson) => {
+            /* this.data.lessons.forEach((element:Lesson) => {
               element.marks = 0;
               let key:string = 'lesson_exam_'+value.chapter+"_"+value.id+"_"+element.id;
               this.userdbService.get(key).then((res:any)=>{
@@ -65,7 +65,7 @@ export class LessoninfoComponent implements OnInit {
               }).catch(()=>{
                 element.marks = 0;
               });
-            });
+            }); */
           });
         });
     }));

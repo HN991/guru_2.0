@@ -9,7 +9,6 @@ import {TagsService} from "../../tags-add-dialog.service";
 })
 export class TagsAddComponent implements OnInit {
   public defaultValue = '';
-
   color;
   colorPalette = [
     '255,000,000',
@@ -24,22 +23,6 @@ export class TagsAddComponent implements OnInit {
   constructor(public dialogRef: MdDialogRef<TagsAddComponent>) { }
 
   ngOnInit() {
-  }
-
-  updateColorBox() {
-    /*setTimeout(() => {
-      //default select
-      let o: any = document.getElementById('optionButtons').getElementsByClassName('mat-select-value-text')[0];
-      this.color = this.colorPalette[0];
-      if (o) {
-        o.style.backgroundColor = `rgb(${this.color})`;
-        this.colorSelect.change.subscribe((e) => {
-          console.log(e);
-          if (o) o.style.backgroundColor = `rgb(${e.value})`;
-          this.TagsService.setColor(e.value);
-        });
-      }
-    });*/
   }
 
   remove(e){

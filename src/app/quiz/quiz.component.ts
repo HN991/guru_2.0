@@ -358,7 +358,7 @@ export class QuizComponent implements OnInit {
     }
   }
 
-  private submitAnswer(){
+  submitAnswer(){
     let correct = true;
     let u = this.question.userAnswer;
     let a = this.question.correct;

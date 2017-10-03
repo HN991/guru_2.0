@@ -1,5 +1,6 @@
 import { NgZone, Injectable } from '@angular/core';
 import { PouchDBService } from './pouchdbservice.service';
+import { UserdbService } from './userdb.service';
 import { Headers, Http } from '@angular/http';
 import * as PouchDB from 'pouchdb';
 import 'rxjs/add/operator/toPromise'
@@ -188,7 +189,10 @@ export class LessonsDBService extends mainDB {
     lessons:Lesson[];
     chapter: number;
     unit: number;
-    constructor(private http: Http, private unitsDBService: UnitsDBService){ super(); }
+    constructor(private http: Http, 
+        private unitsDBService: UnitsDBService,
+        private userdbService: UserdbService
+    ){ super(); }
     protected map(json:any){
         let mapto = [];
         json.forEach(element => {
@@ -197,6 +201,7 @@ export class LessonsDBService extends mainDB {
         });
         return mapto;
     }
+
     public getLessons(chapter_Id: number, unit_Id: number){
         return new Promise<any>((resolve, reject) => {
             if (this.chapter == chapter_Id && this.unit == unit_Id && this.lessons){
@@ -207,6 +212,16 @@ export class LessonsDBService extends mainDB {
                     this.lessons = this.map(result.lessons);
                     this.chapter = chapter_Id;
                     this.unit = unit_Id;
+                    
+                    // Get exam knowladge progress
+                    this.lessons.forEach(l => {
+                        let key:string = 'lesson_exam_'+chapter_Id+"_"+unit_Id+"_"+l.id;
+                        this.userdbService.get(key).then((res:any)=>{
+                            l.knowladge = res.knowladge;
+                        }).catch(()=>{
+                        });
+                    });
+
                     resolve(this.lessons);
                 })
             }
