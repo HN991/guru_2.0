@@ -137,7 +137,7 @@ export class ViewComponent implements AfterViewInit {
         this.lessonsDBService.getLessonById(this.c_chapter, this.c_unit, this.c_lesson).then((l: any) => {
           const slide = this.lesson.content[this.currentSlide];
           bc.push ({name: l.name, url: `${c.id}/${u.id}/${l.id}`});
-          //bc.push ({name: slide.name, url: `${c.id}/${u.id}/${l.id}/${slide.id}`});
+          bc.push ({name: slide.name, url: `${c.id}/${u.id}/${l.id}/${slide.id}`});
           this.pageService.updatePageBreadCrumb(bc);
         });
       });

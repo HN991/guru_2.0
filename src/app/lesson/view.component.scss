@@ -126,8 +126,11 @@ md-spinner {
       }
 
       &.selected{
-        background-color: #eee;
-        border-bottom: 1px solid #37a0f3;
+        background-color: #5d128a !important;
+        //border-bottom: 1px solid #37a0f3;
+        #name{
+          color: #ffffff;
+        }
       }
       &:hover{
         background-color: #eee;
