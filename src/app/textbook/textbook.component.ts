@@ -34,6 +34,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
   opacity = 0.01;
 
   slide_view_div: HTMLDivElement;
+  canvas_wrapper: HTMLDivElement;
   oldWidth;
   oldHeight;
 
@@ -202,6 +203,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
   ngOnInit(){
 
     this.slide_view_div = <HTMLDivElement>document.getElementsByClassName('slide-view')[0];
+    this.canvas_wrapper = <HTMLDivElement>document.getElementById('canvas-wrapper');
     this.canvas         = <HTMLCanvasElement>document.getElementById('canvas');
     this.ctx            = <CanvasRenderingContext2D>this.canvas.getContext('2d');
 
@@ -369,11 +371,20 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
   }
 
   prev;
+  curXPos = 0;
+  curYPos = 0;
+  curDown = false;
   canvasMousedown(e) {
-    if (this.scrollable) return;
+    const mousePos = this.getMousePos(this.canvas, e);
+    if (this.scrollable) {
+      this.curDown = true; 
+      this.curYPos = mousePos.y; 
+      this.curXPos = mousePos.x;
+      console.log(mousePos.y);
+      return;
+    }
     this.isDrawing = true;
     this.undos = [];
-    const mousePos = this.getMousePos(this.canvas, e);
     this.points.push({ x: mousePos.x, y: mousePos.y});
     this.lines[this.lines.length] = {
         points: this.points,
@@ -381,7 +392,6 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
         color: this.color,
         gco: this.GCO,
         opacity: this.opacity};
-
 
         this.ctx.beginPath();
         this.ctx.lineWidth = Math.max(2 , this.currentLineWidth * this.scaleX);
@@ -396,9 +406,15 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
         this.prev = { x: mousePos.x, y: mousePos.y};
   }
   canvasMousemove(e) {
-    if (this.scrollable) return;
-    if (!this.isDrawing) return;
     const mousePos = this.getMousePos(this.canvas, e);
+    if (this.scrollable) {
+      if(this.curDown === true){
+        //this.canvas_wrapper.scrollTop = document.body.scrollLeft + (this.curXPos - e.pageX);
+        this.canvas_wrapper.scrollTop = this.canvas_wrapper.scrollTop + (this.curYPos - mousePos.y);
+      }
+      return;
+    }
+    if (!this.isDrawing) return;
 
     this.lines[this.lines.length - 1].points = this.points;
 
@@ -424,6 +440,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
   }
   canvasMouseup(e) {
     if (this.scrollable){
+      this.curDown = false;
       return;
     }
     this.isDrawing = false;
