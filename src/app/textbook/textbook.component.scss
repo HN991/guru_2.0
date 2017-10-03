@@ -3,11 +3,11 @@
   height: 100%;
   background-color: #f5f5f5;
 
-  canvas {
-    &.scroll {
-      cursor: move;
-    }
-  }
+  //canvas {
+  //  &.scroll {
+  //    cursor: move;
+  //  }
+  //}
 
   .slide-navigation {
     text-align: center;
@@ -98,10 +98,9 @@
         .mat-button-toggle-label {
           /deep/ .mat-button-toggle-label-content {
             padding: 0 8px;
-
           }
-          &:hover{
-            background-color: #626262;
+          .mat-button-toggle-label-content :hover{
+            background-color: #00E676;
           }
         }
 
@@ -114,6 +113,26 @@
     /deep/ .mat-icon-button {
       margin: 0;
     }
+  }
+  
+  #brush:hover{
+    background-color: #626262;
+  }
+
+  #canvas-wrapper.eraser {
+    cursor: url('../../assets/tools/eraser.png') 4 12, auto;
+  }
+
+  #canvas-wrapper.pencil {
+    cursor: url('../../assets/tools/pencil.png') 4 12, auto;
+  }
+
+  #canvas-wrapper.brush {
+    cursor: url('../../assets/tools/brush.png') 4 12, auto;
+  }
+
+  #canvas-wrapper.scroll {
+    cursor: url('../../assets/tools/hand.png') 4 12, auto;
   }
 
   #canvas-wrapper {

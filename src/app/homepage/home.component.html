@@ -10,7 +10,7 @@
     </span>
 
   <div id="allCourses" *ngIf="view">
-        <span *ngFor="let chapteru of chapters">
+        <span *ngFor="let chapter of chapters">
             <div md-raised-button *ngIf="chapter"
                  (click)="chapterClick(chapter.id)"
                  class="btn-chapter" tapSound="button">
