@@ -1,7 +1,7 @@
 import { Directive, HostListener, Input} from '@angular/core';
 import { SoundService } from '../../services/sound.service';
 
-@Directive({
+@ Directive({
   selector: '[tapSound]',
 })
 export class TapSoundDirective {
