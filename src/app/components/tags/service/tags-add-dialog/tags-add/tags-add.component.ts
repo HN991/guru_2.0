@@ -11,11 +11,12 @@ export class TagsAddComponent implements OnInit {
   public defaultValue = '';
   color;
   colorPalette = [
-    '255,000,000',
-    '190,000,255',
-    '255,200,000',
-    '000,090,255',
-    '020,255,000'
+    '254,4,5',
+    '255,128,3',
+    '252,177,0',
+    '38,180,80',
+    '10,175,255',
+    '255,0,255'
   ];
 
   @ViewChild('colorselect') colorSelect: MdSelect;

@@ -1,21 +1,29 @@
 <div>
 
-  <p>Add a Tag</p>
+  <p style="margin-top: 0px; font-size: 14px;">Add a Tag</p>
 
-  <!--<md-input-container class="full-width">
-    <input mdInput placeholder="Create New" value="">
-  </md-input-container>
+  <div class="tags-div">
+      <button md-button class="tag-btn" tapSound="button">Exam</button>
+  </div>
 
-  <md-select #colorselect floatPlaceholder="never" [(ngModel)]="color" class="header-select-color" tapSound="button">
+  <br>
+
+
+      <md-input-container class="full-width">
+        <input mdInput placeholder="Create New">
+      </md-input-container>
+
+  <P class="color-picker-topic">Pick a color </P>
+
+  <div #colorselect floatPlaceholder="never" [(ngModel)]="color" class="header-select-color" tapSound="button">
     <md-option *ngFor="let color of colorPalette; let i = index" [value]="color">
       <span class="color-box" [style.backgroundColor]="'rgb('+color+')'"></span>
     </md-option>
-  </md-select>-->
+  </div>
 
-  <p>
-    <button md-button >Add</button>
-    <button md-button class="remove" (click)="remove(0)" >Cancel</button>
-  </p>
-
+  <div class="btn-area">
+    <button md-button tapSound="button" class="btn" tapSound="button">Add</button>
+    <button md-button class="remove" (click)="remove(0)" class="btn" tapSound="button">Cancel</button>
+  </div>
 
 </div>

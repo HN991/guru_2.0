@@ -1,8 +1,47 @@
 /deep/ .cdk-overlay-pane{
-  width: 30%;
+  width: 35%;
   text-align: center;
 
   .full-width{
     width: 100%;
   }
+}
+.tags-div{
+  margin-top: 30px;
+  margin-bottom: 60px;
+
+  .tag-btn{
+    font-size: 12px;
+    float: left;
+    background-color: #fbf7f7;
+    padding: 0px;
+    line-height: 25px;
+    margin: 3px 3px;
+  }
+}
+
+.color-picker-topic{
+  text-align: left;
+  font-size: 14px;
+  margin-top: 0px;
+}
+
+/deep/ .mat-input-placeholder{
+  font-size: 14px;
+  color: #444;
+}
+
+.header-select-color{
+  display: flex;
+  .mat-option{
+    padding: 0px 10px 0px 0px;
+  }
+}
+
+.btn-area{
+  margin: 15px 0px;
+.btn{
+  margin: 0px 20px;
+  font-size: 14px;
+}
 }

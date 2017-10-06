@@ -1,7 +1,7 @@
 <div layout="column" id="side-bar">
     <!--<h3 class="md-title">{{appdata.settings.subname}}</h3>-->
     <td-expansion-panel #courses label="පාඩම් මාලාව" [expand]="true"
-                        id="chapters" [ngClass]="{'unit':selectedChapter}">
+                        id="chapters" [ngClass]="{'unit':selectedUnit}">
         <md-list>
             <span *ngFor="let chapter of chapters">
             <md-list-item *ngIf="chapter" (click)="chapterClick(chapter.id)">
@@ -14,7 +14,7 @@
             </span>
         </md-list>
     </td-expansion-panel>
-    <td-expansion-panel *ngIf="selectedChapter"
+    <td-expansion-panel *ngIf="selectedUnit"
             #unitspanel expand="true"
             label = "{{selectedChapter.name}}"
             id="units" tapSound="button">

@@ -77,4 +77,14 @@
   .full-width {
     width: 100%;
   }
+
 }
+
+@media only screen and (max-width: 490px) {
+  .loginform{
+    width: 80% !important;
+  }
+}
+
+
+
