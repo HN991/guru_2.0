@@ -41,24 +41,27 @@ export class AdaptiveLearningService {
 
     */
     static calculateKnowladge(data){
-        let W1 = 10, W2 = 20, W3 = 10, W4 = 10, W5 = 0, W6 = 50;
-        let X1 = 0, X2 = 0, X3 = 0, X4 = 0, X5 = 0, X6 = 0;
+        let W1 = 10, W2 = 0, W3 = 10, W4 = 10, W5 = 0, W6 = 50, W7 = 5;
+        let X1 = 0, X2 = 0, X3 = 0, X4 = 0, X5 = 0, X6 = 0, X7 = 0;
         let X2Data = [];
         let Z = 0;
+        let intercept = -2;
     
         let corrects = 0;
         data[1].forEach(e => {
           corrects += e[2]
         });
         
-        X1 = Math.min(this.MaxLimit, data[0]);
+        X1 = data[0];
         X2 = this.calculateX2(data[1]);
         X3 = Math.log(data[1].length);
         X4 = Math.log(corrects);
-        X5 = Math.ceil(corrects * 100 / Math.min(this.MaxLimit, data[1].length));
-        X6 = this.calculateX6(data[1]);
+        X5 = Math.ceil(corrects * 100 / data[1].length);
+        //X6 = this.calculateX6(data[1]);
+        X6 = this.moving_average(data[1], 3, 0.5);
+        X7 = this.moving_average(data[1], 10, 0.5);
         
-        Z = (W1*X1 + W2*X2 + W3*X3 + W4*X4 + W5*X5 + W6*X6) / (W1+W2+W3+W4+W5+W6);
+        Z = (W1*X1 + W2*X2 + W3*X3 + W4*X4 + W5*X5 + W6*X6 + W7*X7) + intercept;
         
         return (1/ (1 + Math.pow(Math.E, -Z) )) * 100;
     }
@@ -85,12 +88,28 @@ export class AdaptiveLearningService {
         let start = 0;
         if(count>this.MaxLimit) start = count - this.MaxLimit;
         
-        let ewma = 1;
+        let ewma = 0.5;
         let w = 2/ (count - start +1);
         for(let i=start; i<count; i++){
             ewma = (w * data[i][2]) + (1-w)*ewma;
         }
     
+        return ewma;
+    }
+
+    static moving_average(data, x, ewma){
+        let MaxLimit = 25;
+     
+        let count = data.length;
+        let start = 0;
+        if(count>MaxLimit) start = count - MaxLimit;
+     
+        let w = 2/ (x +1);
+     
+        for(let i=start; i < count; i++){
+            ewma = (w * data[i]) + (1-w)*ewma;
+        }
+     
         return ewma;
     }
     

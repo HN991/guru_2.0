@@ -187,6 +187,7 @@ export class UnitsDBService extends mainDB {
 export class LessonsDBService extends mainDB {
     data: any = false;
     lessons:Lesson[];
+    unit_lessons:Array<Lesson[]> = new Array<Lesson[]>();
     chapter: number;
     unit: number;
     private userDB: UserdbService;
@@ -209,17 +210,17 @@ export class LessonsDBService extends mainDB {
 
     public getLessons(chapter_Id: number, unit_Id: number){
         return new Promise<any>((resolve, reject) => {
-            if (this.chapter == chapter_Id && this.unit == unit_Id && this.lessons){
-                resolve(this.lessons);
+            if (this.unit_lessons[chapter_Id+"."+unit_Id] != undefined){
+                resolve(this.unit_lessons[chapter_Id+"."+unit_Id]);
             } else {
                 this.unitsDBService.getUnitById(chapter_Id, unit_Id)
                 .then((result:any) =>{
-                    this.lessons = this.map(result.lessons);
+                    this.unit_lessons[chapter_Id+"."+unit_Id] = this.map(result.lessons);
                     this.chapter = chapter_Id;
                     this.unit = unit_Id;
                     
                     // Get exam knowladge progress
-                    this.lessons.forEach(l => {
+                    this.unit_lessons[chapter_Id+"."+unit_Id].forEach(l => {
                         let key:string = 'lesson_exam_'+chapter_Id+"_"+unit_Id+"_"+l.id;
                         this.userDB.get(key).then((res:any)=>{
                             l.knowladge = res.knowladge;
@@ -227,7 +228,7 @@ export class LessonsDBService extends mainDB {
                         });
                     });
 
-                    resolve(this.lessons);
+                    resolve(this.unit_lessons[chapter_Id+"."+unit_Id]);
                 })
             }
         });
@@ -360,5 +361,22 @@ export class ShortnoteDBService extends mainDB {
                 });
             });
         });
+    }
+}
+
+@Injectable()
+export class DBCache{
+    constructor(
+        private chapterDB:ChaptersDBService,
+        private unitDB:UnitsDBService,
+        private lessonDB:LessonsDBService
+    ){
+        chapterDB.getAllChapters().then((chapters:Chapter[])=>{
+            chapters.forEach((chap:Chapter) => {
+                chap.units.forEach(element => {
+                    
+                });
+            });
+        })
     }
 }

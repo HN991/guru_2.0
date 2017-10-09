@@ -434,7 +434,6 @@ export class QuizComponent implements OnInit {
     ]);
     // ------------------------------------------
 
-
     let key:string = this.userKey+subPath;
     this.resultsData.knowladge = Knowladge;
     this.userDB.put(key, this.resultsData);
@@ -443,7 +442,6 @@ export class QuizComponent implements OnInit {
     this.showResult = true;
     this.updateResultView();
   }
-
 
   private updateResultView(){
     const bg: HTMLDivElement = <HTMLDivElement>document.getElementById('results');
@@ -467,7 +465,6 @@ export class QuizComponent implements OnInit {
       this.router.navigate(['unit', this.chapterid, this.data.id ]);
     }
   }
-
 
   // support functions
   private grade(a, c, m){
