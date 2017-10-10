@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
-import { UserdbService }       from '../../../services/userdb.service';
+import { UserdbService } from '../../../services/userdb.service';
+
 import { MdDialog, MdDialogRef } from '@angular/material';
 import { AddDialogComponent } from './add-dialog/add-dialog.component';
 
@@ -14,26 +15,34 @@ export class Bookmark {
 
 @Injectable()
 export class BookmarkService {
-  bookmarks: Bookmark[];
+  private static bookmarks: Bookmark[] = [];
 
   tmpData: any = false;
   tmpName: string = null;
 
-  constructor(private userDB: UserdbService, public dialog: MdDialog) {
-    this.getAllBookmarks();
+  private static userDB:UserdbService;
+
+  constructor(public dialog: MdDialog) {
+    UserdbService.getInstance().then((inst:UserdbService)=>{
+      BookmarkService.userDB = inst;
+    });
   }
 
   public getAllBookmarks(){
     return new Promise((resolve, reject) => {
-      if (this.bookmarks){
-        resolve(this.bookmarks);
+      if (BookmarkService.bookmarks){
+        resolve(BookmarkService.bookmarks);
       } else {
-        this.userDB.get('bookmarks').then((result:any) => {
-          this.bookmarks = result.data;
-          resolve(this.bookmarks);
-        }, error => {
-          console.error(error);
-          resolve([]);
+        UserdbService.getInstance().then((inst:UserdbService)=>{
+          BookmarkService.userDB = inst;
+          inst.get('bookmarks').then((result:any) => {
+            BookmarkService.bookmarks = result.data;
+            resolve(BookmarkService.bookmarks);
+          }, error => {
+            console.log(error);
+            BookmarkService.bookmarks = [];
+            resolve([]);
+          });
         });
       }
     });
@@ -67,20 +76,20 @@ export class BookmarkService {
     dialogRef.componentInstance.defaultValue = this.tmpName;
     let ds = dialogRef.afterClosed().subscribe(val => {
       if (val) {
-        this.bookmarks.push(new Bookmark(val, this.tmpData));
-        this.userDB.put('bookmarks', {data: this.bookmarks});
+        BookmarkService.bookmarks.push(new Bookmark(val, this.tmpData));
+        BookmarkService.userDB.put('bookmarks', {data: BookmarkService.bookmarks});
       }
       ds.unsubscribe();
     });
   }
 
   public remove(index){
-    this.bookmarks.splice(index, 1);
-    this.userDB.put('bookmarks', {data: this.bookmarks});
+    BookmarkService.bookmarks.splice(index, 1);
+    BookmarkService.userDB.put('bookmarks', {data: BookmarkService.bookmarks});
   }
 
   public clear(){
-    this.userDB.put('bookmarks', {data: []});
+    BookmarkService.userDB.put('bookmarks', {data: []});
   }
 
 }

@@ -6,7 +6,7 @@ import { Router, ActivatedRoute, Params } from '@angular/router';
 import { Headers, Http } from '@angular/http';
 
 import { PageService } from '../services/page.service';
-import { UserService } from '../services/user.service';
+import { LogginService } from '../services/user.service';
 import { UserdbService } from '../services/userdb.service';
 import { SoundService } from '../services/sound.service';
 import { ChaptersDBService, UnitsDBService, LessonsDBService, 
@@ -27,6 +27,7 @@ export class HomeComponent implements AfterViewInit {
 
   @ViewChild('video') video;
   chapters;
+  private userDB: UserdbService;
 
   constructor(public http: Http, 
     private _componentFactoryResolver: ComponentFactoryResolver,
@@ -34,10 +35,12 @@ export class HomeComponent implements AfterViewInit {
     private pageService: PageService,
     private chaptersDBService: ChaptersDBService,
     private dialog: MdDialog,
-    private userService: UserService,
-    private userdb: UserdbService,
     private soundService: SoundService
-  ){}
+  ){
+    UserdbService.getInstance().then((inst:UserdbService)=>{
+      this.userDB = inst;
+    });
+  }
 
   view:boolean;
 
@@ -56,9 +59,9 @@ export class HomeComponent implements AfterViewInit {
 
       this.chaptersDBService.getAllChapters().then(val => this.chapters = val);
 
-      if (!UserService.isLogged()) return;
+      if (!LogginService.isLogged()) return;
 
-      this.userdb.get('firsttime_dialog').then((res:any)=>{
+      this.userDB.get('firsttime_dialog').then((res:any)=>{
           if ((res.value == undefined || !res.value) && !window['firsttime']) this.showDialog();
         }
         ,error => this.showDialog() );
@@ -71,7 +74,7 @@ export class HomeComponent implements AfterViewInit {
         width: '80%',
       });
       dialogRef.afterClosed().subscribe(val => {
-        this.userdb.put('firsttime_dialog', {value:val});
+        this.userDB.put('firsttime_dialog', {value:val});
       });
       window['firsttime'] = true;
     }, 3000);

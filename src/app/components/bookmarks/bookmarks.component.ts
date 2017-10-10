@@ -1,4 +1,4 @@
-import { Component, OnInit, Output, EventEmitter } from '@angular/core';
+import { Component, AfterViewInit, Output, EventEmitter } from '@angular/core';
 import { BookmarkService } from './service/bookmark.service';
 import { Router, ActivatedRoute, Params } from '@angular/router';
 
@@ -7,7 +7,7 @@ import { Router, ActivatedRoute, Params } from '@angular/router';
   templateUrl: './bookmarks.component.html',
   styleUrls: ['./bookmarks.component.scss']
 })
-export class BookmarksComponent implements OnInit {
+export class BookmarksComponent implements AfterViewInit {
 
   @Output() callBack: EventEmitter<any> = new EventEmitter();
   
@@ -18,7 +18,7 @@ export class BookmarksComponent implements OnInit {
     private router: Router
   ) { }
 
-  ngOnInit() {
+  ngAfterViewInit() {
     this.bookmarkService.getAllBookmarks().then((data: any) => this.allBookmarks = data );
   }
 

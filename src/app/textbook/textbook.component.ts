@@ -73,6 +73,8 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
   c_unit=0;
   c_lesson=0;
 
+  private userDB: UserdbService;
+
   createBreadCrumb(name){
     const bc = [];
     this.chaptersDBService.getChapterById(this.c_chapter).then((c: any) => {
@@ -94,7 +96,6 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
     private unitsDBService: UnitsDBService,
     private textbookDBService: TextbookDBService,
     private shortnoteDBService: ShortnoteDBService,
-    private userDB: UserdbService,
     private route: ActivatedRoute,
     private router: Router,
     private pageService: PageService,
@@ -103,80 +104,83 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
     ) {
       iconService.addSvgIcon('brush', 'assets/icons/higligter.svg');
 
-    this.subscriptions.push (this.pageService.route.subscribe(xpage => {
-      this.type = this.pageService.getCurrentPage();
+      UserdbService.getInstance().then((inst:UserdbService)=>{
+          this.userDB = inst;
+      });
 
+      this.subscriptions.push (this.pageService.route.subscribe(xpage => {
+        this.type = this.pageService.getCurrentPage();
 
-      const pageData = this.pageService.getCurrentPageData();
-      this.c_chapter = Number(pageData[1]);
-      this.c_unit = Number(pageData[2]);
-      this.c_lesson = Number(pageData[3]);
-      const value = {chapter: pageData[1], unit: pageData[2], lesson: pageData[3], page: null};
-      if (pageData[4] != undefined) value.page = pageData[4];
+        const pageData = this.pageService.getCurrentPageData();
+        this.c_chapter = Number(pageData[1]);
+        this.c_unit = Number(pageData[2]);
+        this.c_lesson = Number(pageData[3]);
+        const value = {chapter: pageData[1], unit: pageData[2], lesson: pageData[3], page: null};
+        if (pageData[4] != undefined) value.page = pageData[4];
 
-      if (this.type == 'textbook'){
-        //this.pageService.updatePageTitle('පෙළ පොත');
-        this.createBreadCrumb('පෙළ පොත');
-      } else {
-        //this.pageService.updatePageTitle('කෙටි සටහන් ');
-        this.createBreadCrumb('කෙටි සටහන් ');
-
-        this.breadCrumb = [];
-      }
-
-      if (this.type == 'textbook'){
-          this.textbookDBService.getTextbook().then((pages: any) => {
-            this.pages = pages;
-            this.lessonsDBService.getLessonById(Number(value.chapter), Number(value.unit), Number(value.lesson))
-            .then((lesson: any) => {
-              this.textbookDBService.getTextbookById(lesson.textbook).then((bookPage: any) => {
-                this.loadPage(bookPage, value.page);
-              });
-            });
-          });
+        if (this.type == 'textbook'){
+          //this.pageService.updatePageTitle('පෙළ පොත');
+          this.createBreadCrumb('පෙළ පොත');
         } else {
-          this.shortnoteDBService.getShortNotes().then((pages: any) => {
-            this.pages = pages;
-            this.lessonsDBService.getLessonById(Number(value.chapter), Number(value.unit), Number(value.lesson))
-            .then((lesson: any) => {
-              this.shortnoteDBService.getShortNoteById(lesson.shortnote)
-              .then((bookPage: any) => {
-                this.loadPage(bookPage, 0);
+          //this.pageService.updatePageTitle('කෙටි සටහන් ');
+          this.createBreadCrumb('කෙටි සටහන් ');
+
+          this.breadCrumb = [];
+        }
+
+        if (this.type == 'textbook'){
+            this.textbookDBService.getTextbook().then((pages: any) => {
+              this.pages = pages;
+              this.lessonsDBService.getLessonById(Number(value.chapter), Number(value.unit), Number(value.lesson))
+              .then((lesson: any) => {
+                this.textbookDBService.getTextbookById(lesson.textbook).then((bookPage: any) => {
+                  this.loadPage(bookPage, value.page);
+                });
               });
             });
-          });
-        }
-    }));
+          } else {
+            this.shortnoteDBService.getShortNotes().then((pages: any) => {
+              this.pages = pages;
+              this.lessonsDBService.getLessonById(Number(value.chapter), Number(value.unit), Number(value.lesson))
+              .then((lesson: any) => {
+                this.shortnoteDBService.getShortNoteById(lesson.shortnote)
+                .then((bookPage: any) => {
+                  this.loadPage(bookPage, 0);
+                });
+              });
+            });
+          }
+      }));
 
-    this.subscriptions.push (this.textbookService.onColorChange.subscribe(c=>{
-      this.color=c;
-    }));
-    this.subscriptions.push (this.textbookService.event.subscribe(type=>{
-      this.iconClass = type;
-      switch (type){
-        case 'pencil':
-          this.activate_pencil(null);
-        break;
-        case 'brush':
-          this.activate_brush(null);
-        break;
-        case 'eraser':
-          this.activate_erasor(null);
-        break;
-        case 'scroll':
-          this.toggleScroll(null);
-        break;
-        case 'undo':
-          this.undo();
-        break;
-        case 'redo':
-          this.redo();
-        break;
-        case 'clear':
-          this.clear();
-        break;
-      }
-    }));
+      this.subscriptions.push (this.textbookService.onColorChange.subscribe(c=>{
+        this.color=c;
+      }));
+      this.subscriptions.push (this.textbookService.event.subscribe(type=>{
+        this.iconClass = type;
+        switch (type){
+          case 'pencil':
+            this.activate_pencil(null);
+          break;
+          case 'brush':
+            this.activate_brush(null);
+          break;
+          case 'eraser':
+            this.activate_erasor(null);
+          break;
+          case 'scroll':
+            this.toggleScroll(null);
+          break;
+          case 'undo':
+            this.undo();
+          break;
+          case 'redo':
+            this.redo();
+          break;
+          case 'clear':
+            this.clear();
+          break;
+        }
+      }));
   }
 
   ngOnDestroy() {

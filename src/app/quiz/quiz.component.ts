@@ -22,6 +22,8 @@ import { EndComponent } from '../lesson/dialogs/end/end.component';
   styleUrls: ['./quiz.component.scss']
 })
 export class QuizComponent implements OnInit {
+  private userDB: UserdbService;
+  
   @Input() data: any = {};
   @Output() callBack: EventEmitter<Object> = new EventEmitter();
   @Input() loaded = false;
@@ -72,14 +74,16 @@ export class QuizComponent implements OnInit {
   constructor(
     private sanitizer: DomSanitizer, 
     private mcqService: MCQService, 
-    private userdbService: UserdbService, 
     private chaptersDBService: ChaptersDBService,
     private unitsDBService: UnitsDBService,
     private lessonsDBService: LessonsDBService,
     private adaptiveLearningService: AdaptiveLearningService, 
     private route: ActivatedRoute,
     private pageService: PageService,
-    private router: Router) { 
+    private router: Router) {
+      UserdbService.getInstance().then((inst:UserdbService)=>{
+        this.userDB = inst;
+      });
   }
 
   ngOnInit() {
@@ -173,7 +177,7 @@ export class QuizComponent implements OnInit {
         });
       }
 
-      this.userdbService.get(this.userKey+subPath).then((res:any)=>{
+      this.userDB.get(this.userKey+subPath).then((res:any)=>{
         if (res){
           this.settings = res.settings;
           if (res.tries) this.questionAttempts = res.tries+1;
@@ -188,7 +192,7 @@ export class QuizComponent implements OnInit {
         this.status = '';
       });
       this.userKey = "chapter_exam_";
-      this.userdbService.get(this.userKey+subPath).then((res:any)=>{
+      this.userDB.get(this.userKey+subPath).then((res:any)=>{
         if (res){
           this.settings = res.settings;
           if (res.tries) this.questionAttempts = res.tries+1;
@@ -289,7 +293,7 @@ export class QuizComponent implements OnInit {
 
     let T:number = 0;
     let qid = this.chapterid + "_" + this.question._id;
-    this.userdbService.get('quiz_log').then((res:any)=>{
+    this.userDB.get('quiz_log').then((res:any)=>{
       if (res[qid] == undefined) {
         res[qid] = [];
         T = 1;
@@ -320,7 +324,7 @@ export class QuizComponent implements OnInit {
       weight: quest.adaptive_weight,
       timespent: timespent
     });
-    this.userdbService.put('quiz_log', resourse);
+    this.userDB.put('quiz_log', resourse);
   }
 
 
@@ -433,7 +437,7 @@ export class QuizComponent implements OnInit {
 
     let key:string = this.userKey+subPath;
     this.resultsData.knowladge = Knowladge;
-    this.userdbService.put(key, this.resultsData);
+    this.userDB.put(key, this.resultsData);
     /* this.resultsPage.update(); */
 
     this.showResult = true;

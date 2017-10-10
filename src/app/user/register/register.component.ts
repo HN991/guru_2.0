@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { Router, ActivatedRoute, Params } from '@angular/router';
 
-import {MdSnackBar} from '@angular/material';
-import { UserService } from '../../services/user.service';
+import { MdSnackBar } from '@angular/material';
+import { LogginService } from '../../services/user.service';
 import { PouchDBService } from '../../services/pouchdbservice.service';
 
 @Component({
@@ -15,8 +15,7 @@ export class RegisterComponent implements OnInit {
   constructor(
         private router: Router,
         public snackBar: MdSnackBar,
-        private pdb: PouchDBService,
-        private userservice: UserService,
+        private pdb: PouchDBService
   ) { 
     // pdb.databaseName = "_users";
     // pdb.init();
@@ -72,7 +71,7 @@ export class RegisterComponent implements OnInit {
     }
     else{
       let registerData:Array<any> = [uname,fname,email,school,dob,grade,password];
-      this.userservice.registerUser(registerData).then(data=>{
+      LogginService.registerUser(registerData).then(data=>{
         if(data){
           let snackBarRef = this.snackBar.open('Registration Successful', 'ok', {
             duration: 3000
@@ -100,7 +99,7 @@ export class RegisterComponent implements OnInit {
     this.unameerr="";
     let uname = (<HTMLInputElement>document.getElementById("uname")).value;
     console.log(uname);
-    this.userservice.validateUsername(uname).then(data=>{
+    LogginService.validateUsername(uname).then(data=>{
       if(data){
         console.log("True : " + data);
       }

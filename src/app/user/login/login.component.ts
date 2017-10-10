@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Router, ActivatedRoute, Params } from '@angular/router';
-import { UserService } from '../../services/user.service';
+import { LogginService } from '../../services/user.service';
 
 @Component({
   selector: 'app-login',
@@ -13,10 +13,9 @@ export class LoginComponent implements OnInit {
   errormsg = '';
 
   constructor(
-    private router: Router,
-    private userService: UserService,
+    private router: Router
   ) {
-    UserService.loginEvent.subscribe((val)=>{
+    LogginService.loginEvent.subscribe((val)=>{
       if (val) this.router.navigate(['home']);
     });
   }
@@ -37,12 +36,12 @@ export class LoginComponent implements OnInit {
     else{
       console.log("User name is : " + uname + " and password : " + password);
       let credentials:Array<any> = [uname,password];
-      UserService.login(credentials).then(data=>{
+      LogginService.login(credentials).then(data=>{
         if(!data){
           this.errormsg = "Invaid username or password";
         }
       });
-    // UserService.login(true);
+    // LogginService.login(true);
     }
   }
 
