@@ -15,7 +15,7 @@ export class Bookmark {
 
 @Injectable()
 export class BookmarkService {
-  private static bookmarks: Bookmark[] = [];
+  private static bookmarks: Bookmark[];
 
   tmpData: any = false;
   tmpName: string = null;
@@ -30,7 +30,7 @@ export class BookmarkService {
 
   public getAllBookmarks(){
     return new Promise((resolve, reject) => {
-      if (BookmarkService.bookmarks){
+      if (BookmarkService.bookmarks != undefined && BookmarkService.bookmarks.length > 0){
         resolve(BookmarkService.bookmarks);
       } else {
         UserdbService.getInstance().then((inst:UserdbService)=>{
