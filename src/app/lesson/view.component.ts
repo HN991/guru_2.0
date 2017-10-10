@@ -100,12 +100,12 @@ export class ViewComponent implements AfterViewInit {
         this.currentSlide = 0;
         this.tmpUrl = `${value.chapter}/${value.unit}/${value.id}/`;
         this.path = `assets/data/${this.tmpUrl}`;
-        this.c_chapter  = value.chapter;
-        this.c_unit     = value.unit;
-        this.c_lesson   = value.id;
+        this.c_chapter = Number(value.chapter);
+        this.c_unit = Number(value.unit);
+        this.c_lesson = Number(value.id);
         this.lessonsDBService.getLessonById(value.chapter,value.unit,value.id).then(data => {
           this.lesson = data;
-          if (value.slide) this.currentSlide = value.slide;
+          if (value.slide) this.currentSlide = Number(value.slide);
           this.startSlides();
         });
     }));
@@ -145,6 +145,10 @@ export class ViewComponent implements AfterViewInit {
   }
 
   startSlides(){
+    if (this.currentSlide <= 0 || this.currentSlide >= this.lesson.content.length) return;
+    if (this.currentSlide > 0) this.canGoPrevious = true;
+    if (this.currentSlide < this.lesson.content.length) this.canGoNext = true;
+
     this.slide = this.lesson.content[this.currentSlide];
     let slide = this.slide;
 
@@ -262,11 +266,7 @@ export class ViewComponent implements AfterViewInit {
   }
 
   gotoSlide(id){
-    if (id < 0 || id > this.lesson.content.length) return;
-    if (this.currentSlide > 0) this.canGoPrevious = true;
-    if (this.currentSlide < this.lesson.content.length) this.canGoNext = true;
-    this.currentSlide = id;
-    this.startSlides();
+    this.router.navigate(['lesson', this.c_chapter,this.c_unit,this.c_lesson,id]);
   }
 
   @ViewChild(ContentDirective) ContetnHost: ContentDirective;

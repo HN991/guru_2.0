@@ -189,10 +189,15 @@ export class LessonsDBService extends mainDB {
     lessons:Lesson[];
     chapter: number;
     unit: number;
+    private userDB: UserdbService;
     constructor(private http: Http, 
-        private unitsDBService: UnitsDBService,
-        private userdbService: UserdbService
-    ){ super(); }
+        private unitsDBService: UnitsDBService
+    ){ 
+        super(); 
+        UserdbService.getInstance().then((inst:UserdbService)=>{
+            this.userDB = inst;
+        });
+    }
     protected map(json:any){
         let mapto = [];
         json.forEach(element => {
@@ -216,7 +221,7 @@ export class LessonsDBService extends mainDB {
                     // Get exam knowladge progress
                     this.lessons.forEach(l => {
                         let key:string = 'lesson_exam_'+chapter_Id+"_"+unit_Id+"_"+l.id;
-                        this.userdbService.get(key).then((res:any)=>{
+                        this.userDB.get(key).then((res:any)=>{
                             l.knowladge = res.knowladge;
                         }).catch(()=>{
                         });

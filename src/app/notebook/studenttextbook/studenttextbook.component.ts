@@ -10,6 +10,9 @@ import {Observable} from 'rxjs/Rx';
 import { StudenttextbookDBService }  from '../../services/studenttextbook.dbservice.service';
 import 'tinymce';
 import 'tinymce/themes/modern';
+
+declare var tinymce: any;
+
 @Component({
   selector: 'app-textbook',
   templateUrl: './studenttextbook.component.html',
