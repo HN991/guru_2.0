@@ -18,4 +18,26 @@
     float: left;
     margin-right: 10px;
   }
+
+  #profile-top{
+    background-color: #fff;
+    margin: 10px 5px 5px 5px;
+    border-radius: 5px;
+    padding: 15px;
+  }
+
+  #profile-bottom{
+    background-color: #fff;
+    margin: 0px 5px 5px 5px;
+    border-radius: 5px;
+    padding: 15px;
+
+    .mat-list-item{
+      border-bottom: 1px solid #999;
+    }
+
+    #report{
+      padding: 30px 40px;
+    }
+  }
 }

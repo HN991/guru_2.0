@@ -226,6 +226,12 @@ export class LessonsDBService extends mainDB {
         UserdbService.getInstance().then((inst:UserdbService)=>{
             this.userDB = inst;
         });
+
+        UserdbService.knowladgeEvents.subscribe((result:knowladgeEventData)=>{
+            let lesson = this.unit_lessons[result.chapter+"."+result.unit]
+            lesson[result.lesson].knowladge = result.lknow;
+            lesson[result.lesson].knowladgeColor = AppServerDefaultsService.getKnowladgeColor(result.lknow);
+        });
     }
     protected map(json:any){
         let mapto = [];
@@ -263,12 +269,6 @@ export class LessonsDBService extends mainDB {
                             l.knowladge = k;
                             l.knowladgeColor = AppServerDefaultsService.getKnowladgeColor(k);
                         })
-                    });
-
-                    UserdbService.knowladgeEvents.subscribe((result:knowladgeEventData)=>{
-                        let lesson = this.unit_lessons[result.chapter+"."+result.unit]
-                        lesson[result.lesson].knowladge = result.lknow;
-                        lesson[result.lesson].knowladgeColor = AppServerDefaultsService.getKnowladgeColor(result.lknow);
                     });
 
                     resolve(this.unit_lessons[chapter_Id+"."+unit_Id]);
