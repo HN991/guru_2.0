@@ -21,9 +21,13 @@ export class TagsService {
 
   onColorChange:EventEmitter<string> = new EventEmitter();
   event:EventEmitter<string> = new EventEmitter();
+  private userDB: UserdbService;
 
-  constructor(private userDB: UserdbService, public dialog: MdDialog) {
-    this.getAllTags();
+  constructor(public dialog: MdDialog) {
+    UserdbService.getInstance().then((inst:UserdbService)=>{
+      this.userDB = inst;
+      this.getAllTags();
+    });
   }
 
   setColor(color){
@@ -43,7 +47,7 @@ export class TagsService {
           this.tags = result.data;
           resolve(this.tags);
         }, error => {
-          console.error(error);
+          console.log(error);
           resolve([]);
         });
       }

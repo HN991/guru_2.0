@@ -19,17 +19,20 @@ export class LessoninfoComponent implements OnInit {
   @Input() selectedLessonId: any;
   @Output() callBack: EventEmitter<any> = new EventEmitter();
   private index: Number = 0;
+  private userDB: UserdbService;
 
   constructor(
     private chaptersDBService: ChaptersDBService,
     private unitsDBService: UnitsDBService,
     private lessonsDBService: LessonsDBService,
-    private userdbService: UserdbService,
     private viewContainerRef: ViewContainerRef,
     private elementRef: ElementRef,
     private route: ActivatedRoute,
     private router: Router,
     private pageService: PageService) {
+      UserdbService.getInstance().then((inst:UserdbService)=>{
+        this.userDB = inst;
+      });
     /*this.pageService.route.subscribe(() => {
       setTimeout(() => {
         this.addAnimation('img-test', 'assets/icons/test.json');
@@ -47,7 +50,7 @@ export class LessoninfoComponent implements OnInit {
     this.subscriptions.push(this.route.params.subscribe((value: Params) => {
         this.unitsDBService.getUnitById(value.chapter, value.id).then((data:Unit) => {
           this.data = data;
-          this.userdbService.get(`settings.unit_selectedLessonId_${value.chapter}_${value.id}`)
+          this.userDB.get(`settings.unit_selectedLessonId_${value.chapter}_${value.id}`)
           .then((r:any)=>
             this.selectedLessonId = r.value)
           .catch(e=>
@@ -59,7 +62,7 @@ export class LessoninfoComponent implements OnInit {
             /* this.data.lessons.forEach((element:Lesson) => {
               element.marks = 0;
               let key:string = 'lesson_exam_'+value.chapter+"_"+value.id+"_"+element.id;
-              this.userdbService.get(key).then((res:any)=>{
+              this.userDB.get(key).then((res:any)=>{
                 element.marks = Math.ceil(res.marks*100/res.max_mark);
                 element.knowladge = res.knowladge;                
               }).catch(()=>{
@@ -73,7 +76,7 @@ export class LessoninfoComponent implements OnInit {
 
   ngOnDestroy(){
     if (!this.data.chapterid || !this.data.id || !this.selectedLessonId) return
-    this.userdbService.put(`settings.unit_selectedLessonId_${this.data.chapterid}_${this.data.id}`, {value:this.selectedLessonId})    
+    this.userDB.put(`settings.unit_selectedLessonId_${this.data.chapterid}_${this.data.id}`, {value:this.selectedLessonId})    
     this.subscriptions.forEach(element => {
       element.unsubscribe();
     });

@@ -173,6 +173,10 @@ export class HeaderComponent {
     this.callBack.emit('show_bookmarks');
   }
 
+  showTags() {
+    this.callBack.emit('show_tags');
+  }
+
   showMenu() {
     this.callBack.emit('menu');
   }
@@ -185,8 +189,6 @@ export class HeaderComponent {
   search() {
   }
 
-  showTags() {
-  }
 
   showNotesBookmarks() {
   }
@@ -217,7 +219,7 @@ export class HeaderComponent {
   }
 
   textbook() {
-    
+
     let pdata = this.pageService.getCurrentPageData();
     console.log(pdata);
     const dialogRef = this.dialog.open(StudenttextbookComponent);
@@ -226,7 +228,7 @@ export class HeaderComponent {
     dialogRef.componentInstance.lesson=pdata[3];
 
     dialogRef.afterClosed().subscribe(val => {
-          
+
         });
   }
   overlayNotepad(){

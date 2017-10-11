@@ -3,6 +3,8 @@ import { CommonModule } from '@angular/common';
 import { LoginComponent } from './login/login.component';
 import { MaterialModule }       from '@angular/material';
 import { RegisterComponent } from './register/register.component';
+import { PouchDBService } from '../services/pouchdbservice.service';
+import { LogginService } from '../services/user.service';
 
 import { UserLoginRoutingModule, UserRegisterRoutingModule } from './user.routing';
 import { DirectivesModule } from '../directives/directives.module';
@@ -18,6 +20,10 @@ import { DirectivesModule } from '../directives/directives.module';
     LoginComponent,
   ],
   entryComponents:[
+  ],
+  providers: [
+    PouchDBService,
+    LogginService
   ]
 })
 export class UserModule { }
@@ -32,6 +38,10 @@ export class UserModule { }
     RegisterComponent
   ],
   entryComponents:[
+  ],
+  providers: [
+    PouchDBService,
+    LogginService
   ]
 })
 export class UserRegisterModule { }
