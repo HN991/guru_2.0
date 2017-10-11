@@ -51,7 +51,7 @@ export class UserdbService extends PouchDBService {
 }
 =======
   private static knowladgeMap:Array<any>;
-  private static getKnowladge(){
+  static getKnowladge(){
     return new Promise((resolve, reject) => {
       this.getInstance().then((inst:UserdbService)=>{
         inst.get("knowladge").then((data:any)=>{
