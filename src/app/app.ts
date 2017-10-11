@@ -185,6 +185,8 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     } else if (ev == 'show_tags') {
       this.bookmark =false;
       this.sidenavRight.open();
+    } else if(ev == 'hide_tags'){
+      this.sidenavRight.close();
     }
   }
 

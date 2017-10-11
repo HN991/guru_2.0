@@ -41,9 +41,9 @@ export class TagsService {
 
 static getAllTags(){
     return new Promise((resolve, reject) => {
-      if (TagsService.tags  != undefined && TagsService.tags.length > 0){
-        resolve(TagsService.tags);
-      } else {
+    //  if (TagsService.tags  != undefined && TagsService.tags.length > 0){
+       // resolve(TagsService.tags);
+     // } else {
         UserdbService.getInstance().then((inst:UserdbService) =>{
           inst.getalltags().then((result:any) => {
           TagsService.alltags = result.docs;
@@ -55,7 +55,7 @@ static getAllTags(){
         });
         })
         
-      }
+     // }
     });
   }
 
@@ -137,9 +137,10 @@ public getTag(index){
     });
   }
 
-  public remove(index){
-    TagsService.tags.splice(index, 1);
-    this.userDB.put('tags', {data: TagsService.tags});
+  public remove(selecttagindex,index){
+    let selecttag=TagsService.alltags[selecttagindex];
+    selecttag.link.splice(index, 1);
+    this.userDB.put(selecttag._id, {type:"tags",color :selecttag.color,link: selecttag.link});
   }
 
   public clear(){

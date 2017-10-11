@@ -37,12 +37,13 @@ export class TagsAddComponent implements OnInit {
   remove(e){
 
   }
-  selectTag(sTag){
+  selectTag(sTag,sColor){
      let a:any= document.getElementById('tagname')
      a.value=sTag;
+     this.color =sColor;
+     this.addtag();
   }
   addtag(){
-   
     let a:any= document.getElementById('tagname')
      let b:any ={"value":"",
     "color":""} ;
@@ -53,6 +54,8 @@ export class TagsAddComponent implements OnInit {
   setcolor(color){
       this.color = color;
   }
+
+  
   // save(clear = false){
     
   //   this.userDB.put("", {type:"tag", link: []});

@@ -2,8 +2,8 @@
 
   <p style="margin-top: 0px; font-size: 14px;">Add a Tag</p>
 
-  <div class="tags-div" *ngFor="let tag of tags">
-      <button md-button class="tag-btn" tapSound="button" (click)="selectTag(tag._id)" value="{{tag._id}}" [style.backgroundColor]="'rgb('+tag.color+')'">{{tag._id}}</button>
+  <div class="tags-div" >
+      <button md-button *ngFor="let tag of tags" class="tag-btn" tapSound="button" (click)="selectTag(tag._id, tag.color)" value="{{tag._id}}" [style.backgroundColor]="'rgb('+tag.color+')'">{{tag._id}}</button>
   </div>
 
   <br>
