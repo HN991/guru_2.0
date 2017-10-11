@@ -1,20 +1,21 @@
 <div class="home-info" layout="column">
-  <div id="section1" flex style="margin-bottom: 15px;">
-    <h3 class="md-headline tc-grey-50">{{data.name}}</h3>
-    <div layout="row">
-      <div flex="30">
-        <div id="poster" [style.background-image]="'url('+poster+')'"></div>
-      </div>
-      <div flex>
-        <div id="objective" [innerHTML]="data.summary + data.objective"></div>
-      </div>
-    </div>
+<div>
+  <div class="extra-buttons" layout-margin>
+    <h3 class="md-headline tc-grey-50 data-name">{{data.name}}</h3>
+    <button md-raised-button class="bgc-gray-300" (click)="lessonExam(data.id)" tapSound="button" style="width: 180px; min-width: 180px">
+      <img src="assets/icons/main_exam.svg" style="width: 72px; float: left"><p>පාඩම් පරීකෂනය</p>
+    </button>
+    <button md-raised-button class="bgc-gray-300" tapSound="button">
+      <img src="assets/icons/helpers.svg" style="width: 72px; float: left"> <p>අතිරේක ඉගෙනුම් ආධාරක</p>
+    </button>
   </div>
-  <span class="hr"></span>
+</div>
+
   <div id="section2" flex>
+    <br>
     <h3 class="md-headline tc-grey-50">පාඩමේ අනු කොටස්</h3>
     <div layout="row">
-      <div flex="80">
+      <div flex="100">
         <md-grid-list cols="2" rowHeight="65px" class="unit-buttons">
               <span *ngFor="let unit of data.units">
               <md-grid-tile *ngIf="unit">
@@ -83,14 +84,23 @@
         <!--</div>-->
 
       </div>
-      <div flex="20" class="extra-buttons" layout-margin>
-        <button md-raised-button class="bgc-gray-300" (click)="lessonExam(data.id)" tapSound="button">
-          <img src="assets/icons/main_exam.svg"/><br>පාඩම් පරීකෂනය
-        </button>
-        <button md-raised-button class="bgc-gray-300" tapSound="button">
-          <img src="assets/icons/helpers.svg"/><br>අතිරේක ඉගෙනුම් ආධාර වෙත පිවිසීමට
-        </button>
+    </div>
+  </div>
+
+  <span class="hr" style="margin: 20px 0px;"></span>
+
+  <div id="section1" flex style="margin-bottom: 15px;">
+
+    <h3 class="md-headline tc-grey-50">ඉගෙනුම් පල</h3>
+
+    <div layout="row">
+      <div flex="30">
+        <div id="poster" [style.background-image]="'url('+poster+')'"></div>
+      </div>
+      <div flex>
+        <div id="objective" [innerHTML]="data.summary + data.objective"></div>
       </div>
     </div>
   </div>
+
 </div>

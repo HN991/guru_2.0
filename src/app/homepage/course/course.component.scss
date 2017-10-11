@@ -1,67 +1,81 @@
-.home-info{
-    padding: 0 15px;
+.home-info {
+  padding: 0 15px;
 
-    #section1{
-        max-height: 300px;
-    }
+  #section1 {
+    max-height: 300px;
+  }
 
   md-card-header {
-        margin-bottom: 0;
-    }
-    md-card-title {
-        color: white;
-        padding-bottom: 10px;
-        margin-bottom: 0;
-        font-size: 1.2em;
-    }
-    /deep/ #poster {
-        height: 100%;
-        background-repeat: no-repeat;
-        background-size: contain;
-        background-position: center;
-    }
-    .extra-buttons {
-        text-align: right;
-        line-height: 20px;
-        button{
-            width: 155px;
-            //height: 140px;
-            line-height: 15px;
-            margin-bottom: 15px;
-            //margin-left: 20px;
-            //margin-right: 20px;
-            white-space: normal;
-          &:hover{
-            background-color: #5d128a;
-            color: #ffffff;
-          }
-        }
+    margin-bottom: 0;
+  }
+  md-card-title {
+    color: white;
+    padding-bottom: 10px;
+    margin-bottom: 0;
+    font-size: 1.2em;
+  }
+  /deep/ #poster {
+    height: 100%;
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: top center;
+  }
+  .extra-buttons {
+    text-align: right;
+    line-height: 20px;
+    margin: 0px -15px;
+    background-color: #fff;
+    padding: 15px;
+
+    button {
+      width: 200px;
+      min-width: 200px;
+      white-space: normal;
+      text-align: left;
+      line-height: 1.1;
+      padding: 0px 5px;
+      margin: 0px 5px;
+      border: 1px solid #b7b4b4;
+      box-shadow: none;
+
+      &:hover {
+        background-color: #5d128a;
+        color: #ffffff;
+      }
 
     }
-    .unit-buttons{
-        button{
-            text-align: left;
-            border-left: 7px solid #fff;
-            height: 50px;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            padding-right: 50px;
-          p{
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            max-width: 200px;
-            display: inline;
-          }
-        }
+    .data-name {
+      display: inline-block;
+      float: left;
+      color: #5d128a !important;
+      line-height: 25px;
     }
 
-    #objective, #summary{
-        min-height: 100px;
-        max-height: 175px;
-        overflow-y: auto;
-        color: #fff;
+  }
+  .unit-buttons {
+    button {
+      text-align: left;
+      border-left: 7px solid #fff;
+      height: 50px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      padding-right: 50px;
+      p {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 200px;
+        display: inline;
+      }
     }
+  }
+
+  #objective, #summary {
+    //min-height: 100px;
+    //max-height: 175px;
+    //overflow-y: auto;
+    color: #fff;
+  }
 
   .btn-chapter {
     float: left;
@@ -88,41 +102,41 @@
     }
     &:hover {
       background-color: #5d128a !important;
-      p{
+      p {
         font-weight: 600;
         color: #ffffff
       }
     }
-    .item-progress .progressDummy, .item-progress md-progress-spinner{
+    .item-progress .progressDummy, .item-progress md-progress-spinner {
       //top: 23px;
     }
   }
-  /deep/.md-headline{
+  /deep/ .md-headline {
     line-height: 10px;
   }
 }
 
 @media only screen and (max-width: 924px) {
-  .extra-buttons{
-    button{
+  .extra-buttons {
+    button {
       width: auto !important;
     }
   }
 }
 
 @media only screen and (max-width: 768px) {
- /deep/ .mat-grid-tile{
+  /deep/ .mat-grid-tile {
     width: 100% !important;
-   left:auto !important;
-   top: auto !important;
-   display: block !important;
-   position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    display: block !important;
+    position: relative !important;
   }
-  .extra-buttons{
-    button{
+  .extra-buttons {
+    button {
       width: 20% !important;
-    /deep/  .mat-button-wrapper{
-        img{
+      /deep/ .mat-button-wrapper {
+        img {
           width: 90%;
         }
       }
