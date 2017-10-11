@@ -19,16 +19,21 @@ export class InfoComponent implements OnInit {
   @Output() callBack: EventEmitter<Object> = new EventEmitter();
   poster: any = '';
   
+  private userDB: UserdbService;
+
   constructor(
     private chaptersDBService: ChaptersDBService,
     private unitsDBService: UnitsDBService,
     private lessonsDBService: LessonsDBService,
     private iconService: IconService,
     private route: ActivatedRoute,
-    private userdbService: UserdbService,
     private router: Router,
     private pageService: PageService
-  ) { }
+  ) {
+    UserdbService.getInstance().then((inst:UserdbService)=>{
+      this.userDB = inst;
+    });
+  }
 
   subscriptions = [];
 
@@ -47,7 +52,7 @@ export class InfoComponent implements OnInit {
               u.knowladge = 0;
               u.lessons.forEach(l => {
                   let key:string = 'lesson_exam_'+this.data.id+"_"+u.id+"_"+l.id;
-                  this.userdbService.get(key).then((res:any)=>{
+                  this.userDB.get(key).then((res:any)=>{
                     this.data.units[u.id].knowladge += res.knowladge;                
                   }).catch(()=>{
                   });

@@ -23,7 +23,7 @@ import { QuestionBankDBService }  from './services/questionbank.dbservice.servic
 import { InteractiveDBService }  from './services/interactive.dbservice.service';
 import { BookmarkService }        from './components/bookmarks/service/bookmark.service';
 import { IconService }            from './services/icon.service';
-import { UserService }            from './services/user.service';
+import { LogginService }            from './services/user.service';
 import { SoundService }            from './services/sound.service';
 import { TextbookService } from './services/textbook.service';
 import { SharedservicesModule } from './services/sharedservices.module';
@@ -45,6 +45,9 @@ import { NotebookComponent } from './notebook/notebook/notebook.component';
 import { DirectivesModule } from './directives/directives.module';
 import { StudenttextbookComponent } from './notebook/studenttextbook/studenttextbook.component';
 import { StudenttextbookDBService }  from './services/studenttextbook.dbservice.service';
+import { PouchDBService } from './services/pouchdbservice.service';
+
+
 
 @NgModule(
   {
@@ -72,7 +75,7 @@ import { StudenttextbookDBService }  from './services/studenttextbook.dbservice.
       BookmarkService,
       TagsService,
       IconService,
-      UserService,
+      LogginService,
       SoundService,
       ChaptersDBService,
       UnitsDBService,
@@ -81,7 +84,8 @@ import { StudenttextbookDBService }  from './services/studenttextbook.dbservice.
       ShortnoteDBService,
       InteractiveDBService,
       AppDefaultsService,
-      StudenttextbookDBService
+      StudenttextbookDBService,
+      PouchDBService
     ],
     declarations: [
       AppComponent,

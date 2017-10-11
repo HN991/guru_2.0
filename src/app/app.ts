@@ -1,6 +1,6 @@
 import { Component, NgZone, ComponentFactoryResolver, ViewChild,
     AfterViewInit, AfterViewChecked, OnChanges, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, NavigationEnd } from '@angular/router';
 import { Headers, Http } from '@angular/http';
 import { environment } from '../environments/environment';
 
@@ -11,7 +11,6 @@ import { DomSanitizer } from '@angular/platform-browser';
 
 import { MdSidenav } from '@angular/material';
 
-import { UserdbService } from './services/userdb.service';
 import { ChaptersDBService, UnitsDBService, LessonsDBService,
   TextbookDBService, ShortnoteDBService } from './services/coursedb.service';
 
@@ -22,8 +21,8 @@ import { SidebarComponent } from './components/sidebar/sidebar.component';
 import { PageService } from './services/page.service';
 import { SoundService } from './services/sound.service';
 
-import { UserService } from './services/user.service';
-import { AppDefaultsService }            from './services/app-defaults.service';
+import { LogginService } from './services/user.service';
+import { AppDefaultsService } from './services/app-defaults.service';
 
 
 @Component({
@@ -35,7 +34,10 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
   private messages = [];
   private currentPage: any;
   private history: Array<any>= [];
-  current_page;
+
+  private subscriptions = [];
+
+  private current_page;
 
   userLoggerd:Boolean;
 
@@ -58,28 +60,50 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     }
   };
 
-  constructor(private _componentFactoryResolver: ComponentFactoryResolver,
-        private zone: NgZone, private http: Http,
-        iconRegistry: MdIconRegistry,
-        sanitizer: DomSanitizer,
-        private appDefaultsService: AppDefaultsService,
-        private database: UserdbService,
-        private bookmarkService: BookmarkService,
-        private tagSer: BookmarkService,
-        private router: Router,
-        private pageService: PageService,
-        private chaptersDBService: ChaptersDBService,
-        private userService: UserService,
-        private soundService: SoundService
-        ){
+  constructor(
+    private _componentFactoryResolver: ComponentFactoryResolver,
+    private zone: NgZone, private http: Http,
+    iconRegistry: MdIconRegistry,
+    sanitizer: DomSanitizer,
+    private appDefaultsService: AppDefaultsService,
+    private bookmarkService: BookmarkService,
+    private router: Router,
+    private pageService: PageService,
+    private chaptersDBService: ChaptersDBService,
+    private soundService: SoundService
+    ){
 
-          UserService.login(false);
-          UserService.loginEvent.subscribe(val =>{
-            this.userLoggerd = val;
-          })
+      LogginService.login(false);
+      LogginService.loginEvent.subscribe(val =>{
+        this.userLoggerd = val;
+      })
 
-          document.addEventListener('DOMContentLoaded', () => {
-          }, false);
+      document.addEventListener('DOMContentLoaded', () => {
+      }, false);
+
+      this.subscriptions.push(this.router.events.subscribe(data => {
+        if (data instanceof NavigationEnd){
+          const url = data.urlAfterRedirects ? data.urlAfterRedirects : data.url;
+          let i = url.indexOf('/', 1);
+          i = i > 0 ? i - 1 : url.length;
+          let _currentPage = url.substr(1, i);
+
+            if (!LogginService.isLogged() &&
+              _currentPage != '' &&
+              _currentPage != "data" &&
+              _currentPage != "login" &&
+              _currentPage != "register"){
+                LogginService.redirectAfterLogin = url;
+                this.router.navigate(['']);
+              }
+        }
+      }));
+  }
+
+  ngOnDestroy() {
+    this.subscriptions.forEach(element => {
+      element.unsubscribe();
+    });
   }
 
   updateHeight(realHeight){
@@ -154,7 +178,6 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
       this.sidenav.toggle();
     }
   }
-
 
   //Message Recever function
   ngAfterViewInit() {

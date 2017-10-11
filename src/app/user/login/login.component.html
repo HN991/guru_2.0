@@ -1,49 +1,17 @@
 <div id="login-form">
   <img id="title" src="assets/images/app-title.png" style="width: 35%;"/>
 
-
-  <!--<div id="form" [style.background-image]="'url(assets/images/login-back.png)'">-->
-
-  <!--<table class="form-container" cellspacing="0">-->
-  <!--<tr>-->
-  <!--<td>-->
-  <!--<md-input-container class="full-width">-->
-  <!--<input mdInput placeholder="පරිශීලක නම*" type="Email" value="">-->
-  <!--</md-input-container>-->
-  <!--</td>-->
-  <!--</tr>-->
-  <!--<tr>-->
-  <!--<td>-->
-  <!--<md-input-container class="full-width">-->
-  <!--<input mdInput placeholder="මුර පදය*" type="Password" value="">-->
-  <!--</md-input-container>-->
-  <!--</td>-->
-  <!--</tr>-->
-  <!--</table>-->
-
-  <!--<br />-->
-
-  <!--<button class="bgc-blue-500 tc-blue-50" style="width:30%; margin-top: 5px;"-->
-  <!--md-raised-button (click)="login()">ඇතුල් වන්න</button>-->
-
-  <!--<br />-->
-
-  <!--<button class="bgc-grey-400" style="margin-top: 50px; width:30%;"-->
-  <!--md-raised-button (click)="register()">ලියාපදිංචි වන්න</button>-->
-
-  <!--</div>-->
-
   <div id="form" class="loginform">
+    <div style="color:red">{{errormsg}}</div>
+        
     <h4 class="login-tittle">ඇතුල් වන්න</h4>
-    <!--<input class="input-filed"  placeholder="පරිශීලක නම*" type="Email" value="">-->
     <md-input-container class="full-width input-filed">
-      <input mdInput placeholder="පරිශීලක නම*" type="Email" value="">
+      <input mdInput placeholder="පරිශීලක නම*" type="Email" value="" id="uname">
     </md-input-container>
 
     <md-input-container class="full-width input-filed">
-      <input mdInput placeholder="මුර පදය*" type="Password" value="">
+      <input mdInput placeholder="මුර පදය*" type="Password" value="" id="password">
     </md-input-container>
-    <!--<input  class="input-filed" placeholder="මුර පදය*" type="Password" value="">-->
     <P class="login-intro">* පරිශීලක නාමය හරහා ඇතුලත් වීම සදහා අන්තර්ජාලය හා සම්බන්ධ වී තිබීම අනිවාර්ය බව සලකන්න.</P>
     <button class="bgc-blue-500 tc-blue-50 btn" md-raised-button (click)="login()" tapSound="button">තහවුරු කරන්න</button>
     <h5 style="margin: 15px; ">ඔබට ගිණුමක් නැතිද?</h5>
@@ -51,4 +19,3 @@
     <img style="margin: 25px 0px 10px ; width: 32%;" src="assets/images/MOE.png"/>
   </div>
 </div>
-
