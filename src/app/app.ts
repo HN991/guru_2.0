@@ -71,11 +71,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     private pageService: PageService,
     private chaptersDBService: ChaptersDBService,
     private soundService: SoundService
-<<<<<<< HEAD
-    ) {
-=======
     ){
->>>>>>> exam fixes
       LogginService.login(false);
       LogginService.loginEvent.subscribe(val =>{
         this.userLoggerd = val;
