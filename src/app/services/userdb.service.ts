@@ -25,4 +25,16 @@ export class UserdbService extends PouchDBService {
       }
     });
   }
+
+  public getalltags(){
+        return new Promise((resolve, reject) => {
+            this.database.find({
+                selector: {type: 'tags'}
+            }).then(function (result) {
+                resolve(result);
+            }).catch(function (err) {
+                resolve(err);
+            });
+        });
+    }
 }

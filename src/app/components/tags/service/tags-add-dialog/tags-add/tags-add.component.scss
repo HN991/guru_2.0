@@ -26,6 +26,18 @@
   margin-top: 0px;
 }
 
+/deep/ .mat-radio-outer-circle {
+  display: none !important;
+}
+/deep/ .mat-radio-inner-circle{
+  position: absolute !important;
+  left: 34px !important;
+  background-color: black !important;
+}
+/deep/ .mat-ripple-element{
+  display: none;
+}
+
 /deep/ .mat-input-placeholder{
   font-size: 14px;
   color: #444;

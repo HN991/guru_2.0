@@ -170,8 +170,7 @@ export class ViewComponent implements AfterViewInit {
 
     this.tagsService.setData({
       type: 'lesson',
-      url: `lesson/${this.tmpUrl}`,
-      slide: this.currentSlide
+      url: `lesson/${this.tmpUrl}${this.currentSlide}`,
     }, slide.name);
 
     this.canGoNext = this.currentSlide < this.lesson.content.length - 1;

@@ -2,27 +2,29 @@
 
   <p style="margin-top: 0px; font-size: 14px;">Add a Tag</p>
 
-  <div class="tags-div">
-      <button md-button class="tag-btn" tapSound="button">Exam</button>
+  <div class="tags-div" *ngFor="let tag of tags">
+      <button md-button class="tag-btn" tapSound="button" (click)="selectTag(tag._id)" value="{{tag._id}}" [style.backgroundColor]="'rgb('+tag.color+')'">{{tag._id}}</button>
   </div>
 
   <br>
 
 
       <md-input-container class="full-width">
-        <input mdInput placeholder="Create New">
+        <input mdInput  name="tagname" id="tagname" placeholder="Create New">
       </md-input-container>
 
   <P class="color-picker-topic">Pick a color </P>
 
   <div #colorselect floatPlaceholder="never" [(ngModel)]="color" class="header-select-color" tapSound="button">
-    <md-option *ngFor="let color of colorPalette; let i = index" [value]="color">
+    <md-radio-group ng-model="data.group3">
+    <md-radio-button *ngFor="let color of colorPalette; let i = index" (click)="setcolor(color)" [value]="color">
       <span class="color-box" [style.backgroundColor]="'rgb('+color+')'"></span>
-    </md-option>
+    </md-radio-button>
+    </md-radio-group>
   </div>
 
   <div class="btn-area">
-    <button md-button tapSound="button" class="btn" tapSound="button">Add</button>
+    <button md-button tapSound="button" (click)="addtag()" class="btn" tapSound="button">Add</button>
     <button md-button class="remove" (click)="dialogRef.close(false)" class="btn" tapSound="button">Cancel</button>
   </div>
 
