@@ -1,5 +1,7 @@
 import { Component, OnInit, EventEmitter, Input, Output } from '@angular/core';
-import { PageService }                    from '../services/page.service';
+import { PageService } from '../services/page.service';
+import { ChaptersDBService, UnitsDBService, LessonsDBService,
+         Chapter, Unit, Lesson } from '../services/coursedb.service';
 
 @Component({
   selector: 'app-profile',
@@ -12,11 +14,18 @@ export class ProfileComponent implements OnInit {
   @Input() loaded = false;
 
   constructor(
-    private pageService: PageService
+    private pageService: PageService,
+    private chaptersDBService: ChaptersDBService
   ) { }
 
   ngOnInit() {
     this.pageService.updatePageTitle('My Profile');
+  }
+
+  updateChart(chapter_id:number){
+    this.chaptersDBService.getChapterById(chapter_id).then((chapter:Chapter)=>{
+      
+    });
   }
 
 }
