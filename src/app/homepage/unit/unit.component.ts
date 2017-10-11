@@ -50,33 +50,38 @@ export class LessoninfoComponent implements OnInit {
     this.subscriptions.push(this.route.params.subscribe((value: Params) => {
         this.unitsDBService.getUnitById(value.chapter, value.id).then((data:Unit) => {
           this.data = data;
-          this.userDB.get(`settings.unit_selectedLessonId_${value.chapter}_${value.id}`)
-          .then((r:any)=>
-            this.selectedLessonId = r.value)
-          .catch(e=>
-            this.selectedLessonId = data.lessons[0]);
-          this.data.chapterid = value.chapter;
-          this.createBreadCrumb();
-          this.lessonsDBService.getLessons(value.chapter, value.id).then((data:Array<Lesson>) => {
+          this.userDB.get(`settings`)
+          .then((r:any)=>{
+            if (r[`selectedLesson_${value.chapter}_${value.id}`] != undefined)
+              this.selectedLessonId = r[`selectedLesson_${value.chapter}_${value.id}`]
+            else 
+              this.selectedLessonId = data.lessons[0]
+          }).catch(e=>
+            this.selectedLessonId = data.lessons[0]
+          );
+            this.data.chapterid = value.chapter;
+            this.createBreadCrumb();
+            this.lessonsDBService.getLessons(value.chapter, value.id).then((data:Array<Lesson>) => {
             this.data.lessons = data;
-            /* this.data.lessons.forEach((element:Lesson) => {
-              element.marks = 0;
-              let key:string = 'lesson_exam_'+value.chapter+"_"+value.id+"_"+element.id;
-              this.userDB.get(key).then((res:any)=>{
-                element.marks = Math.ceil(res.marks*100/res.max_mark);
-                element.knowladge = res.knowladge;                
-              }).catch(()=>{
-                element.marks = 0;
-              });
-            }); */
           });
         });
     }));
   }
 
   ngOnDestroy(){
-    if (!this.data.chapterid || !this.data.id || !this.selectedLessonId) return
-    this.userDB.put(`settings.unit_selectedLessonId_${this.data.chapterid}_${this.data.id}`, {value:this.selectedLessonId})    
+    if (!this.data.chapterid || 
+      !this.data.id || 
+      !this.selectedLessonId) return false;
+    this.userDB.get(`settings`)
+    .then((r:any)=>{
+      r[`selectedLesson_${this.data.chapterid}_${this.data.id}`] = this.selectedLessonId;
+      this.userDB.put(`settings`, r)    
+    }).catch(()=>{
+      let r={};
+      r[`selectedLesson_${this.data.chapterid}_${this.data.id}`] = this.selectedLessonId;
+      this.userDB.put(`settings`, r)
+    });
+
     this.subscriptions.forEach(element => {
       element.unsubscribe();
     });

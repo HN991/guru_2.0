@@ -22,8 +22,7 @@ import { PageService } from './services/page.service';
 import { SoundService } from './services/sound.service';
 
 import { LogginService } from './services/user.service';
-import { AppDefaultsService } from './services/app-defaults.service';
-
+import { AppDefaultsService, AppServerDefaultsService } from './services/app-defaults.service';
 
 @Component({
   selector: 'app-root',
@@ -72,7 +71,11 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     private pageService: PageService,
     private chaptersDBService: ChaptersDBService,
     private soundService: SoundService
+<<<<<<< HEAD
     ) {
+=======
+    ){
+>>>>>>> exam fixes
       LogginService.login(false);
       LogginService.loginEvent.subscribe(val =>{
         this.userLoggerd = val;
@@ -98,6 +101,9 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
               }
         }
       }));
+
+      // Initialize default dbs
+      AppServerDefaultsService.init(); 
   }
 
   ngOnDestroy() {

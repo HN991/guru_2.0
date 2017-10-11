@@ -1,11 +1,11 @@
-import { BrowserModule }        from '@angular/platform-browser';
-import { NgModule }             from '@angular/core';
-import { FormsModule }          from '@angular/forms';
-import { HttpModule }           from '@angular/http';
-import { MaterialModule }       from '@angular/material';
+import { BrowserModule } from '@angular/platform-browser';
+import { NgModule } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { HttpModule } from '@angular/http';
+import { MaterialModule } from '@angular/material';
 import { BrowserAnimationsModule, NoopAnimationsModule } from '@angular/platform-browser/animations';
 
-import { AppComponent }         from './app';
+import { AppComponent } from './app';
 
 import 'hammerjs';
 
@@ -13,34 +13,34 @@ import { CovalentLayoutModule, CovalentExpansionPanelModule } from '@covalent/co
 import { CovalentHighlightModule } from '@covalent/highlight';
 
 //Components
-import { HeaderComponent }      from './components/header/header.component';
+import { HeaderComponent } from './components/header/header.component';
 
 //service
-import { Script }                 from './services/script.service';
-import { PageService }            from './services/page.service';
-import { UserdbService }          from './services/userdb.service';
-import { QuestionBankDBService }  from './services/questionbank.dbservice.service';
-import { InteractiveDBService }  from './services/interactive.dbservice.service';
-import { BookmarkService }        from './components/bookmarks/service/bookmark.service';
-import { IconService }            from './services/icon.service';
-import { LogginService }            from './services/user.service';
-import { SoundService }            from './services/sound.service';
+import { Script } from './services/script.service';
+import { PageService } from './services/page.service';
+import { UserdbService } from './services/userdb.service';
+import { QuestionBankDBService } from './services/questionbank.dbservice.service';
+import { InteractiveDBService } from './services/interactive.dbservice.service';
+import { BookmarkService } from './components/bookmarks/service/bookmark.service';
+import { IconService } from './services/icon.service';
+import { LogginService } from './services/user.service';
+import { SoundService } from './services/sound.service';
 import { TextbookService } from './services/textbook.service';
 import { SharedservicesModule } from './services/sharedservices.module';
 import { ChaptersDBService, UnitsDBService, LessonsDBService,
-         TextbookDBService, ShortnoteDBService } from './services/coursedb.service';
-import { AppDefaultsService }            from './services/app-defaults.service';
+         TextbookDBService, ShortnoteDBService, DBCache } from './services/coursedb.service';
+import { AppDefaultsService } from './services/app-defaults.service';
 
-import { RouterModule }         from '@angular/router';
-import { routes }               from './app.routes';
+import { RouterModule } from '@angular/router';
+import { routes } from './app.routes';
 
-import { SidebarComponent }     from './components/sidebar/sidebar.component';
-import { BookmarksComponent }   from './components/bookmarks/bookmarks.component';
-import { AddDialogComponent }   from './components/bookmarks/service/add-dialog/add-dialog.component';
+import { SidebarComponent } from './components/sidebar/sidebar.component';
+import { BookmarksComponent } from './components/bookmarks/bookmarks.component';
+import { AddDialogComponent } from './components/bookmarks/service/add-dialog/add-dialog.component';
 import { DatatestComponent } from './datatest/datatest.component';
 import { TagsComponent } from './components/tags/tags.component';
 import { TagsAddComponent } from './components/tags/service/tags-add-dialog/tags-add/tags-add.component';
-import {TagsService} from "./components/tags/service/tags-add-dialog.service";
+import { TagsService } from "./components/tags/service/tags-add-dialog.service";
 import { NotebookComponent } from './notebook/notebook/notebook.component';
 import { DirectivesModule } from './directives/directives.module';
 import { StudenttextbookComponent } from './notebook/studenttextbook/studenttextbook.component';
@@ -80,6 +80,7 @@ import { OverlayNotpadService } from './services/overlay-notpad.service';
       LogginService,
       SoundService,
       ChaptersDBService,
+      DBCache,
       UnitsDBService,
       LessonsDBService,
       TextbookDBService,

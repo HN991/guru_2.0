@@ -432,6 +432,8 @@ export class QuizComponent implements OnInit {
     let Knowladge = AdaptiveLearningService.calculateKnowladge([
       this.strake, X2Data, this.userQuestion.length, corrects
     ]);
+
+    UserdbService.updateKnowladge(this.chapterid, this.unitid, this.lessonid, Knowladge);
     // ------------------------------------------
 
     let key:string = this.userKey+subPath;

@@ -107,7 +107,7 @@ export class AdaptiveLearningService {
         let w = 2/ (x +1);
      
         for(let i=start; i < count; i++){
-            ewma = (w * data[i]) + (1-w)*ewma;
+            ewma = (w * data[i][2]) + (1-w)*ewma;
         }
      
         return ewma;
