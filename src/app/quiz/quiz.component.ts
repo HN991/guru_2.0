@@ -101,14 +101,16 @@ export class QuizComponent implements OnInit {
         if (value.unit) subPath +=  '/' + value.unit;
 
         this.lessonid = this.lessonid = value.id;
+        this.lessonsDBService.getLessonById(value.chapter, value.unit, value.id).then((lesson:Lesson)=>{
+          this.lesson = lesson;
+        })
         if (value.id) subPath +=  '/' + value.id;
         
         this.data.path = 'assets/data/' + subPath + '/';
         this.startQuiz();
+        this.updateResultView();
       });
     });
-
-    this.updateResultView();
   }
 
   ngAfterViewChecked(){
