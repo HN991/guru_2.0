@@ -16,6 +16,7 @@ import { ChaptersDBService, UnitsDBService, LessonsDBService,
   TextbookDBService, ShortnoteDBService } from './services/coursedb.service';
 
 import { BookmarkService } from './components/bookmarks/service/bookmark.service';
+import { TagsService } from './components/tags/service/tags-add-dialog.service';
 import { SidebarComponent } from './components/sidebar/sidebar.component';
 
 import { PageService } from './services/page.service';
@@ -64,6 +65,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
         private appDefaultsService: AppDefaultsService,
         private database: UserdbService,
         private bookmarkService: BookmarkService,
+        private tagSer: BookmarkService,
         private router: Router,
         private pageService: PageService,
         private chaptersDBService: ChaptersDBService,
@@ -152,6 +154,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
       this.sidenav.toggle();
     }
   }
+
 
   //Message Recever function
   ngAfterViewInit() {
