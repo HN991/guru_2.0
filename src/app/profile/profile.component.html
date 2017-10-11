@@ -1,1 +1,51 @@
-<div id="profile" [style.background-image]="'url(assets/profile_tmp.jpg)'"></div>
+<div id="profile" layout="column">
+
+  <div layout="row">
+    <div flex="40" class="profile-pic">
+      <div layout="row">
+        <div flex="50">
+          <img src="assets/propic_tmp.png">
+        </div>
+        <div flex="50">
+          <p>name</p>
+          <p>Grade 11</p>
+        </div>
+      </div>
+    </div>
+    <div flex="20">
+      <p>Overall Process</p>
+    </div>
+    <div flex="40">
+      <p>Badges</p>
+      <div class="badge" [style.background-image]="'url(assets/profile/badges/1.png)'" ></div>
+      <div class="badge" [style.background-image]="'url(assets/profile/badges/2.png)'"></div>
+      <div class="badge" [style.background-image]="'url(assets/profile/badges/3.png)'"></div>
+      <div class="badge" [style.background-image]="'url(assets/profile/badges/4.png)'"></div>
+      <div class="badge" [style.background-image]="'url(assets/profile/badges/5.png)'"></div>
+      <div class="badge" [style.background-image]="'url(assets/profile/badges/6.png)'"></div>
+
+        </div>
+
+        <div flex="20">
+          <button>Edit Profile</button>
+          <button>Change Password</button>
+        </div>
+      </div>
+
+
+      <div layout="row">
+        <div flex="30">
+          <p>My Lessons</p>
+          <md-list>
+            <md-list-item>1. first</md-list-item>
+            <md-list-item>2. secound</md-list-item>
+            <md-list-item>3. Third</md-list-item>
+          </md-list>
+        </div>
+        <div flex="70">
+          <p>Report</p>
+        </div>
+      </div>
+
+
+    </div>
