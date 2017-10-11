@@ -36,20 +36,18 @@ export class UserdbService extends PouchDBService {
     });
   }
 
-<<<<<<< HEAD
   public getalltags(){
-        return new Promise((resolve, reject) => {
-            this.database.find({
-                selector: {type: 'tags'}
-            }).then(function (result) {
-                resolve(result);
-            }).catch(function (err) {
-                resolve(err);
-            });
+    return new Promise((resolve, reject) => {
+        this.database.find({
+            selector: {type: 'tags'}
+        }).then(function (result) {
+            resolve(result);
+        }).catch(function (err) {
+            resolve(err);
         });
-    }
-}
-=======
+    });
+  }
+
   private static knowladgeMap:Array<any>;
   static getKnowladge(){
     return new Promise((resolve, reject) => {
@@ -174,4 +172,3 @@ export class UserdbService extends PouchDBService {
     })
   }
 }
->>>>>>> 4c6fa2445873b6719e2d5732c43ec6424251bc7e
