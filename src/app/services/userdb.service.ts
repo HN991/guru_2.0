@@ -14,7 +14,7 @@ export class knowladgeEventData {
 @Injectable()
 export class UserdbService extends PouchDBService {
   private userid = 1;
-  private static instance:UserdbService;
+  private static instance;
   public static knowladgeEvents:EventEmitter<any> = new EventEmitter();
 
   constructor(username:string) {
