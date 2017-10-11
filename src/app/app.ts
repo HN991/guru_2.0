@@ -67,12 +67,12 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     sanitizer: DomSanitizer,
     private appDefaultsService: AppDefaultsService,
     private bookmarkService: BookmarkService,
+    private TagsService: TagsService,
     private router: Router,
     private pageService: PageService,
     private chaptersDBService: ChaptersDBService,
     private soundService: SoundService
-    ){
-
+    ) {
       LogginService.login(false);
       LogginService.loginEvent.subscribe(val =>{
         this.userLoggerd = val;
@@ -89,10 +89,10 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
           let _currentPage = url.substr(1, i);
 
             if (!LogginService.isLogged() &&
-              _currentPage != '' &&
-              _currentPage != "data" &&
-              _currentPage != "login" &&
-              _currentPage != "register"){
+              _currentPage !== '' &&
+              _currentPage !== "data" &&
+              _currentPage !== "login" &&
+              _currentPage !== "register"){
                 LogginService.redirectAfterLogin = url;
                 this.router.navigate(['']);
               }
@@ -159,16 +159,18 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
 
   ngAfterViewChecked() {
   }
-
+  bookmark:boolean =false;
   view:boolean;
   headerCallBack(ev){
-    if (ev == 'home'){
+    console.log(ev);
+    if (ev == 'home') {
       this.sidebar.openChaptersPanel();
-    } else if (ev == 'bookmark'){
+    } else if (ev == 'bookmark') {
       const bookmark_data = this.currentPage.getBookMark();
     } else if (ev == 'menu'){
       this.sidenav.toggle();
     } else if (ev == 'show_bookmarks'){
+      this.bookmark =true;
       this.sidenavRight.open();
     } else if (ev == 'hide_bookmarks'){
       this.sidenavRight.close();
@@ -176,6 +178,11 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     } else if (ev == 'switchView'){
       this.view = !this.view;
       this.sidenav.toggle();
+    }else if (ev == 'tags') {
+      const tags_data = this.currentPage.getTags();
+    } else if (ev == 'show_tags') {
+      this.bookmark =false;
+      this.sidenavRight.open();
     }
   }
 

@@ -10,7 +10,6 @@ import { Router, ActivatedRoute, Params } from '@angular/router';
 export class BookmarksComponent implements AfterViewInit {
 
   @Output() callBack: EventEmitter<any> = new EventEmitter();
-  
   allBookmarks = [];
 
   constructor(

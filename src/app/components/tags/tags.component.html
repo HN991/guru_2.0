@@ -1,8 +1,21 @@
-<md-list>
-  <md-list-item *ngFor="let tags of alltags; let i=index">
-    <button md-button class="tag" (click)="goto(i)">{{tags.name}}</button>
-    <button md-button class="remove" (click)="remove(i)">
-      <md-icon class="remove">remove_circle</md-icon></button>
-  </md-list-item>
-</md-list>
+<div class="my-tags">
 
+  <p class="tags-tittle">My Tags</p>
+
+  <div class="tags-div">
+    <button md-button class="tag-btn" tapSound="button">Exam</button>
+  </div>
+
+  <hr>
+
+  <td-expansion-panel tapSound="button" class="tag-tab">
+    <ng-template td-expansion-panel-label>
+      <p>Exam</p>
+    </ng-template>
+    <div class="button-container" layout="row" flex="100">
+      <div class="tag-name"><p>Subject one</p></div>
+      <div class="remove-icon"><i class="material-icons">remove_circle</i></div>
+    </div>
+  </td-expansion-panel>
+
+</div>

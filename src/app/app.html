@@ -16,7 +16,8 @@
                 <router-outlet></router-outlet>
             </div>
             <md-sidenav #sidenavRight mode="over" align="end" opened="false" flex="25" class="right-side-nav">
-                <app-bookmarks (callBack)="headerCallBack($event)"></app-bookmarks>
+                <app-bookmarks *ngIf="bookmark" (callBack)="headerCallBack($event)"></app-bookmarks>
+                <app-tags *ngIf="!bookmark" (callBack)="headerCallBack($event)"></app-tags>
             </md-sidenav>
         </md-sidenav-container>
     </div>

@@ -1,25 +1,38 @@
-.remove{
-  color: #fe7146;
-  fill: #fe7146;
-  //position: absolute;
-  //right: 0px;
-  cursor: pointer;
-}
-.mat-button.bookmark{
-  width: 90%;
-  text-align: left;
-}
-.mat-button.remove{
-  width: 10%;
-  min-width: 36px;
-  width: 36px;
-  min-height: 36px;
-  height: 36px;
-  padding: 0px 6px;
-  line-height: 20px;
-  border-radius: 50% !important;
+.my-tags {
+  padding: 15px;
 
-  /deep/ .mat-button-ripple{
-    border-radius: 50% !important;
+  .tags-tittle {
+    text-align: center;
+  }
+  .tags-div {
+    margin: 30px 0px;
+    display: inline-block;
+
+    .tag-btn {
+      font-size: 12px;
+      float: left;
+      background-color: #fbf7f7;
+      padding: 0px;
+      line-height: 25px;
+      margin: 3px 3px;
+    }
+  }
+  hr {
+    margin: 15px -15px;
+  }
+  .tag-tab {
+    .button-container {
+      padding: 0px 15px;
+    }
+    .tag-name {
+      width: 90%;
+    }
+    .remove-icon{
+      i{
+        color: #de6425;
+        font-size: 22px;
+        margin: 15px 0px;
+      }
+    }
   }
 }

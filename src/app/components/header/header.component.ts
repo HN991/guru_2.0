@@ -11,7 +11,7 @@ import {TextbookService} from '../../services/textbook.service';
 import {BookmarkService} from '../../components/bookmarks/service/bookmark.service';
 import {TagsService} from '../../components/tags/service/tags-add-dialog.service';
 
-import { MdDialog, MdDialogRef }        from '@angular/material';
+import { MdDialog, MdDialogRef } from '@angular/material';
 import { StudenttextbookComponent } from '../../notebook/studenttextbook/studenttextbook.component';
 
 @Component({

@@ -1,25 +1,28 @@
-.remove{
-    color: #fe7146;
-    fill: #fe7146;
-    //position: absolute;
-    //right: 0px;
-    cursor: pointer;
+.remove {
+  color: #fe7146;
+  fill: #fe7146;
+  //position: absolute;
+  //right: 0px;
+  cursor: pointer;
 }
-.mat-button.bookmark{
-    width: 90%;
-    text-align: left;
-}
-.mat-button.remove{
-    width: 10%;
-    min-width: 36px;
-    width: 36px;
-    min-height: 36px;
-    height: 36px;
-    padding: 0px 6px;
-    line-height: 20px;
-    border-radius: 50% !important;
 
-    /deep/ .mat-button-ripple{
-        border-radius: 50% !important;
-    }
+.mat-button.bookmark {
+  width: 90%;
+  text-align: left;
 }
+
+.mat-button.remove {
+  width: 10%;
+  min-width: 36px;
+  width: 36px;
+  min-height: 36px;
+  height: 36px;
+  padding: 0px 6px;
+  line-height: 20px;
+  border-radius: 50% !important;
+
+  /deep/ .mat-button-ripple {
+    border-radius: 50% !important;
+  }
+}
+
