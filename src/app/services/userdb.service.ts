@@ -45,12 +45,8 @@ export class UserdbService extends PouchDBService {
         }).catch(function (err) {
             resolve(err);
         });
-<<<<<<< HEAD
-    }
-=======
     });
   }
->>>>>>> e73b1a4606745a2273c97021513badd6ec7c855d
 
   private static knowladgeMap:Array<any>;
   static getKnowladge(){
