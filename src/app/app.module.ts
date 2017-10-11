@@ -46,6 +46,8 @@ import { DirectivesModule } from './directives/directives.module';
 import { StudenttextbookComponent } from './notebook/studenttextbook/studenttextbook.component';
 import { StudenttextbookDBService }  from './services/studenttextbook.dbservice.service';
 
+import { OverlayNotpadService } from './services/overlay-notpad.service';
+
 @NgModule(
   {
     imports: [
@@ -81,7 +83,8 @@ import { StudenttextbookDBService }  from './services/studenttextbook.dbservice.
       ShortnoteDBService,
       InteractiveDBService,
       AppDefaultsService,
-      StudenttextbookDBService
+      StudenttextbookDBService,
+      OverlayNotpadService
     ],
     declarations: [
       AppComponent,
@@ -93,7 +96,7 @@ import { StudenttextbookDBService }  from './services/studenttextbook.dbservice.
       TagsComponent,
       TagsAddComponent,
       NotebookComponent,
-      StudenttextbookComponent,
+      StudenttextbookComponent
     ],
     entryComponents: [
       AddDialogComponent,

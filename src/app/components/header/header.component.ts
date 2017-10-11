@@ -1,4 +1,4 @@
-import {Injectable, Component, Input, Output, EventEmitter, NgZone, ViewChild} from '@angular/core';
+import {Injectable, Component, Input, Output, EventEmitter, NgZone, ViewChild, AfterViewInit} from '@angular/core';
 import {Router, ActivatedRoute, Params} from '@angular/router';
 import {Headers, Http} from '@angular/http';
 import {Location} from '@angular/common';
@@ -13,7 +13,7 @@ import {TagsService} from '../../components/tags/service/tags-add-dialog.service
 
 import { MdDialog, MdDialogRef }        from '@angular/material';
 import { StudenttextbookComponent } from '../../notebook/studenttextbook/studenttextbook.component';
-
+import {OverlayNotpadService} from '../../services/overlay-notpad.service';
 @Component({
   selector: 'app-header-comp',
   templateUrl: './header.html',
@@ -35,7 +35,7 @@ export class HeaderComponent {
     '020,255,000'
   ];
   largeHeader: boolean;
-
+  overlayNotpadst:boolean=false;
   @Input() _height = 50;
   @Input() public realHeight = 50;
   @ViewChild('colorselect') colorSelect: MdSelect;
@@ -54,7 +54,8 @@ export class HeaderComponent {
               private textbookService: TextbookService,
               private _location: Location,
               private router: Router,
-              private dialog: MdDialog) {
+              private dialog: MdDialog,
+              private overlayNotpadService:OverlayNotpadService) {
 
     this.color = this.colorPalette[0];
 
@@ -62,9 +63,10 @@ export class HeaderComponent {
     this.data = {settings: {name: '', subname: ''}};
     this.pageService.route.subscribe(val => {
       this.current_page = val;
+      this.overlayNotpadst = false;
       this.largeHeader = (val === 'lesson' || val === 'activities' || val === 'textbook' || val === 'shortnote');
       this.realHeight = this.largeHeader ? 100 : 50;
-      if (val === 'textbook' || val === 'shortnote') this.updateColorBox();
+     if (this.current_page === 'textbook' || this.current_page === 'shortnote') this.updateColorBox();     
     });
 
     this.pageService.pageTitle.subscribe(val => {
@@ -95,6 +97,10 @@ export class HeaderComponent {
     this.iconService.addSvgIcon('tb_redo', 'assets/icons/redo.svg');
     this.iconService.addSvgIcon('tb_higligter', 'assets/icons/higligter.svg');
     this.iconService.addSvgIcon('tb_eraser', 'assets/icons/eraser.svg');
+  }
+  
+  ngAfterViewInit(){
+    
   }
 
   updateColorBox() {
@@ -223,7 +229,19 @@ export class HeaderComponent {
           
         });
   }
-
+  overlayNotepad(){
+    if(this.overlayNotpadst==false){
+      this.overlayNotpadst = true;
+       this.updateColorBox();
+      this.overlayNotpadService.trigger(this.overlayNotpadst);
+     
+    }else{
+      this.overlayNotpadst = false;
+      this.overlayNotpadService.trigger(this.overlayNotpadst);
+      
+    }
+   
+  }
 }
 
 /*
