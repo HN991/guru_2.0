@@ -1,6 +1,7 @@
 import { Component, OnInit, EventEmitter, Input, Output } from '@angular/core';
 import { PageService } from '../services/page.service';
 import { UserdbService } from '../services/userdb.service';
+import { User, LogginService } from '../services/user.service';
 import { ChaptersDBService, UnitsDBService, LessonsDBService,
          Chapter, Unit, Lesson } from '../services/coursedb.service';
 
@@ -52,11 +53,19 @@ export class ProfileComponent implements OnInit {
   ];
   public chartLegend:boolean = true;
 
-
+  chapters;
+  private user:User;
   constructor(
     private pageService: PageService,
     private chaptersDBService: ChaptersDBService
-  ) { }
+  ) {
+    this.chaptersDBService.getAllChapters().then((chapters:Chapter[])=>{
+      this.chapters=chapters
+    });
+    LogginService.getUser().then((u:User)=>{
+      this.user=u
+    });
+  }
 
   ngOnInit() {
     this.pageService.updatePageTitle('My Profile');
@@ -81,7 +90,7 @@ export class ProfileComponent implements OnInit {
     })
   }
 
-  chartHovered(e){}
-  chartClicked(e){}
+  chartHovered(e){ }
+  chartClicked(e){ }
 
 }

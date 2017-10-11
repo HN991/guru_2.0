@@ -1,14 +1,14 @@
 <div id="profile" layout="column">
 
-  <div layout="row">
+  <div layout="row" id="profile-top">
     <div flex="40" class="profile-pic">
       <div layout="row">
         <div flex="50">
           <img src="assets/propic_tmp.png">
         </div>
         <div flex="50">
-          <p>name</p>
-          <p>Grade 11</p>
+          <p>{{user ? user.fullName : ''}}</p>
+          <p>Grade {{user ? user.grade : ''}}</p>
         </div>
       </div>
     </div>
@@ -23,45 +23,39 @@
       <div class="badge" [style.background-image]="'url(assets/profile/badges/4.png)'"></div>
       <div class="badge" [style.background-image]="'url(assets/profile/badges/5.png)'"></div>
       <div class="badge" [style.background-image]="'url(assets/profile/badges/6.png)'"></div>
+    </div>
+    <div flex="20">
+      <button>Edit Profile</button>
+      <button>Change Password</button>
+    </div>
+  </div>
 
+  <div layout="row" id="profile-bottom">
+    <div flex="30">
+      <p>My Lessons</p>
+      <md-list>
+        <span *ngFor="let chapter of chapters">
+        <md-list-item *ngIf="chapter" (click)="updateChart(chapter.id)">{{chapter.name}}</md-list-item>
+        </span>
+      </md-list>
+    </div>
+    <div flex="70" id="report">
+      <p>Report</p>
+
+      <md-card class="components-margin">
+        <div style="display: block">
+          <canvas baseChart
+                  [data]="chartData"
+                  [labels]="chartLabels"
+                  [chartType]="chartType"
+                  [colors]="chartColors"
+                  [options]="chartOptions"
+                  (chartHover)="chartHovered($event)"
+                  (chartClick)="chartClicked($event)"></canvas>
         </div>
-
-        <div flex="20">
-          <button>Edit Profile</button>
-          <button>Change Password</button>
-        </div>
-      </div>
-
-
-      <div layout="row">
-        <div flex="30">
-          <p>My Lessons</p>
-          <md-list>
-            <md-list-item (click)="updateChart(1)" >1. first</md-list-item>
-            <md-list-item (click)="updateChart(2)" >2. secound</md-list-item>
-            <md-list-item (click)="updateChart(3)" >3. Third</md-list-item>
-          </md-list>
-        </div>
-        <div flex="70">
-          <p>Report</p>
-
-          <md-card class="card-component components-margin">
-            <div style="display: block">
-              <canvas baseChart
-                      [data]="chartData"
-                      [labels]="chartLabels"
-                      [chartType]="chartType"
-                      [colors]="chartColors"
-                      [options]="chartOptions"
-                      (chartHover)="chartHovered($event)"
-                      (chartClick)="chartClicked($event)"></canvas>
-            </div>
-          </md-card>
-
-
-
-        </div>
-      </div>
-
+      </md-card>
 
     </div>
+  </div>
+
+</div>
