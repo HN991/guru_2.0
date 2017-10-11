@@ -31,7 +31,7 @@ import { YesNoType2Component } from './activities/yes-no-type2/yes-no-type2.comp
 import { ShortAnswerComponent } from './activities/short-answer/short-answer.component';
 
 import { DirectivesModule } from '../directives/directives.module';
-
+import { OverlayNotepadComponent } from './overlay-notepad/overlay-notepad.component';
 
 @NgModule({
   imports: [
@@ -59,7 +59,8 @@ import { DirectivesModule } from '../directives/directives.module';
     ActivityEndComponent,
     InteractiveComponent,
     YesNoType2Component,
-    ShortAnswerComponent
+    ShortAnswerComponent,
+    OverlayNotepadComponent
   ],
   entryComponents: [
     VideoComponent,
@@ -71,7 +72,8 @@ import { DirectivesModule } from '../directives/directives.module';
     ActivityEndComponent,
     InteractiveComponent,
     YesNoType2Component,
-    ShortAnswerComponent
+    ShortAnswerComponent,
+    OverlayNotepadComponent
 
   ],
   providers: [

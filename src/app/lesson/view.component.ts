@@ -30,6 +30,8 @@ import { DragAndDropComponent }         from './activities/drag-and-drop/drag-an
 import { YesNoComponent }               from './activities/yes-no/yes-no.component';
 import { YesNoType2Component } from './activities/yes-no-type2/yes-no-type2.component';
 import { ShortAnswerComponent }                 from './activities/short-answer/short-answer.component';
+import {OverlayNotpadService} from '../services/overlay-notpad.service';
+import {OverlayNotepadComponent} from './overlay-notepad/overlay-notepad.component';
 
 @Component({
   selector: 'app-view',
@@ -79,6 +81,7 @@ export class ViewComponent implements AfterViewInit {
     private location: Location,
     private dialog: MdDialog,
     private adaptiveService: AdaptiveLearningService,
+    private overlayNotpadService :OverlayNotpadService
     ){
       this.subscriptions.push (
         this.pageService.route.subscribe(xpage => {
@@ -93,6 +96,7 @@ export class ViewComponent implements AfterViewInit {
           if (pageData[4] != undefined) value.page = pageData[4];
         })
       );
+
     }
 
   ngOnInit() {
@@ -109,6 +113,7 @@ export class ViewComponent implements AfterViewInit {
           this.startSlides();
         });
     }));
+  
   }
 
   ngOnChanges() {
@@ -340,5 +345,10 @@ export class ViewComponent implements AfterViewInit {
     this.isFullscreen = !this.isFullscreen;
     this.pageService.setFullscreen(this.isFullscreen);
     this.fsIcon = this.isFullscreen ? 'fullscreen_exit' : 'zoom_out_map';
+  }
+
+  getOverlayNotpad(){
+// let pdata = this.pageService.getCurrentPageData();
+   
   }
 }

@@ -49,6 +49,8 @@ import { PouchDBService } from './services/pouchdbservice.service';
 
 
 
+import { OverlayNotpadService } from './services/overlay-notpad.service';
+
 @NgModule(
   {
     imports: [
@@ -85,6 +87,7 @@ import { PouchDBService } from './services/pouchdbservice.service';
       InteractiveDBService,
       AppDefaultsService,
       StudenttextbookDBService,
+      OverlayNotpadService,
       PouchDBService
     ],
     declarations: [
@@ -97,7 +100,7 @@ import { PouchDBService } from './services/pouchdbservice.service';
       TagsComponent,
       TagsAddComponent,
       NotebookComponent,
-      StudenttextbookComponent,
+      StudenttextbookComponent
     ],
     entryComponents: [
       AddDialogComponent,
