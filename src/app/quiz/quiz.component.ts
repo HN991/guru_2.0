@@ -101,14 +101,16 @@ export class QuizComponent implements OnInit {
         if (value.unit) subPath +=  '/' + value.unit;
 
         this.lessonid = this.lessonid = value.id;
+        this.lessonsDBService.getLessonById(value.chapter, value.unit, value.id).then((lesson:Lesson)=>{
+          this.lesson = lesson;
+        })
         if (value.id) subPath +=  '/' + value.id;
         
         this.data.path = 'assets/data/' + subPath + '/';
         this.startQuiz();
+        this.updateResultView();
       });
     });
-
-    this.updateResultView();
   }
 
   ngAfterViewChecked(){
@@ -432,8 +434,9 @@ export class QuizComponent implements OnInit {
     let Knowladge = AdaptiveLearningService.calculateKnowladge([
       this.strake, X2Data, this.userQuestion.length, corrects
     ]);
-    // ------------------------------------------
 
+    UserdbService.updateKnowladge(this.chapterid, this.unitid, this.lessonid, Knowladge);
+    // ------------------------------------------
 
     let key:string = this.userKey+subPath;
     this.resultsData.knowladge = Knowladge;
@@ -443,7 +446,6 @@ export class QuizComponent implements OnInit {
     this.showResult = true;
     this.updateResultView();
   }
-
 
   private updateResultView(){
     const bg: HTMLDivElement = <HTMLDivElement>document.getElementById('results');
@@ -467,7 +469,6 @@ export class QuizComponent implements OnInit {
       this.router.navigate(['unit', this.chapterid, this.data.id ]);
     }
   }
-
 
   // support functions
   private grade(a, c, m){

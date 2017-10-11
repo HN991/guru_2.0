@@ -5,8 +5,8 @@
 
     <div id="options-wrapper">
         <md-card id="options" *ngFor="let option of question.answers; let i = index"
-        (click)="checkMyChild(i)">
-            <md-checkbox class="amber" #options  tapSound="lesson"
+        (click)="checkMyChild(i)" tapSound="lesson">
+            <md-checkbox class="amber" #options tapSound="lesson"
                 [disableRipple]="true"
                 [checked]="option.checked"
                 (change)="doChange($event)" value="{{i+1}}">{{option}} </md-checkbox>

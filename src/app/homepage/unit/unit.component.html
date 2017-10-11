@@ -10,14 +10,13 @@
             <span>{{lesson.name}}</span>
 
             <span class="item-progress">
-              <svg class="progressDummy" preserveAspectRatio="xMidYMid meet" viewBox="0 0 100 100">
-                <path d="M50,10A40,40 0 1,1 49.99301868302746,10.000000609234839" style="stroke-width: 10;"></path>
+              <svg class="progressDummy" height="20" width="20">
+                <circle 
+                [attr.cx]="10" 
+                [attr.cy]="10" 
+                [attr.r]="10" 
+                [attr.fill]="lesson.knowladgeColor" />
               </svg>
-              <md-progress-spinner
-                [color]="black"
-                [mode]="determinate"
-                [value]="lesson.knowladge">
-              </md-progress-spinner>
             </span>
 
           </ng-template>

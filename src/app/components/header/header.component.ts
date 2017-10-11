@@ -66,7 +66,7 @@ export class HeaderComponent {
       this.overlayNotpadst = false;
       this.largeHeader = (val === 'lesson' || val === 'activities' || val === 'textbook' || val === 'shortnote');
       this.realHeight = this.largeHeader ? 100 : 50;
-     if (this.current_page === 'textbook' || this.current_page === 'shortnote') this.updateColorBox();     
+     if (this.current_page === 'textbook' || this.current_page === 'shortnote') this.updateColorBox();
     });
 
     this.pageService.pageTitle.subscribe(val => {
@@ -98,9 +98,9 @@ export class HeaderComponent {
     this.iconService.addSvgIcon('tb_higligter', 'assets/icons/higligter.svg');
     this.iconService.addSvgIcon('tb_eraser', 'assets/icons/eraser.svg');
   }
-  
+
   ngAfterViewInit(){
-    
+
   }
 
   updateColorBox() {
@@ -236,13 +236,13 @@ export class HeaderComponent {
       this.overlayNotpadst = true;
        this.updateColorBox();
       this.overlayNotpadService.trigger(this.overlayNotpadst);
-     
+
     }else{
       this.overlayNotpadst = false;
       this.overlayNotpadService.trigger(this.overlayNotpadst);
-      
+
     }
-   
+
   }
 }
 
