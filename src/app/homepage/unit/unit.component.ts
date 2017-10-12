@@ -1,8 +1,8 @@
 import { Component, OnInit, Input, Output, EventEmitter, ViewContainerRef, ElementRef } from '@angular/core';
 import { Router, ActivatedRoute, Params } from '@angular/router';
 
-import { ChaptersDBService, UnitsDBService, LessonsDBService, 
-  TextbookDBService, ShortnoteDBService, Unit, Lesson } from '../../services/coursedb.service';
+import { ChapterListService, Unit, Lesson,
+  TextbookDBService, ShortnoteDBService } from '../../services/coursedb.service';
 import { PageService } from '../../services/page.service';
 import { UserdbService } from '../../services/userdb.service';
 import { TdExpansionPanelComponent, TdExpansionPanelGroupComponent }    from '@covalent/core';
@@ -15,16 +15,14 @@ import bodymovin    from 'bodymovin';
   styleUrls: ['./unit.component.scss']
 })
 export class LessoninfoComponent implements OnInit {
-  @Input() data: any = {lessons: [], id: 0};
+  @Input() data: Unit;
   @Input() selectedLessonId: any;
   @Output() callBack: EventEmitter<any> = new EventEmitter();
   private index: Number = 0;
   private userDB: UserdbService;
+  private chapter_id:number;
 
   constructor(
-    private chaptersDBService: ChaptersDBService,
-    private unitsDBService: UnitsDBService,
-    private lessonsDBService: LessonsDBService,
     private viewContainerRef: ViewContainerRef,
     private elementRef: ElementRef,
     private route: ActivatedRoute,
@@ -48,37 +46,34 @@ export class LessoninfoComponent implements OnInit {
 
   ngOnInit() {
     this.subscriptions.push(this.route.params.subscribe((value: Params) => {
-        this.unitsDBService.getUnitById(value.chapter, value.id).then((data:Unit) => {
-          this.data = data;
+      this.chapter_id = value.chapter;
+
+      this.data = ChapterListService.getUnitById(value.chapter, value.id);
           this.userDB.get(`settings`)
           .then((r:any)=>{
             if (r[`selectedLesson_${value.chapter}_${value.id}`] != undefined)
               this.selectedLessonId = r[`selectedLesson_${value.chapter}_${value.id}`]
             else 
-              this.selectedLessonId = data.lessons[0]
+              this.selectedLessonId = this.data.lessons[0]
           }).catch(e=>
-            this.selectedLessonId = data.lessons[0]
+            this.selectedLessonId = this.data.lessons[0]
           );
-            this.data.chapterid = value.chapter;
             this.createBreadCrumb();
-            this.lessonsDBService.getLessons(value.chapter, value.id).then((data:Array<Lesson>) => {
-            this.data.lessons = data;
-          });
-        });
+
     }));
   }
 
   ngOnDestroy(){
-    if (!this.data.chapterid || 
+    if (!this.chapter_id || 
       !this.data.id || 
       !this.selectedLessonId) return false;
     this.userDB.get(`settings`)
     .then((r:any)=>{
-      r[`selectedLesson_${this.data.chapterid}_${this.data.id}`] = this.selectedLessonId;
+      r[`selectedLesson_${this.chapter_id}_${this.data.id}`] = this.selectedLessonId;
       this.userDB.put(`settings`, r)    
     }).catch(()=>{
       let r={};
-      r[`selectedLesson_${this.data.chapterid}_${this.data.id}`] = this.selectedLessonId;
+      r[`selectedLesson_${this.chapter_id}_${this.data.id}`] = this.selectedLessonId;
       this.userDB.put(`settings`, r)
     });
 
@@ -119,37 +114,36 @@ export class LessoninfoComponent implements OnInit {
 
   createBreadCrumb(){
     const bc = [];
-    this.chaptersDBService.getChapterById(this.data.chapterid).then((c: any) => {
-      bc.push ( {name: c.name, url: `/chapter/${c.id}`} );
-      bc.push ({name: this.data.name, url: `/unit/${c.id}/${this.data.id}`});
-      this.pageService.updatePageBreadCrumb(bc);
-    });
+    let c = ChapterListService.getChapterById(this.chapter_id);
+    bc.push ( {name: c.name, url: `/chapter/${c.id}`} );
+    bc.push ({name: this.data.name, url: `/unit/${c.id}/${this.data.id}`});
+    this.pageService.updatePageBreadCrumb(bc);
   }
 
   startLesson(id: any){
-    this.router.navigate(['lesson', this.data.chapterid, this.data.id, id ]);
-    //this.callBack.emit(["lesson",this.data.chapterid, this.data.id, id]);
+    this.router.navigate(['lesson', this.chapter_id, this.data.id, id ]);
+    //this.callBack.emit(["lesson",this.chapter_id, this.data.id, id]);
   }
 
   startActivities(id: any){
-    this.router.navigate(['activities', this.data.chapterid, this.data.id, id ]);
-    //this.callBack.emit(["lesson",this.data.chapterid, this.data.id, id]);
+    this.router.navigate(['activities', this.chapter_id, this.data.id, id ]);
+    //this.callBack.emit(["lesson",this.chapter_id, this.data.id, id]);
   }
 
   startExam(id: any){
-    //this.callBack.emit(["exam",this.data.chapterid, this.data.id, id]);
-    this.router.navigate(['quiz', this.data.chapterid, this.data.id, id ]);
+    //this.callBack.emit(["exam",this.chapter_id, this.data.id, id]);
+    this.router.navigate(['quiz', this.chapter_id, this.data.id, id ]);
   }
 
   startTextBook(id: any){
-    //this.callBack.emit(["textbook",this.data.chapterid, this.data.id, id]);
-    this.router.navigate(['textbook', this.data.chapterid, this.data.id, id ]);
+    //this.callBack.emit(["textbook",this.chapter_id, this.data.id, id]);
+    this.router.navigate(['textbook', this.chapter_id, this.data.id, id ]);
 
   }
 
   startShortNote(id: any){
-    //this.callBack.emit(["textbook",this.data.chapterid, this.data.id, id]);
-    this.router.navigate(['shortnote', this.data.chapterid, this.data.id, id ]);
+    //this.callBack.emit(["textbook",this.chapter_id, this.data.id, id]);
+    this.router.navigate(['shortnote', this.chapter_id, this.data.id, id ]);
 
   }
 

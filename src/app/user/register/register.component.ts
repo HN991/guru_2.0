@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { Router, ActivatedRoute, Params } from '@angular/router';
 
 import { MdSnackBar } from '@angular/material';
-import { LogginService } from '../../services/user.service';
+import { LogginService } from '../../services/loggin.service';
 import { PouchDBService } from '../../services/pouchdbservice.service';
 
 @Component({

@@ -6,10 +6,10 @@ import { Router, ActivatedRoute, Params } from '@angular/router';
 import { Headers, Http } from '@angular/http';
 
 import { PageService } from '../services/page.service';
-import { LogginService } from '../services/user.service';
+import { LogginService } from '../services/loggin.service';
 import { UserdbService } from '../services/userdb.service';
 import { SoundService } from '../services/sound.service';
-import { ChaptersDBService, UnitsDBService, LessonsDBService, 
+import { ChapterListService, 
   TextbookDBService, ShortnoteDBService } from '../services/coursedb.service';
 
 import { IntroComponent } from './intro/intro.component';
@@ -33,7 +33,6 @@ export class HomeComponent implements AfterViewInit {
     private _componentFactoryResolver: ComponentFactoryResolver,
     private router: Router,
     private pageService: PageService,
-    private chaptersDBService: ChaptersDBService,
     private dialog: MdDialog,
     private soundService: SoundService
   ){
@@ -57,7 +56,7 @@ export class HomeComponent implements AfterViewInit {
         if (e == 'switchView') this.view = !this.view; 
       }))
 
-      this.chaptersDBService.getAllChapters().then(val => this.chapters = val);
+      this.chapters = ChapterListService.AllChapters;
 
       if (!LogginService.isLogged()) return;
 

@@ -1,6 +1,6 @@
 import { NgZone, Injectable,EventEmitter } from '@angular/core';
 import { PouchDBService } from './pouchdbservice.service';
-import { LogginService, User } from './user.service';
+import { LogginService, User } from './loggin.service';
 
 export class knowladgeEventData {
   chapter:number = 0;
@@ -11,12 +11,25 @@ export class knowladgeEventData {
   lknow:number   = 0;
 }
 
+export class knowladgeColor{
+  color:string;
+  min:number;
+  max:number;
+}
+
 @Injectable()
 export class UserdbService extends PouchDBService {
   private userid = 1;
   private static instance;
-  public static knowladgeEvents:EventEmitter<any> = new EventEmitter();
+  private static knowladge_colors:Array<knowladgeColor> = [
+    {"color":"red", "min":0, "max":25}, 
+    {"color":"yellow", "min":26, "max":50}, 
+    {"color":"blue", "min":51, "max":75}, 
+    {"color":"green", "min":76, "max":100}
+  ];
 
+  public static knowladgeEvents:EventEmitter<any> = new EventEmitter();
+  
   constructor(username:string) {
     super();
     this.databaseName = "user_"+username;
@@ -140,7 +153,7 @@ export class UserdbService extends PouchDBService {
         if (map[c_id] != undefined)
           resolve (map[c_id].knowladge[map[c_id].knowladge.length-1]);
         else 
-          resolve (0);
+          resolve (-1);
       })
     })
   }
@@ -153,9 +166,9 @@ export class UserdbService extends PouchDBService {
           resolve (o[o.length -1]);
         }
         else
-          resolve (0);
+          resolve (-1);
       })
-    })
+    });
   }
 
   static getLessonKnowladge(c_id, u_id, l_id){
@@ -167,8 +180,22 @@ export class UserdbService extends PouchDBService {
             resolve (o[o.length -1]);
           }
         else
-          resolve (0);
+          resolve (-1);
       })
     })
+  }
+
+  public static set setKnowladgeColors(data:Array<knowladgeColor>){
+    this.knowladge_colors = data;
+  }
+
+  public static getKnowladgeColor(k){
+    for (var index = 0; index < this.knowladge_colors.length; index++) {
+      var element = this.knowladge_colors[index];
+      if (k >= element.min && k <= element.max){
+        return element.color;
+      }
+    }
+    return "#cccccc";
   }
 }

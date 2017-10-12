@@ -1,7 +1,7 @@
 import { Component, OnInit, Input, Output, EventEmitter, ViewChild } from '@angular/core';
 import { Router, ActivatedRoute, Params } from '@angular/router';
 import { DomSanitizer } from '@angular/platform-browser';
-import { Chapter, Unit, Lesson, ChaptersDBService, UnitsDBService, LessonsDBService } from '../services/coursedb.service';
+import { Chapter, Unit, Lesson, ChapterListService } from '../services/coursedb.service';
 import { PageService } from '../services/page.service';
 import { UserdbService } from '../services/userdb.service';
 import { AdaptiveLearningService } from '../services/adaptive-learning.service';
@@ -73,10 +73,7 @@ export class QuizComponent implements OnInit {
 
   constructor(
     private sanitizer: DomSanitizer, 
-    private mcqService: MCQService, 
-    private chaptersDBService: ChaptersDBService,
-    private unitsDBService: UnitsDBService,
-    private lessonsDBService: LessonsDBService,
+    private mcqService: MCQService,
     private adaptiveLearningService: AdaptiveLearningService, 
     private route: ActivatedRoute,
     private pageService: PageService,
@@ -101,9 +98,7 @@ export class QuizComponent implements OnInit {
         if (value.unit) subPath +=  '/' + value.unit;
 
         this.lessonid = this.lessonid = value.id;
-        this.lessonsDBService.getLessonById(value.chapter, value.unit, value.id).then((lesson:Lesson)=>{
-          this.lesson = lesson;
-        })
+        this.lesson = ChapterListService.getLessonById(value.chapter, value.unit, value.id);
         if (value.id) subPath +=  '/' + value.id;
         
         this.data.path = 'assets/data/' + subPath + '/';
@@ -125,13 +120,12 @@ export class QuizComponent implements OnInit {
     return new Promise((resolve, reject) => {
       let U = 0;
       let L = 0;
-      this.chaptersDBService.getChapterById(this.chapterid).then((r:Chapter)=>{
-        U = r.units.length;                   // get units count for the specific chapter
-        r.units.forEach((element:any) => {
-            L += element.lessons.length;      // get lessons count for the specific chapter
-        });
-        resolve(L + Math.pow(U, 2));                     // calculate and return complexity value based on (C = L + U^2)
+      let r = ChapterListService.getChapterById(this.chapterid);
+      U = r.units.length;                   // get units count for the specific chapter
+      r.units.forEach((element:any) => {
+          L += element.lessons.length;      // get lessons count for the specific chapter
       });
+      resolve(L + Math.pow(U, 2));                     // calculate and return complexity value based on (C = L + U^2)
     });
   }
 
@@ -164,19 +158,16 @@ export class QuizComponent implements OnInit {
       if (this.lessonid) {
         subPath += "_"+this.lessonid
         // Loading question bank
-        this.lessonsDBService.getLessonById(this.chapterid, this.unitid, this.lessonid)
-        .then((lesson:any) => {
-          this.data.lesson = lesson;
-          if (lesson.exam){
-            if (lesson.exam.max) this.question_maxitems_count = lesson.exam.max;
-            if (lesson.exam.time) this.settings.time = this.parseTime(lesson.exam.time);
-          }
-          this.loadQuestionBank(this.chapterid, this.unitid, this.lessonid).then(val =>{
-            this.dataFound = val;
-            this.status = '';
-          });
-          this.loaded = true;
+        this.data.lesson = ChapterListService.getLessonById(this.chapterid, this.unitid, this.lessonid)
+        if (this.data.lesson.exam){
+          if (this.data.lesson.exam.max) this.question_maxitems_count = this.data.lesson.exam.max;
+          if (this.data.lesson.exam.time) this.settings.time = this.parseTime(this.data.lesson.exam.time);
+        }
+        this.loadQuestionBank(this.chapterid, this.unitid, this.lessonid).then(val =>{
+          this.dataFound = val;
+          this.status = '';
         });
+        this.loaded = true;
       }
 
       this.userDB.get(this.userKey+subPath).then((res:any)=>{
@@ -214,19 +205,18 @@ export class QuizComponent implements OnInit {
         .then(result =>{
             this.renderQuestions(result).then(r=>resolve(r)).catch(r=>reject(r));
         });
-      else
-        this.chaptersDBService.getChapterById(chapter)
-        .then((data:any)=>{
-          let filter;
-          if (data.exam) {
-            if (data.exam.catalog) filter = data.exam.catalog;
-            if (data.exam.time) this.settings.time = this.parseTime(data.exam.time);
-          }
-          CQBService.getAllQuestions(filter)
-          .then(result => {
-            this.renderQuestions(result).then(r=>resolve(r)).catch(r=>reject(r))
-          });
+      else {
+        let data = ChapterListService.getChapterById(chapter);
+        let filter;
+        if (data.exam) {
+          if (data.exam.catalog) filter = data.exam.catalog;
+          if (data.exam.time) this.settings.time = this.parseTime(data.exam.time);
+        }
+        CQBService.getAllQuestions(filter)
+        .then(result => {
+          this.renderQuestions(result).then(r=>resolve(r)).catch(r=>reject(r))
         });
+      }
     });
   }
 

@@ -23,12 +23,12 @@ import { QuestionBankDBService } from './services/questionbank.dbservice.service
 import { InteractiveDBService } from './services/interactive.dbservice.service';
 import { BookmarkService } from './components/bookmarks/service/bookmark.service';
 import { IconService } from './services/icon.service';
-import { LogginService } from './services/user.service';
+import { LogginService } from './services/loggin.service';
 import { SoundService } from './services/sound.service';
 import { TextbookService } from './services/textbook.service';
 import { SharedservicesModule } from './services/sharedservices.module';
 import { ChaptersDBService, UnitsDBService, LessonsDBService,
-         TextbookDBService, ShortnoteDBService, DBCache } from './services/coursedb.service';
+         TextbookDBService, ShortnoteDBService, ChapterListService } from './services/coursedb.service';
 import { AppDefaultsService } from './services/app-defaults.service';
 
 import { RouterModule } from '@angular/router';
@@ -80,7 +80,7 @@ import { OverlayNotpadService } from './services/overlay-notpad.service';
       LogginService,
       SoundService,
       ChaptersDBService,
-      DBCache,
+      ChapterListService,
       UnitsDBService,
       LessonsDBService,
       TextbookDBService,
