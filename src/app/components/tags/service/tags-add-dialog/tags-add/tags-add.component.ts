@@ -12,15 +12,15 @@ export class TagsAddComponent implements OnInit {
   private userDB: UserdbService;
   private tagsService: TagsService;
   public defaultValue = '';
-  color;
+  color='#FE0405';
   tags;
   colorPalette = [
-    '254,4,5',
-    '255,128,3',
-    '252,177,0',
-    '38,180,80',
-    '10,175,255',
-    '255,0,255'
+    '#FE0405',
+    '#FF8003',
+    '#FCB100',
+    '#26B450',
+    '#0AAFFF',
+    '#FF00FF'
   ];
 colorindex:number;
   @ViewChild('colorselect') colorSelect: MdSelect;

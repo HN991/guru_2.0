@@ -13,16 +13,22 @@
   .tag-btn{
     font-size: 12px;
     float: left;
-    background-color: #fbf7f7;
+    background-color: #c8c5c5;
     padding: 0px;
     line-height: 25px;
+    padding-left: -3px;
     margin: 3px 3px;
+    text-align: left;
+    padding-left: 10px;
+    padding-top: 2px;
   }
 }
 .tag-btn span.color-box {
-    width: 14px;
+   width: 14px;
     height: 14px;
     float: right;
+    margin-left: 10px;
+    margin-right: 10px
 }
 
 /deep/.color-box {
@@ -70,7 +76,7 @@
   display: none;
 }
 /deep/.active{
-  box-shadow: 0px 1px 4px 5px rgba(21, 54, 141, 1) !important;
+  box-shadow: 0px 0px 0px 3px #9a9a9a !important;
 }
 
 .header-select-color{

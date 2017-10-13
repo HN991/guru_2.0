@@ -8,13 +8,17 @@
     margin: 30px 0px;
     display: inline-block;
 
-    .tag-btn {
+        .tag-btn{
       font-size: 12px;
       float: left;
-      background-color: #fbf7f7;
+      background-color: #c8c5c5;
       padding: 0px;
       line-height: 25px;
+      padding-left: -3px;
       margin: 3px 3px;
+      text-align: left;
+      padding-left: 10px;
+      padding-top: 2px;
     }
   }
   span.color-box {
@@ -28,6 +32,8 @@
     margin: 5px;
     box-shadow: 0px 0px 2px 0px rgba(0, 0, 0, 0.75);
     transition: 0.2s ease all;
+    margin-left: 10px;
+    margin-right: 10px
   }
   /deep/.td-expansion-content{
         background-color: white;
