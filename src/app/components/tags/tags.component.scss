@@ -5,7 +5,7 @@
     text-align: center;
   }
   .tags-div {
-    margin: 30px 0px;
+    margin: 10px 0px 0px 0px;
     display: inline-block;
 
         .tag-btn{
@@ -51,12 +51,14 @@
     }
     .tag-name {
       width: 90%;
+      cursor: pointer;
     }
     .remove-icon{
       i{
         color: #de6425;
         font-size: 22px;
         margin: 15px 0px;
+        cursor: pointer;
       }
     }
     /deep/.md-subhead{
@@ -68,7 +70,7 @@
          float: right;
           color: white;
           font-size: 22px;
-          margin: 15px 0px;
+          margin: 18px 0px;
         }
     }
   }
