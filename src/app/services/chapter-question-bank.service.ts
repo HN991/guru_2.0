@@ -30,8 +30,11 @@ export class ChapterQuestionBankService extends PouchDBService {
   private keys:Array<any>=[];
   private vals:Array<any>=[];
 
-  constructor(dbname:string) {
+  constructor() {
     super();
+  }
+
+  public initialize(dbname:string) {
     this.databaseName = dbname;
     this.init();
   }

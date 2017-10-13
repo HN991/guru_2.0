@@ -53,7 +53,7 @@ export class ProfileComponent implements OnInit {
   public chartLegend:boolean = true;
 
   chapters;
-  private user:User;
+  user:User;
   constructor(
     private pageService: PageService
   ) {

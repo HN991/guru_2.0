@@ -199,7 +199,8 @@ export class QuizComponent implements OnInit {
 
   loadQuestionBank(chapter:number, unit:number, lesson:number){
     return new Promise<boolean>((resolve, reject)=>{
-      let CQBService = new ChapterQuestionBankService("stb_science_chap"+chapter+"_qb")
+      let CQBService = new ChapterQuestionBankService();
+      CQBService.initialize("stb_science_chap"+chapter+"_qb");
       if (unit)
         CQBService.getQuestions(unit, lesson)
         .then(result =>{

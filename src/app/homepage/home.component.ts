@@ -14,7 +14,7 @@ import { ChapterListService,
 
 import { IntroComponent } from './intro/intro.component';
 
-import bodymovin from 'bodymovin';
+//import bodymovin from 'bodymovin';
 
 declare var SVGRect;
 

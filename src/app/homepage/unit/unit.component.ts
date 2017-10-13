@@ -7,7 +7,7 @@ import { PageService } from '../../services/page.service';
 import { UserdbService } from '../../services/userdb.service';
 import { TdExpansionPanelComponent, TdExpansionPanelGroupComponent }    from '@covalent/core';
 
-import bodymovin    from 'bodymovin';
+//import bodymovin    from 'bodymovin';
 
 @Component({
   selector: 'app-unit',
@@ -101,13 +101,13 @@ export class LessoninfoComponent implements OnInit {
     const info: any = document.getElementsByClassName('home-lessoninfo')[0];
     const items: any = Array.from(<HTMLCollection>info.getElementsByClassName(container));
     items.forEach(element => {
-      bodymovin.loadAnimation({
+      /* bodymovin.loadAnimation({
         container: element, // the dom element that will contain the animation
         renderer: 'svg',
         loop: true,
         autoplay: true,
         path: path // the path to the animation json
-      });
+      }); */
     });
 
   }
