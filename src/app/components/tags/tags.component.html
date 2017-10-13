@@ -3,12 +3,32 @@
   <p class="tags-tittle">My Tags</p>
 
   <div class="tags-div">
-    <button md-button *ngFor="let tag of alltags ; let i =index" class="tag-btn" tapSound="button"(click)="selectTag(i)" value="{{tag._id}}" [style.backgroundColor]="'rgb('+tag.color+')'">{{tag._id}}</button>
+    <button md-button *ngFor="let tag of alltags ; let i =index" class="tag-btn" tapSound="button"(click)="selectTag(i)" value="{{tag._id}}">{{tag._id}}
+      <span class="color-box" [style.backgroundColor]="'rgb('+tag.color+')'" ></span>
+    </button>
   </div>
 
   <hr>
 
-  <td-expansion-panel *ngIf="selecttag._id" tapSound="button" class="tag-tab">
+<td-expansion-panel *ngFor="let tag of alltags ; let k =index" tapSound="button" class="tag-tab" 
+[expand]="k == selecttagindex" (expanded)="selectTag(k)" [style.backgroundColor]="'rgb('+tag.color+')'">
+    <ng-template td-expansion-panel-label>
+      <p>{{tag._id}}
+        <!--<span class="color-box" [style.backgroundColor]="'rgb('+tag.color+')'" ></span>-->
+        
+      </p>   
+    </ng-template>
+    <i class="remove-icon material-icons" (click)="removetag(tag._id)" >remove_circle</i>
+    <div class="button-container" *ngFor ="let link of tag.link ; let i =index" layout="row" flex="100">
+      <div class="tag-name" (click)="goto(i)"><p>{{link.name}}</p></div>
+      <div class="remove-icon" (click)="remove(k,i)"><i class="material-icons">remove_circle</i></div>
+    </div>
+  </td-expansion-panel>
+
+
+
+
+  <!--<td-expansion-panel *ngIf="selecttag._id" tapSound="button" class="tag-tab">
     <ng-template td-expansion-panel-label>
       <p>{{selecttag._id}}</p>
     </ng-template>
@@ -16,6 +36,6 @@
       <div class="tag-name" (click)="goto(i)"><p>{{link.name}}</p></div>
       <div class="remove-icon" (click)="remove(selecttagindex,i)"><i class="material-icons">remove_circle</i></div>
     </div>
-  </td-expansion-panel>
+  </td-expansion-panel>-->
 
 </div>

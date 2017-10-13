@@ -18,6 +18,7 @@ export class TagsService {
   private static alltags:any =[]
   tmpData: any = false;
   tmpName: string = null;
+  public ADDTAGS: EventEmitter<any> = new EventEmitter();
 
   onColorChange:EventEmitter<string> = new EventEmitter();
   event:EventEmitter<string> = new EventEmitter();
@@ -59,21 +60,6 @@ static getAllTags(){
     });
   }
 
-  // public getAllTags(){
-  //   return new Promise((resolve, reject) => {
-  //     if (this.tags){
-  //       resolve(this.tags);
-  //     } else {
-  //       this.userDB.get('tags').then((result:any) => {
-  //         this.tags = result.data;
-  //         resolve(this.tags);
-  //       }, error => {
-  //         console.log(error);
-  //         resolve([]);
-  //       });
-  //     }
-  //   });
-  // }
 public getTag(index){
     return new Promise((resolve, reject) => {
       this.userDB.get(index).then((result:any) => {
@@ -88,19 +74,7 @@ public getTag(index){
     });
   }
 
-  // public getTags(index){
-  //   return new Promise((resolve, reject) => {
-  //     TagsService.getAllTags().then((result:any) => {
-  //       if (result.length > 0){
-  //         TagsService.tags=result[index];
-  //           resolve(result[index]);
-  //       }else{
-  //        TagsService.tags =[];
-  //         resolve(TagsService.tags);
-  //       }
-  //     });
-  //   });
-  // }
+
 
   private append(name: string, link: any){
   }
@@ -125,11 +99,14 @@ public getTag(index){
               if(result._id==val.value){
                 TagsService.tags.push(new Tags(this.tmpName, this.tmpData));
                 this.userDB.put(result._id, {type:"tags",color :val.color,link: TagsService.tags});
-              }else{
+                this.ADDTAGS.emit("addtag");
+            }else{
                 TagsService.tags.push(new Tags(this.tmpName, this.tmpData));
                 this.userDB.put(val.value, {type:"tags",color :val.color,link: TagsService.tags});
+                this.ADDTAGS.emit("addtag");
               }
           })
+          
        // TagsService.tags.push(new Tags(this.tmpName, this.tmpData));
         //this.userDB.put(val, {link: TagsService.tags});
       }
@@ -141,8 +118,16 @@ public getTag(index){
     let selecttag=TagsService.alltags[selecttagindex];
     selecttag.link.splice(index, 1);
     this.userDB.put(selecttag._id, {type:"tags",color :selecttag.color,link: selecttag.link});
+   TagsService.alltags[selecttagindex].link=selecttag.link;
   }
 
+  public removetag(index){    
+    this.userDB.remove(index).then(data =>{
+        this.ADDTAGS.emit("removetag");
+    }).catch(ex =>{
+        this.ADDTAGS.emit("removetag");
+    });
+  }
   public clear(){
     this.userDB.put('tags', {data: []});
   }

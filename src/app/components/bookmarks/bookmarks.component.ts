@@ -18,7 +18,9 @@ export class BookmarksComponent implements AfterViewInit {
   ) { }
 
   ngAfterViewInit() {
-    this.bookmarkService.getAllBookmarks().then((data: any) => this.allBookmarks = data );
+    this.bookmarkService.getAllBookmarks().then((data: any) => {
+      this.allBookmarks = data ;
+    });
   }
 
   goto(index: number){

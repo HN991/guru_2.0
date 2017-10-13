@@ -3,24 +3,27 @@
   <p style="margin-top: 0px; font-size: 14px;">Add a Tag</p>
 
   <div class="tags-div" >
-      <button md-button *ngFor="let tag of tags" class="tag-btn" tapSound="button" (click)="selectTag(tag._id, tag.color)" value="{{tag._id}}" [style.backgroundColor]="'rgb('+tag.color+')'">{{tag._id}}</button>
+      <button md-button *ngFor="let tag of tags" class="tag-btn" tapSound="button" (click)="selectTag(tag._id, tag.color)" value="{{tag._id}}" >{{tag._id}}
+         <span class="color-box" [style.backgroundColor]="'rgb('+tag.color+')'" ></span>
+      </button>
   </div>
 
   <br>
 
-
+<form class="add-newtag-form">
       <md-input-container class="full-width">
-        <input mdInput  name="tagname" id="tagname" placeholder="Create New">
+        <input type="text" mdInput #tagname placeholder="Create New">
       </md-input-container>
+</form>
 
   <P class="color-picker-topic">Pick a color </P>
 
   <div #colorselect floatPlaceholder="never" [(ngModel)]="color" class="header-select-color" tapSound="button">
-    <md-radio-group ng-model="data.group3">
-    <md-radio-button *ngFor="let color of colorPalette; let i = index" (click)="setcolor(color)" [value]="color">
-      <span class="color-box" [style.backgroundColor]="'rgb('+color+')'"></span>
-    </md-radio-button>
-    </md-radio-group>
+
+      <md-option class="md-fab" *ngFor="let color of colorPalette; let i = index" >
+        <span class="color-box" [style.backgroundColor]="'rgb('+color+')'" (click)="setcolor(color,i)" [ngClass]="{'active': colorindex==i}"></span>
+      </md-option>
+
   </div>
 
   <div class="btn-area">

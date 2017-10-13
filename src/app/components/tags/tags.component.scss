@@ -17,10 +17,29 @@
       margin: 3px 3px;
     }
   }
+  span.color-box {
+    width: 14px;
+    height: 14px;
+    float: right;
+    border-radius: 20px;
+    display: -webkit-inline-box;
+    display: -ms-inline-flexbox;
+    display: inline-flex;
+    margin: 5px;
+    box-shadow: 0px 0px 2px 0px rgba(0, 0, 0, 0.75);
+    transition: 0.2s ease all;
+  }
+  /deep/.td-expansion-content{
+        background-color: white;
+  }
+  /deep/.td-expansion-label{
+    width: 100%;
+  }    
   hr {
     margin: 15px -15px;
   }
   .tag-tab {
+    margin-bottom: 12px;
     .button-container {
       padding: 0px 15px;
     }

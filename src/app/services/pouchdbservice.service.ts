@@ -113,5 +113,9 @@ export class PouchDBService {
     public getChangeListener() {
         return this.listener;
     }
+    
+    public remove(doc){
+        return this.database.remove(doc);
+    }
 
 }

@@ -1,5 +1,5 @@
 /deep/ .cdk-overlay-pane{
-  width: 35%;
+  width: 27%;
   text-align: center;
 
   .full-width{
@@ -19,6 +19,24 @@
     margin: 3px 3px;
   }
 }
+.tag-btn span.color-box {
+    width: 14px;
+    height: 14px;
+    float: right;
+}
+
+/deep/.color-box {
+    /* position: static; */
+    border-radius: 20px;
+    height: 22px;
+    width: 22px;
+    display: -webkit-inline-box;
+    display: -ms-inline-flexbox;
+    display: inline-flex;
+    margin: 5px;
+    box-shadow: 0px 0px 2px 0px rgba(0, 0, 0, 0.75);
+    transition: 0.2s ease all;
+}
 
 .color-picker-topic{
   text-align: left;
@@ -26,28 +44,44 @@
   margin-top: 0px;
 }
 
-/deep/ .mat-radio-outer-circle {
-  display: none !important;
-}
-/deep/ .mat-radio-inner-circle{
-  position: absolute !important;
-  left: 34px !important;
-  background-color: black !important;
-}
-/deep/ .mat-ripple-element{
-  display: none;
-}
+// /deep/ .mat-radio-outer-circle {
+//   display: none !important;
+// }
+// /deep/ .mat-radio-inner-circle{
+//   position: absolute !important;
+//   left: 34px !important;
+//   background-color: black !important;
+// }
+// /deep/ .mat-ripple-element{
+//   display: none;
+// }
 
 /deep/ .mat-input-placeholder{
   font-size: 14px;
   color: #444;
 }
+/deep/.mat-option.mat-selected:not(.mat-option-multiple) {
+     background: none !important; 
+}
+/deep/.mat-option:hover:not(.mat-option-disabled), .mat-option:focus:not(.mat-option-disabled) {
+    background: none !important; 
+}
+/deep/.mat-option-ripple{
+  display: none;
+}
+/deep/.active{
+  box-shadow: 0px 1px 4px 5px rgba(21, 54, 141, 1) !important;
+}
 
 .header-select-color{
   display: flex;
   .mat-option{
-    padding: 0px 10px 0px 0px;
+    padding: 0px 0px 0px 3px;
+    width: 35px;
   }
+}
+.add-newtag-form{
+      padding-top: 37px;
 }
 
 .btn-area{

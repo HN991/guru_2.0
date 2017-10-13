@@ -183,9 +183,11 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     }else if (ev == 'tags') {
       const tags_data = this.currentPage.getTags();
     } else if (ev == 'show_tags') {
+      this.bookmark =true;
       this.bookmark =false;
       this.sidenavRight.open();
     } else if(ev == 'hide_tags'){
+      this.bookmark =true;
       this.sidenavRight.close();
     }
   }

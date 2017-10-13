@@ -22,8 +22,9 @@ export class TagsAddComponent implements OnInit {
     '10,175,255',
     '255,0,255'
   ];
-
+colorindex:number;
   @ViewChild('colorselect') colorSelect: MdSelect;
+  @ViewChild('tagname') tagname: HTMLInputElement;
 
   constructor(public dialogRef: MdDialogRef<TagsAddComponent>) { }
 
@@ -38,21 +39,23 @@ export class TagsAddComponent implements OnInit {
 
   }
   selectTag(sTag,sColor){
-     let a:any= document.getElementById('tagname')
-     a.value=sTag;
+     let a:any= this.tagname//document.getElementById('tagname')
+     a.nativeElement.value=sTag;
      this.color =sColor;
      this.addtag();
   }
   addtag(){
-    let a:any= document.getElementById('tagname')
+   // let a:any= document.getElementById('tagname')
+   let a:any= this.tagname;
      let b:any ={"value":"",
     "color":""} ;
-     b.value=a.value;
+     b.value=a.nativeElement.value;
      b.color=this.color
      this.dialogRef.close(b);
   }
-  setcolor(color){
+  setcolor(color,i){
       this.color = color;
+      this.colorindex =i;
   }
 
   
