@@ -1,8 +1,8 @@
 import { Injectable, EventEmitter } from '@angular/core';
 import { environment } from '../../environments/environment';
-import { PouchDBService } from './pouchdbservice.service';
+//import { PouchDBService } from './pouchdbservice.service';
 import * as PouchDB from 'pouchdb';
-import {Md5} from 'ts-md5/dist/md5';
+import { Md5 } from 'ts-md5/dist/md5';
 //PouchDB.plugin(require('pouchdb-authentication'));
 // import * as PouchDBAuthentication from'pouchdb-authentication';
 // PouchDB.plugin(require('pouchdb-authentication'));
@@ -10,23 +10,23 @@ declare function require(a);
 PouchDB.plugin(require('pouchdb-authentication'));
 
 @Injectable()
-export class LogginService extends PouchDBService {
+export class LogginService {
   
   private subscriptions = [];
 
   private static _isLogged:boolean = false;
-  static redirectAfterLogin:string='home';
   private static serverURL = 'http://52.187.174.120:5984/';
   private static databaseName = "dbusers";
   private static userData:User;
   private static instance: LogginService;
   
+  public static redirectAfterLogin:string='home';
   public static loginEvent:EventEmitter<any> = new EventEmitter();
   
   constructor() {
-    super();
+    /* super();
     this.databaseName = LogginService.databaseName;
-    this.init();
+    this.init(); */
   }
 
   public static getInstance(){
@@ -105,18 +105,18 @@ export class LogginService extends PouchDBService {
 
   public static validateUsername(uname){
     let dbname = new PouchDB(this.serverURL + this.databaseName, {skip_setup: true});
-    return new Promise<any>((resolve, reject) => {
-      dbname.allDocs().then(data=>{
-      console.log(data);
-      for (let i = 0; i < data.rows.length; i++) {
-        console.log("Username is : " + data.rows[i].id);
-        if(data.rows[i].id === uname){
-          console.log("Username already taken");
-          resolve(false);
+      return new Promise<any>((resolve, reject) => {
+        dbname.allDocs().then(data=>{
+        console.log(data);
+        for (let i = 0; i < data.rows.length; i++) {
+          console.log("Username is : " + data.rows[i].id);
+          if(data.rows[i].id === uname){
+            console.log("Username already taken");
+            resolve(false);
+          }
         }
-      }
-      resolve(true);
-    });
+        resolve(true);
+      });
     });
   }
 
