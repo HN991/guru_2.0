@@ -3,8 +3,7 @@ import { Component, Input, Output, EventEmitter,
   OnDestroy, OnInit } from '@angular/core';
 
 import { Router, ActivatedRoute, Params } from '@angular/router';
-import { ChaptersDBService, UnitsDBService, LessonsDBService,
- TextbookDBService, ShortnoteDBService } from '../services/coursedb.service';
+import { ChapterListService, TextbookDBService, ShortnoteDBService } from '../services/coursedb.service';
 import { MdButtonToggleGroup }            from '@angular/material';
 import { UserdbService }                  from '../services/userdb.service';
 import { IconService }                    from '../services/icon.service';
@@ -77,23 +76,19 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
 
   createBreadCrumb(name){
     const bc = [];
-    this.chaptersDBService.getChapterById(this.c_chapter).then((c: any) => {
-      bc.push ( {name: c.name, url: `/chapter/${c.id}`} );
-      this.unitsDBService.getUnitById(this.c_chapter, this.c_unit).then((u: any) => {
-        bc.push ({name: u.name, url: `/unit/${c.id}/${u.id}`});
-        this.lessonsDBService.getLessonById(this.c_chapter, this.c_unit, this.c_lesson).then((l: any) => {
-          //const slide = this.lesson.content[this.currentSlide];
-          bc.push ({name: l.name, url: `${c.id}/${u.id}/${l.id}`});
-          bc.push ({name: name, url: `${c.id}/${u.id}/${l.id}`});
-          this.pageService.updatePageBreadCrumb(bc);
-        });
-      });
-    });
+    let c = ChapterListService.getChapterById(this.c_chapter);
+    bc.push ( {name: c.name, url: `/chapter/${c.id}`} );
+
+    let u = ChapterListService.getUnitById(this.c_chapter, this.c_unit);
+    bc.push ({name: u.name, url: `/unit/${c.id}/${u.id}`});
+
+    let l = ChapterListService.getLessonById(this.c_chapter, this.c_unit, this.c_lesson);
+    bc.push ({name: l.name, url: `${c.id}/${u.id}/${l.id}`});
+    
+    bc.push ({name: name, url: `${c.id}/${u.id}/${l.id}`});
+    this.pageService.updatePageBreadCrumb(bc);
   }
   constructor(
-    private chaptersDBService: ChaptersDBService,
-    private lessonsDBService: LessonsDBService,
-    private unitsDBService: UnitsDBService,
     private textbookDBService: TextbookDBService,
     private shortnoteDBService: ShortnoteDBService,
     private route: ActivatedRoute,
@@ -131,22 +126,18 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
         if (this.type == 'textbook'){
             this.textbookDBService.getTextbook().then((pages: any) => {
               this.pages = pages;
-              this.lessonsDBService.getLessonById(Number(value.chapter), Number(value.unit), Number(value.lesson))
-              .then((lesson: any) => {
-                this.textbookDBService.getTextbookById(lesson.textbook).then((bookPage: any) => {
-                  this.loadPage(bookPage, value.page);
-                });
+              let lesson = ChapterListService.getLessonById(Number(value.chapter), Number(value.unit), Number(value.lesson))
+              this.textbookDBService.getTextbookById(lesson.textbook).then((bookPage: any) => {
+                this.loadPage(bookPage, value.page);
               });
             });
           } else {
             this.shortnoteDBService.getShortNotes().then((pages: any) => {
               this.pages = pages;
-              this.lessonsDBService.getLessonById(Number(value.chapter), Number(value.unit), Number(value.lesson))
-              .then((lesson: any) => {
-                this.shortnoteDBService.getShortNoteById(lesson.shortnote)
-                .then((bookPage: any) => {
-                  this.loadPage(bookPage, 0);
-                });
+              let lesson = ChapterListService.getLessonById(Number(value.chapter), Number(value.unit), Number(value.lesson))
+              this.shortnoteDBService.getShortNoteById(lesson.shortnote)
+              .then((bookPage: any) => {
+                this.loadPage(bookPage, 0);
               });
             });
           }

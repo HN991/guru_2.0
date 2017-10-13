@@ -1,6 +1,7 @@
-import { Injectable } from '@angular/core';
+import { Injectable, EventEmitter } from '@angular/core';
 import { Headers, Http } from '@angular/http';
 import { PouchDBService } from './pouchdbservice.service';
+import { UserdbService, knowladgeColor } from './userdb.service';
 
 @Injectable()
 export class AppDefaultsService {
@@ -35,14 +36,8 @@ export class AppServerDefaultsService {
   private static Settings:any;
   private static http: Http;
   private static pouchDBService:PouchDBService;
-
-  private static knowladge_colors:Array<any> = [
-    {"color":"red", "min":1, "max":25}, 
-    {"color":"yellow", "min":26, "max":50}, 
-    {"color":"blue", "min":51, "max":75}, 
-    {"color":"green", "min":76, "max":100}
-  ];
-
+  public static events:EventEmitter<any> = new EventEmitter();
+  
   constructor(private _http: Http ) {
   }
 
@@ -61,23 +56,15 @@ export class AppServerDefaultsService {
         AppServerDefaultsService.pouchDBService = _pouchDBService;
         _pouchDBService.get('settings').then((response:any) => {
           this.Settings = response;
-          this.knowladge_colors = response.knowladge_colors;
+          UserdbService.setKnowladgeColors = response.knowladge_colors;
           resolve(this.Settings);
-        }).catch(r=>
+          AppServerDefaultsService.events.emit(true);
+        }).catch(r=>{
           reject(false)
-        );
+          AppServerDefaultsService.events.emit(false);
+        });
       }
     });
-  }
-
-  public static getKnowladgeColor(k){
-    for (var index = 0; index < this.knowladge_colors.length; index++) {
-      var element = this.knowladge_colors[index];
-      if (k >= element.min && k <= element.max){
-        return element.color;
-      }
-    }
-    return "#cccccc";
   }
 
 }

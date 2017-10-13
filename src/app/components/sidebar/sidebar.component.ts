@@ -1,7 +1,6 @@
-import { Component, OnInit, Input, Output, ViewChild, EventEmitter } from '@angular/core';
+import { Component, AfterViewInit, OnInit, Input, Output, ViewChild, EventEmitter } from '@angular/core';
 import { Router, ActivatedRoute, Params }               from '@angular/router';
-import { ChaptersDBService, UnitsDBService, LessonsDBService,
-  TextbookDBService, ShortnoteDBService } from '../../services/coursedb.service';
+import { ChapterListService, Chapter, Unit, TextbookDBService, ShortnoteDBService } from '../../services/coursedb.service';
 import { IconService } from '../../services/icon.service';
 import { PageService } from '../../services/page.service';
 import { TdExpansionPanelComponent } from '@covalent/core';
@@ -11,8 +10,8 @@ import { TdExpansionPanelComponent } from '@covalent/core';
   templateUrl: './sidebar.component.html',
   styleUrls: ['./sidebar.component.scss']
 })
-export class SidebarComponent implements OnInit {
-  chapters;
+export class SidebarComponent implements AfterViewInit {
+  chapters:Chapter[];
   units;
   @Input() appdata: any = {view: false, settings: {}, user: {name: 'Kasun Jayawardana'}}; ;
   @Output() callBack: EventEmitter<Object> = new EventEmitter();
@@ -25,8 +24,6 @@ export class SidebarComponent implements OnInit {
   current_page;
 
   constructor(
-    private chaptersDBService: ChaptersDBService,
-    private unitsDBService: UnitsDBService,
     private pageService: PageService,
     private route: ActivatedRoute,
     private router: Router,
@@ -34,7 +31,7 @@ export class SidebarComponent implements OnInit {
     ) {
   }
 
-  ngOnInit() {
+  ngOnInit(){
     this.route.params.subscribe((value: Params) => {
       this.params = value;
     });
@@ -43,30 +40,24 @@ export class SidebarComponent implements OnInit {
       const pageData: string[] = this.pageService.getCurrentPageData();
       this.current_page = val;
 
-      this.selectedChapter = Number(pageData[1]);
       this.selectedUnit = undefined;
 
       if (pageData[0] != 'unit') this.units = undefined;
 
       if (pageData[0] == 'chapter' || pageData[0] == 'unit'){
-        this.chaptersDBService.getChapterById(this.selectedChapter).then((chapter: any) => {
-          this.iconService.buildUnitIcon(chapter.icon);
-          this.selectedChapter = chapter;
-          this.unitsDBService.getAllUinits(chapter.id).then(result =>{
-            this.units = result;
-            if (pageData[0] == 'unit') {
-              this.unitsDBService.getUnitById(chapter.id, Number(pageData[2])).then((unit: any) => {
-                this.selectedUnit = unit;
-              });
-            }
-          })
-        });
+        let chapter = ChapterListService.getChapterById(Number(pageData[1]))
+        this.iconService.buildUnitIcon(chapter.icon);
+        this.selectedChapter = chapter;
+        this.units = chapter.units;
+        if (pageData[0] == 'unit') {
+          this.selectedUnit = ChapterListService.getUnitById(chapter.id, Number(pageData[2]));
+        }
       }
     });
+  }
 
-    this.chaptersDBService.getAllChapters().then(response => {
-      this.chapters = response;
-    });
+  ngAfterViewInit() {
+    setTimeout(()=> this.chapters = ChapterListService.AllChapters ); 
   }
 
   unitClick(id: Number){

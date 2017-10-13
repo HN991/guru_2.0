@@ -1,9 +1,8 @@
 import { Component, OnInit, EventEmitter, Input, Output } from '@angular/core';
 import { PageService } from '../services/page.service';
 import { UserdbService } from '../services/userdb.service';
-import { User, LogginService } from '../services/user.service';
-import { ChaptersDBService, UnitsDBService, LessonsDBService,
-         Chapter, Unit, Lesson } from '../services/coursedb.service';
+import { User, LogginService } from '../services/loggin.service';
+import { ChapterListService, Chapter, Unit, Lesson } from '../services/coursedb.service';
 
 @Component({
   selector: 'app-profile',
@@ -54,14 +53,11 @@ export class ProfileComponent implements OnInit {
   public chartLegend:boolean = true;
 
   chapters;
-  private user:User;
+  user:User;
   constructor(
-    private pageService: PageService,
-    private chaptersDBService: ChaptersDBService
+    private pageService: PageService
   ) {
-    this.chaptersDBService.getAllChapters().then((chapters:Chapter[])=>{
-      this.chapters=chapters
-    });
+    this.chapters = ChapterListService.AllChapters;
     LogginService.getUser().then((u:User)=>{
       this.user=u
     });

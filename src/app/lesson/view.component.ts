@@ -1,35 +1,33 @@
 import { Component, Input, Output, EventEmitter,
          ComponentFactoryResolver, AfterViewInit,
-         ViewChild, OnChanges }         from '@angular/core';
+         ViewChild, OnChanges } from '@angular/core';
 import { Router, ActivatedRoute, Params } from '@angular/router';
 import { Location } from '@angular/common';
 
-import { Headers, Http }                from '@angular/http';
-import { ContentComponentInterface, ContentDirective,
-         ContentItem }                  from './contents';
-import { html5Component }               from './html5/html5.component';
-import { ImageComponent }               from './image/image.component';
-import { VideoComponent }               from './video/video.component';
-import { InteractiveComponent }               from './interactive/interactive.component';
+import { Headers, Http } from '@angular/http';
+import { ContentComponentInterface, ContentDirective, ContentItem } from './contents';
+import { html5Component } from './html5/html5.component';
+import { ImageComponent } from './image/image.component';
+import { VideoComponent } from './video/video.component';
+import { InteractiveComponent } from './interactive/interactive.component';
 
-import { McqComponent }                 from './activities/mcq/mcq.component';
+import { McqComponent } from './activities/mcq/mcq.component';
 
-import { PageService }                  from '../services/page.service';
-import { BookmarkService }              from '../components/bookmarks/service/bookmark.service';
-import { TagsService }              from '../components/tags/service/tags-add-dialog.service';
-import { ChaptersDBService, UnitsDBService, LessonsDBService,
-  TextbookDBService, ShortnoteDBService } from '../services/coursedb.service';
-import { QuestionBankDBService }        from '../services/questionbank.dbservice.service';
+import { PageService } from '../services/page.service';
+import { BookmarkService } from '../components/bookmarks/service/bookmark.service';
+import { TagsService } from '../components/tags/service/tags-add-dialog.service';
+import { ChapterListService, TextbookDBService, ShortnoteDBService } from '../services/coursedb.service';
+import { QuestionBankDBService } from '../services/questionbank.dbservice.service';
 
-import { MdDialog, MdDialogRef }        from '@angular/material';
-import { EndComponent, EndComponentDialog }           from './dialogs/end/end.component';
-import { ActivityEndComponent }         from './dialogs/activity-end/activity-end.component';
+import { MdDialog, MdDialogRef } from '@angular/material';
+import { EndComponent, EndComponentDialog } from './dialogs/end/end.component';
+import { ActivityEndComponent } from './dialogs/activity-end/activity-end.component';
 
-import { AdaptiveLearningService }      from '../services/adaptive-learning.service';
-import { DragAndDropComponent }         from './activities/drag-and-drop/drag-and-drop.component';
-import { YesNoComponent }               from './activities/yes-no/yes-no.component';
+import { AdaptiveLearningService } from '../services/adaptive-learning.service';
+import { DragAndDropComponent } from './activities/drag-and-drop/drag-and-drop.component';
+import { YesNoComponent } from './activities/yes-no/yes-no.component';
 import { YesNoType2Component } from './activities/yes-no-type2/yes-no-type2.component';
-import { ShortAnswerComponent }                 from './activities/short-answer/short-answer.component';
+import { ShortAnswerComponent } from './activities/short-answer/short-answer.component';
 import {OverlayNotpadService} from '../services/overlay-notpad.service';
 import {OverlayNotepadComponent} from './overlay-notepad/overlay-notepad.component';
 
@@ -68,9 +66,6 @@ export class ViewComponent implements AfterViewInit {
   type;// = 'lesson';
 
   constructor(private http: Http,
-    private chaptersDBService: ChaptersDBService,
-    private unitsDBService: UnitsDBService,
-    private lessonsDBService: LessonsDBService,
     private questionBankService: QuestionBankDBService,
     private _componentFactoryResolver: ComponentFactoryResolver,
     private route: ActivatedRoute,
@@ -107,11 +102,9 @@ export class ViewComponent implements AfterViewInit {
         this.c_chapter = Number(value.chapter);
         this.c_unit = Number(value.unit);
         this.c_lesson = Number(value.id);
-        this.lessonsDBService.getLessonById(value.chapter,value.unit,value.id).then(data => {
-          this.lesson = data;
-          if (value.slide) this.currentSlide = Number(value.slide);
-          this.startSlides();
-        });
+        this.lesson = ChapterListService.getLessonById(value.chapter,value.unit,value.id);
+        if (value.slide) this.currentSlide = Number(value.slide);
+        this.startSlides();
     }));
   
   }
@@ -135,18 +128,19 @@ export class ViewComponent implements AfterViewInit {
 
   createBreadCrumb(){
     const bc = [];
-    this.chaptersDBService.getChapterById(this.c_chapter).then((c: any) => {
-      bc.push ( {name: c.name, url: `/chapter/${c.id}`} );
-      this.unitsDBService.getUnitById(this.c_chapter, this.c_unit).then((u: any) => {
-        bc.push ({name: u.name, url: `/unit/${c.id}/${u.id}`});
-        this.lessonsDBService.getLessonById(this.c_chapter, this.c_unit, this.c_lesson).then((l: any) => {
-          const slide = this.lesson.content[this.currentSlide];
-          bc.push ({name: l.name, url: `${c.id}/${u.id}/${l.id}`});
-          bc.push ({name: slide.name, url: `${c.id}/${u.id}/${l.id}/${slide.id}`});
-          this.pageService.updatePageBreadCrumb(bc);
-        });
-      });
-    });
+    let c = ChapterListService.getChapterById(this.c_chapter);
+    bc.push ( {name: c.name, url: `/chapter/${c.id}`} );
+
+    let u = ChapterListService.getUnitById(this.c_chapter, this.c_unit);
+    bc.push ({name: u.name, url: `/unit/${c.id}/${u.id}`});
+
+    let l = ChapterListService.getLessonById(this.c_chapter, this.c_unit, this.c_lesson);
+    bc.push ({name: l.name, url: `${c.id}/${u.id}/${l.id}`});
+
+    const slide = this.lesson.content[this.currentSlide];
+    bc.push ({name: slide.name, url: `${c.id}/${u.id}/${l.id}/${slide.id}`});
+    
+    this.pageService.updatePageBreadCrumb(bc);
   }
 
   startSlides(){

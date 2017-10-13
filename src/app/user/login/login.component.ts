@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Router, ActivatedRoute, Params } from '@angular/router';
-import { LogginService } from '../../services/user.service';
+import { LogginService } from '../../services/loggin.service';
 
 @Component({
   selector: 'app-login',
@@ -15,9 +15,6 @@ export class LoginComponent implements OnInit {
   constructor(
     private router: Router
   ) {
-    LogginService.loginEvent.subscribe((val)=>{
-      if (val) this.router.navigate(['home']);
-    });
   }
 
   ngOnInit() {

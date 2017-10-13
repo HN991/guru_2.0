@@ -1,9 +1,8 @@
-import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit, AfterViewInit, Input, Output, EventEmitter } from '@angular/core';
 import { Router, ActivatedRoute, Params } from '@angular/router';
 
-import { ChaptersDBService, UnitsDBService, LessonsDBService, 
-  TextbookDBService, ShortnoteDBService,
-  Chapter, Unit } from '../../services/coursedb.service';
+import { ChapterListService, Chapter, Unit,
+  TextbookDBService, ShortnoteDBService } from '../../services/coursedb.service';
 import { IconService } from '../../services/icon.service';
 import { PageService } from '../../services/page.service';
 import { UserdbService } from '../../services/userdb.service';
@@ -22,9 +21,6 @@ export class InfoComponent implements OnInit {
   private userDB: UserdbService;
 
   constructor(
-    private chaptersDBService: ChaptersDBService,
-    private unitsDBService: UnitsDBService,
-    private lessonsDBService: LessonsDBService,
     private iconService: IconService,
     private route: ActivatedRoute,
     private router: Router,
@@ -39,27 +35,12 @@ export class InfoComponent implements OnInit {
 
   ngOnInit() {
     this.subscriptions.push(this.route.params.subscribe((value: Params) => {
-        this.chaptersDBService.getChapterById(value.id).then((data:Chapter) => {
-          this.data = data;
-          this.pageService.updatePageTitle(this.data.name);
-          this.iconService.buildUnitIcon(this.data.icon);
-          if (this.data.poster != undefined){
-            this.poster = 'assets/data/' + this.data.id + '/' + this.data.poster;
-          }
-          this.unitsDBService.getAllUinits(this.data.id).then(data => {
-            this.data.units = data;
-            data.forEach(u => {
-              u.knowladge = 0;
-              u.lessons.forEach(l => {
-                  let key:string = 'lesson_exam_'+this.data.id+"_"+u.id+"_"+l.id;
-                  this.userDB.get(key).then((res:any)=>{
-                    this.data.units[u.id].knowladge += res.knowladge;                
-                  }).catch(()=>{
-                  });
-              });
-            });
-          });
-        });
+      this.data = ChapterListService.getChapterById(value.id)
+      this.pageService.updatePageTitle(this.data.name);
+      this.iconService.buildUnitIcon(this.data.icon);
+      if (this.data.poster != undefined){
+        this.poster = 'assets/data/' + this.data.id + '/' + this.data.poster;
+      }
     }));
   }
 

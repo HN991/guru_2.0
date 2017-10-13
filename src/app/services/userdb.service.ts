@@ -1,37 +1,39 @@
 import { NgZone, Injectable,EventEmitter } from '@angular/core';
 import { PouchDBService } from './pouchdbservice.service';
-import { LogginService, User } from './user.service';
-
-export class knowladgeEventData {
-  chapter:number = 0;
-  unit:number    = 0;
-  lesson:number  = 0; 
-  cknow:number   = 0;
-  uknow:number   = 0;
-  lknow:number   = 0;
-}
+import { LogginService, User } from './loggin.service';
 
 @Injectable()
 export class UserdbService extends PouchDBService {
-  private userid = 1;
-  private static instance;
-  public static knowladgeEvents:EventEmitter<any> = new EventEmitter();
+  private static instance:UserdbService;
+  private static knowladge_colors:Array<knowladgeColor> = [
+    {"color":"red", "min":0, "max":25}, 
+    {"color":"yellow", "min":26, "max":50}, 
+    {"color":"blue", "min":51, "max":75}, 
+    {"color":"green", "min":76, "max":100}
+  ];
 
-  constructor(username:string) {
+  public static knowladgeEvents:EventEmitter<any> = new EventEmitter();
+  
+  constructor() {
     super();
-    this.databaseName = "user_"+username;
-    this.init();
+    //UserdbService.instance = this;
   }
 
-  static getInstance(){
+  public static init(username:string){
+    UserdbService.instance.databaseName = "user_"+username;
+    UserdbService.instance.init();
+  }
+
+  public static getInstance(){
     return new Promise((resolve, reject) => {      
-      if (this.instance == undefined){
+      if (UserdbService.instance == undefined){
         LogginService.getUser().then((user:User)=>{
-          this.instance = new UserdbService(user.userName);    
-          resolve(this.instance);
+          UserdbService.instance = new UserdbService();
+          UserdbService.init(user.userName);    
+          resolve(UserdbService.instance);
         });
       } else {
-        resolve(this.instance);
+        resolve(UserdbService.instance);
       }
     });
   }
@@ -49,9 +51,9 @@ export class UserdbService extends PouchDBService {
   }
 
   private static knowladgeMap:Array<any>;
-  static getKnowladge(){
+  public static getKnowladge(){
     return new Promise((resolve, reject) => {
-      this.getInstance().then((inst:UserdbService)=>{
+      UserdbService.getInstance().then((inst:UserdbService)=>{
         inst.get("knowladge").then((data:any)=>{
           resolve(data.knowlageMap);
         }).catch(()=>{
@@ -61,8 +63,8 @@ export class UserdbService extends PouchDBService {
     });
   }
 
-  static updateKnowladge(c_id,u_id,l_id, _know){
-    this.getKnowladge().then(map=>{
+  public static updateKnowladge(c_id,u_id,l_id, _know){
+    UserdbService.getKnowladge().then(map=>{
       if (map[c_id] == undefined) {
         let lessons = [];
         lessons[l_id] = {knowladge:[0]};
@@ -126,26 +128,26 @@ export class UserdbService extends PouchDBService {
       data.uknow = unitKnow;
       data.lknow = _know;
 
-      this.knowladgeEvents.emit(data);
+      UserdbService.knowladgeEvents.emit(data);
 
-      this.getInstance().then((inst:UserdbService)=>{
+      UserdbService.getInstance().then((inst:UserdbService)=>{
         inst.put("knowladge", {knowlageMap: map})
       });
     })
   }
 
-  static getChapterKnowladge(c_id){
+  public static getChapterKnowladge(c_id){
     return new Promise((resolve, reject) => {
       this.getKnowladge().then(map=>{
         if (map[c_id] != undefined)
           resolve (map[c_id].knowladge[map[c_id].knowladge.length-1]);
         else 
-          resolve (0);
+          resolve (-1);
       })
     })
   }
 
-  static getUnitKnowladge(c_id, u_id){
+  public static getUnitKnowladge(c_id, u_id){
     return new Promise((resolve, reject) => {
       this.getKnowladge().then(map=>{
         if (map[c_id] != undefined && map[c_id].units[u_id] != undefined){
@@ -153,12 +155,12 @@ export class UserdbService extends PouchDBService {
           resolve (o[o.length -1]);
         }
         else
-          resolve (0);
+          resolve (-1);
       })
-    })
+    });
   }
 
-  static getLessonKnowladge(c_id, u_id, l_id){
+  public static getLessonKnowladge(c_id, u_id, l_id){
     return new Promise((resolve, reject) => {
       this.getKnowladge().then(map=>{
         if (map[c_id] != undefined && map[c_id].units[u_id] != undefined 
@@ -167,8 +169,39 @@ export class UserdbService extends PouchDBService {
             resolve (o[o.length -1]);
           }
         else
-          resolve (0);
+          resolve (-1);
       })
     })
   }
+
+  public static set setKnowladgeColors(data:Array<knowladgeColor>){
+    this.knowladge_colors = data;
+  }
+
+  public static getKnowladgeColor(k){
+    for (var index = 0; index < this.knowladge_colors.length; index++) {
+      var element = this.knowladge_colors[index];
+      if (k >= element.min && k <= element.max){
+        return element.color;
+      }
+    }
+    return "#cccccc";
+  }
+  
+}
+
+
+export class knowladgeEventData {
+  chapter:number = 0;
+  unit:number    = 0;
+  lesson:number  = 0; 
+  cknow:number   = 0;
+  uknow:number   = 0;
+  lknow:number   = 0;
+}
+
+export class knowladgeColor{
+  color:string;
+  min:number;
+  max:number;
 }

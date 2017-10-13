@@ -11,8 +11,7 @@ import { DomSanitizer } from '@angular/platform-browser';
 
 import { MdSidenav } from '@angular/material';
 
-import { ChaptersDBService, UnitsDBService, LessonsDBService,
-  TextbookDBService, ShortnoteDBService } from './services/coursedb.service';
+import { ChapterListService } from './services/coursedb.service';
 
 import { BookmarkService } from './components/bookmarks/service/bookmark.service';
 import { TagsService } from './components/tags/service/tags-add-dialog.service';
@@ -21,7 +20,7 @@ import { SidebarComponent } from './components/sidebar/sidebar.component';
 import { PageService } from './services/page.service';
 import { SoundService } from './services/sound.service';
 
-import { LogginService } from './services/user.service';
+import { LogginService } from './services/loggin.service';
 import { AppDefaultsService, AppServerDefaultsService } from './services/app-defaults.service';
 
 @Component({
@@ -69,13 +68,9 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     private TagsService: TagsService,
     private router: Router,
     private pageService: PageService,
-    private chaptersDBService: ChaptersDBService,
+    private chapterListService: ChapterListService,
     private soundService: SoundService
     ){
-      LogginService.login(false);
-      LogginService.loginEvent.subscribe(val =>{
-        this.userLoggerd = val;
-      })
 
       document.addEventListener('DOMContentLoaded', () => {
       }, false);
@@ -100,6 +95,29 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
 
       // Initialize default dbs
       AppServerDefaultsService.init(); 
+      AppServerDefaultsService.events.subscribe(val =>{
+        this.appDefaultsLoaded = val;
+      });
+
+      LogginService.login(false);
+      LogginService.loginEvent.subscribe(val =>{
+        this.userLoggerd = val;
+      });
+
+      ChapterListService.events.subscribe(val =>{
+        this.courseChached = val;
+      });
+      this.appInitializeTest();
+    }
+
+  courseChached:boolean = false;
+  appDefaultsLoaded:boolean = false;
+  appInitializeTest(){
+    if (this.userLoggerd && this.courseChached){
+      this.router.navigate(['home']);
+    } else {
+      setTimeout(()=>{this.appInitializeTest()}, 100);
+    }   
   }
 
   ngOnDestroy() {

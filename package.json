@@ -40,7 +40,6 @@
     "@angular/router": "^4.0.0",
     "@covalent/core": "^1.0.0-beta.5-1",
     "@covalent/highlight": "^1.0.0-beta.6",
-    "bodymovin": "^4.9.0",
     "classlist.js": "^1.1.20150312",
     "core-js": "^2.4.1",
     "d3": "^4.7.4",
@@ -61,7 +60,7 @@
     "zone.js": "0.8.12"
   },
   "devDependencies": {
-    "@angular/cli": "^1.1.2",
+    "@angular/cli": "^1.4.7",
     "@angular/compiler-cli": "^4.1.0",
     "@types/core-js": "^0.9.41",
     "@types/hammerjs": "^2.0.34",
@@ -88,6 +87,6 @@
     "sass-loader": "^6.0.3",
     "ts-node": "~2.0.0",
     "tslint": "^4.5.1",
-    "typescript": "^2.4.1"
+    "typescript": "^2.3.4"
   }
 }

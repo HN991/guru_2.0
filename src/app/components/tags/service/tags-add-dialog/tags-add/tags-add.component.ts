@@ -9,8 +9,8 @@ import { UserdbService }                  from '../../../../../services/userdb.s
   styleUrls: ['./tags-add.component.scss']
 })
 export class TagsAddComponent implements OnInit {
-   private userDB: UserdbService;
-   private tagsService: TagsService;
+  private userDB: UserdbService;
+  private tagsService: TagsService;
   public defaultValue = '';
   color;
   tags;
