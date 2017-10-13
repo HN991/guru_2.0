@@ -11,12 +11,36 @@
           border: 1px solid #ffffff;
           border-radius: 50%;
         }
+
+        .overall-progress{
+          position: relative;
+          display: block;
+          
+          label{
+            position: absolute;
+            font-family: Roboto, "Helvetica Neue", sans-serif;
+            font-size: 2em;
+            left: 30px;
+            right: 0;
+            top: 35px;
+            bottom: 0;
+          }
+        }
     }
   .badge{
-    height: 42px;
-    width: 42px;
-    float: left;
-    margin-right: 10px;
+    position: relative;
+    display: inline-flex;
+    span{
+      padding: 10px;
+      height: 45px;
+      width: 45px;
+      
+      img{
+        position: absolute;
+        left: 10px;
+        top: 10px;
+      }   
+    }
   }
 
   #profile-top{

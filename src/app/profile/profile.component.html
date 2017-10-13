@@ -1,61 +1,82 @@
 <div id="profile" layout="column">
 
-  <div layout="row" id="profile-top">
-    <div flex="40" class="profile-pic">
-      <div layout="row">
-        <div flex="50">
-          <img src="assets/propic_tmp.png">
-        </div>
-        <div flex="50">
-          <p>{{user ? user.fullName : ''}}</p>
-          <p>Grade {{user ? user.grade : ''}}</p>
+  <md-card>
+    <div layout="row" id="profile-top">
+      <div flex="40" class="profile-pic">
+        <div layout="row">
+          <div flex="50">
+            <img src="assets/propic_tmp.png">
+          </div>
+          <div flex="50">
+            <p>{{user ? user.fullName : ''}}</p>
+            <p>Grade {{user ? user.grade : ''}}</p>
+          </div>
         </div>
       </div>
-    </div>
-    <div flex="20">
-      <p>Overall Process</p>
-    </div>
-    <div flex="40">
-      <p>Badges</p>
-      <div class="badge" [style.background-image]="'url(assets/profile/badges/1.png)'" ></div>
-      <div class="badge" [style.background-image]="'url(assets/profile/badges/2.png)'"></div>
-      <div class="badge" [style.background-image]="'url(assets/profile/badges/3.png)'"></div>
-      <div class="badge" [style.background-image]="'url(assets/profile/badges/4.png)'"></div>
-      <div class="badge" [style.background-image]="'url(assets/profile/badges/5.png)'"></div>
-      <div class="badge" [style.background-image]="'url(assets/profile/badges/6.png)'"></div>
-    </div>
-    <div flex="20">
-      <button>Edit Profile</button>
-      <button>Change Password</button>
-    </div>
-  </div>
-
-  <div layout="row" id="profile-bottom">
-    <div flex="30">
-      <p>My Lessons</p>
-      <md-list>
-        <span *ngFor="let chapter of chapters">
-        <md-list-item *ngIf="chapter" (click)="updateChart(chapter.id)">{{chapter.name}}</md-list-item>
+      <div flex="20">
+        <p>Overall Process</p>
+        <span class="overall-progress">
+            <md-progress-spinner
+            width="150"
+            height="150"
+            [strokeWidth]="4"
+            [color]="black"
+            [mode]="determinate"
+            [value]="100">
+            </md-progress-spinner>
+            <label>100%</label>
         </span>
-      </md-list>
+      </div>
+      <div flex="40">
+        <p>Badges</p>
+        <span class="badge" *ngFor="let chapter of chapters">
+          <span *ngIf="chapter">
+            <svg class="progressDummy" height="45" width="45">
+              <circle 
+                [attr.cx]="22.5"
+                [attr.cy]="22.5"
+                [attr.r]="22.5"
+                [attr.fill]="chapter.knowladgeColor" />
+            </svg>
+            <img *ngIf="chapter" src="assets/icons/{{chapter.icon}}" />
+          </span>
+        </span>
+      </div>
+      <div flex="20">
+        <button>Edit Profile</button>
+        <button>Change Password</button>
+      </div>
     </div>
-    <div flex="70" id="report">
-      <p>Report</p>
+  </md-card>
 
-      <md-card class="components-margin">
-        <div style="display: block">
-          <canvas baseChart
-                  [data]="chartData"
-                  [labels]="chartLabels"
-                  [chartType]="chartType"
-                  [colors]="chartColors"
-                  [options]="chartOptions"
-                  (chartHover)="chartHovered($event)"
-                  (chartClick)="chartClicked($event)"></canvas>
-        </div>
-      </md-card>
+  <md-card>    
+    <div layout="row" id="profile-bottom">
+      <div flex="30">
+        <p>My Lessons</p>
+        <md-list>
+          <span *ngFor="let chapter of chapters">
+          <md-list-item *ngIf="chapter" (click)="updateChart(chapter.id)">{{chapter.name}}</md-list-item>
+          </span>
+        </md-list>
+      </div>
+      <div flex="70" id="report">
+        <p>Report</p>
 
+        <md-card class="components-margin">
+          <div style="display: block">
+            <canvas baseChart
+                    [data]="chartData"
+                    [labels]="chartLabels"
+                    [chartType]="chartType"
+                    [colors]="chartColors"
+                    [options]="chartOptions"
+                    (chartHover)="chartHovered($event)"
+                    (chartClick)="chartClicked($event)"></canvas>
+          </div>
+        </md-card>
+
+      </div>
     </div>
-  </div>
+  </md-card>
 
 </div>

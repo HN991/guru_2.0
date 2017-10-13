@@ -466,7 +466,7 @@ export class ChapterListService{
         return this._db[cid].units[uid]
     }
 
-    static getLessonById(cid, uid, lid): Lesson{
-        return this._db[cid].units[uid].lessons[lid]
+    static getLessonById(cid:number, uid:number, lid:number): Lesson{
+        return this._db[cid].units[uid].lessons[lid-1]
     }
 }

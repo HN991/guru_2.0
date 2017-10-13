@@ -111,8 +111,10 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
         this.c_unit = Number(pageData[2]);
         this.c_lesson = Number(pageData[3]);
         const value = {chapter: pageData[1], unit: pageData[2], lesson: pageData[3], page: null};
-        if (pageData[4] != undefined) value.page = pageData[4];
-
+        if (pageData[4] != undefined) {
+          this.currentPage = Number(pageData[4]);
+          value.page = pageData[4];
+        }
         if (this.type == 'textbook'){
           //this.pageService.updatePageTitle('පෙළ පොත');
           this.createBreadCrumb('පෙළ පොත');
@@ -123,68 +125,14 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
           this.breadCrumb = [];
         }
 
-        if (this.type == 'textbook'){
-            this.textbookDBService.getTextbook().then((pages: any) => {
-              this.pages = pages;
-              let lesson = ChapterListService.getLessonById(Number(value.chapter), Number(value.unit), Number(value.lesson))
-              this.textbookDBService.getTextbookById(lesson.textbook).then((bookPage: any) => {
-                this.loadPage(bookPage, value.page);
-              });
-            });
-          } else {
-            this.shortnoteDBService.getShortNotes().then((pages: any) => {
-              this.pages = pages;
-              let lesson = ChapterListService.getLessonById(Number(value.chapter), Number(value.unit), Number(value.lesson))
-              this.shortnoteDBService.getShortNoteById(lesson.shortnote)
-              .then((bookPage: any) => {
-                this.loadPage(bookPage, 0);
-              });
-            });
-          }
       }));
-
-      this.subscriptions.push (this.textbookService.onColorChange.subscribe(c=>{
-        this.color=c;
-      }));
-      this.subscriptions.push (this.textbookService.event.subscribe(type=>{
-        this.iconClass = type;
-        switch (type){
-          case 'pencil':
-            this.activate_pencil(null);
-          break;
-          case 'brush':
-            this.activate_brush(null);
-          break;
-          case 'eraser':
-            this.activate_erasor(null);
-          break;
-          case 'scroll':
-            this.toggleScroll(null);
-          break;
-          case 'undo':
-            this.undo();
-          break;
-          case 'redo':
-            this.redo();
-          break;
-          case 'clear':
-            this.clear();
-          break;
-        }
-      }));
-  }
-
-  ngOnDestroy() {
-    this.subscriptions.forEach(element => {
-      element.unsubscribe();
-    });
   }
 
   loadPage(bookPage, basePage = null){
     {
       let i = 0;
       this.pages.forEach((element) => {
-        if (element.id == bookPage) this.currentPage = i;
+        if (element.id == bookPage.id) this.currentPage = i;
         i++;
       });
 
@@ -214,10 +162,68 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
       '020,255,000'
     ];
     this.color = this.colorPalette[0];
+
+
+    this.subscriptions.push (this.textbookService.onColorChange.subscribe(c=>{
+      this.color=c;
+    }));
+    this.subscriptions.push (this.textbookService.event.subscribe(type=>{
+      this.iconClass = type;
+      switch (type){
+        case 'pencil':
+          this.activate_pencil(null);
+        break;
+        case 'brush':
+          this.activate_brush(null);
+        break;
+        case 'eraser':
+          this.activate_erasor(null);
+        break;
+        case 'scroll':
+          this.toggleScroll(null);
+        break;
+        case 'undo':
+          this.undo();
+        break;
+        case 'redo':
+          this.redo();
+        break;
+        case 'clear':
+          this.clear();
+        break;
+      }
+    }));
+  }
+
+  ngOnDestroy() {
+    this.subscriptions.forEach(element => {
+      element.unsubscribe();
+    });
   }
 
   ngAfterViewInit() {
 
+    if (this.type == 'textbook'){
+      this.textbookDBService.getTextbook().then((pages: any) => {
+        this.pages = pages;
+        let lesson = ChapterListService.getLessonById(Number(this.c_chapter),
+              Number(this.c_unit), Number(this.c_lesson))
+        this.textbookDBService.getTextbookById(lesson.textbook).then((bookPage: any) => {
+          this.loadPage(bookPage, this.currentPage);
+        });
+      });
+    } else {
+      setTimeout(()=>this.initBookPage());
+      //this.pages = pages;
+      //let lesson = ChapterListService.getLessonById(Number(value.chapter), Number(value.unit), Number(value.lesson))
+      //this.loadPage(`${value.chapter}_${value.unit}`, 0);
+      //this.shortnoteDBService.getShortNotes().then((pages: any) => {
+        /* this.shortnoteDBService.getShortNoteById(lesson.shortnote)
+        .then((bookPage: any) => {
+          this.loadPage(bookPage, 0);
+        }); */
+      //});
+    }
   }
 
   ngAfterContentChecked(){
@@ -237,7 +243,10 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
       this.nextPage();
     }
 
-    const url = this.pages.length > 0 ? this.pages[this.currentPage].url : '';
+    let url = this.pages.length > 0 ? this.pages[this.currentPage].url : '';
+    if (this.type !== 'textbook'){
+      url = `shortnotes/${this.c_chapter}_${this.c_unit}.jpg`;
+    }
 
     this.store = this.type + '_' + this.currentPage;
 

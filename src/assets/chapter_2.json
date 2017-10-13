@@ -70,9 +70,9 @@
                             "name": "ජීවීන්ගේ පෝෂණ ක‍්‍රම",
                             "type": "activity",
                             "data": {
-                                "id": "slide_04",
-                                "url": "html5\/slide_04\/slide_04.js",
-                                "call": "slide_04"
+                                "id": "video_comp",
+                                "url": "html5\/video_comp\/video_comp.js",
+                                "call": "video_comp"
                             }
                         },
                         {

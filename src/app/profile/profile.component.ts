@@ -58,9 +58,7 @@ export class ProfileComponent implements OnInit {
     private pageService: PageService
   ) {
     this.chapters = ChapterListService.AllChapters;
-    LogginService.getUser().then((u:User)=>{
-      this.user=u
-    });
+    LogginService.getUser().then((u:User)=> this.user = u);
   }
 
   ngOnInit() {
