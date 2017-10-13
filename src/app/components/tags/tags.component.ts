@@ -38,7 +38,8 @@ export class TagsComponent implements AfterViewInit {
     this.tagsService.remove(tagid,index);
   }
   removetag(k){
-    this.tagsService.removetag(k);
+    this.selecttag=this.alltags[k];
+    this.tagsService.removetag(this.selecttag);
   }
 
   selectTag(index){
