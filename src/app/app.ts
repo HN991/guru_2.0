@@ -113,7 +113,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
   courseChached:boolean = false;
   appDefaultsLoaded:boolean = false;
   appInitializeTest(){
-    if (this.userLoggerd && this.courseChached && this.appDefaultsLoaded){
+    if (this.userLoggerd && this.courseChached){
       this.router.navigate(['home']);
     } else {
       setTimeout(()=>{this.appInitializeTest()}, 100);

@@ -11,7 +11,7 @@ import { TdExpansionPanelComponent } from '@covalent/core';
   styleUrls: ['./sidebar.component.scss']
 })
 export class SidebarComponent implements AfterViewInit {
-  chapters;
+  chapters:Chapter[];
   units;
   @Input() appdata: any = {view: false, settings: {}, user: {name: 'Kasun Jayawardana'}}; ;
   @Output() callBack: EventEmitter<Object> = new EventEmitter();
@@ -57,7 +57,7 @@ export class SidebarComponent implements AfterViewInit {
   }
 
   ngAfterViewInit() {
-    this.chapters = ChapterListService.AllChapters;
+    setTimeout(()=> this.chapters = ChapterListService.AllChapters ); 
   }
 
   unitClick(id: Number){

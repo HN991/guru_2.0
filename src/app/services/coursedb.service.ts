@@ -412,10 +412,6 @@ export class ChapterListService{
             ChapterListService.reBuildKnowladgeMaps();
         });
 
-        LogginService.loginEvent.subscribe((data:any)=>{
-            ChapterListService.reBuildKnowladgeMaps();
-        });
-
         UserdbService.knowladgeEvents.subscribe((data:any)=>{
             ChapterListService.reBuildKnowladgeMaps();
         });
@@ -429,27 +425,31 @@ export class ChapterListService{
                 UserdbService.getChapterKnowladge(chap.id).then((k:number)=>{
                     chap.knowladge = k;
                     chap.knowladgeColor = UserdbService.getKnowladgeColor(k);
-                })
-                ChapterListService._db[chap.id].units.forEach((unit:Unit)=>{
-                    let uid = unit.id;
-                    
-                    // get unit knowladge
-                    UserdbService.getUnitKnowladge(chap.id, uid).then((k:number)=>{
-                        unit.knowladge = k;
-                        unit.knowladgeColor = UserdbService.getKnowladgeColor(k);
-                    });
-
-                    unit.lessons.forEach((les:Lesson)=>{
-                        let lid = les.id;
-                        let key:string = 'lesson_exam_'+chap.id+"_"+uid+"_"+lid;
-                        inst.get(key).then((res:any)=>{
-                            les.marks = Math.ceil(res.marks*100/res.max_mark);
-                            les.knowladge = res.knowladge;
-                            les.knowladgeColor = UserdbService.getKnowladgeColor(res.knowladge);
-                        });
-                    });
-
                 });
+
+                if (ChapterListService._db[chap.id].units != undefined){
+                    console.log(ChapterListService._db);
+                    ChapterListService._db[chap.id].units.forEach((unit:Unit)=>{
+                        let uid = unit.id;
+                        
+                        // get unit knowladge
+                        UserdbService.getUnitKnowladge(chap.id, uid).then((k:number)=>{
+                            unit.knowladge = k;
+                            unit.knowladgeColor = UserdbService.getKnowladgeColor(k);
+                        });
+
+                        unit.lessons.forEach((les:Lesson)=>{
+                            let lid = les.id;
+                            let key:string = 'lesson_exam_'+chap.id+"_"+uid+"_"+lid;
+                            inst.get(key).then((res:any)=>{
+                                les.marks = Math.ceil(res.marks*100/res.max_mark);
+                                les.knowladge = res.knowladge;
+                                les.knowladgeColor = UserdbService.getKnowladgeColor(res.knowladge);
+                            });
+                        });
+
+                    });
+                }
             });
         });
     }

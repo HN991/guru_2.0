@@ -59,9 +59,10 @@ export class AppServerDefaultsService {
           UserdbService.setKnowladgeColors = response.knowladge_colors;
           resolve(this.Settings);
           AppServerDefaultsService.events.emit(true);
-        }).catch(r=>
+        }).catch(r=>{
           reject(false)
-        );
+          AppServerDefaultsService.events.emit(false);
+        });
       }
     });
   }
