@@ -20,7 +20,7 @@ export const routes: Routes = [
   { path: 'shortnote' , loadChildren: './textbook/textbook.module#TextbookModule' },
   { path: 'activities', loadChildren: './lesson/lesson.module#LessonModule' },
   { path: 'quiz'      , loadChildren: './quiz/quiz.module#QuizModule' },
-
+  { path: 'notebook'  , loadChildren: './notebook/notebook/notebook.module#NotebookModule' },
   /*{ path: 'chapter/:id', loadChildren: './homepage/homepage.module#HomepageModule#InfoComponent' },
   { path: 'unit/:chapter/:id', loadChildren: './homepage/homepage.module#HomepageModule' },
   { path: 'lesson/:chapter/:unit/:id', loadChildren: './homepage/homepage.module#HomepageModule' },

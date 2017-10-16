@@ -46,8 +46,8 @@
       </div>
 
       <div flex="20" class="btn-div" style="padding: 35px 10px;">
-        <button class="profile-btn edit-profile">Edit Profile</button>
-        <button class="profile-btn">Change Password</button>
+        <button class="profile-btn edit-profile" tapSound="button">Edit Profile</button>
+        <button class="profile-btn" tapSound="button">Change Password</button>
       </div>
     </div>
   </md-card>
@@ -56,7 +56,7 @@
     <div layout="row" id="profile-bottom">
       <div flex="30" class="my-lesson-menu">
         <p class="menu-topic">My Lessons</p>
-        <md-list>
+        <md-list tapSound="button">
           <span *ngFor="let chapter of chapters">
           <md-list-item *ngIf="chapter" (click)="updateChart(chapter.id)">{{chapter.name}}</md-list-item>
           </span>

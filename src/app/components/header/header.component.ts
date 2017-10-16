@@ -186,6 +186,10 @@ export class HeaderComponent {
     this.router.navigate(['profile']);
   }
 
+  notebook() {
+    this.router.navigate(['notebook']);
+  }
+
   search() {
   }
 

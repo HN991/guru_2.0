@@ -41,7 +41,7 @@ import { DatatestComponent } from './datatest/datatest.component';
 import { TagsComponent } from './components/tags/tags.component';
 import { TagsAddComponent } from './components/tags/service/tags-add-dialog/tags-add/tags-add.component';
 import { TagsService } from "./components/tags/service/tags-add-dialog.service";
-import { NotebookComponent } from './notebook/notebook/notebook.component';
+//import { NotebookComponent } from './notebook/notebook/notebook.component';
 import { DirectivesModule } from './directives/directives.module';
 import { StudenttextbookComponent } from './notebook/studenttextbook/studenttextbook.component';
 import { StudenttextbookDBService }  from './services/studenttextbook.dbservice.service';
@@ -100,8 +100,9 @@ import { OverlayNotpadService } from './services/overlay-notpad.service';
       DatatestComponent,
       TagsComponent,
       TagsAddComponent,
-      NotebookComponent,
-      StudenttextbookComponent
+      //NotebookComponent,
+      StudenttextbookComponent,
+
     ],
     entryComponents: [
       AddDialogComponent,
