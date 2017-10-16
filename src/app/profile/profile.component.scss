@@ -46,6 +46,7 @@
   .badge{
     position: relative;
     display: inline-flex;
+    float: left;
     span{
       padding: 10px;
       height: 45px;
@@ -99,7 +100,7 @@
         background-color: #6739b7;
         color: #ffffff;
       }
-      
+
     }
 
     #report{
