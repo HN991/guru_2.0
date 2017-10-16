@@ -2,19 +2,20 @@
 
   <md-card>
     <div layout="row" id="profile-top">
-      <div flex="40" class="profile-pic">
-        <div layout="row">
-          <div flex="50">
+
+      <div flex="35" class="profile-pic div-border">
+        <div layout="row" style=" margin-top: 25px; display: table;">
+          <div style="    display: table-cell;">
             <img src="assets/propic_tmp.png">
           </div>
-          <div flex="50">
+          <div style="display: table-cell; vertical-align: middle; padding-left: 20px;">
             <p>{{user ? user.fullName : ''}}</p>
             <p>Grade {{user ? user.grade : ''}}</p>
           </div>
         </div>
       </div>
-      <div flex="20">
-        <p>Overall Process</p>
+
+      <div flex="20" class="div-border" style="text-align: center;">
         <span class="overall-progress">
             <md-progress-spinner
             width="150"
@@ -22,17 +23,18 @@
             [strokeWidth]="4"
             [color]="black"
             [mode]="determinate"
-            [value]="100">
+            [value]="100" style="width: auto; margin-top: 25px;">
             </md-progress-spinner>
-            <label>100%</label>
+            <span class="progress-value">100%</span>
         </span>
+        <p style="margin: -15px">Overall Process</p>
       </div>
-      <div flex="40">
-        <p>Badges</p>
+
+      <div flex="40" class="div-border" style="text-align: center;">
         <span class="badge" *ngFor="let chapter of chapters">
           <span *ngIf="chapter">
             <svg class="progressDummy" height="45" width="45">
-              <circle 
+              <circle
                 [attr.cx]="22.5"
                 [attr.cy]="22.5"
                 [attr.r]="22.5"
@@ -42,17 +44,18 @@
           </span>
         </span>
       </div>
-      <div flex="20">
-        <button>Edit Profile</button>
-        <button>Change Password</button>
+
+      <div flex="20" class="btn-div" style="padding: 35px 10px;">
+        <button class="profile-btn edit-profile">Edit Profile</button>
+        <button class="profile-btn">Change Password</button>
       </div>
     </div>
   </md-card>
 
-  <md-card>    
+  <md-card>
     <div layout="row" id="profile-bottom">
-      <div flex="30">
-        <p>My Lessons</p>
+      <div flex="30" class="my-lesson-menu">
+        <p class="menu-topic">My Lessons</p>
         <md-list>
           <span *ngFor="let chapter of chapters">
           <md-list-item *ngIf="chapter" (click)="updateChart(chapter.id)">{{chapter.name}}</md-list-item>
