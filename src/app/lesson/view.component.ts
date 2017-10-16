@@ -264,7 +264,7 @@ export class ViewComponent implements AfterViewInit {
   }
 
   gotoSlide(id){
-    this.router.navigate(['lesson', this.c_chapter,this.c_unit,this.c_lesson,id]);
+    this.router.navigate(['lesson', this.c_chapter,this.c_unit,this.c_lesson,id+1]);
   }
 
   @ViewChild(ContentDirective) ContetnHost: ContentDirective;

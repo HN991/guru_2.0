@@ -1,6 +1,7 @@
 import { Injectable, EventEmitter } from '@angular/core';
 import { environment } from '../../environments/environment';
 //import { PouchDBService } from './pouchdbservice.service';
+import { AlertService } from './alert.service';
 import * as PouchDB from 'pouchdb';
 import { Md5 } from 'ts-md5/dist/md5';
 //PouchDB.plugin(require('pouchdb-authentication'));
@@ -8,6 +9,7 @@ import { Md5 } from 'ts-md5/dist/md5';
 // PouchDB.plugin(require('pouchdb-authentication'));
 declare function require(a);
 PouchDB.plugin(require('pouchdb-authentication'));
+import { Headers, Http } from '@angular/http';
 
 @Injectable()
 export class LogginService {
@@ -19,6 +21,7 @@ export class LogginService {
   private static databaseName = "dbusers";
   private static userData:User;
   private static instance: LogginService;
+  private static db: PouchDB.Database<{}>;
   
   public static redirectAfterLogin:string='home';
   public static loginEvent:EventEmitter<any> = new EventEmitter();
@@ -27,6 +30,7 @@ export class LogginService {
     /* super();
     this.databaseName = LogginService.databaseName;
     this.init(); */
+    LogginService.db = new PouchDB(LogginService.serverURL + "dbusers", {skip_setup: true});
   }
 
   public static getInstance(){
@@ -38,10 +42,42 @@ export class LogginService {
     return LogginService._isLogged;
   }
 
+  public static testConnection(http:Http){
+    let progress = AlertService.showProgress();
+    //let dbname = new PouchDB(this.serverURL + "dbusers", {skip_setup: true});
+    return new Promise<any>((resolve, reject) => {
+      //dbname.allDocs({include_docs: true})
+      http.get(this.serverURL).toPromise()
+      .catch(err=>{
+        progress.close();
+        if (err.status == 0 || err.status == 404)
+          AlertService.info("No network", "Cannot connect to internet. Do you want to loggin as guest user?")
+          .then(r=>{
+            if (r == "ok"){
+              LogginService._isLogged = true;
+              LogginService.userData = new User();
+              LogginService.userData.userName = "guest";
+              LogginService.userData.fullName = "Guest User";
+              LogginService.userData.email = "guest@smartbook.lk";
+              LogginService.userData.school = "Smart book";
+              LogginService.userData.birthday = "2017-10-02";
+              LogginService.userData.grade = "11";
+            }
+            resolve(r);
+          });
+        else resolve(true);
+      }).then(ret=>{
+        progress.close();
+        resolve(true);
+      })
+    });
+  }
+
   public static login(credentials){
+    let progress = AlertService.showProgress();
     let dbname = new PouchDB(this.serverURL + "dbusers", {skip_setup: true});
     return new Promise<any>((resolve, reject) => {
-        dbname.get(credentials[0]).then((udata:any)=>{
+      dbname.get(credentials[0]).then((udata:any)=>{
         if(Md5.hashStr(credentials[0] === udata._id && credentials[1]) === udata.password){
           console.log("Correct");
           LogginService._isLogged = true;
@@ -53,18 +89,22 @@ export class LogginService {
           this.userData.school = udata.school;
           this.userData.birthday = udata.birthday;
           this.userData.grade = udata.grade;
+          progress.close();
           resolve(true);
         }
         else{
           console.log("Incorrect");
           LogginService._isLogged = false;
           LogginService.loginEvent.emit(false);
+          progress.close();
           resolve(false);
         }
         console.log("User data : " + udata.password);
-      }).catch(function (err) {
-          console.log(err);
-          resolve(false);
+      })
+      .catch(function (err) {
+        console.log(err);
+        progress.close();
+        resolve(false);
       });
     });
   }
@@ -73,7 +113,6 @@ export class LogginService {
     console.log("Your name is: " + regData[0]);
     let dbname = new PouchDB(this.serverURL + this.databaseName, {skip_setup: true});
     console.log("New server is : " + this.serverURL + this.databaseName);
-    // dbname.signup();
     return new Promise<any>((resolve, reject) => {
         this.validateUsername(regData[0]).then(data=>{
         if(data){

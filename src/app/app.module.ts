@@ -12,10 +12,10 @@ import 'hammerjs';
 import { CovalentLayoutModule, CovalentExpansionPanelModule } from '@covalent/core';
 import { CovalentHighlightModule } from '@covalent/highlight';
 
-//Components
+// Components
 import { HeaderComponent } from './components/header/header.component';
 
-//service
+// service
 import { Script } from './services/script.service';
 import { PageService } from './services/page.service';
 import { UserdbService } from './services/userdb.service';
@@ -30,6 +30,7 @@ import { SharedservicesModule } from './services/sharedservices.module';
 import { ChaptersDBService, UnitsDBService, LessonsDBService,
          TextbookDBService, ShortnoteDBService, ChapterListService } from './services/coursedb.service';
 import { AppDefaultsService } from './services/app-defaults.service';
+import { AlertService, AlertDialogComponent, AlertProgressComponent } from './services/alert.service';
 
 import { RouterModule } from '@angular/router';
 import { routes } from './app.routes';
@@ -40,14 +41,11 @@ import { AddDialogComponent } from './components/bookmarks/service/add-dialog/ad
 import { DatatestComponent } from './datatest/datatest.component';
 import { TagsComponent } from './components/tags/tags.component';
 import { TagsAddComponent } from './components/tags/service/tags-add-dialog/tags-add/tags-add.component';
-import { TagsService } from "./components/tags/service/tags-add-dialog.service";
-//import { NotebookComponent } from './notebook/notebook/notebook.component';
+import { TagsService } from './components/tags/service/tags-add-dialog.service';
 import { DirectivesModule } from './directives/directives.module';
 import { StudenttextbookComponent } from './notebook/studenttextbook/studenttextbook.component';
-import { StudenttextbookDBService }  from './services/studenttextbook.dbservice.service';
+import { StudenttextbookDBService } from './services/studenttextbook.dbservice.service';
 import { PouchDBService } from './services/pouchdbservice.service';
-
-
 
 import { OverlayNotpadService } from './services/overlay-notpad.service';
 
@@ -89,7 +87,8 @@ import { OverlayNotpadService } from './services/overlay-notpad.service';
       AppDefaultsService,
       StudenttextbookDBService,
       OverlayNotpadService,
-      PouchDBService
+      PouchDBService,
+      AlertService
     ],
     declarations: [
       AppComponent,
@@ -100,14 +99,16 @@ import { OverlayNotpadService } from './services/overlay-notpad.service';
       DatatestComponent,
       TagsComponent,
       TagsAddComponent,
-      //NotebookComponent,
       StudenttextbookComponent,
-
+      AlertDialogComponent,
+      AlertProgressComponent
     ],
     entryComponents: [
       AddDialogComponent,
       TagsAddComponent,
-      StudenttextbookComponent
+      StudenttextbookComponent,
+      AlertDialogComponent,
+      AlertProgressComponent
     ],
     bootstrap: [
       AppComponent,
