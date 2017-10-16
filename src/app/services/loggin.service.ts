@@ -11,6 +11,13 @@ declare function require(a);
 PouchDB.plugin(require('pouchdb-authentication'));
 import { Headers, Http } from '@angular/http';
 
+import 'rxjs/Rx';
+import 'rxjs/add/operator/map';
+import 'rxjs/add/operator/timeout';
+import 'rxjs/operator/delay';
+import 'rxjs/operator/mergeMap';
+import 'rxjs/operator/switchMap';
+
 @Injectable()
 export class LogginService {
   
@@ -44,32 +51,35 @@ export class LogginService {
 
   public static testConnection(http:Http){
     let progress = AlertService.showProgress();
-    //let dbname = new PouchDB(this.serverURL + "dbusers", {skip_setup: true});
     return new Promise<any>((resolve, reject) => {
-      //dbname.allDocs({include_docs: true})
-      http.get(this.serverURL).toPromise()
-      .catch(err=>{
-        progress.close();
-        if (err.status == 0 || err.status == 404)
-          AlertService.info("No network", "Cannot connect to internet. Do you want to loggin as guest user?")
-          .then(r=>{
-            if (r == "ok"){
-              LogginService._isLogged = true;
-              LogginService.userData = new User();
-              LogginService.userData.userName = "guest";
-              LogginService.userData.fullName = "Guest User";
-              LogginService.userData.email = "guest@smartbook.lk";
-              LogginService.userData.school = "Smart book";
-              LogginService.userData.birthday = "2017-10-02";
-              LogginService.userData.grade = "11";
-            }
-            resolve(r);
-          });
-        else resolve(true);
-      }).then(ret=>{
-        progress.close();
-        resolve(true);
-      })
+      http.get(this.serverURL)
+      .timeout(3000)
+      .map(res => res.json())
+      .subscribe(
+        data => {
+          progress.close();
+          resolve(true);
+        },
+        error =>{
+          console.debug('ERROR', error);
+          progress.close();
+            AlertService.info("No network", "Cannot connect to internet. Do you want to loggin as guest user?")
+            .then(r=>{
+              if (r == "ok"){
+                LogginService._isLogged = true;
+                LogginService.userData = new User();
+                LogginService.userData.userName = "guest";
+                LogginService.userData.fullName = "Guest User";
+                LogginService.userData.email = "guest@smartbook.lk";
+                LogginService.userData.school = "Smart book";
+                LogginService.userData.birthday = "2017-10-02";
+                LogginService.userData.grade = "11";
+              }
+              resolve(r);
+            });
+          },
+        () => console.log('END')
+      );
     });
   }
 
