@@ -35,8 +35,8 @@ getdataTextbook:any={
 "units":"",
 "lesson":"",
 "data":""};
-
-
+parentElementHeight=0;
+parentElementWidth=0;
   constructor(public dialogRef: MdDialogRef<StudenttextbookComponent>
   ,public http: Http,private studenttextbookDBService: StudenttextbookDBService, ) { }
   editor;
@@ -47,6 +47,9 @@ getdataTextbook:any={
     console.log ("lesson : "+this.lesson);
     let id:string =this.chapter+"_"+this.units+"_"+this.lesson;
     console.log(id);
+    const bg: HTMLDivElement = <HTMLDivElement>document.getElementById('view');
+    this.parentElementHeight = bg.clientHeight;
+    this.parentElementWidth = bg.clientWidth;
     this.studenttextbookDBService.get(id).then(data=>{
       if(data){
         console.log(data);
@@ -75,6 +78,8 @@ private addeditor(){
     tinymce.init({
       selector: '#my-notetextbox',
       skin_url: '/assets/skins/lightgray',
+      width:'95vw',
+      height:(this.parentElementHeight-174),
       setup: editor => {
         this.editor = editor;
         editor.on('keyup', () => {
