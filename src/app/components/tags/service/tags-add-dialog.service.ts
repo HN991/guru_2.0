@@ -90,27 +90,25 @@ public getTag(index){
       return;
     }
     const dialogRef = this.dialog.open(TagsAddComponent);
-    dialogRef.componentInstance.defaultValue = this.tmpName;
-    let ds = dialogRef.afterClosed().subscribe(val => {
-      console.log(val);
-      console.log(this.tmpData);
-      if (val) {
-          this.getTag(val.value).then((result:any) =>{
-              if(result._id==val.value){
-                TagsService.tags.push(new Tags(this.tmpName, this.tmpData));
-                this.userDB.put(result._id, {type:"tags",color :val.color,link: TagsService.tags});
-                this.ADDTAGS.emit("addtag");
-            }else{
-                TagsService.tags.push(new Tags(this.tmpName, this.tmpData));
-                this.userDB.put(val.value, {type:"tags",color :val.color,link: TagsService.tags});
-                this.ADDTAGS.emit("addtag");
-              }
-          })
-          
-       // TagsService.tags.push(new Tags(this.tmpName, this.tmpData));
-        //this.userDB.put(val, {link: TagsService.tags});
-      }
-      ds.unsubscribe();
+    TagsService.getAllTags().then((val:any)=>{
+      dialogRef.componentInstance.defaultValue = this.tmpName;
+      dialogRef.componentInstance.tags = val;
+      let ds = dialogRef.afterClosed().subscribe(val => {
+        if (val) {
+            this.getTag(val.value).then((result:any) =>{
+                if(result._id==val.value){
+                  TagsService.tags.push(new Tags(this.tmpName, this.tmpData));
+                  this.userDB.put(result._id, {type:"tags",color :val.color,link: TagsService.tags});
+                  this.ADDTAGS.emit("addtag");
+              }else{
+                  TagsService.tags.push(new Tags(this.tmpName, this.tmpData));
+                  this.userDB.put(val.value, {type:"tags",color :val.color,link: TagsService.tags});
+                  this.ADDTAGS.emit("addtag");
+                }
+            })
+        }
+        ds.unsubscribe();
+      });
     });
   }
 

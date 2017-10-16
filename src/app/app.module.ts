@@ -30,6 +30,7 @@ import { SharedservicesModule } from './services/sharedservices.module';
 import { ChaptersDBService, UnitsDBService, LessonsDBService,
          TextbookDBService, ShortnoteDBService, ChapterListService } from './services/coursedb.service';
 import { AppDefaultsService } from './services/app-defaults.service';
+import { AlertService, AlertDialogComponent, AlertProgressComponent } from './services/alert.service';
 
 import { RouterModule } from '@angular/router';
 import { routes } from './app.routes';
@@ -46,8 +47,6 @@ import { DirectivesModule } from './directives/directives.module';
 import { StudenttextbookComponent } from './notebook/studenttextbook/studenttextbook.component';
 import { StudenttextbookDBService }  from './services/studenttextbook.dbservice.service';
 import { PouchDBService } from './services/pouchdbservice.service';
-
-
 
 import { OverlayNotpadService } from './services/overlay-notpad.service';
 
@@ -89,7 +88,8 @@ import { OverlayNotpadService } from './services/overlay-notpad.service';
       AppDefaultsService,
       StudenttextbookDBService,
       OverlayNotpadService,
-      PouchDBService
+      PouchDBService,
+      AlertService
     ],
     declarations: [
       AppComponent,
@@ -101,12 +101,16 @@ import { OverlayNotpadService } from './services/overlay-notpad.service';
       TagsComponent,
       TagsAddComponent,
       NotebookComponent,
-      StudenttextbookComponent
+      StudenttextbookComponent,
+      AlertDialogComponent,
+      AlertProgressComponent
     ],
     entryComponents: [
       AddDialogComponent,
       TagsAddComponent,
-      StudenttextbookComponent
+      StudenttextbookComponent,
+      AlertDialogComponent,
+      AlertProgressComponent
     ],
     bootstrap: [
       AppComponent,

@@ -1,6 +1,6 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import {MdDialog, MdDialogRef, MdInputModule, MdSelect} from '@angular/material';
-import {TagsService} from "../../tags-add-dialog.service";
+//import {TagsService} from "../../tags-add-dialog.service";
 import { UserdbService }                  from '../../../../../services/userdb.service';
 
 @Component({
@@ -10,7 +10,7 @@ import { UserdbService }                  from '../../../../../services/userdb.s
 })
 export class TagsAddComponent implements OnInit {
   private userDB: UserdbService;
-  private tagsService: TagsService;
+  //private tagsService: TagsService;
   public defaultValue = '';
   color='#FE0405';
   tags;
@@ -29,9 +29,9 @@ colorindex:number;
   constructor(public dialogRef: MdDialogRef<TagsAddComponent>) { }
 
   ngOnInit() {
-    TagsService.getAllTags().then((val:any)=>{
+    /* TagsService.getAllTags().then((val:any)=>{
      this.tags=val;
-  });
+  }); */
    
   }
 

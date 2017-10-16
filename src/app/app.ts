@@ -19,6 +19,7 @@ import { SidebarComponent } from './components/sidebar/sidebar.component';
 
 import { PageService } from './services/page.service';
 import { SoundService } from './services/sound.service';
+import { AlertService } from './services/alert.service';
 
 import { LogginService } from './services/loggin.service';
 import { AppDefaultsService, AppServerDefaultsService } from './services/app-defaults.service';
@@ -69,7 +70,8 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     private router: Router,
     private pageService: PageService,
     private chapterListService: ChapterListService,
-    private soundService: SoundService
+    private soundService: SoundService,
+    private alertService: AlertService,
     ){
 
       document.addEventListener('DOMContentLoaded', () => {
@@ -99,10 +101,16 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
         this.appDefaultsLoaded = val;
       });
 
-      LogginService.login(false);
       LogginService.loginEvent.subscribe(val =>{
         this.userLoggerd = val;
       });
+
+      // Try guest login
+      LogginService.testConnection(this.http).then(r=>{
+        if (r == "ok"){
+          this.router.navigate(['home']);
+        }
+      })
 
       ChapterListService.events.subscribe(val =>{
         this.courseChached = val;

@@ -42,7 +42,9 @@ export class AppServerDefaultsService {
   }
 
   public static init(){
-    AppServerDefaultsService.getSettings();    
+    AppServerDefaultsService.getSettings().then(r=>{
+      console.log(r);
+    });
   }
 
   public static getSettings(){
