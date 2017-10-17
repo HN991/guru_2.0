@@ -127,7 +127,7 @@ export class LogginService {
     return new Promise<any>((resolve, reject) => {
         this.validateUsername(regData[0]).then(data=>{
         if(data){
-          dbname.put({
+          let newuser = {
             _id: regData[0],
             fname: regData[1],
             email: regData[2],
@@ -135,17 +135,25 @@ export class LogginService {
             birthday: regData[4],
             grade: regData[5],
             password: Md5.hashStr(regData[6]),
-          }).then(function (response) {
+          }
+          dbname.put(newuser).then(function (response) {
             // handle response
             console.log("Succesfully created user");
+            AlertService.info("Success", "You have registered successfully. Please use your credentials to login to the system.");
+            
+            // If guest user data is there, pushing those in to new user db
+            LogginService.pushGuestToNewUser(newuser._id);
+
             resolve(true);
-          }).catch(function (err) {
+          }).catch(err => {
             console.log(err);
+            AlertService.info("Unknown error", err);
             resolve(false);
           });
         }
         else{
-          console.log("User already there");
+          console.log("User already exist");
+          AlertService.alert("User already exist", "Please use another username.");
           resolve(false);
         }
       })
@@ -182,6 +190,20 @@ export class LogginService {
       } else 
         resolve(this.userData);
     });
+  }
+
+  private static pushGuestToNewUser(username){
+    let guestdb = new PouchDB("user_guest", {skip_setup: true});
+    let newUserdb = new PouchDB(this.serverURL + "user_"+username);
+    guestdb.allDocs({include_docs: true})
+    .then( ret => {
+      newUserdb.put(ret.rows).then( r=>{
+        guestdb.close();
+        guestdb.destroy();
+        newUserdb.close();
+      })
+    })
+    .catch(error => console.log(error) )
   }
 
 }

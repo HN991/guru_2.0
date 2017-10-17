@@ -12,11 +12,20 @@ export class AlertService {
     return this.popup(title, message, "info");
   }
 
-  private static popup(title:string, message:string, type:string = "info"){
+  static error(title:string, message:string){
+    return this.popup(title, message, "error");
+  }
+
+  static alert(title:string, message:string){
+    return this.popup(title, message, "warning");
+  }
+
+  private static popup(title:string, message:string, icon:string = "info"){
     return new Promise((resolve, reject) => {
       const dialogRef = this.dialog.open(AlertDialogComponent);
       dialogRef.componentInstance.title = title;
       dialogRef.componentInstance.message = message;
+      dialogRef.componentInstance.icon = icon;
       let ds = dialogRef.afterClosed().subscribe(val => {
         resolve (val);
         ds.unsubscribe();
@@ -51,6 +60,7 @@ export class AlertService {
 export class AlertDialogComponent implements OnInit {
   public title = '';
   public message = '';
+  public icon = '';
 
   constructor(public dialogRef: MdDialogRef<AlertDialogComponent>) { }
 

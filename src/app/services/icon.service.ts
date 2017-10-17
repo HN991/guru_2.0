@@ -13,6 +13,10 @@ export class IconService {
     this.iconRegistry.addSvgIcon('uniticon', this.sanitizer.bypassSecurityTrustResourceUrl('assets/icons/' + icon));
   }
 
+  buildChapterIcon(name, icon){
+    this.iconRegistry.addSvgIcon(name, this.sanitizer.bypassSecurityTrustResourceUrl('assets/icons/' + icon));
+  }
+
   addSvgIcon(name: string, icon_path: string){
     this.iconRegistry.addSvgIcon(name, this.sanitizer.bypassSecurityTrustResourceUrl(icon_path));
   }

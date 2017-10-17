@@ -1,6 +1,6 @@
 import { Component, AfterViewInit, Output, EventEmitter } from '@angular/core';
 import { BookmarkService } from './service/bookmark.service';
-import { Router, ActivatedRoute, Params } from '@angular/router';
+import { Router, ActivatedRoute, Params, NavigationExtras } from '@angular/router';
 
 @Component({
   selector: 'app-bookmarks',
@@ -28,7 +28,7 @@ export class BookmarksComponent implements AfterViewInit {
       console.log(result);
       this.callBack.emit('hide_bookmarks');
       if (result.data.type == 'lesson'){
-        this.router.navigate([`${result.data.url}/${result.data.slide}`]);
+        this.router.navigate([`${result.data.url}/${result.data.slide}/`+Date.now()]);
       }
     });
   }

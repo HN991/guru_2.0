@@ -88,7 +88,7 @@ export class ViewComponent implements AfterViewInit {
           }
           const pageData = this.pageService.getCurrentPageData();
           const value = {chapter: pageData[1], unit: pageData[2], lesson: pageData[3], page: null};
-          if (pageData[4] != undefined) value.page = pageData[4];
+          if (pageData[4] != undefined && Number(pageData[4]) < 1000) value.page = Number(pageData[4]) -1;
         })
       );
 
@@ -103,10 +103,9 @@ export class ViewComponent implements AfterViewInit {
         this.c_unit = Number(value.unit);
         this.c_lesson = Number(value.id);
         this.lesson = ChapterListService.getLessonById(value.chapter,value.unit,value.id);
-        if (value.slide) this.currentSlide = Number(value.slide);
+        if (value.slide !== undefined && Number(value.slide) < 1000) this.currentSlide = Number(value.slide)-1;
         this.startSlides();
     }));
-  
   }
 
   ngOnChanges() {
@@ -115,7 +114,7 @@ export class ViewComponent implements AfterViewInit {
   fsToggle = -1;
   ngAfterViewInit() {
     //this.adaptiveService.test();
-  //  this.fsToggle = setTimeout(()=>this.toggleFullscreen(), 3000);
+    //  this.fsToggle = setTimeout(()=>this.toggleFullscreen(), 3000);
   }
 
   ngOnDestroy(){
@@ -144,7 +143,7 @@ export class ViewComponent implements AfterViewInit {
   }
 
   startSlides(){
-    if (this.currentSlide <= 0 || this.currentSlide >= this.lesson.content.length) return;
+    if (this.currentSlide < 0 || this.currentSlide >= this.lesson.content.length) return;
     if (this.currentSlide > 0) this.canGoPrevious = true;
     if (this.currentSlide < this.lesson.content.length) this.canGoNext = true;
 
@@ -159,12 +158,12 @@ export class ViewComponent implements AfterViewInit {
     this.bookmarkService.setData({
       type: 'lesson',
       url: `lesson/${this.tmpUrl}`,
-      slide: this.currentSlide
+      slide: this.currentSlide+1
     }, slide.name);
 
     this.tagsService.setData({
       type: 'lesson',
-      url: `lesson/${this.tmpUrl}${this.currentSlide}`,
+      url: `lesson/${this.tmpUrl}${this.currentSlide+1}`,
     }, slide.name);
 
     this.canGoNext = this.currentSlide < this.lesson.content.length - 1;
@@ -264,7 +263,12 @@ export class ViewComponent implements AfterViewInit {
   }
 
   gotoSlide(id){
-    this.router.navigate(['lesson', this.c_chapter,this.c_unit,this.c_lesson,id+1]);
+    //this.router.navigate(['lesson', this.c_chapter,this.c_unit,this.c_lesson,id+1]);
+    if (id < 0 || id > this.lesson.content.length) return;
+    if (this.currentSlide > 0) this.canGoPrevious = true;
+    if (this.currentSlide < this.lesson.content.length) this.canGoNext = true;
+    this.currentSlide = id;
+    this.startSlides();
   }
 
   @ViewChild(ContentDirective) ContetnHost: ContentDirective;

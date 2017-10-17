@@ -103,7 +103,7 @@ export class EndComponent implements OnInit {
         break;
     }
     if (this.isDialog) {
-      this.router.navigate([link]);
+      this.router.navigate([link+"/"+Date.now()]);
       return;
     }
     return link;
