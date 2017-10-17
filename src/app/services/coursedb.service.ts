@@ -445,7 +445,7 @@ export class ChapterListService{
                                 les.knowladge = res.knowladge;
                                 les.knowladgeColor = UserdbService.getKnowladgeColor(res.knowladge);
                             }).catch(err=>{
-                            console.log(`No data found for ${key}`);
+                                console.log(`No data found for ${key}`);
                             });
                         });
 
