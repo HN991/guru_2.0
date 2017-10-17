@@ -6,7 +6,6 @@ import { MaterialModule } from '@angular/material';
 import { ChartsModule } from 'ng2-charts/ng2-charts';
 import { DirectivesModule } from '../directives/directives.module';
 
-
 @NgModule({
   imports: [
     CommonModule,

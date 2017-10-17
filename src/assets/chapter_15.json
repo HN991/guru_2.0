@@ -1,374 +1,1962 @@
 {
-    "_id": "chapter_15",
-    "units": [
-        {
-            "id": 1,
-            "name": "ජෛවගෝලය - හැඳින්වීම ",
-            "color": "#ff0000",
-            "lessons": [
-                {
-                    "id": 1,
-                    "color": "#62ff00",
-                    "name": "ජෛවගෝලය - හැඳින්වීමම",
-                    "exam": [],
-                    "shortnote": 1,
-                    "textbook": 5,
-                    "activity": [],
-                    "content": [
-                        {
-                            "id": "1",
-                            "name": "ජෛවගෝලය - හැඳින්වීම",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "videos/slide_01.mp4",
-                                        "type": "video/mp4"
-                                    }
-                                ]
-                            }
-                        },
-                        {
-                            "id": "2",
-                            "name": "ජෛවගෝලය - හැඳින්වීම",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "videos/slide_02.mp4",
-                                        "type": "video/mp4"
-                                    }
-                                ]
-                            }
-                        },
-                        {
-                            "id": "3",
-                            "name": "ජෛවගෝලය - හැඳින්වීම",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "videos/slide_03.mp4",
-                                        "type": "video/mp4"
-                                    }
-                                ]
-                            }
-                        },
-                        {
-                            "id": "4",
-                            "name": "ජෛවගෝලය - හැඳින්වීම",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "videos/slide_04.mp4",
-                                        "type": "video/mp4"
-                                    }
-                                ]
-                            }
-                        }
-                    ]
-                },
-                {
-                    "id": 2,
-                    "color": "#62ff00",
-                    "name": "පාරිසරික සමතුලිතතාව",
-                    "exam": [],
-                    "shortnote": 1,
-                    "textbook": 5,
-                    "activity": [],
-                    "content": [
-                        {
-                            "id": "1",
-                            "name": "පාරිසරික සමතුලිතතාව",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "videos/slide_05.mp4",
-                                        "type": "video/mp4"
-                                    }
-                                ]
-                            }
-                        },
-                        {
-                            "id": "2",
-                            "name": "පාරිසරික සමතුලිතතාව",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "videos/slide_06.mp4",
-                                        "type": "video/mp4"
-                                    }
-                                ]
-                            }
-                        }
-                    ]
-                },
-                {
-                    "id": 3,
-                    "color": "#62ff00",
-                    "name": "ජෛවගෝලයේ සංවිධාන මට්ටම් ",
-                    "exam": [],
-                    "shortnote": 1,
-                    "textbook": 5,
-                    "activity": [],
-                    "content": [
-                        {
-                            "id": "1",
-                            "name": "ජෛවගෝලයේ සංවිධාන මට්ටම්  ",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "videos/slide_07.mp4",
-                                        "type": "video/mp4"
-                                    }
-                                ]
-                            }
-                        },
-                        {
-                            "id": "2",
-                            "name": "ජෛවගෝලයේ සංවිධාන මට්ටම්  ",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "videos/slide_08.mp4",
-                                        "type": "video/mp4"
-                                    }
-                                ]
-                            }
-                        },
-                        {
-                            "id": "3",
-                            "name": "ජෛවගෝලයේ සංවිධාන මට්ටම්  ",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "videos/slide_09.mp4",
-                                        "type": "video/mp4"
-                                    }
-                                ]
-                            }
-                        },
-                        {
-                            "id": "4",
-                            "name": "ජෛවගෝලයේ සංවිධාන මට්ටම්  ",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "videos/slide_10.mp4",
-                                        "type": "video/mp4"
-                                    }
-                                ]
-                            }
-                        },
-                        {
-                            "id": "5",
-                            "name": "ජෛවගෝලයේ සංවිධාන මට්ටම්  ",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "videos/slide_11.mp4",
-                                        "type": "video/mp4"
-                                    }
-                                ]
-                            }
-                        },
-                        {
-                            "id": "6",
-                            "name": "ජෛවගෝලයේ සංවිධාන මට්ටම්  ",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "videos/slide_12.mp4",
-                                        "type": "video/mp4"
-                                    }
-                                ]
-                            }
-                        },
-                        {
-                            "id": "7",
-                            "name": "ජෛවගෝලයේ සංවිධාන මට්ටම්  ",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "videos/slide_13.mp4",
-                                        "type": "video/mp4"
-                                    }
-                                ]
-                            }
-                        }
-                    ]
-                },
-                {
-                    "id": 4,
-                    "color": "#62ff00",
-                    "name": "ගහනයක  වර්ධනය ",
-                    "exam": [],
-                    "shortnote": 1,
-                    "textbook": 5,
-                    "activity": [],
-                    "content": [
-                        {
-                            "id": "1",
-                            "name": "ගෘහ විද්‍යුත් පරිපථයක උපාංග  ",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "videos/slide_14.mp4",
-                                        "type": "video/mp4"
-                                    }
-                                ]
-                            }
-                        },
-                        {
-                            "id": "2",
-                            "name": "ගහනයක  වර්ධනය ",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "videos/slide_15.mp4",
-                                        "type": "video/mp4"
-                                    }
-                                ]
-                            }
-                        },
-                        {
-                            "id": "3",
-                            "name": "ගහනයක  වර්ධනය  ",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "videos/slide_16.mp4",
-                                        "type": "video/mp4"
-                                    }
-                                ]
-                            }
-                        }
-                    ]
-                },
-                {
-                    "id": 5,
-                    "color": "#62ff00",
-                    "name": "ගහණයක වර්ධන වක‍්‍ර  ",
-                    "exam": [],
-                    "shortnote": 1,
-                    "textbook": 5,
-                    "activity": [],
-                    "content": [
-                        {
-                            "id": "1",
-                            "name": "ගහණයක වර්ධන වක‍්‍ර ",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "videos/slide_17.mp4",
-                                        "type": "video/mp4"
-                                    }
-                                ]
-                            }
-                        },
-                        {
-                            "id": "2",
-                            "name": "ගහණයක වර්ධන වක‍්‍ර ",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "videos/slide_18.mp4",
-                                        "type": "video/mp4"
-                                    }
-                                ]
-                            }
-                        },
-                        {
-                            "id": "3",
-                            "name": "ගහණයක වර්ධන වක‍්‍ර ",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "videos/slide_19.mp4",
-                                        "type": "video/mp4"
-                                    }
-                                ]
-                            }
-                        },
-                        {
-                            "id": "4",
-                            "name": "මානව ගහන වර්ධන වක‍්‍රය ",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "videos/slide_20.mp4",
-                                        "type": "video/mp4"
-                                    }
-                                ]
-                            }
-                        },
-                        {
-                            "id": 6,
-                            "color": "#62ff00",
-                            "name": "ගෘහ විද්‍යුත් පරිපථ සම්බන්ධය ",
-                            "exam": [],
-                            "shortnote": 1,
-                            "textbook": 5,
-                            "activity": [],
-                            "content": [
-                                {
-                                    "id": "1",
-                                    "name": "සාරාංශය",
-                                    "type": "video",
-                                    "data": {
-                                        "url": [
-                                            {
-                                                "src": "videos/slide_21.mp4",
-                                                "type": "video/mp4"
-                                            }
-                                        ]
-                                    }
-                                },
-                                {
-                                    "id": "2",
-                                    "name": "අභ්‍යාසය 1",
-                                    "type": "activity",
-                                    "data": {
-                                        "id": "slide_22",
-                                        "url": "html5/slide_22/slide_22.js",
-                                        "call": "slide_22"
-                                    }
-                                },
-                                {
-                                    "id": "3",
-                                    "name": "සාරාංශය",
-                                    "type": "video",
-                                    "data": {
-                                        "url": [
-                                            {
-                                                "src": "videos/slide_23.mp4",
-                                                "type": "video/mp4"
-                                            }
-                                        ]
-                                    }
-                                }
-                            ]
-                        }
-                    ]
-                }
-            ]
-        }
-    ]
+	"_id": "chapter_15",
+	"units": [
+		{
+			"id": 1,
+			"name": "ජෛවගෝලයේ පවතින සංවිධාන මට්ටම් හා අන්තර් ක‍්‍රියා",
+			"color": "#ff0000",
+			"lessons": [
+				{
+					"id": 1,
+					"color": "#62ff00",
+					"name": "හැඳින්වීම",
+					"exam": [],
+					"shortnote": 1,
+					"textbook": 5,
+					"activity": [],
+					"content": [
+						{
+							"id": "1",
+							"name": "",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_01.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "2",
+							"name": "ජෛවගෝලය - හැඳින්වීම",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_02.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "3",
+							"name": "ජෛවගෝලය - හැඳින්වීම",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_03.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "4",
+							"name": "ජෛවගෝලය - හැඳින්වීම",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_04.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						}
+					]
+				},
+				{
+					"id": 2,
+					"color": "#62ff00",
+					"name": "පාරිසරික සමතුලිතතාව",
+					"exam": [],
+					"shortnote": 1,
+					"textbook": 5,
+					"activity": [],
+					"content": [
+						{
+							"id": "1",
+							"name": "පාරිසරික සමතුලිතතාව",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_05.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "2",
+							"name": "පාරිසරික සමතුලිතතාව",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_06.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						}
+					]
+				},
+				{
+					"id": 3,
+					"color": "#62ff00",
+					"name": "ජෛවගෝලයේ සංවිධාන මට්ටම් ",
+					"exam": [],
+					"shortnote": 1,
+					"textbook": 5,
+					"activity": [],
+					"content": [
+						{
+							"id": "1",
+							"name": "ජෛවගෝලයේ සංවිධාන මට්ටම්  ",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_07.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "2",
+							"name": "ජෛවගෝලයේ සංවිධාන මට්ටම්  ",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_08.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "3",
+							"name": "ජෛවගෝලයේ සංවිධාන මට්ටම්  ",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_09.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "4",
+							"name": "ජෛවගෝලයේ සංවිධාන මට්ටම්  ",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_10.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "5",
+							"name": "ජෛවගෝලයේ සංවිධාන මට්ටම්  ",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_11.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "6",
+							"name": "ජෛවගෝලයේ සංවිධාන මට්ටම්  ",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_12.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "7",
+							"name": "ජෛවගෝලයේ සංවිධාන මට්ටම්",
+							"type": "activity",
+							"data": {
+								"id": "slide_13",
+								"url": "html5/slide_13/slide_13.js",
+								"call": "slide_13"
+							}
+						}
+					]
+				},
+				{
+					"id": 4,
+					"color": "#62ff00",
+					"name": "ගහනයක  වර්ධනය ",
+					"exam": [],
+					"shortnote": 1,
+					"textbook": 5,
+					"activity": [],
+					"content": [
+						{
+							"id": "1",
+							"name": "ගහනයක  වර්ධනය",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_14.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "2",
+							"name": "ගහනයක  වර්ධනය",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_15.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "3",
+							"name": "ගහනයක  වර්ධනය ",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_16.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						}
+					]
+				},
+				{
+					"id": 5,
+					"color": "#62ff00",
+					"name": "ගහණයක වර්ධන වක‍්‍ර  ",
+					"exam": [],
+					"shortnote": 1,
+					"textbook": 5,
+					"activity": [],
+					"content": [
+						{
+							"id": "1",
+							"name": "ගහණයක වර්ධන වක‍්‍ර ",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_17.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "2",
+							"name": "ගහණයක වර්ධන වක‍්‍ර ",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_18.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "3",
+							"name": "ගහණයක වර්ධන වක‍්‍ර ",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_19.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "4",
+							"name": "මානව ගහන වර්ධන වක‍්‍රය ",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_20.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "5",
+							"name": "ජෛවගෝලය  -සාරාංශය",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_21.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "6",
+							"name": "ක‍්‍රියාකාරකම",
+							"type": "interactive",
+							"data": {
+								"type": "mcq",
+								"count": 5
+							}
+						},
+						{
+							"id": "7",
+							"name": "ජෛවගෝලය  -සාරාංශය",
+							"type": "interactive",
+							"data": {
+								"type": "dnd",
+								"count": 5
+							}
+						}
+					]
+				},
+				{
+					"id": 6,
+					"color": "#ff0000",
+					"name": "ක්‍රියාකාරකම",
+					"exam": [],
+					"shortnote": 7,
+					"textbook": 5,
+					"activity": [],
+					"content": [
+						{
+							"id": "1",
+							"name": "ක්‍රියාකාරකම",
+							"type": "interactive",
+							"data": {
+								"type": "mcq",
+								"count": 5
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": 2,
+			"name": "පරිසර පද්ධතිවල සමතුලිතතාව පවත්වා ගැනීමට දායකවන යාන්ත්‍රණ",
+			"color": "#ff0000",
+			"lessons": [
+				{
+					"id": 1,
+					"color": "#62ff00",
+					"name": "හැඳින්වීම",
+					"exam": [],
+					"shortnote": 1,
+					"textbook": 5,
+					"activity": [],
+					"content": [
+						{
+							"id": "1",
+							"name": " ",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_01.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "2",
+							"name": "පරිසර පද්ධතිවල සමතුලිතතාව පවත්වා ගැනීමට දායකවන යන්ත‍්‍රණ- හැඳින්වීම",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_02.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "3",
+							"name": "පරිසර පද්ධතිවල සමතුලිතතාව පවත්වා ගැනීමට දායකවන යන්ත‍්‍රණ- හැඳින්වීම",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_03.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						}
+					]
+				},
+				{
+					"id": 2,
+					"color": "#62ff00",
+					"name": "ආහාර දාම හා ආහාර ජාල",
+					"exam": [],
+					"shortnote": 1,
+					"textbook": 5,
+					"activity": [],
+					"content": [
+						{
+							"id": "1",
+							"name": "ආහාර දාම හා ආහාර ජාල",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_04.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						}
+					]
+				},
+				{
+					"id": 3,
+					"color": "#62ff00",
+					"name": "පෝෂී මට්ටම්",
+					"exam": [],
+					"shortnote": 1,
+					"textbook": 5,
+					"activity": [],
+					"content": [
+						{
+							"id": "1",
+							"name": "පෝෂී මට්ටම්",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_05.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "2",
+							"name": "පෝෂී මට්ටම්",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_06.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "3",
+							"name": "ස්වයංපෝෂීන්",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_07.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "4",
+							"name": "විෂමපෝෂීන්",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_08.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "5",
+							"name": "විෂමපෝෂීන්",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_09.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "6",
+							"name": "වියෝජකයින්",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_10.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						}
+					]
+				},
+				{
+					"id": 4,
+					"color": "#62ff00",
+					"name": "පාරිසරික පිරමීඩ",
+					"exam": [],
+					"shortnote": 1,
+					"textbook": 5,
+					"activity": [],
+					"content": [
+						{
+							"id": "1",
+							"name": "පාරිසරික පිරමීඩ - හැඳින්වීම",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_11.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "2",
+							"name": "සංඛ්‍යා පිරමීඩය",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_12.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "3",
+							"name": "ජෛව ස්කන්ධ පිරමීඩ",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_13.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "4",
+							"name": "ශක්ති පිරමීඩ",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_14.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						}
+					]
+				},
+				{
+					"id": 5,
+					"color": "#62ff00",
+					"name": "පරිසර පද්ධතියක ශක්තිය ගලා යාම",
+					"exam": [],
+					"shortnote": 1,
+					"textbook": 5,
+					"activity": [],
+					"content": [
+						{
+							"id": "1",
+							"name": "පරිසර පද්ධතියක ශක්තිය ගලා යාම",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_15.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "2",
+							"name": "පරිසර පද්ධතියක ශක්තිය ගලා යාම",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_16.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						}
+					]
+				},
+				{
+					"id": 6,
+					"color": "#62ff00",
+					"name": "ජෛව භූ රසායනික චක‍්‍ර",
+					"exam": [],
+					"shortnote": 1,
+					"textbook": 5,
+					"activity": [],
+					"content": [
+						{
+							"id": "1",
+							"name": "ජෛව භූ රසායනික චක‍්‍ර - හැඳින්වීම",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_17.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "2",
+							"name": "කාබන් චක‍්‍රය",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_18.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "3",
+							"name": "නයිට‍්‍රජන් චක‍්‍රය",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_19.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "4",
+							"name": "නයිට‍්‍රජන් චක‍්‍රය",
+							"type": "activity",
+							"data": {
+								"id": "slide_20",
+								"url": "html5/slide_20/slide_20.js",
+								"call": "slide_20"
+							}
+						},
+						{
+							"id": "5",
+							"name": "පරිසර පද්ධතිවල සමතුලිතතාව පවත්වා ගැනීමට දායකවන යන්ත‍්‍රණ -සාරාංශය",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_21.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						}
+					]
+				},
+				{
+					"id": 7,
+					"color": "#ff0000",
+					"name": "ක්‍රියාකාරකම",
+					"exam": [],
+					"shortnote": 7,
+					"textbook": 5,
+					"activity": [],
+					"content": [
+						{
+							"id": "1",
+							"name": "ක්‍රියාකාරකම",
+							"type": "interactive",
+							"data": {
+								"type": "mcq",
+								"count": 5
+							}
+						},
+						{
+							"id": "2",
+							"name": "ක්‍රියාකාරකම",
+							"type": "interactive",
+							"data": {
+								"type": "dnd",
+								"count": 5
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": 3,
+			"name": "විවිධ පරිසර දුෂක සහ ඒවායේ බලපෑම්",
+			"color": "#ff0000",
+			"lessons": [
+				{
+					"id": 1,
+					"color": "#62ff00",
+					"name": "හැඳින්වීම",
+					"exam": [],
+					"shortnote": 1,
+					"textbook": 5,
+					"activity": [],
+					"content": [
+						{
+							"id": "1",
+							"name": " ",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_01.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "2",
+							"name": "පරිසර දුෂණය - හැඳින්වීම",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_02.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "3",
+							"name": "පරිසර දුෂණය - හැඳින්වීම",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_03.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						}
+					]
+				},
+				{
+					"id": 2,
+					"color": "#62ff00",
+					"name": "කෘෂි රසායනික ද්‍රව්‍ය භාවිතය හා කාර්මික අපද්‍රව්‍ය පරිසරයට මුදා හැරීම",
+					"exam": [],
+					"shortnote": 1,
+					"textbook": 5,
+					"activity": [],
+					"content": [
+						{
+							"id": "1",
+							"name": "කාර්මික අපද්‍රව්‍ය පරිසරයට මුදා හැරීම",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_04.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "2",
+							"name": "කෘෂි රසායනික ද්‍රව්‍ය අධික ලෙස භාවිත කිරීම",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_05.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "3",
+							"name": "කාර්මික අපද්‍රව්‍ය පරිසරයට මුදා හැරීම - හයිඩ්‍රොකාබන",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_06.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "4",
+							"name": "හරිතාගාර වායු මෝචනය",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_07.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "5",
+							"name": "සල්ෆර් ඩයොක්සයිඩ සහ නයිට්රජන්වල ඔක්සයිඩ",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_08.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "6",
+							"name": "බැර ලෝහ පරිසරය තුළ එක්රැස් වීම",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_09.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "7",
+							"name": "අංශුමය අපද්‍රව්‍ය",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_10.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "8",
+							"name": "ගෘහස්ථ අපද්‍රව්‍ය",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_11.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "9",
+							"name": "න්‍යෂ්ටික අපද්‍රව්‍ය",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_12.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						}
+					]
+				},
+				{
+					"id": 3,
+					"color": "#62ff00",
+					"name": "ගෘහස්ථ රසායනික ද්‍රව්‍ය",
+					"exam": [],
+					"shortnote": 1,
+					"textbook": 5,
+					"activity": [],
+					"content": [
+						{
+							"id": "1",
+							"name": "ගෘහස්ථ රසායනික ද්‍රව්‍ය - ආහාරවලට එකතු කරන ද්‍රව්‍ය",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_13.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "2",
+							"name": "ශෝධනකාරක",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_14.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "3",
+							"name": "ක්‍රියාකාරකම",
+							"type": "activity",
+							"data": {
+								"id": "slide_15",
+								"url": "html5/slide_15/slide_15.js",
+								"call": "slide_15"
+							}
+						},
+						{
+							"id": "4",
+							"name": "රූපලාවණ්‍ය ද්‍රව්‍ය",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_16.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "5",
+							"name": "ආලේපන තීන්ත",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_17.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						}
+					]
+				},
+				{
+					"id": 4,
+					"color": "#62ff00",
+					"name": " පොසිල ඉන්ධන හා දිගු කල් පවත්නා කාබනික දුෂක",
+					"exam": [],
+					"shortnote": 1,
+					"textbook": 5,
+					"activity": [],
+					"content": [
+						{
+							"id": "1",
+							"name": "පොසිල ඉන්ධන හා අපද්‍රව්‍ය දහනය",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_18.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "2",
+							"name": "දිගු කල් පවත්නා කාබනික දුෂක",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_19.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						}
+					]
+				},
+				{
+					"id": 3,
+					"color": "#62ff00",
+					"name": "පරිසර දූෂණයේ ඍජු බලපෑම්",
+					"exam": [],
+					"shortnote": 1,
+					"textbook": 5,
+					"activity": [],
+					"content": [
+						{
+							"id": "1",
+							"name": "පරිසර දුෂණයේ අහිතකර බලපෑම්",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_20.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "2",
+							"name": "අම්ල වැසි ඇති වීම",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_21.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "3",
+							"name": "ගෝලීය උණුසුම වැඩිවීම",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_22.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "4",
+							"name": "ප‍්‍රභා - රසායනික ධූමිකාව ",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_23.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "5",
+							"name": "ඕසෝන් ස්තරය හායනය ",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_24.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "6",
+							"name": "ජෛව එක්රැස් වීම ",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_25.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "7",
+							"name": " සුපෝෂණය",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_26.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "8",
+							"name": "විකිරණ මට්ටම ඉහළ යාම",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_27.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						}
+					]
+				},
+				{
+					"id": 6,
+					"color": "#62ff00",
+					"name": " පරිසර දුෂණයේ වක‍්‍ර බලපෑම් ",
+					"exam": [],
+					"shortnote": 1,
+					"textbook": 5,
+					"activity": [],
+					"content": [
+						{
+							"id": "1",
+							"name": "පරිසර දුෂණයේ වක‍්‍ර බලපෑම් ",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_28.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "2",
+							"name": "පරිසර දුෂණයේ වක‍්‍ර බලපෑම් ",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_29.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "3",
+							"name": "පරිසර දුෂණයේ වක‍්‍ර බලපෑම් ",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_30.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						}
+					]
+				},
+				{
+					"id": 4,
+					"color": "#62ff00",
+					"name": " පරිසර දුෂණය අවම කිරීම",
+					"exam": [],
+					"shortnote": 1,
+					"textbook": 5,
+					"activity": [],
+					"content": [
+						{
+							"id": "1",
+							"name": "පරිසර දුෂණය අවම කිරීම",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_31.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "2",
+							"name": "පරිසර දුෂණය - සාරාංශය ",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_32.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": 4,
+			"name": "ජීවන රටාව වෙනස්වීම කෙරෙහි බලපාන සාධක හා එමගින් ඇතිවන ගැටලූ",
+			"color": "#ff0000",
+			"lessons": [
+				{
+					"id": 1,
+					"color": "#62ff00",
+					"name": "හැඳින්වීම",
+					"exam": [],
+					"shortnote": 1,
+					"textbook": 5,
+					"activity": [],
+					"content": [
+						{
+							"id": "1",
+							"name": " ",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_01.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "2",
+							"name": "ජීවන රටාව වෙනස්වීම කෙරෙහි බලපාන සාධක හා එමගින් ඇතිවන ගැටලූ - හැඳින්වීම",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_02.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "3",
+							"name": "ජීවන රටාව වෙනස්වීම කෙරෙහි බලපාන සාධක හා එමගින් ඇතිවන ගැටලූ - හැඳින්වීම",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_03.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						}
+					]
+				},
+				{
+					"id": 2,
+					"color": "#62ff00",
+					"name": "ජීවන රටාව වෙනස්වීම කෙරෙහි බලපාන සාධක",
+					"exam": [],
+					"shortnote": 1,
+					"textbook": 5,
+					"activity": [],
+					"content": [
+						{
+							"id": "1",
+							"name": "කාර්මීකරණය",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_04.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "2",
+							"name": "නාගරීකරණය",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_05.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "3",
+							"name": "වාණිජමය කෘෂිකර්මාන්තය",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_06.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "4",
+							"name": "නිර්මිත වාරිමාර්ග පද්ධති",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_07.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "5",
+							"name": "බහුල හා විවිධ ලෙස ද්‍රව්‍ය සහ ශක්තිය භාවිතය",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_08.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						}
+					]
+				},
+				{
+					"id": 3,
+					"color": "#62ff00",
+					"name": "ජීවන රටාව වෙනස් වීම නිසා ඇතිවන ගැටලූ",
+					"exam": [],
+					"shortnote": 1,
+					"textbook": 5,
+					"activity": [],
+					"content": [
+						{
+							"id": "1",
+							"name": "ජීවන රටාව වෙනස් වීම නිසා ඇතිවන ගැටලූ",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_09.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "2",
+							"name": "නිදන්ගත වකුගඩු රෝගය",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_10.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "3",
+							"name": "නිදන්ගත වකුගඩු රෝගය",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_11.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "4",
+							"name": "වකුගඩු අකරණිය",
+							"type": "activity",
+							"data": {
+								"id": "slide_12",
+								"url": "html5/slide_12/slide_12.js",
+								"call": "slide_12"
+							}
+						},
+						{
+							"id": "5",
+							"name": "නිදන්ගත වකුගඩු රෝගය",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_13.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "6",
+							"name": "නිදන්ගත වකුගඩු රෝගය",
+							"type": "activity",
+							"data": {
+								"id": "slide_14",
+								"url": "html5/slide_14/slide_14.js",
+								"call": "slide_14"
+							}
+						},
+						{
+							"id": "7",
+							"name": "දියවැඩියාව",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_15.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "8",
+							"name": "පිළිකා",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_16.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "9",
+							"name": "හෘද රෝග",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_17.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "10",
+							"name": "පෙනහැලි රෝග සහ හතිය",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_18.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "11",
+							"name": "ඇසේ සුද",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_19.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "12",
+							"name": "ග‍්‍රැස්ට‍්‍රයිටිස්",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_20.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "13",
+							"name": "ජීවන රටාව වෙනස්වීම කෙරෙහි බලපාන සාධක හා එමගින් ඇතිවන ගැටලූ- සාරාංශය",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_21.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": 5,
+			"name": "තිරසාර සංවර්ධනය හා පරිසර කළමනාකරණය",
+			"color": "#ff0000",
+			"lessons": [
+				{
+					"id": 1,
+					"color": "#62ff00",
+					"name": "හැඳින්වීම",
+					"exam": [],
+					"shortnote": 1,
+					"textbook": 5,
+					"activity": [],
+					"content": [
+						{
+							"id": "1",
+							"name": " ",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_01.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "2",
+							"name": "තිරසාර සංවර්ධනය හා පරිසර කළමනාකරණය - හැඳින්වීම",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_02.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "3",
+							"name": "තිරසාර සංවර්ධනය හා පරිසර කළමනාකරණය - හැඳින්වීම",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_03.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "4",
+							"name": "තිරසාර සංවර්ධනය - හැඳින්වීම",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_04.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "5",
+							"name": "තිරසාර සංවර්ධනය - හැඳින්වීම",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_05.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						}
+					]
+				},
+				{
+					"id": 2,
+					"color": "#62ff00",
+					"name": "තිරසාර කෘෂිකාර්මික භාවිත",
+					"exam": [],
+					"shortnote": 1,
+					"textbook": 5,
+					"activity": [],
+					"content": [
+						{
+							"id": "1",
+							"name": "ඒක වගාව වෙනුවට බහු වගාව",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_06.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "2",
+							"name": "ජෛව පළිබෝධ පාලනය",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_07.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "3",
+							"name": "කාබනික පොහොර භාවිතය",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_08.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "4",
+							"name": "පරිසර සමතුලිතතාව සඳහා නැවත වන වගා කිරීම",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_09.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						}
+					]
+				},
+				{
+					"id": 3,
+					"color": "#62ff00",
+					"name": "පාරම්පරික දැනුම සහ තාක්ෂණය භාවිත කිරීම",
+					"exam": [],
+					"shortnote": 1,
+					"textbook": 5,
+					"activity": [],
+					"content": [
+						{
+							"id": "1",
+							"name": "පාරම්පරික දැනුම සහ තාක්ෂණය භාවිත කිරීම",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_10.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "2",
+							"name": "කෘෂිකර්මාන්තය",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_11.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "3",
+							"name": "වාරි තාක්ෂණය (වැව)",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_12.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "4",
+							"name": "සාම්ප‍්‍රදායික ආහාර ක‍්‍රම",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_13.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "5",
+							"name": "සාම්ප‍්‍රදායික ආහාර ක‍්‍රම",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_14.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "6",
+							"name": "දේශීය වෛද්‍ය විද්‍යාව",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_15.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						}
+					]
+				},
+				{
+					"id": 4,
+					"color": "#62ff00",
+					"name": "කාබන් පියසටහන් හා ආහාර සැතපුම අවම කිරීම",
+					"exam": [],
+					"shortnote": 1,
+					"textbook": 5,
+					"activity": [],
+					"content": [
+						{
+							"id": "1",
+							"name": "කාබන් පා සටහන",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_16.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "2",
+							"name": "ජල පා සටහන",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_17.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "3",
+							"name": "ආහාර සැතපුම",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_18.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						}
+					]
+				},
+				{
+					"id": 5,
+					"color": "#62ff00",
+					"name": "අපද්‍රව්‍ය කළමනාකරණය",
+					"exam": [],
+					"shortnote": 1,
+					"textbook": 5,
+					"activity": [],
+					"content": [
+						{
+							"id": "1",
+							"name": "අපද්‍රව්‍ය කළමනාකරණය",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_19.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						}
+					]
+				},
+				{
+					"id": 6,
+					"color": "#62ff00",
+					"name": "ශක්ති කළමනාකරණය",
+					"exam": [],
+					"shortnote": 1,
+					"textbook": 5,
+					"activity": [],
+					"content": [
+						{
+							"id": "1",
+							"name": "ශක්ති කළමනාකරණය",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_20.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "2",
+							"name": "බල ශක්ති අර්බුදය",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_21.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "3",
+							"name": "ශක්ති කාර්යක්ෂමතාව",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_22.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "4",
+							"name": "ශක්තිය තිරසාර ලෙස භාවිතය",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_23.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "5",
+							"name": "ගෘහ නිර්මාණ ශිල්පයේ දී ස්වාභාවික ශක්තිය භාවිතයේ වැදගත්කම",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_24.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "6",
+							"name": "පරිසර කළමනාකරණය හා තිරසාර භාවිතය සඳහා සම්මුති, නීති හා අණපනත්",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_25.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "7",
+							"name": "පරිසර කළමනාකරණය හා තිරසාර භාවිතය සඳහා සම්මුති, නීති හා අණපනත්",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_26.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						}
+					]
+				}
+			]
+		}
+	]
 }

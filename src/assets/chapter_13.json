@@ -1,4 +1,761 @@
 {
-    "_id": "chapter_13",
-    "units": []
+	"_id": "chapter_13",
+	"units": [
+		{
+			"id": 1,
+			"name": "චුම්බකත්වය ",
+			"color": "#ff0000",
+			"lessons": [
+				{
+					"id": 1,
+					"color": "#62ff00",
+					"name": "හැඳින්වීම",
+					"exam": [],
+					"shortnote": 1,
+					"textbook": 5,
+					"activity": [],
+					"content": [
+						{
+							"id": "1",
+							"name": " ",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_01.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "2",
+							"name": "චුම්භකත්වය - හැඳින්වීම ",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_02.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "3",
+							"name": "චුම්භකත්වය - හැඳින්වීම ",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_03.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "4",
+							"name": "චුුම්භක වර්ග ",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_04.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						}
+					]
+				},
+				{
+					"id": 2,
+					"color": "#62ff00",
+					"name": "චුම්භකවල ප්‍රයෝජන",
+					"exam": [],
+					"shortnote": 1,
+					"textbook": 5,
+					"activity": [],
+					"content": [
+						{
+							"id": "1",
+							"name": "චුම්භකවල ප්‍රයෝජන",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_05.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "2",
+							"name": "චුම්භකවල ප්‍රයෝජන",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_06.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "3",
+							"name": "ක්‍රියාකාරකම",
+							"type": "interactive",
+							"data": {
+								"type": "dnd",
+								"count": 5
+							}
+						}
+					]
+				},
+				{
+					"id": 3,
+					"color": "#62ff00",
+					"name": "චුම්භක ක්ෂේත්‍රය",
+					"exam": [],
+					"shortnote": 1,
+					"textbook": 5,
+					"activity": [],
+					"content": [
+						{
+							"id": "1",
+							"name": "චුම්භක ක්ෂේත්‍රය ",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_08.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "2",
+							"name": "චුම්භක ක්ෂේත්‍රය ",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_09.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "3",
+							"name": "මාලිමාව ",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_10.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "4",
+							"name": "චුම්භක ක්ෂේ්ත්‍රය ආදර්ශනය",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_11.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "5",
+							"name": "චුම්භක ක්ෂේ්ත්‍රය ආදර්ශනය",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_12.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "6",
+							"name": "චුම්භකත්වය - සාරාංශය ",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_13.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						}
+					]
+				},
+				{
+					"id": 4,
+					"color": "#ff0000",
+					"name": "ක්‍රියාකාරකම",
+					"exam": [],
+					"shortnote": 7,
+					"textbook": 5,
+					"activity": [],
+					"content": [
+						{
+							"id": "1",
+							"name": "ක්‍රියාකාරකම",
+							"type": "activity",
+							"data": {
+								"id": "slide_14",
+								"url": "html5/slide_14/slide_14.js",
+								"call": "slide_14"
+							}
+						},
+						{
+							"id": "2",
+							"name": "ක්‍රියාකාරකම",
+							"type": "activity",
+							"data": {
+								"id": "slide_07",
+								"url": "html5/slide_07/slide_07.js",
+								"call": "slide_07"
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": 2,
+			"name": "ධාරාවේ චුම්භක ඵලය",
+			"color": "#ff0000",
+			"lessons": [
+				{
+					"id": 1,
+					"color": "#62ff00",
+					"name": "හැඳින්වීම",
+					"exam": [],
+					"shortnote": 1,
+					"textbook": 5,
+					"activity": [],
+					"content": [
+						{
+							"id": "1",
+							"name": " ",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_01.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "2",
+							"name": "ධාරාවේ චුම්භක ඵලය - හැඳින්වීම",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_02.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "3",
+							"name": "ධාරාවේ චුම්භක ඵලය - හැඳින්වීම",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_03.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						}
+					]
+				},
+				{
+					"id": 2,
+					"color": "#62ff00",
+					"name": "සෘජු සන්නායකයක් තුළින් ගලන ධාරාවක් නිසා ඇතිවන චුම්භක ක්ෂේත්‍රයේ දිශාව",
+					"exam": [],
+					"shortnote": 1,
+					"textbook": 5,
+					"activity": [],
+					"content": [
+						{
+							"id": "1",
+							"name": "සෘජු සන්නායකයක් තුළින් ගලන ධාරාවක් නිසා ඇතිවන චුම්භක ක්ෂේත්‍රයේ දිශාව",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_04.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "2",
+							"name": "සෘජු සන්නායකයක් තුළින් ගලන ධාරාවක් නිසා ඇතිවන චුම්භක ක්ෂේත්‍රයේ දිශාව",
+							"type": "activity",
+							"data": {
+								"id": "slide_05",
+								"url": "html5/slide_05/slide_05.js",
+								"call": "slide_05"
+							}
+						},
+						{
+							"id": "3",
+							"name": "චුම්භක ක්ෂේත්‍රයක තැබූ ධාරාවක් ගෙන යන සන්නායකයක් මත ඇතිවන බලය ",
+							"type": "activity",
+							"data": {
+								"id": "slide_06",
+								"url": "html5/slide_06/slide_06.js",
+								"call": "slide_06"
+							}
+						},
+						{
+							"id": "4",
+							"name": "සෘජු සන්නායකයක් තුළින් ගලන ධාරාවක් නිසා ඇතිවන චුම්භක ක්ෂේත්‍රයේ දිශාව",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_07.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						}
+					]
+				},
+				{
+					"id": 3,
+					"color": "#62ff00",
+					"name": "චුම්භක ක්ෂේත්‍රයක තැබූ ධාරාවක් ගෙන යන සන්නායකයක් මත ඇතිවන බලය",
+					"exam": [],
+					"shortnote": 1,
+					"textbook": 5,
+					"activity": [],
+					"content": [
+						{
+							"id": "1",
+							"name": "චුම්භක ක්ෂේත්‍රයක තැබූ ධාරාවක් ගෙන යන සන්නායකයක් මත ඇතිවන බලය",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_08.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "2",
+							"name": "චුම්භක ක්ෂේත්‍රයක තැබූ ධාරාවක් ගෙන යන සන්නායකයක් මත ඇතිවන බලය ",
+							"type": "activity",
+							"data": {
+								"id": "slide_09",
+								"url": "html5/slide_09/slide_09.js",
+								"call": "slide_09"
+							}
+						},
+						{
+							"id": "3",
+							"name": "චුම්භක ක්ෂේත්‍රයක තැබූ ධාරාවක් ගෙන යන සන්නායකයක් මත ඇතිවන බලය",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_10.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "4",
+							"name": "චුම්භක ක්ෂේත්‍රයක තැබූ ධාරාවක් ගෙන යන සන්නායකයක් මත ඇතිවන බලයේ භාවිත",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_11.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						}
+					]
+				},
+				{
+					"id": 4,
+					"color": "#62ff00",
+					"name": "විද්‍යුත් චුම්භකත්වයේ යෙදීම්",
+					"exam": [],
+					"shortnote": 1,
+					"textbook": 5,
+					"activity": [],
+					"content": [
+						{
+							"id": "1",
+							"name": "ශබ්ද විකාශකය ",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_12.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "2",
+							"name": "සරල ධාරා මෝටරය",
+							"type": "activity",
+							"data": {
+								"id": "slide_13",
+								"url": "html5/slide_13/slide_13.js",
+								"call": "slide_13"
+							}
+						},
+						{
+							"id": "3",
+							"name": "සරල ධාරා මෝටරයේ ක්‍රියාවලිය ",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_14.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "4",
+							"name": "සාරාංශය ",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_15.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "5",
+							"name": "සාරාංශය",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_14.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						}
+					]
+				},
+				{
+					"id": 5,
+					"color": "#ff0000",
+					"name": "ක්‍රියාකාරකම",
+					"exam": [],
+					"shortnote": 7,
+					"textbook": 5,
+					"activity": [],
+					"content": [
+						{
+							"id": "1",
+							"name": "ක්‍රියාකාරකම",
+							"type": "interactive",
+							"data": {
+								"type": "dnd",
+								"count": 5
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": 3,
+			"name": "විද්‍යුත් චුම්භක ප්‍රේරණය",
+			"color": "#ff0000",
+			"lessons": [
+				{
+					"id": 1,
+					"color": "#62ff00",
+					"name": "හැඳින්වීම",
+					"exam": [],
+					"shortnote": 1,
+					"textbook": 5,
+					"activity": [],
+					"content": [
+						{
+							"id": "1",
+							"name": " ",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_01.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "2",
+							"name": "විද්‍යුත් චුම්භක ප්‍රේරණය - හැඳින්වීම",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_02.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "3",
+							"name": "විද්‍යුත් චුම්භක ප්‍රේරණය - හැඳින්වීම",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_03.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						}
+					]
+				},
+				{
+					"id": 2,
+					"color": "#62ff00",
+					"name": "විද්‍යුත් චුම්භක ප්‍රේරණය",
+					"exam": [],
+					"shortnote": 1,
+					"textbook": 5,
+					"activity": [],
+					"content": [
+						{
+							"id": "1",
+							"name": "විද්‍යුත් චුම්භක ප්‍රේරණය",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_04.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "2",
+							"name": "විද්‍යුත් චුම්භක ප්‍රේරණය ආදර්ශනය",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_05.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "3",
+							"name": "විද්‍යුත් චුම්භක ප්‍රේරණය ආදර්ශනය",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_06.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "4",
+							"name": "චුම්භක ක්ෂේත්‍රයක් තුළ සෘජු සන්නායකටක් සංවෘත පරිපථයක ඇති විට ප්‍රේරණයවන ධාරාවේ දිශාව",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_07.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "5",
+							"name": "චුම්භක ක්ෂේත්‍රයක් තුළ සෘජු සන්නායකටක් සංවෘත පරිපථයක ඇති විට ප්‍රේරණයවන ධාරාවේ දිශාව ",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_08.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "6",
+							"name": "විද්‍යුත් චුම්භක ප්‍රේරණයේ භාවිත",
+							"type": "activity",
+							"data": {
+								"id": "slide_09",
+								"url": "html5/slide_09/slide_09.js",
+								"call": "slide_09"
+							}
+						}
+					]
+				},
+				{
+					"id": 3,
+					"color": "#62ff00",
+					"name": "පරිනාමක",
+					"exam": [],
+					"shortnote": 1,
+					"textbook": 5,
+					"activity": [],
+					"content": [
+						{
+							"id": "1",
+							"name": "පරිනාමක",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_10.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "2",
+							"name": "පරිනාමක වර්ග",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_11.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "3",
+							"name": "පරිනාමක වර්ග",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_12.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "4",
+							"name": "පරිනාමකය සම්බන්ධ සමීකරණ",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_13.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "5",
+							"name": "පරිනාමකය සම්බන්ධ සමීකරණ",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_14.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						},
+						{
+							"id": "6",
+							"name": "විද්‍යුත් චුම්භක ප්‍රේරණය - සාරාංශය",
+							"type": "video",
+							"data": {
+								"url": [
+									{
+										"src": "videos/slide_15.mp4",
+										"type": "video/mp4"
+									}
+								]
+							}
+						}
+					]
+				},
+				{
+					"id": 4,
+					"color": "#ff0000",
+					"name": "ක්‍රියාකාරකම",
+					"exam": [],
+					"shortnote": 7,
+					"textbook": 5,
+					"activity": [],
+					"content": [
+						{
+							"id": "1",
+							"name": "ක්‍රියාකාරකම",
+							"type": "activity",
+							"data": {
+								"id": "slide_14",
+								"url": "html5/slide_16/slide_16.js",
+								"call": "slide_16"
+							}
+						}
+					]
+				}
+			]
+		}
+	]
 }

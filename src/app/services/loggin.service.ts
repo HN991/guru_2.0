@@ -11,12 +11,7 @@ declare function require(a);
 PouchDB.plugin(require('pouchdb-authentication'));
 import { Headers, Http } from '@angular/http';
 
-import 'rxjs/Rx';
-import 'rxjs/add/operator/map';
 import 'rxjs/add/operator/timeout';
-import 'rxjs/operator/delay';
-import 'rxjs/operator/mergeMap';
-import 'rxjs/operator/switchMap';
 
 @Injectable()
 export class LogginService {
@@ -53,8 +48,7 @@ export class LogginService {
     let progress = AlertService.showProgress();
     return new Promise<any>((resolve, reject) => {
       http.get(this.serverURL)
-      .timeout(3000)
-      .map(res => res.json())
+      .timeout(5000)
       .subscribe(
         data => {
           progress.close();
