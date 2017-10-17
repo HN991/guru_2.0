@@ -1,0 +1,47 @@
+#notebook {
+  height: 100%;
+  display: grid;
+
+  .topic {
+    text-align: center;
+  }
+  .mylesson-div {
+    border-right: 1px solid #ddd;
+    padding: 15px;
+    .download-icon {
+      float: right;
+      color: #82b0fd;
+      cursor: pointer;
+    }
+    p {
+      display: inline;
+    }
+  }
+  .main-lesson {
+    border-right: 1px solid #DDDDDD;
+  /deep/  .mat-list {
+    border-top: 1px solid #DDDDDD;
+    padding-top: 0px;
+    }
+   /deep/ .mat-list-item-content{
+      border-bottom: 1px solid #DDDDDD;
+    }
+  }
+  .sub-lessons{
+    border-right: 1px solid #DDDDDD;
+    /deep/  .mat-list {
+      border-top: 1px solid #DDDDDD;
+      padding-top: 0px;
+    }
+    /deep/ .mat-list-item-content{
+      border-bottom: 1px solid #DDDDDD;
+    }
+  }
+  .mat-list-item{
+    cursor: pointer;
+    &:hover{
+      background-color: #6739b7;
+      color: #ffffff;
+    }
+  }
+}
