@@ -176,6 +176,8 @@ export class QuizComponent implements OnInit {
           if (res.tries) this.questionAttempts = res.tries+1;
           if (res.strake) this.strake = res.strake;
         }
+      }).catch(err=>{
+        console.log(`No data found for ${this.userKey+subPath}`);
       });
     } else if (this.chapterid) {
       // db key for Chapter evaluation

@@ -23,7 +23,7 @@ export class LogginService {
   private static databaseName = "dbusers";
   private static userData:User;
   private static instance: LogginService;
-  private static db: PouchDB.Database<{}>;
+  //private static db: PouchDB.Database<{}>;
   
   public static redirectAfterLogin:string='home';
   public static loginEvent:EventEmitter<any> = new EventEmitter();
@@ -32,7 +32,7 @@ export class LogginService {
     /* super();
     this.databaseName = LogginService.databaseName;
     this.init(); */
-    LogginService.db = new PouchDB(LogginService.serverURL + "dbusers", {skip_setup: true});
+    //LogginService.db = new PouchDB(LogginService.serverURL + "dbusers", {skip_setup: true});
   }
 
   public static getInstance(){

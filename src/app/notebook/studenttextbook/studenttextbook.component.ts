@@ -11,8 +11,6 @@ import { StudenttextbookDBService }  from '../../services/studenttextbook.dbserv
 import 'tinymce';
 import 'tinymce/themes/modern';
 
-declare var tinymce: any;
-
 @Component({
   selector: 'app-textbook',
   templateUrl: './studenttextbook.component.html',

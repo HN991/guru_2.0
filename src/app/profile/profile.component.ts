@@ -15,12 +15,8 @@ export class ProfileComponent implements OnInit {
   @Output() callBack: EventEmitter<Object> = new EventEmitter;
   @Input() loaded = false;
 
-  public chartData:Array<any> = [
-    {data: [0.2, 0.4, 0.6, 0.7, 0.7, 0.75, 0.5], label: 'Marks'},
-    {data: [0.2, 0.2, 0.35, 0.38, 0.4, 0.45, 0.8], label: 'Series B'},
-    {data: [0.2, 0.2, 0.35, 0.38, 0.4, 0.45, 0.8], label: 'Series C'},
-  ];
-  public chartLabels:Array<any> = ['January', 'February', 'March', 'April', 'May', 'June', 'July'];
+  public chartData:Array<any> = [];
+  public chartLabels:Array<any> = [];
   public chartType:string = 'line';
   public chartOptions:any = {
     responsive: true
@@ -106,8 +102,10 @@ export class ProfileComponent implements OnInit {
           xdata[index] = knw[index];
         }
         
-        setTimeout(()=>this.chartLabels = labels);
-        setTimeout(()=>this.chartData = [{data: xdata, label: 'Series A'}]);
+        setTimeout(()=>{
+          setTimeout(()=>this.chartLabels = labels);
+          setTimeout(()=>this.chartData = [{data: xdata, label: 'Marks'}]);
+        });
       }
     })
   }

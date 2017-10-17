@@ -428,7 +428,6 @@ export class ChapterListService{
                 });
 
                 if (ChapterListService._db[chap.id].units != undefined){
-                    console.log(ChapterListService._db);
                     ChapterListService._db[chap.id].units.forEach((unit:Unit)=>{
                         let uid = unit.id;
                         
@@ -445,6 +444,8 @@ export class ChapterListService{
                                 les.marks = Math.ceil(res.marks*100/res.max_mark);
                                 les.knowladge = res.knowladge;
                                 les.knowladgeColor = UserdbService.getKnowladgeColor(res.knowladge);
+                            }).catch(err=>{
+                            console.log(`No data found for ${key}`);
                             });
                         });
 
