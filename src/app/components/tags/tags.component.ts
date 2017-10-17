@@ -52,7 +52,7 @@ export class TagsComponent implements AfterViewInit {
       let gotag=this.selecttag.link[index];
       this.callBack.emit('hide_tags');
       if (gotag.url.type == 'lesson'){
-        this.router.navigate([`${gotag.url.url}`]);
+        this.router.navigate([`${gotag.url.url}/`+Date.now()]);
       }
    // });
   }

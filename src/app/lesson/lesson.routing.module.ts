@@ -13,6 +13,7 @@ import { VgFullscreenAPI } from 'videogular2/core';
 const routes: Routes = [
   { path: ':chapter/:unit/:id', component: ViewComponent },
   { path: ':chapter/:unit/:id/:slide', component: ViewComponent },
+  { path: ':chapter/:unit/:id/:slide/:timestamp', component: ViewComponent },
 ];
 
 @NgModule({
