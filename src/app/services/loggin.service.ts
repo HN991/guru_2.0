@@ -74,6 +74,7 @@ export class LogginService {
                 LogginService.userData.school = "Smart book";
                 LogginService.userData.birthday = "2017-10-02";
                 LogginService.userData.grade = "11";
+                LogginService.loginEvent.emit(true);
               }
               resolve(r);
             });
@@ -91,7 +92,6 @@ export class LogginService {
         if(Md5.hashStr(credentials[0] === udata._id && credentials[1]) === udata.password){
           console.log("Correct");
           LogginService._isLogged = true;
-          LogginService.loginEvent.emit(true);
           this.userData = new User();
           this.userData.userName = udata._id;
           this.userData.fullName = udata.fname;
@@ -100,6 +100,7 @@ export class LogginService {
           this.userData.birthday = udata.birthday;
           this.userData.grade = udata.grade;
           progress.close();
+          LogginService.loginEvent.emit(true);
           resolve(true);
         }
         else{
