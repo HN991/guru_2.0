@@ -111,7 +111,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
         this.c_unit = Number(pageData[2]);
         this.c_lesson = Number(pageData[3]);
         const value = {chapter: pageData[1], unit: pageData[2], lesson: pageData[3], page: null};
-        if (pageData[4] != undefined) {
+        if (pageData[4] != undefined && Number(pageData[4]) < 1000 ) {
           this.currentPage = Number(pageData[4]);
           value.page = pageData[4];
         }

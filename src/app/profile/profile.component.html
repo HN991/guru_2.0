@@ -32,15 +32,19 @@
 
       <div flex="40" class="div-border" style="text-align: center;">
         <span class="badge" *ngFor="let chapter of chapters">
-          <span *ngIf="chapter">
-            <svg class="progressDummy" height="45" width="45">
+          <span *ngIf="chapter !== undefined">
+            <svg class="progressDummy" height="46" width="46">
               <circle
-                [attr.cx]="22.5"
-                [attr.cy]="22.5"
-                [attr.r]="22.5"
-                [attr.fill]="chapter.knowladgeColor" />
+                cx="23" cy="23" r="22"
+                fill="#ced7dc"
+                stroke-width="2"
+                [attr.stroke]="chapter.knowladgeColor" 
+                />
             </svg>
-            <img *ngIf="chapter" src="assets/icons/{{chapter.icon}}" />
+            <md-icon class="svg md-45" 
+              [id]="'profile_chapter_'+chapter.id" 
+              [svgIcon]="'chapter_'+chapter.id" 
+              [color]="chapter.knowladgeColor"></md-icon>
           </span>
         </span>
       </div>

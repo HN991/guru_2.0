@@ -5,7 +5,8 @@ import { QuizComponent }          from './quiz.component';
 
 const routes: Routes = [
   { path: ':chapter', component: QuizComponent },
-  { path: ':chapter/:unit/:id', component: QuizComponent }
+  { path: ':chapter/:unit/:id', component: QuizComponent },
+  { path: ':chapter/:unit/:id/:timestamp', component: QuizComponent }
 ];
 
 @NgModule({
