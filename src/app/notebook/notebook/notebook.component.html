@@ -10,7 +10,7 @@
           <div flex="33" class="main-lesson" style="overflow: hidden;overflow-y: auto;">
             <md-list tapSound="button">
               <span *ngFor="let chapter of chapters; let i=index">
-                <md-list-item *ngIf="chapter !== undefined" (click)="chapterClick(chapter.id)"> <P style="    vertical-align: middle;
+                <md-list-item *ngIf="chapter !== undefined" (click)="chapterClick(chapter.id)" [ngClass]="{'clicked': chapter.id == chapterid}"> <P style="    vertical-align: middle;
     display: inline-table;">{{i}}. &nbsp;</P> <P>{{chapter.name}}</P></md-list-item>
               </span>
             </md-list>
@@ -18,14 +18,14 @@
           <div flex="33" class="main-lesson">
             <md-list tapSound="button">
             <span *ngFor="let unit of units; ">
-              <md-list-item *ngIf="unit !== undefined" (click)="unitClick(unit.id)"> <p> {{unit.name}}</p></md-list-item>
+              <md-list-item *ngIf="unit !== undefined" (click)="unitClick(unit.id)" [ngClass]="{'clicked': unit.id == unitid}"> <p> {{unit.name}}</p></md-list-item>
             </span>
             </md-list>
           </div>
           <div flex="33" class="sub-lessons">
             <md-list tapSound="button">
                <span *ngFor="let lesson of lessons;">
-                 <md-list-item *ngIf="lesson !== undefined" (click)="lessonClick(lesson.id)"> <p>{{lesson.name}}</p></md-list-item>
+                 <md-list-item *ngIf="lesson !== undefined" (click)="lessonClick(lesson.id)" [ngClass]="{'clicked': lesson.id == lessonid}"> <p>{{lesson.name}}</p></md-list-item>
                </span>
             </md-list>
           </div>
@@ -38,7 +38,7 @@
             <textarea id='my-notetextbox'></textarea>
           </div>
 
-          <div class="text-editor-blank">
+          <div class="text-editor-blank" id="empty-notes" *ngIf="!editorLoaded">
             <img src="../../../assets/images/notbook_blank.png">
 <p>Please select a lesson to view note</p>
           </div>

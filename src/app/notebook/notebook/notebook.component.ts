@@ -33,6 +33,7 @@ editorLoaded: boolean = false;
 
 slide:string;
 text:string="";
+//editorloaded =false;
 getdataTextbook:any={
 "chapter":"",
 "chaptername":"",
@@ -123,9 +124,9 @@ getdataTextbook:any={
 
 
   private addeditor(){
-    if(this.editorLoaded){
-      return;
-    }
+    // if(this.editorLoaded){
+    //   return;
+    // }
     console.log(this.getdataTextbook.data);
 
     StudenttextbookDBService.studentTextBook$.emit(true);
@@ -144,6 +145,7 @@ getdataTextbook:any={
       },
     });
     tinymce.activeEditor.setContent(this.getdataTextbook.data);
+    this.editorLoaded=true;
   }
   private savenotebook(){
     if(this.editor){
