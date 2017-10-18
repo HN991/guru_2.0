@@ -1,9 +1,9 @@
 #notebook {
   height: 100%;
   display: grid;
-#my-notetextbox{
+  #my-notetextbox {
     display: none;
-}
+  }
   .topic {
     text-align: center;
     padding: 13px;
@@ -11,8 +11,8 @@
   .mylesson-div {
     border-right: 1px solid #ddd;
     border-bottom: 1px solid #ddd;
-
     padding: 15px;
+
     .download-icon {
       float: right;
       color: #82b0fd;
@@ -24,29 +24,36 @@
   }
   .main-lesson {
     border-right: 1px solid #DDDDDD;
-  /deep/  .mat-list {
-    padding-top: 0px;
-    }
-   /deep/ .mat-list-item-content{
-      border-bottom: 1px solid #DDDDDD;
-     height: 60px;
-    }
-  }
-  .sub-lessons{
-    border-right: 1px solid #DDDDDD;
-    /deep/  .mat-list {
+    /deep/ .mat-list {
       padding-top: 0px;
     }
-    /deep/ .mat-list-item-content{
+    /deep/ .mat-list-item-content {
       border-bottom: 1px solid #DDDDDD;
-      height: 60px;
+      height: auto !important;
+      min-height: 60px;
+      padding: 0 5px;
     }
   }
-  .mat-list-item{
+  .sub-lessons {
+    border-right: 1px solid #DDDDDD;
+    /deep/ .mat-list {
+      padding-top: 0px;
+    }
+    /deep/ .mat-list-item-content {
+      border-bottom: 1px solid #DDDDDD;
+      height: auto !important;
+      min-height: 60px;
+      padding: 0 5px;
+    }
+  }
+  .mat-list-item {
     cursor: pointer;
-    &:hover{
+    &:hover {
       background-color: #6739b7;
       color: #ffffff;
     }
+  }
+  .text-editor-blank {
+    margin-top: 100px;
   }
 }

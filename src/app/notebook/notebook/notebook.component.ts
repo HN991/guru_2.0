@@ -45,7 +45,7 @@ getdataTextbook:any={
   constructor() {
      setTimeout(()=> {this.chapters = ChapterListService.AllChapters
        console.log(this.chapters);
-    } ); 
+    } );
    }
    editor;
    @Output() onEditorKeyup = new EventEmitter<any>();
@@ -57,8 +57,8 @@ getdataTextbook:any={
   }
 
    ngAfterViewInit() {
-   
-   
+
+
   }
   chapterClick(chapterid){
     if(this.lessonid>0 && this.chapterid>0 && this.unitid>0){
@@ -118,7 +118,7 @@ getdataTextbook:any={
         }
         this.addeditor();
     });
-   
+
   }
 
 
@@ -133,7 +133,7 @@ getdataTextbook:any={
       selector: '#my-notetextbox',
       skin_url: '/assets/skins/lightgray',
       width:'100%',
-      height: '29.5vw',
+      height: '50vw',
       menubar:false,
       setup: editor => {
         this.editor = editor;
@@ -163,7 +163,7 @@ getdataTextbook:any={
       }
       return doc;
     });
-    
+
   }
   ngOnDestroy() {
       this.savenotebook()
