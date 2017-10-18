@@ -1,8 +1,7 @@
 import { Component, OnInit, Input, Output, EventEmitter, ViewContainerRef, ElementRef } from '@angular/core';
 import { Router, ActivatedRoute, Params } from '@angular/router';
 
-import { ChapterListService, Unit, Lesson,
-  TextbookDBService, ShortnoteDBService } from '../../services/coursedb.service';
+import { ChapterListService, Unit, Lesson } from '../../services/coursedb.service';
 import { PageService } from '../../services/page.service';
 import { UserdbService } from '../../services/userdb.service';
 import { TdExpansionPanelComponent, TdExpansionPanelGroupComponent }    from '@covalent/core';
@@ -30,7 +29,7 @@ export class LessoninfoComponent implements OnInit {
     private pageService: PageService) {
       UserdbService.getInstance().then((inst:UserdbService)=>{
         this.userDB = inst;
-      });
+      }).catch(r=>console.log(r));
     /*this.pageService.route.subscribe(() => {
       setTimeout(() => {
         this.addAnimation('img-test', 'assets/icons/test.json');

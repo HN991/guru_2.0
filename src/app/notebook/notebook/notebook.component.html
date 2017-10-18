@@ -1,33 +1,42 @@
 <div id="notebook" layout="column">
-  <md-card>
+  <md-card style="height: 97%;">
     <div layout="row" style="display: flex; height: 100%;">
 
       <div flex="50" class="mylessons">
         <div class="topic mylesson-div"><p>My Lessons</p>  <i class="material-icons download-icon" tapSound="button">file_download</i>
         </div>
 
-        <div layout="row" style="height: 91.5%;">
-          <div flex="50" class="main-lesson">
-            <md-list tapSound="button">
-              <md-list-item>1. nnnnn</md-list-item>
-              <md-list-item>2. nnnnn</md-list-item>
-              <md-list-item>3. nXCSnn</md-list-item>
-              <md-list-item>4. nnnnn</md-list-item>
+        <div layout="row" style="height: 94.8%">
+          <div flex="33" class="main-lesson" style="overflow: hidden;overflow-y: scroll;">
+            <md-list tapSound="button"  >
+              <span *ngFor="let chapter of chapters">
+                  <md-list-item  *ngIf="chapter !== undefined" (click)="chapterClick(chapter.id)">{{chapter.name}}</md-list-item>
+              </span>
             </md-list>
           </div>
-          <div flex="50" class="sub-lessons">
+          <div flex="33" class="main-lesson">
+            <md-list tapSound="button"  >
+            <span *ngFor="let unit of units">
+              <md-list-item *ngIf="unit !== undefined" (click)="unitClick(unit.id)">{{unit.name}}</md-list-item>
+            </span>
+            </md-list>
+          </div>
+          <div flex="33" class="sub-lessons">
             <md-list tapSound="button">
-              <md-list-item>nnnnn</md-list-item>
-              <md-list-item>nnnnn</md-list-item>
-              <md-list-item>nXCSnn</md-list-item>
-              <md-list-item>nnnnn</md-list-item>
+               <span *ngFor="let lesson of lessons">
+                      <md-list-item  *ngIf="lesson !== undefined" (click)="lessonClick(lesson.id)">{{lesson.name}}</md-list-item>
+               </span>
             </md-list>
           </div>
         </div>
       </div>
 
       <div flex="50" class="topic">
-        <div class="notebook-charts"><P>Notes</P></div>
+        <div class="notebook-charts"><P>Notes</P>
+        <div id="my-notetextbox-maindiv">
+           <textarea id='my-notetextbox'></textarea>
+        </div>
+        </div>
       </div>
     </div>
   </md-card>

@@ -22,8 +22,8 @@ export class TagsComponent implements AfterViewInit {
     this.subscriptions.push(
         this.tagsService.ADDTAGS.subscribe(data=>{
             TagsService.getAllTags().then((val:any)=>{
-            this.alltags=val;
-          });
+              this.alltags=val;
+            }).catch(r=>console.log(r));
         })
     );
    }
@@ -31,7 +31,7 @@ export class TagsComponent implements AfterViewInit {
   ngAfterViewInit() {
      TagsService.getAllTags().then((val:any)=>{
         this.alltags=val;
-      });
+      }).catch(r=>console.log(r));
   }
 
   remove(tagid,index: number){

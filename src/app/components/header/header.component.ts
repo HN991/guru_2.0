@@ -20,12 +20,12 @@ import {OverlayNotpadService} from '../../services/overlay-notpad.service';
   styleUrls: ['./header.scss']
 })
 export class HeaderComponent {
-  @Input() data: any;
+  @Input() data: any  = {settings: {name: '', subname: ''}};
   @Output() callBack: EventEmitter<any> = new EventEmitter();
   current_page = 'home';
   pageData;
   pageTitle = '';
-  breadCrumb: any[];
+  breadCrumb: any[] = [];
   color;
   colorPalette = [
     '255,000,000',
@@ -60,7 +60,6 @@ export class HeaderComponent {
     this.color = this.colorPalette[0];
 
     window['header'] = this;
-    this.data = {settings: {name: '', subname: ''}};
     this.pageService.route.subscribe(val => {
       this.current_page = val;
       this.overlayNotpadst = false;
@@ -78,7 +77,9 @@ export class HeaderComponent {
 
     this.pageService.pageTitleBreadCrumb.subscribe(val => {
       this.pageTitle = '';
-      this.breadCrumb = JSON.parse(val);
+      setTimeout(() => {
+        this.breadCrumb = JSON.parse(val);
+      });
     });
 
     //----

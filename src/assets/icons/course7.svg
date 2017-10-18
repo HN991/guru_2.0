@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!-- Created with Inkscape (http://www.inkscape.org/) -->
+<!-- Generator: Adobe Illustrator 19.0.0, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
 
 <svg
    xmlns:dc="http://purl.org/dc/elements/1.1/"
@@ -9,18 +9,20 @@
    xmlns="http://www.w3.org/2000/svg"
    xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
    xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
-   id="svg3531"
    version="1.1"
-   inkscape:version="0.91 r"
+   id="Layer_1"
+   x="0px"
+   y="0px"
+   viewBox="242 -120.1 45 45.000001"
    xml:space="preserve"
+   inkscape:version="0.91 r"
+   sodipodi:docname="course7.svg"
    width="45"
-   height="45"
-   viewBox="0 0 45 45"
-   sodipodi:docname="lesson icons-08.svg"><metadata
-     id="metadata3537"><rdf:RDF><cc:Work
+   height="45"><metadata
+     id="metadata12"><rdf:RDF><cc:Work
          rdf:about=""><dc:format>image/svg+xml</dc:format><dc:type
            rdf:resource="http://purl.org/dc/dcmitype/StillImage" /><dc:title></dc:title></cc:Work></rdf:RDF></metadata><defs
-     id="defs3535" /><sodipodi:namedview
+     id="defs10" /><sodipodi:namedview
      pagecolor="#ffffff"
      bordercolor="#666666"
      borderopacity="1"
@@ -29,24 +31,34 @@
      guidetolerance="10"
      inkscape:pageopacity="0"
      inkscape:pageshadow="2"
-     inkscape:window-width="679"
-     inkscape:window-height="480"
-     id="namedview3533"
+     inkscape:window-width="1145"
+     inkscape:window-height="618"
+     id="namedview8"
      showgrid="false"
-     inkscape:zoom="5.2444444"
-     inkscape:cx="22.5"
-     inkscape:cy="22.5"
-     inkscape:window-x="304"
-     inkscape:window-y="200"
+     inkscape:zoom="8"
+     inkscape:cx="21.011111"
+     inkscape:cy="17.220743"
+     inkscape:window-x="1366"
+     inkscape:window-y="86"
      inkscape:window-maximized="0"
-     inkscape:current-layer="g3539" /><g
-     id="g3539"
-     inkscape:groupmode="layer"
-     inkscape:label="ink_ext_XXXXXX"
-     transform="matrix(1.25,0,0,-1.25,0,45)"><g
-       id="g3541"
-       transform="scale(0.1,0.1)"><path
-         d="m 149.41,149.152 c -12.746,20.907 -5.605,65.266 23.457,80.563 29.067,15.301 18.36,40.285 18.36,40.285 0,0 24.472,-16.32 12.746,-54.051 -11.727,-37.734 9.179,-43.851 9.179,-43.851 0,0 -6.121,5.609 -6.121,21.414 0,15.808 16.317,26.515 16.317,26.515 -8.668,-30.593 26.515,-45.89 26.515,-82.351 0,-36.457 -38.754,-47.676 -38.754,-47.676 0,0 1.024,21.414 -17.336,34.676 -18.355,13.254 -12.238,44.359 -12.238,44.359 C 158.082,134.871 169.809,90 169.809,90 c 0,0 -10.707,14.785 -20.907,16.316 -10.199,1.532 -15.808,15.809 -15.808,15.809 -1.528,-16.828 15.808,-28.0469 15.808,-28.0469 -79.0348,36.7109 -12.75,91.2769 -12.75,91.2769 -7.648,-29.066 13.258,-36.203 13.258,-36.203"
-         style="fill:#59c35e;fill-opacity:1;fill-rule:nonzero;stroke:none"
-         id="path3543"
-         inkscape:connector-curvature="0" /></g></g></svg>
+     inkscape:current-layer="Layer_1"
+     fit-margin-top="0"
+     fit-margin-left="0"
+     fit-margin-right="0"
+     fit-margin-bottom="0" /><style
+     type="text/css"
+     id="style3">
+	.st0{fill:#FF4081;}
+</style><g
+     id="XMLID_104_"
+     transform="matrix(0.03044223,0,0,0.02592653,240.69456,-108.48687)"><path
+       id="XMLID_103_"
+       class="st0"
+       d="M 1117.6,-104.7 954.8,58 953.1,56.3 C 938.8,42 915.6,42 901.3,56.3 l -37.5,37.5 c -14.3,14.3 -14.3,37.5 0,51.8 l 16.1,16.1 -401.3,401.4 -67.3,119.8 27.6,27.6 119.8,-67.3 401.4,-401.4 16.1,16.1 c 14.3,14.3 37.5,14.3 51.8,0 l 37.5,-37.5 c 14.3,-14.3 14.3,-37.5 0,-51.8 l -1.7,-1.7 162.7,-162.7 c 20.5,-20.5 20.5,-53.8 0,-74.3 l -34.6,-34.6 c -20.5,-20.5 -53.8,-20.5 -74.3,0 z"
+       inkscape:connector-curvature="0"
+       style="fill:#ff4081" /><path
+       id="XMLID_98_"
+       class="st0"
+       d="m 455.7,893.1 c 0,36.9 -29.9,66.8 -66.8,66.8 -36.9,0 -66.8,-29.9 -66.8,-66.8 0,-36.9 66.8,-153.4 66.8,-153.4 0,0 66.8,116.5 66.8,153.4 z"
+       inkscape:connector-curvature="0"
+       style="fill:#ff4081" /></g></svg>

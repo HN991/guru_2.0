@@ -64,7 +64,7 @@ export class ProfileComponent implements OnInit {
       });
     });
 
-    LogginService.getUser().then((u:User)=> this.user = u);
+    LogginService.getUser().then((u:User)=> this.user = u).catch(r=>console.log(r));
   }
 
   ngOnInit() {
@@ -107,7 +107,7 @@ export class ProfileComponent implements OnInit {
           setTimeout(()=>this.chartData = [{data: xdata, label: 'Marks'}]);
         });
       }
-    })
+    }).catch(r=>console.log(r));
   }
 
   chartHovered(e){ }

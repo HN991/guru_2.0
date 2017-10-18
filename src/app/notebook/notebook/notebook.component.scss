@@ -1,12 +1,17 @@
 #notebook {
   height: 100%;
   display: grid;
-
+#my-notetextbox{
+    display: none;
+}
   .topic {
     text-align: center;
+    padding: 13px;
   }
   .mylesson-div {
     border-right: 1px solid #ddd;
+    border-bottom: 1px solid #ddd;
+
     padding: 15px;
     .download-icon {
       float: right;
@@ -20,7 +25,6 @@
   .main-lesson {
     border-right: 1px solid #DDDDDD;
   /deep/  .mat-list {
-    border-top: 1px solid #DDDDDD;
     padding-top: 0px;
     }
    /deep/ .mat-list-item-content{
@@ -31,7 +35,6 @@
   .sub-lessons{
     border-right: 1px solid #DDDDDD;
     /deep/  .mat-list {
-      border-top: 1px solid #DDDDDD;
       padding-top: 0px;
     }
     /deep/ .mat-list-item-content{

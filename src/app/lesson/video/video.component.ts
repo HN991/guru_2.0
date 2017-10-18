@@ -21,8 +21,7 @@ export class VideoComponent implements ContentComponentInterface, OnDestroy {
   subscriptions = [];
 
   constructor(
-    public http: Http,
-    public studenttextbookDBService: StudenttextbookDBService
+    public http: Http
     ){
   }
   onChangeFullscreen(){
@@ -40,7 +39,7 @@ export class VideoComponent implements ContentComponentInterface, OnDestroy {
         _t.callBack.emit({loaded: true});
     }, false);
     this.subscriptions.push(
-      this.studenttextbookDBService.studentTextBook$.subscribe(data=>{
+      StudenttextbookDBService.studentTextBook$.subscribe(data=>{
         if(data){
             console.log(data);
             this.api.pause();

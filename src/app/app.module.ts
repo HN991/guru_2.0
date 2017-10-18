@@ -27,8 +27,7 @@ import { LogginService } from './services/loggin.service';
 import { SoundService } from './services/sound.service';
 import { TextbookService } from './services/textbook.service';
 import { SharedservicesModule } from './services/sharedservices.module';
-import { ChaptersDBService, UnitsDBService, LessonsDBService,
-         TextbookDBService, ShortnoteDBService, ChapterListService } from './services/coursedb.service';
+import { ChaptersDBService, UnitsDBService, LessonsDBService, ChapterListService } from './services/coursedb.service';
 import { AppDefaultsService } from './services/app-defaults.service';
 import { AlertService, AlertDialogComponent, AlertProgressComponent } from './services/alert.service';
 
@@ -81,8 +80,6 @@ import { OverlayNotpadService } from './services/overlay-notpad.service';
       ChapterListService,
       UnitsDBService,
       LessonsDBService,
-      TextbookDBService,
-      ShortnoteDBService,
       InteractiveDBService,
       AppDefaultsService,
       StudenttextbookDBService,

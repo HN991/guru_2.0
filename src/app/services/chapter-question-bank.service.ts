@@ -37,6 +37,17 @@ export class ChapterQuestionBankService extends PouchDBService {
   public initialize(dbname:string) {
     this.databaseName = dbname;
     this.init();
+
+/*     this.database.createIndex({
+    index: {
+        fields: ['unit', 'lesson', 'type', 'qtype']
+    }
+    }).then(function (result) {
+    // yo, a result
+    }).catch(function (err) {
+    // ouch, an error
+    });
+ */
   }
 
   private getData(){
