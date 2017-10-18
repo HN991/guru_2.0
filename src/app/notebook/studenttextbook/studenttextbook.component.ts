@@ -10,7 +10,8 @@ import {Observable} from 'rxjs/Rx';
 import { StudenttextbookDBService }  from '../../services/studenttextbook.dbservice.service';
 import 'tinymce';
 import 'tinymce/themes/modern';
-
+import { ChapterListService } from '../../services/coursedb.service';
+import { UserdbService } from '../../services/userdb.service';
 declare var tinymce: any;
 
 @Component({
@@ -24,48 +25,66 @@ export class StudenttextbookComponent implements OnInit {
 
 @Input() elementId: String;
 @Output() onEditorKeyup = new EventEmitter<any>();
-
+userDB:UserdbService;
 chapter:string;
+chaptername:string;
 units:string;
+unitsname:string;
 lesson:string;
+lessonname:string;
 slide:string;
 text:string="";
 getdataTextbook:any={
 "chapter":"",
+"chaptername":"",
 "units":"",
+"unitsname":"",
 "lesson":"",
+"lessonname":"",
 "data":""};
 parentElementHeight=0;
 parentElementWidth=0;
   constructor(public dialogRef: MdDialogRef<StudenttextbookComponent>
-  ,public http: Http,private studenttextbookDBService: StudenttextbookDBService, ) { }
+  ,public http: Http) { 
+      UserdbService.getInstance().then((inst:UserdbService)=> this.userDB = inst );
+  }
   editor;
  
   ngOnInit() {
+  
     console.log ("chapter : "+this.chapter);
     console.log ("units : " +this.units);
     console.log ("lesson : "+this.lesson);
-    let id:string =this.chapter+"_"+this.units+"_"+this.lesson;
+    let id:string ="notebook_"+this.chapter+"_"+this.units+"_"+this.lesson;
     console.log(id);
     const bg: HTMLDivElement = <HTMLDivElement>document.getElementById('view');
     this.parentElementHeight = bg.clientHeight;
     this.parentElementWidth = bg.clientWidth;
-    this.studenttextbookDBService.get(id).then(data=>{
+     this.userDB.get(id).then(data=>{
       if(data){
         console.log(data);
         this.getdataTextbook=data;
-        let q:any =data 
-        this.text=q.data;  
       }else{
-        this.getdataTextbook.chapter=this.chapter;
-        this.getdataTextbook.units=this.units;
-        this.getdataTextbook.lesson=this.lesson;
-        this.getdataTextbook.data="";
+        this.getdataTextbook = {
+          chapter:this.chapter,
+          units:this.units,
+          lesson:this.lesson,
+          data:""
+        }
       }
+      this.getdataTextbook.id = id;
       this.addeditor();
       //this.schedule(5000);
     }).catch((er:any)=>{
-    
+    console.log(er);
+    this.getdataTextbook = {
+          id: id,
+          chapter:this.chapter,
+          units:this.units,
+          lesson:this.lesson,
+          data:""
+        }
+        this.addeditor();
     });
   }
   ngAfterViewInit() {
@@ -73,12 +92,12 @@ parentElementWidth=0;
   }
 private addeditor(){
     console.log(this.getdataTextbook.data);
-    document.getElementById("my-notetextbox").innerText=this.getdataTextbook.data;
-    this.studenttextbookDBService.studentTextBook$.emit(true);
+    StudenttextbookDBService.studentTextBook$.emit(true);
     tinymce.init({
       selector: '#my-notetextbox',
       skin_url: '/assets/skins/lightgray',
       width:'95vw',
+      menubar:false,
       height:(this.parentElementHeight-174),
       setup: editor => {
         this.editor = editor;
@@ -89,11 +108,12 @@ private addeditor(){
        
       },
     });
+    tinymce.activeEditor.setContent(this.getdataTextbook.data);
 }
 ngOnDestroy() {
     this.savenotebook()
     tinymce.remove(this.editor);
-    this.studenttextbookDBService.studentTextBook$.emit(false);
+    StudenttextbookDBService.studentTextBook$.emit(false);
   }
 // private schedule(seconds){
 //   let timer = Observable.timer(seconds);
@@ -101,28 +121,45 @@ ngOnDestroy() {
 //    this.savenotebook();
 //   });
 // }
-private savenotebook(){
-
-  let notetextbox:any = this.editor.save();
-  console.log(notetextbox);
-    let id:string =this.chapter+"_"+this.units+"_"+this.lesson;
-    this.getdataTextbook.chapter=this.chapter;
-    this.getdataTextbook.units=this.units;
-    this.getdataTextbook.lesson=this.lesson;
-    this.getdataTextbook.data=notetextbox;
-    this.studenttextbookDBService.put(id,this.getdataTextbook);
-     //this.schedule(5000);
+// private savenotebook(){
 
 
-    // .then(result=>{
-    //    this.schedule(5000);
-    // })
-    // .catch(error=>{
-    //     this.schedule(5000);
-    // });
-   
+//   let c = ChapterListService.getChapterById(this.chapter);
+//   let u = ChapterListService.getUnitById(this.chapter, this.units);
+//   let l = ChapterListService.getLessonById(Number(this.chapter), Number(this.units), Number(this.lesson));
+//   let notetextbox:any = this.editor.save();
+//   console.log(notetextbox);
+//   let id:string ="notebook_"+this.chapter+"_"+this.units+"_"+this.lesson;
+//   this.getdataTextbook.chapter=this.chapter;
+//   this.getdataTextbook.chaptername=c.name;
+//   this.getdataTextbook.units=this.units;
+//   this.getdataTextbook.unitsname=u.name;
+//   this.getdataTextbook.lesson=this.lesson;
+//   this.getdataTextbook.lessonname=l.name;
+//   this.getdataTextbook.data=notetextbox;
+//    this.userDB.put(id,this.getdataTextbook);
 
-}
+// }
+
+  private savenotebook(){
+    this.getdataTextbook.data = this.editor.save();
+    console.log("Saving Notbook", this.getdataTextbook);
+
+    let textbook = this.getdataTextbook;
+    this.userDB.safePut(this.getdataTextbook.id,function(doc){
+      if(!textbook.data || textbook.data == 'undefined') return false;
+      doc.data = textbook.data;
+      if(!doc._id){
+        doc.chapter=textbook.chapterid;
+        doc.units=textbook.unitid;
+        doc.lesson=textbook.lessonid;
+        doc._id=textbook.id;
+      }
+      return doc;
+    });
+    
+  }
+
   response(response){
       this.dialogRef.close(response);
   }

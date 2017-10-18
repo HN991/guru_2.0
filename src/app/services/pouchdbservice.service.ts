@@ -1,6 +1,8 @@
 import { NgZone, Injectable, EventEmitter } from '@angular/core';
 import { AppDefaultsService } from './app-defaults.service';
 import * as PouchDB from 'pouchdb';
+import * as upsert from 'pouchdb-upsert'
+
 import 'rxjs/add/operator/toPromise'
 
 @Injectable()
@@ -29,7 +31,8 @@ export class PouchDBService {
 
     public init(){
         //if (!this.isInstantiated) {
-            this.database = new PouchDB(this.databaseName);
+        PouchDB.plugin(upsert);
+        this.database = new PouchDB(this.databaseName);
             //this.isInstantiated = true;
         //}
         
@@ -60,13 +63,31 @@ export class PouchDBService {
         })
     }
 
-    public put(id: string, document: any) {
-        document._id = id;
+    private docDeltaFunction(doc) {
+        doc.counter = doc.counter || 0;
+        doc.counter++;
+        return doc;
+    }
+
+    public safePut(docid, diffFunc){
         return new Promise((resolve, reject) => {
+            this.database.upsert(docid, diffFunc)
+                .then((result)=>{
+                    resolve(result);
+                })
+                .catch((error)=>{
+                    reject(error);
+                });
+        });
+    }
+
+    public put(id: string, doc: any, skipFetch = false) {
+        if(!doc._id){doc._id = id;}
+            return new Promise((resolve, reject) => {
             this.get(id)
             .then((result:any) => {
-                document._rev = result._rev;
-                this.database.put(document)
+                doc._rev = result._rev;
+                this.database.put(doc)
                 .then((result)=>{
                     resolve(result);
                 })
@@ -75,7 +96,7 @@ export class PouchDBService {
                 });
             }).catch(error => {
                 if (error.status == '404') {
-                    this.database.put(document)
+                    this.database.put(doc)
                     .then((result)=>{
                         resolve(result);
                     })
@@ -100,6 +121,9 @@ export class PouchDBService {
             });
         });
     } */
+
+
+   
 
     public sync(remote: string) {
         const remoteDatabase = new PouchDB(remote);

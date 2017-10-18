@@ -1,9 +1,12 @@
 #notebook {
   height: 100%;
   display: grid;
-
+#my-notetextbox{
+    display: none;
+}
   .topic {
     text-align: center;
+    padding: 13px;
   }
   .mylesson-div {
     border-right: 1px solid #ddd;
