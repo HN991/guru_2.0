@@ -1,19 +1,19 @@
 <div id="overlay-view" layout="row" class="hide-overlay">
-    <div flex="80" class="slide-view">
-        <!--<md-spinner [ngClass]="{'hidden':loaded}"></md-spinner>-->
-        <div style="height: 100%;" [ngClass]="{'hidden':!loaded}">
-            <div id="canvas-wrapper" style="position: relative;" [ngClass]="iconClass">
-                <canvas id="canvas" [ngClass]="{'scroll':scrollable==true}"
-                    style="z-index: 999;background-color: rgba(115, 70, 70, 0.74); position: absolute; top:18px; left: 0;opacity:0.7"
-                    (mousedown)  = "canvasMousedown($event)"
-                    (mousemove)  = "canvasMousemove($event)"
-                    (mouseup)    = "canvasMouseup($event)"
-                    (touchstart) = "canvasTouchstart($event)"
-                    (touchmove)  = "canvasTouchmove($event)"
-                    (touchend)   = "canvasTouchend($event)"
-                ></canvas>
-                <canvas id="canvasImage" [ngClass]="{'scroll':scrollable==true}"></canvas>
-            </div>
-        </div>
+  <div flex="80" class="slide-view">
+    <!--<md-spinner [ngClass]="{'hidden':loaded}"></md-spinner>-->
+    <div style="height: 100%;" [ngClass]="{'hidden':!loaded}">
+      <div id="canvas-wrapper" style="position: relative;" [ngClass]="iconClass">
+        <canvas id="canvas" [ngClass]="{'scroll':scrollable==true}" 
+          style="z-index: 999;background-color: rgba(200,200,200,0.1); position: absolute; top:18px; left: 0;"
+          (mousedown)="canvasMousedown($event)" 
+          (mousemove)="canvasMousemove($event)" 
+          (mouseup)="canvasMouseup($event)" 
+          (touchstart)="canvasTouchstart($event)"
+          (touchmove)="canvasTouchmove($event)" 
+          (touchend)="canvasTouchend($event)">
+        </canvas>
+        <canvas id="canvasImage" [ngClass]="{'scroll':scrollable==true}"></canvas>
+      </div>
     </div>
+  </div>
 </div>

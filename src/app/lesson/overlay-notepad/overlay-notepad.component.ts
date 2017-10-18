@@ -6,6 +6,7 @@ import {Observable} from 'rxjs/Rx';
 import {OverlayNotpadService} from '../../services/overlay-notpad.service';
 import { TextbookService } from '../../services/textbook.service';
 import { IconService }  from '../../services/icon.service';
+
 @Component({
   selector: 'app-overlay-notepad',
   templateUrl: './overlay-notepad.component.html',
@@ -13,14 +14,14 @@ import { IconService }  from '../../services/icon.service';
 })
 export class OverlayNotepadComponent implements OnInit {
 
-chapter:string;
-units:string;
-lesson:string;
-slide:string;
-text:string="";
-subscriptions = [];
- @Input() data: any;
-  @Output() callBack: EventEmitter<Object> = new EventEmitter;
+  chapter: string;
+  units: string;
+  lesson: string;
+  slide: string;
+  text: string = "";
+  subscriptions = [];
+  @Input() data: any;
+  @Output() callBack: EventEmitter < Object > = new EventEmitter;
   @Input() loaded = false;
   //@ViewChild('mdgroup') mdgroup: MdButtonToggleGroup;
 
@@ -33,7 +34,7 @@ subscriptions = [];
   colorPalette: any = [];
   color = '255,200,0';
   GCO = 'multiply';
-  opacity = 0.01;
+  opacity = 1;
 
   slide_view_div: HTMLDivElement;
   canvas_wrapper: HTMLDivElement;
@@ -51,7 +52,12 @@ subscriptions = [];
   scrollable = false;
   points = [];
   currentLineWidth = 30;
-  canvas_rect = {x: 0, y: 0, width: 0, height: 0};
+  canvas_rect = {
+    x: 0,
+    y: 0,
+    width: 0,
+    height: 0
+  };
   currentPage = 0;
 
   canGoPrevious = false;
@@ -61,53 +67,54 @@ subscriptions = [];
 
   scaleX = 1;
   scaleY = 1;
-  imageWidth= 0;
-  imageHeight= 0;
-  canvasWidth= 0;
-  canvasHeight= 0;
+  imageWidth = 0;
+  imageHeight = 0;
+  canvasWidth = 0;
+  canvasHeight = 0;
   iconClass = '';
 
   breadCrumb: any[];
-  c_chapter=0;
-  c_unit=0;
-  c_lesson=0;
+  c_chapter = 0;
+  c_unit = 0;
+  c_lesson = 0;
 
- 
+
   constructor(
     private textbookService: TextbookService,
     private iconService: IconService,
-    private overlayNotpadService :OverlayNotpadService,
-    ) {
-      iconService.addSvgIcon('brush', 'assets/icons/higligter.svg');
+    private overlayNotpadService: OverlayNotpadService,
+  ) {
+    iconService.addSvgIcon('brush', 'assets/icons/higligter.svg');
 
-  
-    this.subscriptions.push (this.textbookService.onColorChange.subscribe(c=>{
-      this.color=c;
+
+    this.subscriptions.push(this.textbookService.onColorChange.subscribe(c => {
+      this.color = c;
     }));
-    this.subscriptions.push (this.textbookService.event.subscribe(type=>{
+
+    this.subscriptions.push(this.textbookService.event.subscribe(type => {
       this.iconClass = type;
-      switch (type){
+      switch (type) {
         case 'pencil':
           this.activate_pencil(null);
-        break;
+          break;
         case 'brush':
           this.activate_brush(null);
-        break;
+          break;
         case 'eraser':
           this.activate_erasor(null);
-        break;
+          break;
         case 'scroll':
           this.toggleScroll(null);
-        break;
+          break;
         case 'undo':
           this.undo();
-        break;
+          break;
         case 'redo':
           this.redo();
-        break;
+          break;
         case 'clear':
           this.clear();
-        break;
+          break;
       }
     }));
   }
@@ -118,33 +125,33 @@ subscriptions = [];
     });
   }
 
-  loadPage(){
-     
+  loadPage() {
+
     this.initBookPage();
   }
 
-ngOnInit(){
+  ngOnInit() {
 
- this.subscriptions.push(
-          this.overlayNotpadService.event.subscribe((val) => {
-             if(val){
-                  document.getElementById('overlay-view').className = 'add-overlay';
-                 // document.getElementById('view').classList.remove('hide-overlay');
-             }else{
-                 // document.getElementById('view').classList.remove('add-overlay');
-                 // document.getElementById('view').classList.add('hide-overlay');
-                  document.getElementById('overlay-view').className = 'hide-overlay';
-             }
-             this.loadPage();
-          })
-      );
-    this.slide_view_div = <HTMLDivElement>document.getElementsByClassName('view-wrapper')[0];
-    this.canvas_wrapper = <HTMLDivElement>document.getElementById('canvas-wrapper');
-    this.canvas         = <HTMLCanvasElement>document.getElementById('canvas');
-    this.ctx            = <CanvasRenderingContext2D>this.canvas.getContext('2d');
+    this.subscriptions.push(
+      this.overlayNotpadService.event.subscribe((val) => {
+        if (val) {
+          document.getElementById('overlay-view').className = 'add-overlay';
+          // document.getElementById('view').classList.remove('hide-overlay');
+          this.loadPage();
+        } else {
+          // document.getElementById('view').classList.remove('add-overlay');
+          // document.getElementById('view').classList.add('hide-overlay');
+          document.getElementById('overlay-view').className = 'hide-overlay';
+        }
+      })
+    );
+    this.slide_view_div = < HTMLDivElement > document.getElementsByClassName('view-wrapper')[0];
+    this.canvas_wrapper = < HTMLDivElement > document.getElementById('canvas-wrapper');
+    this.canvas = < HTMLCanvasElement > document.getElementById('canvas');
+    this.ctx = < CanvasRenderingContext2D > this.canvas.getContext('2d');
 
-    this.canvasImage    = <HTMLCanvasElement>document.getElementById('canvasImage');
-    this.ctxImage       = <CanvasRenderingContext2D>this.canvasImage.getContext('2d');
+    this.canvasImage = < HTMLCanvasElement > document.getElementById('canvasImage');
+    this.ctxImage = < CanvasRenderingContext2D > this.canvasImage.getContext('2d');
 
     // creating color palette
     this.colorPalette = [
@@ -156,7 +163,7 @@ ngOnInit(){
     ];
     this.color = this.colorPalette[0];
     this.loadPage();
-}
+  }
 
   ngAfterViewInit() {
 
@@ -164,15 +171,20 @@ ngOnInit(){
 
 
 
-  initBookPage(){
+  initBookPage() {
 
-    const canvasSize  = {width: 1000, height: 450};
-    this.oldWidth  = this.slide_view_div.clientWidth;
+    const canvasSize = {
+      width: 1000,
+      height: 450
+    };
+    this.oldWidth = this.slide_view_div.clientWidth;
     this.oldHeight = this.slide_view_div.clientHeight;
-    this.img        = new Image();
-    this.canvas.width = this.oldWidth ;
+    this.img = new Image();
+    this.canvas.width = this.oldWidth;
     this.canvas.height = this.oldHeight;
-   this.loaded = true;
+    this.loaded = true;
+
+    this.redrawLines();
   }
 
   // calcScale(){
@@ -181,7 +193,7 @@ ngOnInit(){
   //   console.log(this.scaleX, this.scaleY);
   // }
 
-  activate_pencil(e){
+  activate_pencil(e) {
     this.currentTool = 'pencil';
     this.currentLineWidth = 2;
     this.opacity = 1;
@@ -189,7 +201,7 @@ ngOnInit(){
     this.GCO = 'multiply';
   }
 
-  activate_erasor(e){
+  activate_erasor(e) {
     this.currentTool = 'erasor';
     this.currentLineWidth = 30;
     this.opacity = 1;
@@ -197,28 +209,28 @@ ngOnInit(){
     this.GCO = 'destination-out';
   }
 
-  activate_brush(e){
+  activate_brush(e) {
     this.currentTool = '';
     this.currentLineWidth = 30;
-    this.opacity = 0.01;
+    this.opacity = 1;
     this.scrollable = false;
     this.GCO = 'multiply';
   }
 
-  activate_hand(e){
+  activate_hand(e) {
     this.currentTool = 'hand';
     this.scrollable = true;
   }
 
-  toggleScroll(e){
+  toggleScroll(e) {
     this.scrollable = !this.scrollable;
   }
 
-  increaseBrush(){
+  increaseBrush() {
     if (this.currentLineWidth < 70) this.currentLineWidth += 5;
   }
 
-  decreaseBrush(){
+  decreaseBrush() {
     if (this.currentLineWidth > 20) this.currentLineWidth -= 5;
   }
 
@@ -229,38 +241,45 @@ ngOnInit(){
   canvasMousedown(e) {
     const mousePos = this.getMousePos(this.canvas, e);
     if (this.scrollable) {
-      this.curDown = true; 
-      this.curYPos = mousePos.y; 
+      this.curDown = true;
+      this.curYPos = mousePos.y;
       this.curXPos = mousePos.x;
       console.log(mousePos.y);
       return;
     }
     this.isDrawing = true;
     this.undos = [];
-    this.points.push({ x: mousePos.x, y: mousePos.y});
+    this.points.push({
+      x: mousePos.x,
+      y: mousePos.y
+    });
     this.lines[this.lines.length] = {
-        points: this.points,
-        lineWidth: this.currentLineWidth,
-        color: this.color,
-        gco: this.GCO,
-        opacity: this.opacity};
+      points: this.points,
+      lineWidth: this.currentLineWidth,
+      color: this.color,
+      gco: this.GCO,
+      opacity: this.opacity
+    };
 
-        this.ctx.beginPath();
-        this.ctx.lineWidth = Math.max(2 , this.currentLineWidth * this.scaleX);
-        this.ctx.strokeStyle = this.ctx.fillStyle = 'rgba(' + this.color + ',' + this.opacity + ')';
-        this.ctx.lineJoin = this.ctx.lineCap = 'round';
-        this.ctx.globalCompositeOperation = this.GCO;
+    this.ctx.beginPath();
+    this.ctx.lineWidth = Math.max(2, this.currentLineWidth * this.scaleX);
+    this.ctx.strokeStyle = this.ctx.fillStyle = 'rgba(' + this.color + ',' + this.opacity + ')';
+    this.ctx.lineJoin = this.ctx.lineCap = 'round';
+    this.ctx.globalCompositeOperation = this.GCO;
 
-        this.ctx.miterLimit = 10;
+    this.ctx.miterLimit = 10;
 
-        this.ctx.moveTo(mousePos.x * this.scaleX, mousePos.y * this.scaleY);
+    this.ctx.moveTo(mousePos.x * this.scaleX, mousePos.y * this.scaleY);
 
-        this.prev = { x: mousePos.x, y: mousePos.y};
+    this.prev = {
+      x: mousePos.x,
+      y: mousePos.y
+    };
   }
   canvasMousemove(e) {
     const mousePos = this.getMousePos(this.canvas, e);
     if (this.scrollable) {
-      if(this.curDown === true){
+      if (this.curDown === true) {
         //this.canvas_wrapper.scrollTop = document.body.scrollLeft + (this.curXPos - e.pageX);
         this.canvas_wrapper.scrollTop = this.canvas_wrapper.scrollTop + (this.curYPos - mousePos.y);
       }
@@ -282,7 +301,10 @@ ngOnInit(){
       x * this.scaleX, y * this.scaleY
     );
 
-    this.points.push({ x: x, y: y});
+    this.points.push({
+      x: x,
+      y: y
+    });
 
     this.prev.x = x;
     this.prev.y = y;
@@ -291,7 +313,7 @@ ngOnInit(){
 
   }
   canvasMouseup(e) {
-    if (this.scrollable){
+    if (this.scrollable) {
       this.curDown = false;
       return;
     }
@@ -308,8 +330,8 @@ ngOnInit(){
     };
   }
 
-  canvasTouchstart(e){
-    if (this.scrollable || e.touches.length >= 2){
+  canvasTouchstart(e) {
+    if (this.scrollable || e.touches.length >= 2) {
       return;
     }
     e.preventDefault();
@@ -321,8 +343,8 @@ ngOnInit(){
     this.canvas.dispatchEvent(mouseEvent);
   }
 
-  canvasTouchmove(e){
-    if (this.scrollable || e.touches.length >= 2){
+  canvasTouchmove(e) {
+    if (this.scrollable || e.touches.length >= 2) {
       return;
     }
     e.preventDefault();
@@ -334,8 +356,8 @@ ngOnInit(){
     this.canvas.dispatchEvent(mouseEvent);
   }
 
-  canvasTouchend(e){
-    if (this.scrollable || e.touches.length >= 2){
+  canvasTouchend(e) {
+    if (this.scrollable || e.touches.length >= 2) {
       return;
     }
     e.preventDefault();
@@ -353,35 +375,35 @@ ngOnInit(){
 
 
 
-  redrawLines(){
-      this.clear_canvas();
-      this.lines.forEach(async (line) => {
-        this.drawLine(line.points,
-          line.lineWidth,
-          line.color,
-          line.opacity || 0.01,
-          line.gco || 'multiply'
-        );
-      })
-      /*
-      for (let i = 0; i < this.lines.length; i++) {
-        if (!this.lines[i]){
-          this.clear_canvas();
-        }else{
-          this.drawLine(this.lines[i].points,
-                        this.lines[i].lineWidth,
-                        this.lines[i].color,
-                        this.lines[i].opacity || 0.01,
-                        this.lines[i].gco || 'multiply'
-                        );
-        }
+  redrawLines() {
+    this.clear_canvas();
+    this.lines.forEach(async(line) => {
+      this.drawLine(line.points,
+        line.lineWidth,
+        line.color,
+        line.opacity || 0.01,
+        line.gco || 'multiply'
+      );
+    })
+    /*
+    for (let i = 0; i < this.lines.length; i++) {
+      if (!this.lines[i]){
+        this.clear_canvas();
+      }else{
+        this.drawLine(this.lines[i].points,
+                      this.lines[i].lineWidth,
+                      this.lines[i].color,
+                      this.lines[i].opacity || 0.01,
+                      this.lines[i].gco || 'multiply'
+                      );
       }
-      */
+    }
+    */
   }
 
-  drawLine(points, lineWidth= 30, color = '255,200,0', opacity = 0.01, globalCompositeOperation){
+  drawLine(points, lineWidth = 30, color = '255,200,0', opacity = 1, globalCompositeOperation) {
     this.ctx.beginPath();
-    this.ctx.lineWidth = Math.max(2 , lineWidth * this.scaleX);
+    this.ctx.lineWidth = Math.max(2, lineWidth * this.scaleX);
     this.ctx.strokeStyle = this.ctx.fillStyle = 'rgba(' + color + ',' + opacity + ')';
     this.ctx.lineJoin = this.ctx.lineCap = 'round';
     this.ctx.globalCompositeOperation = globalCompositeOperation;
@@ -392,7 +414,7 @@ ngOnInit(){
 
     for (let i = 1; i < points.length; i++) {
       this.ctx.quadraticCurveTo(
-        points[i-1].x * this.scaleX, points[i-1].y * this.scaleY,
+        points[i - 1].x * this.scaleX, points[i - 1].y * this.scaleY,
         points[i].x * this.scaleX, points[i].y * this.scaleY
       );
       this.ctx.stroke();
@@ -408,21 +430,21 @@ ngOnInit(){
     return Math.sqrt(xs + ys);
   }
 
-  clear(){
+  clear() {
     this.clear_canvas();
     this.lines[this.lines.length] = false;
     this.save(true);
   }
-  clear_canvas(){
+  clear_canvas() {
     this.ctx.clearRect(0, 0, this.ctx.canvas.width, this.ctx.canvas.height);
     this.ctxImage.drawImage(this.img,
       this.canvas_rect.x, this.canvas_rect.y, this.canvas_rect.width, this.canvas_rect.height);
   }
 
-  colorBoxClick(event){
+  colorBoxClick(event) {
     const _t = event.target || event.srcElement || event.currentTarget;
 
-    const cbxs: Array<any> = Array.from(document.getElementsByClassName('color-box'));
+    const cbxs: Array < any > = Array.from(document.getElementsByClassName('color-box'));
     cbxs.forEach((e) => {
       e.classList.remove('active');
     });
@@ -437,19 +459,20 @@ ngOnInit(){
     //_t.classList.contains("erase") ? this.GCO = "xor" : this.GCO = "multiply";
   }
 
-  redo(){
+  redo() {
     if (this.undos.length > 0) this.lines[this.lines.length] = this.undos.pop();
     this.redrawLines();
     this.save();
   }
 
-  undo(){
+  undo() {
     if (this.lines.length > 0) this.undos[this.undos.length] = this.lines.pop();
     this.redrawLines();
     this.save();
   }
 
-  save(clear = false){
-   // this.userDB.put(this.store, {height: this.canvas.height, width: this.canvas.width, value: JSON.stringify(clear ? [] : this.lines)});
+  save(clear = false) {
+    // this.userDB.put(this.store, {height: this.canvas.height, width: this.canvas.width, value: JSON.stringify(clear ? [] : this.lines)});
   }
 }
+

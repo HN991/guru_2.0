@@ -465,10 +465,10 @@ export class QuizComponent implements OnInit {
 
   // support functions
   private grade(a, c, m){
-    return Math.ceil(a * m / c);
+    return Math.round(a * m / c);
   }
   private percentage(val, max){
-    return Math.ceil(val * 100 / max);
+    return Math.round(val * 100 / max);
   }
   private parseTime(timestamp:any){
     if (typeof timestamp == "number"){
