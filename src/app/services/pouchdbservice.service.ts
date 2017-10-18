@@ -14,6 +14,9 @@ export class PouchDBService {
     public listener: EventEmitter<any> = new EventEmitter();
     public static _offline:boolean = false;
 
+    static dbCount = 0;
+    static dbOpened = {};
+
     public static isOffline(){
         return new Promise((resolve, reject) => {
             if (this._offline == undefined){
@@ -29,6 +32,7 @@ export class PouchDBService {
 
     //public constructor(private _zone: NgZone) {}
     public constructor() {
+        PouchDB.plugin(upsert);
     }
 
     public set databaseName(value:string){
@@ -40,25 +44,18 @@ export class PouchDBService {
     }
 
     public init(){
-        //if (!this.isInstantiated) {
-        PouchDB.plugin(upsert);
-        this.database = new PouchDB(this.databaseName);
-            //this.isInstantiated = true;
-        //}
-        
-        PouchDBService.isOffline().then(r=>{
-            if (r == false) this.sync(this.serverURL + this.databaseName);
-        });
-
-        /* this.getChangeListener().subscribe(data => {
-            if (PouchDBService.offline) return;
-            for (let i = 0; i < data.change.docs.length; i++) { */
-                /* this._zone.run(() => {
-                    //this.people.push(data.change.docs[i]);
-                }); */
-            /* }
-        }); */
-        
+        if(PouchDBService.dbOpened[this.databaseName]){
+            this.database = PouchDBService.dbOpened[this.databaseName];
+        }else{
+            this.database = new PouchDB(this.databaseName);
+            PouchDBService.dbOpened[this.databaseName] = this.database;
+            PouchDBService.isOffline().then(r=>{
+                if (r == false){
+                    console.info("Sync : " + this.databaseName);
+                    this.sync(this.serverURL + this.databaseName);
+                }
+            });
+        }
     }
 
     public fetch() {
@@ -134,10 +131,11 @@ export class PouchDBService {
         });
     } */
 
-
    
 
     public sync(remote: string) {
+        PouchDBService.dbCount++;
+        console.info("DB Opened : " + PouchDBService.dbCount);
         const remoteDatabase = new PouchDB(remote);
         this.database.sync(remoteDatabase, {
             live: true
