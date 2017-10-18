@@ -80,7 +80,7 @@ export class QuizComponent implements OnInit {
     private router: Router) {
       UserdbService.getInstance().then((inst:UserdbService)=>{
         this.userDB = inst;
-      });
+      }).catch(r=>console.log(r));
   }
 
   ngOnInit() {
@@ -148,7 +148,7 @@ export class QuizComponent implements OnInit {
     // get complexity for this quiz
     this.getComplexity().then((r:number)=>{
       this.C = r;
-    });
+    }).catch(r=>console.log(r));
 
     if (this.unitid) {
       // db key for Lesson evaluation
@@ -185,7 +185,7 @@ export class QuizComponent implements OnInit {
         this.dataFound = val;
         this.loaded = true;
         this.status = '';
-      });
+      }).catch(r=>console.log(r));
       this.userKey = "chapter_exam_";
       this.userDB.get(this.userKey+subPath).then((res:any)=>{
         if (res){
@@ -193,7 +193,7 @@ export class QuizComponent implements OnInit {
           if (res.tries) this.questionAttempts = res.tries+1;
           if (res.strake) this.strake = res.strake;
         }
-      });
+      }).catch(r=>console.log(r));
     } else {
       this.status = 'No quiz available.';
     }

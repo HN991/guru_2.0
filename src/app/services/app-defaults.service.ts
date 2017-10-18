@@ -20,7 +20,7 @@ export class AppDefaultsService {
           this.http.get('assets/app.json').toPromise().then(response => {
             this.Settings = response.json();
             resolve(this.Settings);
-          });
+          }).catch(r=>console.log(r));
         } else {
           reject(false);
         }
@@ -44,7 +44,7 @@ export class AppServerDefaultsService {
   public static init(){
     AppServerDefaultsService.getSettings().then(r=>{
       console.log(r);
-    });
+    }).catch(r=>console.log(r));
   }
 
   public static getSettings(){

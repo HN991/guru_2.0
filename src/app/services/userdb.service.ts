@@ -19,6 +19,15 @@ export class UserdbService extends PouchDBService {
     //UserdbService.instance = this;
   }
 
+  public put(id: string, document: any) {
+    return new Promise((resolve, reject) => {
+      super.put(id, document).then(r=>{
+        this.database.compact();
+        resolve(r);
+      }).catch(error=>reject(error));
+    });
+  }
+
   public static init(username:string){
     UserdbService.instance.databaseName = "user_"+username;
     UserdbService.instance.init();
@@ -31,7 +40,7 @@ export class UserdbService extends PouchDBService {
           UserdbService.instance = new UserdbService();
           UserdbService.init(user.userName);    
           resolve(UserdbService.instance);
-        });
+        }).catch(er=> console.log(er));
       } else {
         resolve(UserdbService.instance);
       }
@@ -59,7 +68,7 @@ export class UserdbService extends PouchDBService {
         }).catch(()=>{
           resolve([]);
         })
-      })
+      }).catch(r=>console.log(r));
     });
   }
 
@@ -132,8 +141,8 @@ export class UserdbService extends PouchDBService {
 
       UserdbService.getInstance().then((inst:UserdbService)=>{
         inst.put("knowladge", {knowlageMap: map})
-      });
-    })
+      }).catch(r=>console.log(r));
+    }).catch(r=>console.log(r));
   }
 
   public static getChapterKnowladge(c_id){
@@ -143,7 +152,7 @@ export class UserdbService extends PouchDBService {
           resolve (map[c_id].knowladge[map[c_id].knowladge.length-1]);
         else 
           resolve (-1);
-      })
+      }).catch(r=>console.log(r));
     })
   }
 
@@ -156,7 +165,7 @@ export class UserdbService extends PouchDBService {
         }
         else
           resolve (-1);
-      })
+      }).catch(r=>console.log(r));
     });
   }
 
@@ -170,7 +179,7 @@ export class UserdbService extends PouchDBService {
           }
         else
           resolve (-1);
-      })
+      }).catch(r=>console.log(r));
     })
   }
 

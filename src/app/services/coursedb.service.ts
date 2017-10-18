@@ -128,7 +128,7 @@ export class ChaptersDBService extends mainDB {
                     .toPromise().then((result:any) => {
                         ChaptersDBService.chapters = this.map(result.json().chapters);
                         resolve(ChaptersDBService.chapters);
-                    });
+                    }).catch(r=>console.log(r));
                 })
             }
         });
@@ -137,7 +137,7 @@ export class ChaptersDBService extends mainDB {
         return new Promise((resolve, reject) => {
             this.getAllChapters().then(res => {
                 resolve(ChaptersDBService.chapters[id]);
-            });
+            }).catch(r=>console.log(r));
         });
     }
 }
@@ -187,7 +187,7 @@ export class UnitsDBService extends mainDB {
                         });
                         
                         resolve(this.units[chapter_Id]);
-                    });
+                    }).catch(r=>console.log(r));
                 })
             }
         });        
@@ -206,7 +206,7 @@ export class UnitsDBService extends mainDB {
         return new Promise((resolve, reject) => {
             this.getAllUinits(chapter_Id).then(res => {
                 resolve(this.units[chapter_Id][id]);
-            });
+            }).catch(r=>console.log(r));
         });
     }
 }
@@ -225,7 +225,7 @@ export class LessonsDBService extends mainDB {
         super(); 
         UserdbService.getInstance().then((inst:UserdbService)=>{
             this.userDB = inst;
-        });
+        }).catch(r=>console.log(r));
 
        /*  UserdbService.knowladgeEvents.subscribe((result:knowladgeEventData)=>{
             let lesson = this.unit_lessons[result.chapter+"."+result.unit]
@@ -272,7 +272,7 @@ export class LessonsDBService extends mainDB {
                     }); */
 
                     resolve(this.unit_lessons[chapter_Id+"."+unit_Id]);
-                })
+                }).catch(r=>console.log(r));
             }
         });
     }
@@ -282,92 +282,8 @@ export class LessonsDBService extends mainDB {
             this.getLessons(chapter_id, unit_id).then(res => {
                 //resolve(this.lessons[id]);
                 resolve(res[id]);
-            });
+            }).catch(r=>console.log(r));
         });   
-    }
-}
-
-@Injectable()
-export class TextbookDBService extends mainDB {
-    data: any = false;
-    textbook:Textbook[];
-    constructor(private http: Http){ super(); }
-    
-    protected map(json:any){
-        let mapto = [];
-        json.forEach(element => {
-            let o:Textbook = <Textbook>element;
-            mapto[element.id]=o;
-        });
-        return mapto;
-    }
-    public getTextbook(){
-        return new Promise<any>((resolve, reject) => {
-            this.database.get("textbook")
-            .then( (result:any) =>{
-                this.textbook = this.map(result.textbook);
-                resolve(this.textbook);
-            }, error => {
-                this.http.get('assets/textbook.json?' + Date.now())
-                .toPromise().then((result:any) => {      
-                    this.textbook = this.map(result.json().textbook);
-                    resolve(this.textbook);
-                });
-            })
-        });
-    }
-
-    public getTextbookById(id: any){
-        return new Promise((resolve, reject) => {
-            this.getTextbook().then(res => {
-                this.textbook.forEach(element => {
-                    if (element.id == id) resolve(element);
-                });
-            });
-        });
-    }
-
-
-}
-
-@Injectable()
-export class ShortnoteDBService extends mainDB {
-    data: any = false;
-    shortnote:Shortnote[];
-    constructor(private http: Http){ super(); }
-
-    protected map(json:any){
-        let mapto = [];
-        json.forEach(element => {
-            let o:Shortnote = <Shortnote>element;
-            mapto[element.id]=o;
-        });
-        return mapto;
-    }
-    public getShortNotes(){
-        return new Promise<any>((resolve, reject) => {
-            this.database.get("shortnote")
-            .then( (result:any) =>{
-                this.shortnote = this.map(result.shortnote);
-                resolve(this.shortnote);
-            }, error => {
-                this.http.get('assets/shortnote.json?' + Date.now())
-                .toPromise().then((result:any) => {      
-                    this.shortnote = this.map(result.json().shortnote);
-                    resolve(this.shortnote);
-                });
-            })
-        });
-    }
-
-    public getShortNoteById(id: any){
-        return new Promise((resolve, reject) => {
-            this.getShortNotes().then(res => {
-                this.shortnote.forEach(element => {
-                    if (element.id == id) resolve(element);
-                });
-            });
-        });
     }
 }
 
@@ -403,10 +319,10 @@ export class ChapterListService{
                             les.knowladgeColor = UserdbService.getKnowladgeColor(-1);
                         });
                     });
-                });
+                }).catch(r=>console.log(r));
             });
             ChapterListService.events.emit(true);
-        });
+        }).catch(r=>console.log(r));
 
         LogginService.loginEvent.subscribe((data:any)=>{
             ChapterListService.reBuildKnowladgeMaps();
@@ -425,7 +341,7 @@ export class ChapterListService{
                 UserdbService.getChapterKnowladge(chap.id).then((k:number)=>{
                     chap.knowladge = k;
                     chap.knowladgeColor = UserdbService.getKnowladgeColor(k);
-                });
+                }).catch(r=>console.log(r));
 
                 if (ChapterListService._db[chap.id].units != undefined){
                     ChapterListService._db[chap.id].units.forEach((unit:Unit)=>{
@@ -435,7 +351,7 @@ export class ChapterListService{
                         UserdbService.getUnitKnowladge(chap.id, uid).then((k:number)=>{
                             unit.knowladge = k;
                             unit.knowladgeColor = UserdbService.getKnowladgeColor(k);
-                        });
+                        }).catch(r=>console.log(r));
 
                         unit.lessons.forEach((les:Lesson)=>{
                             let lid = les.id;
@@ -452,7 +368,7 @@ export class ChapterListService{
                     });
                 }
             });
-        });
+        }).catch(r=>console.log(r));
     }
 
     static get AllChapters(){

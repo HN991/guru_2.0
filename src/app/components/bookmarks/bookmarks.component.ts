@@ -19,8 +19,8 @@ export class BookmarksComponent implements AfterViewInit {
 
   ngAfterViewInit() {
     this.bookmarkService.getAllBookmarks().then((data: any) => {
-      this.allBookmarks = data ;
-    });
+      this.allBookmarks = data;
+    }).catch(r=>console.log(r));
   }
 
   goto(index: number){
@@ -30,7 +30,7 @@ export class BookmarksComponent implements AfterViewInit {
       if (result.data.type == 'lesson'){
         this.router.navigate([`${result.data.url}/${result.data.slide}/`+Date.now()]);
       }
-    });
+    }).catch(r=>console.log(r));
   }
 
   remove(index: number){

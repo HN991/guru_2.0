@@ -59,7 +59,8 @@ export class InteractiveComponent implements ContentComponentInterface, OnDestro
   loadInteractive(){
 
       console.log('Found Interactive');
-      this.questionBankService.find(this.data.c_chapter, this.data.c_unit, this.data.c_lesson, this.data.currentSlide+1).then((res: any) => {
+      this.questionBankService.find(this.data.c_chapter, this.data.c_unit, this.data.c_lesson, this.data.currentSlide+1)
+      .then((res: any) => {
         console.log(res);
         const quizes = res.docs;
 
@@ -106,8 +107,7 @@ export class InteractiveComponent implements ContentComponentInterface, OnDestro
         } else {
 
         }
-      });
-
+      }).catch(r=>console.log(r));
 
 
   }

@@ -1,6 +1,6 @@
 import { Component, AfterViewInit, OnInit, Input, Output, ViewChild, EventEmitter } from '@angular/core';
 import { Router, ActivatedRoute, Params }               from '@angular/router';
-import { ChapterListService, Chapter, Unit, TextbookDBService, ShortnoteDBService } from '../../services/coursedb.service';
+import { ChapterListService, Chapter, Unit } from '../../services/coursedb.service';
 import { IconService } from '../../services/icon.service';
 import { PageService } from '../../services/page.service';
 import { TdExpansionPanelComponent } from '@covalent/core';
@@ -16,12 +16,11 @@ export class SidebarComponent implements AfterViewInit {
   @Input() appdata: any = {view: false, settings: {}, user: {name: 'Kasun Jayawardana'}}; ;
   @Output() callBack: EventEmitter<Object> = new EventEmitter();
   selectedChapter: any = false;
-  selectedUnit: any = false;
+  selectedUnit: any;
 
   @ViewChild('courses') courses: TdExpansionPanelComponent;
 
   params;
-  current_page;
 
   constructor(
     private pageService: PageService,
@@ -37,11 +36,15 @@ export class SidebarComponent implements AfterViewInit {
     });
 
     this.pageService.route.subscribe(val => {
+      
+    });
+  }
+
+  ngAfterViewInit() {
+    setTimeout(()=> {
+      this.chapters = ChapterListService.AllChapters
       const pageData: string[] = this.pageService.getCurrentPageData();
-      this.current_page = val;
-
-      this.selectedUnit = undefined;
-
+      
       if (pageData[0] != 'unit') this.units = undefined;
 
       if (pageData[0] == 'chapter' || pageData[0] == 'unit'){
@@ -53,11 +56,8 @@ export class SidebarComponent implements AfterViewInit {
           this.selectedUnit = ChapterListService.getUnitById(chapter.id, Number(pageData[2]));
         }
       }
-    });
-  }
 
-  ngAfterViewInit() {
-    setTimeout(()=> this.chapters = ChapterListService.AllChapters ); 
+    });
   }
 
   unitClick(id: Number){

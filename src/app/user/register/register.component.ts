@@ -85,7 +85,7 @@ export class RegisterComponent implements OnInit {
         else{
           this.unameerr = "User already there";
         }
-      });
+      }).catch(r=>console.log(r));
     }
   }
 
@@ -107,7 +107,7 @@ export class RegisterComponent implements OnInit {
         console.log("False : " + data);
         this.unameerr = "Username already there";
       }
-    });
+    }).catch(r=>console.log(r));
   }
 
   validateEmail(email) {

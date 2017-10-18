@@ -150,7 +150,7 @@ export class LogginService {
           AlertService.alert("User already exist", "Please use another username.");
           resolve(false);
         }
-      })
+      }).catch(r=>console.log(r));
     });
     
   }
@@ -169,7 +169,7 @@ export class LogginService {
         }
         resolve(true);
       });
-    });
+    }).catch(r=>console.log(r));
   }
 
   public static getUser(){
@@ -195,7 +195,7 @@ export class LogginService {
         guestdb.close();
         guestdb.destroy();
         newUserdb.close();
-      })
+      }).catch(r=>console.log(r));
     })
     .catch(error => console.log(error) )
   }

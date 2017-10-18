@@ -12,6 +12,7 @@ import { DomSanitizer } from '@angular/platform-browser';
 import { MdSidenav } from '@angular/material';
 
 import { ChapterListService } from './services/coursedb.service';
+import { ChapterQuestionBankService, Question } from './services/chapter-question-bank.service';
 
 import { BookmarkService } from './components/bookmarks/service/bookmark.service';
 import { TagsService } from './components/tags/service/tags-add-dialog.service';
@@ -110,11 +111,17 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
         if (r == "ok"){
           this.router.navigate(['home']);
         }
-      })
+      }).catch(r=>console.log(r));
 
       ChapterListService.events.subscribe(val =>{
         this.courseChached = val;
       });
+
+      for(let i=1;i<=15;i++) {
+        let CQBService = new ChapterQuestionBankService();
+        CQBService.initialize("stb_science_chap"+i+"_qb");
+      }
+
       this.appInitializeTest();
     }
 

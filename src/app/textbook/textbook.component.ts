@@ -3,7 +3,7 @@ import { Component, Input, Output, EventEmitter,
   OnDestroy, OnInit } from '@angular/core';
 
 import { Router, ActivatedRoute, Params } from '@angular/router';
-import { ChapterListService, TextbookDBService, ShortnoteDBService } from '../services/coursedb.service';
+import { ChapterListService} from '../services/coursedb.service';
 import { MdButtonToggleGroup }            from '@angular/material';
 import { UserdbService }                  from '../services/userdb.service';
 import { IconService }                    from '../services/icon.service';
@@ -91,8 +91,6 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
     this.pageService.updatePageBreadCrumb(bc);
   }
   constructor(
-    private textbookDBService: TextbookDBService,
-    private shortnoteDBService: ShortnoteDBService,
     private route: ActivatedRoute,
     private router: Router,
     private pageService: PageService,
@@ -103,7 +101,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
 
       UserdbService.getInstance().then((inst:UserdbService)=>{
           this.userDB = inst;
-      });
+      }).catch(r=>console.log(r));
 
       this.subscriptions.push (this.pageService.route.subscribe(xpage => {
         this.type = this.pageService.getCurrentPage();

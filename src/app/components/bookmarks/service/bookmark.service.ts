@@ -25,7 +25,7 @@ export class BookmarkService {
   constructor(public dialog: MdDialog) {
     UserdbService.getInstance().then((inst:UserdbService)=>{
       BookmarkService.userDB = inst;
-    });
+    }).catch(r=>console.log(r));
   }
 
   public getAllBookmarks(){
@@ -42,8 +42,8 @@ export class BookmarkService {
             console.log(error);
             BookmarkService.bookmarks = [];
             resolve([]);
-          });
-        });
+          }).catch(r=>console.log(r));
+        }).catch(r=>console.log(r));
       }
     });
   }
@@ -51,11 +51,11 @@ export class BookmarkService {
   public getBookmark(index: number){
     return new Promise((resolve, reject) => {
       this.getAllBookmarks().then((result: Bookmark[]) => {
-          if (result.length > index)
-            resolve(result[index]);
-          else
-            resolve(false);
-      });
+        if (result.length > index)
+          resolve(result[index]);
+        else
+          resolve(false);
+      }).catch(r=>console.log(r));
     });
   }
 

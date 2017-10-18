@@ -1,7 +1,7 @@
 import { Component, Input, Output, NgModule, EventEmitter } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 import { MCQService } from './services/mcq.service';
-import { ChapterListService, TextbookDBService, ShortnoteDBService } from '../../services/coursedb.service';
+import { ChapterListService } from '../../services/coursedb.service';
 
 @Component({
   selector: 'mcq-window',

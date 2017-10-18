@@ -18,7 +18,7 @@ export class PouchDBService {
     public constructor() {
         AppDefaultsService.getSettings().then( (val:any) => {
             PouchDBService.offline = (val && val.offline == true);
-        });
+        }).catch(r=>console.log(r));
     }
 
     public set databaseName(value:string){

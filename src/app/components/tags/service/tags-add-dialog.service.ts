@@ -29,7 +29,7 @@ export class TagsService {
       this.userDB = inst;
       
       TagsService.getAllTags();
-    });
+    }).catch(r=>console.log(r));
   }
 
   setColor(color){
@@ -47,14 +47,14 @@ static getAllTags(){
      // } else {
         UserdbService.getInstance().then((inst:UserdbService) =>{
           inst.getalltags().then((result:any) => {
-          TagsService.alltags = result.docs;
-          resolve(TagsService.alltags);
-        }, error => {
-          console.log(error);
-          TagsService.alltags =[];
-          resolve([]);
-        });
-        })
+            TagsService.alltags = result.docs;
+            resolve(TagsService.alltags);
+          }, error => {
+            console.log(error);
+            TagsService.alltags =[];
+            resolve([]);
+          }).catch(r=>console.log(r));
+        }).catch(r=>console.log(r));
         
      // }
     });
@@ -65,7 +65,6 @@ public getTag(index){
       this.userDB.get(index).then((result:any) => {
           TagsService.tags=result.link;
             resolve(result);
-       
       })
       .catch(ec => {
           TagsService.tags =[];
@@ -105,11 +104,11 @@ public getTag(index){
                   this.userDB.put(val.value, {type:"tags",color :val.color,link: TagsService.tags});
                   this.ADDTAGS.emit("addtag");
                 }
-            })
+            }).catch(r=>console.log(r));
         }
         ds.unsubscribe();
       });
-    });
+    }).catch(r=>console.log(r));
   }
 
   public remove(selecttagindex,index){
