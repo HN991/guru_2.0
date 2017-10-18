@@ -37,7 +37,7 @@ export class LoginComponent implements OnInit {
         if(!data){
           this.errormsg = "Invaid username or password";
         }
-      });
+      }).catch(r=>console.log(r));
     // LogginService.login(true);
     }
   }

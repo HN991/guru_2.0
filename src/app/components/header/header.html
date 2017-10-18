@@ -32,8 +32,8 @@
 
       <span flex>
         <span *ngIf="breadCrumb">
-          <p *ngIf="pageTitle != ''" class="page_title">{{pageTitle}}</p>
-          <p class="page_title">
+          <p *ngIf="pageTitle !== ''" class="page_title">{{pageTitle}}</p>
+          <p *ngIf="breadCrumb.length > 0"  class="page_title">
             <a *ngFor="let crumb of breadCrumb; let i = index"
                 routerLink="{{crumb.url}}" routerLinkActive="active" tapSound="lesson" class="pagetitle-link">{{crumb.name}}<span *ngIf="i<breadCrumb.length-1" > <i class="material-icons" style="vertical-align: middle; font-size: 18px">keyboard_arrow_right</i> </span></a>
           </p>

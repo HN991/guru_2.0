@@ -10,6 +10,7 @@
     "upload": "cd dist && rsync -rave \"ssh -i /home/dananjaya/serverkeys/headstart_lms.pem\" ./* ubuntu@52.74.20.17:/data/test.headstart/smarttextbook/",
     "prod-u": "npm run prod && npm run upload",
     "prod-dist": "ng build --target=production --environment=prod --base-href=./ && rm -rf dist/assets/data && cd dist && zip dist.zip * -r && scp -i ~/serverkeys/headstart_lms.pem dist.zip ubuntu@52.74.20.17:~/ && cd ../..",
+    "upload-prod": "cd dist && rsync -rave \"ssh -i /home/dananjaya/serverkeys/headstart_lms.pem\" ./* ubuntu@52.74.20.17:/data/test.headstart/stb.headstart",
     "build-phonegap": "npm run prod --output-path phonegap/www && cp -r phonegap/res phonegap/www/ && cd phonegap && phonegap build android",
     "test-android": "npm run build-phonegap && cd phonegap/platforms/android/build/outputs/apk && adb install -r android-debug.apk",
     "test": "ng test",

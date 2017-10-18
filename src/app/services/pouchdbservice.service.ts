@@ -12,13 +12,23 @@ export class PouchDBService {
     protected database:PouchDB.Database<{}>;
     protected serverURL = 'http://52.187.174.120:5984/';
     public listener: EventEmitter<any> = new EventEmitter();
-    public static offline:boolean = true;
+    public static _offline:boolean = false;
+
+    public static isOffline(){
+        return new Promise((resolve, reject) => {
+            if (this._offline == undefined){
+                AppDefaultsService.getSettings().then( (val:any) => {
+                    PouchDBService._offline = (val && val.offline == true);
+                    resolve(PouchDBService._offline);
+                }).catch(r=>resolve(false));          
+            } else {
+                resolve(this._offline);
+            }
+        });
+    }
 
     //public constructor(private _zone: NgZone) {}
     public constructor() {
-        AppDefaultsService.getSettings().then( (val:any) => {
-            PouchDBService.offline = (val && val.offline == true);
-        });
     }
 
     public set databaseName(value:string){
@@ -36,7 +46,9 @@ export class PouchDBService {
             //this.isInstantiated = true;
         //}
         
-        if (!PouchDBService.offline) this.sync(this.serverURL + this.databaseName);
+        PouchDBService.isOffline().then(r=>{
+            if (r == false) this.sync(this.serverURL + this.databaseName);
+        });
 
         /* this.getChangeListener().subscribe(data => {
             if (PouchDBService.offline) return;

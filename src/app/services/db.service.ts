@@ -18,7 +18,7 @@ export class DB {
                 this.http.get('assets/db.json?' + Date.now()).toPromise().then(response => {
                     this.data = response.json();
                     resolve(this.data);
-                });
+                }).catch(r=>console.log(r));
             }
         });
     }
@@ -27,7 +27,7 @@ export class DB {
         return new Promise((resolve, reject) => {
             this.getData().then((data: any) => {
                 resolve(data.chapters);
-            });
+            }).catch(r=>console.log(r));
         });
     }
 
@@ -37,7 +37,7 @@ export class DB {
                 data.forEach((element: any) => {
                     if (Object(element).id == id) resolve(element);
                 });
-            });
+            }).catch(r=>console.log(r));
         });
     }
 
@@ -46,7 +46,7 @@ export class DB {
         return new Promise((resolve, reject) => {
             this.getChapterById(chapterId).then((data: any) => {
                 resolve(data.units);
-            });
+            }).catch(r=>console.log(r));
         });
     }
 
@@ -56,7 +56,7 @@ export class DB {
                 data.forEach((element: any) => {
                     if (Object(element).id == UnitId) resolve(element);
                 });
-            });
+            }).catch(r=>console.log(r));
         });
     }
 
@@ -65,7 +65,7 @@ export class DB {
         return new Promise((resolve, reject) => {
             this.getUnitById(chapterId, UnitId).then((data: any) => {
                 resolve(data.lessons);
-            });
+            }).catch(r=>console.log(r));
         });
     }
 
@@ -75,7 +75,7 @@ export class DB {
                 data.forEach((element: any) => {
                     if (Object(element).id == lessonId) resolve(element);
                 });
-            });
+            }).catch(r=>console.log(r));
         });
     }
 
@@ -89,7 +89,7 @@ export class DB {
         return new Promise((resolve, reject) => {
             this.getData().then((data: any) => {
                 resolve(data.textbook);
-            });
+            }).catch(r=>console.log(r));
         });
     }
 
@@ -100,7 +100,7 @@ export class DB {
                     //if (Object(element) == "textbook")
                     resolve(Object(data).textbook);
                 //});
-            });
+            }).catch(r=>console.log(r));
         });
     }
 
@@ -109,7 +109,7 @@ export class DB {
         return new Promise((resolve, reject) => {
             this.getData().then((data: any) => {
                 resolve(data.shortnote);
-            });
+            }).catch(r=>console.log(r));
         });
     }
 
@@ -117,7 +117,7 @@ export class DB {
         return new Promise((resolve, reject) => {
             this.getLessonById(chapterId, UnitId, lessonId).then((data: any) => {
                 resolve(Object(data).shortnote);
-            });
+            }).catch(r=>console.log(r));
         });
     }
 

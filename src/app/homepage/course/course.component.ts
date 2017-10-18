@@ -1,8 +1,7 @@
 import { Component, OnInit, AfterViewInit, Input, Output, EventEmitter } from '@angular/core';
 import { Router, ActivatedRoute, Params } from '@angular/router';
 
-import { ChapterListService, Chapter, Unit,
-  TextbookDBService, ShortnoteDBService } from '../../services/coursedb.service';
+import { ChapterListService, Chapter, Unit } from '../../services/coursedb.service';
 import { IconService } from '../../services/icon.service';
 import { PageService } from '../../services/page.service';
 import { UserdbService } from '../../services/userdb.service';
@@ -28,7 +27,7 @@ export class InfoComponent implements OnInit {
   ) {
     UserdbService.getInstance().then((inst:UserdbService)=>{
       this.userDB = inst;
-    });
+    }).catch(r=>console.log(r));
   }
 
   subscriptions = [];

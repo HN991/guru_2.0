@@ -23,12 +23,6 @@
     &.large {
       height: 100px;
     }
-    /*/deep/ .mat-toolbar-layout{
-        &, .mat-toolbar-row{
-           height: 50px;
-           min-height: 50px;
-        }
-    }*/
   }
   /deep/ md-toolbar-row {
     height: 0px;

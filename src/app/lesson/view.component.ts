@@ -16,7 +16,7 @@ import { McqComponent } from './activities/mcq/mcq.component';
 import { PageService } from '../services/page.service';
 import { BookmarkService } from '../components/bookmarks/service/bookmark.service';
 import { TagsService } from '../components/tags/service/tags-add-dialog.service';
-import { ChapterListService, TextbookDBService, ShortnoteDBService } from '../services/coursedb.service';
+import { ChapterListService } from '../services/coursedb.service';
 import { QuestionBankDBService } from '../services/questionbank.dbservice.service';
 
 import { MdDialog, MdDialogRef } from '@angular/material';

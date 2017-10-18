@@ -23,7 +23,7 @@
             </span>
         </md-list>
     </td-expansion-panel>
-    <td-expansion-panel *ngIf="selectedUnit"
+    <td-expansion-panel *ngIf="selectedUnit !== undefined"
             #unitspanel expand="true"
             label = "{{selectedChapter.name}}"
             id="units" tapSound="button">
