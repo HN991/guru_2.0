@@ -90,7 +90,7 @@ export class EndComponent implements OnInit {
         link = `exam/${this.chapter}/${this.unit}/${this.lesson}`;
         break;
       case 'shortnote':
-        link = `shortnote/${this.chapter}/${this.unit}/${this.lesson}`;
+        link = `shortnote/${this.chapter}/${this.unit}`;
         break;
       case 'activity':
         link = `activity/${this.chapter}/${this.unit}/${this.lesson}`;

@@ -210,7 +210,7 @@ export class HeaderComponent {
 
   gotoShortnotes() {
     let pdata = this.pageService.getCurrentPageData();
-    this.router.navigate(['shortnote', pdata[1], pdata[2], pdata[3]]);
+    this.router.navigate(['shortnote', pdata[1], pdata[2] ]);
   }
 
   gotoTextBook() {
@@ -220,7 +220,7 @@ export class HeaderComponent {
 
   gotoActivitiy() {
     let pdata = this.pageService.getCurrentPageData();
-    this.router.navigate(['activities', pdata[1], pdata[2], pdata[3]]);
+    this.router.navigate(['activities', pdata[1], pdata[2] ]);
   }
 
   textbook() {

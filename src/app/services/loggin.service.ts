@@ -33,6 +33,7 @@ export class LogginService {
     this.databaseName = LogginService.databaseName;
     this.init(); */
     //LogginService.db = new PouchDB(LogginService.serverURL + "dbusers", {skip_setup: true});
+    LogginService._isLogged = false;
   }
 
   public static getInstance(){

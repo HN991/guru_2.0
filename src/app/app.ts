@@ -102,6 +102,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
         this.appDefaultsLoaded = val;
       });
 
+      //LogginService.login(false);
       LogginService.loginEvent.subscribe(val =>{
         this.userLoggerd = val;
       });
