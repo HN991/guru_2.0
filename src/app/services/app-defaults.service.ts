@@ -1,7 +1,6 @@
 import { Injectable, EventEmitter } from '@angular/core';
 import { Headers, Http } from '@angular/http';
-import { PouchDBService } from './pouchdbservice.service';
-import { UserdbService, knowladgeColor } from './userdb.service';
+import * as PouchDB from 'pouchdb';
 
 @Injectable()
 export class AppDefaultsService {
@@ -31,13 +30,14 @@ export class AppDefaultsService {
 
 }
 
-
 export class AppServerDefaultsService {
   private static Settings:any;
   private static http: Http;
-  private static pouchDBService:PouchDBService;
+  protected static serverURL = 'http://52.187.174.120:5984/';
   public static events:EventEmitter<any> = new EventEmitter();
   
+  public static knowladge_colors;
+
   constructor(private _http: Http ) {
   }
 
@@ -52,18 +52,15 @@ export class AppServerDefaultsService {
       if (this.Settings !== undefined){
         resolve(this.Settings);
       } else {
-        let _pouchDBService:PouchDBService = new PouchDBService();
-        _pouchDBService.databaseName = "stb_science";
-        _pouchDBService.init();
-        AppServerDefaultsService.pouchDBService = _pouchDBService;
+        let _pouchDBService = new PouchDB(this.serverURL + "stb_science", {skip_setup: true});
         _pouchDBService.get('settings').then((response:any) => {
           this.Settings = response;
-          UserdbService.setKnowladgeColors = response.knowladge_colors;
-          resolve(this.Settings);
+          AppServerDefaultsService.knowladge_colors = response.knowladge_colors;
           AppServerDefaultsService.events.emit(true);
+          resolve(this.Settings);
         }).catch(r=>{
-          reject(false)
           AppServerDefaultsService.events.emit(false);
+          reject(false);
         });
       }
     });

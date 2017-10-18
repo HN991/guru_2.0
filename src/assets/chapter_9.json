@@ -17,7 +17,7 @@
                     "content": [
                         {
                             "id": "1",
-                            "name": "උෂ්ණත්වය - හැඳින්වීම",
+                            "name": "",
                             "type": "video",
                             "data": {
                                 "url": [
@@ -48,7 +48,7 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_03mp4",
+                                        "src": "videos\/slide_03.mp4",
                                         "type": "video\/mp4"
                                     }
                                 ]
@@ -242,53 +242,60 @@
                                     }
                                 ]
                             }
+                        },
+                        {
+                            "id": "7",
+                            "name": "සෙල්සියස් සහ කෙල්වින් උෂ්ණත්ව පරිමාණ අතර සම්බන්ධතාව",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_15.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
                         }
                     ]
                 },
                 {
-                    "id": 6,
+                    "id": 5,
                     "color": "#62ff00",
-                    "name": "සාරාංශය",
+                    "name": "ක්‍රියාකාරකම",
                     "exam": [],
                     "shortnote": 1,
                     "textbook": 12,
                     "activity": [],
                     "content": [
-                        {
-                            "id": "",
-                            "name": "සාරාංශය",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "videos\/slide_16.mp4",
-                                        "type": "video\/mp4"
-                                    }
-                                ]
-                            }
-                        },
+                     
                         {
                             "id": "1",
-                            "name": "අභ්‍යාසය 1",
+                            "name": "ක්‍රියාකාරකම",
                             "type": "activity",
                             "data": {
-                                "url": [
-                                    {
                                         "id": "slide_17",
                                         "url": "html5\/slide_17\/slide_17.js",
                                         "call": "slide_17"
-                                    }
-                                ]
                             }
                         },
                         {
-                            "id": "1",
-                            "name": "අභ්‍යාසය 1",
+                            "id": "2",
+                            "name": "ක්‍රියාකාරකම",
+                            "type": "activity",
+                            "data": {
+                                        "id": "slide_18",
+                                        "url": "html5\/slide_18\/slide_18.js",
+                                        "call": "slide_18"
+                            }
+                        },
+                        {
+                            "id": "3",
+                            "name": "ක්‍රියාකාරකම",
                             "type": "activity",
                             "data": {
                                 "url": [
                                     {
-                                        "id": "slide_18",
+                                        "id": "slide_19",
                                         "url": "html5\/slide_18\/slide_18.js",
                                         "call": "slide_18"
                                     }
@@ -698,7 +705,7 @@
                 {
                     "id": 1,
                     "color": "#62ff00",
-                    "name": "පදාර්ථයේ අවස්ථා විපර්යාස - හැඳින්වීම",
+                    "name": "හැඳින්වීම",
                     "exam": [],
                     "shortnote": 1,
                     "textbook": 11,
@@ -706,7 +713,7 @@
                     "content": [
                         {
                             "id": "1",
-                            "name": "පදාර්ථයේ අවස්ථා විපර්යාස - හැඳින්වීම",
+                            "name": "",
                             "type": "video",
                             "data": {
                                 "url": [
@@ -748,7 +755,7 @@
                 {
                     "id": 2,
                     "color": "#62ff00",
-                    "name": "පදාර්ථයේ අවස්ථා විපර්යාස",
+                    "name": "ද්‍රවාංකය,හිමාංකය හා තාපාංකය ",
                     "exam": [],
                     "shortnote": 1,
                     "textbook": 12,
@@ -770,12 +777,11 @@
                         {
                             "id": "2",
                             "name": "හිමාංකය",
-                            "type": "activity",
+                            "type": "video",
                             "data": {
-                                "id": "slide_04",
-                                "url": "html5\/slide_04\/slide_05.js",
-                                "call": "slide_04"
-                            }
+                                        "src": "videos\/slide_05.mp4",
+                                        "type": "video\/mp4"
+                                    }
                         },
                         {
                             "id": "3",
@@ -789,9 +795,22 @@
                                     }
                                 ]
                             }
-                        },
+                        }
+                    ]
+                },
+           
+                 {
+                    "id": 3,
+                    "color": "#62ff00",
+                    "name": "ගුප්ත තාපය",
+                    "exam": [],
+                    "shortnote": 1,
+                    "textbook": 12,
+                    "activity": [],
+                    "content": [
+                     
                         {
-                            "id": "4",
+                            "id": "1",
                             "name": "ගුප්ත තාපය",
                             "type": "video",
                             "data": {
@@ -804,7 +823,7 @@
                             }
                         },
                         {
-                            "id": "5",
+                            "id": "2",
                             "name": "විලයනයේ ගුප්ත තාපය",
                             "type": "video",
                             "data": {
@@ -817,7 +836,7 @@
                             }
                         },
                         {
-                            "id": "6",
+                            "id": "3",
                             "name": "වාෂ්පීකරණයේ ගුප්ත තාපය",
                             "type": "activity",
                             "data": {
@@ -827,7 +846,7 @@
                             }
                         },
                         {
-                            "id": "7",
+                            "id": "4",
                             "name": "වාෂ්පීකරණය සහ වාෂ්පීභවනය",
                             "type": "video",
                             "data": {
@@ -838,10 +857,23 @@
                                     }
                                 ]
                             }
-                        },
+                        }
+                   
+                    ]
+                },
+                    {
+                    "id": 4,
+                    "color": "#62ff00",
+                    "name": "ක්‍රියාකාරකම ",
+                    "exam": [],
+                    "shortnote": 1,
+                    "textbook": 12,
+                    "activity": [],
+                    "content": [
+                    
                         {
-                            "id": "8",
-                            "name": "අභ්‍යාසය 1",
+                            "id": "1",
+                            "name": "ක්‍රියාකාරකම",
                             "type": "activity",
                             "data": {
                                 "id": "slide_11",
@@ -850,8 +882,8 @@
                             }
                         },
                         {
-                            "id": "9",
-                            "name": "අභ්‍යාසය 2",
+                            "id": "2",
+                            "name": "ක්‍රියාකාරකම",
                             "type": "activity",
                             "data": {
                                 "id": "slide_12",
@@ -861,6 +893,7 @@
                         }
                     ]
                 }
+
             ]
         },
         {
@@ -871,7 +904,7 @@
                 {
                     "id": 1,
                     "color": "#62ff00",
-                    "name": "තාපජ ප‍්‍රසාරණය - හැඳින්වීම",
+                    "name": "හැඳින්වීම",
                     "exam": [],
                     "shortnote": 1,
                     "textbook": 11,
@@ -879,7 +912,7 @@
                     "content": [
                         {
                             "id": "1",
-                            "name": "තාපජ ප‍්‍රසාරණය - හැඳින්වීම",
+                            "name": "",
                             "type": "video",
                             "data": {
                                 "url": [
@@ -902,21 +935,10 @@
                                     }
                                 ]
                             }
-                        }
-                    ]
-                },
-                {
-                    "id": 2,
-                    "color": "#62ff00",
-                    "name": "තාපජ ප‍්‍රසාරණය ",
-                    "exam": [],
-                    "shortnote": 1,
-                    "textbook": 11,
-                    "activity": [],
-                    "content": [
+                        },
                         {
-                            "id": "1",
-                            "name": "තාපජ ප‍්‍රසාරණය ",
+                            "id": "3",
+                            "name": "තාපජ ප‍්‍රසාරණය - හැඳින්වීම",
                             "type": "video",
                             "data": {
                                 "url": [
@@ -926,21 +948,10 @@
                                     }
                                 ]
                             }
-                        }
-                    ]
-                },
-                {
-                    "id": 3,
-                    "color": "#62ff00",
-                    "name": "ප‍්‍රසාරණය හා සංකෝචනය",
-                    "exam": [],
-                    "shortnote": 1,
-                    "textbook": 12,
-                    "activity": [],
-                    "content": [
-                        {
-                            "id": "1",
-                            "name": "ප‍්‍රසාරණය හා සංකෝචනය",
+                        },
+                         {
+                            "id": "4",
+                            "name": "ප‍්‍රසාරණය හා සංකෝචනය හැඳින්වීම",
                             "type": "video",
                             "data": {
                                 "url": [
@@ -950,20 +961,9 @@
                                     }
                                 ]
                             }
-                        }
-                    ]
-                },
-                {
-                    "id": 4,
-                    "color": "#62ff00",
-                    "name": "ප‍්‍රසාරණය",
-                    "exam": [],
-                    "shortnote": 1,
-                    "textbook": 12,
-                    "activity": [],
-                    "content": [
+                        },
                         {
-                            "id": "1",
+                            "id": "5",
                             "name": "ප‍්‍රසාරණය",
                             "type": "video",
                             "data": {
@@ -977,8 +977,9 @@
                         }
                     ]
                 },
+              
                 {
-                    "id": 4,
+                    "id": 2,
                     "color": "#62ff00",
                     "name": "ඝන ද්‍රව්‍යවල ප‍්‍රසාරණය",
                     "exam": [],
@@ -1041,7 +1042,7 @@
                     ]
                 },
                 {
-                    "id": 5,
+                    "id": 3,
                     "color": "#62ff00",
                     "name": "ද්‍රව ප‍්‍රසාරණය",
                     "exam": [],
@@ -1087,10 +1088,23 @@
                                     }
                                 ]
                             }
-                        },
+                        }
+                        
+                    ]
+                },
+                  {
+                    "id": 4,
+                    "color": "#62ff00",
+                    "name": "වායු ප‍්‍රසාරණය ",
+                    "exam": [],
+                    "shortnote": 1,
+                    "textbook": 12,
+                    "activity": [],
+                    "content": [
+                       
                         {
-                            "id": "4",
-                            "name": "ද්‍රව ප‍්‍රසාරණය",
+                            "id": "1",
+                            "name": "වායු ප‍්‍රසාරණය ",
                             "type": "video",
                             "data": {
                                 "url": [
@@ -1102,8 +1116,8 @@
                             }
                         },
                         {
-                            "id": "5",
-                            "name": "ද්‍රව ප‍්‍රසාරණය",
+                            "id": "2",
+                            "name": "වායු ප‍්‍රසාරණය ",
                             "type": "video",
                             "data": {
                                 "url": [
@@ -1113,21 +1127,10 @@
                                     }
                                 ]
                             }
-                        }
-                    ]
-                },
-                {
-                    "id": 6,
-                    "color": "#62ff00",
-                    "name": "සාරාංශය",
-                    "exam": [],
-                    "shortnote": 1,
-                    "textbook": 12,
-                    "activity": [],
-                    "content": [
+                        },
                         {
-                            "id": "",
-                            "name": "සාරාංශය",
+                            "id": "3",
+                            "name": "තාපජ ප‍්‍රසාරණය -සාරාංශය",
                             "type": "video",
                             "data": {
                                 "url": [
@@ -1140,10 +1143,11 @@
                         }
                     ]
                 },
+                
                 {
-                    "id": 6,
+                    "id": 5,
                     "color": "#62ff00",
-                    "name": "කාච",
+                    "name": "ක්‍රියාකාරකම",
                     "exam": [],
                     "shortnote": 1,
                     "textbook": 5,
@@ -1151,7 +1155,7 @@
                     "content": [
                         {
                             "id": "1",
-                            "name": "අභ්‍යාසය 1",
+                            "name": "ක්‍රියාකාරකම",
                             "type": "activity",
                             "data": {
                                 "url": [
@@ -1188,7 +1192,7 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_17.mp4",
+                                        "src": "videos\/slide_01.mp4",
                                         "type": "video\/mp4"
                                     }
                                 ]
@@ -1201,7 +1205,33 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_16.mp4",
+                                        "src": "videos\/slide_02.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                         {
+                            "id": "3",
+                            "name": "තාප සංක‍්‍රාමණය - හැඳින්වීම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_03.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "4",
+                            "name": "තාප සංක‍්‍රාමණය - හැඳින්වීම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_04.mp4",
                                         "type": "video\/mp4"
                                     }
                                 ]
@@ -1212,7 +1242,7 @@
                 {
                     "id": 2,
                     "color": "#62ff00",
-                    "name": "තාප සංක‍්‍රාමණය",
+                    "name": "අංශුවල චාලක ශක්තිය තාප සංක‍්‍රාමණය වන ආකාර",
                     "exam": [],
                     "shortnote": 1,
                     "textbook": 12,
@@ -1220,12 +1250,12 @@
                     "content": [
                         {
                             "id": "1",
-                            "name": "තාප සංක‍්‍රාමණය",
+                            "name": "අංශුවල චාලක ශක්තිය ",
                             "type": "video",
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_17.mp4",
+                                        "src": "videos\/slide_05.mp4",
                                         "type": "video\/mp4"
                                     }
                                 ]
@@ -1238,7 +1268,7 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_18.mp4",
+                                        "src": "videos\/slide_06.mp4",
                                         "type": "video\/mp4"
                                     }
                                 ]
@@ -1251,7 +1281,7 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_19.mp4",
+                                        "src": "videos\/slide_07.mp4",
                                         "type": "video\/mp4"
                                     }
                                 ]
@@ -1275,7 +1305,7 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_20.mp4",
+                                        "src": "videos\/slide_08.mp4",
                                         "type": "video\/mp4"
                                     }
                                 ]
@@ -1283,12 +1313,38 @@
                         },
                         {
                             "id": "2",
+                            "name": "සන්නයනය ",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_09.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "3",
+                            "name": "සන්නයනය ",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_10.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "4",
                             "name": "තාප සන්නායක සහ තාප කුසන්නායක ",
                             "type": "video",
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_21.mp4",
+                                        "src": "videos\/slide_11.mp4",
                                         "type": "video\/mp4"
                                     }
                                 ]
@@ -1312,57 +1368,99 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_22.mp4",
+                                        "src": "videos\/slide_12.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                         {
+                            "id": "2",
+                            "name": "සංවහනය ",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_13.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                         {
+                            "id": "3",
+                            "name": "සංවහනය ",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_14.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                         {
+                            "id": "4",
+                            "name": "සංවහනය ",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_15.mp4",
                                         "type": "video\/mp4"
                                     }
                                 ]
                             }
                         },
                         {
-                            "id": "2",
+                            "id": "5",
                             "name": "සංවහනය - ප‍්‍රායෝගික යෙදීම් ",
                             "type": "video",
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_23.mp4",
-                                        "type": "video\/mp4"
-                                    }
-                                ]
-                            }
-                        }
-                    ]
-                },
-                {
-                    "id": 6,
-                    "color": "#62ff00",
-                    "name": "මුහුදු සුළං සහ ගොඩ සුළං ",
-                    "exam": [],
-                    "shortnote": 1,
-                    "textbook": 13,
-                    "activity": [],
-                    "content": [
-                        {
-                            "id": "1",
-                            "name": "මුහුදු සුළං සහ ගොඩ සුළං ",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "videos\/slide_24.mp4",
+                                        "src": "videos\/slide_16.mp4",
                                         "type": "video\/mp4"
                                     }
                                 ]
                             }
                         },
                         {
-                            "id": "2",
+                            "id": "6",
+                            "name": "සංවහනය - ප‍්‍රායෝගික යෙදීම් ",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_17.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        
+                        {
+                            "id": "7",
                             "name": "මුහුදු සුළං සහ ගොඩ සුළං ",
                             "type": "video",
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_25.mp4",
+                                        "src": "videos\/slide_18.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "8",
+                            "name": "මුහුදු සුළං සහ ගොඩ සුළං ",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_19.mp4",
                                         "type": "video\/mp4"
                                     }
                                 ]
@@ -1370,6 +1468,7 @@
                         }
                     ]
                 },
+               
                 {
                     "id": 7,
                     "color": "#62ff00",
@@ -1386,7 +1485,7 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos\/slide_26.mp4",
+                                        "src": "videos\/slide_20.mp4",
                                         "type": "video\/mp4"
                                     }
                                 ]
@@ -1394,6 +1493,84 @@
                         },
                         {
                             "id": "2",
+                            "name": "විකිරණය ",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_21.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "3",
+                            "name": "විකිරණය ",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_22.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "4",
+                            "name": "විකිරණය ",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_23.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "5",
+                            "name": "විකිරණය - ප‍්‍රායෝගික යෙදීම්   ",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_24.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "6",
+                            "name": "විකිරණය - ප‍්‍රායෝගික යෙදීම්   ",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_25.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "7",
+                            "name": "විකිරණය - ප‍්‍රායෝගික යෙදීම්   ",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_26.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "8",
                             "name": "විකිරණය - ප‍්‍රායෝගික යෙදීම්   ",
                             "type": "video",
                             "data": {
@@ -1406,7 +1583,7 @@
                             }
                         },
                         {
-                            "id": "3",
+                            "id": "9",
                             "name": "විකිරණ තාපය අවශෝෂණය සහ පරාවර්තනය ",
                             "type": "video",
                             "data": {
@@ -1419,7 +1596,7 @@
                             }
                         },
                         {
-                            "id": "4",
+                            "id": "10",
                             "name": "විකිරණය – භාවිත   ",
                             "type": "video",
                             "data": {
@@ -1430,21 +1607,10 @@
                                     }
                                 ]
                             }
-                        }
-                    ]
-                },
-                {
-                    "id": 8,
-                    "color": "#62ff00",
-                    "name": "සාරාංශය ",
-                    "exam": [],
-                    "shortnote": 1,
-                    "textbook": 13,
-                    "activity": [],
-                    "content": [
+                        },
                         {
-                            "id": "1",
-                            "name": "සාරාංශය ",
+                            "id": "11",
+                            "name": "තාප සංක‍්‍රාමණය - සාරාංශය ",
                             "type": "video",
                             "data": {
                                 "url": [
@@ -1457,10 +1623,11 @@
                         }
                     ]
                 },
+               
                 {
                     "id": 9,
                     "color": "#62ff00",
-                    "name": "වක‍්‍ර දර්පණ - අභ්‍යාසය 1",
+                    "name": "ක්‍රියාකාරකම ",
                     "exam": [],
                     "shortnote": 1,
                     "textbook": 5,
@@ -1468,7 +1635,7 @@
                     "content": [
                         {
                             "id": "1",
-                            "name": "අභ්‍යාසය 1",
+                            "name": "ක්‍රියාකාරකම ",
                             "type": "activity",
                             "data": {
                                 "id": "slide_31",
@@ -1478,7 +1645,7 @@
                         },
                         {
                             "id": "2",
-                            "name": "අභ්‍යාසය 2",
+                            "name": "ක්‍රියාකාරකම ",
                             "type": "activity",
                             "data": {
                                 "id": "slide_32",

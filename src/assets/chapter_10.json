@@ -489,9 +489,9 @@
                             "name": "ක්‍රියාකාරකම ",
                             "type": "activity",
                             "data": {
-                                "id": "slide_09",
-                                "url": "html5/slide_09/slide_10.js",
-                                "call": "slide_10"
+                                "id": "slide_20",
+                                "url": "html5/slide_20/slide_20.js",
+                                "call": "slide_20"
                             }
                         }
                     ]
@@ -506,15 +506,15 @@
                 {
                     "id": 1,
                     "color": "#62ff00",
-                    "name": "ගෘහ විද්‍යුත් පරිපථ - හැඳින්වීම",
+                    "name": "හැඳින්වීම",
                     "exam": [],
                     "shortnote": 1,
                     "textbook": 5,
                     "activity": [],
                     "content": [
-                        {
+                         {
                             "id": "1",
-                            "name": "ගෘහ විද්‍යුත් පරිපථ - හැඳින්වීම",
+                            "name": "",
                             "type": "video",
                             "data": {
                                 "url": [
@@ -537,21 +537,10 @@
                                     }
                                 ]
                             }
-                        }
-                    ]
-                },
-                {
-                    "id": 2,
-                    "color": "#62ff00",
-                    "name": "ගෘහ විද්‍යුත් පරිපථයේ හැඳින්වීම ",
-                    "exam": [],
-                    "shortnote": 1,
-                    "textbook": 5,
-                    "activity": [],
-                    "content": [
+                        },
                         {
-                            "id": "1",
-                            "name": "ගෘහ විද්‍යුත් පරිපථයේ හැඳින්වීම ",
+                            "id": "3",
+                            "name": "ගෘහ විද්‍යුත් පරිපථ - හැඳින්වීම",
                             "type": "video",
                             "data": {
                                 "url": [
@@ -561,21 +550,10 @@
                                     }
                                 ]
                             }
-                        }
-                    ]
-                },
-                {
-                    "id": 3,
-                    "color": "#62ff00",
-                    "name": "ගෘහ විද්‍යුත් පරිපථ   ",
-                    "exam": [],
-                    "shortnote": 1,
-                    "textbook": 5,
-                    "activity": [],
-                    "content": [
+                        },
                         {
-                            "id": "1",
-                            "name": "විදුලි නිපදවීම සහ සම්පේ‍්‍රෂණය  ",
+                                "id": "4",
+                            "name": "ගෘහ විද්‍යුත් පරිපථ – විදුලි නිපදවීම සහ සම්පේ‍්‍රෂණය",
                             "type": "video",
                             "data": {
                                 "url": [
@@ -586,12 +564,15 @@
                                 ]
                             }
                         }
+                        
+                        
+                        
                     ]
                 },
                 {
-                    "id": 4,
+                    "id": 2,
                     "color": "#62ff00",
-                    "name": "ගෘහ විද්‍යුත් පරිපථයක උපාංග ",
+                    "name": "ගෘහ විද්‍යුත් පරිපථයක උපාංග",
                     "exam": [],
                     "shortnote": 1,
                     "textbook": 5,
@@ -599,7 +580,7 @@
                     "content": [
                         {
                             "id": "1",
-                            "name": "ගෘහ විද්‍යුත් පරිපථයක උපාංග  ",
+                            "name": "ගෘහ විද්‍යුත් පරිපථයක උපාංග ",
                             "type": "video",
                             "data": {
                                 "url": [
@@ -611,8 +592,9 @@
                             }
                         },
                         {
+
                             "id": "2",
-                            "name": "අධිධාරා පරිපථ බිඳිනය ",
+                            "name": "අධිධාරා පරිපථ බිඳිනය",
                             "type": "video",
                             "data": {
                                 "url": [
@@ -624,8 +606,9 @@
                             }
                         },
                         {
+
                             "id": "3",
-                            "name": "විදුලි මීටරය  ",
+                            "name": "විදුලි මීටරය",
                             "type": "video",
                             "data": {
                                 "url": [
@@ -637,8 +620,9 @@
                             }
                         },
                         {
+
                             "id": "4",
-                            "name": "වෙන්කරණය / ප‍්‍රධාන සවිච්චය  ",
+                            "name": "වෙන්කරණය/ප‍්‍රධාන සවිච්චය",
                             "type": "video",
                             "data": {
                                 "url": [
@@ -650,8 +634,9 @@
                             }
                         },
                         {
+
                             "id": "5",
-                            "name": "ශේෂ ධාරා පරිපථ බිඳිනය ",
+                            "name": "ශේෂ ධාරා පරිපථ බිඳිනය",
                             "type": "video",
                             "data": {
                                 "url": [
@@ -663,8 +648,9 @@
                             }
                         },
                         {
+
                             "id": "6",
-                            "name": "විබෙදුම් පෙට්ටිය ",
+                            "name": "විබෙදුම් පෙට්ටිය",
                             "type": "video",
                             "data": {
                                 "url": [
@@ -676,6 +662,7 @@
                             }
                         },
                         {
+
                             "id": "7",
                             "name": "සිඟිති පරිපථ බිඳින",
                             "type": "video",
@@ -688,22 +675,20 @@
                                 ]
                             }
                         },
-                        {
+                         {
                             "id": "8",
-                            "name": "ස්විච්ච සහ කෙවෙනි – ස්විච්ච ",
-                            "type": "video",
+                            "name": "ස්විච්ච සහ කෙවෙනි – ස්විච්ච",
+                            "type": "activity",
                             "data": {
-                                "url": [
-                                    {
-                                        "src": "videos/slide_12.mp4",
-                                        "type": "video/mp4"
-                                    }
-                                ]
+                                "id": "slide_12",
+                                "url": "html5/slide_12/slide_12.js",
+                                "call": "slide_12"
                             }
                         },
                         {
+
                             "id": "9",
-                            "name": "ස්විච්ච සහ කෙවෙනි – කෙවෙනි ",
+                            "name": "ස්විච්ච සහ කෙවෙනි – කෙවෙනි",
                             "type": "video",
                             "data": {
                                 "url": [
@@ -715,6 +700,7 @@
                             }
                         },
                         {
+
                             "id": "10",
                             "name": "සම්බන්ධක රැහැන්",
                             "type": "video",
@@ -726,21 +712,11 @@
                                     }
                                 ]
                             }
-                        }
-                    ]
-                },
-                {
-                    "id": 5,
-                    "color": "#62ff00",
-                    "name": "ගෘහ විද්‍යුත් පරිපථයක උපාංග – සාරාංශය  ",
-                    "exam": [],
-                    "shortnote": 1,
-                    "textbook": 5,
-                    "activity": [],
-                    "content": [
+                        },
                         {
-                            "id": "1",
-                            "name": "ගෘහ විද්‍යුත් පරිපථයක උපාංග – සාරාංශය  ",
+
+                            "id": "11",
+                            "name": "ගෘහ විද්‍යුත් පරිපථයක උපාංග – සාරාංශය",
                             "type": "video",
                             "data": {
                                 "url": [
@@ -752,147 +728,125 @@
                             }
                         },
                         {
-                            "id": 6,
-                            "color": "#62ff00",
-                            "name": "ගෘහ විද්‍යුත් පරිපථ සම්බන්ධය ",
-                            "exam": [],
-                            "shortnote": 1,
-                            "textbook": 5,
-                            "activity": [],
-                            "content": [
-                                {
-                                    "id": "1",
-                                    "name": "අභ්‍යාසය 1",
-                                    "type": "activity",
-                                    "data": {
-                                        "id": "slide_16",
-                                        "url": "html5/slide_16/slide_16.js",
-                                        "call": "slide_16"
-                                    }
-                                }
-                            ]
-                        },
-                        {
-                            "id": 7,
-                            "color": "#62ff00",
-                            "name": "ගෘහ විද්‍යුත් පරිපථ සම්බන්ධය ",
-                            "exam": [],
-                            "shortnote": 1,
-                            "textbook": 5,
-                            "activity": [],
-                            "content": [
-                                {
-                                    "id": "1",
-                                    "name": "ගෘහ විද්‍යුත් පරිපථ සම්බන්ධය ",
-                                    "type": "video",
-                                    "data": {
-                                        "url": [
-                                            {
-                                                "src": "videos/slide_17.mp4",
-                                                "type": "video/mp4"
-                                            }
-                                        ]
-                                    }
-                                },
-                                {
-                                    "id": "2",
-                                    "name": "ගෘහ විද්‍යුත් පරිපථ සම්බන්ධය ",
-                                    "type": "video",
-                                    "data": {
-                                        "url": [
-                                            {
-                                                "src": "videos/slide_18.mp4",
-                                                "type": "video/mp4"
-                                            }
-                                        ]
-                                    }
-                                }
-                            ]
-                        },
-                        {
-                            "id": 8,
-                            "color": "#62ff00",
-                            "name": "ගෘහ විද්‍යුත් පරිපථයේ ඇති ආරක්ෂක පූර්වෝපාය",
-                            "exam": [],
-                            "shortnote": 1,
-                            "textbook": 5,
-                            "activity": [],
-                            "content": [
-                                {
-                                    "id": "1",
-                                    "name": "ගෘහ විද්‍යුත් පරිපථයේ ඇති ආරක්ෂක පූර්වෝපාය ",
-                                    "type": "video",
-                                    "data": {
-                                        "url": [
-                                            {
-                                                "src": "videos/slide_19.mp4",
-                                                "type": "video/mp4"
-                                            }
-                                        ]
-                                    }
-                                },
-                                {
-                                    "id": "2",
-                                    "name": "ගෘහ විද්‍යුත් පරිපථයේ ඇති ආරක්ෂක පූර්වෝපාය ",
-                                    "type": "video",
-                                    "data": {
-                                        "url": [
-                                            {
-                                                "src": "videos/slide_20.mp4",
-                                                "type": "video/mp4"
-                                            }
-                                        ]
-                                    }
-                                }
-                            ]
-                        },
-                        {
-                            "id": 9,
-                            "color": "#62ff00",
-                            "name": "ගෘහ විද්‍යුත් පරිපථ – සාරාංශය",
-                            "exam": [],
-                            "shortnote": 1,
-                            "textbook": 5,
-                            "activity": [],
-                            "content": [
-                                {
-                                    "id": "1",
-                                    "name": "ගෘහ විද්‍යුත් පරිපථ – සාරාංශය ",
-                                    "type": "video",
-                                    "data": {
-                                        "url": [
-                                            {
-                                                "src": "videos/slide_21.mp4",
-                                                "type": "video/mp4"
-                                            }
-                                        ]
-                                    }
-                                }
-                            ]
-                        },
-                        {
-                            "id": 10,
-                            "color": "#62ff00",
-                            "name": "ගෘහ විද්‍යුත් පරිපථ සම්බන්ධය ",
-                            "exam": [],
-                            "shortnote": 1,
-                            "textbook": 5,
-                            "activity": [],
-                            "content": [
-                                {
-                                    "id": "1",
-                                    "name": "අභ්‍යාසය 2",
-                                    "type": "activity",
-                                    "data": {
-                                        "id": "slide_22",
-                                        "url": "html5/slide_22/slide_22.js",
-                                        "call": "slide_22"
-                                    }
-                                }
-                            ]
+
+                            "id": "12",
+                            "name": "ක්‍රියාකාරකම",
+                            "type": "interactive",
+                            "data": {
+                               "type": "yesno",
+                               "count": 5
+                            }
                         }
                     ]
-                }
+                },
+                {
+                    "id": 3,
+                    "color": "#62ff00",
+                    "name": "ගෘහ විද්‍යුත් පරිපථ සම්බන්ධය",
+                    "exam": [],
+                    "shortnote": 1,
+                    "textbook": 5,
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "ගෘහ විද්‍යුත් පරිපථ සම්බන්ධය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_17.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "2",
+                            "name": "ගෘහ විද්‍යුත් පරිපථ සම්බන්ධය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_18.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "3",
+                            "name": "ගෘහ විද්‍යුත් පරිපථයේ ඇති ආරක්ෂක පූර්වෝපාය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_19.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "4",
+                            "name": "ගෘහ විද්‍යුත් පරිපථයේ ඇති ආරක්ෂක පූර්වෝපාය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_20.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "5",
+                            "name": "ගෘහ විද්‍යුත් පරිපථ – සාරාංශය ",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_21.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        }
+
+                    ]
+                },
+                {
+                    "id": 4,
+                    "color": "#62ff00",
+                    "name": "ක්‍රියාකාරකම",
+                    "exam": [],
+                    "shortnote": 1,
+                    "textbook": 5,
+                    "activity": [],
+                    "content": [
+                {
+
+                            "id": "1",
+                            "name": "ක්‍රියාකාරකම",
+                            "type": "interactive",
+                            "data": {
+                               "type": "yesno",
+                               "count": 5
+                            }
+                        },
+                {
+
+                            "id": "2",
+                            "name": "ක්‍රියාකාරකම",
+                            "type": "interactive",
+                            "data": {
+                               "type": "yesno",
+                               "count": 5
+                            }
+                        }
+                    ]
+                }       
             ]
         },
         {

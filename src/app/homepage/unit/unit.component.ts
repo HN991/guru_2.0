@@ -64,9 +64,9 @@ export class LessoninfoComponent implements OnInit {
   }
 
   ngOnDestroy(){
-    if (!this.chapter_id || 
-      !this.data.id || 
-      !this.selectedLessonId) return false;
+    if (this.chapter_id == undefined || 
+        this.data.id == undefined || 
+        this.selectedLessonId == undefined ) return false;
     this.userDB.get(`settings`)
     .then((r:any)=>{
       r[`selectedLesson_${this.chapter_id}_${this.data.id}`] = this.selectedLessonId;

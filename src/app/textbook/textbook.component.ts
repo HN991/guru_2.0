@@ -49,6 +49,8 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
   points = [];
   currentLineWidth = 30;
   canvas_rect = {x: 0, y: 0, width: 0, height: 0};
+  
+  currentBook = 1;
   currentPage = 0;
 
   canGoPrevious = false;
@@ -128,21 +130,6 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
       }));
   }
 
-  loadPage(bookPage, basePage = null){
-    {
-      let i = 0;
-      this.pages.forEach((element) => {
-        if (element.id == bookPage.id) this.currentPage = i;
-        i++;
-      });
-
-      if (basePage){
-        this.currentPage = basePage - 1;
-      }
-      this.initBookPage();
-    }
-  }
-
   ngOnInit(){
 
     this.slide_view_div = <HTMLDivElement>document.getElementsByClassName('slide-view')[0];
@@ -193,6 +180,8 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
         break;
       }
     }));
+
+    this.buildPageCache();
   }
 
   ngOnDestroy() {
@@ -202,16 +191,18 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
   }
 
   ngAfterViewInit() {
-
     if (this.type == 'textbook'){
-      this.textbookDBService.getTextbook().then((pages: any) => {
-        this.pages = pages;
-        let lesson = ChapterListService.getLessonById(Number(this.c_chapter),
-              Number(this.c_unit), Number(this.c_lesson))
-        this.textbookDBService.getTextbookById(lesson.textbook).then((bookPage: any) => {
-          this.loadPage(bookPage, this.currentPage);
-        });
-      });
+      //this.textbookDBService.getTextbook().then((pages: any) => {
+        //this.pages = pages;
+        let lesson = ChapterListService.getLessonById(Number(this.c_chapter), Number(this.c_unit), Number(this.c_lesson));
+        if (typeof lesson.textbook == "string"){
+          this.loadPage(lesson.textbook, this.currentPage);
+        } else {
+          /* this.textbookDBService.getTextbookById(lesson.textbook).then((bookPage: any) => {
+            this.loadPage(bookPage, this.currentPage);
+          }); */
+        }
+      //});
     } else {
       setTimeout(()=>this.initBookPage());
       //this.pages = pages;
@@ -226,6 +217,32 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
     }
   }
 
+  buildPageCache(){
+    if (this.pages !== undefined){
+      this.pages = [];
+      this.pages[1]=[];
+      this.pages[2]=[];
+      for(let i=1; i<211; i++){
+        let x = this.pad(i, 2, 0);
+        this.pages[1].push({id: i, url: `textbook/1/${x}.jpg` });
+      }
+      for(let j=1; j<216; j++){
+        let x = this.pad(j, 3, 0);
+        this.pages[2].push({id:j, url: `textbook/2/${x}.jpg` });
+      }
+    }
+  }
+
+  pad(number, length, padchar){
+    let ret = '';
+    let l = number.toString().length;
+    for(let i=0; i < length-l; i++){
+      ret += padchar.toString();
+    }
+    ret += number.toString();
+    return ret;
+  }
+
   ngAfterContentChecked(){
     if (this.loaded && this.pages.length > 0 &&
       (this.slide_view_div.clientWidth != this.oldWidth ||
@@ -235,20 +252,42 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
     }
   }
 
+  loadPage(bookPage, basePage = null){
+    {
+      if (typeof bookPage == "string"){
+        let path = bookPage.split("_");
+        this.currentBook  = Number(path[0]);
+        this.currentPage = Number(path[1]);
+      } else {
+        /* let i = 0;
+        this.pages.forEach((element) => {
+          if (element.id == bookPage.id) this.currentPage = i;
+          i++;
+        }); */
+      }
+
+      if (basePage){
+        this.currentPage = basePage - 1;
+      }
+      this.initBookPage();
+    }
+  }
+
   initBookPage(){
     this.canGoPrevious = (this.currentPage > 0);
-    this.canGoNext = (this.currentPage < this.pages.length - 1);
+    this.canGoNext = (this.currentPage < this.pages[this.currentBook].length - 1);
 
-    if (this.pages[this.currentPage] == undefined) {
+    if (this.pages[this.currentBook][this.currentPage] == undefined) {
       this.nextPage();
     }
 
-    let url = this.pages.length > 0 ? this.pages[this.currentPage].url : '';
+    let url = this.pages.length > 0 ? this.pages[this.currentBook][this.currentPage].url : '';
     if (this.type !== 'textbook'){
       url = `shortnotes/${this.c_chapter}_${this.c_unit}.jpg`;
+      this.store = `${this.type}_${this.c_chapter}_${this.c_unit}`;
+    } else {
+      this.store = `${this.type}_${this.currentBook}_${this.currentPage}`;
     }
-
-    this.store = this.type + '_' + this.currentPage;
 
     const _t          = this;
     const canvasSize  = {width: 1000, height: 450};
@@ -314,7 +353,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
   }
 
   nextPage(){
-    if (this.currentPage < this.pages.length - 1){
+    if (this.currentPage < this.pages[this.currentBook].length - 1){
       this.currentPage++;
       this.initBookPage();
     }

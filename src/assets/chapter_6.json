@@ -81,19 +81,6 @@
                             }
                         },
                         {
-                            "id": "5",
-                            "name": "මිනිසාගේ ආහාර ජීරණ ක‍්‍රියාවලිය",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "videos/slide_05.mp4",
-                                        "type": "video/mp4"
-                                    }
-                                ]
-                            }
-                        },
-                        {
                             "id": "6",
                             "name": "මිනිසාගේ ආහාර ජීරණ ක‍්‍රියාවලිය",
                             "type": "video",
@@ -1698,7 +1685,7 @@
                 {
                     "id": 1,
                     "color": "#62ff00",
-                    "name": "මිනිසාගේ රුධිර සංසරණ ක‍්‍රියාවලිය හැඳින්වීම ",
+                    "name": "හැඳින්වීම ",
                     "exam": [],
                     "shortnote": 1,
                     "textbook": 5,
@@ -1706,7 +1693,7 @@
                     "content": [
                         {
                             "id": "1",
-                            "name": "මිනිසාගේ රුධිර සංසරණ ක‍්‍රියාවලිය හැඳින්වීම ",
+                            "name": "",
                             "type": "video",
                             "data": {
                                 "url": [
@@ -1719,7 +1706,7 @@
                         },
                         {
                             "id": "2",
-                            "name": "මිනිසාගේ රුධිර සංසරණ ක‍්‍රියාවලිය හැඳින්වීම ",
+                            "name": "මිනිසාගේ රුධිර සංසරණ ක‍්‍රියාවලිය- හැඳින්වීම",
                             "type": "video",
                             "data": {
                                 "url": [
@@ -1732,7 +1719,7 @@
                         },
                         {
                             "id": "3",
-                            "name": "මිනිසාගේ රුධිර සංසරණ ක‍්‍රියාවලිය හැඳින්වීම ",
+                            "name": "මිනිසාගේ රුධිර සංසරණ ක‍්‍රියාවලිය- හැඳින්වීම",
                             "type": "video",
                             "data": {
                                 "url": [
@@ -1745,7 +1732,7 @@
                         },
                         {
                             "id": "4",
-                            "name": "මිනිසාගේ රුධිර සංසරණ ක‍්‍රියාවලිය හැඳින්වීම ",
+                            "name": "මිනිසාගේ රුධිර සංසරණ ක‍්‍රියාවලිය- හැඳින්වීම",
                             "type": "video",
                             "data": {
                                 "url": [
@@ -1758,12 +1745,12 @@
                         },
                         {
                             "id": "5",
-                            "name": "මිනිසාගේ රුධිර සංසරණ ක‍්‍රියාවලි",
+                            "name": "මිනිසාගේ රුධිර සංසරණ ක‍්‍රියාවලිය- හැඳින්වීම",
                             "type": "video",
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos/slide_04.mp4",
+                                        "src": "videos/slide_05.mp4",
                                         "type": "video/mp4"
                                     }
                                 ]
@@ -1787,7 +1774,7 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos/slide_05.mp4",
+                                        "src": "videos/slide_06.mp4",
                                         "type": "video/mp4"
                                     }
                                 ]
@@ -1798,110 +1785,19 @@
                             "name": "මිනිසාගේ රුධිරයේ සංයුතිය",
                             "type": "activity",
                             "data": {
-                                "id": "Slide_40_1",
-                                "url": "html5/Slide_40_1/Slide_40_1.js",
-                                "call": "Slide_40_1"
+                                "id": "slide_07",
+                                "url": "html5/slide_07/slide_07.js",
+                                "call": "slide_07"
                             }
                         },
                         {
                             "id": "3",
-                            "name": "රතු රුධිරාණු",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "videos/slide_06.mp4",
-                                        "type": "video/mp4"
-                                    }
-                                ]
-                            }
-                        },
-                        {
-                            "id": "4",
-                            "name": "රතු රුධිරාණු",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "videos/slide_06.mp4",
-                                        "type": "video/mp4"
-                                    }
-                                ]
-                            }
-                        },
-                        {
-                            "id": "5",
-                            "name": "සුදු රුධිරාණු",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "videos/slide_06.mp4",
-                                        "type": "video/mp4"
-                                    }
-                                ]
-                            }
-                        },
-                        {
-                            "id": "6",
-                            "name": "සුදු රුධිරාණු",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "videos/slide_06.mp4",
-                                        "type": "video/mp4"
-                                    }
-                                ]
-                            }
-                        },
-                        {
-                            "id": "7",
-                            "name": "සුදු රුධිරාණු",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "videos/slide_06.mp4",
-                                        "type": "video/mp4"
-                                    }
-                                ]
-                            }
-                        },
-                        {
-                            "id": "8",
-                            "name": "සුදු රුධිරාණු",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "videos/slide_06.mp4",
-                                        "type": "video/mp4"
-                                    }
-                                ]
-                            }
-                        },
-                        {
-                            "id": "9",
-                            "name": "පට්ටිකා",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "videos/slide_06.mp4",
-                                        "type": "video/mp4"
-                                    }
-                                ]
-                            }
-                        },
-                        {
-                            "id": "10",
                             "name": "රුධිර ප්ලාස්මය",
                             "type": "video",
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos/slide_06.mp4",
+                                        "src": "videos/slide_15.mp4",
                                         "type": "video/mp4"
                                     }
                                 ]
@@ -1912,7 +1808,7 @@
                 {
                     "id": 3,
                     "color": "#62ff00",
-                    "name": "රුධිර සංසරණය ",
+                    "name": "රුධිර සංසරණය",
                     "exam": [],
                     "shortnote": 1,
                     "textbook": 5,
@@ -1920,22 +1816,21 @@
                     "content": [
                         {
                             "id": "1",
-                            "name": "රුධිරය ",
-                            "type": "activity",
+                            "name": "ක්‍රියාකාරකම",
+                            "type": "interactive",
                             "data": {
-                                "id": "Slide_40_2",
-                                "url": "html5/Slide_40_2/Slide_40_2.js",
-                                "call": "Slide_40_2"
+                                "type": "mcq",
+                                "count": 5
                             }
                         },
                         {
                             "id": "2",
-                            "name": "රුධිරයේ කෘත්‍ය ",
+                            "name": "රුධිර සංසරණය",
                             "type": "video",
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos/slide_06.mp4",
+                                        "src": "videos/slide_17.mp4",
                                         "type": "video/mp4"
                                     }
                                 ]
@@ -1943,12 +1838,11 @@
                         },
                         {
                             "id": "3",
-                            "name": "රුධිර සංසරණය  ",
-                            "type": "activity",
+                            "name": "ක්‍රියාකාරකම",
+                            "type": "interactive",
                             "data": {
-                                "id": "Slide_40_2",
-                                "url": "html5/Slide_40_2/Slide_40_2.js",
-                                "call": "Slide_40_2"
+                                "type": "dropdown",
+                                "count": 5
                             }
                         },
                         {
@@ -1958,7 +1852,7 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos/slide_06.mp4",
+                                        "src": "videos/slide_19.mp4",
                                         "type": "video/mp4"
                                     }
                                 ]
@@ -1971,7 +1865,7 @@
                             "data": {
                                 "url": [
                                     {
-                                        "src": "videos/slide_06.mp4",
+                                        "src": "videos/slide_20.mp4",
                                         "type": "video/mp4"
                                     }
                                 ]
@@ -1980,374 +1874,6 @@
                         {
                             "id": "6",
                             "name": "රුධිර සංසරණය",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "videos/slide_06.mp4",
-                                        "type": "video/mp4"
-                                    }
-                                ]
-                            }
-                        },
-                        {
-                            "id": "7",
-                            "name": "ද්විත්ව රුධිර සංසරණය",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "videos/slide_06.mp4",
-                                        "type": "video/mp4"
-                                    }
-                                ]
-                            }
-                        },
-                        {
-                            "id": "8",
-                            "name": "ද්විත්ව රුධිර සංසරණය",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "videos/slide_06.mp4",
-                                        "type": "video/mp4"
-                                    }
-                                ]
-                            }
-                        },
-                        {
-                            "id": "9",
-                            "name": "හෘත් ස්පන්දනය",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "videos/slide_06.mp4",
-                                        "type": "video/mp4"
-                                    }
-                                ]
-                            }
-                        },
-                        {
-                            "id": "10",
-                            "name": "හෘත් චක‍්‍රය",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "videos/slide_06.mp4",
-                                        "type": "video/mp4"
-                                    }
-                                ]
-                            }
-                        },
-                        {
-                            "id": "11",
-                            "name": "හෘත් චක‍්‍රය",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "videos/slide_06.mp4",
-                                        "type": "video/mp4"
-                                    }
-                                ]
-                            }
-                        },
-                        {
-                            "id": "12",
-                            "name": "හෘත් චක‍්‍රය",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "videos/slide_06.mp4",
-                                        "type": "video/mp4"
-                                    }
-                                ]
-                            }
-                        },
-                        {
-                            "id": "13",
-                            "name": "හෘත් චක‍්‍රය",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "videos/slide_06.mp4",
-                                        "type": "video/mp4"
-                                    }
-                                ]
-                            }
-                        },
-                        {
-                            "id": "14",
-                            "name": "හෘත් චක‍්‍රය",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "videos/slide_06.mp4",
-                                        "type": "video/mp4"
-                                    }
-                                ]
-                            }
-                        },
-                        {
-                            "id": "15",
-                            "name": "රුධිර පීඩනය",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "videos/slide_06.mp4",
-                                        "type": "video/mp4"
-                                    }
-                                ]
-                            }
-                        },
-                        {
-                            "id": "16",
-                            "name": "රුධිර පීඩනය",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "videos/slide_06.mp4",
-                                        "type": "video/mp4"
-                                    }
-                                ]
-                            }
-                        },
-                        {
-                            "id": "17",
-                            "name": "රුධිර පීඩනය",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "videos/slide_06.mp4",
-                                        "type": "video/mp4"
-                                    }
-                                ]
-                            }
-                        },
-                        {
-                            "id": "18",
-                            "name": "වසා පද්ධතිය",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "videos/slide_06.mp4",
-                                        "type": "video/mp4"
-                                    }
-                                ]
-                            }
-                        },
-                        {
-                            "id": "19",
-                            "name": "වසා පද්ධතිය",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "videos/slide_06.mp4",
-                                        "type": "video/mp4"
-                                    }
-                                ]
-                            }
-                        },
-                        {
-                            "id": "20",
-                            "name": "වසා පද්ධතිය",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "videos/slide_06.mp4",
-                                        "type": "video/mp4"
-                                    }
-                                ]
-                            }
-                        }
-                    ]
-                },
-                {
-                    "id": 2,
-                    "color": "#62ff00",
-                    "name": "මිනිසාගේ රුධිරයේ සංයුතිය",
-                    "exam": [],
-                    "shortnote": 1,
-                    "textbook": 5,
-                    "activity": [],
-                    "content": [
-                        {
-                            "id": "1",
-                            "name": "රුධිර සංසරණ පද්ධතිය ආශ‍්‍රිත රෝගාබාධ",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "videos/slide_05.mp4",
-                                        "type": "video/mp4"
-                                    }
-                                ]
-                            }
-                        },
-                        {
-                            "id": "2",
-                            "name": "රුධිර සංසරණ පද්ධතිය ආශ‍්‍රිත රෝගාබාධ",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "videos/slide_05.mp4",
-                                        "type": "video/mp4"
-                                    }
-                                ]
-                            }
-                        },
-                        {
-                            "id": "3",
-                            "name": "රුධිර සංසරණ පද්ධතිය ආශ‍්‍රිත රෝගාබාධ",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "videos/slide_06.mp4",
-                                        "type": "video/mp4"
-                                    }
-                                ]
-                            }
-                        },
-                        {
-                            "id": "4",
-                            "name": "රුධිර සංසරණ පද්ධතිය ආශ‍්‍රිත රෝගාබාධ",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "videos/slide_06.mp4",
-                                        "type": "video/mp4"
-                                    }
-                                ]
-                            }
-                        },
-                        {
-                            "id": "5",
-                            "name": "රුධිර සංසරණ පද්ධතිය ආශ‍්‍රිත රෝගාබාධ",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "videos/slide_06.mp4",
-                                        "type": "video/mp4"
-                                    }
-                                ]
-                            }
-                        },
-                        {
-                            "id": "6",
-                            "name": "රුධිර සංසරණ පද්ධතිය ආශ‍්‍රිත රෝගාබාධ",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "videos/slide_06.mp4",
-                                        "type": "video/mp4"
-                                    }
-                                ]
-                            }
-                        },
-                        {
-                            "id": "7",
-                            "name": "රුධිර සංසරණ පද්ධතිය ආශ‍්‍රිත රෝගාබාධ",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "videos/slide_06.mp4",
-                                        "type": "video/mp4"
-                                    }
-                                ]
-                            }
-                        },
-                        {
-                            "id": "8",
-                            "name": "රුධිර සංසරණ පද්ධතිය ආශ‍්‍රිත රෝගාබාධ",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "videos/slide_06.mp4",
-                                        "type": "video/mp4"
-                                    }
-                                ]
-                            }
-                        },
-                        {
-                            "id": "9",
-                            "name": "රුධිර සංසරණ පද්ධතිය ආශ‍්‍රිත රෝගාබාධ",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "videos/slide_06.mp4",
-                                        "type": "video/mp4"
-                                    }
-                                ]
-                            }
-                        },
-                        {
-                            "id": "10",
-                            "name": "රුධිර සංසරණ පද්ධතිය ආශ‍්‍රිත රෝගාබාධ",
-                            "type": "video",
-                            "data": {
-                                "url": [
-                                    {
-                                        "src": "videos/slide_06.mp4",
-                                        "type": "video/mp4"
-                                    }
-                                ]
-                            }
-                        }
-                    ]
-                },
-                {
-                    "id": 5,
-                    "color": "#62ff00",
-                    "name": "මිනිසාගේ රුධිර සංසරණ ක‍්‍රියාවලිය",
-                    "exam": [],
-                    "shortnote": 1,
-                    "textbook": 5,
-                    "activity": [],
-                    "content": [
-                        {
-                            "id": "1",
-                            "name": "අභ්‍යාසය 01",
-                            "type": "activity",
-                            "data": {
-                                "id": "slide_24",
-                                "url": "html5/slide_24/slide_24.js",
-                                "call": "slide_24"
-                            }
-                        }
-                    ]
-                },
-                {
-                    "id": 4,
-                    "color": "#62ff00",
-                    "name": "සාරාංශය",
-                    "exam": [],
-                    "shortnote": 1,
-                    "textbook": 5,
-                    "activity": [],
-                    "content": [
-                        {
-                            "id": "1",
-                            "name": "සාරාංශය",
                             "type": "video",
                             "data": {
                                 "url": [
@@ -2359,8 +1885,8 @@
                             }
                         },
                         {
-                            "id": "2",
-                            "name": "සාරාංශය",
+                            "id": "7",
+                            "name": "ද්විත්ව රුධිර සංසරණය",
                             "type": "video",
                             "data": {
                                 "url": [
@@ -2372,8 +1898,8 @@
                             }
                         },
                         {
-                            "id": "3",
-                            "name": "සාරාංශය",
+                            "id": "8",
+                            "name": "ද්විත්ව රුධිර සංසරණය",
                             "type": "video",
                             "data": {
                                 "url": [
@@ -2382,6 +1908,826 @@
                                         "type": "video/mp4"
                                     }
                                 ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "id": 4,
+                    "color": "#62ff00",
+                    "name": "හෘත් චක‍්‍රය හා රුධිර පීඩනය",
+                    "exam": [],
+                    "shortnote": 1,
+                    "textbook": 5,
+                    "activity": [],
+                    "content": [
+                    {
+                        "id": "1",
+                        "name": "හෘත් ස්පන්දනය",
+                        "type": "video",
+                        "data": {
+                            "url": [
+                                {
+                                    "src": "videos/slide_24.mp4",
+                                    "type": "video/mp4"
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "id": "2",
+                        "name": "හෘත් චක‍්‍රය",
+                        "type": "video",
+                        "data": {
+                            "url": [
+                                {
+                                    "src": "videos/slide_25.mp4",
+                                    "type": "video/mp4"
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "id": "3",
+                        "name": "හෘත් චක‍්‍රය",
+                        "type": "video",
+                        "data": {
+                            "url": [
+                                {
+                                    "src": "videos/slide_26.mp4",
+                                    "type": "video/mp4"
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "id": "4",
+                        "name": "හෘත් චක‍්‍රය",
+                        "type": "video",
+                        "data": {
+                            "url": [
+                                {
+                                    "src": "videos/slide_27.mp4",
+                                    "type": "video/mp4"
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "id": "5",
+                        "name": "හෘත් චක‍්‍රය",
+                        "type": "video",
+                        "data": {
+                            "url": [
+                                {
+                                    "src": "videos/slide_28.mp4",
+                                    "type": "video/mp4"
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "id": "6",
+                        "name": "හෘත් චක‍්‍රය",
+                        "type": "video",
+                        "data": {
+                            "url": [
+                                {
+                                    "src": "videos/slide_29.mp4",
+                                    "type": "video/mp4"
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "id": "7",
+                        "name": "රුධිර පීඩනය",
+                        "type": "video",
+                        "data": {
+                            "url": [
+                                {
+                                    "src": "videos/slide_30.mp4",
+                                    "type": "video/mp4"
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "id": "8",
+                        "name": "රුධිර පීඩනය",
+                        "type": "video",
+                        "data": {
+                            "url": [
+                                {
+                                    "src": "videos/slide_31.mp4",
+                                    "type": "video/mp4"
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "id": "9",
+                        "name": "රුධිර පීඩනය",
+                        "type": "video",
+                        "data": {
+                            "url": [
+                                {
+                                    "src": "videos/slide_32.mp4",
+                                    "type": "video/mp4"
+                                }
+                            ]
+                        }
+                    }   
+                    ]
+                },
+                {
+                    "id": 5,
+                    "color": "#62ff00",
+                    "name": "වසා පද්ධතිය",
+                    "exam": [],
+                    "shortnote": 1,
+                    "textbook": 5,
+                    "activity": [],
+                    "content": [
+                    {
+                        "id": "1",
+                        "name": "වසා පද්ධතිය",
+                        "type": "video",
+                        "data": {
+                            "url": [
+                                {
+                                    "src": "videos/slide_33.mp4",
+                                    "type": "video/mp4"
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "id": "2",
+                        "name": "වසා පද්ධතිය",
+                        "type": "video",
+                        "data": {
+                            "url": [
+                                {
+                                    "src": "videos/slide_34.mp4",
+                                    "type": "video/mp4"
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "id": "3",
+                        "name": "වසා පද්ධතිය",
+                        "type": "video",
+                        "data": {
+                            "url": [
+                                {
+                                    "src": "videos/slide_35.mp4",
+                                    "type": "video/mp4"
+                                }
+                            ]
+                        }
+                    }  
+                    ]
+                },
+                {
+                    "id": 6,
+                    "color": "#62ff00",
+                    "name": "රුධිර සංසරණ පද්ධතිය ආශ‍්‍රිත රෝගාබාධ",
+                    "exam": [],
+                    "shortnote": 1,
+                    "textbook": 5,
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "රුධිර සංසරණ පද්ධතිය ආශ‍්‍රිත රෝගාබාධ",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_36.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "2",
+                            "name": "රුධිර සංසරණ පද්ධතිය ආශ‍්‍රිත රෝගාබාධ",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_37.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "3",
+                            "name": "රුධිර සංසරණ පද්ධතිය ආශ‍්‍රිත රෝගාබාධ",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_38.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "4",
+                            "name": "රුධිර සංසරණ පද්ධතිය ආශ‍්‍රිත රෝගාබාධ",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_39.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "5",
+                            "name": "රුධිර සංසරණ පද්ධතිය ආශ‍්‍රිත රෝගාබාධ",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_40.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "6",
+                            "name": "රුධිර සංසරණ පද්ධතිය ආශ‍්‍රිත රෝගාබාධ",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_41.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "7",
+                            "name": "රුධිර සංසරණ පද්ධතිය ආශ‍්‍රිත රෝගාබාධ",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_42.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "8",
+                            "name": "රුධිර සංසරණ පද්ධතිය ආශ‍්‍රිත රෝගාබාධ",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_43.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "9",
+                            "name": "රුධිර සංසරණ පද්ධතිය ආශ‍්‍රිත රෝගාබාධ",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_44.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "10",
+                            "name": "රුධිර සංසරණ පද්ධතිය ආශ‍්‍රිත රෝගාබාධ",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_45.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "11",
+                            "name": "මිනිසාගේ රුධිර සංසරණ ක‍්‍රියාවලිය - සාරාංශය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_46.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "2",
+                            "name": "මිනිසාගේ රුධිර සංසරණ ක‍්‍රියාවලිය - සාරාංශය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_47.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "3",
+                            "name": "මිනිසාගේ රුධිර සංසරණ ක‍්‍රියාවලිය - සාරාංශය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_48.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "id": 7,
+                    "color": "#62ff00",
+                    "name": "ක්‍රියාකාරකම",
+                    "exam": [],
+                    "shortnote": 1,
+                    "textbook": 5,
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "ක්‍රියාකාරකම",
+                            "type": "activity",
+                            "data": {
+                                "type": "shortanswer",
+                                "count": 5
+                            }
+                        },
+                        {
+                            "id": "2",
+                            "name": "ක්‍රියාකාරකම",
+                            "type": "activity",
+                            "data": {
+                                "type": "mcq",
+                                "count": 5
+                            }
+                        },
+                        {
+                            "id": "3",
+                            "name": "ක්‍රියාකාරකම",
+                            "type": "activity",
+                            "data": {
+                                "type": "dropdown",
+                                "count": 5
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": 5,
+            "name": "මිනිසාගේ සමායෝජනය සහ සමස්ථිති ක‍්‍රියාවලිය",
+            "color": "#ff0000",
+            "lessons": [
+                {
+                    "id": 1,
+                    "color": "#62ff00",
+                    "name": "හැඳින්වීම ",
+                    "exam": [],
+                    "shortnote": 1,
+                    "textbook": 5,
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_01.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "2",
+                            "name": "මිනිසාගේ සමායෝජනය සහ සමස්ථිති ක‍්‍රියාවලිය- හැඳින්වීම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_02.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "3",
+                            "name": "මිනිසාගේ සමායෝජනය සහ සමස්ථිති ක‍්‍රියාවලිය- හැඳින්වීම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_03.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "4",
+                            "name": "මිනිසාගේ සමායෝජනය සහ සමස්ථිති ක‍්‍රියාවලිය- හැඳින්වීම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_04.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "id": 2,
+                    "color": "#62ff00",
+                    "name": "ස්නායුක සමායෝජනය",
+                    "exam": [],
+                    "shortnote": 1,
+                    "textbook": 5,
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "ස්නායුක සමායෝජනය ",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_05.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "2",
+                            "name": "මධ්‍ය ස්නායු පද්ධතිය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_06.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "3",
+                            "name": "මධ්‍ය ස්නායු පද්ධතිය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_07.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "4",
+                            "name": "මොළය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_08.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "5",
+                            "name": "මස්තිෂ්කය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_09.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "6",
+                            "name": "මස්තිෂ්කය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_10.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "7",
+                            "name": "අනුමස්තිෂ්කය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_11.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "8",
+                            "name": "සුෂුම්නා ශීර්ෂකය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_12.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "9",
+                            "name": "සුෂුම්නාව",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_13.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "10",
+                            "name": "ප‍්‍රතීක චාපය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_14.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "11",
+                            "name": "ප‍්‍රතීක ක‍්‍රියා",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_15.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "12",
+                            "name": "ස්වයං සාධක ස්නායු පද්ධතිය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_16.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        }, 
+                        {
+                            "id": "13",
+                            "name": "ස්වයං සාධක ස්නායු පද්ධතිය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_17.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        }                       
+                    ]
+                },
+                {
+                    "id": 3,
+                    "color": "#62ff00",
+                    "name": "රසායනික සමායෝජනය",
+                    "exam": [],
+                    "shortnote": 1,
+                    "textbook": 5,
+                    "activity": [],
+                    "content": [
+                    {
+                        "id": "1",
+                        "name": "රසායනික සමායෝජනය",
+                        "type": "video",
+                        "data": {
+                            "url": [
+                                {
+                                    "src": "videos/slide_18.mp4",
+                                    "type": "video/mp4"
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "id": "2",
+                        "name": "මිනිසාගේ අන්තරාසර්ග පද්ධතිය",
+                        "type": "activity",
+                        "data": {
+                                    "id": "slide_19",
+                                    "url": "html5/slide_19/slide_19.js",
+                                    "call": "slide_19"
+                        }
+                    }  
+                    ]
+                },
+                {
+                    "id": 4,
+                    "color": "#62ff00",
+                    "name": "සමස්ථිතිය",
+                    "exam": [],
+                    "shortnote": 1,
+                    "textbook": 5,
+                    "activity": [],
+                    "content": [
+                    {
+                        "id": "1",
+                        "name": "සමස්ථිතිය",
+                        "type": "video",
+                        "data": {
+                            "url": [
+                                {
+                                    "src": "videos/slide_20.mp4",
+                                    "type": "video/mp4"
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "id": "2",
+                        "name": "සමස්ථිතිය",
+                        "type": "video",
+                        "data": {
+                            "url": [
+                                {
+                                    "src": "videos/slide_21.mp4",
+                                    "type": "video/mp4"
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "id": "3",
+                        "name": "මිනිසාගේ රුධිර ග්ලූකෝස් මට්ටම යාමනය",
+                        "type": "video",
+                        "data": {
+                            "url": [
+                                {
+                                    "src": "videos/slide_22.mp4",
+                                    "type": "video/mp4"
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "id": "4",
+                        "name": "මිනිසාගේ දේහ උෂ්ණත්ව යාමනය",
+                        "type": "video",
+                        "data": {
+                            "url": [
+                                {
+                                    "src": "videos/slide_23.mp4",
+                                    "type": "video/mp4"
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "id": "5",
+                        "name": "මිනිසාගේ දේහ උෂ්ණත්ව යාමනය",
+                        "type": "video",
+                        "data": {
+                            "url": [
+                                {
+                                    "src": "videos/slide_24.mp4",
+                                    "type": "video/mp4"
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "id": "6",
+                        "name": "ජල තුල්‍යතාව යාමනය",
+                        "type": "video",
+                        "data": {
+                            "url": [
+                                {
+                                    "src": "videos/slide_25.mp4",
+                                    "type": "video/mp4"
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "id": "7",
+                        "name": "මිනිසාගේ සමායෝජනය සහ සමස්ථිති ක‍්‍රියාවලිය- සාරාංශය",
+                        "type": "video",
+                        "data": {
+                            "url": [
+                                {
+                                    "src": "videos/slide_26.mp4",
+                                    "type": "video/mp4"
+                                }
+                            ]
+                        }
+                    }  
+                    ]
+                },
+                {
+                    "id": 5,
+                    "color": "#62ff00",
+                    "name": "ක්‍රියාකාරකම",
+                    "exam": [],
+                    "shortnote": 1,
+                    "textbook": 5,
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "ක්‍රියාකාරකම",
+                            "type": "activity",
+                            "data": {
+                                "type": "shortanswer",
+                                "count": 5
+                            }
+                        },
+                        {
+                            "id": "2",
+                            "name": "ක්‍රියාකාරකම",
+                            "type": "activity",
+                            "data": {
+                                "type": "yesno",
+                                "count": 5
+                            }
+                        },
+                        {
+                            "id": "3",
+                            "name": "ක්‍රියාකාරකම",
+                            "type": "activity",
+                            "data": {
+                                "type": "mcq",
+                                "count": 5
                             }
                         }
                     ]

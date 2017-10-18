@@ -12,7 +12,8 @@
                     "name": "හැඳින්වීම",
                     "exam": [],
                     "shortnote": 1,
-                    "textbook": 5,
+                    
+                    "textbook": "",
                     "activity": [],
                     "content": [
                         {
@@ -62,7 +63,7 @@
                     "name": "ආලෝකය ගමන් කරන ආකාරය",
                     "exam": [],
                     "shortnote": 1,
-                    "textbook": 5,
+                    "textbook": "",
                     "activity": [],
                     "content": [
                         {
@@ -99,7 +100,7 @@
                     "name": "ආලෝක පරාවර්තනය",
                     "exam": [],
                     "shortnote": 1,
-                    "textbook": 5,
+                    "textbook": "",
                     "activity": [],
                     "content": [
                         {
@@ -149,7 +150,7 @@
                     "name": "තල දර්පණ",
                     "exam": [],
                     "shortnote": 1,
-                    "textbook": 5,
+                    "textbook": "1_115",
                     "activity": [],
                     "content": [
                         {
@@ -234,10 +235,10 @@
                 {
                     "id": 1,
                     "color": "#62ff00",
-                    "name": "වක‍්‍ර දර්පණ - හැඳින්වීම",
+                    "name": "ප්‍රවේශය",
                     "exam": [],
-                    "shortnote": 1,
-                    "textbook": 5,
+                    "shortnote": 14,
+                    "textbook": "1_105",
                     "activity": [],
                     "content": [
                         {
@@ -255,7 +256,7 @@
                         },
                         {
                             "id": "2",
-                            "name": "වක‍්‍ර දර්පණ - හැඳින්වීම",
+                            "name": "වක‍්‍ර දර්පණ - හැඳින්වීම - 1",
                             "type": "video",
                             "data": {
                                 "url": [
@@ -268,7 +269,7 @@
                         },
                         {
                             "id": "3",
-                            "name": "වක‍්‍ර දර්පණ",
+                            "name": "වක‍්‍ර දර්පණ - හැඳින්වීම - 2",
                             "type": "video",
                             "data": {
                                 "url": [
@@ -281,7 +282,7 @@
                         },
                         {
                             "id": "4",
-                            "name": "වක‍්‍ර දර්පණ",
+                            "name": "වක‍්‍ර දර්පණ - හැඳින්වීම - 3",
                             "type": "video",
                             "data": {
                                 "url": [
@@ -300,7 +301,7 @@
                     "name": "වක‍්‍ර දර්පණවල ඇති විශේෂ ලක්ෂ්‍ය ",
                     "exam": [],
                     "shortnote": 1,
-                    "textbook": 5,
+                    "textbook": "1_106",
                     "activity": [],
                     "content": [
                         {
@@ -337,7 +338,7 @@
                     "name": "අවතල දර්පණ",
                     "exam": [],
                     "shortnote": 1,
-                    "textbook": 5,
+                    "textbook": "1_107",
                     "activity": [],
                     "content": [
                         {
@@ -374,7 +375,7 @@
                     "name": "උත්තල දර්පණ",
                     "exam": [],
                     "shortnote": 1,
-                    "textbook": 5,
+                    "textbook": "1_115",
                     "activity": [],
                     "content": [
                         {
@@ -403,7 +404,7 @@
                     "content": [
                         {
                             "id": "1",
-                            "name": "ක්‍රියාකාරකම",
+                            "name": "ක්‍රියාකාරකම -1",
                             "type": "activity",
                             "data": {
                                 "id": "slide_10",
@@ -413,7 +414,7 @@
                         },
                         {
                             "id": "2",
-                            "name": "ක්‍රියාකාරකම",
+                            "name": "ක්‍රියාකාරකම -2",
                             "type": "activity",
                             "data": {
                                 "id": "slide_11",
@@ -769,6 +770,7 @@
                         }
                     ]
                 },
+                
                 {
                     "id": 2,
                     "color": "#62ff00",
@@ -918,9 +920,9 @@
                             "name": "ක්‍රියාකාරකම",
                             "type": "activity",
                             "data": {
-                                "id": "slide_12",
-                                "url": "html5/slide_12/slide_12.js",
-                                "call": "slide_12"
+                                        "id": "slide_12",
+                                        "url": "html5/slide_12/slide_12.js",
+                                        "call": "slide_12"
                             }
                         },
                         {
@@ -928,9 +930,9 @@
                             "name": "ක්‍රියාකාරකම",
                             "type": "activity",
                             "data": {
-                                "id": "slide_13",
-                                "url": "html5/slide_13/slide_13.js",
-                                "call": "slide_13"
+                                        "id": "slide_13",
+                                        "url": "html5/slide_13/slide_13.js",
+                                        "call": "slide_13"
                             }
                         }
                     ]
