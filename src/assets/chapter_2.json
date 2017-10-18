@@ -59,6 +59,7 @@
               "id": "2",
               "name": "ජීවීන්ගේ පෝෂණ ක‍්‍රම -2",
               "type": "activity",
+              "activity": true,
               "data": {
                 "id": "slide_04",
                 "url": "html5\/slide_04\/slide_04.js",

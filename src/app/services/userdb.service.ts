@@ -29,18 +29,27 @@ export class UserdbService extends PouchDBService {
   }
 
   public static init(username:string){
+    console.log("Initialize the user db");
     UserdbService.instance.databaseName = "user_"+username;
     UserdbService.instance.init();
   }
 
+  private static callOnce:Boolean = false;
   public static getInstance(){
     return new Promise((resolve, reject) => {      
-      if (UserdbService.instance == undefined){
+      if (UserdbService.instance == undefined && this.callOnce == false){
         LogginService.getUser().then((user:User)=>{
           UserdbService.instance = new UserdbService();
           UserdbService.init(user.userName);    
           resolve(UserdbService.instance);
         }).catch(er=> console.log(er));
+        this.callOnce = true;
+      } else if (UserdbService.instance == undefined && this.callOnce){
+        setTimeout(() => {
+          this.getInstance().then(inst=>{
+            resolve(inst);
+          });
+        }, 100);
       } else {
         resolve(UserdbService.instance);
       }

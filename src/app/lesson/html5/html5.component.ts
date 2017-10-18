@@ -218,12 +218,15 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
     createjs.Sound.removeAllEventListeners();
     createjs.Sound.removeAllSounds();
     this.script.removeScript('html5' + this.data.id);
-    this.stage.enableDOMEvents(false);
-    this.stage.removeAllEventListeners();
-    createjs.Ticker.removeEventListener('tick', this.stage);
-    lib.properties.manifest.forEach(element => {
-      this.script.removeReference(element.src);
-    });
+    try {
+      this.stage.enableDOMEvents(false);
+      this.stage.removeAllEventListeners();
+      createjs.Ticker.removeEventListener('tick', this.stage);
+      lib.properties.manifest.forEach(element => {
+        this.script.removeReference(element.src);
+      });
+    } catch (error) {
+    }
 
     this.data = undefined;
     this.callBack = new EventEmitter();

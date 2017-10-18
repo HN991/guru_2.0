@@ -25,7 +25,7 @@
 
         <div id="thumbs-wrapper">
             <div *ngFor="let page of this.lesson.content; let i = index" class="thumbnail" 
-            [ngClass]="{'selected' : i == currentSlide, 'hidden':this.type=='activities'&&page.type=='video'}"
+            [ngClass]="{'selected' : i == currentSlide, 'hidden':this.type=='activities' && page.type=='video'}"
                 (click)="gotoSlide(i)" layout="row" tapSound="lesson">
                 <!--<span class="number" [ngClass]="{'active':currentSlide==i}">{{page.id}}</span>-->
                 <div id="img" flex="40"
