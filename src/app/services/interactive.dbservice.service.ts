@@ -9,27 +9,24 @@ import 'rxjs/add/operator/toPromise'
 
 @Injectable()
 export class InteractiveDBService extends PouchDBService {
-  //private isInstantiated: boolean;
+  private static _instant: InteractiveDBService;
   //private databaseName: any;
   //private database: any;
   //private listener: EventEmitter<any> = new EventEmitter();
 
-  public constructor(private zone: NgZone) {
-    /*
-    if (!this.isInstantiated) {
-        this.databaseName = 'stb_science_interactive';
-        this.database = new PouchDB(this.databaseName);
-        this.isInstantiated = true;
-    }
-    this.init(); 
-    */
-
+  public constructor() {
     super();
-    if (!this.isInstantiated) {
-        this.databaseName = "stb_science_interactive";
-        this.init();
-        this.createIndex();
-    }
+    this.databaseName = "stb_science_int";
+    this.init();
+  }
+
+  public static getInstant(){
+    return new Promise((resolve, reject) => {
+        if (this._instant == undefined){
+            this._instant = new InteractiveDBService();
+        }
+        resolve(this._instant);
+    })
   }
 
   private createIndex(){
@@ -44,22 +41,28 @@ export class InteractiveDBService extends PouchDBService {
     });
   }
 
-  public find(_chapter, _unit, _lesson, _slide){
+  public static find(_chapter, _unit, _lesson, _slide){
     return new Promise((resolve, reject) => {
-        this.database.find({
-            selector: {
-                chapter: Number(_chapter),
-                unit: Number(_unit),
-                lesson: Number(_lesson),
-                slide: Number(_slide),
-                type: 'question',
+        this.getInstant().then((inst:InteractiveDBService)=>{
+            inst.database.allDocs({include_docs: true}).then(r=>{
+                console.log(r);
+            })
+
+            inst.database.find({
+                selector: {
+                    chapter: Number(_chapter),
+                    unit: Number(_unit),
+                    lesson: Number(_lesson),
+                    slide: Number(_slide),
+                    type: 'question',
                 }
-        }).then(function (result) {
-            resolve(result);
-        // yo, a result
-        }).catch(function (err) {
-        // ouch, an error
-            resolve(err);
+            }).then(function (result) {
+                resolve(result);
+            // yo, a result
+            }).catch(function (err) {
+            // ouch, an error
+                resolve(err);
+            });
         });
     });
   }
