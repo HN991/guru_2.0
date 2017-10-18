@@ -44,7 +44,7 @@ export class InteractiveDBService extends PouchDBService {
   public static find(_chapter, _unit, _lesson, _slide){
     return new Promise((resolve, reject) => {
         this.getInstant().then((inst:InteractiveDBService)=>{
-            inst.database.allDocs({include_docs: true}).then(r=>{
+            inst.database.allDocs({include_docs: true, limit: 200 }).then(r=>{
                 console.log(r);
             })
 
