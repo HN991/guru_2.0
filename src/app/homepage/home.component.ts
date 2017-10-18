@@ -60,7 +60,7 @@ export class HomeComponent implements AfterViewInit {
       if (!LogginService.isLogged()) return;
 
       this.userDB.get('firsttime_dialog').then((res:any)=>{
-          if ((res.value == undefined || !res.value) && !window['firsttime']) this.showDialog(res);
+          if ((res.value == undefined || !res.value)) this.showDialog(res);
         }
         ,error => this.showDialog() );
     });
@@ -77,7 +77,6 @@ export class HomeComponent implements AfterViewInit {
         } else doc = {value:val};
         this.userDB.put('firsttime_dialog', doc);
       });
-      window['firsttime'] = true;
     }, 3000);
   }
 

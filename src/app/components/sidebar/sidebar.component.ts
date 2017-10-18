@@ -36,28 +36,26 @@ export class SidebarComponent implements AfterViewInit {
     });
 
     this.pageService.route.subscribe(val => {
-      
+      setTimeout(()=> {
+        this.chapters = ChapterListService.AllChapters
+        const pageData: string[] = this.pageService.getCurrentPageData();
+        
+        if (pageData[0] != 'unit') this.units = undefined;
+  
+        if (pageData[0] == 'chapter' || pageData[0] == 'unit'){
+          let chapter = ChapterListService.getChapterById(Number(pageData[1]))
+          this.iconService.buildUnitIcon(chapter.icon);
+          this.selectedChapter = chapter;
+          this.units = chapter.units;
+          if (pageData[0] == 'unit') {
+            this.selectedUnit = ChapterListService.getUnitById(chapter.id, Number(pageData[2]));
+          }
+        }
+      });
     });
   }
 
   ngAfterViewInit() {
-    setTimeout(()=> {
-      this.chapters = ChapterListService.AllChapters
-      const pageData: string[] = this.pageService.getCurrentPageData();
-      
-      if (pageData[0] != 'unit') this.units = undefined;
-
-      if (pageData[0] == 'chapter' || pageData[0] == 'unit'){
-        let chapter = ChapterListService.getChapterById(Number(pageData[1]))
-        this.iconService.buildUnitIcon(chapter.icon);
-        this.selectedChapter = chapter;
-        this.units = chapter.units;
-        if (pageData[0] == 'unit') {
-          this.selectedUnit = ChapterListService.getUnitById(chapter.id, Number(pageData[2]));
-        }
-      }
-
-    });
   }
 
   unitClick(id: Number){

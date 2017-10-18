@@ -122,6 +122,11 @@ ngx-charts-line-chart {
   font-family: 'Malithi Web', RobotoDraft, Roboto, "Helvetica Neue", sans-serif;
   transition: all .4s;
 }
+button{
+  span{
+    transition: color 0s !important;
+  }
+}
 .mat-list-item-content {
   font-family: 'Malithi Web', RobotoDraft, Roboto, "Helvetica Neue", sans-serif !important;
 }

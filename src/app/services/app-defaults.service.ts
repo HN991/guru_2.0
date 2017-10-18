@@ -8,6 +8,9 @@ export class AppDefaultsService {
   private static http: Http;
   constructor(private _http: Http) { 
     AppDefaultsService.http = _http;
+
+    // load default settings
+    AppDefaultsService.getSettings();
   }
 
   public static getSettings(){
@@ -16,7 +19,6 @@ export class AppDefaultsService {
         resolve(this.Settings);
       } else {
         if (this.http){
-          
           this.http.get('assets/app.json').toPromise().then(response => {
             this.Settings = response.json();
             resolve(this.Settings);

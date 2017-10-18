@@ -107,6 +107,7 @@ export class LogginService {
         console.log("User data : " + udata.password);
       })
       .catch(function (err) {
+        AlertService.error("Error", err.toString());
         console.log(err);
         progress.close();
         resolve(false);

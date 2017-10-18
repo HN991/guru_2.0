@@ -120,6 +120,9 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
       for(let i=1;i<=15;i++) {
         let CQBService = new ChapterQuestionBankService();
         CQBService.initialize("stb_science_chap"+i+"_qb");
+        CQBService.fetch().then(r=>{
+          console.log(r);
+        })
       }
 
       this.appInitializeTest();
