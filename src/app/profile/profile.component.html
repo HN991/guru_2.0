@@ -1,10 +1,10 @@
 <div id="profile" layout="column">
 
   <md-card>
-    <div layout="row" id="profile-top">
+    <div  id="profile-top">
 
-      <div flex="35" class="profile-pic div-border">
-        <div layout="row" style=" margin-top: 25px; display: table;">
+      <div  class="profile-pic div-border">
+        <div layout="row" style="display: table;">
           <div style="    display: table-cell;">
             <img src="assets/propic_tmp.png">
           </div>
@@ -13,9 +13,10 @@
             <p>Grade {{user ? user.grade : ''}}</p>
           </div>
         </div>
+        <button class="profile-btn edit-profile" tapSound="button">Edit Profile</button>
       </div>
 
-      <div flex="20" class="div-border" style="text-align: center;">
+      <div  class="process div-border">
         <span class="overall-progress">
             <md-progress-spinner
             width="150"
@@ -23,14 +24,14 @@
             [strokeWidth]="4"
             color="black"
             mode="determinate"
-            [value]="100" style="width: auto; margin-top: 25px;">
+            [value]="100" style="width: auto; height: 130px">
             </md-progress-spinner>
             <span class="progress-value">100%</span>
+           <p class="process-title">Overall Process</p>
         </span>
-        <p style="margin: -15px">Overall Process</p>
       </div>
 
-      <div flex="40" class="div-border" style="text-align: center;">
+      <div  class="badges div-border">
         <span class="badge" *ngFor="let chapter of chapters">
           <span *ngIf="chapter !== undefined">
             <svg class="progressDummy" height="46" width="46">
@@ -38,21 +39,20 @@
                 cx="23" cy="23" r="22"
                 fill="#ced7dc"
                 stroke-width="2"
-                [attr.stroke]="chapter.knowladgeColor" 
+                [attr.stroke]="chapter.knowladgeColor"
                 />
             </svg>
-            <md-icon class="svg md-45" 
-              [id]="'profile_chapter_'+chapter.id" 
-              [svgIcon]="'chapter_'+chapter.id" 
+            <md-icon class="svg md-45"
+              [id]="'profile_chapter_'+chapter.id"
+              [svgIcon]="'chapter_'+chapter.id"
               [color]="chapter.knowladgeColor"></md-icon>
           </span>
         </span>
       </div>
 
-      <div flex="20" class="btn-div" style="padding: 35px 10px;">
-        <button class="profile-btn edit-profile" tapSound="button">Edit Profile</button>
-        <button class="profile-btn" tapSound="button">Change Password</button>
-      </div>
+      <!--<div flex="20" class="btn-div" style="padding: 35px 10px;">-->
+        <!--<button class="profile-btn" tapSound="button">Change Password</button>-->
+      <!--</div>-->
 
     </div>
   </md-card>
