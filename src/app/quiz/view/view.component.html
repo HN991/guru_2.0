@@ -1,6 +1,6 @@
 <div id="view" *ngIf="question!=null">
 <div id="quiz">
-    <div id="q_number">Question number {{question.id}}</div>
+    <div id="q_number">{{qnumber}}</div>
     <div id="q_title" [innerHTML] ="question.title | sanitizeHtml"></div>
 
     <div id="options-wrapper">

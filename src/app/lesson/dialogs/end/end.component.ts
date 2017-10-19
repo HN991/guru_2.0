@@ -11,7 +11,7 @@ export class EndComponent implements OnInit {
 
   @Input() chapter: number;
   @Input() unit: number;
-  @Input() lesson: any;
+  @Input() lesson: number;
   @Input() isDialog: boolean = true;
   @Input() heading: string = "";
 
@@ -87,13 +87,13 @@ export class EndComponent implements OnInit {
     let link: any = false;
     switch (page){
       case 'exam':
-        link = `exam/${this.chapter}/${this.unit}/${this.lesson}`;
+        link = `quiz/${this.chapter}/${this.unit}/${this.lesson}`;
         break;
       case 'shortnote':
         link = `shortnote/${this.chapter}/${this.unit}`;
         break;
       case 'activity':
-        link = `activity/${this.chapter}/${this.unit}/${this.lesson}`;
+        link = `activities/${this.chapter}/${this.unit}/${this.lesson}`;
         break;
       case 'lesson':
         link = `lesson/${this.chapter}/${this.unit}/${this.lesson}`;

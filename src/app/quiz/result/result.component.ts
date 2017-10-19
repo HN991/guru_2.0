@@ -12,7 +12,6 @@ export class QuizResultComponent implements OnInit {
   @Input() chapterid:number;
   @Input() unitid:number = 0;
   @Input() lessonid:number = 0;
-  @Input() lesson:any;
   @Output() callBack: EventEmitter<Object> = new EventEmitter();
   result= '';
 

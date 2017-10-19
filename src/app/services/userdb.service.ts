@@ -118,7 +118,7 @@ export class UserdbService extends PouchDBService {
       for (let index = 0; index < map[c_id].units[u_id].lessons.length; index++) {
         if (index !== l_id){
           let lesson = map[c_id].units[u_id].lessons[index];
-          if (lesson !== undefined) unitKnow += lesson.knowladge[lesson.knowladge.length - 1];
+          if (lesson !== undefined && lesson !== null) unitKnow += lesson.knowladge[lesson.knowladge.length - 1];
         }
       }
 
@@ -127,7 +127,7 @@ export class UserdbService extends PouchDBService {
       for (let index = 0; index < map[c_id].units.length; index++) {
         if (index !== u_id){
           let unit = map[c_id].units[index];
-          if (unit !== undefined) chapterKnow += unit.knowladge[unit.knowladge.length - 1];
+          if (unit !== undefined && unit !== null) chapterKnow += unit.knowladge[unit.knowladge.length - 1];
         }
       }
       chapterKnow = chapterKnow/unitCount

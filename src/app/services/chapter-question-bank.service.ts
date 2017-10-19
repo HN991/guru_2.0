@@ -21,6 +21,8 @@ export class Question{
   adaptive_weight   : number;
   adaptive_days     : number;
   timespent         : number;
+  reviewMode:boolean;
+  showAnswer:boolean;
 }
 
 @Injectable()
