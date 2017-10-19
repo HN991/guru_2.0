@@ -1,25 +1,23 @@
-.add-overlay{
-    display: flex !important;
+.add-overlay {
+  display: flex !important;
 }
-#overlay-view{
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    top: 0;
-   height: 100%;
 
+#overlay-view {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  height: 100%;
   .slide-navigation {
     text-align: center;
     vertical-align: middle;
     cursor: pointer;
-
     md-icon {
       position: relative;
       top: 50%;
       transform: translateY(-50%);
     }
   }
-
   .color-box {
     border: 2px solid #fff;
     border-radius: 15px;
@@ -33,7 +31,6 @@
     box-shadow: 0px 0px 2px 0px rgba(0, 0, 0, 0.75);
     float: right;
     transition: 0.2s ease all;
-
     &.active {
       -webkit-box-shadow: 0px 0px 6px 1px rgba(0, 0, 0, 0.75);
       -moz-box-shadow: 0px 0px 6px 1px rgba(0, 0, 0, 0.75);
@@ -43,31 +40,25 @@
       margin-top: 5px;
     }
   }
-
   #controlers {
     height: 50px;
     min-height: 50px;
-    background-color: #e0e0e0;
-    //background-color: #8c8c8c;
+    background-color: #e0e0e0; //background-color: #8c8c8c;
     text-align: center;
     position: relative;
-
     /deep/ .mat-toolbar-layout {
       height: 50px;
       .mat-toolbar-row {
         height: 50px;
       }
     }
-
     .separator {
       width: 1px;
-      height: 50px;
-      //display: inline-flex;
+      height: 50px; //display: inline-flex;
       display: block;
       float: left;
       border-left: 1px solid #777777
     }
-
     #colors {
       display: inline-flex;
       float: left;
@@ -79,12 +70,10 @@
     #ctrls {
       display: inline-flex;
       float: left;
-
       /deep/ button {
         width: 50px;
       }
     }
-
     /deep/ md-button-toggle-group {
       box-shadow: none;
       float: left;
@@ -93,53 +82,43 @@
         height: 40px;
         flex-shrink: 0;
         padding: 6px;
-
         .mat-button-toggle-label {
           /deep/ .mat-button-toggle-label-content {
             padding: 0 8px;
           }
-          .mat-button-toggle-label-content :hover{
+          .mat-button-toggle-label-content :hover {
             background-color: #00E676;
           }
         }
-
         &.mat-button-toggle-checked {
           background-color: #626262;
         }
       }
     }
-
     /deep/ .mat-icon-button {
       margin: 0;
     }
   }
-  
-  #brush:hover{
+  #brush:hover {
     background-color: #626262;
   }
-
   #canvas-wrapper.eraser {
     cursor: url('../../../assets/tools/eraser.png') 4 12, auto;
   }
-
   #canvas-wrapper.pencil {
     cursor: url('../../../assets/tools/pencil.png') 4 12, auto;
   }
-
   #canvas-wrapper.brush {
     cursor: url('../../../assets/tools/brush.png') 4 12, auto;
   }
-
   #canvas-wrapper.scroll {
     cursor: url('../../../assets/tools/hand.png') 4 12, auto;
   }
-
   #canvas-wrapper {
     height: 100%;
     overflow: hidden;
     overflow-y: auto;
   }
-
   md-spinner {
     height: 100%;
     position: absolute;
@@ -153,11 +132,11 @@
   .hidden {
     display: none;
   }
-
   .vr {
     height: 80%;
   }
 }
-.hide-overlay{
- display: none;
+
+.hide-overlay {
+  display: none;
 }

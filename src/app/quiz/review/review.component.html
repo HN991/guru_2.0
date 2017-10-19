@@ -1,0 +1,30 @@
+<div *ngIf="questions !== undefined && questions.length > 0">
+    
+  <button md-raised-button *ngIf="showAnswers == false" (click)="showAnswers = true">Show correct answers</button>
+  
+  <div *ngFor="let question of questions;">
+    <p>{{question.id}} {{question.title}}</p>
+    <ul>
+      <li *ngFor="let answer of question.answers; let i = index"
+      [ngClass]=" { 'correct' : showAnswers && (question.correct[0]-1) == i }"
+      >
+        <span *ngFor="let uAns of question.userAnswer;">
+          <span *ngIf="question.answers[uAns-1] == answer">
+            <i *ngIf="question.isCorrect == true" class="material-icons">check_circle</i>
+            <i *ngIf="question.isCorrect == false" class="material-icons">remove_circle</i>
+          </span>
+        </span>
+        {{answer}}
+      </li>
+    </ul>
+
+    <!-- <button *ngIf="question.isCorrect == false" 
+      md-raised-button (click)="question.showAnswer = true">Show answer</button>
+    <p *ngIf="question.showAnswer == true">
+      {{ question.answers[ question.correct[0] - 1 ] }}
+    </p> -->
+  </div>
+
+  <button md-raised-button (click)="goBack()">Go back</button>
+
+</div>

@@ -21,6 +21,7 @@ import { SidebarComponent } from './components/sidebar/sidebar.component';
 import { PageService } from './services/page.service';
 import { SoundService } from './services/sound.service';
 import { AlertService } from './services/alert.service';
+import { InteractiveDBService } from './services/interactive.dbservice.service';
 
 import { LogginService } from './services/loggin.service';
 import { AppDefaultsService, AppServerDefaultsService } from './services/app-defaults.service';
@@ -102,6 +103,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
         this.appDefaultsLoaded = val;
       });
 
+      //LogginService.login(false);
       LogginService.loginEvent.subscribe(val =>{
         this.userLoggerd = val;
       });
@@ -134,6 +136,8 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
       CQBService.fetch().then(r=>{
         console.log(r);
       })
+
+      InteractiveDBService.getInstant();
 
       this.appInitializeTest();
     }

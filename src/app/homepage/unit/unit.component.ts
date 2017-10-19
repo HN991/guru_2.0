@@ -124,8 +124,10 @@ export class LessoninfoComponent implements OnInit {
     //this.callBack.emit(["lesson",this.chapter_id, this.data.id, id]);
   }
 
-  startActivities(id: any){
-    this.router.navigate(['activities', this.chapter_id, this.data.id, id ]);
+  startActivities(id = undefined){
+    let a = ['activities', this.chapter_id, this.data.id ];
+    if (id !== undefined) a.push(id);
+    this.router.navigate(a);
     //this.callBack.emit(["lesson",this.chapter_id, this.data.id, id]);
   }
 
@@ -140,10 +142,8 @@ export class LessoninfoComponent implements OnInit {
 
   }
 
-  startShortNote(id: any){
-    //this.callBack.emit(["textbook",this.chapter_id, this.data.id, id]);
-    this.router.navigate(['shortnote', this.chapter_id, this.data.id, id ]);
-
+  startShortNote(){
+    this.router.navigate(['shortnote', this.chapter_id, this.data.id]);
   }
 
   expandedEvent(e){

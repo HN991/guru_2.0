@@ -29,18 +29,27 @@ export class UserdbService extends PouchDBService {
   }
 
   public static init(username:string){
+    console.log("Initialize the user db");
     UserdbService.instance.databaseName = "user_"+username;
     UserdbService.instance.init();
   }
 
+  private static callOnce:Boolean = false;
   public static getInstance(){
     return new Promise((resolve, reject) => {      
-      if (UserdbService.instance == undefined){
+      if (UserdbService.instance == undefined && this.callOnce == false){
         LogginService.getUser().then((user:User)=>{
           UserdbService.instance = new UserdbService();
           UserdbService.init(user.userName);    
           resolve(UserdbService.instance);
         }).catch(er=> console.log(er));
+        this.callOnce = true;
+      } else if (UserdbService.instance == undefined && this.callOnce){
+        setTimeout(() => {
+          this.getInstance().then(inst=>{
+            resolve(inst);
+          });
+        }, 100);
       } else {
         resolve(UserdbService.instance);
       }
@@ -109,7 +118,7 @@ export class UserdbService extends PouchDBService {
       for (let index = 0; index < map[c_id].units[u_id].lessons.length; index++) {
         if (index !== l_id){
           let lesson = map[c_id].units[u_id].lessons[index];
-          if (lesson !== undefined) unitKnow += lesson.knowladge[lesson.knowladge.length - 1];
+          if (lesson !== undefined && lesson !== null) unitKnow += lesson.knowladge[lesson.knowladge.length - 1];
         }
       }
 
@@ -118,7 +127,7 @@ export class UserdbService extends PouchDBService {
       for (let index = 0; index < map[c_id].units.length; index++) {
         if (index !== u_id){
           let unit = map[c_id].units[index];
-          if (unit !== undefined) chapterKnow += unit.knowladge[unit.knowladge.length - 1];
+          if (unit !== undefined && unit !== null) chapterKnow += unit.knowladge[unit.knowladge.length - 1];
         }
       }
       chapterKnow = chapterKnow/unitCount

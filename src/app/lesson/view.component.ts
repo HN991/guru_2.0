@@ -16,7 +16,7 @@ import { McqComponent } from './activities/mcq/mcq.component';
 import { PageService } from '../services/page.service';
 import { BookmarkService } from '../components/bookmarks/service/bookmark.service';
 import { TagsService } from '../components/tags/service/tags-add-dialog.service';
-import { ChapterListService } from '../services/coursedb.service';
+import { ChapterListService, Chapter, Unit, Lesson } from '../services/coursedb.service';
 import { QuestionBankDBService } from '../services/questionbank.dbservice.service';
 
 import { MdDialog, MdDialogRef } from '@angular/material';
@@ -81,11 +81,6 @@ export class ViewComponent implements AfterViewInit {
       this.subscriptions.push (
         this.pageService.route.subscribe(xpage => {
           this.type = this.pageService.getCurrentPage();
-          if (this.type == 'lesson'){
-            //this.pageService.updatePageTitle('');
-          } else {
-            this.pageService.updatePageTitle('Activities');
-          }
           const pageData = this.pageService.getCurrentPageData();
           const value = {chapter: pageData[1], unit: pageData[2], lesson: pageData[3], page: null};
           if (pageData[4] != undefined && Number(pageData[4]) < 1000) value.page = Number(pageData[4]) -1;
@@ -96,15 +91,39 @@ export class ViewComponent implements AfterViewInit {
 
   ngOnInit() {
     this.subscriptions.push (this.route.params.subscribe((value: Params) => {
-        this.currentSlide = 0;
-        this.tmpUrl = `${value.chapter}/${value.unit}/${value.id}/`;
-        this.path = `assets/data/${this.tmpUrl}`;
-        this.c_chapter = Number(value.chapter);
-        this.c_unit = Number(value.unit);
+      this.currentSlide = 0;
+      this.tmpUrl = `${value.chapter}/${value.unit}/${value.id}/`;
+      this.path = `assets/data/${this.tmpUrl}`;
+      this.c_chapter = Number(value.chapter);
+      this.c_unit = Number(value.unit);
+      
+      if (value.id !== undefined) {
         this.c_lesson = Number(value.id);
         this.lesson = ChapterListService.getLessonById(value.chapter,value.unit,value.id);
-        if (value.slide !== undefined && Number(value.slide) < 1000) this.currentSlide = Number(value.slide)-1;
-        this.startSlides();
+
+        if (value.slide !== undefined && Number(value.slide) < 1000) 
+          this.currentSlide = Number(value.slide)-1;
+      } else {
+        this.lesson = [];
+        //let chap = ChapterListService.getChapterById(this.c_chapter);
+        let unit = ChapterListService.getUnitById(this.c_chapter, this.c_unit);
+        this.lesson = new Lesson();
+        this.lesson.name = "Activities"
+        this.lesson.content = [];
+        //for(let u=1; u < chap.units.length; u++){
+          //let unit = chap.units[u];
+          for(let l=0; l < unit.lessons.length; l++){
+            let lesson = unit.lessons[l];
+            for(let c=0; c < lesson.content.length; c++){
+            let content = lesson.content[c];
+              if (content.activity !== undefined && content.activity === true){
+                this.lesson.content.push(content);
+              }
+            };
+          }
+        //}
+      }
+      this.startSlides();
     }));
   }
 
@@ -132,12 +151,16 @@ export class ViewComponent implements AfterViewInit {
 
     let u = ChapterListService.getUnitById(this.c_chapter, this.c_unit);
     bc.push ({name: u.name, url: `/unit/${c.id}/${u.id}`});
-
-    let l = ChapterListService.getLessonById(this.c_chapter, this.c_unit, this.c_lesson);
-    bc.push ({name: l.name, url: `${c.id}/${u.id}/${l.id}`});
-
-    const slide = this.lesson.content[this.currentSlide];
-    bc.push ({name: slide.name, url: `${c.id}/${u.id}/${l.id}/${slide.id}`});
+    
+    if (this.c_lesson){
+      let l = ChapterListService.getLessonById(this.c_chapter, this.c_unit, this.c_lesson);
+      bc.push ({name: l.name, url: `${c.id}/${u.id}/${l.id}`});
+      
+      if (this.c_lesson !== undefined){
+        const slide = this.lesson.content[this.currentSlide];
+        bc.push ({name: slide.name, url: `${c.id}/${u.id}/${l.id}/${slide.id}`});
+      }
+    }
     
     this.pageService.updatePageBreadCrumb(bc);
   }
@@ -150,7 +173,11 @@ export class ViewComponent implements AfterViewInit {
     this.slide = this.lesson.content[this.currentSlide];
     let slide = this.slide;
 
-    this.createBreadCrumb();
+    if (this.type == 'lesson'){
+      this.createBreadCrumb();
+    } else {
+      this.pageService.updatePageTitle('Activities');
+    }
 
     this.adaptive = slide.adaptive || false;
     this.inAdaptiveSession = false;
@@ -345,7 +372,6 @@ export class ViewComponent implements AfterViewInit {
   }
 
   getOverlayNotpad(){
-// let pdata = this.pageService.getCurrentPageData();
-   
+    // let pdata = this.pageService.getCurrentPageData();
   }
 }

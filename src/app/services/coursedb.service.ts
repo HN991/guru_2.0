@@ -69,11 +69,17 @@ export class Shortnote{
 
 export class mainDB extends PouchDBService {
     data: any = false;
+    private static instance:mainDB;
     
     constructor() {
         super();
         this.databaseName = "stb_science";
         this.init();
+    }
+
+    public init(){
+        console.log("Main db init");
+        super.init();
     }
 
     public getData(){
@@ -85,13 +91,32 @@ export class mainDB extends PouchDBService {
             });
         });
     }
+
+    private static callOnce:Boolean = false;
+    public static getInstance(){
+      return new Promise((resolve, reject) => {      
+        if (mainDB.instance == undefined && this.callOnce == false){
+            mainDB.instance = new mainDB();
+            resolve(mainDB.instance);
+          this.callOnce = true;
+        } else if (mainDB.instance == undefined && this.callOnce){
+          setTimeout(() => {
+            this.getInstance().then(inst=>{
+              resolve(inst);
+            });
+          }, 100);
+        } else {
+          resolve(mainDB.instance);
+        }
+      });
+    }
 }
 
 @Injectable()
-export class ChaptersDBService extends mainDB {
+export class ChaptersDBService {
     data: any = false;
     static chapters:Chapter[];
-    constructor(private http: Http){ super(); }
+    constructor(private http: Http){ }
     protected map(json:any){
         let mapto = [];
         json.forEach(element => {
@@ -119,16 +144,18 @@ export class ChaptersDBService extends mainDB {
             if (ChaptersDBService.chapters){
                 resolve(ChaptersDBService.chapters);
             } else {
-                this.database.get("chapters")
-                .then( (result:any) =>{
-                    ChaptersDBService.chapters = this.map(result.chapters);
-                    resolve(ChaptersDBService.chapters);
-                }, error => {
-                    this.http.get('assets/chapters.json?' + Date.now())
-                    .toPromise().then((result:any) => {
-                        ChaptersDBService.chapters = this.map(result.json().chapters);
+                mainDB.getInstance().then((inst:mainDB)=>{
+                    inst.get("chapters")
+                    .then((result:any) =>{
+                        ChaptersDBService.chapters = this.map(result.chapters);
                         resolve(ChaptersDBService.chapters);
-                    }).catch(r=>console.log(r));
+                    }, error => {
+                        this.http.get('assets/chapters.json?' + Date.now())
+                        .toPromise().then((result:any) => {
+                            ChaptersDBService.chapters = this.map(result.json().chapters);
+                            resolve(ChaptersDBService.chapters);
+                        }).catch(r=>console.log(r));
+                    })
                 })
             }
         });
@@ -143,11 +170,11 @@ export class ChaptersDBService extends mainDB {
 }
 
 @Injectable()
-export class UnitsDBService extends mainDB {
+export class UnitsDBService  {
     data: any = false;
     units: Array<Unit[]> = new Array(); //[Unit[]];
     chapter: number;
-    constructor(private http: Http){ super(); }
+    constructor(private http: Http){  }
     protected map(json:any){
         let mapto = [];
         json.forEach(element => {
@@ -164,30 +191,32 @@ export class UnitsDBService extends mainDB {
                 resolve(this.units[chapter_Id]);
             } else {
                 let dbName = `chapter_${chapter_Id}`;
-                this.database.get(dbName)
-                .then( (result: any) =>{
-                    let units = this.map(result.units);
-                    this.units[chapter_Id] = units;
-                    this.chapter = chapter_Id;
-
-                    /* units.forEach(element => {
-                        this.reflectUnitKnowladge(chapter_Id, element);
-                    }); */
-
-                    resolve(units);
-                }).catch(error => {
-                    this.http.get(`assets/${dbName}.json?` + Date.now())
-                    .toPromise().then((result: any) => {
-                        let units = this.map(result.json().units);
+                mainDB.getInstance().then((inst:mainDB)=>{
+                    inst.get(dbName)
+                    .then( (result: any) =>{
+                        let units = this.map(result.units);
                         this.units[chapter_Id] = units;
                         this.chapter = chapter_Id;
 
-                        units.forEach(element => {
+                        /* units.forEach(element => {
                             this.reflectUnitKnowladge(chapter_Id, element);
-                        });
-                        
-                        resolve(this.units[chapter_Id]);
-                    }).catch(r=>console.log(r));
+                        }); */
+
+                        resolve(units);
+                    }).catch(error => {
+                        this.http.get(`assets/${dbName}.json?` + Date.now())
+                        .toPromise().then((result: any) => {
+                            let units = this.map(result.json().units);
+                            this.units[chapter_Id] = units;
+                            this.chapter = chapter_Id;
+
+                            units.forEach(element => {
+                                this.reflectUnitKnowladge(chapter_Id, element);
+                            });
+                            
+                            resolve(this.units[chapter_Id]);
+                        }).catch(r=>console.log(r));
+                    })
                 })
             }
         });        
@@ -212,7 +241,7 @@ export class UnitsDBService extends mainDB {
 }
 
 @Injectable()
-export class LessonsDBService extends mainDB {
+export class LessonsDBService {
     data: any = false;
     lessons:Lesson[];
     unit_lessons:Array<Lesson[]> = new Array<Lesson[]>();
@@ -222,16 +251,9 @@ export class LessonsDBService extends mainDB {
     constructor(private http: Http, 
         private unitsDBService: UnitsDBService
     ){ 
-        super(); 
         UserdbService.getInstance().then((inst:UserdbService)=>{
             this.userDB = inst;
         }).catch(r=>console.log(r));
-
-       /*  UserdbService.knowladgeEvents.subscribe((result:knowladgeEventData)=>{
-            let lesson = this.unit_lessons[result.chapter+"."+result.unit]
-            lesson[result.lesson].knowladge = result.lknow;
-            lesson[result.lesson].knowladgeColor = UserdbService.getKnowladgeColor(result.lknow);
-        }); */
     }
     protected map(json:any){
         let mapto = [];

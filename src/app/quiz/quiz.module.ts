@@ -12,6 +12,7 @@ import { MCQComponent }         from './mcq/mcq.component';
 import { SanitizeHtmlPipe }     from './sanitizehtml.pipe';
 import { QuizHeaderComponent }  from './header/header.component';
 import { QuizViewComponent }    from './view/view.component';
+import { ReviewComponent }        from './review/review.component';
 import { QuizResultComponent }  from './result/result.component';
 import { FooterComponent }      from './footer/footer.component';
 import { DialogsModule }        from '../lesson/dialogs/dialogs.module';
@@ -33,6 +34,7 @@ import { AdaptiveLearningService } from '../services/adaptive-learning.service';
     QuizComponent,
     QuizHeaderComponent,
     QuizViewComponent,
+    ReviewComponent,
     QuizResultComponent,
     SanitizeHtmlPipe,
     FooterComponent

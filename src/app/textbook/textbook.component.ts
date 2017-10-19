@@ -84,10 +84,17 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
     let u = ChapterListService.getUnitById(this.c_chapter, this.c_unit);
     bc.push ({name: u.name, url: `/unit/${c.id}/${u.id}`});
 
-    let l = ChapterListService.getLessonById(this.c_chapter, this.c_unit, this.c_lesson);
-    bc.push ({name: l.name, url: `${c.id}/${u.id}/${l.id}`});
-    
-    bc.push ({name: name, url: `${c.id}/${u.id}/${l.id}`});
+    let l;
+    if (this.c_lesson > 0){
+      let l = ChapterListService.getLessonById(this.c_chapter, this.c_unit, this.c_lesson);
+      bc.push ({name: l.name, url: `${c.id}/${u.id}/${l.id}`});
+    }
+
+    if (l !== undefined)
+      bc.push ({name: name, url: `${c.id}/${u.id}/${l.id}`});
+    else
+      bc.push ({name: name, url: `${this.type}/${c.id}/${u.id}`});
+  
     this.pageService.updatePageBreadCrumb(bc);
   }
   constructor(
@@ -109,7 +116,11 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
         const pageData = this.pageService.getCurrentPageData();
         this.c_chapter = Number(pageData[1]);
         this.c_unit = Number(pageData[2]);
-        this.c_lesson = Number(pageData[3]);
+        if (pageData[3] !== undefined && Number(pageData[3]) > 0 && Number(pageData[3]) < 1000 ) 
+          this.c_lesson = Number(pageData[3]);
+        else
+          this.c_lesson = 0;
+
         const value = {chapter: pageData[1], unit: pageData[2], lesson: pageData[3], page: null};
         if (pageData[4] != undefined && Number(pageData[4]) < 1000 ) {
           this.currentPage = Number(pageData[4]);
@@ -274,6 +285,11 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
   initBookPage(){
     this.canGoPrevious = (this.currentPage > 0);
     this.canGoNext = (this.currentPage < this.pages[this.currentBook].length - 1);
+
+    if (this.type !== 'textbook'){
+      this.canGoPrevious = false;
+      this.canGoNext = false;
+    }
 
     if (this.pages[this.currentBook][this.currentPage] == undefined) {
       this.nextPage();

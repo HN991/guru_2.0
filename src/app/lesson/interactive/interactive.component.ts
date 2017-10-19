@@ -30,7 +30,9 @@ export class InteractiveComponent implements ContentComponentInterface, OnDestro
   loaded = false;
   private currentComponent:any;
 
-  constructor(public http: Http,private questionBankService: InteractiveDBService, private _componentFactoryResolver: ComponentFactoryResolver,) { }
+  //private questionBankService: InteractiveDBService;
+
+  constructor(public http: Http, private _componentFactoryResolver: ComponentFactoryResolver,) { }
 
   ngOnInit() {
     console.log(this.data);
@@ -57,9 +59,9 @@ export class InteractiveComponent implements ContentComponentInterface, OnDestro
   }
 
   loadInteractive(){
-
       console.log('Found Interactive');
-      this.questionBankService.find(this.data.c_chapter, this.data.c_unit, this.data.c_lesson, this.data.currentSlide+1)
+      InteractiveDBService
+      .find(this.data.c_chapter, this.data.c_unit, this.data.c_lesson, this.data.currentSlide+1)
       .then((res: any) => {
         console.log(res);
         const quizes = res.docs;
@@ -108,8 +110,6 @@ export class InteractiveComponent implements ContentComponentInterface, OnDestro
 
         }
       }).catch(r=>console.log(r));
-
-
   }
 
    viewCallBack(_data){
