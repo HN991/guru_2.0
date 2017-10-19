@@ -234,7 +234,7 @@ export class QuizComponent implements OnInit {
       if (json_q.length > 0){
         question_bank = <Question[]>json_q;
         if (this.settings && this.settings.time){
-          this.header.timer = {timerAvailable: true, timerLength: this.settings.time * 60};
+          this.header.timer = {timerAvailable: true, timerLength: this.settings.time};
         }
         this.quizcount = question_bank.length;
         //this.update();
