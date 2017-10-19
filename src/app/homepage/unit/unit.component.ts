@@ -124,7 +124,7 @@ export class LessoninfoComponent implements OnInit {
     //this.callBack.emit(["lesson",this.chapter_id, this.data.id, id]);
   }
 
-  startActivities(id: any){
+  startActivities(id = undefined){
     let a = ['activities', this.chapter_id, this.data.id ];
     if (id !== undefined) a.push(id);
     this.router.navigate(a);

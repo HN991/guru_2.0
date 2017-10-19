@@ -116,7 +116,7 @@ export class ViewComponent implements AfterViewInit {
             let lesson = unit.lessons[l];
             for(let c=0; c < lesson.content.length; c++){
             let content = lesson.content[c];
-              if (content.type == "activity" && content.activity !== undefined && content.activity === true){
+              if (content.activity !== undefined && content.activity === true){
                 this.lesson.content.push(content);
               }
             };
