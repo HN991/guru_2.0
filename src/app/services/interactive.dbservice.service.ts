@@ -16,7 +16,7 @@ export class InteractiveDBService extends PouchDBService {
 
   public constructor() {
     super();
-    this.databaseName = "stb_science_int";
+    this.databaseName = "stb_science_interactive";
     this.init();
   }
 
@@ -50,11 +50,10 @@ export class InteractiveDBService extends PouchDBService {
 
             inst.database.find({
                 selector: {
-                    chapter: Number(_chapter),
-                    unit: Number(_unit),
-                    lesson: Number(_lesson),
-                    slide: Number(_slide),
-                    type: 'question',
+                    "chapter": Number(_chapter),
+                    "unit": Number(_unit),
+                    "lesson": Number(_lesson),
+                    "slide": Number(_slide),
                 }
             }).then(function (result) {
                 resolve(result);
