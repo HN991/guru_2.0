@@ -4,6 +4,7 @@ import { UserdbService } from '../services/userdb.service';
 import { User, LogginService } from '../services/loggin.service';
 import { ChapterListService, Chapter, Unit, Lesson } from '../services/coursedb.service';
 import { IconService } from '../services/icon.service';
+import {flush} from "@angular/core/testing";
 
 @Component({
   selector: 'app-profile',
@@ -14,6 +15,7 @@ export class ProfileComponent implements OnInit {
   @Input() data: any;
   @Output() callBack: EventEmitter<Object> = new EventEmitter;
   @Input() loaded = false;
+chart_loded: boolean =false;
 
   public chartData:Array<any> = [];
   public chartLabels:Array<any> = [];
@@ -72,7 +74,7 @@ export class ProfileComponent implements OnInit {
   }
 
   ngOnDestroy(){
-    let styleElement = document.getElementById('styles_js');    
+    let styleElement = document.getElementById('styles_js');
     styleElement.innerHTML = "";
   }
 
@@ -101,12 +103,13 @@ export class ProfileComponent implements OnInit {
           labels.push(index);
           xdata[index] = knw[index];
         }
-        
+
         setTimeout(()=>{
           setTimeout(()=>this.chartLabels = labels);
           setTimeout(()=>this.chartData = [{data: xdata, label: 'Marks'}]);
         });
       }
+      this.chart_loded = true;
     }).catch(r=>console.log(r));
   }
 

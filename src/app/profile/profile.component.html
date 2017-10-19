@@ -81,6 +81,12 @@
                     (chartClick)="chartClicked($event)"></canvas>
           </div>
         </md-card>
+
+        <div class="text-editor-blank" id="empty-notes" *ngIf="!chart_loded">
+          <img src="../../../assets/images/notbook_blank.png">
+          <p>Please select a lesson to view report</p>
+        </div>
+
       </div>
     </div>
   </md-card>
