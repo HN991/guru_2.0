@@ -53,6 +53,15 @@ export class PouchDBService {
                 if (r == false){
                     console.info("Sync : " + this.databaseName);
                     this.sync(this.serverURL + this.databaseName);
+
+                    this.getChangeListener().subscribe(data => {
+                        for (let i = 0; i < data.change.docs.length; i++) {
+                            console.log("reflect changers for ---> "+this.databaseName);
+                            /* this._zone.run(() => {
+                                //this.people.push(data.change.docs[i]);
+                            }); */
+                        }
+                    });
                 }
             });
         }

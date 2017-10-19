@@ -97,9 +97,11 @@ export class QuizComponent implements OnInit {
         this.unitid = this.unitid = value.unit;
         if (value.unit) subPath +=  '/' + value.unit;
 
-        this.lessonid = this.lessonid = value.id;
-        this.lesson = ChapterListService.getLessonById(value.chapter, value.unit, value.id);
-        if (value.id) subPath +=  '/' + value.id;
+        if (value.id){
+          this.lessonid = value.id;
+          this.lesson = ChapterListService.getLessonById(value.chapter, value.unit, value.id);
+          if (value.id) subPath +=  '/' + value.id;
+        }
         
         this.data.path = 'assets/data/' + subPath + '/';
         this.startQuiz();
@@ -444,12 +446,15 @@ export class QuizComponent implements OnInit {
     const bg: HTMLDivElement = <HTMLDivElement>document.getElementById('results');
     let parentElementHeight = bg.parentElement.parentElement.clientHeight;
     let parentElementWidth = bg.parentElement.parentElement.clientWidth;
-    this.slideEnd.chapter = this.chapterid;
-    this.slideEnd.unit = this.unitid;
-    this.slideEnd.lesson = this.lesson;
-    this.slideEnd.heading = undefined;
-    this.slideEnd.updateButtons((this.data.marks*100/this.data.max_mark) > 69 ? 'shortnote' : 'lesson');
-    this.slideEnd.slideScale(parentElementHeight-100, parentElementWidth);
+    
+    if (this.unitid) {
+      this.slideEnd.chapter = this.chapterid;
+      this.slideEnd.unit = this.unitid;
+      this.slideEnd.lesson = this.lesson;
+      this.slideEnd.heading = undefined;
+      this.slideEnd.updateButtons((this.data.marks*100/this.data.max_mark) > 69 ? 'shortnote' : 'lesson');
+      this.slideEnd.slideScale(parentElementHeight-100, parentElementWidth);
+    }
   }
 
   private resultCallBack(data){
