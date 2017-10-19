@@ -1,5 +1,20 @@
 <div class="home-lessoninfo">
+
+  <div class="lesson-info-header">
   <h3 class="md-headline tc-grey-50">{{data.name}}</h3>
+
+    <button md-raised-button class="text-upper" (click)="startShortNote()" tapSound="button">
+    <img src="assets/icons/lesson-info-header/short_notes.png" />
+    <span>කෙටි සටහන් </span>
+    </button>
+
+    <button md-raised-button class="text-upper" (click)="startActivities()" tapSound="button">
+      <img src="assets/icons/lesson-info-header/activites.png" />
+      <span>ක්‍රියාකාරකම</span>
+    </button>
+
+  </div>
+
   <div layout="column">
     <div flex *ngFor="let lesson of data.lessons; let i = index">
         <td-expansion-panel *ngIf="lesson" id="exp{{i}}" [expand]="i == selectedLessonId"
@@ -11,10 +26,10 @@
 
             <span class="item-progress">
               <svg class="progressDummy" height="20" width="20">
-                <circle 
-                [attr.cx]="10" 
-                [attr.cy]="10" 
-                [attr.r]="10" 
+                <circle
+                [attr.cx]="10"
+                [attr.cy]="10"
+                [attr.r]="10"
                 [attr.fill]="lesson.knowladgeColor" />
               </svg>
             </span>
@@ -40,15 +55,15 @@
                 <span>පාඩම් කොටස</span>
               </button>
               </div>
-              <div class="button-wrap" flex>
-              <!--Short note-->
-              <button md-raised-button class="text-upper" (click)="startShortNote(lesson.id)" tapSound="button">
-                <img src="assets/icons/shortnotes.gif" />
-                <!--<img *ngIf="SVGRect == 'undefined'" src="assets/icons/shortnotes.gif" />
-                <div *ngIf="SVGRect != 'undefined'" class="svg img-shortnotes"></div>-->
-                <span>කෙටි සටහන් </span>
-              </button>
-              </div>
+              <!--<div class="button-wrap" flex>-->
+              <!--&lt;!&ndash;Short note&ndash;&gt;-->
+              <!--<button md-raised-button class="text-upper" (click)="startShortNote(lesson.id)" tapSound="button">-->
+                <!--<img src="assets/icons/shortnotes.gif" />-->
+                <!--&lt;!&ndash;<img *ngIf="SVGRect == 'undefined'" src="assets/icons/shortnotes.gif" />-->
+                <!--<div *ngIf="SVGRect != 'undefined'" class="svg img-shortnotes"></div>&ndash;&gt;-->
+                <!--<span>කෙටි සටහන් </span>-->
+              <!--</button>-->
+              <!--</div>-->
               <div class="button-wrap" flex>
               <!--Text book-->
               <button md-raised-button class="text-upper" (click)="startTextBook(lesson.id)" tapSound="button">
