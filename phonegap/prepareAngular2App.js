@@ -15,8 +15,8 @@ module.exports = function(context) {
     ); */
 
     console.log("copying data assets");
-    console.log(execSync("cp /mnt/linux_data/smartbook/out/data www/assets/ -r").toString('utf8')
-    );
+    /* console.log(execSync("cp /mnt/linux_data/smartbook/out/data www/assets/ -r").toString('utf8')
+    ); */
 
     //console.log("copying res");
     //console.log(execSync("cp res www/ -r").toString('utf8')

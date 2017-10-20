@@ -81,7 +81,7 @@ export class LogginService {
 
   public static login(credentials){
     let progress = AlertService.showProgress();
-    let dbname = new PouchDB(this.serverURL + "dbusers", {skip_setup: true});
+    let dbname = new PouchDB(this.serverURL + "dbusers");
     return new Promise<any>((resolve, reject) => {
       dbname.get(credentials[0]).then((udata:any)=>{
         if(Md5.hashStr(credentials[0] === udata._id && credentials[1]) === udata.password){
@@ -164,7 +164,7 @@ export class LogginService {
 
   public static updateUserProfile(data:any){
     let progress = AlertService.showProgress();
-    let dbname = new PouchDB(this.serverURL + "dbusers", {skip_setup: true});
+    let dbname = new PouchDB(this.serverURL + "dbusers");
     return new Promise<any>((resolve, reject) => {
       dbname.get(data.userName).then((udata:any)=>{
         udata._id = data.userName;
