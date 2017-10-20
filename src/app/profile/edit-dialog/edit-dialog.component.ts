@@ -20,6 +20,11 @@ export class EditDialogComponent implements OnInit {
   grade;
 
   pwderr;
+  fnameerr;
+  emailerr;
+  schoolerr;
+  doberr;
+  gradeerr;
 
   ngOnInit() {
   }
