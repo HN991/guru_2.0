@@ -5,15 +5,16 @@
 
       <div  class="profile-pic div-border">
         <div layout="row" style="display: table;">
-          <div style="    display: table-cell;">
-            <img src="assets/propic_tmp.png">
+          <div style="display: table-cell;">
+            <div id="profilePicture" [style.background-image]="'url('+user.image+')'"></div>
           </div>
           <div style="display: table-cell; vertical-align: middle; padding-left: 20px;">
             <p>{{user ? user.fullName : ''}}</p>
             <p>Grade {{user ? user.grade : ''}}</p>
           </div>
         </div>
-        <button class="profile-btn edit-profile" tapSound="button">Edit Profile</button>
+        <button class="profile-btn edit-profile bgc-blue-500 tc-blue-50 btn"
+          md-raised-button tapSound="button" (click)="editProfile()" >Edit Profile</button>
       </div>
 
       <div  class="process div-border">

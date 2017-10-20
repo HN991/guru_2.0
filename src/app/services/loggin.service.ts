@@ -69,7 +69,7 @@ export class LogginService {
                 LogginService.userData.school = "Smart book";
                 LogginService.userData.birthday = "2017-10-02";
                 LogginService.userData.grade = "11";
-                LogginService.loginEvent.emit(true);
+                LogginService.loginEvent.emit({action:"login", value: true});
               }
               resolve(r);
             });
@@ -89,19 +89,20 @@ export class LogginService {
           LogginService._isLogged = true;
           this.userData = new User();
           this.userData.userName = udata._id;
-          this.userData.fullName = udata.fname;
+          this.userData.fullName = udata.fullName;
           this.userData.email = udata.email;
           this.userData.school = udata.school;
           this.userData.birthday = udata.birthday;
           this.userData.grade = udata.grade;
+          this.userData.image = udata.image;
           progress.close();
-          LogginService.loginEvent.emit(true);
+          LogginService.loginEvent.emit({action:"login", value: true});
           resolve(true);
         }
         else{
           console.log("Incorrect");
           LogginService._isLogged = false;
-          LogginService.loginEvent.emit(false);
+          LogginService.loginEvent.emit({action:"login", value: false});
           progress.close();
           resolve(false);
         }
@@ -125,12 +126,13 @@ export class LogginService {
         if(data){
           let newuser = {
             _id: regData[0],
-            fname: regData[1],
+            fullName: regData[1],
             email: regData[2],
             school: regData[3],
             birthday: regData[4],
             grade: regData[5],
             password: Md5.hashStr(regData[6]),
+            image: ''
           }
           dbname.put(newuser).then(function (response) {
             // handle response
@@ -140,6 +142,9 @@ export class LogginService {
             // If guest user data is there, pushing those in to new user db
             LogginService.pushGuestToNewUser(newuser._id);
 
+            LogginService.loginEvent.emit({action:"register", value: true});
+
+          
             resolve(true);
           }).catch(err => {
             console.log(err);
@@ -155,6 +160,50 @@ export class LogginService {
       }).catch(r=>console.log(r));
     });
     
+  }
+
+  public static updateUserProfile(data:any){
+    let progress = AlertService.showProgress();
+    let dbname = new PouchDB(this.serverURL + "dbusers", {skip_setup: true});
+    return new Promise<any>((resolve, reject) => {
+      dbname.get(data.userName).then((udata:any)=>{
+        udata._id = data.userName;
+        udata.fullName = data.fullName;
+        udata.school = data.school;
+        udata.email = data.email;
+        udata.grade = data.grade;
+        udata.birthday = data.birthday;
+        udata.image = data.image;
+
+        if (data.password !== undefined && udata.password == Md5.hashStr(data.password)){
+          udata.password = Md5.hashStr(data.newPassword);
+        }
+
+        dbname.put(udata).then(r=>{
+          this.userData.birthday = udata.birthday;
+          this.userData.email = udata.email;
+          this.userData.fullName = udata.fullName;
+          this.userData.grade = udata.grade;
+          this.userData.image = udata.image;
+          this.userData.school = udata.school;
+          progress.close();
+          AlertService.info("Success", "Your profile successfully updated.");
+
+          LogginService.loginEvent.emit({action:"profile_update", value: this.userData});
+          
+          resolve(true);
+        }).catch(e=>{
+          AlertService.error("Error", e.toString());
+          progress.close();
+          resolve(false);
+        })
+      })
+      .catch(function (err) {
+        AlertService.error("Error", err.toString());
+        progress.close();
+        resolve(false);
+      });
+    });
   }
 
   public static validateUsername(uname){
@@ -211,4 +260,5 @@ export class User{
   school:string;
   birthday:string;
   grade:string;
+  image:string;
 }

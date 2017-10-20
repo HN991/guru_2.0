@@ -7,6 +7,7 @@ import {MdSelect, MdButtonToggle} from '@angular/material';
 import {PageService} from '../../services/page.service';
 import {IconService} from '../../services/icon.service';
 import {TextbookService} from '../../services/textbook.service';
+import {LogginService, User} from '../../services/loggin.service';
 
 import {BookmarkService} from '../../components/bookmarks/service/bookmark.service';
 import {TagsService} from '../../components/tags/service/tags-add-dialog.service';
@@ -45,7 +46,9 @@ export class HeaderComponent {
   @ViewChild('hand') hand: MdButtonToggle;
 
   showBack: Boolean = false;
-
+  user:User;
+  profileImage;
+  
   constructor(private zone: NgZone,
               private bookmarkService: BookmarkService,
               private tagsService: TagsService,
@@ -98,6 +101,18 @@ export class HeaderComponent {
     this.iconService.addSvgIcon('tb_redo', 'assets/icons/redo.svg');
     this.iconService.addSvgIcon('tb_higligter', 'assets/icons/higligter.svg');
     this.iconService.addSvgIcon('tb_eraser', 'assets/icons/eraser.svg');
+
+    LogginService.getUser().then((u:User)=>{
+      this.user = u; 
+      this.profileImage = u.image; 
+    })
+
+   /*  LogginService.loginEvent.subscribe((val:any) =>{
+      if (val.action == "profile_update") {
+        this.user = val.value;
+        this.profileImage = val.value.image;
+      }
+    }); */
   }
 
   ngAfterViewInit(){

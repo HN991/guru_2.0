@@ -51,7 +51,10 @@
         <button md-button (click)="showBookmarks()" tapSound="lesson"><md-icon class="tc-blue-500">folder_special</md-icon> <span class="mobile-hide"> Bookmarks </span> </button>
         <button md-button (click)="notebook()" tapSound="lesson"> <img src="assets/icons/notebook.svg" style="width: 18px"> <span class="mobile-hide"> Note book </span></button>
         <button md-button (click)="userprofile()" tapSound="lesson" id="user-icon" >
-          <img src="assets/propic_tmp.png">
+          <!-- <img src="{{profileImage}}"> -->
+          <div id="profilepic-wrapper">
+            <div id="profilePicture" [style.background-image]="'url('+user.image+')'"></div>
+          </div>
           <!--<md-icon class="tc-blue-500">arrow_drop_down</md-icon>-->
         </button>
       </span>

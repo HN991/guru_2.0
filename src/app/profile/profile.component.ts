@@ -4,7 +4,10 @@ import { UserdbService } from '../services/userdb.service';
 import { User, LogginService } from '../services/loggin.service';
 import { ChapterListService, Chapter, Unit, Lesson } from '../services/coursedb.service';
 import { IconService } from '../services/icon.service';
-import {flush} from "@angular/core/testing";
+import { flush } from "@angular/core/testing";
+
+import { MdDialog, MdDialogRef } from '@angular/material';
+import { EditDialogComponent } from './edit-dialog/edit-dialog.component';
 
 @Component({
   selector: 'app-profile',
@@ -15,7 +18,7 @@ export class ProfileComponent implements OnInit {
   @Input() data: any;
   @Output() callBack: EventEmitter<Object> = new EventEmitter;
   @Input() loaded = false;
-chart_loded: boolean =false;
+  chart_loded: boolean =false;
 
   public chartData:Array<any> = [];
   public chartLabels:Array<any> = [];
@@ -55,7 +58,8 @@ chart_loded: boolean =false;
   user:User;
   constructor(
     private pageService: PageService,
-    private iconService: IconService
+    private iconService: IconService,
+    private dialog: MdDialog
   ) {
     this.chapters = ChapterListService.AllChapters;
 
@@ -66,7 +70,10 @@ chart_loded: boolean =false;
       });
     });
 
-    LogginService.getUser().then((u:User)=> this.user = u).catch(r=>console.log(r));
+    LogginService.getUser()
+    .then((u:User)=>
+    this.user = u )
+    .catch(r=>console.log(r));
   }
 
   ngOnInit() {
@@ -115,5 +122,23 @@ chart_loded: boolean =false;
 
   chartHovered(e){ }
   chartClicked(e){ }
+
+
+  editProfile(){
+    LogginService.getUser().then((user:User)=>{
+      const dialogRef = this.dialog.open(EditDialogComponent, { width: '60%'});
+      dialogRef.componentInstance.userName = user.userName;
+      dialogRef.componentInstance.fullname = user.fullName;
+      dialogRef.componentInstance.email = user.email;
+      dialogRef.componentInstance.school = user.school;
+      dialogRef.componentInstance.birthday = user.birthday;
+      dialogRef.componentInstance.grade = user.grade;
+      dialogRef.componentInstance.image = user.image;
+
+      let ds = dialogRef.afterClosed().subscribe(val => {
+        ds.unsubscribe();
+      });
+    });
+  }
 
 }

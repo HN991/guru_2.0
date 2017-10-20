@@ -1,0 +1,26 @@
+#profImage{
+    width:100%;
+    height:100%;
+    opacity:0;
+    left: 0;
+    top: 0;
+    position: absolute;
+}
+
+#profilePicture{
+    width: 120px;
+    height: 120px;
+    border: 2px solid #6599ef;
+    border-radius: 50%;
+    background-position: center;
+    background-size: cover;
+    margin: 0 auto;
+}
+
+table, md-input-container{
+    width: 100%;
+}
+
+#profile-wrapper{
+    text-align: center;
+}

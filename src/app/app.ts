@@ -105,21 +105,20 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
 
       //LogginService.login(false);
       LogginService.loginEvent.subscribe(val =>{
-        this.userLoggerd = val;
+        if (val.action == "login") this.userLoggerd = val.value;
       });
 
       // Try guest login
       LogginService.testConnection(this.http).then(r=>{
         if (r == "ok"){
           this.router.navigate(['home']);
+          this.chapterInits();
         }
       }).catch(r=>console.log(r));
 
       ChapterListService.events.subscribe(val =>{
         this.courseChached = val;
       });
-
-      this.chapterInits();
     
       InteractiveDBService.getInstant();
 
