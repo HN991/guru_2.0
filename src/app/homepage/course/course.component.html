@@ -1,15 +1,17 @@
 <div class="home-info" layout="column">
-<div>
-  <div class="extra-buttons" layout-margin>
-    <h3 class="md-headline tc-grey-50 data-name">{{data.name}}</h3>
-    <button md-raised-button class="bgc-gray-300" (click)="lessonExam(data.id)" tapSound="button" style="width: 180px; min-width: 180px">
-      <img src="assets/icons/main_exam.svg" style="width: 72px; float: left"><p class="mobile-hide">පාඩම් පරීකෂනය</p>
-    </button>
-    <button md-raised-button class="bgc-gray-300" tapSound="button">
-      <img src="assets/icons/helpers.svg" style="width: 72px; float: left"> <p class="mobile-hide">අතිරේක ඉගෙනුම් ආධාරක</p>
-    </button>
+  <div>
+    <div class="extra-buttons" layout-margin>
+      <h3 class="md-headline tc-grey-50 data-name">{{data.name}}</h3>
+      <button md-raised-button class="bgc-gray-300" (click)="lessonExam(data.id)" tapSound="button" style="width: 180px; min-width: 180px">
+        <img src="assets/icons/main_exam.svg" style="width: 72px; float: left">
+        <p class="mobile-hide">පාඩම් පරීකෂනය</p>
+      </button>
+      <button md-raised-button class="bgc-gray-300" tapSound="button">
+        <img src="assets/icons/helpers.svg" style="width: 72px; float: left">
+        <p class="mobile-hide">අතිරේක ඉගෙනුම් ආධාරක</p>
+      </button>
+    </div>
   </div>
-</div>
 
   <div id="section2" flex>
     <br>
@@ -17,84 +19,22 @@
     <div layout="row">
       <div flex="100">
         <md-grid-list cols="2" rowHeight="65px" class="unit-buttons">
-              <span *ngFor="let unit of data.units">
-              <md-grid-tile *ngIf="unit">
+          <span *ngFor="let unit of data.units">
+            <md-grid-tile *ngIf="unit">
 
-                <!--<button md-raised-button flex="95" (click)="showUnit(unit.id)">-->
-                <!--&lt;!&ndash;<img src="assets/icons/{{data.icon}}" />&ndash;&gt;-->
-                <!--<md-icon class="svg md-45 gray" svgIcon="uniticon"></md-icon>-->
-                <!--<p>{{unit.name}}</p>-->
-
-                <!--<span class="item-progress">-->
-                <!--<svg class="progressDummy" preserveAspectRatio="xMidYMid meet" viewBox="0 0 100 100">-->
-                <!--<path d="M50,10A40,40 0 1,1 49.99301868302746,10.000000609234839"-->
-                <!--style="stroke-width: 10;"></path>-->
-                <!--</svg>-->
-                <!--<md-progress-spinner-->
-                <!--[color]="black"-->
-                <!--[mode]="determinate"-->
-                <!--[value]="50">-->
-                <!--</md-progress-spinner>-->
-                <!--</span>-->
-                <!--</button>-->
-
-<!--               <div md-raised-button (click)="showUnit(unit.id)" class="btn-chapter" tapSound="button">
-              <md-icon class="svg md-45 gray" svgIcon="uniticon"></md-icon>
-                <div layout="row" style="margin-top: 0px">
-                  <div flex="20">
-                    <span class="item-progress">
-                      <svg class="progressDummy" height="20" width="20">
-                        <circle
-                          [attr.cx]="10"
-                          [attr.cy]="10"
-                          [attr.r]="10"
-                          [attr.fill]="unit.knowladgeColor" />
-                      </svg>
-                    </span>
-                  </div>
-                  <div flex="70" style="margin-top: -35px;">
-                    <p>{{unit.name}}</p>
-                  </div>
-                </div>
-              </div> -->
-
-              <button md-raised-button flex (click)="showUnit(unit.id)"
-                  class="btn-unit" tapSound="button">
-                  <md-icon class="svg md-45 gray" svgIcon="uniticon"></md-icon>
-                  <p>{{unit.name}}</p>
-                  <span class="item-progress">
-                      <svg class="progressDummy" height="20" width="20">
-                      <circle
-                          [attr.cx]="10"
-                          [attr.cy]="10"
-                          [attr.r]="10"
-                          [attr.fill]="unit.knowladgeColor" />
-                      </svg>
-                  </span>
+              <button md-raised-button flex (click)="showUnit(unit.id)" class="btn-unit" tapSound="button">
+                <md-icon class="svg md-45 gray" svgIcon="uniticon"></md-icon>
+                <p>{{unit.name}}</p>
+                <span class="item-progress">
+                  <svg class="progressDummy" height="20" width="20">
+                    <circle [attr.cx]="10" [attr.cy]="10" [attr.r]="10" [attr.fill]="unit.knowladgeColor" />
+                  </svg>
+                </span>
               </button>
 
             </md-grid-tile>
           </span>
         </md-grid-list>
-
-        <!--<div layout="row">-->
-        <!--<div flex="10">-->
-        <!--<svg class="progressDummy" preserveAspectRatio="xMidYMid meet" viewBox="0 0 100 100">-->
-        <!--<path d="M50,10A40,40 0 1,1 49.99301868302746,10.000000609234839"-->
-        <!--style="stroke-width: 10;"></path>-->
-        <!--</svg>-->
-        <!--</div>-->
-        <!--<div flex="80">-->
-        <!--<p>ප්‍රභාසංස්ලේෂණය කෙරෙහි බලපාන සාධක</p>-->
-        <!--</div>-->
-        <!--<div flex="10">-->
-        <!--<md-progress-spinner-->
-        <!--[color]="black"-->
-        <!--[mode]="determinate"-->
-        <!--[value]="50">-->
-        <!--</md-progress-spinner>-->
-        <!--</div>-->
-        <!--</div>-->
 
       </div>
     </div>
@@ -107,7 +47,7 @@
     <h3 class="md-headline tc-grey-50">ඉගෙනුම් පල</h3>
 
     <div layout="row">
-      <div flex="30">
+      <div flex="30" *ngIf="poster !== undefined">
         <div id="poster" [style.background-image]="'url('+poster+')'"></div>
       </div>
       <div flex>

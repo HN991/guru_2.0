@@ -30,6 +30,15 @@ export class AppDefaultsService {
     });
   }
 
+  public static isFileExist(file){
+    return new Promise<any>((resolve, reject)=>{
+      this.http.get(file).toPromise().then(r=>resolve(true)).catch(e=> {
+        console.log(e);
+        reject(e);
+      });
+    });
+  }
+
 }
 
 export class AppServerDefaultsService {

@@ -119,28 +119,27 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
         this.courseChached = val;
       });
 
-      /* for(let i=1;i<=15;i++) {
-        let CQBService = new ChapterQuestionBankService();
-        CQBService.initialize("stb_science_chap"+i+"_qb");
-        CQBService.fetch().then(r=>{
-          console.log(r);
-        })
-      } */
-      let CQBService = new ChapterQuestionBankService();
-      CQBService.initialize("stb_science_chap2_qb");
-      CQBService.fetch().then(r=>{
-        console.log(r);
-      })
-      CQBService = new ChapterQuestionBankService();
-      CQBService.initialize("stb_science_chap5_qb");
-      CQBService.fetch().then(r=>{
-        console.log(r);
-      })
-
+      this.chapterInits();
+    
       InteractiveDBService.getInstant();
 
       this.appInitializeTest();
-    }
+  }
+
+  cChap = 1;
+  chaptreCount = 15;
+  chapterInits(){
+    if (this.chaptreCount == this.cChap) return;
+    let CQBService = new ChapterQuestionBankService();
+    CQBService.initialize("stb_science_chap"+this.cChap+"_qb");
+    CQBService.fetch().then(r=>{
+      this.cChap++;
+      setTimeout(() => {
+        CQBService.close();
+      }, 10000);
+      this.chapterInits();
+    })
+  }
 
   courseChached:boolean = false;
   appDefaultsLoaded:boolean = false;

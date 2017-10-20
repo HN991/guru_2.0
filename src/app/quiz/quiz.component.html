@@ -48,7 +48,7 @@
                         </div>
 
                         <div id="result_endslide">
-                            <app-lesson-end #slideEnd>
+                            <app-lesson-end #slideEnd [ngClass]="{'hidden':reviewMode}">
                             </app-lesson-end>
                             <button *ngIf="reviewMode == true" md-raised-button 
                             (click)="startReview()">Review</button>

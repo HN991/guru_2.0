@@ -111,11 +111,6 @@ export class QuizComponent implements OnInit {
         this.updateResultView();
       });
     });
-
-    this.quizreview.emitter.subscribe(r=>{
-      this.showResult = true;
-      this.reviewStarted = false;
-    })
   }
 
   ngAfterViewChecked(){
@@ -470,6 +465,15 @@ export class QuizComponent implements OnInit {
       this.showResult = false;
       this.quizreview.showAnswers = false;
       this.quizreview.questions = this.userQuestion;
+
+      setTimeout(() => {
+        let subs = this.quizreview.emitter.subscribe(r=>{
+          this.showResult = true;
+          this.reviewStarted = false;
+          subs.unsubscribe();
+        })
+      }, 1000); 
+  
     }
   }
 
