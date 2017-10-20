@@ -48,12 +48,12 @@ export class InfoComponent implements OnInit {
       
 
       let backgroundHTML:any = document.getElementsByClassName('background')[0];
-      backgroundHTML.style.background = 'none';
+      backgroundHTML.style.backgroundImage = 'none';
       this.background = undefined;
       let background_url = 'assets/data/' + this.data.id + '/background.jpg';
       AppDefaultsService.isFileExist(background_url).then(()=>{
         this.background = background_url;
-        backgroundHTML.style.background = 'url('+background_url+')';
+        backgroundHTML.style.backgroundImage = 'url('+background_url+')';
       });
 
     }));
