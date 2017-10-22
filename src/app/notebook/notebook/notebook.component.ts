@@ -23,7 +23,6 @@ unitid:number;
 units:any;
 unitsname:string;
 
-userDB:UserdbService;
 
 lessonid:number;
 lessons:any;
@@ -43,7 +42,7 @@ getdataTextbook:any={
 "lessonname":"",
 "data":""
 };
-  constructor() {
+  constructor(private userDB: UserdbService) {
      setTimeout(()=> {this.chapters = ChapterListService.AllChapters
        console.log(this.chapters);
     } );
@@ -52,9 +51,7 @@ getdataTextbook:any={
    @Output() onEditorKeyup = new EventEmitter<any>();
 
   ngOnInit() {
-    //  setTimeout(()=> this.chapters =ChapterListService.AllChapters);
-    //   console.log(this.chapters);
-    UserdbService.getInstance().then((inst:UserdbService)=> this.userDB = inst );
+
   }
 
    ngAfterViewInit() {

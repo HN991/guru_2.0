@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 //import  '~/machine_learning/lib/machine_learning.js';
 //import 'machine_learning';
 
-import {AppDefaultsService, AppServerDefaultsService} from './app-defaults.service';
+import {AppDefaultsService} from './app-defaults.service';
 
 declare var ml;
 
@@ -16,16 +16,13 @@ export class AdaptiveLearningService {
     static adaptive_w4:number = 1;
     static adaptive_w5:number = 1;
     constructor() {
-        AppServerDefaultsService.getSettings().then(r=> {
+            let r = AppDefaultsService.RemoteSettings;
             AdaptiveLearningService.adaptive_k = r.adaptive_k != undefined ? r.adaptive_k : 1 
             AdaptiveLearningService.adaptive_w1 = r.adaptive_w1 != undefined ? r.adaptive_w1 : 1 
             AdaptiveLearningService.adaptive_w2 = r.adaptive_w2 != undefined ? r.adaptive_w2 : 1 
             AdaptiveLearningService.adaptive_w3 = r.adaptive_w3 != undefined ? r.adaptive_w3 : 1 
             AdaptiveLearningService.adaptive_w4 = r.adaptive_w4 != undefined ? r.adaptive_w4 : 1 
             AdaptiveLearningService.adaptive_w5 = r.adaptive_w5 != undefined ? r.adaptive_w5 : 1 
-        }).catch(r=>
-            AdaptiveLearningService.adaptive_k = 1
-        );
     }
 
     static MaxLimit = 25

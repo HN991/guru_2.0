@@ -74,8 +74,6 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
   c_unit=0;
   c_lesson=0;
 
-  private userDB: UserdbService;
-
   createBreadCrumb(name){
     const bc = [];
     let c = ChapterListService.getChapterById(this.c_chapter);
@@ -102,13 +100,10 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
     private router: Router,
     private pageService: PageService,
     private textbookService: TextbookService,
-    private iconService: IconService
+    private iconService: IconService,
+    private userDB: UserdbService
     ) {
       iconService.addSvgIcon('brush', 'assets/icons/higligter.svg');
-
-      UserdbService.getInstance().then((inst:UserdbService)=>{
-          this.userDB = inst;
-      }).catch(r=>console.log(r));
 
       this.subscriptions.push (this.pageService.route.subscribe(xpage => {
         this.type = this.pageService.getCurrentPage();

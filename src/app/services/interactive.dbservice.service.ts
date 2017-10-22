@@ -9,7 +9,6 @@ import 'rxjs/add/operator/toPromise'
 
 @Injectable()
 export class InteractiveDBService extends PouchDBService {
-  private static _instant: InteractiveDBService;
   //private databaseName: any;
   //private database: any;
   //private listener: EventEmitter<any> = new EventEmitter();
@@ -20,14 +19,6 @@ export class InteractiveDBService extends PouchDBService {
     this.init();
   }
 
-  public static getInstant(){
-    return new Promise((resolve, reject) => {
-        if (this._instant == undefined){
-            this._instant = new InteractiveDBService();
-        }
-        resolve(this._instant);
-    })
-  }
 
   private createIndex(){
     this.database.createIndex({
@@ -41,14 +32,13 @@ export class InteractiveDBService extends PouchDBService {
     });
   }
 
-  public static find(_chapter, _unit, _lesson, _slide){
+  public find(_chapter, _unit, _lesson, _slide){
     return new Promise((resolve, reject) => {
-        this.getInstant().then((inst:InteractiveDBService)=>{
-            inst.database.allDocs({include_docs: true, limit: 200 }).then(r=>{
+        this.database.allDocs({include_docs: true, limit: 200 }).then(r=>{
                 console.log(r);
             })
 
-            inst.database.find({
+            this.database.find({
                 selector: {
                     chapter: Number(_chapter),
                     unit: Number(_unit),
@@ -63,7 +53,6 @@ export class InteractiveDBService extends PouchDBService {
             // ouch, an error
                 resolve(err);
             });
-        });
     });
   }
 

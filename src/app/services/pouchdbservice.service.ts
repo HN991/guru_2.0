@@ -20,10 +20,8 @@ export class PouchDBService {
     public static isOffline(){
         return new Promise((resolve, reject) => {
             if (this._offline == undefined){
-                AppDefaultsService.getSettings().then( (val:any) => {
-                    PouchDBService._offline = (val && val.offline == true);
-                    resolve(PouchDBService._offline);
-                }).catch(r=>resolve(false));          
+                PouchDBService._offline = (AppDefaultsService.LocalSettings.offline === true);
+                resolve(PouchDBService._offline);
             } else {
                 resolve(this._offline);
             }

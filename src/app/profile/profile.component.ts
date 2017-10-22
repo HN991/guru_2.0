@@ -59,7 +59,8 @@ export class ProfileComponent implements OnInit {
   constructor(
     private pageService: PageService,
     private iconService: IconService,
-    private dialog: MdDialog
+    private dialog: MdDialog,
+    private userDB: UserdbService
   ) {
     this.chapters = ChapterListService.AllChapters;
 
@@ -99,7 +100,7 @@ export class ProfileComponent implements OnInit {
   }
 
   updateChart(c_id:number){
-    UserdbService.getKnowladge().then(map=>{
+    this.userDB.getKnowladge().then(map=>{
       if (map[c_id] != undefined){
         let labels = [];
         let xdata = [];

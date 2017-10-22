@@ -24,7 +24,7 @@ import { AlertService } from './services/alert.service';
 import { InteractiveDBService } from './services/interactive.dbservice.service';
 
 import { LogginService } from './services/loggin.service';
-import { AppDefaultsService, AppServerDefaultsService } from './services/app-defaults.service';
+import { AppDefaultsService } from './services/app-defaults.service';
 
 @Component({
   selector: 'app-root',
@@ -61,6 +61,10 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     }
   };
 
+  //loaded
+  private loadedLocalSettings  = false;
+  private loadedRemoteettings  = false;
+
   constructor(
     private _componentFactoryResolver: ComponentFactoryResolver,
     private zone: NgZone, private http: Http,
@@ -76,8 +80,6 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     private alertService: AlertService,
     ){
 
-      document.addEventListener('DOMContentLoaded', () => {
-      }, false);
 
       this.subscriptions.push(this.router.events.subscribe(data => {
         if (data instanceof NavigationEnd){
@@ -97,37 +99,44 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
         }
       }));
 
-      // Initialize default dbs
-      AppServerDefaultsService.init(); 
-      this.subscriptions.push(
-        AppServerDefaultsService.events.subscribe(val =>{
-          this.appDefaultsLoaded = val;
-        })
-      );
+      let promiseLoadLocal = appDefaultsService.getLocalSettings();
+      promiseLoadLocal.then(val => {
+        this.loadedLocalSettings = true;
+      })
+      .catch(err => {
+        this.errorLoading();
+      });
 
-      //LogginService.login(false);
-      this.subscriptions.push(
-        LogginService.loginEvent.subscribe(val =>{
-          if (val.action == "login") this.userLoggerd = val.value;
-        })
-      );
+      let promiseLoadRemote = appDefaultsService.getRemoteSettings();
+      promiseLoadRemote.then(val => {
+        this.loadedRemoteettings = true;
+      })
+      .catch(err => {
+        this.errorLoading();
+      });
 
-      // Try guest login
-      LogginService.testConnection(this.http).then(r=>{
-        if (r == "ok"){
-          this.router.navigate(['home']);
-          this.chapterInits();
-        }
-      }).catch(r=>console.log(r));
+      let promiseChapterList = chapterListService.init();
+      promiseChapterList.then(val => {
+        this.courseChached = true;
+      })
+      .catch(err => {
+        this.errorLoading();
+      });
 
-      this.subscriptions.push(
-        ChapterListService.events.subscribe(val =>{
-          this.courseChached = val;
-        })
-      );
+      Promise.all([
+        promiseLoadLocal,
+        promiseLoadRemote,
+        promiseChapterList
+      ]).then(result => {
+        //complete loading
+      }).catch(error => this.errorLoading());
+
+
+      LogginService.loginEvent.subscribe(ev => {
+        console.info('LogginService', ev);
+        this.userLoggerd = true;
+      });
     
-      InteractiveDBService.getInstant();
-
       this.appInitializeTest();
   }
 
@@ -149,7 +158,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
   courseChached:boolean = false;
   appDefaultsLoaded:boolean = false;
   appInitializeTest(){
-    if (this.userLoggerd && this.courseChached){
+    if (this.userLoggerd && this.loadedLocalSettings && this.loadedRemoteettings && this.courseChached){
       this.router.navigate(['home']);
     } else {
       setTimeout(()=>{this.appInitializeTest()}, 100);
@@ -278,6 +287,11 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
   send(value) {
       console.log('calledFromOutside ' + value);
       this.messages.push({'text': value});
+  }
+
+
+  errorLoading(){
+    
   }
 
 }

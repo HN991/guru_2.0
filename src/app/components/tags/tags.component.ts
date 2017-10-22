@@ -7,7 +7,7 @@ import { UserdbService }                  from '../../services/userdb.service';
   templateUrl: './tags.component.html',
   styleUrls: ['./tags.component.scss']
 })
-export class TagsComponent implements AfterViewInit {
+export class TagsComponent  {
   private userDB: UserdbService;
   @Output() callBack: EventEmitter<any> = new EventEmitter();
   subscriptions =[];
@@ -19,20 +19,19 @@ export class TagsComponent implements AfterViewInit {
     private tagsService: TagsService,
     private router: Router
   ) {
+    // this.subscriptions.push(
+    //     this.tagsService.ADDTAGS.subscribe(data=>{
+    //       tagsService.getAllTags().then((val:any)=>{
+    //           this.alltags=val;
+    //         }).catch(r=>console.log(r));
+    //     })
+    // );
     this.subscriptions.push(
-        this.tagsService.ADDTAGS.subscribe(data=>{
-            TagsService.getAllTags().then((val:any)=>{
-              this.alltags=val;
-            }).catch(r=>console.log(r));
+        this.tagsService.onChange.subscribe(data=>{
+              this.alltags=data;
         })
     );
    }
-
-  ngAfterViewInit() {
-     TagsService.getAllTags().then((val:any)=>{
-        this.alltags=val;
-      }).catch(r=>console.log(r));
-  }
 
   remove(tagid,index: number){
     this.tagsService.remove(tagid,index);

@@ -116,7 +116,8 @@ export class mainDB extends PouchDBService {
 export class ChaptersDBService {
     data: any = false;
     static chapters:Chapter[];
-    constructor(private http: Http){ }
+    
+    constructor(private http: Http, private userdbService: UserdbService){ }
     protected map(json:any){
         let mapto = [];
         json.forEach(element => {
@@ -132,10 +133,10 @@ export class ChaptersDBService {
     }
     
     private reflectChapterKnowladge(chapter){
-        UserdbService.getChapterKnowladge(chapter.id)
+        this.userdbService.getChapterKnowladge(chapter.id)
         .then((k:number)=>{
             chapter.knowladge = k;
-            chapter.knowladgeColor = UserdbService.getKnowladgeColor(k);
+            chapter.knowladgeColor = this.userdbService.getKnowladgeColor(k);
         })
     }
 
@@ -174,7 +175,7 @@ export class UnitsDBService  {
     data: any = false;
     units: Array<Unit[]> = new Array(); //[Unit[]];
     chapter: number;
-    constructor(private http: Http){  }
+    constructor(private http: Http, private userdbService: UserdbService){  }
     protected map(json:any){
         let mapto = [];
         json.forEach(element => {
@@ -224,10 +225,10 @@ export class UnitsDBService  {
 
     private reflectUnitKnowladge(chapter_Id, unit){
         let unit_Id = unit.id;
-        UserdbService.getUnitKnowladge(chapter_Id, unit_Id)
+        this.userdbService.getUnitKnowladge(chapter_Id, unit_Id)
         .then((k:number)=>{
             unit.knowladge = k;
-            unit.knowladgeColor = UserdbService.getKnowladgeColor(k);
+            unit.knowladgeColor = this.userdbService.getKnowladgeColor(k);
         })
     }
 
@@ -247,13 +248,10 @@ export class LessonsDBService {
     unit_lessons:Array<Lesson[]> = new Array<Lesson[]>();
     chapter: number;
     unit: number;
-    private userDB: UserdbService;
     constructor(private http: Http, 
-        private unitsDBService: UnitsDBService
+        private unitsDBService: UnitsDBService,
+        private userDB: UserdbService
     ){ 
-        UserdbService.getInstance().then((inst:UserdbService)=>{
-            this.userDB = inst;
-        }).catch(r=>console.log(r));
     }
     protected map(json:any){
         let mapto = [];
@@ -312,57 +310,56 @@ export class LessonsDBService {
 @Injectable()
 export class ChapterListService{
     private static _db;
-    private static chapterDB:ChaptersDBService;
-    private static unitDB:UnitsDBService;
-    private static lessonDB:LessonsDBService;
-    private static instance:ChapterListService;
 
     public static events:EventEmitter<any> = new EventEmitter();
 
     constructor(
         private chapterDB:ChaptersDBService,
         private unitDB:UnitsDBService,
-        private lessonDB:LessonsDBService
+        private lessonDB:LessonsDBService,
+        private userDbService: UserdbService
     ) {
-        if (ChapterListService.instance != undefined) return;
-        ChapterListService.chapterDB = this.chapterDB;
-        ChapterListService.unitDB = this.unitDB;
-        ChapterListService.lessonDB = this.lessonDB;
-        ChapterListService.instance = this;
-    
-        chapterDB.getAllChapters().then((chapters:Chapter[])=>{
-            ChapterListService._db = chapters;
-            ChapterListService._db.forEach((chap:Chapter) => {
-                unitDB.getAllUinits(chap.id).then((units:Unit[])=>{
-                    units.forEach((unit:Unit)=>{
-                        if (ChapterListService._db[chap.id].units == undefined) ChapterListService._db[chap.id].units = [];
-                        ChapterListService._db[chap.id].units[unit.id] = unit;
-                        unit.lessons.forEach((les:any)=>{
-                            les.knowladgeColor = UserdbService.getKnowladgeColor(-1);
-                        });
-                    });
-                }).catch(r=>console.log(r));
-            });
-            ChapterListService.events.emit(true);
-        }).catch(r=>console.log(r));
-
         LogginService.loginEvent.subscribe((data:any)=>{
-            ChapterListService.reBuildKnowladgeMaps();
+            this.reBuildKnowladgeMaps();
         });
 
-        UserdbService.knowladgeEvents.subscribe((data:any)=>{
-            ChapterListService.reBuildKnowladgeMaps();
+        userDbService.knowladgeEvents.subscribe((data:any)=>{
+            this.reBuildKnowladgeMaps();
         });
     }
 
-    private static reBuildKnowladgeMaps(){
-        UserdbService.getInstance().then((inst:UserdbService)=>{
+    public init(){
+        return new Promise((resolve, reject) => {
+            this.chapterDB.getAllChapters().then((chapters:Chapter[])=>{
+                ChapterListService._db = chapters;
+                ChapterListService._db.forEach((chap:Chapter) => {
+                    this.unitDB.getAllUinits(chap.id).then((units:Unit[])=>{
+                        units.forEach((unit:Unit)=>{
+                            if (ChapterListService._db[chap.id].units == undefined) ChapterListService._db[chap.id].units = [];
+                            ChapterListService._db[chap.id].units[unit.id] = unit;
+                            unit.lessons.forEach((les:any)=>{
+                                les.knowladgeColor = this.userDbService.getKnowladgeColor(-1);
+                            });
+                        });
+                    }).catch(r=> {
+                        console.log(r);
+                    });
+                });
+                resolve(true);
+            }).catch(r=> {
+                console.log(r);
+                resolve(false);
+            });
+        });   
+    }
+
+    private reBuildKnowladgeMaps(){
             ChapterListService._db.forEach((chap:Chapter) => {
 
                 // get chapter knowladge
-                UserdbService.getChapterKnowladge(chap.id).then((k:number)=>{
+                this.userDbService.getChapterKnowladge(chap.id).then((k:number)=>{
                     chap.knowladge = k;
-                    chap.knowladgeColor = UserdbService.getKnowladgeColor(k);
+                    chap.knowladgeColor = this.userDbService.getKnowladgeColor(k);
                 }).catch(r=>console.log(r));
 
                 if (ChapterListService._db[chap.id].units != undefined){
@@ -370,18 +367,18 @@ export class ChapterListService{
                         let uid = unit.id;
                         
                         // get unit knowladge
-                        UserdbService.getUnitKnowladge(chap.id, uid).then((k:number)=>{
+                        this.userDbService.getUnitKnowladge(chap.id, uid).then((k:number)=>{
                             unit.knowladge = k;
-                            unit.knowladgeColor = UserdbService.getKnowladgeColor(k);
+                            unit.knowladgeColor = this.userDbService.getKnowladgeColor(k);
                         }).catch(r=>console.log(r));
 
                         unit.lessons.forEach((les:Lesson)=>{
                             let lid = les.id;
                             let key:string = 'lesson_exam_'+chap.id+"_"+uid+"_"+lid;
-                            inst.get(key).then((res:any)=>{
+                            this.userDbService.get(key).then((res:any)=>{
                                 les.marks = Math.ceil(res.marks*100/res.max_mark);
                                 les.knowladge = res.knowladge;
-                                les.knowladgeColor = UserdbService.getKnowladgeColor(res.knowladge);
+                                les.knowladgeColor = this.userDbService.getKnowladgeColor(res.knowladge);
                             }).catch(err=>{
                                 console.log(`No data found for ${key}`);
                             });
@@ -390,7 +387,6 @@ export class ChapterListService{
                     });
                 }
             });
-        }).catch(r=>console.log(r));
     }
 
     static get AllChapters(){

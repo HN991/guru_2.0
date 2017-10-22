@@ -23,7 +23,6 @@ import { EndComponent } from '../lesson/dialogs/end/end.component';
   styleUrls: ['./quiz.component.scss']
 })
 export class QuizComponent implements OnInit {
-  private userDB: UserdbService;
   
   @Input() data: any = {};
   @Output() callBack: EventEmitter<Object> = new EventEmitter();
@@ -80,10 +79,8 @@ export class QuizComponent implements OnInit {
     private adaptiveLearningService: AdaptiveLearningService, 
     private route: ActivatedRoute,
     private pageService: PageService,
-    private router: Router) {
-      UserdbService.getInstance().then((inst:UserdbService)=>{
-        this.userDB = inst;
-      }).catch(r=>console.log(r));
+    private router: Router,
+    private userDB: UserdbService) {
   }
 
   ngOnInit() {
@@ -423,7 +420,7 @@ export class QuizComponent implements OnInit {
       this.strake, X2Data, this.userQuestion.length, corrects
     ]);
 
-    UserdbService.updateKnowladge(this.chapterid, this.unitid, this.lessonid, Knowladge);
+    this.userDB.updateKnowladge(this.chapterid, this.unitid, this.lessonid, Knowladge);
     // ------------------------------------------
 
     let key:string = this.userKey+subPath;

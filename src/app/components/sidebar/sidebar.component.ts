@@ -1,8 +1,9 @@
-import { Component, AfterViewInit, OnInit, Input, Output, ViewChild, EventEmitter } from '@angular/core';
+import { Component, AfterViewInit, OnInit, Input, Output, ViewChild, EventEmitter, OnDestroy } from '@angular/core';
 import { Router, ActivatedRoute, Params }               from '@angular/router';
 import { ChapterListService, Chapter, Unit } from '../../services/coursedb.service';
 import { IconService } from '../../services/icon.service';
 import { PageService } from '../../services/page.service';
+import { LogginService } from '../../services/loggin.service';
 import { TdExpansionPanelComponent } from '@covalent/core';
 
 @Component({
@@ -33,38 +34,42 @@ export class SidebarComponent implements AfterViewInit {
   }
 
   ngOnInit(){
-    this.subscriptions.push(this.route.params.subscribe((value: Params) => {
+    /* this.subscriptions.push(this.route.params.subscribe((value: Params) => {
       this.params = value;
-    }));
-
+    })); */
     this.subscriptions.push(this.pageService.route.subscribe(val => {
-      setTimeout(()=> {
-        this.chapters = ChapterListService.AllChapters
-        const pageData: string[] = this.pageService.getCurrentPageData();
-        
-        this.selectedUnit = undefined;
-        if (pageData[0] != 'unit') this.units = undefined;
-  
-        if (pageData[0] == 'chapter' || pageData[0] == 'unit'){
-          let chapter = ChapterListService.getChapterById(Number(pageData[1]))
-          this.iconService.buildUnitIcon(chapter.icon);
-          this.selectedChapter = chapter;
-          this.units = chapter.units;
-          if (pageData[0] == 'unit') {
-            this.selectedUnit = ChapterListService.getUnitById(chapter.id, Number(pageData[2]));
-          }
-        }
-      });
+      if (LogginService.isLogged()) this.updateChapterList();
     }));
+  }
+
+  ngAfterViewInit() {
+    if (LogginService.isLogged()) this.updateChapterList();
+  }
+   
+  updateChapterList() {
+    ChapterListService.AllChapters().then((chaps:Chapter[])=> {
+      this.chapters = chaps;
+      const pageData: string[] = this.pageService.getCurrentPageData();
+      
+      this.selectedUnit = undefined;
+      if (pageData[0] != 'unit') this.units = undefined;
+
+      if (pageData[0] == 'chapter' || pageData[0] == 'unit'){
+        let chapter = ChapterListService.getChapterById(Number(pageData[1]))
+        this.iconService.buildUnitIcon(chapter.icon);
+        this.selectedChapter = chapter;
+        this.units = chapter.units;
+        if (pageData[0] == 'unit') {
+          this.selectedUnit = ChapterListService.getUnitById(chapter.id, Number(pageData[2]));
+        }
+      }
+    });
   }
 
   ngOnDestroy() {
     this.subscriptions.forEach(element => {
       element.unsubscribe();
     });
-  }
-
-  ngAfterViewInit() {
   }
 
   unitClick(id: Number){

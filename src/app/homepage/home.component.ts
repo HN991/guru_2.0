@@ -26,18 +26,22 @@ export class HomeComponent implements AfterViewInit {
 
   @ViewChild('video') video;
   chapters;
-  private userDB: UserdbService;
 
   constructor(public http: Http, 
     private _componentFactoryResolver: ComponentFactoryResolver,
     private router: Router,
     private pageService: PageService,
     private dialog: MdDialog,
-    private soundService: SoundService
+    private soundService: SoundService,
+    private userDB: UserdbService,
+    private chapterListService: ChapterListService
   ){
-    UserdbService.getInstance().then((inst:UserdbService)=>{
-      this.userDB = inst;
-    }).catch(r=>console.log(r));
+
+    // UserdbService.getInstance().then((inst:UserdbService)=>{
+    //   this.userDB = inst;
+    // }).catch(r=>console.log(r));
+    this.chapters = ChapterListService.AllChapters;
+    
   }
 
   view:boolean;
@@ -55,7 +59,6 @@ export class HomeComponent implements AfterViewInit {
         if (e == 'switchView') this.view = !this.view; 
       }))
 
-      this.chapters = ChapterListService.AllChapters;
 
       if (!LogginService.isLogged()) return;
 

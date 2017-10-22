@@ -6,20 +6,14 @@
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
-    
     "prod": "ng build --target=production --environment=prod --base-href=./ && rm -rf dist/assets/data",
     "prod-data": "ng build --target=production --environment=prod --base-href=./",
-
     "upload-test": "cd dist && rsync -rave \"ssh -i /home/dananjaya/serverkeys/headstart_lms.pem\" ./* ubuntu@52.74.20.17:/data/test.headstart/smarttextbook/",
     "upload-stb": "cd dist && rsync -rave \"ssh -i /home/dananjaya/serverkeys/headstart_lms.pem\" ./* ubuntu@52.74.20.17:/data/test.headstart/stb.headstart",
-    
     "prod-test": "npm run prod && npm run upload-test",
     "prod-stb": "npm run prod && npm run upload-stb",
-        
     "build-phonegap": "npm run prod --output-path phonegap/www && cp -r phonegap/res phonegap/www/ && cd phonegap && phonegap build android",
-
     "build-phonegap-data": "npm run prod --output-path phonegap/www && cp -r phonegap/res phonegap/www/ && cd phonegap && phonegap build android",
-    
     "test-android": "npm run build-phonegap && cd phonegap/platforms/android/build/outputs/apk && adb install -r android-debug.apk",
     "test": "ng test",
     "lint": "ng lint",
