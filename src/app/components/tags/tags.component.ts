@@ -32,6 +32,9 @@ export class TagsComponent  {
       })
     );
    }
+   ngAfterViewInit() {
+   this.alltags=TagsService.alltags;
+  }
 
   remove(tagid,index: number){
     this.tagsService.remove(tagid,index);

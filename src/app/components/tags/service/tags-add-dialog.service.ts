@@ -16,7 +16,7 @@ export class Tags {
 @Injectable()
 export class TagsService {
   private static tags: Tags[];
-  private static alltags:any =[]
+  public static alltags:any =[]
   tmpData: any = false;
   tmpName: string = null;
   public ADDTAGS: EventEmitter<any> = new EventEmitter();
