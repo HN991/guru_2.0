@@ -8,11 +8,7 @@ import {
   ViewChild,
   AfterViewInit
 } from '@angular/core';
-import {
-  Router,
-  ActivatedRoute,
-  Params
-} from '@angular/router';
+import { Router, ActivatedRoute, Params} from '@angular/router';
 import {
   Headers,
   Http
@@ -56,6 +52,9 @@ import {
 import {
   OverlayNotpadService
 } from '../../services/overlay-notpad.service';
+
+import { DomSanitizer } from '@angular/platform-browser';
+
 @Component({
   selector: 'app-header-comp',
   templateUrl: './header.html',
@@ -111,7 +110,9 @@ export class HeaderComponent {
     private _location: Location,
     private router: Router,
     private dialog: MdDialog,
-    private overlayNotpadService: OverlayNotpadService) {
+    private overlayNotpadService: OverlayNotpadService,
+    private logginService: LogginService,
+    public sanitizer: DomSanitizer) {
 
     this.color = this.colorPalette[0];
 
@@ -164,7 +165,7 @@ export class HeaderComponent {
     this.iconService.addSvgIcon('tb_higligter', 'assets/icons/higligter.svg');
     this.iconService.addSvgIcon('tb_eraser', 'assets/icons/eraser.svg');
 
-    LogginService.getUser().then((u: User) => {
+    this.logginService.getUser().then((u: User) => {
       this.user = u;
       this.profileImage = u.image;
     })

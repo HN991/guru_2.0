@@ -15,13 +15,20 @@ export class RegisterComponent implements OnInit {
   constructor(
         private router: Router,
         public snackBar: MdSnackBar,
-        private pdb: PouchDBService
+        private pdb: PouchDBService,
+        private logginService: LogginService
   ) { 
     // pdb.databaseName = "_users";
     // pdb.init();
   }
 
-  unameerr="";fnameerr="";emailerr="";schoolerr="";doberr="";gradeerr="";pwderr = "";
+  unameerr="";
+  fnameerr="";
+  emailerr="";
+  schoolerr="";
+  doberr="";
+  gradeerr="";
+  pwderr = "";
 
   ngOnInit() {
   }
@@ -71,7 +78,7 @@ export class RegisterComponent implements OnInit {
     }
     else{
       let registerData:Array<any> = [uname,fname,email,school,dob,grade,password];
-      LogginService.registerUser(registerData).then(data=>{
+      this.logginService.registerUser(registerData).then(data=>{
         if(data){
           let snackBarRef = this.snackBar.open('Registration Successful', 'ok', {
             duration: 3000
@@ -99,7 +106,7 @@ export class RegisterComponent implements OnInit {
     this.unameerr="";
     let uname = (<HTMLInputElement>document.getElementById("uname")).value;
     console.log(uname);
-    LogginService.validateUsername(uname).then(data=>{
+    this.logginService.validateUsername(uname).then(data=>{
       if(data){
         console.log("True : " + data);
       }

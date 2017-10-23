@@ -6,6 +6,7 @@ import { MaterialModule } from '@angular/material';
 import { ChartsModule } from 'ng2-charts/ng2-charts';
 import { DirectivesModule } from '../directives/directives.module';
 import { EditDialogComponent } from './edit-dialog/edit-dialog.component';
+import { Ng2ImgMaxModule } from 'ng2-img-max';
 
 @NgModule({
   imports: [
@@ -13,7 +14,8 @@ import { EditDialogComponent } from './edit-dialog/edit-dialog.component';
     ProfileRoutingModule,
     ChartsModule,
     MaterialModule,
-    DirectivesModule
+    DirectivesModule,
+    Ng2ImgMaxModule
   ],
   declarations: [
     ProfileComponent,

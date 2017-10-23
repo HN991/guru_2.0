@@ -2,11 +2,15 @@
 
   <md-card>
     <div  id="profile-top">
-
+        <input #fileInput type="file" hidden id="profImage" visbility="hidden" (change)="onProfileImageChange($event)" />
+        
       <div  class="profile-pic div-border">
         <div layout="row" style="display: table;">
           <div style="display: table-cell;">
-            <div id="profilePicture" [style.background-image]="'url('+user.image+')'"></div>
+              <img id="profilePicture" [src]="sanitizer.bypassSecurityTrustUrl(user.image)" />
+              <button md-mini-fab tapSound="button" class="browse-image" (click)="openFileDialog()">
+                  <md-icon>camera_alt</md-icon>
+              </button>
           </div>
           <div style="display: table-cell; vertical-align: middle; padding-left: 20px;">
             <p>{{user ? user.fullName : ''}}</p>

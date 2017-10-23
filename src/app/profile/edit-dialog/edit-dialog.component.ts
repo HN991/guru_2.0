@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { MdDialog, MdDialogRef, MdInputModule } from '@angular/material';
 import { User, LogginService } from '../../services/loggin.service';
+import { Ng2ImgMaxService } from 'ng2-img-max';
+import { DomSanitizer } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-edit-dialog',
@@ -9,7 +11,12 @@ import { User, LogginService } from '../../services/loggin.service';
 })
 export class EditDialogComponent implements OnInit {
 
-  constructor(public dialogRef: MdDialogRef<EditDialogComponent>) { }
+  constructor(
+    public dialogRef: MdDialogRef<EditDialogComponent>,
+    private logginService: LogginService,
+    private ng2ImgMax: Ng2ImgMaxService,
+    public sanitizer: DomSanitizer
+  ) { }
   
   userName;
   fullname;
@@ -29,17 +36,26 @@ export class EditDialogComponent implements OnInit {
   ngOnInit() {
   }
 
-  onProfileImageChange(eventObj){
-    let profilePicture: HTMLInputElement = <HTMLInputElement> document.getElementById("profilePicture");
-    let target: HTMLInputElement = <HTMLInputElement> eventObj.target;
-    let files: FileList = target.files;
+  onProfileImageChange(event){
+    const image = event.target.files[0];
+      this.ng2ImgMax.resizeImage(image, 125, 125).subscribe(
+        result => {
+          const uploadedImage = new File([result], result.name);
+          this.getImagePreview(uploadedImage);
+        },
+        error => {
+          console.log('😢 Oh no!', error);
+        }
+      );
+  }
 
-    let _this = this;
-    let reader = new FileReader();
-    reader.onload = function (e:any) {
-      _this.image = e.target.result;      
+  getImagePreview(file: File) {
+    const reader: FileReader = new FileReader();
+    const _this = this;
+    reader.onload = (e:any) => {
+      _this.image = e.target.result;
     };
-    reader.readAsDataURL(files[0]);
+    reader.readAsDataURL(file);
   }
 
   save(){
@@ -74,7 +90,7 @@ export class EditDialogComponent implements OnInit {
       }
     }
 
-    LogginService.updateUserProfile(data);
+    this.logginService.updateUserProfile(data);
   }
 
 }

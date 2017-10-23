@@ -35,7 +35,7 @@ export class LogginService {
     LogginService._isLogged = false;
   }
 
-  public static logout(){
+  public logout(){
     LogginService._isLogged = false;
     sessionStorage.removeItem('_12');
     sessionStorage.removeItem('_21');
@@ -142,12 +142,12 @@ export class LogginService {
   }
 
   // tslint:disable-next-line:member-ordering
-  public static registerUser(regData){
+  public registerUser(regData){
     console.log('Your name is: ' + regData[0]);
-    let dbname = new PouchDB(this.serverURL + this.databaseName, {skip_setup: true});
-    console.log('New server is : ' + this.serverURL + this.databaseName);
+    let dbname = new PouchDB(LogginService.serverURL + LogginService.databaseName, {skip_setup: true});
+    console.log('New server is : ' + LogginService.serverURL + LogginService.databaseName);
     return new Promise<any>((resolve, reject) => {
-      LogginService.validateUsername(regData[0]).then(data => {
+      this.validateUsername(regData[0]).then(data => {
         if(data){
           let newuser = {
             _id: regData[0],
@@ -165,7 +165,7 @@ export class LogginService {
             AlertService.info('Success', 'You have registered successfully. Please use your credentials to login to the system.');
 
             // If guest user data is there, pushing those in to new user db
-            LogginService.pushGuestToNewUser(newuser._id);
+            this.pushGuestToNewUser(newuser._id);
 
             LogginService.loginEvent.emit({action:'register', value: true});
 
@@ -187,9 +187,9 @@ export class LogginService {
 
   }
 
-  public static updateUserProfile(data:any){
+  public updateUserProfile(data:any){
     let progress = AlertService.showProgress();
-    let dbname = new PouchDB(this.serverURL + 'dbusers');
+    let dbname = new PouchDB(LogginService.serverURL + 'dbusers');
     return new Promise<any>((resolve, reject) => {
       dbname.get(data.userName).then((udata:any)=>{
         udata._id = data.userName;
@@ -210,16 +210,16 @@ export class LogginService {
         }
 
         dbname.put(udata).then(r=>{
-          this.userData.birthday = udata.birthday;
-          this.userData.email = udata.email;
-          this.userData.fullName = udata.fullName;
-          this.userData.grade = udata.grade;
-          this.userData.image = udata.image;
-          this.userData.school = udata.school;
+          LogginService.userData.birthday = udata.birthday;
+          LogginService.userData.email = udata.email;
+          LogginService.userData.fullName = udata.fullName;
+          LogginService.userData.grade = udata.grade;
+          LogginService.userData.image = udata.image;
+          LogginService.userData.school = udata.school;
           progress.close();
           AlertService.info('Success', 'Your profile successfully updated.');
 
-          LogginService.loginEvent.emit({action:'profile_update', value: this.userData});
+          LogginService.loginEvent.emit({action:'profile_update', value: LogginService.userData});
 
           resolve(true);
         }).catch(e=>{
@@ -236,8 +236,8 @@ export class LogginService {
     });
   }
 
-  public static validateUsername(uname){
-    let dbname = new PouchDB(this.serverURL + this.databaseName, {skip_setup: true});
+  public validateUsername(uname){
+    let dbname = new PouchDB(LogginService.serverURL + LogginService.databaseName, {skip_setup: true});
       return new Promise<any>((resolve, reject) => {
         dbname.allDocs().then(data=>{
         console.log(data);
@@ -253,23 +253,23 @@ export class LogginService {
     }).catch(r=>console.log(r));
   }
 
-  public static getUser(){
+  public getUser(){
     return new Promise((resolve, reject) => {
-      if (this.userData == undefined){
+      if (LogginService.userData == undefined){
         let l = setInterval(()=>{
-          if (this.userData !== undefined) {
+          if (LogginService.userData !== undefined) {
             clearInterval(l);
-            resolve(this.userData);
+            resolve(LogginService.userData);
           }
         }, 100);
       } else
-        resolve(this.userData);
+        resolve(LogginService.userData);
     });
   }
 
-  private static pushGuestToNewUser(username){
+  private pushGuestToNewUser(username){
     const guestdb = new PouchDB('user_guest', {skip_setup: true});
-    const newUserdb = new PouchDB(this.serverURL + 'user_'+username);
+    const newUserdb = new PouchDB(LogginService.serverURL + 'user_'+username);
     guestdb.allDocs({include_docs: true})
     .then( ret => {
       newUserdb.put(ret.rows).then( r=>{
