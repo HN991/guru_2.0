@@ -127,6 +127,9 @@ button{
     transition: color 0s !important;
   }
 }
+/deep/ .mat-list-text{
+  transition: color 0s !important;
+}
 .mat-list-item-content {
   font-family: 'Malithi Web', RobotoDraft, Roboto, "Helvetica Neue", sans-serif !important;
 }

@@ -6,7 +6,8 @@ import {Observable} from 'rxjs/Rx';
 import {OverlayNotpadService} from '../../services/overlay-notpad.service';
 import { TextbookService } from '../../services/textbook.service';
 import { IconService }  from '../../services/icon.service';
-
+import { UserdbService }                  from '../../services/userdb.service';
+import { PageService }                    from '../../services/page.service';
 @Component({
   selector: 'app-overlay-notepad',
   templateUrl: './overlay-notepad.component.html',
@@ -83,6 +84,8 @@ export class OverlayNotepadComponent implements OnInit {
     private textbookService: TextbookService,
     private iconService: IconService,
     private overlayNotpadService: OverlayNotpadService,
+    private userDB: UserdbService,
+    private pageService: PageService
   ) {
     iconService.addSvgIcon('brush', 'assets/icons/higligter.svg');
 
@@ -117,6 +120,14 @@ export class OverlayNotepadComponent implements OnInit {
           break;
       }
     }));
+
+    const pageData = this.pageService.getCurrentPageData();
+        this.c_chapter = Number(pageData[1]);
+        this.c_unit = Number(pageData[2]);
+        if (pageData[3] !== undefined && Number(pageData[3]) > 0 && Number(pageData[3]) < 1000 ) 
+          this.c_lesson = Number(pageData[3]);
+        else
+          this.c_lesson = 0;
   }
 
   ngOnDestroy() {
@@ -162,7 +173,7 @@ export class OverlayNotepadComponent implements OnInit {
       '020,255,000'
     ];
     this.color = this.colorPalette[0];
-    this.loadPage();
+   // this.loadPage();
   }
 
   ngAfterViewInit() {
@@ -172,6 +183,9 @@ export class OverlayNotepadComponent implements OnInit {
 
 
   initBookPage() {
+
+  this.store = `overlay_${this.c_chapter}_${this.c_unit}_${this.c_lesson}`;
+   
 
     const canvasSize = {
       width: 1000,
@@ -183,6 +197,18 @@ export class OverlayNotepadComponent implements OnInit {
     this.canvas.width = this.oldWidth;
     this.canvas.height = this.oldHeight;
     this.loaded = true;
+      let lines;
+      this.lines = [];
+    this.userDB.get(this.store).then((result:any) => {
+        if (result.value) lines = JSON.parse(result.value);
+        if (result.width && result.height)
+          //this.scaleX = Math.min(this.canvas.width,result.width)/Math.max(this.canvas.width,result.width);
+          //this.scaleY = Math.min(this.canvas.height,result.height)/Math.max(this.canvas.height,result.height);
+        if (lines != '') this.lines = lines;
+        this.redrawLines();
+      }, error => {
+        console.log(error);
+      });
 
     this.redrawLines();
   }
@@ -472,7 +498,7 @@ export class OverlayNotepadComponent implements OnInit {
   }
 
   save(clear = false) {
-    // this.userDB.put(this.store, {height: this.canvas.height, width: this.canvas.width, value: JSON.stringify(clear ? [] : this.lines)});
+     this.userDB.put(this.store, {height: this.canvas.height, width: this.canvas.width, value: JSON.stringify(clear ? [] : this.lines)});
   }
 }
 

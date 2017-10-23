@@ -24,3 +24,17 @@ table, md-input-container{
 #profile-wrapper{
     text-align: center;
 }
+
+
+.left-box{
+    float: left;
+    width: 45%;
+}
+.right-box{
+    float: right;
+    width: 45%;
+}
+
+.clearfix{
+    clear: both;
+}

@@ -10,14 +10,8 @@ import { DomSanitizer } from '@angular/platform-browser';
   styleUrls: ['./edit-dialog.component.scss']
 })
 export class EditDialogComponent implements OnInit {
+  changePasswd = false;
 
-  constructor(
-    public dialogRef: MdDialogRef<EditDialogComponent>,
-    private logginService: LogginService,
-    private ng2ImgMax: Ng2ImgMaxService,
-    public sanitizer: DomSanitizer
-  ) { }
-  
   userName;
   fullname;
   email;
@@ -32,6 +26,15 @@ export class EditDialogComponent implements OnInit {
   schoolerr;
   doberr;
   gradeerr;
+
+
+  constructor(
+    public dialogRef: MdDialogRef<EditDialogComponent>,
+    private logginService: LogginService,
+    private ng2ImgMax: Ng2ImgMaxService,
+    public sanitizer: DomSanitizer
+  ) { }
+  
 
   ngOnInit() {
   }
@@ -59,14 +62,12 @@ export class EditDialogComponent implements OnInit {
   }
 
   save(){
-    this.fullname = (<HTMLInputElement>document.getElementById("fullname")).value; 
-    this.email = (<HTMLInputElement>document.getElementById("email")).value; 
-    this.school = (<HTMLInputElement>document.getElementById("school")).value; 
-    this.birthday = (<HTMLInputElement>document.getElementById("bday")).value; 
-    this.grade = (<HTMLInputElement>document.getElementById("grade")).value; 
+    this.fullname = (<HTMLInputElement>document.getElementById('fullname')).value; 
+    this.email = (<HTMLInputElement>document.getElementById('email')).value; 
+    this.school = (<HTMLInputElement>document.getElementById('school')).value; 
+    this.birthday = (<HTMLInputElement>document.getElementById('bday')).value; 
+    this.grade = (<HTMLInputElement>document.getElementById('grade')).value; 
 
-    let oldpass = (<HTMLInputElement>document.getElementById("oldpass")).value;
-    let newpass = (<HTMLInputElement>document.getElementById("newpass")).value; 
 
     let data = {
       userName:this.userName,
@@ -80,17 +81,27 @@ export class EditDialogComponent implements OnInit {
       newPassword:undefined
     }
 
-    if (oldpass !== "" && newpass !== "") {
-      if (oldpass !== newpass && newpass.length >= 6){
-        data.password = newpass;
-        data.newPassword = newpass;
-      } else {
-        this.pwderr = "New password should not equal to old password and at least 6 char need.";
-        return false;
+    if(this.changePasswd){
+      let oldpass = (<HTMLInputElement>document.getElementById('oldpass')).value;
+      let newpass = (<HTMLInputElement>document.getElementById('newpass')).value; 
+      if (oldpass !== '' && newpass !== '') {
+        if (oldpass !== newpass && newpass.length >= 6){
+          data.password = newpass;
+          data.newPassword = newpass;
+        } else {
+          this.pwderr = 'New password should not equal to old password and at least 6 char need.';
+          return false;
+        }
       }
     }
 
-    this.logginService.updateUserProfile(data);
+    this.logginService.updateUserProfile(data)
+    .then(result => {
+      this.dialogRef.close();
+    })
+    .catch(result => {
+      this.dialogRef.close();
+    });
   }
 
 }

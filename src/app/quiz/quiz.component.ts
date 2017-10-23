@@ -135,7 +135,7 @@ export class QuizComponent implements OnInit {
 
   startQuiz(){
     //loading default
-    this.settings = {time:10, maxgrade:100, passgrade:80};
+    this.settings = {time:1800, maxgrade:100, passgrade:80};
     this.userQuestion = [];
     this.question_bank_pool = [];
     this.current_id = 1;

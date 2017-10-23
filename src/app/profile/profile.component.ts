@@ -3,6 +3,7 @@ import { PageService } from '../services/page.service';
 import { UserdbService } from '../services/userdb.service';
 import { User, LogginService } from '../services/loggin.service';
 import { ChapterListService, Chapter, Unit, Lesson } from '../services/coursedb.service';
+import { LearningPointsService } from '../services/learning-points.service';
 import { IconService } from '../services/icon.service';
 import { flush } from "@angular/core/testing";
 import { DomSanitizer } from '@angular/platform-browser';
@@ -57,6 +58,9 @@ export class ProfileComponent implements OnInit {
   @ViewChild('fileInput') fileInput:ElementRef;
   chapters;
   user:User;
+
+  points = 0;
+  progress = 0;
 
   constructor(
     private pageService: PageService,
@@ -118,6 +122,17 @@ export class ProfileComponent implements OnInit {
 
   ngOnInit() {
     this.pageService.updatePageTitle('My Profile');
+    this.points = LearningPointsService.TOTAL_POINTS;
+
+    this.userDB.getDatabase().find({
+      selector : {
+        type : 'completion'
+      }
+    })
+    .then(result => {
+      const cnt = result.docs.length;
+      this.progress = Math.ceil(cnt * 100/ 500);
+    })
   }
 
   ngOnDestroy(){
@@ -127,7 +142,7 @@ export class ProfileComponent implements OnInit {
 
   updateColor(id){
     let svg = document.getElementById(id);
-    if (svg !== undefined){
+    if (svg){
       let color = svg.getAttribute('ng-reflect-color');
       this.addNewStyle(`#${id} /deep/ path {color:${color} !important; stroke:${color} !important; fill:${color} !important; }`)
     }

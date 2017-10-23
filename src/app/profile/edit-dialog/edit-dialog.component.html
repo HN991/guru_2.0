@@ -1,129 +1,102 @@
 <h3>Edit profile</h3>
 
-<table>
-  <tr>
-    <td>
-
-      <div id="form" style="background-color: #fff">
-
-        <h5>Profile Info</h5>
-        <table class="form-container" cellspacing="0">
-          <tr>
-            <td>
-              <md-input-container class="full-width">
-                <input mdInput placeholder="මුල් නම" id="fullname" value="{{fullname}}">
-              </md-input-container>
-            </td>
-          </tr>
-          <tr>
-            <td style="color:red">
+<div class="container">    
+<div class="left-box">
+    <div class="form-container">
+        <md-input-container class="full-width">
+            <input mdInput placeholder="මුල් නම" id="fullname" value="{{fullname}}">
+          </md-input-container>
+    
+          <p style="color:red">
               {{fnameerr}}
-            </td>
-          </tr>
-
-          <tr>
-            <td>
-              <md-input-container class="full-width">
-                <input mdInput type=email placeholder="විද්‍යුත් තැපෑල" id="email" value="{{email}}">
-              </md-input-container>
-            </td>
-          </tr>
-          <tr>
-            <td style="color:red">
-              {{emailerr}}
-            </td>
-          </tr>
-
-          <tr>
-            <td>
-              <md-input-container class="full-width">
+          </p>
+    </div>
+    
+        <div class="form-container">
+            <md-input-container class="full-width">
                 <input mdInput placeholder="පාසැල" id="school" value="{{school}}">
               </md-input-container>
-            </td>
-          </tr>
-          <tr>
-            <td style="color:red">
-              {{schoolerr}}
-            </td>
-          </tr>
-
-          <tr>
-            <td>
-              <md-input-container class="full-width">
-                <input mdInput type="date" placeholder="උපන්දිනය" id="bday" value="{{birthday}}">
-              </md-input-container>
-            </td>
-          </tr>
-          <tr>
-            <td style="color:red">
+              <p style="color:red">
+                  {{schoolerr}}
+              </p>
+        </div>
+        
+    <div class="form-container">
+        <md-input-container class="full-width">
+            <input mdInput type="date" placeholder="උපන්දිනය" id="bday" value="{{birthday}}">
+          </md-input-container>
+    
+          <p style="color:red">
               {{doberr}}
-            </td>
-          </tr>
-          <tr>
-            <td>
-              <md-input-container class="full-width">
-                <input mdInput type="number" placeholder="ශ්‍රේණිය" id="grade" value="{{grade}}">
-              </md-input-container>
-            </td>
-          </tr>
-          <tr>
-            <td style="color:red">
+          </p>
+    </div>
+</div>
+
+
+<div class="right-box">
+    <div class="form-container">
+        <md-input-container class="full-width">
+            <input mdInput type=email placeholder="විද්‍යුත් තැපෑල" id="email" value="{{email}}">
+          </md-input-container>
+    
+          <p style="color:red">
+              {{emailerr}}
+          </p>
+    </div>
+    <div class="form-container">
+        <md-input-container class="full-width">
+            <input mdInput type="number" placeholder="ශ්‍රේණිය" id="grade" value="{{grade}}">
+          </md-input-container>
+          <p style="color:red">
               {{gradeerr}}
-            </td>
-          </tr>
-        </table>
-
-        <h5>Change Password</h5>
-
-        <table class="form-container" cellspacing="0">
-          <tr>
-            <td>
-              <md-input-container class="full-width">
-                <input mdInput type="password" placeholder="පැරණි මුරපදය" id="oldpass">
-              </md-input-container>
-            </td>
-          </tr>
-          <tr>
-            <td>
-              <md-input-container class="full-width">
-                <input mdInput type="password" placeholder="නව මුරපදය" id="newpass">
-              </md-input-container>
-            </td>
-          </tr>
-          <tr>
-            <td style="color:red">
-              {{pwderr}}
-            </td>
-          </tr>
-        </table>
+          </p>
+    </div>
+</div>
+<div class="clearfix"></div>
+</div>
 
 
-      </div>
+
+<h5>
+    <md-checkbox [checked]="changePasswd" (change)="changePasswd = !changePasswd">Change Password</md-checkbox>
+</h5>
+
+<div class="container" *ngIf="changePasswd"> 
+<div class="right-box">
+    <div class="form-container">
+      <md-input-container class="full-width">
+        <input mdInput type="password" placeholder="පැරණි මුරපදය" id="oldpass">
+      </md-input-container>
+    </div>
+</div>
+
+<div class="left-box">
+  <div class="form-container">
+      <md-input-container class="full-width">
+        <input mdInput type="password" placeholder="නව මුරපදය" id="newpass">
+      </md-input-container>
+      <p style="color:red">
+          {{pwderr}}
+      </p>
+  </div>
+</div>
+<div class="clearfix"></div>
+</div>
 
 
-    </td>
-    <td>
+<div class="container">
+  <button md-button class="bgc-blue-500 tc-blue-50" (click)="save()" tapSound="button">
+    Save
+  </button>
+  <button md-button class="bgc-grey-400" (click)="dialogRef.close(false)" tapSound="button">
+    Cancel
+  </button>
+</div>
 
-      <div id="profile-wrapper">
-        <img id="profilePicture" [src]="sanitizer.bypassSecurityTrustUrl(image)" />
-        <button md-button tapSound="button">
-          Change Picture
-          <input type="file" id="profImage" visbility="hidden" (change)="onProfileImageChange($event)" />
-        </button>
-      </div>
-    </td>
-  </tr>
-</table>
-
-<table>
-  <tr>
-    <td>
-    </td>
-    <td style="text-align: center">
-      <button md-button class="bgc-blue-500 tc-blue-50" (click)="save()" tapSound="button">Save</button>
-      <button md-button class="bgc-grey-400" (click)="dialogRef.close(false)" tapSound="button">cancel</button>
-    </td>
-    <td>
-    </td>
-  </tr>
-</table>
+  <!-- <div id="profile-wrapper">
+    <img id="profilePicture" [src]="sanitizer.bypassSecurityTrustUrl(image)" />
+    <button md-button tapSound="button">
+      Change Picture
+      <input type="file" id="profImage" visbility="hidden" (change)="onProfileImageChange($event)" />
+    </button>
+  </div> -->

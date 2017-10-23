@@ -1,8 +1,23 @@
-<md-icon class="remove">{{icon}}</md-icon>
-<h1>{{title}}</h1>
-<br>
-<p>{{message}}</p>
-<br>
-<br>
-<button md-button id="ok" (click)="dialogRef.close('ok')">Ok</button>
-<button md-button id="cancel" (click)="dialogRef.close('cancel')">Cancel</button>
+<div layout="column">
+  <div flex>
+    <div layout="row">
+      <div flex="20">
+				<md-icon [ngClass]="iconColor">{{icon}}</md-icon>
+      </div>
+      <div flex style="padding-left: 10px">
+        <h2>{{title}}</h2>
+      </div>
+    </div>
+	</div>
+	<br>
+  <div flex>{{message}}</div>
+	<br>
+	<br>
+  <div flex style="border-top: 1px solid #eee;">
+    <div layout="row" style="padding-top: 15px;">
+      <div flex style="text-align: center;" *ngFor="let button of buttons">
+        <button md-button id="ok" (click)="dialogRef.close(button)">{{button}}</button>
+      </div>
+    </div>
+  </div>
+</div>

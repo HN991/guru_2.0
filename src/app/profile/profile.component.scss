@@ -59,9 +59,20 @@
   }
 
   .browse-image{
-    border-radius: 50% !important;background-color: #fff;left:-30px;top:-10px;
+    border-radius: 50% !important;
+    background-color: #fff;
+    left:5px;
+    top:95px;
+    position: absolute;
   }
 
+  .edit-profile{
+    border-radius: 50% !important;
+    background-color: #fff;
+    left:100px;
+    top:115px;
+    position: absolute;
+  }
   .badges {
     text-align: center;
     width: 48.2%;

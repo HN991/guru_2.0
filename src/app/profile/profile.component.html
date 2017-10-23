@@ -11,17 +11,22 @@
               <button md-mini-fab tapSound="button" class="browse-image" (click)="openFileDialog()">
                   <md-icon>camera_alt</md-icon>
               </button>
+
+              <button md-mini-fab tapSound="button" class="edit-profile" (click)="editProfile()">
+                  <md-icon>mode_edit</md-icon>
+              </button>
+
           </div>
           <div style="display: table-cell; vertical-align: middle; padding-left: 20px;">
             <p>{{user ? user.fullName : ''}}</p>
-            <p>Grade {{user ? user.grade : ''}}</p>
+            <p>Points {{points}}</p>
           </div>
         </div>
-        <div>
-          <button class="profile-btn edit-profile bgc-blue-500 tc-blue-50 btn"
-            md-raised-button tapSound="button" (click)="editProfile()" >Edit Profile</button>
+        <!-- <div layout="row" style="display: table;">
+            <div style="display: table-cell;">
           <button class="btn" md-raised-button tapSound="button" (click)="logout()" >Logout</button>
-        </div>
+          </div>
+        </div> -->
       </div>
 
       <div  class="process div-border">
@@ -32,9 +37,9 @@
             [strokeWidth]="4"
             color="black"
             mode="determinate"
-            [value]="100" style="width: auto; height: 130px">
+            [value]="progress" style="width: auto; height: 130px">
             </md-progress-spinner>
-            <span class="progress-value">100%</span>
+            <span class="progress-value">{{progress}}%</span>
            <p class="process-title">Overall Process</p>
         </span>
       </div>
