@@ -9,3 +9,12 @@ li {
         }
     }
 }
+
+#answerIcon{
+    position: relative;
+    i {
+        position: absolute;
+        left: 15px;
+        top: -5px;
+    }
+}
