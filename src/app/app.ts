@@ -148,6 +148,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
           this.userLoggerd = true;
           this.userDB.init();
           this.router.navigate(['home']);
+          bookmarkService.getAllBookmarks();
         } else if (ev.action === "logout"){
           this.userLoggerd = false;
           this.userDB.close();
