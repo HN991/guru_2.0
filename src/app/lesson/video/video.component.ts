@@ -4,6 +4,7 @@ import { Headers, Http }                from '@angular/http';
 import { VgCoreModule, VgAPI, VgPlayer, VgMedia, VgEvents, VgFullscreenAPI } from 'videogular2/core';
 import { ContentComponentInterface }    from '../contents';
 import { StudenttextbookDBService }  from '../../services/studenttextbook.dbservice.service';
+import { LearningPointsService }  from '../../services/learning-points.service';
 import 'rxjs/Rx';
 
 @Component({
@@ -21,7 +22,8 @@ export class VideoComponent implements ContentComponentInterface, OnDestroy {
   subscriptions = [];
 
   constructor(
-    public http: Http
+    public http: Http,
+    private learningPointsService: LearningPointsService
     ){
   }
   onChangeFullscreen(){
@@ -72,13 +74,22 @@ export class VideoComponent implements ContentComponentInterface, OnDestroy {
     this.subscriptions.push(this.api.getDefaultMedia().subscriptions.ended.subscribe(
       () => {
         this.callBack.emit('end');
-        if (this.api.fsAPI.isFullscreen) this.api.fsAPI.toggleFullscreen();
+        if (this.api.fsAPI.isFullscreen){
+          this.api.fsAPI.toggleFullscreen();
+        }
+        this.markCompleted();
       }
     ));
 
     this.subscriptions.push(this.api.getDefaultMedia().subscriptions.play.subscribe(() => {
       //if (!this.api.fsAPI.isFullscreen) this.api.fsAPI.toggleFullscreen();
     }));
+
+
+    this.learningPointsService.addPoints(LearningPointsService.EVENT_ACTIVITY_VIEW);
+  }
+
+  private markCompleted(){
 
   }
 }

@@ -6,6 +6,7 @@ import { ContentComponentInterface, ContentDirective, ContentItem }    from '../
 
 import { Script }                       from '../../services/script.service';
 import { PageService }                  from '../../services/page.service';
+import { LearningPointsService }                  from '../../services/learning-points.service';
 
 import * as jquery from 'jquery';
 window['jQuery'] = window['$'] = jquery;
@@ -48,7 +49,8 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
   constructor(
     public http: Http, 
     private pageService: PageService,
-    public script: Script) {
+    public script: Script,
+    private learningPointsService: LearningPointsService) {
 
     var images = images || {};
     var ss = ss || {};
@@ -135,7 +137,7 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
       function handleFileLoad(evt) {
         if (evt.item.type == 'image') { images[evt.item.id] = evt.result; }
       }
-      
+      this.learningPointsService.addPoints(LearningPointsService.EVENT_ACTIVITY_VIEW);
 
     })
     .catch(error =>{

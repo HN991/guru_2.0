@@ -159,6 +159,10 @@ export class PouchDBService {
         return this.database.remove(doc);
     }
 
+    public getDatabase(){
+        return this.database;
+    }
+
     public close(){
         delete PouchDBService.dbOpened[this.databaseName];
         return this.database.close();

@@ -16,6 +16,7 @@ import { MCQService } from './mcq/services/mcq.service';
 import { ChapterQuestionBankService, Question } from '../services/chapter-question-bank.service';
 
 import { EndComponent } from '../lesson/dialogs/end/end.component';
+import { LearningPointsService } from '../services/learning-points.service';
 
 @Component({
   selector: 'app-quiz',
@@ -80,7 +81,8 @@ export class QuizComponent implements OnInit {
     private route: ActivatedRoute,
     private pageService: PageService,
     private router: Router,
-    private userDB: UserdbService) {
+    private userDB: UserdbService,
+    private learningPointsService: LearningPointsService) {
   }
 
   ngOnInit() {
@@ -433,6 +435,9 @@ export class QuizComponent implements OnInit {
     this.userDB.put(key, this.resultsData);
     /* this.resultsPage.update(); */
 
+    this.learningPointsService.addPoints(LearningPointsService.EVENT_EXAM_COMPLETE, this.data.marks);
+
+    
     this.showResult = true;
     setTimeout(() => {
       this.updateResultView();

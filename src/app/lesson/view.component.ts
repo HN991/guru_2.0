@@ -24,6 +24,7 @@ import { EndComponent, EndComponentDialog } from './dialogs/end/end.component';
 import { ActivityEndComponent } from './dialogs/activity-end/activity-end.component';
 
 import { AdaptiveLearningService } from '../services/adaptive-learning.service';
+import { UserdbService } from '../services/userdb.service';
 import { DragAndDropComponent } from './activities/drag-and-drop/drag-and-drop.component';
 import { YesNoComponent } from './activities/yes-no/yes-no.component';
 import { YesNoType2Component } from './activities/yes-no-type2/yes-no-type2.component';
@@ -76,7 +77,8 @@ export class ViewComponent implements AfterViewInit {
     private location: Location,
     private dialog: MdDialog,
     private adaptiveService: AdaptiveLearningService,
-    private overlayNotpadService :OverlayNotpadService
+    private overlayNotpadService :OverlayNotpadService,
+    private userdbService: UserdbService
     ){
       this.subscriptions.push (
         this.pageService.route.subscribe(xpage => {
@@ -315,7 +317,17 @@ export class ViewComponent implements AfterViewInit {
     if (_data == 'next'){
       this.nextSlide();
     } else if (_data == 'end'){
-      if (_data == 'end' && this.currentSlide == this.lesson.content.length - 1){
+      if (this.slide.type === 'video') {
+        const docid = this.c_chapter + '_' + this.c_unit + '_' + this.lesson + '_' + this.currentSlide;
+        this.userdbService.safePut(docid,function(doc){
+          if (doc.type === undefined) {
+            doc.type = 'completion';
+          }
+          doc.completed_on = new Date().getTime();
+          return doc;
+        });
+      }
+      if (this.currentSlide == this.lesson.content.length - 1){
         const dialogRef = this.dialog.open(EndComponentDialog, {
           //height: '60%',
           //width: '60%'

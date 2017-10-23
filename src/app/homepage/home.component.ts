@@ -10,6 +10,7 @@ import { LogginService } from '../services/loggin.service';
 import { UserdbService } from '../services/userdb.service';
 import { SoundService } from '../services/sound.service';
 import { ChapterListService, Chapter} from '../services/coursedb.service';
+import { LearningPointsService} from '../services/learning-points.service';
 
 import { IntroComponent } from './intro/intro.component';
 
@@ -34,7 +35,8 @@ export class HomeComponent implements AfterViewInit {
     private dialog: MdDialog,
     private soundService: SoundService,
     private userDB: UserdbService,
-    private chapterListService: ChapterListService
+    private chapterListService: ChapterListService,
+    private learningPointsService: LearningPointsService
   ){
 
     // UserdbService.getInstance().then((inst:UserdbService)=>{
@@ -43,6 +45,7 @@ export class HomeComponent implements AfterViewInit {
     ChapterListService.AllChapters().then((chaps:Chapter[])=>{
       this.chapters = chaps;
     });
+    this.learningPointsService.init();
     
   }
 

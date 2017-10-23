@@ -10,6 +10,8 @@ import { YesNoComponent }               from './../activities/yes-no/yes-no.comp
 import { YesNoType2Component }               from './../activities/yes-no-type2/yes-no-type2.component';
 import { McqComponent }                 from './../activities/mcq/mcq.component';
 import { ShortAnswerComponent }                 from './../activities/short-answer/short-answer.component';
+import { LearningPointsService }                 from './../../services/learning-points.service';
+
 @Component({
   selector: 'app-interactive',
   templateUrl: './interactive.component.html',
@@ -34,7 +36,8 @@ export class InteractiveComponent implements ContentComponentInterface, OnDestro
 
   constructor(public http: Http, 
     private _componentFactoryResolver: ComponentFactoryResolver,
-    private interactiveDBService: InteractiveDBService) { }
+    private interactiveDBService: InteractiveDBService,
+    private learningPointsService: LearningPointsService) { }
 
   ngOnInit() {
     console.log(this.data);
@@ -106,7 +109,7 @@ export class InteractiveComponent implements ContentComponentInterface, OnDestro
           }else if (this.data.data.type == "shortanswer"){ 
             this.currentModule = this.loadComponent(new ContentItem(ShortAnswerComponent, quiz.data));
           }
-
+          this.learningPointsService.addPoints(LearningPointsService.EVENT_ADAPTIVE_QUESTION_ATTEMPT);
         } else {
 
         }

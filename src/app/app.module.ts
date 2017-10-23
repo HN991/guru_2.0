@@ -47,6 +47,7 @@ import { StudenttextbookDBService } from './services/studenttextbook.dbservice.s
 import { PouchDBService } from './services/pouchdbservice.service';
 
 import { OverlayNotpadService } from './services/overlay-notpad.service';
+import { LearningPointsService } from './services/learning-points.service';
 
 @NgModule(
   {
@@ -85,7 +86,8 @@ import { OverlayNotpadService } from './services/overlay-notpad.service';
       StudenttextbookDBService,
       OverlayNotpadService,
       PouchDBService,
-      AlertService
+      AlertService,
+      LearningPointsService
     ],
     declarations: [
       AppComponent,
