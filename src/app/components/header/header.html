@@ -35,7 +35,7 @@
           <p *ngIf="pageTitle !== ''" class="page_title">{{pageTitle}}</p>
           <p *ngIf="breadCrumb.length > 0"  class="page_title">
             <a *ngFor="let crumb of breadCrumb; let i = index"
-                routerLink="{{crumb.url}}" routerLinkActive="active" tapSound="lesson" class="pagetitle-link">{{crumb.name}}<span *ngIf="i<breadCrumb.length-1" > <i class="material-icons" style="vertical-align: middle; font-size: 18px">keyboard_arrow_right</i> </span></a>
+              routerLink="{{crumb.url}}" routerLinkActive="active" tapSound="lesson" class="pagetitle-link">{{crumb.name}}<span *ngIf="i<breadCrumb.length-1" > <i class="material-icons" style="vertical-align: middle; font-size: 18px">keyboard_arrow_right</i> </span></a>
           </p>
         </span>
       </span>
@@ -51,10 +51,10 @@
         <button md-button (click)="showBookmarks()" tapSound="lesson"><md-icon class="tc-blue-500">folder_special</md-icon> <span class="mobile-hide"> Bookmarks </span> </button>
         <button md-button (click)="notebook()" tapSound="lesson"> <img src="assets/icons/notebook.svg" style="width: 18px"> <span class="mobile-hide"> Note book </span></button>
         <button md-button (click)="userprofile()" tapSound="lesson" id="user-icon" >
-          <!-- <img src="{{profileImage}}"> -->
-          <div id="profilepic-wrapper">
-            <!-- <div id="profilePicture" [style.background-image]="'url('+user.image+')'"></div> -->
-          </div>
+          <img *ngIf="user !== undefined && user.image !== undefined" src="{{user.image}}" style="visibility: hidden" />
+          <!-- <div id="profilepic-wrapper"> -->
+            <div id="profilePicture" *ngIf="user !== undefined && user.image !== undefined" [style.background-image]="'url('+user.image+')'"></div>
+          <!-- </div> -->
           <!--<md-icon class="tc-blue-500">arrow_drop_down</md-icon>-->
         </button>
       </span>

@@ -9,7 +9,7 @@ import { PageService } from '../services/page.service';
 import { LogginService } from '../services/loggin.service';
 import { UserdbService } from '../services/userdb.service';
 import { SoundService } from '../services/sound.service';
-import { ChapterListService} from '../services/coursedb.service';
+import { ChapterListService, Chapter} from '../services/coursedb.service';
 
 import { IntroComponent } from './intro/intro.component';
 
@@ -40,7 +40,9 @@ export class HomeComponent implements AfterViewInit {
     // UserdbService.getInstance().then((inst:UserdbService)=>{
     //   this.userDB = inst;
     // }).catch(r=>console.log(r));
-    this.chapters = ChapterListService.AllChapters;
+    ChapterListService.AllChapters().then((chaps:Chapter[])=>{
+      this.chapters = chaps;
+    });
     
   }
 

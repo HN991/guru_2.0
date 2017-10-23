@@ -9,7 +9,7 @@
         </div>
     </span>
 
-  <div id="allCourses" *ngIf="view">
+  <div id="allCourses" *ngIf="view && chapters !== undefined ">
         <span *ngFor="let chapter of chapters">
             <div md-raised-button *ngIf="chapter"
                  (click)="chapterClick(chapter.id)"

@@ -62,15 +62,17 @@ export class ProfileComponent implements OnInit {
     private dialog: MdDialog,
     private userDB: UserdbService
   ) {
-    this.chapters = ChapterListService.AllChapters;
-
-    this.chapters.forEach((element:Chapter) => {
-      this.iconService.buildChapterIcon(`chapter_${element.id}`, element.icon);
-      setTimeout(()=>{
-        this.updateColor(`profile_chapter_${element.id}`);
+    ChapterListService.AllChapters().then((chaps:Chapter[])=>{
+      this.chapters = chaps;
+      this.chapters.forEach((element:Chapter) => {
+        this.iconService.buildChapterIcon(`chapter_${element.id}`, element.icon);
+        setTimeout(()=>{
+          this.updateColor(`profile_chapter_${element.id}`);
+        });
       });
+      console.log(this.chapters);
     });
-
+    
     LogginService.getUser()
     .then((u:User)=>
     this.user = u )

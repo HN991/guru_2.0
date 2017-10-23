@@ -90,7 +90,6 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
       LogginService.softLogout();
       this.start_time = (new Date()).getTime();
       console.info('Starting');
-      this.progress = AlertService.showProgress();
 
       this.subscriptions.push(this.router.events.subscribe(data => {
         if (data instanceof NavigationEnd){
@@ -115,7 +114,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
         this.loadedLocalSettings = true;
       })
       .catch(err => {
-        console.error('Loading Error (LoadLocal)', err);
+        console.log('Loading Error (LoadLocal)', err);
       });
 
       let promiseLoadRemote = appDefaultsService.getRemoteSettings();
@@ -123,7 +122,8 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
         this.loadedRemoteettings = true;
       })
       .catch(err => {
-        console.error('Loading Error (LoadRemote)', err);
+        console.log('Loading Error (LoadRemote)', err);
+        this.loadedRemoteettings = true;        
       });
 
       let promiseChapterList = chapterListService.init();
@@ -131,7 +131,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
         this.courseChached = true;
       })
       .catch(err => {
-        console.error('Loading Error (ChapterList)', err);
+        console.log('Loading Error (ChapterList)', err);
       });
 
       let promiseCredentialTest = logginService.checkExistingCredentials();
@@ -139,7 +139,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
         this.userLoggerd = val;
       })
       .catch(err => {
-        console.error('Loading Error (CredentialTest)', err);
+        console.log('Loading Error (CredentialTest)', err);
       });
 
       LogginService.loginEvent.subscribe((ev:any) => {
@@ -155,6 +155,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
         }
       });
 
+      this.progress = AlertService.showProgress();
       Promise.all([
         promiseLoadLocal,
         promiseLoadRemote,
@@ -167,22 +168,24 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
           this.userDB.init();
           this.router.navigate(['home']);
         } else {
-          LogginService.loginEvent.subscribe((ev:any) => {
+          /* LogginService.loginEvent.subscribe((ev:any) => {
             this.progress.close();
             if (ev.action == "login"){
               this.userLoggerd = true;
               this.userDB.init();
               this.router.navigate(['home']);
+            } else if (ev.action === "logout"){
+              this.userLoggerd = false;
+              this.userDB.close();
+              this.router.navigate(['']);
             }
-          });
+          }); */
         }
       }).catch(error => {
-        console.error('Loading Error', error);
+        console.log('Loading Error ' + error);
         this.errorLoading();
       });
   }
-
-
 
   cChap = 1;
   chaptreCount = 15;

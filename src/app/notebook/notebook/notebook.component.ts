@@ -1,6 +1,6 @@
 import { Component, OnInit , AfterViewInit,  Output,EventEmitter } from '@angular/core';
 import { StudenttextbookDBService }  from '../../services/studenttextbook.dbservice.service';
-import { ChapterListService } from '../../services/coursedb.service';
+import { ChapterListService, Chapter } from '../../services/coursedb.service';
 import { UserdbService } from '../../services/userdb.service';
 
 import 'tinymce';
@@ -43,9 +43,10 @@ getdataTextbook:any={
 "data":""
 };
   constructor(private userDB: UserdbService) {
-     setTimeout(()=> {this.chapters = ChapterListService.AllChapters
-       console.log(this.chapters);
-    } );
+    ChapterListService.AllChapters().then((chaps:Chapter[])=>{
+      this.chapters = chaps;
+      console.log(this.chapters);
+    });
    }
    editor;
    @Output() onEditorKeyup = new EventEmitter<any>();
