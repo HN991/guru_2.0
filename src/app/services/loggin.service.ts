@@ -56,7 +56,7 @@ export class LogginService {
         error =>{
           console.debug('ERROR', error);
           progress.close();
-            AlertService.info('No network', 'Cannot connect to internet. Do you want to loggin as guest user?')
+            AlertService.info('No network', 'Cannot connect to internet. Do you want to loggin as guest user?', [AlertService.BTN_YES, AlertService.BTN_CANCEL])
             .then(r=>{
               if (r == 'ok'){
                 LogginService._isLogged = true;
@@ -162,7 +162,9 @@ export class LogginService {
           dbname.put(newuser).then(function (response) {
             // handle response
             console.log('Succesfully created user');
-            AlertService.info('Success', 'You have registered successfully. Please use your credentials to login to the system.');
+            AlertService.info('Success', 
+              'You have registered successfully. Please use your credentials to login to the system.',
+            [AlertService.BTN_OK]);
 
             // If guest user data is there, pushing those in to new user db
             this.pushGuestToNewUser(newuser._id);
@@ -217,7 +219,7 @@ export class LogginService {
           LogginService.userData.image = udata.image;
           LogginService.userData.school = udata.school;
           progress.close();
-          AlertService.info('Success', 'Your profile successfully updated.');
+          AlertService.info('Success', 'Your profile successfully updated.', [AlertService.BTN_OK]);
 
           LogginService.loginEvent.emit({action:'profile_update', value: LogginService.userData});
 
