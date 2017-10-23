@@ -71,7 +71,7 @@ export class PouchDBService {
 
     public get(id: string) {
         return new Promise((resolve, reject) => {
-            let r = this.database.get(id).then(ret => {
+            this.database.get(id).then(ret => {
                 resolve(ret);
             }).catch(ret=>{
                 reject(ret);

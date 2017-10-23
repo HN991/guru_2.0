@@ -20,8 +20,9 @@ import { SidebarComponent } from './components/sidebar/sidebar.component';
 
 import { PageService } from './services/page.service';
 import { SoundService } from './services/sound.service';
-import { AlertService } from './services/alert.service';
+import { AlertService } from './services/alert/alert.service';
 import { InteractiveDBService } from './services/interactive.dbservice.service';
+import { UserdbService } from './services/userdb.service'
 
 import { LogginService } from './services/loggin.service';
 import { AppDefaultsService } from './services/app-defaults.service';
@@ -81,7 +82,8 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     private chapterListService: ChapterListService,
     private soundService: SoundService,
     private alertService: AlertService,
-    private logginService: LogginService
+    private logginService: LogginService,
+    private userDB: UserdbService    
     ){
 
       this.userLoggerd = false;
@@ -134,17 +136,17 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
 
       let promiseCredentialTest = logginService.checkExistingCredentials();
       promiseCredentialTest.then(val => {
-        this.userLoggerd = true;
+        this.userLoggerd = val;
       })
       .catch(err => {
         console.error('Loading Error (CredentialTest)', err);
       });
 
-      LogginService.loginEvent.subscribe(ev => {
+      /* LogginService.loginEvent.subscribe(ev => {
         this.progress.close();
         this.userLoggerd = true;
         this.router.navigate(['home']);
-      });
+      }); */
 
       Promise.all([
         promiseLoadLocal,
@@ -155,11 +157,13 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
         console.log('Completed : ' + ((new Date()).getTime()- this.start_time));
         this.progress.close();
         if (this.userLoggerd) {
+          this.userDB.init();
           this.router.navigate(['home']);
-        }else {
+        } else {
           LogginService.loginEvent.subscribe(ev => {
             this.progress.close();
             this.userLoggerd = true;
+            this.userDB.init();
             this.router.navigate(['home']);
           });
         }
@@ -189,13 +193,13 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
 
   courseChached:boolean = false;
   appDefaultsLoaded:boolean = false;
-  appInitializeTest(){
+/*   appInitializeTest(){
     if (this.userLoggerd && this.loadedLocalSettings && this.loadedRemoteettings && this.courseChached){
       this.router.navigate(['home']);
     } else {
       setTimeout(()=>{this.appInitializeTest()}, 100);
     }   
-  }
+  } */
 
   ngOnDestroy() {
     this.subscriptions.forEach(element => {

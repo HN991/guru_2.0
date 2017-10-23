@@ -1,8 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router, ActivatedRoute, Params } from '@angular/router';
 import { LogginService } from '../../services/loggin.service';
-import { AlertService } from '../../services/alert.service'
-import { UserdbService } from '../../services/userdb.service'
+import { AlertService } from '../../services/alert/alert.service'
 
 @Component({
   selector: 'app-login',
@@ -17,7 +16,6 @@ export class LoginComponent implements OnInit {
   constructor(
     private router: Router,
     private logginService: LogginService,
-    private userDB: UserdbService
   ) {
   }
 
@@ -38,9 +36,9 @@ export class LoginComponent implements OnInit {
     else{
       this.logginService.login({username: uname, password: password}).then(data => {
         if (data === 200) {
-          this.userDB.init();
-          this.router.navigate(['home']);
-        }else {
+          //this.userDB.init();
+          //this.router.navigate(['home']);
+        } else {
           if (data === 404) {
             this.errormsg = 'Invaid username or password';
           }else if (data === 404) {

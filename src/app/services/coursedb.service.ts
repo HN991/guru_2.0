@@ -313,12 +313,15 @@ export class ChapterListService{
 
     public static events:EventEmitter<any> = new EventEmitter();
 
+    public static instance:ChapterListService;
+
     constructor(
         private chapterDB:ChaptersDBService,
         private unitDB:UnitsDBService,
         private lessonDB:LessonsDBService,
         private userDbService: UserdbService
     ) {
+        ChapterListService.instance = this;
         LogginService.loginEvent.subscribe((data:any)=>{
             this.reBuildKnowladgeMaps();
         });
@@ -330,63 +333,74 @@ export class ChapterListService{
 
     public init(){
         return new Promise((resolve, reject) => {
-            this.chapterDB.getAllChapters().then((chapters:Chapter[])=>{
-                ChapterListService._db = chapters;
-                ChapterListService._db.forEach((chap:Chapter) => {
-                    this.unitDB.getAllUinits(chap.id).then((units:Unit[])=>{
-                        units.forEach((unit:Unit)=>{
-                            if (ChapterListService._db[chap.id].units == undefined) ChapterListService._db[chap.id].units = [];
-                            ChapterListService._db[chap.id].units[unit.id] = unit;
-                            unit.lessons.forEach((les:any)=>{
-                                les.knowladgeColor = this.userDbService.getKnowladgeColor(-1);
+            if (ChapterListService._db){
+                resolve(ChapterListService._db);
+            } else {
+                this.chapterDB.getAllChapters().then((chapters:Chapter[])=>{
+                    ChapterListService._db = chapters;
+                    ChapterListService._db.forEach((chap:Chapter) => {
+                        this.unitDB.getAllUinits(chap.id).then((units:Unit[])=>{
+                            units.forEach((unit:Unit)=>{
+                                if (ChapterListService._db[chap.id].units == undefined) ChapterListService._db[chap.id].units = [];
+                                ChapterListService._db[chap.id].units[unit.id] = unit;
+                                unit.lessons.forEach((les:any)=>{
+                                    les.knowladgeColor = this.userDbService.getKnowladgeColor(-1);
+                                });
                             });
+                        }).catch(r=> {
+                            console.log(r);
                         });
-                    }).catch(r=> {
-                        console.log(r);
                     });
+                    resolve(true);
+                }).catch(r=> {
+                    console.log(r);
+                    resolve(false);
                 });
-                resolve(true);
-            }).catch(r=> {
-                console.log(r);
-                resolve(false);
-            });
+            }
         });   
     }
 
+    static getInstance(){
+        return ChapterListService.instance;
+    }
+
     private reBuildKnowladgeMaps(){
-            ChapterListService._db.forEach((chap:Chapter) => {
+        ChapterListService.instance.init().then(r=>{
+            if (r !== false){
+                ChapterListService._db.forEach((chap:Chapter) => {
+                    // get chapter knowladge
+                    this.userDbService.getChapterKnowladge(chap.id).then((k:number)=>{
+                        chap.knowladge = k;
+                        chap.knowladgeColor = this.userDbService.getKnowladgeColor(k);
+                    }).catch(r=>console.log(r));
 
-                // get chapter knowladge
-                this.userDbService.getChapterKnowladge(chap.id).then((k:number)=>{
-                    chap.knowladge = k;
-                    chap.knowladgeColor = this.userDbService.getKnowladgeColor(k);
-                }).catch(r=>console.log(r));
+                    if (ChapterListService._db[chap.id].units != undefined){
+                        ChapterListService._db[chap.id].units.forEach((unit:Unit)=>{
+                            let uid = unit.id;
+                            
+                            // get unit knowladge
+                            this.userDbService.getUnitKnowladge(chap.id, uid).then((k:number)=>{
+                                unit.knowladge = k;
+                                unit.knowladgeColor = this.userDbService.getKnowladgeColor(k);
+                            }).catch(r=>console.log(r));
 
-                if (ChapterListService._db[chap.id].units != undefined){
-                    ChapterListService._db[chap.id].units.forEach((unit:Unit)=>{
-                        let uid = unit.id;
-                        
-                        // get unit knowladge
-                        this.userDbService.getUnitKnowladge(chap.id, uid).then((k:number)=>{
-                            unit.knowladge = k;
-                            unit.knowladgeColor = this.userDbService.getKnowladgeColor(k);
-                        }).catch(r=>console.log(r));
-
-                        unit.lessons.forEach((les:Lesson)=>{
-                            let lid = les.id;
-                            let key:string = 'lesson_exam_'+chap.id+"_"+uid+"_"+lid;
-                            this.userDbService.get(key).then((res:any)=>{
-                                les.marks = Math.ceil(res.marks*100/res.max_mark);
-                                les.knowladge = res.knowladge;
-                                les.knowladgeColor = this.userDbService.getKnowladgeColor(res.knowladge);
-                            }).catch(err=>{
-                                console.log(`No data found for ${key}`);
+                            unit.lessons.forEach((les:Lesson)=>{
+                                let lid = les.id;
+                                let key:string = 'lesson_exam_'+chap.id+"_"+uid+"_"+lid;
+                                this.userDbService.get(key).then((res:any)=>{
+                                    les.marks = Math.ceil(res.marks*100/res.max_mark);
+                                    les.knowladge = res.knowladge;
+                                    les.knowladgeColor = this.userDbService.getKnowladgeColor(res.knowladge);
+                                }).catch(err=>{
+                                    console.log(`No data found for ${key}`);
+                                });
                             });
-                        });
 
-                    });
-                }
-            });
+                        });
+                    }
+                });
+            }
+        });
     }
 
     static get AllChapters(){

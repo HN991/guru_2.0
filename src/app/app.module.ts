@@ -29,7 +29,7 @@ import { TextbookService } from './services/textbook.service';
 import { SharedservicesModule } from './services/sharedservices.module';
 import { ChaptersDBService, UnitsDBService, LessonsDBService, ChapterListService } from './services/coursedb.service';
 import { AppDefaultsService } from './services/app-defaults.service';
-import { AlertService, AlertDialogComponent, AlertProgressComponent } from './services/alert.service';
+import { AlertService, AlertDialogComponent, AlertProgressComponent } from './services/alert/alert.service';
 
 import { RouterModule } from '@angular/router';
 import { routes } from './app.routes';

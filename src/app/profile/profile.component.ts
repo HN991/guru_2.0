@@ -142,4 +142,8 @@ export class ProfileComponent implements OnInit {
     });
   }
 
+  logout(){
+    LogginService.softLogout();
+  }
+
 }

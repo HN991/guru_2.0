@@ -1,6 +1,6 @@
 import { Injectable, EventEmitter } from '@angular/core';
 import { environment } from '../../environments/environment';
-import { AlertService } from './alert.service';
+import { AlertService } from './alert/alert.service';
 import * as PouchDB from 'pouchdb';
 import { Md5 } from 'ts-md5/dist/md5';
 declare function require(a);
@@ -75,7 +75,9 @@ export class LogginService {
       let u = sessionStorage.getItem('_12');
       if (u) {
         let p = sessionStorage.getItem('_21');
-        return this.login({username:u, password:p});
+        this.login({username:u, password:p}).then(val =>{
+          resolve(val===200);        
+        })
       }else{
         resolve(false);
       }
@@ -100,7 +102,12 @@ export class LogginService {
         LogginService._isLogged = false;
         if(udata === undefined){
           resolve(404);
-        }else if(udata.password === this.hash(credentials.username, credentials.password)){
+        } else if (
+          (
+            udata.password === LogginService.makePasswordHash(credentials.username, credentials.password) ||
+            udata.password === LogginService.oldPasswordHash(credentials.username, credentials.password)
+          )
+        ){
           LogginService._isLogged = true;
           LogginService.userData = new User();
           LogginService.userData.userName = udata._id;
@@ -126,14 +133,13 @@ export class LogginService {
     });
   }
 
-
   // tslint:disable-next-line:member-ordering
   public static registerUser(regData){
     console.log('Your name is: ' + regData[0]);
     let dbname = new PouchDB(this.serverURL + this.databaseName, {skip_setup: true});
     console.log('New server is : ' + this.serverURL + this.databaseName);
     return new Promise<any>((resolve, reject) => {
-        this.validateUsername(regData[0]).then(data => {
+      LogginService.validateUsername(regData[0]).then(data => {
         if(data){
           let newuser = {
             _id: regData[0],
@@ -142,7 +148,7 @@ export class LogginService {
             school: regData[3],
             birthday: regData[4],
             grade: regData[5],
-            password: Md5.hashStr(regData[6] + regData[0] + '@123'),
+            password: LogginService.makePasswordHash(regData[0].toString(), regData[6].toString()),
             image: ''
           }
           dbname.put(newuser).then(function (response) {
@@ -186,8 +192,13 @@ export class LogginService {
         udata.birthday = data.birthday;
         udata.image = data.image;
 
-        if (data.password !== undefined && udata.password == Md5.hashStr(data.password)){
-          udata.password = Md5.hashStr(data.newPassword);
+        if  (data.password !== undefined && 
+              (
+                udata.password == LogginService.makePasswordHash(udata._id, data.password) ||
+                udata.password == LogginService.oldPasswordHash(udata._id, data.password)
+              ) 
+            ) {
+          udata.password = LogginService.makePasswordHash(udata._id, data.newPassword);
         }
 
         dbname.put(udata).then(r=>{
@@ -263,8 +274,12 @@ export class LogginService {
   }
 
 
-  private hash(username, password){
+  static oldPasswordHash(username, password){
     return Md5.hashStr(password);
+  }
+
+  static makePasswordHash(username:string, password:string){
+    Md5.hashStr(password + username + '@123')
   }
 
 
