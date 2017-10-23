@@ -4,28 +4,40 @@ import { MdDialog, MdDialogRef, MdInputModule } from '@angular/material';
 @Injectable()
 export class AlertService {
   private static dialog: MdDialog
+
+  public static ICON_INFO = "info";
+  public static ICON_ERROR = "error";
+  public static ICON_WARNING = "warning";
+
+  public static BTN_OK      = "Ok";
+  public static BTN_YES     = "Yes";
+  public static BTN_NO      = "No";
+  public static BTN_CANCEL  = "Cancel";
+  public static BTN_RETRY   = "Retry";
+  
   constructor(private _dialog: MdDialog) {
     AlertService.dialog = this._dialog;
   }
 
-  static info(title:string, message:string){
-    return this.popup(title, message, "info");
+  static info(title:string, message:string, buttons:Array<string> = [AlertService.BTN_OK, AlertService.BTN_CANCEL]){
+    return this.popup(title, message, this.ICON_INFO, buttons);
   }
 
-  static error(title:string, message:string){
-    return this.popup(title, message, "error");
+  static error(title:string, message:string, buttons:Array<string> = [AlertService.BTN_OK]){
+    return this.popup(title, message, this.ICON_ERROR, buttons);
   }
 
-  static alert(title:string, message:string){
-    return this.popup(title, message, "warning");
+  static alert(title:string, message:string, buttons:Array<string> = [AlertService.BTN_OK]){
+    return this.popup(title, message, this.ICON_WARNING, buttons);
   }
 
-  private static popup(title:string, message:string, icon:string = "info"){
+  private static popup(title:string, message:string, icon:string = "info", buttons:Array<string> = [AlertService.BTN_OK, AlertService.BTN_CANCEL]){
     return new Promise((resolve, reject) => {
       const dialogRef = this.dialog.open(AlertDialogComponent);
       dialogRef.componentInstance.title = title;
       dialogRef.componentInstance.message = message;
       dialogRef.componentInstance.icon = icon;
+      dialogRef.componentInstance.buttons = buttons;
       let ds = dialogRef.afterClosed().subscribe(val => {
         resolve (val);
         ds.unsubscribe();
@@ -55,16 +67,32 @@ export class AlertService {
 @Component({
   selector: 'alert-dialog',
   templateUrl: './alert.service.dialog.html',
-  styles:["#cancel{ backoground-color: #ff00ff; }"]
+  styleUrls:['./alert.service.scss']
 })
 export class AlertDialogComponent implements OnInit {
   public title = '';
   public message = '';
   public icon = '';
-
+  public buttons:Array<string> = [AlertService.BTN_OK, AlertService.BTN_CANCEL];
+  public iconColor = 'tc-blue-600';
+  
   constructor(public dialogRef: MdDialogRef<AlertDialogComponent>) { }
 
   ngOnInit() {
+  }
+
+  ngAfterViewInit() {
+    switch (this.icon){
+      case AlertService.ICON_INFO:
+        this.iconColor = "tc-blue-600";
+        break;
+      case AlertService.ICON_ERROR:
+        this.iconColor = "tc-red-600";
+        break;
+      case AlertService.ICON_WARNING:
+        this.iconColor = "tc-amber-600";
+        break;
+    }
   }
 }
 
@@ -72,7 +100,7 @@ export class AlertDialogComponent implements OnInit {
 @Component({
   selector: 'alert-dialog',
   templateUrl: './alert.progress.service.dialog.html',
-  styles:["#cancel{ backoground-color: #ff00ff; }"]
+  styleUrls:['./alert.service.scss']
 })
 export class AlertProgressComponent implements OnInit {
   public mode = ''; // determinate, indeterminate, buffer, query
