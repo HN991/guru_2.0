@@ -2,62 +2,71 @@
     <div flex layout="row">
 
         <span flex="10"></span>
-        <div flex="80" class="slide-view" [ngClass]="{'started':!showResult}">
-            <div [ngClass]="{'hidden':dataFound == false}">
-                <md-spinner [ngClass]="{'hidden':loaded}"></md-spinner>
+        <div flex="80" id="slide-view" class="slide-view" [ngClass]="{'started':!showResult}">
+            <span  [ngClass]="{'hidden':reviewStarted == true}">
+                <div [ngClass]="{'hidden':dataFound == false}">
+                    <md-spinner [ngClass]="{'hidden':loaded}"></md-spinner>
 
-                <!-- Questions View -->
-                <div style="height: 100%;" [ngClass]="{'hidden':!loaded || showResult}">
-                    <quiz-header #header (callBack)="headerCallBack($event)"></quiz-header>
-                    <quiz-view #view [question]="question" (callBack)="viewCallBack($event)"></quiz-view>
-                    <br/>
-                    <div layout="column" id="actions">
-                        <div layout="row" flex="80">
-                            <span flex style="padding: 0 20px;">
-                                <button md-raised-button primary id="submit"
-                                class="btn bgc-grey-300"
-                                [ngClass]="{'bgc-blue-600 selected':question && question.isAnswered != undefined && question.isAnswered == true, 'bgc-grey-300':question && question.isAnswered != undefined && !question.isAnswered}"
-                                (click)="submitAnswer()" tapSound="button">තහවුරු කරන්න</button>
-                            </span>
-                        </div>
+                    <div style="height: 100%;" [ngClass]="{'hidden':!loaded || showResult}">
+                        <quiz-header #header (callBack)="headerCallBack($event)"></quiz-header>
+                        <quiz-view #view [question]="question" (callBack)="viewCallBack($event)"></quiz-view>
                         <br/>
-                    </div>
-                </div>
-
-                <!-- Results View -->
-                <!-- <quiz-result #results
-                [chapterid]="data.chapterid"
-                [unitid]="data.unitid"
-                [lesson]="data.lesson"
-                [ngClass]="{'hidden':!showResult}"
-                (callBack)="resultCallBack($event)"></quiz-result> -->
-
-                <div id="results" [ngClass]="{'hidden':!showResult}">
-                    <div id="results_text">
-                        <div id="header">{{resultsData.feedback}}</div>
-                        <div id="feedback">
-                        සුහුරු පෙළ පොත මගින් ඔබට නිර්දේශනය කොට ඇති කොටස වෙත යොමු වී ඔබගේ දැනුම වර්ධනය කර ගැනීමට උනන්දු වන්න
+                        <div layout="column" id="actions">
+                            <div layout="row" flex="80">
+                                <span *ngIf="reviewMode == true" flex="20">
+                                    <button md-raised-button primary class="btn  tc-grey-50"
+                                    [ngClass]="{'bgc-blue-600':canGoPrevious, 'bgc-grey-300':!canGoPrevious}"
+                                    (click)="doPrevQuestion()">
+                                        <md-icon class="tc-grey-50" >arrow_back</md-icon>
+                                    </button>
+                                </span>
+                                <span flex style="padding: 0 20px;">
+                                    <button *ngIf="reviewMode == false" md-raised-button primary id="submit"
+                                    class="btn bgc-grey-300"
+                                    [ngClass]="{'bgc-blue-600 selected':question && question.isAnswered != undefined && question.isAnswered == true, 'bgc-grey-300':question && question.isAnswered != undefined && !question.isAnswered}"
+                                    (click)="submitAnswer()" tapSound="button">තහවුරු කරන්න</button>
+                                </span>
+                                <span *ngIf="reviewMode == true" flex="20">
+                                    <button md-raised-button primary class="btn tc-grey-50"
+                                    [ngClass]="{'bgc-blue-600':canGoNext, 'bgc-grey-300':!canGoNext}"
+                                    (click)="doNextQuestion()">
+                                        <md-icon class="tc-grey-50" >arrow_forward</md-icon>
+                                    </button>
+                                </span>
+                            </div>
+                            <br/>
                         </div>
-                        <p id="marks">ඔබේ ලකුණු : {{resultsData.percentage}}%</p>
                     </div>
-                   <!-- <div id="buttons">
-                      <button md-raised-button (click)="doOK()" [ngClass]="{'bgc-blue-500 active':data.isPassed, 'bcg-grey-300':!data.isPassed}">හරි</button>
-                      <button md-raised-button (click)="doRetry()" [ngClass]="{'bgc-blue-500 active':!data.isPassed, 'bcg-grey-300':data.isPassed}">නැවත උත්සහා කරන්න </button>
-                    </div>-->
-                    <div id="result_endslide">
-                        <app-lesson-end #slideEnd >
-                        </app-lesson-end>
+
+                    <div id="results" [ngClass]="{'hidden':!showResult}">
+                        <div id="results_text">
+                            <div id="header">{{resultsData.feedback}}</div>
+                            <div id="feedback">
+                            සුහුරු පෙළ පොත මගින් ඔබට නිර්දේශනය කොට ඇති කොටස වෙත යොමු වී ඔබගේ දැනුම වර්ධනය කර ගැනීමට උනන්දු වන්න
+                            </div>
+                            <p id="marks">ඔබේ ලකුණු : {{resultsData.percentage}}%</p>
+                        </div>
+
+                        <div id="result_endslide">
+                            <app-lesson-end #slideEnd [ngClass]="{'hidden':reviewMode}">
+                            </app-lesson-end>
+                            <button *ngIf="reviewMode == true" md-raised-button 
+                            (click)="startReview()">Review</button>
+                        </div>
                     </div>
+
                 </div>
 
-            </div>
-
-            <div [ngClass]="{'hidden':dataFound == true}" style="height: 100%; position: relative;">
-                <div style="position: absolute; text-align: center; margin: 0 auto; left: 0; right: 0; bottom: 0; top: 50%;">
-                    {{status}}
+                <div [ngClass]="{'hidden':dataFound == true}" style="height: 100%; position: relative;">
+                    <div style="position: absolute; text-align: center; margin: 0 auto; left: 0; right: 0; bottom: 0; top: 50%;">
+                        {{status}}
+                    </div>
                 </div>
-            </div>
-
+            </span>
+            <span *ngIf="reviewMode == true" [ngClass]="{'hidden':reviewStarted == false}">
+                <quiz-review #quizreview></quiz-review>
+            </span>
+        
         </div>
         <span flex="10"></span>
 

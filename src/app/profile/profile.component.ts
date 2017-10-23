@@ -1,9 +1,14 @@
-import { Component, OnInit, EventEmitter, Input, Output, OnDestroy } from '@angular/core';
+import { ViewChild, Renderer, ElementRef, Component, OnInit, EventEmitter, Input, Output, OnDestroy } from '@angular/core';
 import { PageService } from '../services/page.service';
 import { UserdbService } from '../services/userdb.service';
 import { User, LogginService } from '../services/loggin.service';
 import { ChapterListService, Chapter, Unit, Lesson } from '../services/coursedb.service';
 import { IconService } from '../services/icon.service';
+import { flush } from "@angular/core/testing";
+import { DomSanitizer } from '@angular/platform-browser';
+import { MdDialog, MdDialogRef } from '@angular/material';
+import { EditDialogComponent } from './edit-dialog/edit-dialog.component';
+import { Ng2ImgMaxService } from 'ng2-img-max';
 
 @Component({
   selector: 'app-profile',
@@ -14,6 +19,7 @@ export class ProfileComponent implements OnInit {
   @Input() data: any;
   @Output() callBack: EventEmitter<Object> = new EventEmitter;
   @Input() loaded = false;
+  chart_loded: boolean =false;
 
   public chartData:Array<any> = [];
   public chartLabels:Array<any> = [];
@@ -48,23 +54,66 @@ export class ProfileComponent implements OnInit {
       }
   ];
   public chartLegend:boolean = true;
-
+  @ViewChild('fileInput') fileInput:ElementRef;
   chapters;
   user:User;
+
   constructor(
     private pageService: PageService,
-    private iconService: IconService
+    private iconService: IconService,
+    private dialog: MdDialog,
+    private userDB: UserdbService,
+    private logginService: LogginService,
+    public sanitizer: DomSanitizer,
+    private ng2ImgMax: Ng2ImgMaxService,
+    private renderer:Renderer
   ) {
-    this.chapters = ChapterListService.AllChapters;
-
-    this.chapters.forEach((element:Chapter) => {
-      this.iconService.buildChapterIcon(`chapter_${element.id}`, element.icon);
-      setTimeout(()=>{
-        this.updateColor(`profile_chapter_${element.id}`);
+    ChapterListService.AllChapters().then((chaps:Chapter[])=>{
+      this.chapters = chaps;
+      this.chapters.forEach((element:Chapter) => {
+        this.iconService.buildChapterIcon(`chapter_${element.id}`, element.icon);
+        setTimeout(()=>{
+          this.updateColor(`profile_chapter_${element.id}`);
+        });
       });
+      console.log(this.chapters);
     });
+    
+    this.logginService.getUser()
+    .then((u:User)=>
+    this.user = u )
+    .catch(r=>console.log(r));
+  }
 
-    LogginService.getUser().then((u:User)=> this.user = u).catch(r=>console.log(r));
+  openFileDialog(){
+    let event = new MouseEvent('click', {bubbles: true});
+    this.renderer.invokeElementMethod(
+        this.fileInput.nativeElement, 'dispatchEvent', [event]);
+  }
+
+  onProfileImageChange(event){
+    console.log("File ", event);
+    const image = event.target.files[0];
+      this.ng2ImgMax.resizeImage(image, 125, 125).subscribe(
+        result => {
+          const uploadedImage = new File([result], result.name);
+          this.getImagePreview(uploadedImage);
+        },
+        error => {
+          console.log('😢 Oh no!', error);
+        }
+      );
+  }
+
+  getImagePreview(file: File) {
+    const reader: FileReader = new FileReader();
+    reader.onload = (e:any) => {
+      this.user.image = e.target.result;
+
+    this.logginService.updateUserProfile(this.user);
+
+    };
+    reader.readAsDataURL(file);
   }
 
   ngOnInit() {
@@ -72,7 +121,7 @@ export class ProfileComponent implements OnInit {
   }
 
   ngOnDestroy(){
-    let styleElement = document.getElementById('styles_js');    
+    let styleElement = document.getElementById('styles_js');
     styleElement.innerHTML = "";
   }
 
@@ -90,7 +139,7 @@ export class ProfileComponent implements OnInit {
   }
 
   updateChart(c_id:number){
-    UserdbService.getKnowladge().then(map=>{
+    this.userDB.getKnowladge().then(map=>{
       if (map[c_id] != undefined){
         let labels = [];
         let xdata = [];
@@ -101,16 +150,39 @@ export class ProfileComponent implements OnInit {
           labels.push(index);
           xdata[index] = knw[index];
         }
-        
+
         setTimeout(()=>{
           setTimeout(()=>this.chartLabels = labels);
           setTimeout(()=>this.chartData = [{data: xdata, label: 'Marks'}]);
         });
       }
+      this.chart_loded = true;
     }).catch(r=>console.log(r));
   }
 
   chartHovered(e){ }
   chartClicked(e){ }
+
+
+  editProfile(){
+    this.logginService.getUser().then((user:User)=>{
+      const dialogRef = this.dialog.open(EditDialogComponent, { width: '60%'});
+      dialogRef.componentInstance.userName = user.userName;
+      dialogRef.componentInstance.fullname = user.fullName;
+      dialogRef.componentInstance.email = user.email;
+      dialogRef.componentInstance.school = user.school;
+      dialogRef.componentInstance.birthday = user.birthday;
+      dialogRef.componentInstance.grade = user.grade;
+      dialogRef.componentInstance.image = user.image;
+
+      let ds = dialogRef.afterClosed().subscribe(val => {
+        ds.unsubscribe();
+      });
+    });
+  }
+
+  logout(){
+    this.logginService.logout();
+  }
 
 }

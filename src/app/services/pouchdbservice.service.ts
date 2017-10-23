@@ -20,10 +20,8 @@ export class PouchDBService {
     public static isOffline(){
         return new Promise((resolve, reject) => {
             if (this._offline == undefined){
-                AppDefaultsService.getSettings().then( (val:any) => {
-                    PouchDBService._offline = (val && val.offline == true);
-                    resolve(PouchDBService._offline);
-                }).catch(r=>resolve(false));          
+                PouchDBService._offline = (AppDefaultsService.LocalSettings.offline === true);
+                resolve(PouchDBService._offline);
             } else {
                 resolve(this._offline);
             }
@@ -73,7 +71,7 @@ export class PouchDBService {
 
     public get(id: string) {
         return new Promise((resolve, reject) => {
-            let r = this.database.get(id).then(ret => {
+            this.database.get(id).then(ret => {
                 resolve(ret);
             }).catch(ret=>{
                 reject(ret);
@@ -159,6 +157,11 @@ export class PouchDBService {
     
     public remove(doc){
         return this.database.remove(doc);
+    }
+
+    public close(){
+        delete PouchDBService.dbOpened[this.databaseName];
+        return this.database.close();
     }
 
 }

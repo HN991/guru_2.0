@@ -32,7 +32,9 @@ export class InteractiveComponent implements ContentComponentInterface, OnDestro
 
   //private questionBankService: InteractiveDBService;
 
-  constructor(public http: Http, private _componentFactoryResolver: ComponentFactoryResolver,) { }
+  constructor(public http: Http, 
+    private _componentFactoryResolver: ComponentFactoryResolver,
+    private interactiveDBService: InteractiveDBService) { }
 
   ngOnInit() {
     console.log(this.data);

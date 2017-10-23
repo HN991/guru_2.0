@@ -84,9 +84,24 @@
       img {
         height: auto;
         width: 24px;
-        border: 2px solid #ffffff;
+        border: 2px solid #6599ef;
         border-radius: 50%;
       }
+      /* #profilepic-wrapper{
+        width: 24px;
+        height: 24px; */
+        #profilePicture{
+          width: 24px;
+          height: 24px;
+          border: 2px solid #6599ef;
+          border-radius: 50%;
+          background-position: center;
+          background-size: cover;
+          position: absolute;
+          top: 5px;
+          left: 10px;
+        }
+      //}
     }
   }
   .toolbar2 {
@@ -206,6 +221,30 @@
 
   &, * {
     color: #ffffff;
+  }
+}
+
+.color-box {
+  //border: 2px solid #fff;
+  border-radius: 20px;
+  height: 20px;
+  width: 20px;
+  display: inline-flex;
+  margin: 5px;
+  margin-top: 7px;
+  -webkit-box-shadow: 0px 0px 2px 0px rgba(0, 0, 0, 0.75);
+  -moz-box-shadow: 0px 0px 2px 0px rgba(0, 0, 0, 0.75);
+  box-shadow: 0px 0px 2px 0px rgba(0, 0, 0, 0.75);
+  //float: right;
+  transition: 0.2s ease all;
+
+  &.active {
+    -webkit-box-shadow: 0px 0px 6px 1px rgba(0, 0, 0, 0.75);
+    -moz-box-shadow: 0px 0px 6px 1px rgba(0, 0, 0, 0.75);
+    box-shadow: 0px 0px 6px 1px rgba(0, 0, 0, 0.75);
+    height: 20px;
+    width: 20px;
+    margin-top: 5px;
   }
 }
 

@@ -1,31 +1,84 @@
-import {Injectable, Component, Input, Output, EventEmitter, NgZone, ViewChild, AfterViewInit} from '@angular/core';
-import {Router, ActivatedRoute, Params} from '@angular/router';
-import {Headers, Http} from '@angular/http';
-import {Location} from '@angular/common';
-import {MdSelect, MdButtonToggle} from '@angular/material';
+import {
+  Injectable,
+  Component,
+  Input,
+  Output,
+  EventEmitter,
+  NgZone,
+  ViewChild,
+  AfterViewInit
+} from '@angular/core';
+import { Router, ActivatedRoute, Params} from '@angular/router';
+import {
+  Headers,
+  Http
+} from '@angular/http';
+import {
+  Location
+} from '@angular/common';
+import {
+  MdSelect,
+  MdButtonToggle
+} from '@angular/material';
 
-import {PageService} from '../../services/page.service';
-import {IconService} from '../../services/icon.service';
-import {TextbookService} from '../../services/textbook.service';
+import {
+  PageService
+} from '../../services/page.service';
+import {
+  IconService
+} from '../../services/icon.service';
+import {
+  TextbookService
+} from '../../services/textbook.service';
+import {
+  LogginService,
+  User
+} from '../../services/loggin.service';
 
-import {BookmarkService} from '../../components/bookmarks/service/bookmark.service';
-import {TagsService} from '../../components/tags/service/tags-add-dialog.service';
+import {
+  BookmarkService
+} from '../../components/bookmarks/service/bookmark.service';
+import {
+  TagsService
+} from '../../components/tags/service/tags-add-dialog.service';
 
-import { MdDialog, MdDialogRef } from '@angular/material';
-import { StudenttextbookComponent } from '../../notebook/studenttextbook/studenttextbook.component';
-import {OverlayNotpadService} from '../../services/overlay-notpad.service';
+import {
+  MdDialog,
+  MdDialogRef
+} from '@angular/material';
+import {
+  StudenttextbookComponent
+} from '../../notebook/studenttextbook/studenttextbook.component';
+import {
+  OverlayNotpadService
+} from '../../services/overlay-notpad.service';
+
+import { DomSanitizer } from '@angular/platform-browser';
+
 @Component({
   selector: 'app-header-comp',
   templateUrl: './header.html',
   styleUrls: ['./header.scss']
 })
 export class HeaderComponent {
-  @Input() data: any  = {settings: {name: '', subname: ''}};
-  @Output() callBack: EventEmitter<any> = new EventEmitter();
+  @Input() data: any = {
+    settings: {
+      name: '',
+      subname: ''
+    }
+  };
+  @Output() callBack: EventEmitter < any > = new EventEmitter();
   current_page = 'home';
   pageData;
   pageTitle = '';
   breadCrumb: any[] = [];
+
+  c_chapter:number;
+  c_unit:number;
+  c_lesson:number;
+
+  private subscriptions = [];
+
   color;
   colorPalette = [
     '255,000,000',
@@ -35,7 +88,7 @@ export class HeaderComponent {
     '020,255,000'
   ];
   largeHeader: boolean;
-  overlayNotpadst:boolean=false;
+  overlayNotpadst: boolean = false;
   @Input() _height = 50;
   @Input() public realHeight = 50;
   @ViewChild('colorselect') colorSelect: MdSelect;
@@ -45,42 +98,55 @@ export class HeaderComponent {
   @ViewChild('hand') hand: MdButtonToggle;
 
   showBack: Boolean = false;
+  user: User;
+  profileImage;
 
   constructor(private zone: NgZone,
-              private bookmarkService: BookmarkService,
-              private tagsService: TagsService,
-              private pageService: PageService,
-              private iconService: IconService,
-              private textbookService: TextbookService,
-              private _location: Location,
-              private router: Router,
-              private dialog: MdDialog,
-              private overlayNotpadService:OverlayNotpadService) {
+    private bookmarkService: BookmarkService,
+    private tagsService: TagsService,
+    private pageService: PageService,
+    private iconService: IconService,
+    private textbookService: TextbookService,
+    private _location: Location,
+    private router: Router,
+    private dialog: MdDialog,
+    private overlayNotpadService: OverlayNotpadService,
+    private logginService: LogginService,
+    public sanitizer: DomSanitizer) {
 
     this.color = this.colorPalette[0];
 
     window['header'] = this;
-    this.pageService.route.subscribe(val => {
+    this.subscriptions.push(this.pageService.route.subscribe(val => {
       this.current_page = val;
       this.overlayNotpadst = false;
       this.largeHeader = (val === 'lesson' || val === 'activities' || val === 'textbook' || val === 'shortnote');
       this.realHeight = this.largeHeader ? 100 : 50;
-     if (this.current_page === 'textbook' || this.current_page === 'shortnote') this.updateColorBox();
-    });
+      if (this.current_page === 'textbook' || this.current_page === 'shortnote') this.updateColorBox();
+      
+      let pdata = this.pageService.getCurrentPageData();
+      this.c_chapter = Number(pdata[1]);
+      this.c_unit = Number(pdata[2]);
+      if (pdata[3] !== undefined) {
+        this.c_lesson = Number(pdata[3]);
+      } else 
+        this.c_lesson = undefined;
+    }));
 
-    this.pageService.pageTitle.subscribe(val => {
+    
+    this.subscriptions.push(this.pageService.pageTitle.subscribe(val => {
       setTimeout(() => {
         this.pageTitle = val;
         this.breadCrumb = [];
       });
-    });
+    }));
 
-    this.pageService.pageTitleBreadCrumb.subscribe(val => {
+    this.subscriptions.push(this.pageService.pageTitleBreadCrumb.subscribe(val => {
       this.pageTitle = '';
       setTimeout(() => {
         this.breadCrumb = JSON.parse(val);
       });
-    });
+    }));
 
     //----
     this.iconService.addSvgIcon('s_exam', 'assets/icons/s_test.svg');
@@ -98,12 +164,23 @@ export class HeaderComponent {
     this.iconService.addSvgIcon('tb_redo', 'assets/icons/redo.svg');
     this.iconService.addSvgIcon('tb_higligter', 'assets/icons/higligter.svg');
     this.iconService.addSvgIcon('tb_eraser', 'assets/icons/eraser.svg');
+
+    this.logginService.getUser().then((u: User) => {
+      this.user = u;
+      this.profileImage = u.image;
+    })
   }
 
-  ngAfterViewInit(){
-
+  ngOnDestroy() {
+    this.subscriptions.forEach(element => {
+      element.unsubscribe();
+    });
   }
 
+  ngAfterViewInit() {
+
+  }
+  
   updateColorBox() {
     setTimeout(() => {
       //default select
@@ -117,11 +194,11 @@ export class HeaderComponent {
       this.color = this.colorPalette[0];
       if (o) {
         o.style.backgroundColor = `rgb(${this.color})`;
-        this.colorSelect.change.subscribe((e) => {
+        this.subscriptions.push(this.colorSelect.change.subscribe((e) => {
           console.log(e);
           if (o) o.style.backgroundColor = `rgb(${e.value})`;
           this.textbookService.setColor(e.value);
-        });
+        }));
       }
     });
   }
@@ -191,36 +268,37 @@ export class HeaderComponent {
     this.router.navigate(['notebook']);
   }
 
-  search() {
-  }
+  search() {}
 
-
-  showNotesBookmarks() {
-  }
+  showNotesBookmarks() {}
 
   gotoExam() {
     let pdata = this.pageService.getCurrentPageData();
-    this.router.navigate(['quiz', pdata[1], pdata[2], pdata[3]]);
+    this.router.navigate(['quiz', this.c_chapter, this.c_unit, this.c_lesson]);
   }
 
   gotoLesson() {
     let pdata = this.pageService.getCurrentPageData();
-    this.router.navigate(['lesson', pdata[1], pdata[2], pdata[3]]);
+    this.router.navigate(['lesson', this.c_chapter, this.c_unit, this.c_lesson]);
   }
 
   gotoShortnotes() {
     let pdata = this.pageService.getCurrentPageData();
-    this.router.navigate(['shortnote', pdata[1], pdata[2] ]);
+    let navData = ['shortnote', this.c_chapter, this.c_unit];
+    if (this.c_lesson !== undefined){
+      navData.push(this.c_lesson);
+    }
+    this.router.navigate(navData);
   }
 
   gotoTextBook() {
     let pdata = this.pageService.getCurrentPageData();
-    this.router.navigate(['textbook', pdata[1], pdata[2], pdata[3]]);
+    this.router.navigate(['textbook', this.c_chapter, this.c_unit, this.c_lesson]);
   }
 
   gotoActivitiy() {
     let pdata = this.pageService.getCurrentPageData();
-    this.router.navigate(['activities', pdata[1], pdata[2] ]);
+    this.router.navigate(['activities', this.c_chapter, this.c_unit, this.c_lesson]);
   }
 
   textbook() {
@@ -228,21 +306,20 @@ export class HeaderComponent {
     let pdata = this.pageService.getCurrentPageData();
     console.log(pdata);
     const dialogRef = this.dialog.open(StudenttextbookComponent);
-    dialogRef.componentInstance.chapter=pdata[1];
-    dialogRef.componentInstance.units=pdata[2];
-    dialogRef.componentInstance.lesson=pdata[3];
+    dialogRef.componentInstance.chapter = this.c_chapter;
+    dialogRef.componentInstance.units = this.c_unit;
+    dialogRef.componentInstance.lesson = this.c_lesson;
 
-    dialogRef.afterClosed().subscribe(val => {
-
-        });
+    /* dialogRef.afterClosed().subscribe(val => {
+    }); */
   }
-  overlayNotepad(){
-    if(this.overlayNotpadst==false){
+  overlayNotepad() {
+    if (this.overlayNotpadst == false) {
       this.overlayNotpadst = true;
-       this.updateColorBox();
+      this.updateColorBox();
       this.overlayNotpadService.trigger(this.overlayNotpadst);
 
-    }else{
+    } else {
       this.overlayNotpadst = false;
       this.overlayNotpadService.trigger(this.overlayNotpadst);
 

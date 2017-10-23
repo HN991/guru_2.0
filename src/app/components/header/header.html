@@ -35,7 +35,7 @@
           <p *ngIf="pageTitle !== ''" class="page_title">{{pageTitle}}</p>
           <p *ngIf="breadCrumb.length > 0"  class="page_title">
             <a *ngFor="let crumb of breadCrumb; let i = index"
-                routerLink="{{crumb.url}}" routerLinkActive="active" tapSound="lesson" class="pagetitle-link">{{crumb.name}}<span *ngIf="i<breadCrumb.length-1" > <i class="material-icons" style="vertical-align: middle; font-size: 18px">keyboard_arrow_right</i> </span></a>
+              routerLink="{{crumb.url}}" routerLinkActive="active" tapSound="lesson" class="pagetitle-link">{{crumb.name}}<span *ngIf="i<breadCrumb.length-1" > <i class="material-icons" style="vertical-align: middle; font-size: 18px">keyboard_arrow_right</i> </span></a>
           </p>
         </span>
       </span>
@@ -51,7 +51,10 @@
         <button md-button (click)="showBookmarks()" tapSound="lesson"><md-icon class="tc-blue-500">folder_special</md-icon> <span class="mobile-hide"> Bookmarks </span> </button>
         <button md-button (click)="notebook()" tapSound="lesson"> <img src="assets/icons/notebook.svg" style="width: 18px"> <span class="mobile-hide"> Note book </span></button>
         <button md-button (click)="userprofile()" tapSound="lesson" id="user-icon" >
-          <img src="assets/propic_tmp.png">
+          &nbsp;<img id="profilePicture" [src]="sanitizer.bypassSecurityTrustUrl(user.image)" />
+          <!-- <div id="profilepic-wrapper"> -->
+            <!-- <div id="profilePicture" *ngIf="user !== undefined && user.image !== undefined" [style.background-image]="'url('+user.image+')'"></div> -->
+          <!-- </div> -->
           <!--<md-icon class="tc-blue-500">arrow_drop_down</md-icon>-->
         </button>
       </span>
@@ -62,11 +65,13 @@
         <md-icon class="tc-blue-500">collections_bookmark</md-icon></button>
       <span class="verticalLine"></span>-->
       <span flex class="left-button">
-        <button md-icon-button (click)="gotoExam()" tapSound="lesson" mdTooltip="දැනුම පරීක්ෂණය"><img src="assets/icons/s_test.png" /></button>
-        <button md-icon-button (click)="gotoLesson()" tapSound="lesson" mdTooltip="පාඩම් කොටස"><img src="assets/icons/s_lesson-section.png" /></button>
-        <button md-icon-button (click)="gotoShortnotes()" tapSound="lesson" mdTooltip="කෙටි සටහන් "><img src="assets/icons/s_shortnotes.png" /></button>
-        <button md-icon-button (click)="gotoTextBook()" tapSound="lesson" mdTooltip="පෙළ පොත"><img src="assets/icons/s_textbook.png" /></button>
-        <button md-icon-button (click)="gotoActivitiy()" tapSound="lesson" mdTooltip="ක්‍රියාකාරකම"><img src="assets/icons/s_acti.png" /></button>
+        <span *ngIf="c_lesson !== undefined">
+          <button md-icon-button (click)="gotoExam()" tapSound="lesson" mdTooltip="දැනුම පරීක්ෂණය"><img src="assets/icons/s_test.png" /></button>
+          <button md-icon-button (click)="gotoLesson()" tapSound="lesson" mdTooltip="පාඩම් කොටස"><img src="assets/icons/s_lesson-section.png" /></button>
+          <button md-icon-button (click)="gotoShortnotes()" tapSound="lesson" mdTooltip="කෙටි සටහන් "><img src="assets/icons/s_shortnotes.png" /></button>
+          <button md-icon-button (click)="gotoTextBook()" tapSound="lesson" mdTooltip="පෙළ පොත"><img src="assets/icons/s_textbook.png" /></button>
+          <button md-icon-button (click)="gotoActivitiy()" tapSound="lesson" mdTooltip="ක්‍රියාකාරකම"><img src="assets/icons/s_acti.png" /></button>
+        </span>
       </span>
 
       <span flex id="optionButtons">
@@ -108,7 +113,7 @@
         <button md-icon-button (click)="bookmark()" tapSound="lesson" mdTooltip="Bookmarks"><md-icon class="tc-blue-500" svgIcon="tb_bookmark"></md-icon></button>
         <button md-icon-button (click)="tags()" tapSound="lesson" mdTooltip="Tag"><md-icon class="tc-blue-500" svgIcon="tb_tags"></md-icon></button>
         <!--<button md-icon-button (click)="summary()" tapSound="lesson" mdTooltip="Summary"><md-icon class="tc-blue-500" svgIcon="tb_summary"></md-icon></button>-->
-        <button md-icon-button (click)="textbook()" tapSound="lesson" mdTooltip="Textbook"><md-icon class="tc-blue-500" svgIcon="tb_textbook"></md-icon></button>
+        <button md-icon-button (click)="textbook()" tapSound="lesson" mdTooltip="Student textbook"><md-icon class="tc-blue-500" svgIcon="tb_textbook"></md-icon></button>
         <!--<button md-icon-button (click)="home()"><md-icon class="tc-blue-500">local_offer</md-icon></button>
         <button md-icon-button (click)="home()"><md-icon class="tc-blue-500">subject</md-icon></button>
         <button md-icon-button (click)="home()"><md-icon class="tc-blue-500">book</md-icon></button>

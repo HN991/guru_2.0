@@ -1,6 +1,6 @@
 import { Component, OnInit , AfterViewInit,  Output,EventEmitter } from '@angular/core';
 import { StudenttextbookDBService }  from '../../services/studenttextbook.dbservice.service';
-import { ChapterListService } from '../../services/coursedb.service';
+import { ChapterListService, Chapter } from '../../services/coursedb.service';
 import { UserdbService } from '../../services/userdb.service';
 
 import 'tinymce';
@@ -23,7 +23,6 @@ unitid:number;
 units:any;
 unitsname:string;
 
-userDB:UserdbService;
 
 lessonid:number;
 lessons:any;
@@ -43,18 +42,17 @@ getdataTextbook:any={
 "lessonname":"",
 "data":""
 };
-  constructor() {
-     setTimeout(()=> {this.chapters = ChapterListService.AllChapters
-       console.log(this.chapters);
-    } );
+  constructor(private userDB: UserdbService) {
+    ChapterListService.AllChapters().then((chaps:Chapter[])=>{
+      this.chapters = chaps;
+      console.log(this.chapters);
+    });
    }
    editor;
    @Output() onEditorKeyup = new EventEmitter<any>();
 
   ngOnInit() {
-    //  setTimeout(()=> this.chapters =ChapterListService.AllChapters);
-    //   console.log(this.chapters);
-    UserdbService.getInstance().then((inst:UserdbService)=> this.userDB = inst );
+
   }
 
    ngAfterViewInit() {

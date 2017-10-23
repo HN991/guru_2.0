@@ -28,7 +28,10 @@ md-sidenav-container, router-outlet{
 .background{
     height: 100%;
     overflow: auto;
-
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    
     video{
         
     }

@@ -54,7 +54,7 @@ export class AlertService {
 
 @Component({
   selector: 'alert-dialog',
-  templateUrl: './alert/alert.service.dialog.html',
+  templateUrl: './alert.service.dialog.html',
   styles:["#cancel{ backoground-color: #ff00ff; }"]
 })
 export class AlertDialogComponent implements OnInit {
@@ -71,7 +71,7 @@ export class AlertDialogComponent implements OnInit {
 
 @Component({
   selector: 'alert-dialog',
-  templateUrl: './alert/alert.progress.service.dialog.html',
+  templateUrl: './alert.progress.service.dialog.html',
   styles:["#cancel{ backoground-color: #ff00ff; }"]
 })
 export class AlertProgressComponent implements OnInit {

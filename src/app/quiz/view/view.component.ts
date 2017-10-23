@@ -12,6 +12,7 @@ export class QuizViewComponent implements OnInit {
   @Output() callBack: EventEmitter<Object> = new EventEmitter();
   @ViewChildren('options') options: QueryList<MdCheckboxModule>;
   pattern: Array<Number>;
+  qnumber = ""
 
   ngOnInit() {
     setTimeout(()=>{
@@ -22,8 +23,10 @@ export class QuizViewComponent implements OnInit {
       
       if (this.question && this.question.isAnswered) 
         this.question.userAnswer.forEach((element) => {
-          this.options.toArray().forEach((elem: any) => {
-            if (element == elem.value) elem.checked = true;
+          this.options.toArray().forEach((elem:any) => {
+            if (element == elem.value) {
+              elem.checked = true;
+            }
           });
         });
     });
@@ -36,6 +39,7 @@ export class QuizViewComponent implements OnInit {
   }
 
   doChange(event){
+    if (this.question.reviewMode) return;    
     let target = event.source;
     let checkedIndex = parseInt(target.value);
     if (this.question.type == 'checkbox'){

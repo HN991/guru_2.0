@@ -1,120 +1,220 @@
-#profile{
-    //background-repeat: no-repeat;
-    //background-size: contain;
-    //background-color: #64b5f6;
-    //background-position: top;
-    //height: 100%;
-  .profile-pic{
-        img{
-          height: 116px;
-          width: 116px;
-          border: 2px solid #6599ef;
-          border-radius: 50%;
-        }
-
-        .overall-progress{
-          position: relative;
-          display: block;
-
-          label{
-            position: absolute;
-            font-family: Roboto, "Helvetica Neue", sans-serif;
-            font-size: 2em;
-            left: 30px;
-            right: 0;
-            top: 35px;
-            bottom: 0;
-          }
-        }
+#profile {
+  //background-repeat: no-repeat;
+  //background-size: contain;
+  //background-color: #64b5f6;
+  //background-position: top;
+  //height: 100%;
+  .profile-pic {
+    width: 30%;
+    display: inline-block;
+    
+    #profilePicture {
+      width: 120px;
+      height: 120px;
+      border: 2px solid #6599ef;
+      border-radius: 50%;
+      background-position: center;
+      background-size: cover;
     }
 
-  .overall-progress{
-    text-align: center;
-    .progress-value{
-      //width: 57px;
-      display: inline-block;
-      vertical-align: middle;
-      text-align: center;
-      font-size: 30px;
+    .overall-progress {
       position: relative;
-      margin-top: 0px;
-      top: -66px;
-      left: 0px;
-    }
-  }
+      display: block;
 
-  .badge{
-    position: relative;
-    display: inline-flex;
-    float: left;
-    span{
-      padding: 10px;
-      height: 46px;
-      width: 46px;
-
-      md-icon{
+      label {
         position: absolute;
-        left: 11px;
-        top: 11px;
+        font-family: Roboto, "Helvetica Neue", sans-serif;
+        font-size: 2em;
+        left: 30px;
+        right: 0;
+        top: 35px;
+        bottom: 0;
       }
     }
   }
 
-  .btn-div{
-    .profile-btn{
-      width: 100%;
-      height: 50px;
-      border: none;
-    }
-    .edit-profile{
-      background-color: #6599ef;
-      color: #ffffff;
-      margin-bottom: 15px;
-
+  .process {
+    text-align: center;
+    width: 15%;
+    display: inline-block;
+    .overall-progress {
+      text-align: center;
+      .progress-value {
+        font-size: 35px;
+        line-height: 135px;
+        text-align: center;
+        position: absolute;
+        top: 0%;
+        left: 36.5%;
+      }
+      .process-title {
+        font-size: 12px;
+        line-height: 143px;
+        text-align: center;
+        position: absolute;
+        top: 3%;
+        left: 37%;
+      }
     }
   }
 
-  #profile-top{
+  .browse-image{
+    border-radius: 50% !important;background-color: #fff;left:-30px;top:-10px;
+  }
+
+  .badges {
+    text-align: center;
+    width: 48.2%;
+    border-right: none !important;
+    display: inline-block;
+
+    .badge {
+      position: relative;
+      display: inline-flex;
+      float: left;
+      span {
+        padding: 10px;
+        height: 46px;
+        width: 46px;
+
+        md-icon {
+          position: absolute;
+          left: 11px;
+          top: 11px;
+        }
+      }
+    }
+  }
+
+  .edit-profile {
+    background-color: #6599ef;
+    color: #ffffff;
+    float: right;
+    margin-top: -20px;
+  }
+
+  #profile-top {
     background-color: #fff;
     margin: 0px;
     border-radius: 5px;
-    padding: 0px;
-    max-height: 215px;
+    display: flex;
+    //max-height: 155px;
     overflow: hidden;
     padding: 10px 0px;
-    .div-border{
+    .div-border {
       padding: 0px 10px;
       border-right: 1px solid #DDDDDD;
     }
   }
 
-  #profile-bottom{
+  #profile-bottom {
     background-color: #fff;
     border-radius: 5px;
 
-    .mat-list-item{
+    .mat-list-item {
       border-top: 1px solid #DDDDDD;
       cursor: pointer;
 
-      &:hover{
+      &:hover {
         background-color: #6739b7;
         color: #ffffff;
       }
-
+      /deep/ .mat-list-item-content {
+        height: auto;
+        min-height: 48px;
+        padding: 10px 16px;
+      }
     }
 
-    #report{
+    #report {
       text-align: center;
 
-      /deep/ .mat-card{
+      /deep/ .mat-card {
         margin: 50px 45px;
       }
     }
-    .my-lesson-menu{
+    .my-lesson-menu {
       border-right: 1px solid #DDDDDD;
-      .menu-topic{
+      .menu-topic {
         text-align: center;
       }
+    }
+  }
+}
+
+@media only screen and (max-width: 1117px) {
+  #profile {
+    .badges {
+      width: 45%;
+      .badge {
+        span {
+          height: 45px;
+          width: 35px;
+        }
+      }
+    }
+  }
+}
+
+@media only screen and (max-width: 999px) {
+  #profile {
+    .profile-pic {
+      width: 45%;
+    }
+    .process {
+      width: 45%;
+      border-right: none !important;
+      .progress-value {
+        left: 66.5% !important;
+      }
+      .process-title {
+        left: 67% !important;
+      }
+    }
+    .badges {
+      width: 100%;
+      margin: 20px 0px 0px;
+      padding: 10px 0px !important;
+      border-top: 1px solid #ddd;
+
+      .badge {
+        span {
+          height: 46px;
+          width: 46px;
+        }
+      }
+    }
+  }
+  #profile-top {
+    display: block !important;
+  }
+}
+
+@media only screen and (max-width: 476px) {
+  #profile {
+    .profile-pic {
+      width: 100%;
+    }
+    .process {
+      width: 100%;
+      margin: 10px 0px 0px;
+      padding: 10px 0px !important;
+      border-top: 1px solid #ddd;
+      .progress-value {
+        top: 29% !important;
+        left: 40% !important;
+      }
+      .process-title {
+        top: 30% !important;
+        left: 40.5% !important;
+      }
+    }
+    .badges {
+      margin: 0px 0px 0px;
+
+    }
+    .edit-profile {
+      margin-right: 20px;
     }
   }
 }

@@ -4,69 +4,49 @@ import * as PouchDB from 'pouchdb';
 
 @Injectable()
 export class AppDefaultsService {
-  private static Settings:any;
+  public static LocalSettings:any;
+  public static RemoteSettings:any;
+  public static serverURL = 'http://52.187.174.120:5984/';
   private static http: Http;
-  constructor(private _http: Http) { 
-    AppDefaultsService.http = _http;
+  public static knowladge_colors;
 
-    // load default settings
-    AppDefaultsService.getSettings();
+
+
+
+  constructor(private http: Http) { 
   }
 
-  public static getSettings(){
+  public getLocalSettings(){
     return new Promise<any>((resolve, reject) => {
-      if (this.Settings){
-        resolve(this.Settings);
+      if (AppDefaultsService.LocalSettings){
+        resolve(AppDefaultsService.LocalSettings);
       } else {
-        if (this.http){
           this.http.get('assets/app.json').toPromise().then(response => {
-            this.Settings = response.json();
-            resolve(this.Settings);
-          }).catch(r=>console.log(r));
-        } else {
-          reject(false);
-        }
+            AppDefaultsService.LocalSettings = response.json();
+            resolve(AppDefaultsService.LocalSettings);
+          }).catch(r => console.log(r));
       }
     });
   }
 
-}
-
-export class AppServerDefaultsService {
-  private static Settings:any;
-  private static http: Http;
-  protected static serverURL = 'http://52.187.174.120:5984/';
-  public static events:EventEmitter<any> = new EventEmitter();
-  
-  public static knowladge_colors;
-
-  constructor(private _http: Http ) {
-  }
-
-  public static init(){
-    AppServerDefaultsService.getSettings().then(r=>{
-      console.log(r);
-    }).catch(r=>console.log(r));
-  }
-
-  public static getSettings(){
+  public getRemoteSettings(){
     return new Promise<any>((resolve, reject) => {
-      if (this.Settings !== undefined){
-        resolve(this.Settings);
+      if (AppDefaultsService.RemoteSettings !== undefined){
+        resolve(AppDefaultsService.RemoteSettings);
       } else {
-        let _pouchDBService = new PouchDB(this.serverURL + "stb_science", {skip_setup: true});
+        let _pouchDBService = new PouchDB(AppDefaultsService.serverURL + "stb_science", {skip_setup: true});
         _pouchDBService.get('settings').then((response:any) => {
-          this.Settings = response;
-          AppServerDefaultsService.knowladge_colors = response.knowladge_colors;
-          AppServerDefaultsService.events.emit(true);
-          resolve(this.Settings);
+          AppDefaultsService.RemoteSettings = response;
+          AppDefaultsService.knowladge_colors = response.knowladge_colors;
+          resolve(AppDefaultsService.RemoteSettings);
         }).catch(r=>{
-          AppServerDefaultsService.events.emit(false);
           reject(false);
         });
       }
     });
   }
+
+
 
 }
 

@@ -18,7 +18,6 @@ export class LessoninfoComponent implements OnInit {
   @Input() selectedLessonId: any;
   @Output() callBack: EventEmitter<any> = new EventEmitter();
   private index: Number = 0;
-  private userDB: UserdbService;
   private chapter_id:number;
 
   constructor(
@@ -26,19 +25,9 @@ export class LessoninfoComponent implements OnInit {
     private elementRef: ElementRef,
     private route: ActivatedRoute,
     private router: Router,
-    private pageService: PageService) {
-      UserdbService.getInstance().then((inst:UserdbService)=>{
-        this.userDB = inst;
-      }).catch(r=>console.log(r));
-    /*this.pageService.route.subscribe(() => {
-      setTimeout(() => {
-        this.addAnimation('img-test', 'assets/icons/test.json');
-        this.addAnimation('img-section', 'assets/icons/lesson-section.json');
-        this.addAnimation('img-shortnotes', 'assets/icons/shortnotes.json');
-        this.addAnimation('img-textbook', 'assets/icons/textbook.json');
-        this.addAnimation('img-activity', 'assets/icons/activits.json');
-      });
-    });*/
+    private pageService: PageService,
+    private userDB: UserdbService) {
+
   }
   
   subscriptions = [];

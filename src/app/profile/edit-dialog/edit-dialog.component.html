@@ -1,0 +1,129 @@
+<h3>Edit profile</h3>
+
+<table>
+  <tr>
+    <td>
+
+      <div id="form" style="background-color: #fff">
+
+        <h5>Profile Info</h5>
+        <table class="form-container" cellspacing="0">
+          <tr>
+            <td>
+              <md-input-container class="full-width">
+                <input mdInput placeholder="මුල් නම" id="fullname" value="{{fullname}}">
+              </md-input-container>
+            </td>
+          </tr>
+          <tr>
+            <td style="color:red">
+              {{fnameerr}}
+            </td>
+          </tr>
+
+          <tr>
+            <td>
+              <md-input-container class="full-width">
+                <input mdInput type=email placeholder="විද්‍යුත් තැපෑල" id="email" value="{{email}}">
+              </md-input-container>
+            </td>
+          </tr>
+          <tr>
+            <td style="color:red">
+              {{emailerr}}
+            </td>
+          </tr>
+
+          <tr>
+            <td>
+              <md-input-container class="full-width">
+                <input mdInput placeholder="පාසැල" id="school" value="{{school}}">
+              </md-input-container>
+            </td>
+          </tr>
+          <tr>
+            <td style="color:red">
+              {{schoolerr}}
+            </td>
+          </tr>
+
+          <tr>
+            <td>
+              <md-input-container class="full-width">
+                <input mdInput type="date" placeholder="උපන්දිනය" id="bday" value="{{birthday}}">
+              </md-input-container>
+            </td>
+          </tr>
+          <tr>
+            <td style="color:red">
+              {{doberr}}
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <md-input-container class="full-width">
+                <input mdInput type="number" placeholder="ශ්‍රේණිය" id="grade" value="{{grade}}">
+              </md-input-container>
+            </td>
+          </tr>
+          <tr>
+            <td style="color:red">
+              {{gradeerr}}
+            </td>
+          </tr>
+        </table>
+
+        <h5>Change Password</h5>
+
+        <table class="form-container" cellspacing="0">
+          <tr>
+            <td>
+              <md-input-container class="full-width">
+                <input mdInput type="password" placeholder="පැරණි මුරපදය" id="oldpass">
+              </md-input-container>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <md-input-container class="full-width">
+                <input mdInput type="password" placeholder="නව මුරපදය" id="newpass">
+              </md-input-container>
+            </td>
+          </tr>
+          <tr>
+            <td style="color:red">
+              {{pwderr}}
+            </td>
+          </tr>
+        </table>
+
+
+      </div>
+
+
+    </td>
+    <td>
+
+      <div id="profile-wrapper">
+        <img id="profilePicture" [src]="sanitizer.bypassSecurityTrustUrl(image)" />
+        <button md-button tapSound="button">
+          Change Picture
+          <input type="file" id="profImage" visbility="hidden" (change)="onProfileImageChange($event)" />
+        </button>
+      </div>
+    </td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td>
+    </td>
+    <td style="text-align: center">
+      <button md-button class="bgc-blue-500 tc-blue-50" (click)="save()" tapSound="button">Save</button>
+      <button md-button class="bgc-grey-400" (click)="dialogRef.close(false)" tapSound="button">cancel</button>
+    </td>
+    <td>
+    </td>
+  </tr>
+</table>

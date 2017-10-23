@@ -20,12 +20,7 @@ export class BookmarkService {
   tmpData: any = false;
   tmpName: string = null;
 
-  private static userDB:UserdbService;
-
-  constructor(public dialog: MdDialog) {
-    UserdbService.getInstance().then((inst:UserdbService)=>{
-      BookmarkService.userDB = inst;
-    }).catch(r=>console.log(r));
+  constructor(public dialog: MdDialog, private userDB: UserdbService) {
   }
 
   public getAllBookmarks(){
@@ -33,9 +28,7 @@ export class BookmarkService {
       if (BookmarkService.bookmarks != undefined && BookmarkService.bookmarks.length > 0){
         resolve(BookmarkService.bookmarks);
       } else {
-        UserdbService.getInstance().then((inst:UserdbService)=>{
-          BookmarkService.userDB = inst;
-          inst.get('bookmarks').then((result:any) => {
+          this.userDB.get('bookmarks').then((result:any) => {
             BookmarkService.bookmarks = result.data;
             resolve(BookmarkService.bookmarks);
           }, error => {
@@ -43,7 +36,6 @@ export class BookmarkService {
             BookmarkService.bookmarks = [];
             resolve([]);
           }).catch(r=>console.log(r));
-        }).catch(r=>console.log(r));
       }
     });
   }
@@ -77,7 +69,7 @@ export class BookmarkService {
     let ds = dialogRef.afterClosed().subscribe(val => {
       if (val) {
         BookmarkService.bookmarks.push(new Bookmark(val, this.tmpData));
-        BookmarkService.userDB.put('bookmarks', {data: BookmarkService.bookmarks});
+        this.userDB.put('bookmarks', {data: BookmarkService.bookmarks});
       }
       ds.unsubscribe();
     });
@@ -85,11 +77,11 @@ export class BookmarkService {
 
   public remove(index){
     BookmarkService.bookmarks.splice(index, 1);
-    BookmarkService.userDB.put('bookmarks', {data: BookmarkService.bookmarks});
+    this.userDB.put('bookmarks', {data: BookmarkService.bookmarks});
   }
 
   public clear(){
-    BookmarkService.userDB.put('bookmarks', {data: []});
+    this.userDB.put('bookmarks', {data: []});
   }
 
 }

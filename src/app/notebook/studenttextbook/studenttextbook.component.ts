@@ -25,12 +25,11 @@ export class StudenttextbookComponent implements OnInit {
 
 @Input() elementId: String;
 @Output() onEditorKeyup = new EventEmitter<any>();
-userDB:UserdbService;
-chapter:string;
+chapter:Number;
 chaptername:string;
-units:string;
+units:Number;
 unitsname:string;
-lesson:string;
+lesson:Number;
 lessonname:string;
 slide:string;
 text:string="";
@@ -45,8 +44,7 @@ getdataTextbook:any={
 parentElementHeight=0;
 parentElementWidth=0;
   constructor(public dialogRef: MdDialogRef<StudenttextbookComponent>
-  ,public http: Http) { 
-      UserdbService.getInstance().then((inst:UserdbService)=> this.userDB = inst );
+  ,public http: Http, private userDB: UserdbService) { 
   }
   editor;
  

@@ -3,6 +3,7 @@ import { UserdbService }       from '../../../services/userdb.service';
 import { MdDialog, MdDialogRef } from '@angular/material';
 import { TagsAddComponent } from './tags-add-dialog/tags-add/tags-add.component';
 
+
 export class Tags {
   name: string;
   url: any;
@@ -20,16 +21,19 @@ export class TagsService {
   tmpName: string = null;
   public ADDTAGS: EventEmitter<any> = new EventEmitter();
 
+  onChange:EventEmitter<string> = new EventEmitter();
   onColorChange:EventEmitter<string> = new EventEmitter();
   event:EventEmitter<string> = new EventEmitter();
-  private userDB: UserdbService;
-
-  constructor(public dialog: MdDialog) {
-    UserdbService.getInstance().then((inst:UserdbService)=>{
-      this.userDB = inst;
-      
-      TagsService.getAllTags();
-    }).catch(r=>console.log(r));
+  
+  constructor(public dialog: MdDialog, private userDB: UserdbService) {
+    if(userDB.isLoaded){
+      this.getAllTags();
+    }else{
+      userDB.loaded.subscribe(e => {
+        this.getAllTags();
+      })
+    }
+    
   }
 
   setColor(color){
@@ -40,23 +44,19 @@ export class TagsService {
     this.event.emit(ev);
   }
 
-static getAllTags(){
+ getAllTags(){
     return new Promise((resolve, reject) => {
-    //  if (TagsService.tags  != undefined && TagsService.tags.length > 0){
-       // resolve(TagsService.tags);
-     // } else {
-        UserdbService.getInstance().then((inst:UserdbService) =>{
-          inst.getalltags().then((result:any) => {
-            TagsService.alltags = result.docs;
-            resolve(TagsService.alltags);
-          }, error => {
-            console.log(error);
-            TagsService.alltags =[];
-            resolve([]);
-          }).catch(r=>console.log(r));
+        resolve([]);
+        this.userDB.getalltags().then((result:any) => {
+          TagsService.alltags = result.docs;
+          this.onChange.emit(TagsService.alltags);
+          resolve(TagsService.alltags);
+        }, error => {
+          console.log(error);
+          TagsService.alltags =[];
+          this.onChange.emit(TagsService.alltags);
+          resolve([]);
         }).catch(r=>console.log(r));
-        
-     // }
     });
   }
 
@@ -89,13 +89,12 @@ public getTag(index){
       return;
     }
     const dialogRef = this.dialog.open(TagsAddComponent);
-    TagsService.getAllTags().then((val:any)=>{
       dialogRef.componentInstance.defaultValue = this.tmpName;
-      dialogRef.componentInstance.tags = val;
+      dialogRef.componentInstance.tags = TagsService.alltags;
       let ds = dialogRef.afterClosed().subscribe(val => {
         if (val) {
             this.getTag(val.value).then((result:any) =>{
-                if(result._id==val.value){
+              if(result._id==val.value){
                   TagsService.tags.push(new Tags(this.tmpName, this.tmpData));
                   this.userDB.put(result._id, {type:"tags",color :val.color,link: TagsService.tags});
                   this.ADDTAGS.emit("addtag");
@@ -103,12 +102,12 @@ public getTag(index){
                   TagsService.tags.push(new Tags(this.tmpName, this.tmpData));
                   this.userDB.put(val.value, {type:"tags",color :val.color,link: TagsService.tags});
                   this.ADDTAGS.emit("addtag");
-                }
+              }
+              this.getAllTags();
             }).catch(r=>console.log(r));
         }
         ds.unsubscribe();
       });
-    }).catch(r=>console.log(r));
   }
 
   public remove(selecttagindex,index){
@@ -121,8 +120,10 @@ public getTag(index){
   public removetag(index){    
     this.userDB.remove(index).then(data =>{
         this.ADDTAGS.emit("removetag");
+        this.getAllTags();
     }).catch(ex =>{
         this.ADDTAGS.emit("removetag");
+        this.getAllTags();
     });
   }
   public clear(){

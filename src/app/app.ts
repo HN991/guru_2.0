@@ -20,11 +20,12 @@ import { SidebarComponent } from './components/sidebar/sidebar.component';
 
 import { PageService } from './services/page.service';
 import { SoundService } from './services/sound.service';
-import { AlertService } from './services/alert.service';
+import { AlertService } from './services/alert/alert.service';
 import { InteractiveDBService } from './services/interactive.dbservice.service';
+import { UserdbService } from './services/userdb.service'
 
 import { LogginService } from './services/loggin.service';
-import { AppDefaultsService, AppServerDefaultsService } from './services/app-defaults.service';
+import { AppDefaultsService } from './services/app-defaults.service';
 
 @Component({
   selector: 'app-root',
@@ -61,6 +62,13 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     }
   };
 
+  //loaded
+  private loadedLocalSettings  = false;
+  private loadedRemoteettings  = false;
+
+  private progress;
+  private start_time=0;
+
   constructor(
     private _componentFactoryResolver: ComponentFactoryResolver,
     private zone: NgZone, private http: Http,
@@ -74,10 +82,14 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     private chapterListService: ChapterListService,
     private soundService: SoundService,
     private alertService: AlertService,
+    private logginService: LogginService,
+    private userDB: UserdbService    
     ){
 
-      document.addEventListener('DOMContentLoaded', () => {
-      }, false);
+      this.userLoggerd = false;
+      LogginService.softLogout();
+      this.start_time = (new Date()).getTime();
+      console.info('Starting');
 
       this.subscriptions.push(this.router.events.subscribe(data => {
         if (data instanceof NavigationEnd){
@@ -97,60 +109,109 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
         }
       }));
 
-      // Initialize default dbs
-      AppServerDefaultsService.init(); 
-      AppServerDefaultsService.events.subscribe(val =>{
-        this.appDefaultsLoaded = val;
+      let promiseLoadLocal = appDefaultsService.getLocalSettings();
+        promiseLoadLocal.then(val => {
+        this.loadedLocalSettings = true;
+      })
+      .catch(err => {
+        console.log('Loading Error (LoadLocal)', err);
       });
 
-      //LogginService.login(false);
-      LogginService.loginEvent.subscribe(val =>{
+      let promiseLoadRemote = appDefaultsService.getRemoteSettings();
+        promiseLoadRemote.then(val => {
+        this.loadedRemoteettings = true;
+      })
+      .catch(err => {
+        console.log('Loading Error (LoadRemote)', err);
+        this.loadedRemoteettings = true;        
+      });
+
+      let promiseChapterList = chapterListService.init();
+      promiseChapterList.then(val => {
+        this.courseChached = true;
+      })
+      .catch(err => {
+        console.log('Loading Error (ChapterList)', err);
+      });
+
+      let promiseCredentialTest = logginService.checkExistingCredentials();
+      promiseCredentialTest.then(val => {
         this.userLoggerd = val;
+      })
+      .catch(err => {
+        console.log('Loading Error (CredentialTest)', err);
       });
 
-      // Try guest login
-      LogginService.testConnection(this.http).then(r=>{
-        if (r == "ok"){
+      LogginService.loginEvent.subscribe((ev:any) => {
+        this.progress.close();
+        if (ev.action == "login"){
+          this.userLoggerd = true;
+          this.userDB.init();
           this.router.navigate(['home']);
+          bookmarkService.getAllBookmarks();
+        } else if (ev.action === "logout"){
+          this.userLoggerd = false;
+          this.userDB.close();
+          this.router.navigate(['']);
         }
-      }).catch(r=>console.log(r));
-
-      ChapterListService.events.subscribe(val =>{
-        this.courseChached = val;
       });
 
-      /* for(let i=1;i<=15;i++) {
-        let CQBService = new ChapterQuestionBankService();
-        CQBService.initialize("stb_science_chap"+i+"_qb");
-        CQBService.fetch().then(r=>{
-          console.log(r);
-        })
-      } */
-      let CQBService = new ChapterQuestionBankService();
-      CQBService.initialize("stb_science_chap2_qb");
-      CQBService.fetch().then(r=>{
-        console.log(r);
-      })
-      CQBService = new ChapterQuestionBankService();
-      CQBService.initialize("stb_science_chap5_qb");
-      CQBService.fetch().then(r=>{
-        console.log(r);
-      })
+      this.progress = AlertService.showProgress();
+      Promise.all([
+        promiseLoadLocal,
+        promiseLoadRemote,
+        promiseChapterList,
+        promiseCredentialTest
+      ]).then(result => {
+        console.log('Completed : ' + ((new Date()).getTime()- this.start_time));
+        this.progress.close();
+        if (this.userLoggerd) {
+          this.userDB.init();
+          this.router.navigate(['home']);
+        } else {
+          /* LogginService.loginEvent.subscribe((ev:any) => {
+            this.progress.close();
+            if (ev.action == "login"){
+              this.userLoggerd = true;
+              this.userDB.init();
+              this.router.navigate(['home']);
+            } else if (ev.action === "logout"){
+              this.userLoggerd = false;
+              this.userDB.close();
+              this.router.navigate(['']);
+            }
+          }); */
+        }
+      }).catch(error => {
+        console.log('Loading Error ' + error);
+        this.errorLoading();
+      });
+  }
 
-      InteractiveDBService.getInstant();
-
-      this.appInitializeTest();
-    }
+  cChap = 1;
+  chaptreCount = 15;
+  chapterInits(){
+    if (this.chaptreCount == this.cChap) return;
+    let CQBService = new ChapterQuestionBankService();
+    CQBService.initialize("stb_science_chap"+this.cChap+"_qb");
+    CQBService.fetch().then(r=>{
+      this.cChap++;
+      setTimeout(() => {
+        CQBService.close();
+      }, 10000);
+      this.chapterInits();
+    })
+  }
 
   courseChached:boolean = false;
   appDefaultsLoaded:boolean = false;
-  appInitializeTest(){
-    if (this.userLoggerd && this.courseChached){
+/*   appInitializeTest(){
+    if (this.userLoggerd && this.loadedLocalSettings && this.loadedRemoteettings && this.courseChached){
       this.router.navigate(['home']);
     } else {
       setTimeout(()=>{this.appInitializeTest()}, 100);
     }   
-  }
+  } */
 
   ngOnDestroy() {
     this.subscriptions.forEach(element => {
@@ -182,14 +243,17 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
 
   ngOnInit() {
 
-    this.pageService.fullscreen.subscribe((val: boolean) => {
-      setTimeout(()=> {
-        let realHeight = this.header ? this.header.realHeight : 0;
-        this.updateHeight(val ? 0 : realHeight);
-      });
-    });
+    this.subscriptions.push(
+      this.pageService.fullscreen.subscribe((val: boolean) => {
+        setTimeout(()=> {
+          let realHeight = this.header ? this.header.realHeight : 0;
+          this.updateHeight(val ? 0 : realHeight);
+        });
+      })
+    );
 
-    this.pageService.route.subscribe(
+    this.subscriptions.push(
+      this.pageService.route.subscribe(
       (val: any) => {
         setTimeout(()=> {
           this.current_page = val;
@@ -202,7 +266,8 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
           this.ngOnChanges();
           if (val != 'lesson') this.pageService.setFullscreen(false);
         });
-    });
+    })
+  );
 
     /*this.http.get('assets/app.json').toPromise().then(response => {
         this.header.data.settings = response.json();
@@ -270,6 +335,11 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
   send(value) {
       console.log('calledFromOutside ' + value);
       this.messages.push({'text': value});
+  }
+
+
+  errorLoading(){
+    
   }
 
 }

@@ -10,6 +10,7 @@ import { QuizHeaderComponent } from './header/header.component';
 import { FooterComponent } from './footer/footer.component';
 import { QuizViewComponent } from './view/view.component';
 import { QuizResultComponent } from './result/result.component';
+import { ReviewComponent } from './review/review.component';
 
 import { MCQService } from './mcq/services/mcq.service';
 import { ChapterQuestionBankService, Question } from '../services/chapter-question-bank.service';
@@ -22,7 +23,6 @@ import { EndComponent } from '../lesson/dialogs/end/end.component';
   styleUrls: ['./quiz.component.scss']
 })
 export class QuizComponent implements OnInit {
-  private userDB: UserdbService;
   
   @Input() data: any = {};
   @Output() callBack: EventEmitter<Object> = new EventEmitter();
@@ -60,10 +60,12 @@ export class QuizComponent implements OnInit {
   @ViewChild('footer') footer: FooterComponent;
   @ViewChild('view') view: QuizViewComponent;
   @ViewChild('slideEnd') slideEnd:EndComponent;
+  @ViewChild('quizreview') quizreview:ReviewComponent;
   
   userKey="lesson_exam_";
 
   resultsData:any={};
+  reviewMode:boolean = false;
 
   /* Adaptive learning values */
   strake:number = 0; // Number of continuous correct responses
@@ -77,10 +79,8 @@ export class QuizComponent implements OnInit {
     private adaptiveLearningService: AdaptiveLearningService, 
     private route: ActivatedRoute,
     private pageService: PageService,
-    private router: Router) {
-      UserdbService.getInstance().then((inst:UserdbService)=>{
-        this.userDB = inst;
-      }).catch(r=>console.log(r));
+    private router: Router,
+    private userDB: UserdbService) {
   }
 
   ngOnInit() {
@@ -142,6 +142,7 @@ export class QuizComponent implements OnInit {
     this.canGoPrevious = false;
     this.canGoNext = false;
     this.showResult = false;
+    this.reviewMode = false;
     this.questionAttempts++;
     this.servedQuestionCount = 0;
     
@@ -233,10 +234,12 @@ export class QuizComponent implements OnInit {
       this.header.timer = {timerAvailable: false, timerLength: 0};
       if (json_q.length > 0){
         question_bank = <Question[]>json_q;
+        this.quizcount = question_bank.length;
         if (this.settings && this.settings.time){
           this.header.timer = {timerAvailable: true, timerLength: this.settings.time};
+          //this.update();
+          this.header.startTimer();
         }
-        this.quizcount = question_bank.length;
         //this.update();
         this.header.startTimer();
       } else {
@@ -268,6 +271,7 @@ export class QuizComponent implements OnInit {
     if (this.question_bank_pool.length == 0 || this.question_maxitems_count == this.servedQuestionCount){
       //Goto report
       this.processResult();
+      return;
     }
 
     let quest = this.pickARandomQuestion();
@@ -280,8 +284,9 @@ export class QuizComponent implements OnInit {
     } else {
       quest.type = 'radio';
     }
-     
+    
     this.view.question = quest;
+    this.view.qnumber = `Question ${this.servedQuestionCount} out of ${this.question_maxitems_count}`;
     this.view.ngOnInit();
     //this.update();
   
@@ -324,23 +329,11 @@ export class QuizComponent implements OnInit {
     this.userDB.put('quiz_log', resourse);
   }
 
-
-  //navigate to next question
-  doNextQuestion(){
-    /* if (!this.showResult && this.current_id < this.quizcount){
-      this.getQuestion(this.current_id + 1);
-    } */
-  }
-
-  //navigate to previous question
-  doPrevQuestion(){
-    /* if (!this.showResult && this.current_id > 1){
-      this.getQuestion(this.current_id - 1);
-    } */
-  }
-
   headerCallBack(data){
     //this.getQuestion(data);
+    if (data == "timeout"){
+      this.processResult();
+    }
   }
 
   footerCallBack(data){
@@ -385,7 +378,6 @@ export class QuizComponent implements OnInit {
     this.getQuestion();
   }
 
-  
   private processResult(){
     this.header.stopTimer();
     let X2Data = [];
@@ -421,6 +413,9 @@ export class QuizComponent implements OnInit {
                                 'මෙම පාඩම සම්බන්දයෙන් ඔබගේ දැනුම සාමාන්‍ය මට්ටමක පවතී.' 
     };
 
+    this.data.marks = this.resultsData.marks;
+    this.data.max_mark = this.resultsData.max_mark;
+
     let subPath:string = this.chapterid.toString();
     if (this.unitid) subPath += "_"+this.unitid;
     if (this.lessonid) subPath += "_"+this.lessonid;
@@ -430,7 +425,7 @@ export class QuizComponent implements OnInit {
       this.strake, X2Data, this.userQuestion.length, corrects
     ]);
 
-    UserdbService.updateKnowladge(this.chapterid, this.unitid, this.lessonid, Knowladge);
+    this.userDB.updateKnowladge(this.chapterid, this.unitid, this.lessonid, Knowladge);
     // ------------------------------------------
 
     let key:string = this.userKey+subPath;
@@ -439,21 +434,64 @@ export class QuizComponent implements OnInit {
     /* this.resultsPage.update(); */
 
     this.showResult = true;
-    this.updateResultView();
+    setTimeout(() => {
+      this.updateResultView();
+    }, 100);
+    if (this.unitid == undefined){
+      this.reviewMode = true;      
+    }
   }
 
   private updateResultView(){
-    const bg: HTMLDivElement = <HTMLDivElement>document.getElementById('results');
-    let parentElementHeight = bg.parentElement.parentElement.clientHeight;
-    let parentElementWidth = bg.parentElement.parentElement.clientWidth;
+    const bg: HTMLDivElement = <HTMLDivElement>document.getElementById('slide-view');
+    let parentElementHeight = bg.clientHeight;
+    let parentElementWidth = bg.clientWidth;
     
-    if (this.unitid) {
+    if (this.unitid !== undefined) {
       this.slideEnd.chapter = this.chapterid;
       this.slideEnd.unit = this.unitid;
-      this.slideEnd.lesson = this.lesson;
+      this.slideEnd.lesson = this.lessonid;
       this.slideEnd.heading = undefined;
       this.slideEnd.updateButtons((this.data.marks*100/this.data.max_mark) > 69 ? 'shortnote' : 'lesson');
       this.slideEnd.slideScale(parentElementHeight-100, parentElementWidth);
+    }
+  }
+
+  reviewStarted = false;
+  reviewCurrentSlide = 0;
+  startReview(){
+    this.canGoNext = false;
+    this.canGoPrevious = false;
+    if (this.reviewMode){
+      this.reviewStarted = true;
+      this.showResult = false;
+      this.quizreview.showAnswers = false;
+      this.quizreview.questions = this.userQuestion;
+
+      setTimeout(() => {
+        let subs = this.quizreview.emitter.subscribe(r=>{
+          this.showResult = true;
+          this.reviewStarted = false;
+          subs.unsubscribe();
+        })
+      }, 1000); 
+  
+    }
+  }
+
+  //navigate to next question
+  doNextQuestion(){
+    if (this.reviewMode){
+      this.reviewCurrentSlide++;
+      this.startReview();
+    }
+  }
+
+  //navigate to previous question
+  doPrevQuestion(){
+    if (this.reviewMode && this.reviewCurrentSlide > 0){
+      this.reviewCurrentSlide--;
+      this.startReview();
     }
   }
 

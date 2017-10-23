@@ -9,7 +9,7 @@ import { PageService } from '../services/page.service';
 import { LogginService } from '../services/loggin.service';
 import { UserdbService } from '../services/userdb.service';
 import { SoundService } from '../services/sound.service';
-import { ChapterListService} from '../services/coursedb.service';
+import { ChapterListService, Chapter} from '../services/coursedb.service';
 
 import { IntroComponent } from './intro/intro.component';
 
@@ -26,18 +26,24 @@ export class HomeComponent implements AfterViewInit {
 
   @ViewChild('video') video;
   chapters;
-  private userDB: UserdbService;
 
   constructor(public http: Http, 
     private _componentFactoryResolver: ComponentFactoryResolver,
     private router: Router,
     private pageService: PageService,
     private dialog: MdDialog,
-    private soundService: SoundService
+    private soundService: SoundService,
+    private userDB: UserdbService,
+    private chapterListService: ChapterListService
   ){
-    UserdbService.getInstance().then((inst:UserdbService)=>{
-      this.userDB = inst;
-    }).catch(r=>console.log(r));
+
+    // UserdbService.getInstance().then((inst:UserdbService)=>{
+    //   this.userDB = inst;
+    // }).catch(r=>console.log(r));
+    ChapterListService.AllChapters().then((chaps:Chapter[])=>{
+      this.chapters = chaps;
+    });
+    
   }
 
   view:boolean;
@@ -55,12 +61,11 @@ export class HomeComponent implements AfterViewInit {
         if (e == 'switchView') this.view = !this.view; 
       }))
 
-      this.chapters = ChapterListService.AllChapters;
-
       if (!LogginService.isLogged()) return;
 
       this.userDB.get('firsttime_dialog').then((res:any)=>{
-          if ((res.value == undefined || !res.value)) this.showDialog(res);
+          if ((res.value == undefined || !res.value) 
+                && (window['firsttime_dialog'] == undefined || window['firsttime_dialog'] !== false)) this.showDialog(res);
         }
         ,error => this.showDialog() );
     });
@@ -71,11 +76,13 @@ export class HomeComponent implements AfterViewInit {
       let dialogRef = this.dialog.open(IntroComponent, {
         width: '80%',
       });
-      dialogRef.afterClosed().subscribe(val => {
+      let s = dialogRef.afterClosed().subscribe(val => {
         if (doc !== undefined){
           doc.value = val;
+          window['firsttime_dialog'] = val;
         } else doc = {value:val};
         this.userDB.put('firsttime_dialog', doc);
+        s.unsubscribe();
       });
     }, 3000);
   }
