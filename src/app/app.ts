@@ -99,14 +99,18 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
 
       // Initialize default dbs
       AppServerDefaultsService.init(); 
-      AppServerDefaultsService.events.subscribe(val =>{
-        this.appDefaultsLoaded = val;
-      });
+      this.subscriptions.push(
+        AppServerDefaultsService.events.subscribe(val =>{
+          this.appDefaultsLoaded = val;
+        })
+      );
 
       //LogginService.login(false);
-      LogginService.loginEvent.subscribe(val =>{
-        if (val.action == "login") this.userLoggerd = val.value;
-      });
+      this.subscriptions.push(
+        LogginService.loginEvent.subscribe(val =>{
+          if (val.action == "login") this.userLoggerd = val.value;
+        })
+      );
 
       // Try guest login
       LogginService.testConnection(this.http).then(r=>{
@@ -116,9 +120,11 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
         }
       }).catch(r=>console.log(r));
 
-      ChapterListService.events.subscribe(val =>{
-        this.courseChached = val;
-      });
+      this.subscriptions.push(
+        ChapterListService.events.subscribe(val =>{
+          this.courseChached = val;
+        })
+      );
     
       InteractiveDBService.getInstant();
 
@@ -180,14 +186,17 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
 
   ngOnInit() {
 
-    this.pageService.fullscreen.subscribe((val: boolean) => {
-      setTimeout(()=> {
-        let realHeight = this.header ? this.header.realHeight : 0;
-        this.updateHeight(val ? 0 : realHeight);
-      });
-    });
+    this.subscriptions.push(
+      this.pageService.fullscreen.subscribe((val: boolean) => {
+        setTimeout(()=> {
+          let realHeight = this.header ? this.header.realHeight : 0;
+          this.updateHeight(val ? 0 : realHeight);
+        });
+      })
+    );
 
-    this.pageService.route.subscribe(
+    this.subscriptions.push(
+      this.pageService.route.subscribe(
       (val: any) => {
         setTimeout(()=> {
           this.current_page = val;
@@ -200,7 +209,8 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
           this.ngOnChanges();
           if (val != 'lesson') this.pageService.setFullscreen(false);
         });
-    });
+    })
+  );
 
     /*this.http.get('assets/app.json').toPromise().then(response => {
         this.header.data.settings = response.json();

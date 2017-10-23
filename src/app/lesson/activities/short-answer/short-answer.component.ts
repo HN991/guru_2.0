@@ -116,6 +116,12 @@ ngOnInit() {
       }));
 }
 
+ngOnDestroy() {
+  this.subscriptions.forEach(element => {
+    element.unsubscribe();
+  });
+}
+
 private slideScale(){
      let div:any = this.contentDiv;
      let divHeight=div.nativeElement.clientHeight;

@@ -123,6 +123,12 @@ export class YesNoComponent implements ContentComponentInterface,OnInit {
     //this.scale();
   }
 
+  ngOnDestroy() {
+    this.subscriptions.forEach(element => {
+      element.unsubscribe();
+    });
+  }
+  
   //scale(){
     // var width = 2048;
     // var height = 1288;

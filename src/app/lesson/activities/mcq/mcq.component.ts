@@ -133,6 +133,12 @@ backImagesrc;
     });
   }
 
+  ngOnDestroy() {
+    this.subscriptions.forEach(element => {
+      element.unsubscribe();
+    });
+  }
+  
   reset_btn(){
     this.options.toArray().forEach((elem: any) => {elem.checked = false; });
   }

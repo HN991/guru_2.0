@@ -22,6 +22,8 @@ export class SidebarComponent implements AfterViewInit {
 
   params;
 
+  private subscriptions = [];
+
   constructor(
     private pageService: PageService,
     private route: ActivatedRoute,
@@ -31,11 +33,11 @@ export class SidebarComponent implements AfterViewInit {
   }
 
   ngOnInit(){
-    this.route.params.subscribe((value: Params) => {
+    this.subscriptions.push(this.route.params.subscribe((value: Params) => {
       this.params = value;
-    });
+    }));
 
-    this.pageService.route.subscribe(val => {
+    this.subscriptions.push(this.pageService.route.subscribe(val => {
       setTimeout(()=> {
         this.chapters = ChapterListService.AllChapters
         const pageData: string[] = this.pageService.getCurrentPageData();
@@ -53,6 +55,12 @@ export class SidebarComponent implements AfterViewInit {
           }
         }
       });
+    }));
+  }
+
+  ngOnDestroy() {
+    this.subscriptions.forEach(element => {
+      element.unsubscribe();
     });
   }
 
