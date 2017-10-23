@@ -120,6 +120,7 @@ export class HeaderComponent {
       if (this.current_page === 'textbook' || this.current_page === 'shortnote') this.updateColorBox();
     }));
 
+    
     this.subscriptions.push(this.pageService.pageTitle.subscribe(val => {
       setTimeout(() => {
         this.pageTitle = val;
@@ -166,7 +167,7 @@ export class HeaderComponent {
   ngAfterViewInit() {
 
   }
-
+  
   updateColorBox() {
     setTimeout(() => {
       //default select
