@@ -22,9 +22,7 @@
                                 </span>
                                 <span flex style="padding: 0 20px;">
                                     <button *ngIf="reviewMode == false" md-raised-button primary id="submit"
-                                    class="btn bgc-grey-300"
-                                    [ngClass]="{'bgc-blue-600 selected':question && question.isAnswered != undefined && question.isAnswered == true, 'bgc-grey-300':question && question.isAnswered != undefined && !question.isAnswered}"
-                                    (click)="submitAnswer()" tapSound="button">තහවුරු කරන්න</button>
+                                    class="btn bgc-blue-600 tc-grey-50" (click)="submitAnswer()" tapSound="button">තහවුරු කරන්න</button>
                                 </span>
                                 <span *ngIf="reviewMode == true" flex="20">
                                     <button md-raised-button primary class="btn tc-grey-50"
@@ -50,7 +48,7 @@
                         <div id="result_endslide">
                             <app-lesson-end #slideEnd [ngClass]="{'hidden':reviewMode}">
                             </app-lesson-end>
-                            <button *ngIf="reviewMode == true" md-raised-button 
+                            <button *ngIf="reviewMode == true" md-raised-button id="reviewButton"
                             (click)="startReview()">Review</button>
                         </div>
                     </div>

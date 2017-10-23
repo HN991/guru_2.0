@@ -1,4 +1,11 @@
-li.correct{
-    border: 1px solid green;
-    border-radius: 4px;
+li {
+    padding: 4px 0;
+    span.answer{
+        &.correct{
+            background-color: green;
+            color: white;
+            padding: 4px 12px;
+            font-weight: bold;
+        }
+    }
 }
