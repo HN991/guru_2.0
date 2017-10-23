@@ -21,14 +21,10 @@ export class AppDefaultsService {
       if (AppDefaultsService.LocalSettings){
         resolve(AppDefaultsService.LocalSettings);
       } else {
-        if (AppDefaultsService.http){
           this.http.get('assets/app.json').toPromise().then(response => {
             AppDefaultsService.LocalSettings = response.json();
             resolve(AppDefaultsService.LocalSettings);
           }).catch(r => console.log(r));
-        } else {
-          reject(false);
-        }
       }
     });
   }
