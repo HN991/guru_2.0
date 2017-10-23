@@ -74,11 +74,12 @@ export class HomeComponent implements AfterViewInit {
       let dialogRef = this.dialog.open(IntroComponent, {
         width: '80%',
       });
-      dialogRef.afterClosed().subscribe(val => {
+      let s = dialogRef.afterClosed().subscribe(val => {
         if (doc !== undefined){
           doc.value = val;
         } else doc = {value:val};
         this.userDB.put('firsttime_dialog', doc);
+        s.unsubscribe();
       });
     }, 3000);
   }

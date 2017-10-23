@@ -36,19 +36,14 @@ export class SidebarComponent implements AfterViewInit {
   ngOnInit(){
     /* this.subscriptions.push(this.route.params.subscribe((value: Params) => {
       this.params = value;
-    })); */
-    this.subscriptions.push(this.pageService.route.subscribe(val => {
-      if (LogginService.isLogged()) this.updateChapterList();
     }));
+    this.subscriptions.push(this.pageService.route.subscribe(val => {
+    })); */
   }
 
   ngAfterViewInit() {
-    if (LogginService.isLogged()) this.updateChapterList();
-  }
-   
-  updateChapterList() {
-    ChapterListService.AllChapters().then((chaps:Chapter[])=> {
-      this.chapters = chaps;
+    setTimeout(()=> {
+      this.chapters = ChapterListService.AllChapters
       const pageData: string[] = this.pageService.getCurrentPageData();
       
       this.selectedUnit = undefined;

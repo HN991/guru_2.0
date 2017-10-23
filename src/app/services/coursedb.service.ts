@@ -323,7 +323,9 @@ export class ChapterListService{
     ) {
         ChapterListService.instance = this;
         LogginService.loginEvent.subscribe((data:any)=>{
-            this.reBuildKnowladgeMaps();
+            if (data.action == "login"){
+                this.reBuildKnowladgeMaps();
+            }
         });
 
         userDbService.knowladgeEvents.subscribe((data:any)=>{

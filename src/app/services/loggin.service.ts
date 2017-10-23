@@ -34,6 +34,14 @@ export class LogginService {
   public static softLogout(){
     LogginService._isLogged = false;
   }
+
+  public static logout(){
+    LogginService._isLogged = false;
+    sessionStorage.removeItem('_12');
+    sessionStorage.removeItem('_21');
+    LogginService.loginEvent.emit({action:'logout', value: true});
+  }
+
   // tslint:disable-next-line:member-ordering
   public testConnection(http:Http){
     let progress = AlertService.showProgress();

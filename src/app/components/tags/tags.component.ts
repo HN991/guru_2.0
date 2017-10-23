@@ -27,9 +27,9 @@ export class TagsComponent  {
     //     })
     // );
     this.subscriptions.push(
-        this.tagsService.onChange.subscribe(data=>{
-              this.alltags=data;
-        })
+      this.tagsService.onChange.subscribe(data=>{
+        this.alltags=data;
+      })
     );
    }
 

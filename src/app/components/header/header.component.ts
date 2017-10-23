@@ -294,7 +294,6 @@ export class HeaderComponent {
     dialogRef.componentInstance.lesson = pdata[3];
 
     /* dialogRef.afterClosed().subscribe(val => {
-
     }); */
   }
   overlayNotepad() {

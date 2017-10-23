@@ -142,11 +142,18 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
         console.error('Loading Error (CredentialTest)', err);
       });
 
-      /* LogginService.loginEvent.subscribe(ev => {
+      LogginService.loginEvent.subscribe((ev:any) => {
         this.progress.close();
-        this.userLoggerd = true;
-        this.router.navigate(['home']);
-      }); */
+        if (ev.action == "login"){
+          this.userLoggerd = true;
+          this.userDB.init();
+          this.router.navigate(['home']);
+        } else if (ev.action === "logout"){
+          this.userLoggerd = false;
+          this.userDB.close();
+          this.router.navigate(['']);
+        }
+      });
 
       Promise.all([
         promiseLoadLocal,
@@ -160,21 +167,22 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
           this.userDB.init();
           this.router.navigate(['home']);
         } else {
-          LogginService.loginEvent.subscribe(ev => {
+          LogginService.loginEvent.subscribe((ev:any) => {
             this.progress.close();
-            this.userLoggerd = true;
-            this.userDB.init();
-            this.router.navigate(['home']);
+            if (ev.action == "login"){
+              this.userLoggerd = true;
+              this.userDB.init();
+              this.router.navigate(['home']);
+            }
           });
         }
       }).catch(error => {
         console.error('Loading Error', error);
         this.errorLoading();
       });
-
-
-      
   }
+
+
 
   cChap = 1;
   chaptreCount = 15;
