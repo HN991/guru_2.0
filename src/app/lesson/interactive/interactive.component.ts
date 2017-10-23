@@ -32,7 +32,9 @@ export class InteractiveComponent implements ContentComponentInterface, OnDestro
 
   //private questionBankService: InteractiveDBService;
 
-  constructor(public http: Http, private _componentFactoryResolver: ComponentFactoryResolver,) { }
+  constructor(public http: Http, 
+    private _componentFactoryResolver: ComponentFactoryResolver,
+    private interactiveDBService: InteractiveDBService) { }
 
   ngOnInit() {
     console.log(this.data);
@@ -60,7 +62,7 @@ export class InteractiveComponent implements ContentComponentInterface, OnDestro
 
   loadInteractive(){
       console.log('Found Interactive');
-      InteractiveDBService
+      this.interactiveDBService
       .find(this.data.c_chapter, this.data.c_unit, this.data.c_lesson, this.data.currentSlide+1)
       .then((res: any) => {
         console.log(res);
