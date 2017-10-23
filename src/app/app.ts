@@ -65,6 +65,9 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
   private loadedLocalSettings  = false;
   private loadedRemoteettings  = false;
 
+  private progress;
+  private start_time=0;
+
   constructor(
     private _componentFactoryResolver: ComponentFactoryResolver,
     private zone: NgZone, private http: Http,
@@ -80,6 +83,9 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     private alertService: AlertService,
     ){
 
+      this.start_time = (new Date()).getTime();
+      console.info('Starting');
+      this.progress = AlertService.showProgress();
 
       this.subscriptions.push(this.router.events.subscribe(data => {
         if (data instanceof NavigationEnd){
@@ -100,19 +106,19 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
       }));
 
       let promiseLoadLocal = appDefaultsService.getLocalSettings();
-      promiseLoadLocal.then(val => {
+        promiseLoadLocal.then(val => {
         this.loadedLocalSettings = true;
       })
       .catch(err => {
-        this.errorLoading();
+        console.error('Loading Error (LoadLocal)', err);
       });
 
       let promiseLoadRemote = appDefaultsService.getRemoteSettings();
-      promiseLoadRemote.then(val => {
+        promiseLoadRemote.then(val => {
         this.loadedRemoteettings = true;
       })
       .catch(err => {
-        this.errorLoading();
+        console.error('Loading Error (LoadRemote)', err);
       });
 
       let promiseChapterList = chapterListService.init();
@@ -120,7 +126,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
         this.courseChached = true;
       })
       .catch(err => {
-        this.errorLoading();
+        console.error('Loading Error (ChapterList)', err);
       });
 
       Promise.all([
@@ -129,7 +135,12 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
         promiseChapterList
       ]).then(result => {
         //complete loading
-      }).catch(error => this.errorLoading());
+        console.info('Completed : ' + ((new Date()).getTime()- this.start_time));
+        this.progress.close();
+      }).catch(error => {
+        console.error('Loading Error', error);
+        this.errorLoading();
+      });
 
 
       LogginService.loginEvent.subscribe(ev => {
