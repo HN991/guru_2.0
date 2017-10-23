@@ -31,6 +31,9 @@ export class LogginService {
     return LogginService._isLogged;
   }
 
+  public static softLogout(){
+    LogginService._isLogged = false;
+  }
   // tslint:disable-next-line:member-ordering
   public testConnection(http:Http){
     let progress = AlertService.showProgress();
@@ -107,6 +110,8 @@ export class LogginService {
           LogginService.userData.birthday = udata.birthday;
           LogginService.userData.grade = udata.grade;
           LogginService.userData.image = udata.image;
+          sessionStorage.setItem('_12', credentials.username);
+          sessionStorage.setItem('_21', credentials.password);
           LogginService.loginEvent.emit({action:'login', value: true});
           resolve(200);
         }else{

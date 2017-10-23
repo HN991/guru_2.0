@@ -81,8 +81,11 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     private chapterListService: ChapterListService,
     private soundService: SoundService,
     private alertService: AlertService,
+    private logginService: LogginService
     ){
 
+      this.userLoggerd = false;
+      LogginService.softLogout();
       this.start_time = (new Date()).getTime();
       console.info('Starting');
       this.progress = AlertService.showProgress();
@@ -129,26 +132,44 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
         console.error('Loading Error (ChapterList)', err);
       });
 
+      let promiseCredentialTest = logginService.checkExistingCredentials();
+      promiseCredentialTest.then(val => {
+        this.userLoggerd = true;
+      })
+      .catch(err => {
+        console.error('Loading Error (CredentialTest)', err);
+      });
+
+      LogginService.loginEvent.subscribe(ev => {
+        this.progress.close();
+        this.userLoggerd = true;
+        this.router.navigate(['home']);
+      });
+
       Promise.all([
         promiseLoadLocal,
         promiseLoadRemote,
-        promiseChapterList
+        promiseChapterList,
+        promiseCredentialTest
       ]).then(result => {
-        //complete loading
-        console.info('Completed : ' + ((new Date()).getTime()- this.start_time));
+        console.log('Completed : ' + ((new Date()).getTime()- this.start_time));
         this.progress.close();
+        if (this.userLoggerd) {
+          this.router.navigate(['home']);
+        }else {
+          LogginService.loginEvent.subscribe(ev => {
+            this.progress.close();
+            this.userLoggerd = true;
+            this.router.navigate(['home']);
+          });
+        }
       }).catch(error => {
         console.error('Loading Error', error);
         this.errorLoading();
       });
 
 
-      LogginService.loginEvent.subscribe(ev => {
-        console.info('LogginService', ev);
-        this.userLoggerd = true;
-      });
-    
-      this.appInitializeTest();
+      
   }
 
   cChap = 1;
