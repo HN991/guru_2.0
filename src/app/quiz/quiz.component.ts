@@ -329,6 +329,9 @@ export class QuizComponent implements OnInit {
 
   headerCallBack(data){
     //this.getQuestion(data);
+    if (data == "timeout"){
+      this.processResult();
+    }
   }
 
   footerCallBack(data){

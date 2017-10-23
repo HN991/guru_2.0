@@ -25,11 +25,11 @@ export class StudenttextbookComponent implements OnInit {
 
 @Input() elementId: String;
 @Output() onEditorKeyup = new EventEmitter<any>();
-chapter:string;
+chapter:Number;
 chaptername:string;
-units:string;
+units:Number;
 unitsname:string;
-lesson:string;
+lesson:Number;
 lessonname:string;
 slide:string;
 text:string="";

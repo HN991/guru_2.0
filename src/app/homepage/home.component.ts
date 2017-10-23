@@ -61,11 +61,11 @@ export class HomeComponent implements AfterViewInit {
         if (e == 'switchView') this.view = !this.view; 
       }))
 
-
       if (!LogginService.isLogged()) return;
 
       this.userDB.get('firsttime_dialog').then((res:any)=>{
-          if ((res.value == undefined || !res.value)) this.showDialog(res);
+          if ((res.value == undefined || !res.value) 
+                && (window['firsttime_dialog'] == undefined || window['firsttime_dialog'] !== false)) this.showDialog(res);
         }
         ,error => this.showDialog() );
     });
@@ -79,6 +79,7 @@ export class HomeComponent implements AfterViewInit {
       let s = dialogRef.afterClosed().subscribe(val => {
         if (doc !== undefined){
           doc.value = val;
+          window['firsttime_dialog'] = val;
         } else doc = {value:val};
         this.userDB.put('firsttime_dialog', doc);
         s.unsubscribe();

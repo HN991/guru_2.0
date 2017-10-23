@@ -74,6 +74,10 @@ export class HeaderComponent {
   pageTitle = '';
   breadCrumb: any[] = [];
 
+  c_chapter:number;
+  c_unit:number;
+  c_lesson:number;
+
   private subscriptions = [];
 
   color;
@@ -118,6 +122,14 @@ export class HeaderComponent {
       this.largeHeader = (val === 'lesson' || val === 'activities' || val === 'textbook' || val === 'shortnote');
       this.realHeight = this.largeHeader ? 100 : 50;
       if (this.current_page === 'textbook' || this.current_page === 'shortnote') this.updateColorBox();
+      
+      let pdata = this.pageService.getCurrentPageData();
+      this.c_chapter = Number(pdata[1]);
+      this.c_unit = Number(pdata[2]);
+      if (pdata[3] !== undefined) {
+        this.c_lesson = Number(pdata[3]);
+      } else 
+        this.c_lesson = undefined;
     }));
 
     
@@ -257,32 +269,35 @@ export class HeaderComponent {
 
   search() {}
 
-
   showNotesBookmarks() {}
 
   gotoExam() {
     let pdata = this.pageService.getCurrentPageData();
-    this.router.navigate(['quiz', pdata[1], pdata[2], pdata[3]]);
+    this.router.navigate(['quiz', this.c_chapter, this.c_unit, this.c_lesson]);
   }
 
   gotoLesson() {
     let pdata = this.pageService.getCurrentPageData();
-    this.router.navigate(['lesson', pdata[1], pdata[2], pdata[3]]);
+    this.router.navigate(['lesson', this.c_chapter, this.c_unit, this.c_lesson]);
   }
 
   gotoShortnotes() {
     let pdata = this.pageService.getCurrentPageData();
-    this.router.navigate(['shortnote', pdata[1], pdata[2]]);
+    let navData = ['shortnote', this.c_chapter, this.c_unit];
+    if (this.c_lesson !== undefined){
+      navData.push(this.c_lesson);
+    }
+    this.router.navigate(navData);
   }
 
   gotoTextBook() {
     let pdata = this.pageService.getCurrentPageData();
-    this.router.navigate(['textbook', pdata[1], pdata[2], pdata[3]]);
+    this.router.navigate(['textbook', this.c_chapter, this.c_unit, this.c_lesson]);
   }
 
   gotoActivitiy() {
     let pdata = this.pageService.getCurrentPageData();
-    this.router.navigate(['activities', pdata[1], pdata[2]]);
+    this.router.navigate(['activities', this.c_chapter, this.c_unit, this.c_lesson]);
   }
 
   textbook() {
@@ -290,9 +305,9 @@ export class HeaderComponent {
     let pdata = this.pageService.getCurrentPageData();
     console.log(pdata);
     const dialogRef = this.dialog.open(StudenttextbookComponent);
-    dialogRef.componentInstance.chapter = pdata[1];
-    dialogRef.componentInstance.units = pdata[2];
-    dialogRef.componentInstance.lesson = pdata[3];
+    dialogRef.componentInstance.chapter = this.c_chapter;
+    dialogRef.componentInstance.units = this.c_unit;
+    dialogRef.componentInstance.lesson = this.c_lesson;
 
     /* dialogRef.afterClosed().subscribe(val => {
     }); */
