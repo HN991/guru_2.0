@@ -21,10 +21,13 @@ export class AppDefaultsService {
       if (AppDefaultsService.LocalSettings){
         resolve(AppDefaultsService.LocalSettings);
       } else {
-          this.http.get('assets/app.json').toPromise().then(response => {
-            AppDefaultsService.LocalSettings = response.json();
-            resolve(AppDefaultsService.LocalSettings);
-          }).catch(r => console.log(r));
+        this.http.get('assets/app.json').toPromise().then(response => {
+          AppDefaultsService.LocalSettings = response.json();
+          resolve(AppDefaultsService.LocalSettings);
+        }).catch(r => {
+          reject(false);
+          console.log(r);
+        });
       }
     });
   }
@@ -40,7 +43,13 @@ export class AppDefaultsService {
           AppDefaultsService.knowladge_colors = response.knowladge_colors;
           resolve(AppDefaultsService.RemoteSettings);
         }).catch(r=>{
-          reject(false);
+          this.http.get('assets/remort-settings.json').toPromise().then(response => {
+            AppDefaultsService.LocalSettings = response.json();
+            resolve(AppDefaultsService.LocalSettings);
+          }).catch(rx => {
+            console.log(rx);
+            reject(false);
+          });
         });
       }
     });

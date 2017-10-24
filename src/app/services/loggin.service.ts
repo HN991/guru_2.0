@@ -56,22 +56,7 @@ export class LogginService {
         error =>{
           console.debug('ERROR', error);
           progress.close();
-            AlertService.info('No network', 'Cannot connect to internet. Do you want to loggin as guest user?', [AlertService.BTN_YES, AlertService.BTN_CANCEL])
-            .then(r=>{
-              if (r == 'ok'){
-                LogginService._isLogged = true;
-                LogginService.userData = new User();
-                LogginService.userData.userName = 'guest';
-                LogginService.userData.fullName = 'Guest User';
-                LogginService.userData.email = 'guest@smartbook.lk';
-                LogginService.userData.school = 'Smart book';
-                LogginService.userData.birthday = '2017-10-02';
-                LogginService.userData.grade = '11';
-                LogginService.loginEvent.emit({action:'login', value: true});
-              }
-              resolve(r);
-            });
-          },
+        },
         () => console.log('END')
       );
     });
@@ -94,6 +79,18 @@ export class LogginService {
 
   private checkPsswd(){
 
+  }
+
+  public static loginAsGuest(){
+    this._isLogged = true;
+    this.userData = new User();
+    this.userData.userName = 'guest';
+    this.userData.fullName = 'Guest User';
+    this.userData.email = 'guest@smartbook.lk';
+    this.userData.school = 'Smart book';
+    this.userData.birthday = '2017-10-02';
+    this.userData.grade = '11';
+    this.loginEvent.emit({action:'login', value: true});
   }
 
   public login(credentials){
@@ -129,13 +126,13 @@ export class LogginService {
           sessionStorage.setItem('_21', credentials.password);
           LogginService.loginEvent.emit({action:'login', value: true});
           resolve(200);
-        }else{
+        } else {
           resolve(500);
         }
       })
       .catch(function (err) {
         console.log('Incorrect');
-        LogginService._isLogged = false;
+        LogginService._isLogged = false;     
         resolve(404);
       });
     });

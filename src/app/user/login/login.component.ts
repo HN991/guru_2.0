@@ -41,8 +41,16 @@ export class LoginComponent implements OnInit {
         } else {
           if (data === 404) {
             this.errormsg = 'Invaid username or password';
-          }else if (data === 404) {
-            this.errormsg = 'Invaid username or password';
+          
+            AlertService.info('No network', 'Cannot connect to internet. Do you want to loggin as guest user?', [AlertService.BTN_YES, AlertService.BTN_CANCEL])
+            .then(r=>{
+              if (r == AlertService.BTN_YES){
+                LogginService.loginAsGuest();
+              }
+            });
+
+          } else if (data === 500) {
+            this.errormsg = 'Unknown error';
           }
         }
         progress.close();
