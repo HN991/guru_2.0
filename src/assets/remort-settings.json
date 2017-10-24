@@ -1,0 +1,31 @@
+{
+    "_id": "settings",
+    "adaptive_w1": 10,
+    "adaptive_w2": 60,
+    "adaptive_w3": 10,
+    "adaptive_w4": 10,
+    "adaptive_w5": 10,
+    "adaptive_k": 50,
+    "knowladge_colors": [
+        {
+            "color": "red",
+            "min": 0,
+            "max": 25
+        },
+        {
+            "color": "yellow",
+            "min": 26,
+            "max": 50
+        },
+        {
+            "color": "blue",
+            "min": 51,
+            "max": 75
+        },
+        {
+            "color": "green",
+            "min": 76,
+            "max": 100
+        }
+    ]
+ }

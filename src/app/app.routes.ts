@@ -8,9 +8,9 @@ import { DatatestComponent } from './datatest/datatest.component';
 //import { ProfileComponent }    from './pages/profile/profile.component';
 
 export const routes: Routes = [
-  //{ path: ''          , redirectTo: 'login', pathMatch: 'full' },
-  { path: ''          , loadChildren: './user/user.module#UserModule', pathMatch: 'full'  },
+  //{ path: ''          , pathMatch: 'full' },
   { path: 'data'      , component: DatatestComponent },
+  { path: 'login'     , loadChildren: './user/user.module#UserModule'},
   { path: 'register'  , loadChildren: './user/user.register.module#UserRegisterModule' },
   { path: 'home'      , loadChildren: './homepage/homepage.module#HomepageModule' },
   { path: 'chapter'   , loadChildren: './homepage/homepage.module#HomepageModule' },
@@ -24,6 +24,6 @@ export const routes: Routes = [
   /*{ path: 'chapter/:id', loadChildren: './homepage/homepage.module#HomepageModule#CourseComponent' },
   { path: 'unit/:chapter/:id', loadChildren: './homepage/homepage.module#HomepageModule' },
   { path: 'lesson/:chapter/:unit/:id', loadChildren: './homepage/homepage.module#HomepageModule' },
-*/
+  */
   { path: 'profile', loadChildren: './profile/profile.module#ProfileModule' }
 ];

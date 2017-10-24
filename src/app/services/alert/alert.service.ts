@@ -46,7 +46,7 @@ export class AlertService {
   }
 
   private static _progressDialogRef:MdDialogRef<any>;
-  public static showProgress(mode = "indeterminate"){
+  public static showProgress(text = "", mode = "indeterminate"){
     this._progressDialogRef = this.dialog.open(AlertProgressComponent);
     this._progressDialogRef.componentInstance.mode = mode;
     let ds = this._progressDialogRef.afterClosed().subscribe(val => {

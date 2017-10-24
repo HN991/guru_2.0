@@ -69,6 +69,8 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
   private progress;
   private start_time=0;
 
+  appLoading = true;
+
   constructor(
     private _componentFactoryResolver: ComponentFactoryResolver,
     private zone: NgZone, private http: Http,
@@ -86,6 +88,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     private userDB: UserdbService    
     ){
 
+      this.appLoading = true;
       this.userLoggerd = false;
       LogginService.softLogout();
       this.start_time = (new Date()).getTime();
@@ -104,7 +107,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
               _currentPage !== "login" &&
               _currentPage !== "register"){
                 LogginService.redirectAfterLogin = url;
-                this.router.navigate(['']);
+                this.router.navigate(['login']);
               }
         }
       }));
@@ -122,8 +125,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
         this.loadedRemoteettings = true;
       })
       .catch(err => {
-        console.log('Loading Error (LoadRemote)', err);
-        this.loadedRemoteettings = true;        
+        console.log('Loading Error (LoadRemote)', err); 
       });
 
       let promiseChapterList = chapterListService.init();
@@ -152,7 +154,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
         } else if (ev.action === "logout"){
           this.userLoggerd = false;
           this.userDB.close();
-          this.router.navigate(['']);
+          this.router.navigate(['login']);
         }
       });
 
@@ -165,10 +167,12 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
       ]).then(result => {
         console.log('Completed : ' + ((new Date()).getTime()- this.start_time));
         this.progress.close();
+        this.appLoading = false;
         if (this.userLoggerd) {
           this.userDB.init();
           this.router.navigate(['home']);
         } else {
+          this.router.navigate(['login']);
           /* LogginService.loginEvent.subscribe((ev:any) => {
             this.progress.close();
             if (ev.action == "login"){
@@ -178,7 +182,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
             } else if (ev.action === "logout"){
               this.userLoggerd = false;
               this.userDB.close();
-              this.router.navigate(['']);
+              this.router.navigate(['login']);
             }
           }); */
         }
@@ -205,7 +209,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
 
   courseChached:boolean = false;
   appDefaultsLoaded:boolean = false;
-/*   appInitializeTest(){
+  /*   appInitializeTest(){
     if (this.userLoggerd && this.loadedLocalSettings && this.loadedRemoteettings && this.courseChached){
       this.router.navigate(['home']);
     } else {
@@ -242,7 +246,6 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
   }
 
   ngOnInit() {
-
     this.subscriptions.push(
       this.pageService.fullscreen.subscribe((val: boolean) => {
         setTimeout(()=> {
@@ -276,6 +279,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
 
   ngAfterViewChecked() {
   }
+
   bookmark:boolean =false;
   view:boolean;
   headerCallBack(ev){
