@@ -51,7 +51,7 @@
             <button md-button (click)="showBookmarks()" tapSound="lesson"><md-icon class="tc-blue-500">folder_special</md-icon> <span class="mobile-hide"> Bookmarks </span> </button>
             <button md-button (click)="notebook()" tapSound="lesson"> <img src="assets/icons/notebook.svg" style="width: 18px"> <span class="mobile-hide"> Note book </span></button>
             <button md-button (click)="userprofile()" tapSound="lesson" id="user-icon" >
-              &nbsp;<img id="profilePicture" [src]="sanitizer.bypassSecurityTrustUrl(user.image)" />
+              &nbsp;<img id="profilePicture" *ngIf="user !== undefined && user.image !== undefined" [src]="sanitizer.bypassSecurityTrustUrl(user.image)" />
               <!-- <div id="profilepic-wrapper"> -->
                 <!-- <div id="profilePicture" *ngIf="user !== undefined && user.image !== undefined" [style.background-image]="'url('+user.image+')'"></div> -->
               <!-- </div> -->
