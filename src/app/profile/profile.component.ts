@@ -1,4 +1,4 @@
-import { ViewChild, Renderer, ElementRef, Component, OnInit, EventEmitter, Input, Output, OnDestroy } from '@angular/core';
+import { ViewChild, Renderer, ElementRef, Component, OnInit, EventEmitter, Input, Output, OnDestroy, HostListener } from '@angular/core';
 import { PageService } from '../services/page.service';
 import { UserdbService } from '../services/userdb.service';
 import { User, LogginService } from '../services/loggin.service';
@@ -10,6 +10,7 @@ import { DomSanitizer } from '@angular/platform-browser';
 import { MdDialog, MdDialogRef } from '@angular/material';
 import { EditDialogComponent } from './edit-dialog/edit-dialog.component';
 import { Ng2ImgMaxService } from 'ng2-img-max';
+import {window} from "rxjs/operator/window";
 
 @Component({
   selector: 'app-profile',
@@ -17,11 +18,10 @@ import { Ng2ImgMaxService } from 'ng2-img-max';
   styleUrls: ['./profile.component.scss']
 })
 export class ProfileComponent implements OnInit {
-  @Input() data: any;
+  // @Input() data: any;
   @Output() callBack: EventEmitter<Object> = new EventEmitter;
   @Input() loaded = false;
   chart_loded: boolean =false;
-
   public chartData:Array<any> = [];
   public chartLabels:Array<any> = [];
   public chartType:string = 'line';
@@ -82,11 +82,20 @@ export class ProfileComponent implements OnInit {
       });
       console.log(this.chapters);
     });
-    
+
     this.logginService.getUser()
     .then((u:User)=>
     this.user = u )
     .catch(r=>console.log(r));
+
+    console.log('height', document.documentElement.clientHeight);
+
+  }
+
+  @HostListener('window:resize')
+  height() {
+    console.log('height', document.documentElement.clientHeight);
+    return document.documentElement.clientHeight;
   }
 
   openFileDialog(){
@@ -123,7 +132,6 @@ export class ProfileComponent implements OnInit {
   ngOnInit() {
     this.pageService.updatePageTitle('My Profile');
     this.points = LearningPointsService.TOTAL_POINTS;
-
     this.userDB.getDatabase().find({
       selector : {
         type : 'completion'

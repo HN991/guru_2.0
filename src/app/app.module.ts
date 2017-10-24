@@ -48,6 +48,7 @@ import { PouchDBService } from './services/pouchdbservice.service';
 
 import { OverlayNotpadService } from './services/overlay-notpad.service';
 import { LearningPointsService } from './services/learning-points.service';
+import { CalendarHeatmap } from 'angular2-calendar-heatmap';
 
 @NgModule(
   {
@@ -100,7 +101,8 @@ import { LearningPointsService } from './services/learning-points.service';
       TagsAddComponent,
       StudenttextbookComponent,
       AlertDialogComponent,
-      AlertProgressComponent
+      AlertProgressComponent,
+      CalendarHeatmap,
     ],
     entryComponents: [
       AddDialogComponent,

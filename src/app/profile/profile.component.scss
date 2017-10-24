@@ -7,7 +7,7 @@
   .profile-pic {
     width: 30%;
     display: inline-block;
-    
+
     #profilePicture {
       width: 120px;
       height: 120px;
@@ -146,6 +146,7 @@
     }
     .my-lesson-menu {
       border-right: 1px solid #DDDDDD;
+      overflow: auto;
       .menu-topic {
         text-align: center;
       }
