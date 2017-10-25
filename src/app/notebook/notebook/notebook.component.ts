@@ -135,7 +135,7 @@ getdataTextbook:any={
    // this.lessonsHeight
     tinymce.init({
       selector: '#my-notetextbox',
-      skin_url: '/assets/skins/lightgray',
+      skin_url: 'assets/skins/lightgray',
       width:'100%',
       height: (this.notbookarea.nativeElement.clientHeight -148),
       menubar:false,
