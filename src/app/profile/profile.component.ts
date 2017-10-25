@@ -1,4 +1,4 @@
-import { ViewChild, Renderer, ElementRef, Component, OnInit, EventEmitter, Input, Output, OnDestroy } from '@angular/core';
+import { ViewChild, Renderer, ElementRef, Component, OnInit, EventEmitter, Input, Output, OnDestroy, HostListener } from '@angular/core';
 import { PageService } from '../services/page.service';
 import { UserdbService } from '../services/userdb.service';
 import { User, LogginService } from '../services/loggin.service';
@@ -10,6 +10,9 @@ import { DomSanitizer } from '@angular/platform-browser';
 import { MdDialog, MdDialogRef } from '@angular/material';
 import { EditDialogComponent } from './edit-dialog/edit-dialog.component';
 import { Ng2ImgMaxService } from 'ng2-img-max';
+import {window} from "rxjs/operator/window";
+import * as moment from 'moment';
+import * as d3 from 'd3';
 
 @Component({
   selector: 'app-profile',
@@ -17,17 +20,55 @@ import { Ng2ImgMaxService } from 'ng2-img-max';
   styleUrls: ['./profile.component.scss']
 })
 export class ProfileComponent implements OnInit {
-  @Input() data: any;
+  // @Input() data: any;
   @Output() callBack: EventEmitter<Object> = new EventEmitter;
   @Input() loaded = false;
   chart_loded: boolean =false;
-
   public chartData:Array<any> = [];
   public chartLabels:Array<any> = [];
   public chartType:string = 'line';
   public chartOptions:any = {
     responsive: true
   };
+
+  // Initialize random data for the demo
+  private now = moment().endOf('day').toDate();
+  private time_ago = moment().startOf('day').subtract(10, 'year').toDate();
+  data = d3.timeDays(this.time_ago, this.now).map((dateElement: any, index: number) => {
+    return {
+      date: dateElement,
+      details: Array.apply(null, new Array(Math.floor(Math.random() * 15))).map((e: number, i: number, arr: any) => {
+        return {
+          'name': 'Project ' + Math.round(Math.random() * 10),
+          'date': function () {
+            var projectDate = new Date(dateElement.getTime());
+            projectDate.setHours(Math.floor(Math.random() * 24))
+            projectDate.setMinutes(Math.floor(Math.random() * 60));
+            return projectDate;
+          }(),
+          'value': 3600 * ((arr.length - i) / 5) + Math.floor(Math.random() * 3600) * Math.round(Math.random() * (index / 365))
+        }
+      }),
+      init: function () {
+        this.total = this.details.reduce((prev: number, e: any) => {
+          return prev + e.value;
+        }, 0);
+        return this;
+      }
+    }.init();
+  });
+
+  // Set custom color for the calendar heatmap
+  color = '#6599ef';
+
+  // Set overview type (choices are year, month and day)
+  overview = 'year';
+
+  // Handler function
+  print(val: object):void {
+    console.log(val);
+  }
+
   public chartColors:Array<any> = [
       { // Goal 1
           backgroundColor: 'rgba(128,173,246, .5)',
@@ -82,11 +123,20 @@ export class ProfileComponent implements OnInit {
       });
       console.log(this.chapters);
     });
-    
+
     this.logginService.getUser()
     .then((u:User)=>
     this.user = u )
     .catch(r=>console.log(r));
+
+    console.log('height', document.documentElement.clientHeight);
+
+  }
+
+  @HostListener('window:resize')
+  height() {
+    console.log('height', document.documentElement.clientHeight);
+    return document.documentElement.clientHeight;
   }
 
   openFileDialog(){
@@ -123,7 +173,6 @@ export class ProfileComponent implements OnInit {
   ngOnInit() {
     this.pageService.updatePageTitle('My Profile');
     this.points = LearningPointsService.TOTAL_POINTS;
-
     this.userDB.getDatabase().find({
       selector : {
         type : 'completion'

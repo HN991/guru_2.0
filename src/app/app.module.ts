@@ -100,7 +100,7 @@ import { LearningPointsService } from './services/learning-points.service';
       TagsAddComponent,
       StudenttextbookComponent,
       AlertDialogComponent,
-      AlertProgressComponent
+      AlertProgressComponent,
     ],
     entryComponents: [
       AddDialogComponent,

@@ -69,6 +69,8 @@ export class HomeComponent implements AfterViewInit {
       this.userDB.get('firsttime_dialog').then((res:any)=>{
           if ((res.value == undefined || !res.value) 
                 && (window['firsttime_dialog'] == undefined || window['firsttime_dialog'] !== false)) this.showDialog(res);
+
+          window['firsttime_dialog'] = true;
         }
         ,error => this.showDialog() );
     });
@@ -82,7 +84,6 @@ export class HomeComponent implements AfterViewInit {
       let s = dialogRef.afterClosed().subscribe(val => {
         if (doc !== undefined){
           doc.value = val;
-          window['firsttime_dialog'] = val;
         } else doc = {value:val};
         this.userDB.put('firsttime_dialog', doc);
         s.unsubscribe();

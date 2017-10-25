@@ -3,7 +3,7 @@
   <md-card>
     <div  id="profile-top">
         <input #fileInput type="file" hidden id="profImage" visbility="hidden" (change)="onProfileImageChange($event)" />
-        
+
       <div  class="profile-pic div-border">
         <div layout="row" style="display: table;">
           <div style="display: table-cell;">
@@ -15,6 +15,10 @@
               <button md-mini-fab tapSound="button" class="edit-profile" (click)="editProfile()">
                   <md-icon>mode_edit</md-icon>
               </button>
+
+            <!--<button tapSound="button" class="edit-profile" routerLink="leaderboard">-->
+              <!--leaderboard-->
+              <!--</button>-->
 
           </div>
           <div style="display: table-cell; vertical-align: middle; padding-left: 20px;">
@@ -70,9 +74,18 @@
     </div>
   </md-card>
 
+  <md-card class="heatmap">
+    <calendar-heatmap
+      [data]="data"
+      [color]="color"
+      [overview]="overview"
+      (handler)="print($event)">
+    </calendar-heatmap>
+  </md-card>
+
   <md-card>
     <div layout="row" id="profile-bottom">
-      <div flex="30" class="my-lesson-menu">
+      <div flex="30" class="my-lesson-menu" [style.height.px]="height() - 300">
         <p class="menu-topic">My Lessons</p>
         <md-list tapSound="button">
           <span *ngFor="let chapter of chapters">

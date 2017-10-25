@@ -1,4 +1,4 @@
-import { Component, OnInit , AfterViewInit,  Output,EventEmitter } from '@angular/core';
+import { Component, OnInit , AfterViewInit,  Output,EventEmitter ,ViewChild} from '@angular/core';
 import { StudenttextbookDBService }  from '../../services/studenttextbook.dbservice.service';
 import { ChapterListService, Chapter } from '../../services/coursedb.service';
 import { UserdbService } from '../../services/userdb.service';
@@ -14,6 +14,8 @@ declare var tinymce: any;
 })
 
 export class NotebookComponent implements OnInit {
+ @ViewChild('notbookarea') notbookarea :any;
+
 data:any;
 chapterid:number;
 chapters:any;
@@ -27,7 +29,7 @@ unitsname:string;
 lessonid:number;
 lessons:any;
 lessonname:string;
-
+lessonsHeight:any;
 editorLoaded: boolean = false;
 
 slide:string;
@@ -52,7 +54,8 @@ getdataTextbook:any={
    @Output() onEditorKeyup = new EventEmitter<any>();
 
   ngOnInit() {
-
+     console.log(this.notbookarea.nativeElement.clientHeight);
+    this.lessonsHeight=this.notbookarea.nativeElement.clientHeight-69;
   }
 
    ngAfterViewInit() {
@@ -128,11 +131,13 @@ getdataTextbook:any={
     console.log(this.getdataTextbook.data);
 
     StudenttextbookDBService.studentTextBook$.emit(true);
+    console.log(this.notbookarea.nativeElement.clientHeight);
+   // this.lessonsHeight
     tinymce.init({
       selector: '#my-notetextbox',
       skin_url: '/assets/skins/lightgray',
       width:'100%',
-      height: '50vw',
+      height: (this.notbookarea.nativeElement.clientHeight -148),
       menubar:false,
       setup: editor => {
         this.editor = editor;

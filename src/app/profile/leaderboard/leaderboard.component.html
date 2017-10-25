@@ -1,0 +1,35 @@
+<div id="leaderboard" style="display: inline">
+
+  <md-card class="leaderboard-components">
+    <div layout="row">
+      <div flex="30">
+        <div class='student-place'>1 <a style="margin-left: -10px; font-size: 18px;">st</a></div>
+        <div class="user-pic"><img id="profilePicture" [src]="sanitizer.bypassSecurityTrustUrl(user.image)"/></div>
+      </div>
+      <div flex="70" style="    padding-bottom: 5px;">
+        <p class="user-name"> {{user ? user.fullName : ''}}</p>
+        <p class="user-point"> {{points}} Points </p>
+
+        <div class="badges">
+          <span class="badge" *ngFor="let chapter of chapters">
+          <span *ngIf="chapter !== undefined">
+            <svg class="progressDummy" height="30" width="30">
+              <circle
+                cx="15" cy="15" r="14"
+                fill="#ced7dc"
+                stroke-width="2"
+                [attr.stroke]="chapter.knowladgeColor"
+              />
+            </svg>
+            <md-icon class="svg md-30"
+                     [id]="'profile_chapter_'+chapter.id"
+                     [svgIcon]="'chapter_'+chapter.id"
+                     [color]="chapter.knowladgeColor"></md-icon>
+          </span>
+        </span>
+        </div>
+      </div>
+    </div>
+  </md-card>
+
+</div>

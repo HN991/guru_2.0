@@ -1,6 +1,7 @@
 <div *ngIf="questions !== undefined && questions.length > 0" style="margin-top: 20px;">
     
-  <button md-raised-button *ngIf="showAnswers == false" (click)="showAnswers = true">Show correct answers</button>
+  <button md-raised-button 
+  (click)="showAnswers = !showAnswers">{{showAnswers === false ? 'Show' : 'Hide'}} correct answers</button>
   
   <div *ngFor="let question of questions;">
     <p>{{question.id}} {{question.title}}</p>

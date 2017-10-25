@@ -1,0 +1,90 @@
+#leaderboard {
+
+  .leaderboard-components {
+    width: 45%;
+    display: inline-block;
+    margin: 20px;
+  }
+  .student-place {
+    position: absolute;
+    background-color: #0288d1;
+    color: #fff;
+    text-align: center;
+    padding: 15px;
+    border-radius: 50%;
+    left: -15px;
+    top: -15px;
+    font-size: 30px;
+    height: 35px;
+    width: 35px;
+    .number {
+      font-size: 30px;
+    }
+  }
+  .user-pic {
+    padding: 10px;
+    #profilePicture {
+      width: 100%;
+      border-radius: 10px;
+    }
+  }
+  .badges {
+    text-align: center;
+    width: 100%;
+    border-right: none !important;
+    display: inline-block;
+    margin-left: -10px;
+
+    .badge {
+      position: relative;
+      display: inline-flex;
+      float: left;
+      span {
+        padding: 10px;
+        height: 22px;
+        width: 22px;
+
+        md-icon {
+          position: absolute;
+          left: 10px;
+          top: 10px;
+        }
+      }
+    }
+  }
+  .user-name {
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: -5px;
+    margin-top: 6px;
+  }
+  .user-point {
+    font-size: 12px;
+    margin-bottom: 0px;
+  }
+}
+
+
+@media only screen and (max-width: 850px) {
+  #leaderboard {
+    .leaderboard-components {
+      width: 44%;
+    }
+  }
+}
+
+@media only screen and (max-width: 704px) {
+  #leaderboard {
+    .leaderboard-components {
+      width: 43%;
+    }
+  }
+}
+
+@media only screen and (max-width: 608px) {
+  #leaderboard {
+    .leaderboard-components {
+      width: 90%;
+    }
+  }
+}

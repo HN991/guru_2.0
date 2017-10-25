@@ -46,9 +46,10 @@ export class AlertService {
   }
 
   private static _progressDialogRef:MdDialogRef<any>;
-  public static showProgress(mode = "indeterminate"){
+  public static showProgress(text = "", mode = "indeterminate"){
     this._progressDialogRef = this.dialog.open(AlertProgressComponent);
     this._progressDialogRef.componentInstance.mode = mode;
+    this._progressDialogRef.componentInstance.text = text;
     let ds = this._progressDialogRef.afterClosed().subscribe(val => {
       ds.unsubscribe();
     });
@@ -104,6 +105,7 @@ export class AlertDialogComponent implements OnInit {
 })
 export class AlertProgressComponent implements OnInit {
   public mode = ''; // determinate, indeterminate, buffer, query
+  public text = '';
   public value = 0;
 
   constructor(public dialogRef: MdDialogRef<AlertDialogComponent>) { }

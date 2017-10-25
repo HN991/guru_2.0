@@ -118,6 +118,9 @@ export class OverlayNotepadComponent implements OnInit {
         case 'clear':
           this.clear();
           break;
+        default :
+          this.activate_brush(null);
+          break;
       }
     }));
 

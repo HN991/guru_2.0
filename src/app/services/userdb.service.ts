@@ -79,6 +79,7 @@ export class UserdbService extends PouchDBService {
 
   public updateKnowladge(c_id,u_id,l_id, _know){
     this.getKnowladge().then(map=>{
+      // Pre definition for map
       if (map[c_id] == undefined) {
         let lessons = [];
         lessons[l_id] = {knowladge:[0]};
@@ -97,6 +98,11 @@ export class UserdbService extends PouchDBService {
         map[c_id].units[u_id].lessons[l_id] = {knowladge:[0]};
       }
 
+      // --------------------
+
+      // Adding lesson knowladge
+      map[c_id].units[u_id].lessons[l_id].knowladge.push(_know);      
+
       // If old knowladge have marked, we should remove it from chapter and unit
       let oldKnowladge = 0
       if (map[c_id] != undefined 
@@ -107,9 +113,22 @@ export class UserdbService extends PouchDBService {
         oldKnowladge = o[o.length-1];
       }
 
+      // get lesson count that actually have knowladge
+      /* let lessonCount = 0; //map[c_id].units[u_id].lessons.length;
+      for (let index = 0; index < map[c_id].units[u_id].lessons.length; index++) {
+        let element = map[c_id].units[u_id].lessons[index];
+        if (element.knowladge > -1) lessonCount++;
+      } */
       let lessonCount = map[c_id].units[u_id].lessons.length;
+      
+      // get unit count that actually have knowladge
+      /* let unitCount = 0; //map[c_id].units.length;
+      for (let index = 0; index < map[c_id].units.length; index++) {
+        let element = map[c_id].units[index];
+        if (element.knowladge > -1) unitCount++;
+      } */
       let unitCount = map[c_id].units.length;
-
+      
       let unitKnow = _know;
       for (let index = 0; index < map[c_id].units[u_id].lessons.length; index++) {
         if (index !== l_id){
@@ -120,7 +139,7 @@ export class UserdbService extends PouchDBService {
 
       unitKnow = unitKnow/lessonCount;
       let chapterKnow = unitKnow;
-      for (let index = 0; index < map[c_id].units.length; index++) {
+      for (let index = 0; index < map[c_id].units.length; index++) {8
         if (index !== u_id){
           let unit = map[c_id].units[index];
           if (unit !== undefined && unit !== null) chapterKnow += unit.knowladge[unit.knowladge.length - 1];
@@ -132,8 +151,6 @@ export class UserdbService extends PouchDBService {
       
       map[c_id].units[u_id].knowladge.push(unitKnow);
       
-      map[c_id].units[u_id].lessons[l_id].knowladge.push(_know);
-
       let data:knowladgeEventData = new knowladgeEventData();
       data.chapter = c_id;
       data.unit = u_id;

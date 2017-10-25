@@ -2,27 +2,27 @@
 
   <p style="margin-top: 4px; font-size: 14px;">Add a Tag</p>
 
-  <div class="tags-div" >
-      <button md-button *ngFor="let tag of tags" class="tag-btn" tapSound="button" (click)="selectTag(tag._id, tag.color)" value="{{tag._id}}" >{{tag._id}}
-         <span class="color-box" [style.backgroundColor]="tag.color" ></span>
-      </button>
+  <div class="tags-div">
+    <button md-button *ngFor="let tag of tags" class="tag-btn" tapSound="button" (click)="selectTag(tag._id, tag.color)" value="{{tag._id}}">{{tag._id}}
+      <span class="color-box" [style.backgroundColor]="tag.color"></span>
+    </button>
   </div>
 
   <br>
 
-<form class="add-newtag-form">
-      <md-input-container class="full-width">
-        <input type="text" mdInput #tagname placeholder="Create New">
-      </md-input-container>
-</form>
+  <form class="add-newtag-form">
+    <md-input-container class="full-width">
+      <input type="text" mdInput #tagname placeholder="Create New">
+    </md-input-container>
+  </form>
 
   <P class="color-picker-topic">Pick a color </P>
 
-  <div #colorselect floatPlaceholder="never" [(ngModel)]="color" class="header-select-color" tapSound="button">
+  <div #colorselect floatPlaceholder="never" class="header-select-color" tapSound="button">
 
-      <md-option class="md-fab" *ngFor="let color of colorPalette; let i = index" >
-        <span class="color-box" [style.backgroundColor]="color" (click)="setcolor(color,i)" [ngClass]="{'active': colorindex==i}"></span>
-      </md-option>
+    <md-option class="md-fab" *ngFor="let color of colorPalette; let i = index">
+      <span class="color-box" [style.backgroundColor]="color" (click)="setcolor(color,i)" [ngClass]="{'active': colorindex==i}"></span>
+    </md-option>
 
   </div>
 
