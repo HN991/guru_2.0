@@ -11,7 +11,7 @@ export class QuestionBankDBService extends PouchDBService {
   public constructor(private zone: NgZone) {
     super();
     if (!this.isInstantiated) {
-        this.databaseName = "stb_science_questionbank";
+        this.databaseName = "stb_science_adaptive";
         this.init();
         this.createIndex();
         this.isInstantiated = true;
