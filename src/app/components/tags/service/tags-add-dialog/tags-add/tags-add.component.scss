@@ -69,16 +69,18 @@
   color: #444;
 }
 /deep/.mat-option.mat-selected:not(.mat-option-multiple) {
-     background: none !important; 
+     background: none !important;
 }
 /deep/.mat-option:hover:not(.mat-option-disabled), .mat-option:focus:not(.mat-option-disabled) {
-    background: none !important; 
+    background: none !important;
 }
 /deep/.mat-option-ripple{
   display: none;
 }
-/deep/.active{
-  box-shadow: 0px 0px 0px 3px #9a9a9a !important;
+.color-box {
+  &.active {
+    box-shadow: 0px 0px 0px 3px #9a9a9a !important;
+  }
 }
 
 .header-select-color{
