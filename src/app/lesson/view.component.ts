@@ -335,7 +335,7 @@ export class ViewComponent implements AfterViewInit {
       this.nextSlide();
     } else if (_data == 'end'){
       if (this.slide.type === 'video') {
-        const docid = this.c_chapter + '_' + this.c_unit + '_' + this.lesson + '_' + this.currentSlide;
+        const docid = this.c_chapter + '_' + this.c_unit + '_' + this.c_lesson + '_' + this.currentSlide;
         this.userdbService.safePut(docid,function(doc){
           if (doc.type === undefined) {
             doc.type = 'completion';
