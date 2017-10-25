@@ -167,9 +167,9 @@ export class QuizComponent implements OnInit {
         subPath += "_"+this.lessonid
         // Loading question bank
         this.data.lesson = ChapterListService.getLessonById(this.chapterid, this.unitid, this.lessonid)
-        if (this.data.lesson.exam){
-          if (this.data.lesson.exam.max) this.question_maxitems_count = this.data.lesson.exam.max;
-          if (this.data.lesson.exam.time) this.settings.time = this.parseTime(this.data.lesson.exam.time);
+        if (this.data.lesson.exam !== undefined && this.data.lesson.exam.length > 0){
+          if (this.data.lesson.exam[0].max) this.question_maxitems_count = this.data.lesson.exam[0].max;
+          if (this.data.lesson.exam[0].time) this.settings.time = this.parseTime(this.data.lesson.exam[0].time);
         }
         this.loadQuestionBank(this.chapterid, this.unitid, this.lessonid).then(val =>{
           this.dataFound = val;
