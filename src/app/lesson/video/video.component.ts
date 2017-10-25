@@ -90,6 +90,5 @@ export class VideoComponent implements ContentComponentInterface, OnDestroy {
   }
 
   private markCompleted(){
-
   }
 }
