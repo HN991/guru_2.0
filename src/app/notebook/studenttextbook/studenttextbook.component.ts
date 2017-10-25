@@ -93,7 +93,7 @@ private addeditor(){
     StudenttextbookDBService.studentTextBook$.emit(true);
     tinymce.init({
       selector: '#my-notetextbox',
-      skin_url: '/assets/skins/lightgray',
+      skin_url: 'assets/skins/lightgray',
       width:'95vw',
       menubar:false,
       height:(this.parentElementHeight-174),
