@@ -65,6 +65,8 @@ export class ViewComponent implements AfterViewInit {
 
   subscriptions = [];
   type;// = 'lesson';
+  activityCount:number=0;
+  activityFound:boolean=true;
 
   constructor(private http: Http,
     private questionBankService: QuestionBankDBService,
@@ -123,6 +125,7 @@ export class ViewComponent implements AfterViewInit {
               }
             };
           }
+         
         //}
       }
       this.startSlides();
@@ -136,6 +139,12 @@ export class ViewComponent implements AfterViewInit {
   ngAfterViewInit() {
     //this.adaptiveService.test();
     //  this.fsToggle = setTimeout(()=>this.toggleFullscreen(), 3000);
+     if(this.activityCount==0){
+            this.activityFound =false;
+            this.loaded=true;
+          }else{
+            this.activityFound =true;
+    }
   }
 
   ngOnDestroy(){
@@ -177,11 +186,13 @@ export class ViewComponent implements AfterViewInit {
 
     if (this.type == 'lesson'){
       this.createBreadCrumb();
+       this.adaptive = slide.adaptive || false;
     } else {
       this.pageService.updatePageTitle('Activities');
+       this.adaptive = false;
     }
 
-    this.adaptive = slide.adaptive || false;
+   
     this.inAdaptiveSession = false;
 
     this.bookmarkService.setData({
@@ -213,9 +224,11 @@ export class ViewComponent implements AfterViewInit {
         this.currentModule = this.loadComponent(new ContentItem(VideoComponent, {sources: sources}));
         break;
       case 'activity':
+        if (this.type == 'activities') this.activityCount++;
         this.currentModule = this.loadComponent(new ContentItem(html5Component, {path: this.path, url: this.path + slide.data.url, id: slide.data.id, call: slide.data.call}));
         break;
       case 'interactive':
+        if (this.type == 'activities') this.activityCount++;
         this.currentModule = this.loadComponent(new ContentItem(InteractiveComponent, {data:slide.data,c_chapter:this.c_chapter, c_unit:this.c_unit, c_lesson:this.c_lesson, currentSlide:this.currentSlide}));
         break;
     }
@@ -264,14 +277,18 @@ export class ViewComponent implements AfterViewInit {
   }
 
   nextSlide(){
-    if (!this.inAdaptiveSession) {
-      this.testAdaptive()
-      /* .then((val:boolean)=>{
-        //this.inAdaptiveSession = val;
-      }).catch(()=>{
+     if(this.type == 'lesson'){
+      if (!this.inAdaptiveSession) {
+        this.testAdaptive()
+        /* .then((val:boolean)=>{
+          //this.inAdaptiveSession = val;
+        }).catch(()=>{
+          this._startNextSlide();
+        }); */
+      } else {
         this._startNextSlide();
-      }); */
-    } else {
+      }
+    }else{
       this._startNextSlide();
     }
   }
