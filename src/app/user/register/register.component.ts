@@ -97,7 +97,7 @@ export class RegisterComponent implements OnInit {
   }
 
   login() {
-    this.router.navigate([""])
+    this.router.navigate(["login"])
   }
 
   // name:string = ''; 
