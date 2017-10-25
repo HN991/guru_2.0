@@ -21,8 +21,11 @@
                                     </button>
                                 </span>
                                 <span flex style="padding: 0 20px;">
-                                    <button *ngIf="reviewMode == false" md-raised-button primary id="submit"
+                                    <button flex="70" *ngIf="reviewMode == false" md-raised-button primary id="submit"
                                     class="btn bgc-blue-600 tc-grey-50" (click)="submitAnswer()" tapSound="button">තහවුරු කරන්න</button>
+
+                                    <button flex="25" *ngIf="reviewMode == false" md-raised-button primary id="submit"
+                                    class="btn bgc-deep-orange-600 tc-grey-50" (click)="exitExam()" tapSound="button">ඉවත්වන්න</button>
                                 </span>
                                 <span *ngIf="reviewMode == true" flex="20">
                                     <button md-raised-button primary class="btn tc-grey-50"

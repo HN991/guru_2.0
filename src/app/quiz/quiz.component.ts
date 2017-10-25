@@ -4,6 +4,7 @@ import { DomSanitizer } from '@angular/platform-browser';
 import { Chapter, Unit, Lesson, ChapterListService } from '../services/coursedb.service';
 import { PageService } from '../services/page.service';
 import { UserdbService } from '../services/userdb.service';
+import { AlertService } from '../services/alert/alert.service';
 import { AdaptiveLearningService } from '../services/adaptive-learning.service';
 
 import { QuizHeaderComponent } from './header/header.component';
@@ -279,10 +280,11 @@ export class QuizComponent implements OnInit {
     }
 
     let quest = this.pickARandomQuestion();
+    let uid = quest.unit[0].toString();
+    let unitName = ChapterListService.getUnitById(this.chapterid, uid).name;
     quest.id = this.userQuestion.length + 1;
     this.userQuestion.push(quest);
     if (quest.userAnswer == undefined) quest.userAnswer = [];
-    
     if (quest.multiple){
       quest.type = 'checkbox';
     } else {
@@ -290,18 +292,17 @@ export class QuizComponent implements OnInit {
     }
 
     // Adding into serverd units
-    let uid = quest.unit[0].toString();
     let s_u = this.questionServedUnits[uid];
     
     if (s_u == undefined) 
-      s_u = {count:1, correct:0, unitname: ChapterListService.getUnitById(this.chapterid, uid).name};
+      s_u = {count:1, correct:0, unitname: unitName};
     else 
       s_u.count++;
 
     this.questionServedUnits[uid] = s_u;
     
     this.view.question = quest;
-    this.view.qnumber = `Question ${this.servedQuestionCount} out of ${this.question_maxitems_count}`;
+    this.view.qnumber = `${this.servedQuestionCount} / ${this.question_maxitems_count}`;
     this.view.ngOnInit();
     //this.update();
   
@@ -530,6 +531,13 @@ export class QuizComponent implements OnInit {
       this.reviewCurrentSlide--;
       this.startReview();
     }
+  }
+
+  exitExam(){
+    let msg = AlertService.alert("ඉවත්වන්න", "ඔබට ඉවත්වීමට අවශ්‍යද ?", [AlertService.BTN_YES,AlertService.BTN_NO]);
+    msg.then(ret=>{
+      if (ret == AlertService.BTN_YES) this.processResult();
+    });
   }
 
   private resultCallBack(data){

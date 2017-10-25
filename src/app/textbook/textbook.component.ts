@@ -9,6 +9,7 @@ import { UserdbService }                  from '../services/userdb.service';
 import { IconService }                    from '../services/icon.service';
 import { PageService }                    from '../services/page.service';
 import { TextbookService } from '../services/textbook.service';
+import { AlertService } from '../services/alert/alert.service';
 
 @Component({
   selector: 'app-textbook',
@@ -609,9 +610,14 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
   }
 
   clear(){
-    this.clear_canvas();
-    this.lines[this.lines.length] = false;
-    this.save(true);
+    AlertService.alert("","ඔබට මෙය සම්පූර්ණයෙන්ම මකා දැමීමට අවශ්‍යද ?",[AlertService.BTN_YES, AlertService.BTN_CANCEL])
+    .then(ret=>{
+      if (ret == AlertService.BTN_YES){
+        this.clear_canvas();
+        this.lines[this.lines.length] = false;
+        this.save(true);
+      }
+    })
   }
   clear_canvas(){
     this.ctx.clearRect(0, 0, this.ctx.canvas.width, this.ctx.canvas.height);

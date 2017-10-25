@@ -4,7 +4,7 @@
     <div style="height: 100%;" [ngClass]="{'hidden':!loaded}">
       <div id="canvas-wrapper" style="position: relative;" [ngClass]="iconClass">
         <canvas id="canvas" [ngClass]="{'scroll':scrollable==true}" 
-          style="z-index: 999;background-color: rgba(200,200,200,0.1); position: absolute; top:18px; left: 0;"
+          style="z-index: 999;background-color: rgba(200,200,200,0.5); position: absolute; top:18px; left: 0;"
           (mousedown)="canvasMousedown($event)" 
           (mousemove)="canvasMousemove($event)" 
           (mouseup)="canvasMouseup($event)" 
