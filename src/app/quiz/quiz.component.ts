@@ -39,7 +39,9 @@ export class QuizComponent implements OnInit {
   settings:any;
   question_bank_pool:Question[] = [];     // Pool for randomly pick a question. Pop out will happen using this pool.
   userQuestion:Question[] = [];           // Questions that gives to user
+  questionServedUnits:Object = {};    // Served units
   question_maxitems_count = 10;
+  servedQuestionCount:number;
 
   current_id = 1;
   question:Question;
@@ -55,7 +57,7 @@ export class QuizComponent implements OnInit {
   status:string = "Loading ..."
 
   quizExceptions:Array<any> = [];
-  servedQuestionCount:number;AdaptiveLearningService
+  AdaptiveLearningService
 
   @ViewChild('header') header: QuizHeaderComponent;
   @ViewChild('footer') footer: FooterComponent;
@@ -286,6 +288,17 @@ export class QuizComponent implements OnInit {
     } else {
       quest.type = 'radio';
     }
+
+    // Adding into serverd units
+    let uid = quest.unit[0].toString();
+    let s_u = this.questionServedUnits[uid];
+    
+    if (s_u == undefined) 
+      s_u = {count:1, correct:0, unitname: ChapterListService.getUnitById(this.chapterid, uid).name};
+    else 
+      s_u.count++;
+
+    this.questionServedUnits[uid] = s_u;
     
     this.view.question = quest;
     this.view.qnumber = `Question ${this.servedQuestionCount} out of ${this.question_maxitems_count}`;
@@ -388,12 +401,20 @@ export class QuizComponent implements OnInit {
     
     let questionList:Array<any> = [];
     
-    this.userQuestion.forEach((e:Question) => {
+    for(let i=0; i < this.userQuestion.length; i++) {
+      let e:Question = <Question> this.userQuestion[i];
+    //this.userQuestion.forEach((e:Question) => {
       questionList.push(e._id);
       // days, complexity, isCorrect
       X2Data.push([ e.adaptive_days, this.C, e.isCorrect ? 1 : 0]);
-      if (e.isCorrect) corrects++;
-    });
+      if (e.isCorrect) {
+        corrects++;
+        if (this.questionServedUnits[e.unit[0]].correct == undefined)
+          this.questionServedUnits[e.unit[0]].correct = 1;
+        else this.questionServedUnits[e.unit[0]].correct++
+      }
+    //});
+    }
 
     const c_grade = this.grade(corrects, this.userQuestion.length, this.settings.maxgrade);
     const isPassed = c_grade >= this.settings.passgrade;
@@ -411,10 +432,21 @@ export class QuizComponent implements OnInit {
       strake        : this.strake,
       settings      : this.settings,
       answerPattern : this.answerPattern,
+      extrafeedback : '',
       feedback      : isPassed ? 'සුබ පැතුම්. මෙම පාඩම සම්බන්දයෙන් ඔබගේ දැනුම ඉහල මට්ටමක පවතී.' :
                                 'මෙම පාඩම සම්බන්දයෙන් ඔබගේ දැනුම සාමාන්‍ය මට්ටමක පවතී.' 
     };
 
+    let extrafeedback = "";
+    if (this.unitid == undefined) {
+      for (let s_u in this.questionServedUnits){
+        //extrafeedback += `<p>${this.questionServedUnits[s_u]} question(s) served from Unit : ${s_u}</p>`;
+        let s = this.questionServedUnits[s_u];
+        extrafeedback += `<p>${s.unitname} = ${this.percentage(s.correct, s.count)}%</p>`;
+      }
+    }
+    this.resultsData.extrafeedback = extrafeedback;
+    
     this.data.marks = this.resultsData.marks;
     this.data.max_mark = this.resultsData.max_mark;
 
@@ -513,10 +545,10 @@ export class QuizComponent implements OnInit {
 
   // support functions
   private grade(a, c, m){
-    return Math.round(a * m / c);
+    return Math.round(a * m / c).toFixed(2);
   }
   private percentage(val, max){
-    return Math.round(val * 100 / max);
+    return Math.round(val * 100 / max).toFixed(2);
   }
   private parseTime(timestamp:any){
     if (typeof timestamp == "number"){
