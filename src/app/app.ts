@@ -78,7 +78,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     sanitizer: DomSanitizer,
     private appDefaultsService: AppDefaultsService,
     private bookmarkService: BookmarkService,
-    private TagsService: TagsService,
+    private tagsService: TagsService,
     private router: Router,
     private pageService: PageService,
     private chapterListService: ChapterListService,
@@ -151,6 +151,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
           this.userDB.init();
           this.router.navigate(['home']);
           bookmarkService.getAllBookmarks();
+          tagsService.getAllTags();
         } else if (ev.action === "logout"){
           this.userLoggerd = false;
           this.userDB.close();
