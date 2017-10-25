@@ -40,8 +40,9 @@
                         <div id="results_text">
                             <div id="header">{{resultsData.feedback}}</div>
                             <div id="feedback">
-                            සුහුරු පෙළ පොත මගින් ඔබට නිර්දේශනය කොට ඇති කොටස වෙත යොමු වී ඔබගේ දැනුම වර්ධනය කර ගැනීමට උනන්දු වන්න
+                                සුහුරු පෙළ පොත මගින් ඔබට නිර්දේශනය කොට ඇති කොටස වෙත යොමු වී ඔබගේ දැනුම වර්ධනය කර ගැනීමට උනන්දු වන්න
                             </div>
+                            <div [innerHTML]="resultsData.extrafeedback"></div>
                             <p id="marks">ඔබේ ලකුණු : {{resultsData.percentage}}%</p>
                         </div>
 
