@@ -85,11 +85,11 @@ export class EditDialogComponent implements OnInit {
       let oldpass = (<HTMLInputElement>document.getElementById('oldpass')).value;
       let newpass = (<HTMLInputElement>document.getElementById('newpass')).value; 
       if (oldpass !== '' && newpass !== '') {
-        if (oldpass !== newpass && newpass.length >= 6){
+        if (oldpass == newpass && newpass.length >= 6){
           data.password = newpass;
           data.newPassword = newpass;
         } else {
-          this.pwderr = 'New password should not equal to old password and at least 6 char need.';
+          this.pwderr = 'password should not equal and at least 6 char need.';
           return false;
         }
       }

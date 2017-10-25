@@ -90,7 +90,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
 
       this.appLoading = true;
       this.userLoggerd = false;
-      LogginService.softLogout();
+     // LogginService.softLogout();
       this.start_time = (new Date()).getTime();
       console.info('Starting');
 

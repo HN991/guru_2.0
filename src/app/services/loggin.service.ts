@@ -34,36 +34,42 @@ export class LogginService {
     return LogginService._isLogged;
   }
 
-  public static softLogout(){
-    LogginService._isLogged = false;
-  }
+  // public static softLogout(){
+  //   LogginService._isLogged = false;
+  // }
 
   public logout(){
-    LogginService._isLogged = false;
-    sessionStorage.removeItem('_12');
-    sessionStorage.removeItem('_21');
+    // LogginService._isLogged = false;
+    // sessionStorage.removeItem('_12');
+    // sessionStorage.removeItem('_21');
+    this.authDB.logout(function(err,response){
+        if(err){
+
+        }
+        console.log(response);
+    });
     LogginService.loginEvent.emit({action:'logout', value: true});
   }
 
   // tslint:disable-next-line:member-ordering
-  public testConnection(http:Http){
-    let progress = AlertService.showProgress();
-    return new Promise<any>((resolve, reject) => {
-      http.get(LogginService.serverURL)
-      .timeout(5000)
-      .subscribe(
-        data => {
-          progress.close();
-          resolve(true);
-        },
-        error =>{
-          console.debug('ERROR', error);
-          progress.close();
-        },
-        () => console.log('END')
-      );
-    });
-  }
+  // public testConnection(http:Http){
+  //   let progress = AlertService.showProgress();
+  //   return new Promise<any>((resolve, reject) => {
+  //     http.get(LogginService.serverURL)
+  //     .timeout(5000)
+  //     .subscribe(
+  //       data => {
+  //         progress.close();
+  //         resolve(true);
+  //       },
+  //       error =>{
+  //         console.debug('ERROR', error);
+  //         progress.close();
+  //       },
+  //       () => console.log('END')
+  //     );
+  //   });
+  // }
 
   public checkExistingCredentials(){
     return new Promise<any>((resolve, reject) => {
@@ -272,42 +278,64 @@ export class LogginService {
     let progress = AlertService.showProgress();
     let dbname = new PouchDB(LogginService.serverURL + 'dbusers');
     return new Promise<any>((resolve, reject) => {
-      dbname.get(data.userName).then((udata:any)=>{
-        udata._id = data.userName;
-        udata.fullName = data.fullName;
-        udata.school = data.school;
-        udata.email = data.email;
-        udata.grade = data.grade;
-        udata.birthday = data.birthday;
-        udata.image = data.image;
+      this.authDB.getUser(data.userName)
+        .then((udata:any)=>{
+            this.authDB.putUser(data.userName, {
+                metadata : {
+                fullName :data.fullName,
+                school :  data.school,
+                email : data.email,
+                grade :data.grade,
+                birthday : data.birthday,
+                image : data.image
+              }
+            })
+            .then((response:any)=>{
+                LogginService.userData.birthday = data.birthday;
+                LogginService.userData.email = data.email;
+                LogginService.userData.fullName = data.fullName;
+                LogginService.userData.grade = data.grade;
+                LogginService.userData.image = data.image;
+                LogginService.userData.school = data.school;
+               
+                if(data.password !== undefined) {
+                  this.authDB.changePassword(data.userName, data.newPassword)
+                  .then((response:any)=>{
+                    console.log(response);
+                    progress.close();
+                    AlertService.info('Success', 'Your profile successfully updated.', [AlertService.BTN_OK]);
+                    resolve(true);
+                    LogginService.loginEvent.emit({action:'profile_update', value: LogginService.userData});
+                  })
+                  .catch((err:any)=>{
+                      resolve(false);
+                      console.log(err);
+                  });
+                }else{
+                   progress.close();
+                  AlertService.info('Success', 'Your profile successfully updated.', [AlertService.BTN_OK]);
+                  resolve(true);
+                  LogginService.loginEvent.emit({action:'profile_update', value: LogginService.userData});
+                    
+                }
+            })
+            .catch((err:any)=>{
+              console.log(err);
+                AlertService.error('Error',err.toString());
+                progress.close();
+                resolve(false);
+            });
 
-        if  (data.password !== undefined && 
-              (
-                udata.password == LogginService.makePasswordHash(udata._id, data.password) ||
-                udata.password == LogginService.oldPasswordHash(udata._id, data.password)
-              ) 
-            ) {
-          udata.password = LogginService.makePasswordHash(udata._id, data.newPassword);
-        }
-
-        dbname.put(udata).then(r=>{
-          LogginService.userData.birthday = udata.birthday;
-          LogginService.userData.email = udata.email;
-          LogginService.userData.fullName = udata.fullName;
-          LogginService.userData.grade = udata.grade;
-          LogginService.userData.image = udata.image;
-          LogginService.userData.school = udata.school;
-          progress.close();
-          AlertService.info('Success', 'Your profile successfully updated.', [AlertService.BTN_OK]);
-
-          LogginService.loginEvent.emit({action:'profile_update', value: LogginService.userData});
-
-          resolve(true);
-        }).catch(e=>{
-          AlertService.error('Error', e.toString());
-          progress.close();
-          resolve(false);
-        })
+             
+            
+        // if  (data.password !== undefined && 
+        //       (
+        //         udata.password == LogginService.makePasswordHash(udata._id, data.password) ||
+        //         udata.password == LogginService.oldPasswordHash(udata._id, data.password)
+        //       ) 
+        //     ) {
+        //   udata.password = LogginService.makePasswordHash(udata._id, data.newPassword);
+        // }
       })
       .catch(function (err) {
         AlertService.error('Error', err.toString());
