@@ -139,7 +139,7 @@ export class ViewComponent implements AfterViewInit {
   ngAfterViewInit() {
     //this.adaptiveService.test();
     //  this.fsToggle = setTimeout(()=>this.toggleFullscreen(), 3000);
-     if(this.activityCount==0){
+     if(this.activityCount==0 && this.type == 'activities'){
             this.activityFound =false;
             this.loaded=true;
           }else{
