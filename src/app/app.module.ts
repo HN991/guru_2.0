@@ -49,7 +49,6 @@ import { PouchDBService } from './services/pouchdbservice.service';
 import { OverlayNotpadService } from './services/overlay-notpad.service';
 import { LearningPointsService } from './services/learning-points.service';
 
-
 @NgModule(
   {
     imports: [
