@@ -89,7 +89,7 @@
         <p class="menu-topic">My Lessons</p>
         <md-list tapSound="button">
           <span *ngFor="let chapter of chapters">
-          <md-list-item *ngIf="chapter" (click)="updateChart(chapter.id)">{{chapter.name}}</md-list-item>
+          <md-list-item *ngIf="chapter" (click)="updateChart(chapter.id)" [ngClass]="{'clicked': chapter.id == chartData.length }">{{chapter.name}}</md-list-item>
           </span>
         </md-list>
       </div>
