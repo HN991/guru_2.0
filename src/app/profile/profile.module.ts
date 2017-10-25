@@ -8,6 +8,7 @@ import { DirectivesModule } from '../directives/directives.module';
 import { EditDialogComponent } from './edit-dialog/edit-dialog.component';
 import { Ng2ImgMaxModule } from 'ng2-img-max';
 import { LeaderboardComponent } from './leaderboard/leaderboard.component';
+import { CalendarHeatmap } from 'angular2-calendar-heatmap';
 
 @NgModule({
   imports: [
@@ -21,7 +22,8 @@ import { LeaderboardComponent } from './leaderboard/leaderboard.component';
   declarations: [
     ProfileComponent,
     EditDialogComponent,
-    LeaderboardComponent
+    LeaderboardComponent,
+    CalendarHeatmap
   ],
   entryComponents:[
     EditDialogComponent
