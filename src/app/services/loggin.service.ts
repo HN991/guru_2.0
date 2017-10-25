@@ -22,8 +22,11 @@ export class LogginService {
 
   private subscriptions = [];
 
+  private authDB;
+
   constructor() {
     LogginService._isLogged = false;
+    this.authDB = new PouchDB(LogginService.serverURL + '_users') as any;
   }
 
   // tslint:disable-next-line:member-ordering
@@ -46,7 +49,7 @@ export class LogginService {
   public testConnection(http:Http){
     let progress = AlertService.showProgress();
     return new Promise<any>((resolve, reject) => {
-      http.get(AppDefaultsService.serverURL)
+      http.get(LogginService.serverURL)
       .timeout(5000)
       .subscribe(
         data => {
@@ -83,6 +86,7 @@ export class LogginService {
       let u = sessionStorage.getItem('_12');
       if (u) {
         let p = sessionStorage.getItem('_21');
+        
         this.login({username:u, password:p}).then(val =>{
           resolve(val===200);        
         })
@@ -103,89 +107,167 @@ export class LogginService {
         password: credentials[1]
       }
     }
-    let dbname = new PouchDB(AppDefaultsService.serverURL + 'dbusers');
     return new Promise<any>((resolve, reject) => {
-      dbname.get(credentials.username)
-      .then((udata:any) => {
+      this.authDB.login(credentials.username, credentials.password)
+      .then(response => {
+        console.log(response);
         LogginService._isLogged = false;
-        if(udata === undefined){
-          resolve(404);
-        } else if (
-          (
-            udata.password === LogginService.makePasswordHash(credentials.username, credentials.password) ||
-            udata.password === LogginService.oldPasswordHash(credentials.username, credentials.password)
-          )
-        ){
+
+        this.authDB.getUser(credentials.username)
+        .then(udata => {
+          console.log(udata);
           LogginService._isLogged = true;
           LogginService.userData = new User();
-          LogginService.userData.userName = udata._id;
+          LogginService.userData.userName = credentials.username;
           LogginService.userData.fullName = udata.fullName;
           LogginService.userData.email = udata.email;
           LogginService.userData.school = udata.school;
           LogginService.userData.birthday = udata.birthday;
           LogginService.userData.grade = udata.grade;
           LogginService.userData.image = udata.image;
+          console.log('Login',LogginService.userData);
           sessionStorage.setItem('_12', credentials.username);
           sessionStorage.setItem('_21', credentials.password);
           LogginService.loginEvent.emit({action:'login', value: true});
           resolve(200);
-        }else{
-          resolve(500);
-        }
+        })
+        .catch(error => {
+          console.log(error);
+          reject(false);
+        });
       })
-      .catch(function (err) {
-        console.log('Incorrect');
-        LogginService._isLogged = false;
-        resolve(404);
+      .catch(error => {
+        console.log(error);
+        reject(false);
       });
     });
+    
+    // , function (err, response) {
+    //   if (err) {
+    //     if (err.name === 'unauthorized') {
+    //       // name or password incorrect
+    //     } else {
+    //       // cosmic rays, a meteor, etc.
+    //     }
+    //   }
+    // });
+
+    // let dbname = new PouchDB(AppDefaultsService.serverURL + 'dbusers');
+    // return new Promise<any>((resolve, reject) => {
+    //   dbname.get(credentials.username)
+    //   .then((udata:any) => {
+    //     LogginService._isLogged = false;
+    //     if(udata === undefined){
+    //       resolve(404);
+    //     } else if (
+    //       (
+    //         udata.password === LogginService.makePasswordHash(credentials.username, credentials.password) ||
+    //         udata.password === LogginService.oldPasswordHash(credentials.username, credentials.password)
+    //       )
+    //     ){
+    //       LogginService._isLogged = true;
+    //       LogginService.userData = new User();
+    //       LogginService.userData.userName = udata._id;
+    //       LogginService.userData.fullName = udata.fullName;
+    //       LogginService.userData.email = udata.email;
+    //       LogginService.userData.school = udata.school;
+    //       LogginService.userData.birthday = udata.birthday;
+    //       LogginService.userData.grade = udata.grade;
+    //       LogginService.userData.image = udata.image;
+    //       sessionStorage.setItem('_12', credentials.username);
+    //       sessionStorage.setItem('_21', credentials.password);
+    //       LogginService.loginEvent.emit({action:'login', value: true});
+    //       resolve(200);
+    //     }else{
+    //       resolve(500);
+    //     }
+    //   })
+    //   .catch(function (err) {
+    //     console.log('Incorrect');
+    //     LogginService._isLogged = false;
+    //     resolve(404);
+    //   });
+    // });
   }
 
   // tslint:disable-next-line:member-ordering
   public registerUser(regData){
-    console.log('Your name is: ' + regData[0]);
-    let dbname = new PouchDB(LogginService.serverURL + LogginService.databaseName, {skip_setup: true});
-    console.log('New server is : ' + LogginService.serverURL + LogginService.databaseName);
+
+    const username = regData[0];
+    const newuser = {
+      fullName: regData[1],
+      email: regData[2],
+      school: regData[3],
+      birthday: regData[4],
+      grade: regData[5],
+      image: ''
+    };
+
     return new Promise<any>((resolve, reject) => {
-      this.validateUsername(regData[0]).then(data => {
-        if(data){
-          let newuser = {
-            _id: regData[0],
-            fullName: regData[1],
-            email: regData[2],
-            school: regData[3],
-            birthday: regData[4],
-            grade: regData[5],
-            password: LogginService.makePasswordHash(regData[0].toString(), regData[6].toString()),
-            image: ''
-          }
-          dbname.put(newuser).then(function (response) {
-            // handle response
-            console.log('Succesfully created user');
-            AlertService.info('Success', 
-              'You have registered successfully. Please use your credentials to login to the system.',
-            [AlertService.BTN_OK]);
+      this.authDB.signup(regData[0], regData[6], {
+        metadata : newuser
+      }).then(response => {
+        console.log(response);
+        console.log('Succesfully created user');
+        AlertService.info('Success', 
+          'You have registered successfully. Please use your credentials to login to the system.',
+        [AlertService.BTN_OK]);
 
-            // If guest user data is there, pushing those in to new user db
-            this.pushGuestToNewUser(newuser._id);
+        // If guest user data is there, pushing those in to new user db
+        //this.pushGuestToNewUser(username);
 
-            LogginService.loginEvent.emit({action:'register', value: true});
-
-
-            resolve(true);
-          }).catch(err => {
-            console.log(err);
-            AlertService.info('Unknown error', err);
-            resolve(false);
-          });
-        }
-        else{
-          console.log('User already exist');
-          AlertService.alert('User already exist', 'Please use another username.');
-          resolve(false);
-        }
-      }).catch(r=>console.log(r));
+        LogginService.loginEvent.emit({action:'register', value: true});
+        resolve(true);
+      })
+      .catch(response => {
+        console.error(response);
+        resolve(false);
+      });
     });
+
+    // console.log('Your name is: ' + regData[0]);
+    // let dbname = new PouchDB(LogginService.serverURL + LogginService.databaseName, {skip_setup: true});
+    // console.log('New server is : ' + LogginService.serverURL + LogginService.databaseName);
+    // return new Promise<any>((resolve, reject) => {
+    //   this.validateUsername(regData[0]).then(data => {
+    //     if(data){
+    //       let newuser = {
+    //         _id: regData[0],
+    //         fullName: regData[1],
+    //         email: regData[2],
+    //         school: regData[3],
+    //         birthday: regData[4],
+    //         grade: regData[5],
+    //         password: LogginService.makePasswordHash(regData[0].toString(), regData[6].toString()),
+    //         image: ''
+    //       }
+    //       dbname.put(newuser).then(function (response) {
+    //         // handle response
+    //         console.log('Succesfully created user');
+    //         AlertService.info('Success', 
+    //           'You have registered successfully. Please use your credentials to login to the system.',
+    //         [AlertService.BTN_OK]);
+
+    //         // If guest user data is there, pushing those in to new user db
+    //         this.pushGuestToNewUser(newuser._id);
+
+    //         LogginService.loginEvent.emit({action:'register', value: true});
+
+
+    //         resolve(true);
+    //       }).catch(err => {
+    //         console.log(err);
+    //         AlertService.info('Unknown error', err);
+    //         resolve(false);
+    //       });
+    //     }
+    //     else{
+    //       console.log('User already exist');
+    //       AlertService.alert('User already exist', 'Please use another username.');
+    //       resolve(false);
+    //     }
+    //   }).catch(r=>console.log(r));
+    // });
 
   }
 

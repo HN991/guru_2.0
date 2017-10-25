@@ -8,6 +8,7 @@ import 'rxjs/add/operator/toPromise'
 @Injectable()
 export class PouchDBService {
     private _databaseName:string;
+    private _options = {};
     protected isInstantiated: boolean;
     protected database:PouchDB.Database<{}>;
     protected serverURL = 'http://52.187.174.120:5984/';
@@ -41,6 +42,14 @@ export class PouchDBService {
         return this._databaseName;
     }
 
+    public set databaseOptions(value:any){
+        this._options = value;
+    }
+
+    public get databaseOptions():any{
+        return this._options;
+    }
+
     public init(){
         if(PouchDBService.dbOpened[this.databaseName]){
             this.database = PouchDBService.dbOpened[this.databaseName];
@@ -55,9 +64,6 @@ export class PouchDBService {
                     this.getChangeListener().subscribe(data => {
                         for (let i = 0; i < data.change.docs.length; i++) {
                             console.log("reflect changers for ---> "+this.databaseName);
-                            /* this._zone.run(() => {
-                                //this.people.push(data.change.docs[i]);
-                            }); */
                         }
                     });
                 }
@@ -143,7 +149,7 @@ export class PouchDBService {
     public sync(remote: string) {
         PouchDBService.dbCount++;
         console.info("DB Opened : " + PouchDBService.dbCount);
-        const remoteDatabase = new PouchDB(remote);
+        const remoteDatabase = new PouchDB(remote, this.databaseOptions);
         this.database.sync(remoteDatabase, {
             live: true
         }).on('change', change => {

@@ -28,10 +28,24 @@ export class UserdbService extends PouchDBService {
     });
   }
 
+
+  private hexencode(str){
+    let hex, i;
+    let result = "";
+    for (i=0; i<str.length; i++) {
+        hex = str.charCodeAt(i).toString(16);
+        result += (hex).slice(-4);
+    }
+    return result;
+  }
   // tslint:disable-next-line:member-ordering
   public init(){
-    console.log('Initialize the user db');
-    this.databaseName = 'user_'+ LogginService.userData.userName;
+    console.log('Initialize the user db', LogginService.userData.userName);
+    this.databaseName = 'userdb-' + this.hexencode(LogginService.userData.userName);
+    console.log(this.databaseName);
+    this.databaseOptions = {
+      skip_setup : false
+    }
     super.init();
     this.isLoaded = true;
     this.loaded.emit();
