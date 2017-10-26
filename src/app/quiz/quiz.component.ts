@@ -221,6 +221,7 @@ export class QuizComponent implements OnInit {
         let filter;
         if (data.exam) {
           if (data.exam.catalog) filter = data.exam.catalog;
+          if (data.exam.max) this.question_maxitems_count = this.parseTime(data.exam.time);
           if (data.exam.time) this.settings.time = this.parseTime(data.exam.time);
         }
         CQBService.getAllQuestions(filter)
