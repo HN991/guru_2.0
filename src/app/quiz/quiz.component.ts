@@ -5,6 +5,7 @@ import { Chapter, Unit, Lesson, ChapterListService } from '../services/coursedb.
 import { PageService } from '../services/page.service';
 import { UserdbService } from '../services/userdb.service';
 import { AlertService } from '../services/alert/alert.service';
+import { IconService } from '../services/icon.service';
 import { AdaptiveLearningService } from '../services/adaptive-learning.service';
 
 import { QuizHeaderComponent } from './header/header.component';
@@ -71,6 +72,8 @@ export class QuizComponent implements OnInit {
   resultsData:any={};
   reviewMode:boolean = false;
 
+  unitFeedBack:Array<any> = [];
+
   /* Adaptive learning values */
   strake:number = 0; // Number of continuous correct responses
   timeSpentOnQuiz:number = 0;
@@ -79,6 +82,7 @@ export class QuizComponent implements OnInit {
 
   constructor(
     private sanitizer: DomSanitizer, 
+    private iconService: IconService,
     private mcqService: MCQService,
     private adaptiveLearningService: AdaptiveLearningService, 
     private route: ActivatedRoute,
@@ -141,6 +145,7 @@ export class QuizComponent implements OnInit {
     this.settings = {time:600, maxgrade:100, passgrade:80};
     this.userQuestion = [];
     this.question_bank_pool = [];
+    this.unitFeedBack = [];
     this.current_id = 1;
     this.quizcount = 0;
     this.question = undefined;
@@ -218,6 +223,7 @@ export class QuizComponent implements OnInit {
         });
       else {
         let data = ChapterListService.getChapterById(chapter);
+        //this.iconService.buildUnitIcon(this.data.icon);
         let filter;
         if (data.exam) {
           if (data.exam.catalog) filter = data.exam.catalog;
@@ -255,8 +261,8 @@ export class QuizComponent implements OnInit {
 
       this.question_bank_pool = question_bank;
       
-      const length = Math.min(10, this.quizcount);
-      if (length > 0) {
+      this.quizcount = Math.min(this.question_maxitems_count, this.quizcount);
+      if (this.quizcount > 0) {
         this.getQuestion();
         resolve(true);
       } else {
@@ -274,7 +280,7 @@ export class QuizComponent implements OnInit {
   }
 
   getQuestion(){
-    if (this.question_bank_pool.length == 0 || this.question_maxitems_count == this.servedQuestionCount){
+    if (this.question_bank_pool.length == 0 || this.quizcount == this.servedQuestionCount){
       //Goto report
       this.processResult();
       return;
@@ -303,7 +309,7 @@ export class QuizComponent implements OnInit {
     this.questionServedUnits[uid] = s_u;
     
     this.view.question = quest;
-    this.view.qnumber = `${this.servedQuestionCount} / ${this.question_maxitems_count}`;
+    this.view.qnumber = `${this.servedQuestionCount} / ${this.quizcount}`;
     this.view.ngOnInit();
     //this.update();
   
@@ -439,15 +445,19 @@ export class QuizComponent implements OnInit {
                                 'මෙම පාඩම සම්බන්දයෙන් ඔබගේ දැනුම සාමාන්‍ය මට්ටමක පවතී.' 
     };
 
-    let extrafeedback = "";
     if (this.unitid == undefined) {
       for (let s_u in this.questionServedUnits){
         //extrafeedback += `<p>${this.questionServedUnits[s_u]} question(s) served from Unit : ${s_u}</p>`;
         let s = this.questionServedUnits[s_u];
-        extrafeedback += `<p>${s.unitname} = ${this.percentage(s.correct, s.count)}%</p>`;
+        this.unitFeedBack.push({
+          id:s_u, 
+          name:s.unitname, 
+          result:this.percentage(s.correct, s.count),
+          knowladgeColor: this.userDB.getKnowladgeColor(this.percentage(s.correct, s.count))
+        })
       }
     }
-    this.resultsData.extrafeedback = extrafeedback;
+    this.resultsData.extrafeedback = this.unitFeedBack;
     
     this.data.marks = this.resultsData.marks;
     this.data.max_mark = this.resultsData.max_mark;
@@ -553,10 +563,14 @@ export class QuizComponent implements OnInit {
   }
 
   exitExam(){
-    let msg = AlertService.alert("ඉවත්වන්න", "ඔබට ඉවත්වීමට අවශ්‍යද ?", [AlertService.BTN_YES,AlertService.BTN_NO]);
-    msg.then(ret=>{
+    AlertService.alert("ඉවත්වීම", "ඔබ දැනුම පරීක්ෂණය අවසන් කිරිමට කැමැති ද ?", [AlertService.BTN_YES,AlertService.BTN_NO])
+    .then(ret=>{
       if (ret == AlertService.BTN_YES) this.processResult();
     });
+  }
+
+  showUnit(uid){
+    this.router.navigate(['unit', this.chapterid,  uid ]);
   }
 
   private resultCallBack(data){

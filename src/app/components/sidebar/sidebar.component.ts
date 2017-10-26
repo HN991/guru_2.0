@@ -51,8 +51,10 @@ export class SidebarComponent implements AfterViewInit {
       this.chapters = chaps;
       const pageData: string[] = this.pageService.getCurrentPageData();
       
-      this.selectedUnit = undefined;
-      if (pageData[0] != 'unit') this.units = undefined;
+      if (pageData[0] == 'chapter' || pageData[0] == 'home') {
+        this.units = undefined;
+        this.selectedUnit = undefined;
+      }
 
       if (pageData[0] == 'chapter' || pageData[0] == 'unit'){
         let chapter = ChapterListService.getChapterById(Number(pageData[1]))

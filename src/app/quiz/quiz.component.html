@@ -45,7 +45,21 @@
                             <div id="feedback">
                                 සුහුරු පෙළ පොත මගින් ඔබට නිර්දේශනය කොට ඇති කොටස වෙත යොමු වී ඔබගේ දැනුම වර්ධනය කර ගැනීමට උනන්දු වන්න
                             </div>
-                            <div [innerHTML]="resultsData.extrafeedback"></div>
+                            <div *ngIf="unitFeedBack.length > 0" flex>
+                                <!-- Unit buttons -->
+                                <button md-raised-button flex 
+                                *ngFor="let unit of unitFeedBack"
+                                (click)="showUnit(unit.id)" class="btn-unit" tapSound="button">
+                                <md-icon class="svg md-45 gray" svgIcon="uniticon"></md-icon>
+                                <p>{{unit.name}}</p>
+                                <span class="item-progress">
+                                    <svg class="progressDummy" height="20" width="20">
+                                    <circle [attr.cx]="10" [attr.cy]="10" [attr.r]="10" 
+                                    [attr.fill]="unit.knowladgeColor" />
+                                    </svg>
+                                </span>
+                                </button>
+                            </div>
                             <p id="marks">ඔබේ ලකුණු : {{resultsData.percentage}}%</p>
                         </div>
 

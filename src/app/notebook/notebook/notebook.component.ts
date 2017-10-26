@@ -139,6 +139,7 @@ getdataTextbook:any={
       width:'100%',
       height: (this.notbookarea.nativeElement.clientHeight -148),
       menubar:false,
+      statusbar:false,
       setup: editor => {
         this.editor = editor;
         this.editor.on('keyup', () => {
