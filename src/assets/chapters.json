@@ -29,7 +29,7 @@
             "summary": "<ul></ul>",
             "exam": {
                 "name": "පාඩම් පරීක්ෂණය",
-                "time": "30m",
+                "time": "5m",
                 "max": 10,
                 "random": true,
                 "catalog": {
