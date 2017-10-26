@@ -10,7 +10,7 @@ import { DomSanitizer } from '@angular/platform-browser';
 import { MdDialog, MdDialogRef } from '@angular/material';
 import { EditDialogComponent } from './edit-dialog/edit-dialog.component';
 import { Ng2ImgMaxService } from 'ng2-img-max';
-import {window} from "rxjs/operator/window";
+import { window } from "rxjs/operator/window";
 import * as moment from 'moment';
 import * as d3 from 'd3';
 
@@ -23,7 +23,8 @@ export class ProfileComponent implements OnInit {
   // @Input() data: any;
   @Output() callBack: EventEmitter<Object> = new EventEmitter;
   @Input() loaded = false;
-  chart_loded: boolean =false;
+  chart_loded: boolean = false;
+  chart_msg: string = undefined;
   public chartData:Array<any> = [];
   public chartLabels:Array<any> = [];
   public chartType:string = 'line';
@@ -34,7 +35,7 @@ export class ProfileComponent implements OnInit {
   // Initialize random data for the demo
   private now = moment().endOf('day').toDate();
   private time_ago = moment().startOf('day').subtract(10, 'year').toDate();
-  data = d3.timeDays(this.time_ago, this.now).map((dateElement: any, index: number) => {
+  /* data = d3.timeDays(this.time_ago, this.now).map((dateElement: any, index: number) => {
     return {
       date: dateElement,
       details: Array.apply(null, new Array(Math.floor(Math.random() * 15))).map((e: number, i: number, arr: any) => {
@@ -56,7 +57,7 @@ export class ProfileComponent implements OnInit {
         return this;
       }
     }.init();
-  });
+  }); */
 
   // Set custom color for the calendar heatmap
   color = '#6599ef';
@@ -135,7 +136,7 @@ export class ProfileComponent implements OnInit {
 
   @HostListener('window:resize')
   height() {
-    console.log('height', document.documentElement.clientHeight);
+    //console.log('height', document.documentElement.clientHeight);
     return document.documentElement.clientHeight;
   }
 
@@ -202,8 +203,12 @@ export class ProfileComponent implements OnInit {
     styleElement.appendChild(document.createTextNode(newStyle));
   }
 
+  selectedChapter:number;
   updateChart(c_id:number){
-    this.userDB.getKnowladge().then(map=>{
+    this.selectedChapter = c_id;
+    this.chart_loded = false;
+    this.chart_msg = '';
+    this.userDB.getKnowladge().then((map:any)=>{
       if (map[c_id] != undefined){
         let labels = [];
         let xdata = [];
@@ -215,13 +220,24 @@ export class ProfileComponent implements OnInit {
           xdata[index] = knw[index];
         }
 
+        labels.shift();
+        xdata.shift();
+
+        /* this.chartLabels = labels;
+        this.chartData = [{data: xdata, label: 'Marks'}]; */
+
         setTimeout(()=>{
-          setTimeout(()=>this.chartLabels = labels);
-          setTimeout(()=>this.chartData = [{data: xdata, label: 'Marks'}]);
+          setTimeout(()=>this.chartLabels = labels, 100);
+          setTimeout(()=>this.chartData = [{data: xdata, label: 'Marks'}], 200);
         });
+        this.chart_loded = true;
+      } else {
+        this.chart_msg = 'පරික්ෂණ දත්ත නොමැත';
       }
-      this.chart_loded = true;
-    }).catch(r=>console.log(r));
+    }).catch(r=>{
+      console.log(r);
+      this.chart_msg = 'පරික්ෂණ දත්ත නොමැත';
+    });
   }
 
   chartHovered(e){ }

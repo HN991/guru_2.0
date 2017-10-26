@@ -460,7 +460,7 @@ export class QuizComponent implements OnInit {
       this.strake, X2Data, this.userQuestion.length, corrects
     ]);
 
-    this.userDB.updateKnowladge(this.chapterid, this.unitid, this.lessonid, Knowladge);
+    this.userDB.updateKnowladge(this.chapterid, this.unitid, this.lessonid, Knowladge, c_grade);
     // ------------------------------------------
 
     let key:string = this.userKey+subPath;
