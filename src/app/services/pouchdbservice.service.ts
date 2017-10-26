@@ -1,22 +1,23 @@
 import { NgZone, Injectable, EventEmitter } from '@angular/core';
 import { AppDefaultsService } from './app-defaults.service';
 import * as PouchDB from 'pouchdb';
-import * as upsert from 'pouchdb-upsert'
-
-import 'rxjs/add/operator/toPromise'
+import * as upsert from 'pouchdb-upsert';
+import PouchDBLoad from 'pouchdb-load';
+import 'rxjs/add/operator/toPromise';
 
 @Injectable()
 export class PouchDBService {
-    private _databaseName:string;
-    private _options = {};
-    protected isInstantiated: boolean;
-    protected database:PouchDB.Database<{}>;
-    protected serverURL = 'http://52.187.174.120:5984/';
-    public listener: EventEmitter<any> = new EventEmitter();
-    public static _offline:boolean = false;
-
+    public static _offline = false;
     static dbCount = 0;
     static dbOpened = {};
+    private _databaseName: string;
+    private _options = {};
+    private _local = '';
+    protected isInstantiated: boolean;
+    protected database: any;
+    protected serverURL = 'http://52.187.174.120:5984/';
+    public listener: EventEmitter<any> = new EventEmitter();
+    private __readonly = true;
 
     public static isOffline(){
         return new Promise((resolve, reject) => {
@@ -32,14 +33,23 @@ export class PouchDBService {
     //public constructor(private _zone: NgZone) {}
     public constructor() {
         PouchDB.plugin(upsert);
+        PouchDB.plugin(PouchDBLoad);
     }
-
+    
     public set databaseName(value:string){
         this._databaseName = value;
     }
 
     public get databaseName():string{
         return this._databaseName;
+    }
+
+    public set local(value:string){
+        this._local = value;
+    }
+
+    public get local():string{
+        return this._local;
     }
 
     public set databaseOptions(value:any){
@@ -49,26 +59,42 @@ export class PouchDBService {
     public get databaseOptions():any{
         return this._options;
     }
+    public set dbReadOnly(value: boolean){
+        this.__readonly = value;
+    }
+
+    public get dbReadOnly():boolean{
+        return this.__readonly;
+    }
 
     public init(){
-        if(PouchDBService.dbOpened[this.databaseName]){
-            this.database = PouchDBService.dbOpened[this.databaseName];
-        }else{
-            this.database = new PouchDB(this.databaseName);
-            PouchDBService.dbOpened[this.databaseName] = this.database;
-            PouchDBService.isOffline().then(r=>{
-                if (r == false){
-                    console.info("Sync : " + this.databaseName);
-                    this.sync(this.serverURL + this.databaseName);
-
-                    this.getChangeListener().subscribe(data => {
-                        for (let i = 0; i < data.change.docs.length; i++) {
-                            console.log("reflect changers for ---> "+this.databaseName);
-                        }
-                    });
-                }
-            });
-        }
+            if(PouchDBService.dbOpened[this.databaseName]){
+                this.database = PouchDBService.dbOpened[this.databaseName];
+            }else if(this.local !== ''){
+                this.database = new PouchDB(this.databaseName);
+                this.database.load(this.local, {
+                    proxy: this.serverURL + this.databaseName,
+                }).then(response => {
+                    // done loading! handoff to regular replication
+                    console.log('Load local success: ' + this.databaseName, response);
+                    this.database.replicate.from(this.serverURL + this.databaseName, {});
+                }).catch(error => {
+                    console.log('Load local fail: ' + this.databaseName, error);
+                });
+            }else{
+                this.database = new PouchDB(this.databaseName);
+                PouchDBService.dbOpened[this.databaseName] = this.database;
+                PouchDBService.isOffline().then(r=>{
+                    if (r == false){
+                        this.sync(this.serverURL + this.databaseName);
+                        this.getChangeListener().subscribe(data => {
+                            for (let i = 0; i < data.change.docs.length; i++) {
+                                console.log('reflect changers for ---> '+this.databaseName);
+                            }
+                        });
+                    }
+                });
+            }
     }
 
     public fetch() {
@@ -148,13 +174,25 @@ export class PouchDBService {
 
     public sync(remote: string) {
         PouchDBService.dbCount++;
-        console.info("DB Opened : " + PouchDBService.dbCount);
+        console.log('DB Opened : ' + PouchDBService.dbCount);
         const remoteDatabase = new PouchDB(remote, this.databaseOptions);
-        this.database.sync(remoteDatabase, {
-            live: true
-        }).on('change', change => {
-            this.listener.emit(change);
-        });
+        if(this.__readonly){
+            console.info('Replicate : ' + this.databaseName);
+            this.database.replicate.from(remoteDatabase, {live: false})
+            .then(response => {
+                console.log(response);
+            })
+            .catch(error => {
+                console.log(error);
+            })
+        }else{
+            console.info('Sync : ' + this.databaseName);
+            this.database.sync(remoteDatabase, {
+                live: true
+            }).on('change', change => {
+                this.listener.emit(change);
+            });
+        }
     }
 
     public getChangeListener() {

@@ -5,10 +5,10 @@ import { LogginService, User } from './loggin.service';
 @Injectable()
 export class UserdbService extends PouchDBService {
   private static knowladge_colors:Array<knowladgeColor> = [
-    {"color":"red", "min":0, "max":25}, 
-    {"color":"yellow", "min":26, "max":50}, 
-    {"color":"blue", "min":51, "max":75}, 
-    {"color":"green", "min":76, "max":100}
+    {'color': 'red', 'min': 0, 'max': 25}, 
+    {'color': 'yellow', 'min': 26, 'max': 50}, 
+    {'color': 'blue', 'min': 51, 'max': 75}, 
+    {'color': 'green', 'min': 76, 'max': 100}
   ];
 
   public knowladgeEvents:EventEmitter<any> = new EventEmitter();
@@ -17,6 +17,7 @@ export class UserdbService extends PouchDBService {
 
   constructor() {
     super();
+    this.dbReadOnly = false;
   }
 
   public put(id: string, document: any) {
@@ -31,7 +32,7 @@ export class UserdbService extends PouchDBService {
 
   private hexencode(str){
     let hex, i;
-    let result = "";
+    let result = '';
     for (i=0; i<str.length; i++) {
         hex = str.charCodeAt(i).toString(16);
         result += (hex).slice(-4);
@@ -69,7 +70,7 @@ export class UserdbService extends PouchDBService {
 
   public getKnowladge(){
     return new Promise((resolve, reject) => {
-        this.get("knowladge").then((data:any)=>{
+        this.get('knowladge').then((data:any)=>{
           resolve(data.knowlageMap);
         }).catch(()=>{
           resolve([]);
@@ -161,7 +162,7 @@ export class UserdbService extends PouchDBService {
 
       this.knowladgeEvents.emit(data);
 
-      this.put("knowladge", {knowlageMap: map})
+      this.put('knowladge', {knowlageMap: map})
       }).catch(r=>console.log(r));
   }
 
@@ -214,7 +215,7 @@ export class UserdbService extends PouchDBService {
         return element.color;
       }
     }
-    return "#cccccc";
+    return '#cccccc';
   }
   
 }

@@ -24,6 +24,8 @@ import {
   LogginService
 } from './loggin.service';
 
+import { AppDefaultsService } from './app-defaults.service';
+
 export class Chapter {
   id: number;
   name: string = '';
@@ -90,11 +92,13 @@ export class mainDB extends PouchDBService {
   constructor() {
     super();
     this.databaseName = "stb_science";
+    this.local = 'assets/db/stb_science.txt';
+    this.dbReadOnly = true;
     this.init();
   }
 
   public init() {
-    console.log("Main db init");
+    console.log('Main db init');
     super.init();
   }
 
@@ -109,10 +113,18 @@ export class mainDB extends PouchDBService {
   }
 
   private static callOnce: Boolean = false;
+  // tslint:disable-next-line:member-ordering
   public static getInstance() {
     return new Promise((resolve, reject) => {
-      if (mainDB.instance == undefined && this.callOnce == false) {
+      if (mainDB.instance === undefined && this.callOnce == false) {
         mainDB.instance = new mainDB();
+        mainDB.instance.get('settings').then((response:any) => {
+          AppDefaultsService.RemoteSettings = response;
+          AppDefaultsService.knowladge_colors = response.knowladge_colors;
+        }).catch(r=>{
+          console.log('data load failed');
+        });
+
         resolve(mainDB.instance);
         this.callOnce = true;
       } else if (mainDB.instance == undefined && this.callOnce) {

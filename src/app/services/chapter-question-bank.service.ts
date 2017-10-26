@@ -38,6 +38,8 @@ export class ChapterQuestionBankService extends PouchDBService {
 
   public initialize(dbname:string) {
     this.databaseName = dbname;
+    this.dbReadOnly = true;
+    this.local = 'assets/db/' + dbname + '.txt';
     this.init();
 
 /*     this.database.createIndex({

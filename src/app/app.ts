@@ -26,6 +26,7 @@ import { UserdbService } from './services/userdb.service'
 
 import { LogginService } from './services/loggin.service';
 import { AppDefaultsService } from './services/app-defaults.service';
+import { QuestionBankDBService } from './services/questionbank.dbservice.service'
 
 @Component({
   selector: 'app-root',
@@ -85,7 +86,8 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     private soundService: SoundService,
     private alertService: AlertService,
     private logginService: LogginService,
-    private userDB: UserdbService    
+    private userDB: UserdbService,
+    private questionBankDBService: QuestionBankDBService
     ){
 
       this.appLoading = true;
@@ -143,6 +145,9 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
       .catch(err => {
         console.log('Loading Error (CredentialTest)', err);
       });
+
+      questionBankDBService.init();
+      this.chapterInits();
 
       LogginService.loginEvent.subscribe((ev:any) => {
         this.progress.close();

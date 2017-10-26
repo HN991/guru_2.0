@@ -37,19 +37,12 @@ export class AppDefaultsService {
       if (AppDefaultsService.RemoteSettings !== undefined){
         resolve(AppDefaultsService.RemoteSettings);
       } else {
-        let _pouchDBService = new PouchDB(AppDefaultsService.serverURL + "stb_science", {skip_setup: true});
-        _pouchDBService.get('settings').then((response:any) => {
-          AppDefaultsService.RemoteSettings = response;
-          AppDefaultsService.knowladge_colors = response.knowladge_colors;
-          resolve(AppDefaultsService.RemoteSettings);
-        }).catch(r=>{
-          this.http.get('assets/remort-settings.json').toPromise().then(response => {
-            AppDefaultsService.LocalSettings = response.json();
-            resolve(AppDefaultsService.LocalSettings);
-          }).catch(rx => {
-            console.log(rx);
-            reject(false);
-          });
+        this.http.get('assets/remort-settings.json').toPromise().then(response => {
+          AppDefaultsService.RemoteSettings = response.json();
+          resolve(AppDefaultsService.LocalSettings);
+        }).catch(rx => {
+          console.log(rx);
+          reject(false);
         });
       }
     });
