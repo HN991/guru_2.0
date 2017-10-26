@@ -32,6 +32,8 @@ import { ShortAnswerComponent } from './activities/short-answer/short-answer.com
 import {OverlayNotpadService} from '../services/overlay-notpad.service';
 import {OverlayNotepadComponent} from './overlay-notepad/overlay-notepad.component';
 
+import { LearningPointsService } from '../services/learning-points.service';
+
 @Component({
   selector: 'app-view',
   styleUrls: ['./view.component.scss'],
@@ -79,8 +81,9 @@ export class ViewComponent implements AfterViewInit {
     private location: Location,
     private dialog: MdDialog,
     private adaptiveService: AdaptiveLearningService,
-    private overlayNotpadService :OverlayNotpadService,
-    private userdbService: UserdbService
+    private overlayNotpadService: OverlayNotpadService,
+    private userdbService: UserdbService,
+    private learningPointsService: LearningPointsService
     ){
       this.subscriptions.push (
         this.pageService.route.subscribe(xpage => {
@@ -186,12 +189,11 @@ export class ViewComponent implements AfterViewInit {
 
     if (this.type == 'lesson'){
       this.createBreadCrumb();
-       this.adaptive = slide.adaptive || false;
+      this.adaptive = slide.adaptive || false;
     } else {
       this.pageService.updatePageTitle('Activities');
-       this.adaptive = false;
+      this.adaptive = false;
     }
-
    
     this.inAdaptiveSession = false;
 
@@ -352,6 +354,17 @@ export class ViewComponent implements AfterViewInit {
         dialogRef.componentInstance.chapter = this.c_chapter;
         dialogRef.componentInstance.unit = this.c_unit;
         dialogRef.componentInstance.lesson = this.c_lesson;
+        this.learningPointsService.getBestEvent().then(r=>{
+          let bigButton = "lesson";
+          switch(r){
+            case LearningPointsService.EVENT_ACTIVITY_VIEW: bigButton = 'activity'; break;
+            case LearningPointsService.EVENT_LESSON_VIEW: bigButton = 'lesson'; break;
+            case LearningPointsService.EVENT_EXAM_VIEW: bigButton = 'exam'; break;
+            case LearningPointsService.EVENT_SHORTNOTE_VIEW: bigButton = 'shortnote'; break;
+            case LearningPointsService.EVENT_TEXTBOOK_VIEW: bigButton = 'textbook'; break;
+          }
+          dialogRef.componentInstance.updateButtons(bigButton);
+        })
         this.subscriptions.push (dialogRef.afterClosed().subscribe(val => {
           if (val) {
             this.router.navigate([val]);

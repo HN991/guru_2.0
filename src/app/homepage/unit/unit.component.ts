@@ -6,6 +6,7 @@ import { PageService } from '../../services/page.service';
 import { UserdbService } from '../../services/userdb.service';
 import { TdExpansionPanelComponent, TdExpansionPanelGroupComponent }    from '@covalent/core';
 
+import { LearningPointsService } from '../../services/learning-points.service';
 //import bodymovin    from 'bodymovin';
 
 @Component({
@@ -26,7 +27,8 @@ export class LessoninfoComponent implements OnInit {
     private route: ActivatedRoute,
     private router: Router,
     private pageService: PageService,
-    private userDB: UserdbService) {
+    private userDB: UserdbService,
+    private learningPointsService:LearningPointsService) {
 
   }
   
@@ -109,11 +111,13 @@ export class LessoninfoComponent implements OnInit {
   }
 
   startLesson(id: any){
+    this.learningPointsService.addEvent(LearningPointsService.EVENT_LESSON_VIEW);
     this.router.navigate(['lesson', this.chapter_id, this.data.id, id ]);
     //this.callBack.emit(["lesson",this.chapter_id, this.data.id, id]);
   }
 
   startActivities(id = undefined){
+    this.learningPointsService.addEvent(LearningPointsService.EVENT_ACTIVITY_VIEW);    
     let a = ['activities', this.chapter_id, this.data.id ];
     if (id !== undefined) a.push(id);
     this.router.navigate(a);
@@ -121,17 +125,19 @@ export class LessoninfoComponent implements OnInit {
   }
 
   startExam(id: any){
+    this.learningPointsService.addEvent(LearningPointsService.EVENT_EXAM_VIEW);    
     //this.callBack.emit(["exam",this.chapter_id, this.data.id, id]);
     this.router.navigate(['quiz', this.chapter_id, this.data.id, id ]);
   }
 
   startTextBook(id: any){
     //this.callBack.emit(["textbook",this.chapter_id, this.data.id, id]);
+    this.learningPointsService.addEvent(LearningPointsService.EVENT_TEXTBOOK_VIEW);    
     this.router.navigate(['textbook', this.chapter_id, this.data.id, id ]);
-
   }
 
   startShortNote(){
+    this.learningPointsService.addEvent(LearningPointsService.EVENT_SHORTNOTE_VIEW);    
     this.router.navigate(['shortnote', this.chapter_id, this.data.id]);
   }
 
