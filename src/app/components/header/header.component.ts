@@ -77,9 +77,13 @@ export class HeaderComponent {
         this.realHeight = this.largeHeader
           ? 100
           : 50;
-        if (this.current_page === 'textbook' || this.current_page === 'shortnote') 
-          this.updateColorBox();
-        
+        if (this.current_page === 'textbook' || this.current_page === 'shortnote') {
+          setTimeout(() => {
+            this.hand.checked = true;
+            this.optbtn_activate('scroll');
+            this.updateColorBox();
+          }, 100); 
+        }
         let pdata = this
           .pageService
           .getCurrentPageData();

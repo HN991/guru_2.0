@@ -22,8 +22,10 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
   @Input() loaded = false;
   @ViewChild('mdgroup') mdgroup: MdButtonToggleGroup;
 
+  static TEXTBOOK = 'textbook';
+  static SHORTNOTE = 'shortnote';
+  
   type = 'textbook';
-
 
   pages = [];
   store = '';
@@ -57,7 +59,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
   canGoPrevious = false;
   canGoNext = false;
 
-  currentTool;
+  currentTool = '';
 
   scaleX = 1;
   scaleY = 1;
@@ -122,7 +124,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
           this.currentPage = Number(pageData[4]);
           value.page = pageData[4];
         }
-        if (this.type == 'textbook'){
+        if (this.type == TextbookComponent.TEXTBOOK){
           //this.pageService.updatePageTitle('පෙළ පොත');
           this.createBreadCrumb('පෙළ පොත');
         } else {
@@ -172,7 +174,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
           this.activate_erasor(null);
         break;
         case 'scroll':
-          this.toggleScroll(null);
+          this.activate_hand(null);
         break;
         case 'undo':
           this.undo();
@@ -196,7 +198,8 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
   }
 
   ngAfterViewInit() {
-    if (this.type == 'textbook'){
+    if (this.type == TextbookComponent.TEXTBOOK){
+      this.activate_hand(null);
       //this.textbookDBService.getTextbook().then((pages: any) => {
         //this.pages = pages;
         let lesson = ChapterListService.getLessonById(Number(this.c_chapter), Number(this.c_unit), Number(this.c_lesson));
@@ -209,6 +212,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
         }
       //});
     } else {
+      if (this.type == 'shortnote') this.activate_hand(null);
       setTimeout(()=>this.initBookPage());
       //this.pages = pages;
       //let lesson = ChapterListService.getLessonById(Number(value.chapter), Number(value.unit), Number(value.lesson))
@@ -282,7 +286,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
     this.canGoPrevious = (this.currentPage > 0);
     this.canGoNext = (this.currentPage < this.pages[this.currentBook].length - 1);
 
-    if (this.type !== 'textbook'){
+    if (this.type !== TextbookComponent.TEXTBOOK){
       this.canGoPrevious = false;
       this.canGoNext = false;
     }
@@ -292,7 +296,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
     }
 
     let url = this.pages.length > 0 ? this.pages[this.currentBook][this.currentPage].url : '';
-    if (this.type !== 'textbook'){
+    if (this.type !== TextbookComponent.TEXTBOOK){
       url = `shortnotes/${this.c_chapter}_${this.c_unit}.jpg`;
       this.store = `${this.type}_${this.c_chapter}_${this.c_unit}`;
     } else {
