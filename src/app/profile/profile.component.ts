@@ -31,6 +31,33 @@ export class ProfileComponent implements OnInit {
   public chartOptions:any = {
     responsive: true
   };
+  public chartColors:Array<any> = [
+    { // Goal 1
+        backgroundColor: 'rgba(128,173,246, .5)',
+        borderColor: 'rgba(24,106,238, .5)',
+        pointBackgroundColor: 'rgba(148,159,177,1)',
+        pointBorderColor: '#fff',
+        pointHoverBackgroundColor: '#fff',
+        pointHoverBorderColor: 'rgba(148,159,177,0.8)'
+    },
+    { // Goal 2
+        backgroundColor: 'rgba(190, 128, 246, .5)',
+        borderColor: 'rgba(143, 0, 189, .5)',
+        pointBackgroundColor: 'rgba(148,159,177,1)',
+        pointBorderColor: '#fff',
+        pointHoverBackgroundColor: '#fff',
+        pointHoverBorderColor: 'rgba(148,159,177,0.8)'
+    },
+    { // Goal 3
+        backgroundColor: 'rgba(84, 241, 89, .5)',
+        borderColor: 'rgba(0, 169, 5, .5)',
+        pointBackgroundColor: 'rgba(148,159,177,1)',
+        pointBorderColor: '#fff',
+        pointHoverBackgroundColor: '#fff',
+        pointHoverBorderColor: 'rgba(148,159,177,0.8)'
+    }
+  ];
+  public chartLegend:boolean = true;
 
   // Initialize random data for the demo
   private now = moment().endOf('day').toDate();
@@ -70,33 +97,6 @@ export class ProfileComponent implements OnInit {
     console.log(val);
   }
 
-  public chartColors:Array<any> = [
-      { // Goal 1
-          backgroundColor: 'rgba(128,173,246, .5)',
-          borderColor: 'rgba(24,106,238, .5)',
-          pointBackgroundColor: 'rgba(148,159,177,1)',
-          pointBorderColor: '#fff',
-          pointHoverBackgroundColor: '#fff',
-          pointHoverBorderColor: 'rgba(148,159,177,0.8)'
-      },
-      { // Goal 2
-          backgroundColor: 'rgba(190, 128, 246, .5)',
-          borderColor: 'rgba(143, 0, 189, .5)',
-          pointBackgroundColor: 'rgba(148,159,177,1)',
-          pointBorderColor: '#fff',
-          pointHoverBackgroundColor: '#fff',
-          pointHoverBorderColor: 'rgba(148,159,177,0.8)'
-      },
-      { // Goal 3
-          backgroundColor: 'rgba(84, 241, 89, .5)',
-          borderColor: 'rgba(0, 169, 5, .5)',
-          pointBackgroundColor: 'rgba(148,159,177,1)',
-          pointBorderColor: '#fff',
-          pointHoverBackgroundColor: '#fff',
-          pointHoverBorderColor: 'rgba(148,159,177,0.8)'
-      }
-  ];
-  public chartLegend:boolean = true;
   @ViewChild('fileInput') fileInput:ElementRef;
   chapters;
   user:User;
@@ -212,23 +212,34 @@ export class ProfileComponent implements OnInit {
       if (map[c_id] != undefined){
         let labels = [];
         let xdata = [];
+        let xGrade = [];
 
         let knw:Array<any> = map[c_id].knowladge;
+        let grd:Array<any> = map[c_id].grade;
         knw = knw.slice(knw.length-100, knw.length);
+        grd = grd.slice(grd.length-100, grd.length);
         for (var index = 0; index < knw.length; index++) {
           labels.push(index);
+          xdata[index] = knw[index];
+          xGrade[index] = grd[index];
+        }
+        for (var index = 0; index < knw.length; index++) {
           xdata[index] = knw[index];
         }
 
         labels.shift();
         xdata.shift();
+        xGrade.shift();
 
         /* this.chartLabels = labels;
         this.chartData = [{data: xdata, label: 'Marks'}]; */
 
         setTimeout(()=>{
-          setTimeout(()=>this.chartLabels = labels, 100);
-          setTimeout(()=>this.chartData = [{data: xdata, label: 'Marks'}], 200);
+          setTimeout(()=>this.chartLabels = labels);
+          setTimeout(()=>this.chartData = [
+            {data: xGrade, label: 'Marks'},
+            {data: xdata, label: 'Knowladge'}
+          ], 100);
         });
         this.chart_loded = true;
       } else {
