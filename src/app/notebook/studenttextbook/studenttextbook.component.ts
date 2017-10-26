@@ -145,7 +145,7 @@ ngOnDestroy() {
 
     let textbook = this.getdataTextbook;
     this.userDB.safePut(this.getdataTextbook.id,function(doc){
-      if(!textbook.data || textbook.data == 'undefined') return false;
+      if(textbook.data == 'undefined') return false;
       doc.data = textbook.data;
       if(!doc._id){
         doc.chapter=textbook.chapterid;

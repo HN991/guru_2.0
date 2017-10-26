@@ -126,7 +126,11 @@
       border-top: 1px solid #DDDDDD;
       cursor: pointer;
 
-      &:hover {
+      &, * {
+        transition: none;    
+      }
+
+      &:hover, &.active {
         background-color: #6739b7;
         color: #ffffff;
       }

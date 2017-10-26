@@ -78,7 +78,7 @@ export class UserdbService extends PouchDBService {
     });
   }
 
-  public updateKnowladge(c_id,u_id,l_id, _know){
+  public updateKnowladge(c_id,u_id,l_id, _know, grade:any = 0){
     this.getKnowladge().then(map=>{
       // Pre definition for map
       if (map[c_id] == undefined) {
@@ -102,7 +102,11 @@ export class UserdbService extends PouchDBService {
       // --------------------
 
       // Adding lesson knowladge
-      map[c_id].units[u_id].lessons[l_id].knowladge.push(_know);      
+      if (map[c_id].units[u_id].lessons[l_id].grade == undefined)
+        map[c_id].units[u_id].lessons[l_id].grade = [];
+
+      map[c_id].units[u_id].lessons[l_id].knowladge.push(_know);
+      map[c_id].units[u_id].lessons[l_id].grade.push(grade);
 
       // If old knowladge have marked, we should remove it from chapter and unit
       let oldKnowladge = 0

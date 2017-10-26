@@ -74,14 +74,14 @@
     </div>
   </md-card>
 
-  <md-card class="heatmap">
+<!--   <md-card class="heatmap">
     <calendar-heatmap
       [data]="data"
       [color]="color"
       [overview]="overview"
       (handler)="print($event)">
     </calendar-heatmap>
-  </md-card>
+  </md-card> -->
 
   <md-card>
     <div layout="row" id="profile-bottom">
@@ -89,14 +89,15 @@
         <p class="menu-topic">My Lessons</p>
         <md-list tapSound="button">
           <span *ngFor="let chapter of chapters">
-          <md-list-item *ngIf="chapter" (click)="updateChart(chapter.id)" [ngClass]="{'clicked': chapter.id == chartData.length }">{{chapter.name}}</md-list-item>
+          <md-list-item *ngIf="chapter" [ngClass]="{'active':selectedChapter == chapter.id}" (click)="updateChart(chapter.id)" 
+            [ngClass]="{'clicked': chapter.id == chartData.length }">{{chapter.name}}</md-list-item>
           </span>
         </md-list>
       </div>
       <div flex="70" id="report">
         <p>Report</p>
         <md-card class="components-margin">
-          <div *ngIf="chartData.length > 0" style="display: block">
+          <div [style.display]="chartData.length > 0 && chart_loded ? 'block' : 'none'">
             <canvas baseChart
                     [data]="chartData"
                     [labels]="chartLabels"
@@ -108,10 +109,12 @@
           </div>
         </md-card>
 
-        <div class="text-editor-blank" id="empty-notes" *ngIf="!chart_loded">
+        <div class="text-editor-blank" id="empty-notes" *ngIf="!chart_loded && selectedChapter == undefined">
           <img src="../../../assets/images/notbook_blank.png">
           <p>Please select a lesson to view report</p>
         </div>
+        
+        <p>{{chart_msg}}</p>
 
       </div>
     </div>

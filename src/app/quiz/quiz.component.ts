@@ -138,7 +138,7 @@ export class QuizComponent implements OnInit {
 
   startQuiz(){
     //loading default
-    this.settings = {time:1800, maxgrade:100, passgrade:80};
+    this.settings = {time:600, maxgrade:100, passgrade:80};
     this.userQuestion = [];
     this.question_bank_pool = [];
     this.current_id = 1;
@@ -460,7 +460,7 @@ export class QuizComponent implements OnInit {
       this.strake, X2Data, this.userQuestion.length, corrects
     ]);
 
-    this.userDB.updateKnowladge(this.chapterid, this.unitid, this.lessonid, Knowladge);
+    this.userDB.updateKnowladge(this.chapterid, this.unitid, this.lessonid, Knowladge, c_grade);
     // ------------------------------------------
 
     let key:string = this.userKey+subPath;
@@ -469,7 +469,6 @@ export class QuizComponent implements OnInit {
     /* this.resultsPage.update(); */
 
     this.learningPointsService.addPoints(LearningPointsService.EVENT_EXAM_COMPLETE, this.data.marks);
-
     
     this.showResult = true;
     setTimeout(() => {
@@ -490,7 +489,24 @@ export class QuizComponent implements OnInit {
       this.slideEnd.unit = this.unitid;
       this.slideEnd.lesson = this.lessonid;
       this.slideEnd.heading = undefined;
-      this.slideEnd.updateButtons((this.data.marks*100/this.data.max_mark) > 69 ? 'shortnote' : 'lesson');
+      //this.slideEnd.updateButtons((this.data.marks*100/this.data.max_mark) > 69 ? 'shortnote' : 'lesson');        
+      if (Number(this.percentage(this.data.marks,this.data.max_mark)) > 69){
+        this.slideEnd.updateButtons('shortnote');
+      } else {
+        this.learningPointsService.getBestEvent(
+          [LearningPointsService.EVENT_LESSON_VIEW, LearningPointsService.EVENT_ACTIVITY_VIEW]).then(r=>{
+          let bigButton = "lesson";
+          switch(r){
+            case LearningPointsService.EVENT_LESSON_VIEW: bigButton = 'lesson'; break;
+            case LearningPointsService.EVENT_ACTIVITY_VIEW: bigButton = 'activity'; break;
+            //case LearningPointsService.EVENT_SHORTNOTE_VIEW: bigButton = 'shortnote'; break;
+            //case LearningPointsService.EVENT_EXAM_VIEW: bigButton = 'exam'; break;
+            //case LearningPointsService.EVENT_TEXTBOOK_VIEW: bigButton = 'textbook'; break;
+          }
+          this.slideEnd.updateButtons(bigButton);
+        })
+      }
+
       this.slideEnd.slideScale(parentElementHeight-100, parentElementWidth);
     }
   }
