@@ -221,7 +221,7 @@ export class QuizComponent implements OnInit {
         let filter;
         if (data.exam) {
           if (data.exam.catalog) filter = data.exam.catalog;
-          if (data.exam.max) this.question_maxitems_count = this.parseTime(data.exam.time);
+          if (data.exam.max) this.question_maxitems_count = data.exam.max;
           if (data.exam.time) this.settings.time = this.parseTime(data.exam.time);
         }
         CQBService.getAllQuestions(filter)
@@ -461,7 +461,9 @@ export class QuizComponent implements OnInit {
       this.strake, X2Data, this.userQuestion.length, corrects
     ]);
 
+    if (this.unitid == undefined)       
     this.userDB.updateKnowladge(this.chapterid, this.unitid, this.lessonid, Knowladge, c_grade);
+    else this.userDB.updateChapterKnowladge(this.chapterid, Knowladge, c_grade);
     // ------------------------------------------
 
     let key:string = this.userKey+subPath;
