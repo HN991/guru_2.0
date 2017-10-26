@@ -37,18 +37,20 @@ export class CourseComponent implements OnInit {
       this.pageService.updatePageTitle(this.data.name);
       this.iconService.buildUnitIcon(this.data.icon);
 
-      this.poster = 'assets/data/' + this.data.id + '/poster.png';
-      //this.isFileExist(poster_url).then(()=>{
-      //  this.poster = poster_url;        
-      //});
+      this.poster = undefined;
+      let poster_url = 'assets/data/' + this.data.id + '/poster.png';
+      this.isFileExist(poster_url).then(()=>{
+       this.poster = poster_url;        
+      });
       
 
       let backgroundHTML:any = document.getElementsByClassName('background')[0];
       backgroundHTML.style.backgroundImage = 'none';
-      this.background = 'assets/data/' + this.data.id + '/background.jpg';
-      //this.isFileExist(background_url).then(()=>{
-        backgroundHTML.style.backgroundImage = 'url('+ this.background +')';
-      //});
+      let background_url = 'assets/data/' + this.data.id + '/background.jpg';
+      this.background = background_url;
+      this.isFileExist(background_url).then(()=>{
+        backgroundHTML.style.backgroundImage = 'url('+ background_url +')';
+      });
 
     }));
   }
