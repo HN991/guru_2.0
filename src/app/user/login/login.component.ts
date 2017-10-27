@@ -12,14 +12,16 @@ export class LoginComponent implements OnInit {
   email = '';
   password = '';
   errormsg = '';
-
+  checkConnection =true;
   constructor(
     private router: Router,
     private logginService: LogginService,
   ) {
+
   }
 
   ngOnInit() {
+
   }
 
   login(){
@@ -61,7 +63,9 @@ export class LoginComponent implements OnInit {
     // LogginService.login(true);
     }
   }
-
+  loginasGuest(){
+    LogginService.loginAsGuest();
+  }
   register(){
     this.router.navigate(['register']);
   }

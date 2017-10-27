@@ -13,6 +13,7 @@ import 'rxjs/add/operator/timeout';
 @Injectable()
 export class LogginService {
   private static _isLogged = false;
+  public static _isLoggedGuest = false;
   private static serverURL = 'http://52.187.174.120:5984/';
   private static databaseName = 'dbusers';
   public static userData:User;
@@ -26,6 +27,7 @@ export class LogginService {
 
   constructor() {
     LogginService._isLogged = false;
+    LogginService._isLoggedGuest = false;
     this.authDB = new PouchDB(LogginService.serverURL + '_users') as any;
   }
 
@@ -65,6 +67,7 @@ export class LogginService {
   //       error =>{
   //         console.debug('ERROR', error);
   //         progress.close();
+  //         reject(false);
   //       },
   //       () => console.log('END')
   //     );
@@ -93,14 +96,37 @@ export class LogginService {
 
   public static loginAsGuest(){
     this._isLogged = true;
+    this._isLoggedGuest = true;
     this.userData = new User();
     this.userData.userName = 'guest';
     this.userData.fullName = 'Guest User';
-    this.userData.email = 'guest@smartbook.lk';
-    this.userData.school = 'Smart book';
-    this.userData.birthday = '2017-10-02';
-    this.userData.grade = '11';
-    this.loginEvent.emit({action:'login', value: true});
+    this.userData.email = '';
+    this.userData.school = '';
+    this.userData.birthday = '';
+    this.userData.grade = '';
+    this.userData.image = 'assets/profile/user.png';
+    
+
+
+      if(localStorage.getItem('birthday')){
+        this.userData.birthday=localStorage.getItem('birthday')
+      }
+      if(localStorage.getItem('email')){
+          this.userData.email =localStorage.getItem('email') 
+      }
+      if(localStorage.getItem('fullName')){
+          this.userData.fullName=  localStorage.getItem('fullName');
+      }
+      if(localStorage.getItem('grade')){
+          this.userData.grade =localStorage.getItem('grade')
+      }
+      if(localStorage.getItem('image')){
+          this.userData.image=localStorage.getItem('image')
+      }
+       if(localStorage.getItem('school')){
+          this.userData.school =localStorage.getItem('school')
+      }
+        this.loginEvent.emit({action:'login', value:true});
   }
 
   public login(credentials){
@@ -131,6 +157,7 @@ export class LogginService {
           console.log('Login',LogginService.userData);
           sessionStorage.setItem('_12', credentials.username);
           sessionStorage.setItem('_21', credentials.password);
+          LogginService._isLoggedGuest=false;
           LogginService.loginEvent.emit({action:'login', value: true});
           resolve(200);
         })
@@ -276,7 +303,6 @@ export class LogginService {
 
   public updateUserProfile(data:any){
     let progress = AlertService.showProgress();
-    let dbname = new PouchDB(LogginService.serverURL + 'dbusers');
     return new Promise<any>((resolve, reject) => {
       this.authDB.getUser(data.userName)
         .then((udata:any)=>{
@@ -321,9 +347,14 @@ export class LogginService {
             })
             .catch((err:any)=>{
               console.log(err);
+              if(err.status==404){
+
+              }else{
                 AlertService.error('Error',err.toString());
                 progress.close();
                 resolve(false);
+              }
+                
             });
 
              
@@ -338,9 +369,30 @@ export class LogginService {
         // }
       })
       .catch(function (err) {
-        AlertService.error('Error', err.toString());
-        progress.close();
-        resolve(false);
+        console.log(err);
+        if((err.status==404 || err.status==0) && LogginService._isLoggedGuest){
+
+            localStorage.setItem('birthday' ,data.birthday);
+            localStorage.setItem('email' ,data.email);
+            localStorage.setItem('fullName' ,data.fullName);
+            localStorage.setItem('grade' ,data.grade);
+            localStorage.setItem('image' ,data.image);
+            localStorage.setItem('school' ,data.school);
+            LogginService.userData.birthday = data.birthday;
+            LogginService.userData.email = data.email;
+            LogginService.userData.fullName = data.fullName;
+            LogginService.userData.grade = data.grade;
+            LogginService.userData.image = data.image;
+            LogginService.userData.school = data.school;
+            LogginService.loginEvent.emit({action:'profile_update', value: LogginService.userData});
+            progress.close();
+          resolve(false);       
+        }else{
+          AlertService.error('Error', err.toString());
+          progress.close();
+          resolve(false);
+        }
+        
       });
     });
   }
