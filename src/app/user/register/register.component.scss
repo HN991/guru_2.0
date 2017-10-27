@@ -1,4 +1,4 @@
-#login-form{
+#register-form{
     text-align: center;
     padding-top: 20px;
 
@@ -29,4 +29,10 @@
         width: 100%;
     }
 
+    small{
+        color: red;
+        position: absolute;
+        top: 32px;
+        font-size: 0.8em;
+    }
 }
