@@ -99,7 +99,7 @@
         <md-card class="components-margin">
           <div [style.display]="chartData.length > 0 && chart_loded ? 'block' : 'none'">
             <canvas baseChart
-                    [data]="chartData"
+                    [datasets]="chartData"
                     [labels]="chartLabels"
                     [chartType]="chartType"
                     [colors]="chartColors"
