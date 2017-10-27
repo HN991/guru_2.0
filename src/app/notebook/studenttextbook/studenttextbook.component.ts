@@ -96,6 +96,7 @@ private addeditor(){
       skin_url: 'assets/skins/lightgray',
       width:'95vw',
       menubar:false,
+      statusbar:false,
       height:(this.parentElementHeight-174),
       setup: editor => {
         this.editor = editor;

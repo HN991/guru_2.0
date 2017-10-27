@@ -64,15 +64,18 @@ export class HomeComponent implements AfterViewInit {
         if (e == 'switchView') this.view = !this.view; 
       }))
 
-      if (!LogginService.isLogged()) return;
+      //if (!LogginService.isLogged()) return;
 
-      this.userDB.get('firsttime_dialog').then((res:any)=>{
-          if ((res.value == undefined || !res.value) 
-                && (window['firsttime_dialog'] == undefined || window['firsttime_dialog'] !== false)) this.showDialog(res);
-
-          window['firsttime_dialog'] = true;
-        }
-        ,error => this.showDialog() );
+      LogginService.loginEvent.subscribe(r=>{
+        this.userDB.get('firsttime_dialog').then((res:any)=>{
+            if (
+              (res.value == undefined || !res.value) && 
+              (window['firsttime_dialog'] == undefined || window['firsttime_dialog'] !== false)) 
+              this.showDialog(res);
+          }
+          ,error => this.showDialog() 
+        );
+      });
     });
   }
 
@@ -89,6 +92,7 @@ export class HomeComponent implements AfterViewInit {
         s.unsubscribe();
       });
     }, 3000);
+    window['firsttime_dialog'] = true;    
   }
 
   chapterClick(id: Number){

@@ -4,11 +4,17 @@
       "id": 1,
       "name": "ප්‍රභාසංස්ලේෂණය කෙරෙහි බලපාන සාධක",
       "color": "#ff0000",
-      "lessons": [{
+      "lessons": [
+        {
           "id": 1,
           "color": "#62ff00",
           "name": " ප්‍රවේශය ",
-          "exam": [],
+          "exam": [
+              {
+                "max" : 2,
+                "time" : "1m"
+              }
+          ],
           "shortnote": 1,
           "textbook": "1_19",
           "activity": [],
@@ -40,7 +46,12 @@
           "id": 2,
           "color": "#62ff00",
           "name": "ජීවීන්ගේ පෝෂණ ක‍්‍රම",
-          "exam": [],
+          "exam": [
+              {
+                "max" : 2,
+                "time" : "1m"
+              }
+          ],
           "shortnote": 1,
           "textbook": "1_19",
           "activity": [],
@@ -94,7 +105,12 @@
           "id": 3,
           "color": "#62ff00",
           "name": "ප‍්‍රභාසංශ්ලේෂණය - හැඳින්වීම",
-          "exam": [],
+          "exam": [
+              {
+                "max" : 4,
+                "time" : "2m"
+              }
+          ],
           "shortnote": 1,
           "textbook": "1_19",
           "activity": [],
@@ -126,7 +142,12 @@
           "id": 4,
           "color": "#62ff00",
           "name": "ප‍්‍රභාසංශ්ලේෂණය සඳහා බලපාන සාධක ",
-          "exam": [],
+          "exam": [
+              {
+                "max" : 4,
+                "time" : "2m"
+              }
+          ],
           "shortnote": 1,
           "textbook": "1_20",
           "activity": [],
@@ -202,7 +223,12 @@
           "id": 5,
           "color": "#62ff00",
           "name": "සුර්යාලෝකය සහ හරිතලව අතර ඇති සම්බන්ධය",
-          "exam": [],
+          "exam": [
+              {
+                "max" : 2,
+                "time" : "1m"
+              }
+          ],
           "shortnote": 1,
           "textbook": "1_20",
           "activity": [],
@@ -253,6 +279,7 @@
             "id": "1",
             "name": "ක්‍රියාකාරකම",
             "type": "activity",
+            "activity" : true,
             "data": {
               "id": "slide_04",
               "url": "html5\/slide_04\/slide_04.js",
@@ -267,11 +294,17 @@
       "id": 2,
       "name": "ප‍්‍රභාසංශ්ලේෂණයේ ඵල",
       "color": "#ff0000",
-      "lessons": [{
+      "lessons": [
+        {
           "id": 1,
           "color": "#62ff00",
           "name": "ප්‍රවේශය",
-          "exam": [],
+          "exam": [
+              {
+                "max" : 2,
+                "time" : "1m"
+              }
+          ],
           "shortnote": 1,
           "textbook": "1_21",
           "activity": [],
@@ -314,7 +347,12 @@
           "id": 2,
           "color": "#62ff00",
           "name": "ප‍්‍රභාසංශ්ලේෂණයේ ඵල - හැඳින්වීම   ",
-          "exam": [],
+          "exam": [
+              {
+                "max" : 3,
+                "time" : "90s"
+              }
+          ],
           "shortnote": 1,
           "textbook": "1_21",
           "activity": [],
@@ -368,7 +406,12 @@
           "id": 3,
           "color": "#62ff00",
           "name": "ප‍්‍රභාසංශ්ලේෂණයේදී පිෂ්ටය නිපදවී තිබේදැයි තහවුරු කිරීම  ",
-          "exam": [],
+          "exam": [
+              {
+                "max" : 4,
+                "time" : "2m"
+              }
+          ],
           "shortnote": 1,
           "textbook": "1_22",
           "activity": [],
@@ -411,7 +454,12 @@
           "id": 4,
           "color": "#62ff00",
           "name": "ප‍්‍රභාසංශ්ලේෂණයේදී ඔක්සිජන් නිපදවන බව තහවුරු කිරීම  ",
-          "exam": [],
+          "exam": [
+              {
+                "max" : 4,
+                "time" : "2m"
+              }
+          ],
           "shortnote": 1,
           "textbook": "1_26",
           "activity": [],
@@ -443,7 +491,12 @@
           "id": 5,
           "color": "#62ff00",
           "name": "ප‍්‍රභාසංශ්ලේෂණය සඳහා බලපාන සාධක  ",
-          "exam": [],
+          "exam": [
+              {
+                "max" : 4,
+                "time" : "2m"
+              }
+          ],
           "shortnote": 1,
           "textbook": "1_20",
           "activity": [],
@@ -485,7 +538,12 @@
           "id": 6,
           "color": "#62ff00",
           "name": "ප‍්‍රභාසංශ්ලේෂණය සඳහා ආලෝක ශක්තිය අවශ්‍ය බව පරීක්ෂා කිරීම   ",
-          "exam": [],
+          "exam": [
+              {
+                "max" : 4,
+                "time" : "2m"
+              }
+          ],
           "shortnote": 1,
           "textbook": "1_23",
           "activity": [],
@@ -528,7 +586,12 @@
           "id": 7,
           "color": "#62ff00",
           "name": "ප‍්‍රභාසංශ්ලේෂණය සඳහා කාබන් ඩයොක්සයිඞ් අවශ්‍ය බව පරීක්ෂා කිරීම   ",
-          "exam": [],
+          "exam": [
+              {
+                "max" : 4,
+                "time" : "2m"
+              }
+          ],
           "shortnote": 1,
           "textbook": "1_24",
           "activity": [],
@@ -571,7 +634,12 @@
           "id": 8,
           "color": "#62ff00",
           "name": "ප්‍රභාසංශ්ලේෂණය සඳහා හරිතප‍්‍රද අවශ්‍ය බව පරීක්ෂා කිරීම   ",
-          "exam": [],
+          "exam": [
+              {
+                "max" : 3,
+                "time" : "90s"
+              }
+          ],
           "shortnote": 1,
           "textbook": "1_25",
           "activity": [],
@@ -622,6 +690,7 @@
             "id": "1",
             "name": "ක්‍රියාකාරකම",
             "type": "activity",
+            "activity": true,
             "data": {
               "id": "slide_14",
               "url": "html5\/slide_14\/slide_14.js",
@@ -635,11 +704,17 @@
       "id": 3,
       "name": "ප්‍රභාසංස්ලේෂණයේ කාර්යභාර්ය",
       "color": "#ff0000",
-      "lessons": [{
+      "lessons": [
+        {
           "id": 1,
           "color": "#62ff00",
           "name": "ප්‍රවේශය",
-          "exam": [],
+          "exam": [
+              {
+                "max" : 2,
+                "time" : "1m"
+              }
+          ],
           "shortnote": 1,
           "textbook": "1_27",
           "activity": [],
@@ -682,7 +757,12 @@
           "id": 2,
           "color": "#62ff00",
           "name": "ප‍්‍රභාසංශ්ලේෂණයේ කාර්යභාරය  ",
-          "exam": [],
+          "exam": [
+              {
+                "max" : 4,
+                "time" : "2m"
+              }
+          ],
           "shortnote": 1,
           "textbook": "1_27",
           "activity": [],

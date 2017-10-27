@@ -239,8 +239,8 @@ export class LogginService {
       }).then(response => {
         console.log(response);
         console.log('Succesfully created user');
-        AlertService.info('Success', 
-          'You have registered successfully. Please use your credentials to login to the system.',
+        AlertService.info('සාර්ථකයි', 
+          'ඔබ සාර්ථකව ලියාපදිංචි වී ඇත. කරුණාකර පද්ධතිය වෙත පිවිසීමට ඔබේ පරිශීලක නම හා මුරපදය භාවිතා කරන්න.',
         [AlertService.BTN_OK]);
 
         // If guest user data is there, pushing those in to new user db
@@ -329,7 +329,7 @@ export class LogginService {
                   .then((response:any)=>{
                     console.log(response);
                     progress.close();
-                    AlertService.info('Success', 'Your profile successfully updated.', [AlertService.BTN_OK]);
+                    AlertService.info('සාර්ථකයි', 'ඔබගේ ප්‍රොෆයිල් එක සාර්ථකව යාවත්කාලීන කරන ලදි.', [AlertService.BTN_OK]);
                     resolve(true);
                     LogginService.loginEvent.emit({action:'profile_update', value: LogginService.userData});
                   })
@@ -339,7 +339,7 @@ export class LogginService {
                   });
                 }else{
                    progress.close();
-                  AlertService.info('Success', 'Your profile successfully updated.', [AlertService.BTN_OK]);
+                  AlertService.info('සාර්ථකයි', 'ඔබගේ ප්‍රොෆයිල් එක සාර්ථකව යාවත්කාලීන කරන ලදි.', [AlertService.BTN_OK]);
                   resolve(true);
                   LogginService.loginEvent.emit({action:'profile_update', value: LogginService.userData});
                     
@@ -350,7 +350,8 @@ export class LogginService {
               if(err.status==404){
 
               }else{
-                AlertService.error('Error',err.toString());
+               
+                AlertService.error('දෝෂයකි',err.toString());
                 progress.close();
                 resolve(false);
               }
@@ -369,6 +370,7 @@ export class LogginService {
         // }
       })
       .catch(function (err) {
+<<<<<<< HEAD
         console.log(err);
         if((err.status==404 || err.status==0) && LogginService._isLoggedGuest){
 
@@ -393,6 +395,11 @@ export class LogginService {
           resolve(false);
         }
         
+=======
+        AlertService.error('දෝෂයකි', err.toString());
+        progress.close();
+        resolve(false);
+>>>>>>> 3011a561a9e69efcd1d6487394c59e5be4e530c9
       });
     });
   }

@@ -9,11 +9,11 @@ export class AlertService {
   public static ICON_ERROR = "error";
   public static ICON_WARNING = "warning";
 
-  public static BTN_OK      = "Ok";
-  public static BTN_YES     = "Yes";
-  public static BTN_NO      = "No";
-  public static BTN_CANCEL  = "Cancel";
-  public static BTN_RETRY   = "Retry";
+  public static BTN_OK      = "හරි";
+  public static BTN_YES     = "ඔව්";
+  public static BTN_NO      = "නැත";
+  public static BTN_CANCEL  = "අවලංගු කරන්න";
+  public static BTN_RETRY   = "නැවත උත්සාහ කරන්න";
   
   constructor(private _dialog: MdDialog) {
     AlertService.dialog = this._dialog;

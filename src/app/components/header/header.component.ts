@@ -17,6 +17,7 @@ import {PageService} from '../../services/page.service';
 import {IconService} from '../../services/icon.service';
 import {TextbookService} from '../../services/textbook.service';
 import {LogginService, User} from '../../services/loggin.service';
+import { AlertService } from '../../services/alert/alert.service';
 
 import {BookmarkService} from '../../components/bookmarks/service/bookmark.service';
 import {TagsService} from '../../components/tags/service/tags-add-dialog.service';
@@ -241,10 +242,14 @@ export class HeaderComponent {
   }
 
   back() {
-    //this.callBack.emit("back");
-    this
-      ._location
-      .back();
+    if (this.current_page === 'quiz'){
+      AlertService.alert("ඉවත්වීම", "ඔබ දැනුම පරීක්ෂණය හැරයාමට කැමැති ද ? ඔබ මෙතෙක් ලබාගත් ලකුණු අහිමි වි යා හැක.", 
+      [AlertService.BTN_YES,AlertService.BTN_NO])
+      .then(ret=>{
+        if (ret == AlertService.BTN_YES) this._location.back();
+      });
+    } else 
+      this._location.back();
   }
 
   bookmark() {

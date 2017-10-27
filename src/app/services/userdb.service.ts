@@ -169,6 +169,23 @@ export class UserdbService extends PouchDBService {
       this.put('knowladge', {knowlageMap: map})
       }).catch(r=>console.log(r));
   }
+  public updateChapterKnowladge(c_id,  _know, grade:any = 0){
+    this.getKnowladge().then(map=>{
+      // Pre definition for map
+      if (map[c_id] == undefined) {
+        map[c_id] = {knowladge:[0], grade:[0]};
+      }
+      // --------------------
+
+      // Adding lesson knowladge
+      if (map[c_id].grade == undefined) map[c_id].grade = [];
+
+      map[c_id].knowladge.push(_know);
+      map[c_id].grade.push(grade);
+
+      this.put('knowladge', {knowlageMap: map})
+      }).catch(r=>console.log(r));
+  }
 
   public getChapterKnowladge(c_id){
     return new Promise((resolve, reject) => {
