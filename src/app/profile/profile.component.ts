@@ -25,13 +25,16 @@ export class ProfileComponent implements OnInit {
   @Input() loaded = false;
   chart_loded: boolean = false;
   chart_msg: string = undefined;
-  public chartData:Array<any> = [];
-  public chartLabels:Array<any> = [];
-  public chartType:string = 'line';
-  public chartOptions:any = {
+
+  public lineChartData:Array<any> = [
+    {data: [], label: 'Marks'},
+    {data: [], label: 'Knowladge'},
+  ];
+  public lineChartLabels:Array<any> = [];
+  public lineChartOptions:any = {
     responsive: true
   };
-  public chartColors:Array<any> = [
+  public lineChartColors:Array<any> = [
     { // Goal 1
         backgroundColor: 'rgba(128,173,246, .5)',
         borderColor: 'rgba(24,106,238, .5)',
@@ -57,7 +60,9 @@ export class ProfileComponent implements OnInit {
         pointHoverBorderColor: 'rgba(148,159,177,0.8)'
     }
   ];
-  public chartLegend:boolean = true;
+  public lineChartLegend:boolean = true;
+  public lineChartType:string = 'line';
+
 
   // Initialize random data for the demo
   private now = moment().endOf('day').toDate();
@@ -235,8 +240,8 @@ export class ProfileComponent implements OnInit {
         this.chartData = [{data: xdata, label: 'Marks'}]; */
 
         setTimeout(()=>{
-          setTimeout(()=>this.chartLabels = labels);
-          setTimeout(()=>this.chartData = [
+          setTimeout(()=>this.lineChartLabels = labels);
+          setTimeout(()=>this.lineChartData = [
             {data: xGrade, label: 'Marks'},
             {data: xdata, label: 'Knowladge'}
           ], 100);

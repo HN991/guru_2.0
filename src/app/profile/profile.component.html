@@ -90,22 +90,23 @@
         <md-list tapSound="button">
           <span *ngFor="let chapter of chapters">
           <md-list-item *ngIf="chapter" [ngClass]="{'active':selectedChapter == chapter.id}" (click)="updateChart(chapter.id)" 
-            [ngClass]="{'clicked': chapter.id == chartData.length }">{{chapter.name}}</md-list-item>
+            [ngClass]="{'clicked': chapter.id == lineChartData.length }">{{chapter.name}}</md-list-item>
           </span>
         </md-list>
       </div>
       <div flex="70" id="report">
         <p>Report</p>
         <md-card class="components-margin">
-          <div [style.display]="chartData.length > 0 && chart_loded ? 'block' : 'none'">
-            <canvas baseChart
-                    [datasets]="chartData"
-                    [labels]="chartLabels"
-                    [chartType]="chartType"
-                    [colors]="chartColors"
-                    [options]="chartOptions"
-                    (chartHover)="chartHovered($event)"
-                    (chartClick)="chartClicked($event)"></canvas>
+          <div [style.display]="lineChartData.length > 0 && chart_loded ? 'block' : 'none'">
+              <canvas baseChart
+                [datasets]="lineChartData"
+                [labels]="lineChartLabels"
+                [options]="lineChartOptions"
+                [colors]="lineChartColors"
+                [legend]="lineChartLegend"
+                [chartType]="lineChartType"
+                (chartHover)="chartHovered($event)"
+                (chartClick)="chartClicked($event)"></canvas>
           </div>
         </md-card>
 
