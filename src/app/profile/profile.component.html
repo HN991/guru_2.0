@@ -1,124 +1,126 @@
-<div id="profile" layout="column" layout="column">
+<div id="profile" layout="column" layout="column" layout="column">
+  <div>
+    <md-card>
+      <div  id="profile-top">
+          <input #fileInput type="file" hidden id="profImage" visbility="hidden" (change)="onProfileImageChange($event)" />
 
-  <md-card>
-    <div  id="profile-top">
-        <input #fileInput type="file" hidden id="profImage" visbility="hidden" (change)="onProfileImageChange($event)" />
-
-      <div  class="profile-pic div-border">
-        <div layout="row" style="display: table;">
-          <div style="display: table-cell;">
-              <img id="profilePicture" [src]="sanitizer.bypassSecurityTrustUrl(user.image)" />
-              <button md-mini-fab tapSound="button" class="browse-image" (click)="openFileDialog()">
-                  <md-icon>camera_alt</md-icon>
-              </button>
-
-              <button md-mini-fab tapSound="button" class="edit-profile" (click)="editProfile()">
-                  <md-icon>mode_edit</md-icon>
-              </button>
-
-            <!--<button tapSound="button" class="edit-profile" routerLink="leaderboard">-->
-              <!--leaderboard-->
-              <!--</button>-->
-
-          </div>
-          <div style="display: table-cell; vertical-align: middle; padding-left: 20px;">
-            <p>{{user ? user.fullName : ''}}</p>
-            <p>Points {{points}}</p>
-          </div>
-        </div>
-        <!-- <div layout="row" style="display: table;">
+        <div  class="profile-pic div-border">
+          <div layout="row" style="display: table;">
             <div style="display: table-cell;">
-          <button class="btn" md-raised-button tapSound="button" (click)="logout()" >Logout</button>
+                <img id="profilePicture" [src]="sanitizer.bypassSecurityTrustUrl(user.image)" />
+                <button md-mini-fab tapSound="button" class="browse-image" (click)="openFileDialog()">
+                    <md-icon>camera_alt</md-icon>
+                </button>
+
+                <button md-mini-fab tapSound="button" class="edit-profile" (click)="editProfile()">
+                    <md-icon>mode_edit</md-icon>
+                </button>
+
+              <!--<button tapSound="button" class="edit-profile" routerLink="leaderboard">-->
+                <!--leaderboard-->
+                <!--</button>-->
+
+            </div>
+            <div style="display: table-cell; vertical-align: middle; padding-left: 20px;">
+              <p>{{user ? user.fullName : ''}}</p>
+              <p>Points {{points}}</p>
+            </div>
           </div>
-        </div> -->
-      </div>
+          <!-- <div layout="row" style="display: table;">
+              <div style="display: table-cell;">
+            <button class="btn" md-raised-button tapSound="button" (click)="logout()" >Logout</button>
+            </div>
+          </div> -->
+        </div>
 
-      <div  class="process div-border">
-        <span class="overall-progress">
-            <md-progress-spinner
-            width="150"
-            height="150"
-            [strokeWidth]="4"
-            color="black"
-            mode="determinate"
-            [value]="progress" style="width: auto; height: 130px">
-            </md-progress-spinner>
-            <span class="progress-value">{{progress}}%</span>
-           <p class="process-title">Overall Process</p>
-        </span>
-      </div>
-
-      <div  class="badges div-border">
-        <span class="badge" *ngFor="let chapter of chapters">
-          <span *ngIf="chapter !== undefined">
-            <svg class="progressDummy" height="46" width="46">
-              <circle
-                cx="23" cy="23" r="22"
-                fill="#ced7dc"
-                stroke-width="2"
-                [attr.stroke]="chapter.knowladgeColor"
-                />
-            </svg>
-            <md-icon class="svg md-45"
-              [id]="'profile_chapter_'+chapter.id"
-              [svgIcon]="'chapter_'+chapter.id"
-              [color]="chapter.knowladgeColor"></md-icon>
+        <div  class="process div-border">
+          <span class="overall-progress">
+              <md-progress-spinner
+              width="150"
+              height="150"
+              [strokeWidth]="4"
+              color="black"
+              mode="determinate"
+              [value]="progress" style="width: auto; height: 130px">
+              </md-progress-spinner>
+              <span class="progress-value">{{progress}}%</span>
+            <p class="process-title">Overall Process</p>
           </span>
-        </span>
+        </div>
+
+        <div  class="badges div-border">
+          <span class="badge" *ngFor="let chapter of chapters">
+            <span *ngIf="chapter !== undefined">
+              <svg class="progressDummy" height="46" width="46">
+                <circle
+                  cx="23" cy="23" r="22"
+                  fill="#ced7dc"
+                  stroke-width="2"
+                  [attr.stroke]="chapter.knowladgeColor"
+                  />
+              </svg>
+              <md-icon class="svg md-45"
+                [id]="'profile_chapter_'+chapter.id"
+                [svgIcon]="'chapter_'+chapter.id"
+                [color]="chapter.knowladgeColor"></md-icon>
+            </span>
+          </span>
+        </div>
+
+        <!--<div flex="20" class="btn-div" style="padding: 35px 10px;">-->
+          <!--<button class="profile-btn" tapSound="button">Change Password</button>-->
+        <!--</div>-->
+
       </div>
+    </md-card>
+  </div>
 
-      <!--<div flex="20" class="btn-div" style="padding: 35px 10px;">-->
-        <!--<button class="profile-btn" tapSound="button">Change Password</button>-->
-      <!--</div>-->
-
-    </div>
-  </md-card>
-
-<!--   <md-card class="heatmap">
+<!--   <div flex><md-card class="heatmap">
     <calendar-heatmap
       [data]="data"
       [color]="color"
       [overview]="overview"
       (handler)="print($event)">
     </calendar-heatmap>
-  </md-card> -->
+  </md-card></div> -->
 
-  <md-card flex>
-    <div layout="row" id="profile-bottom">
-      <div flex="30" class="my-lesson-menu" [style.height.px]="height() - 300">
-        <p class="menu-topic">My Lessons</p>
-        <md-list tapSound="button">
-          <span *ngFor="let chapter of chapters">
-          <md-list-item *ngIf="chapter" [ngClass]="{'active':selectedChapter == chapter.id}" (click)="updateChart(chapter.id)" 
-            [ngClass]="{'clicked': chapter.id == lineChartData.length }">{{chapter.name}}</md-list-item>
-          </span>
-        </md-list>
-      </div>
-      <div flex="70" id="report">
-        <p>Report</p>
-        <md-card class="components-margin">
-          <div [style.display]="lineChartData.length > 0 && chart_loded ? 'block' : 'none'">
-              <canvas baseChart
-                [datasets]="lineChartData"
-                [labels]="lineChartLabels"
-                [options]="lineChartOptions"
-                [colors]="lineChartColors"
-                [legend]="lineChartLegend"
-                [chartType]="lineChartType"
-                (chartHover)="chartHovered($event)"
-                (chartClick)="chartClicked($event)"></canvas>
-          </div>
-        </md-card>
-
-        <div class="text-editor-blank" id="empty-notes" *ngIf="!chart_loded && selectedChapter == undefined">
-          <img src="../../../assets/images/notbook_blank.png">
-          <p>Please select a lesson to view report</p>
+  <div flex>
+    <md-card id="profile-card">
+      <div layout="row" id="profile-bottom">
+        <div flex="30" class="my-lesson-menu" >
+          <p class="menu-topic">My Lessons</p>
+          <md-list tapSound="button">
+            <span *ngFor="let chapter of chapters">
+            <md-list-item *ngIf="chapter" [ngClass]="{'active':selectedChapter == chapter.id}" (click)="updateChart(chapter.id)" 
+              [ngClass]="{'clicked': chapter.id == lineChartData.length }">{{chapter.name}}</md-list-item>
+            </span>
+          </md-list>
         </div>
-        
-        <p>{{chart_msg}}</p>
+        <div flex="70" id="report">
+          <p>Report</p>
+          <md-card class="components-margin">
+            <div [style.display]="lineChartData.length > 0 && chart_loded ? 'block' : 'none'">
+                <canvas baseChart
+                  [datasets]="lineChartData"
+                  [labels]="lineChartLabels"
+                  [options]="lineChartOptions"
+                  [colors]="lineChartColors"
+                  [legend]="lineChartLegend"
+                  [chartType]="lineChartType"
+                  (chartHover)="chartHovered($event)"
+                  (chartClick)="chartClicked($event)"></canvas>
+            </div>
+          </md-card>
 
+          <div class="text-editor-blank" id="empty-notes" *ngIf="!chart_loded && selectedChapter == undefined">
+            <img src="../../../assets/images/notbook_blank.png">
+            <p>Please select a lesson to view report</p>
+          </div>
+          
+          <p>{{chart_msg}}</p>
+
+        </div>
       </div>
-    </div>
-  </md-card>
-
+    </md-card>
+  </div>
 </div>

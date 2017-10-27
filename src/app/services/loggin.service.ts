@@ -104,7 +104,7 @@ export class LogginService {
     this.userData.school = '';
     this.userData.birthday = '';
     this.userData.grade = '';
-    this.userData.image = 'assets/profile/user.png';
+    this.userData.image = 'assets/profile/default_profile.png';
     
 
 
@@ -236,7 +236,7 @@ export class LogginService {
       school: regData[3],
       birthday: regData[4],
       grade: regData[5],
-      image: ''
+      image: 'assets/profile/default_profile.png'
     };
 
     return new Promise<any>((resolve, reject) => {
