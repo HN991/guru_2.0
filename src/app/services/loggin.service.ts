@@ -167,7 +167,13 @@ export class LogginService {
         });
       })
       .catch(error => {
-        console.log(error);
+        if(error.status==404 || error.status==0 ){
+               AlertService.info('දෝෂයකි', 'ඔබගේ අන්තර්ජාල සම්බන්ධතාව පරික්ෂා කරන්න.', [AlertService.BTN_OK]);
+                  
+        }else{
+          console.log(error);
+          
+        }
         reject(false);
       });
     });
@@ -250,8 +256,13 @@ export class LogginService {
         resolve(true);
       })
       .catch(response => {
-        console.error(response);
-        resolve(false);
+
+         if(response.status==404 || response.status==0 ){
+               AlertService.info('දෝෂයකි', 'ඔබගේ අන්තර්ජාල සම්බන්ධතාව පරික්ෂා කරන්න.', [AlertService.BTN_OK]);
+                  
+        }
+        console.log(response);
+        reject(false);
       });
     });
 
