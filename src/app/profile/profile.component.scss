@@ -8,6 +8,13 @@
   .profile-pic {
     width: 30%;
     display: inline-block;
+    position: relative;
+
+    #logout{
+      position: absolute;
+      right: 10px;
+      bottom: 5px;
+    }
 
     #profilePicture {
       width: 120px;
@@ -60,18 +67,15 @@
   }
 
   .browse-image{
-    border-radius: 50% !important;
-    background-color: #fff;
-    left:5px;
-    top:95px;
+    left: 0;
+    bottom: 0;
     position: absolute;
+    background-color: #fff;
   }
 
   .edit-profile{
-    border-radius: 50% !important;
-    background-color: #fff;
-    left:100px;
-    top:115px;
+    right: 0;
+    bottom: 0;
     position: absolute;
   }
   .badges {
@@ -96,13 +100,6 @@
         }
       }
     }
-  }
-
-  .edit-profile {
-    background-color: #6599ef;
-    color: #ffffff;
-    float: right;
-    margin-top: -20px;
   }
 
   #profile-top {
