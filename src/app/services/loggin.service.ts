@@ -42,8 +42,8 @@ export class LogginService {
 
   public logout(){
     // LogginService._isLogged = false;
-    // sessionStorage.removeItem('_12');
-    // sessionStorage.removeItem('_21');
+    sessionStorage.removeItem('_12');
+    sessionStorage.removeItem('_21');
     this.authDB.logout(function(err,response){
         if(err){
 
