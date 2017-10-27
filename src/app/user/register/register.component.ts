@@ -82,7 +82,7 @@ export class RegisterComponent implements OnInit {
   gradeCheck(){
     this.gradeerr= false;
     let test = (<HTMLInputElement>document.getElementById('grade')).value; 
-    if(test == "") this.gradeerr = "උපන්දිනය අවශ්‍යයි";
+    if(test == "") this.gradeerr = "ශ්‍රේණිය අවශ්‍යයි";
     return this.gradeerr;
   }
 
