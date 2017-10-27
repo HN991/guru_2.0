@@ -370,7 +370,6 @@ export class LogginService {
         // }
       })
       .catch(function (err) {
-<<<<<<< HEAD
         console.log(err);
         if((err.status==404 || err.status==0) && LogginService._isLoggedGuest){
 
@@ -390,16 +389,10 @@ export class LogginService {
             progress.close();
           resolve(false);       
         }else{
-          AlertService.error('Error', err.toString());
+          AlertService.error('දෝෂයකි', err.toString());
           progress.close();
           resolve(false);
         }
-        
-=======
-        AlertService.error('දෝෂයකි', err.toString());
-        progress.close();
-        resolve(false);
->>>>>>> 3011a561a9e69efcd1d6487394c59e5be4e530c9
       });
     });
   }
