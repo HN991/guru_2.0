@@ -42,8 +42,8 @@ export class LogginService {
 
   public logout(){
     // LogginService._isLogged = false;
-    // sessionStorage.removeItem('_12');
-    // sessionStorage.removeItem('_21');
+    sessionStorage.removeItem('_12');
+    sessionStorage.removeItem('_21');
     this.authDB.logout(function(err,response){
         if(err){
 
@@ -104,7 +104,7 @@ export class LogginService {
     this.userData.school = '';
     this.userData.birthday = '';
     this.userData.grade = '';
-    this.userData.image = 'assets/profile/user.png';
+    this.userData.image = 'assets/profile/default_profile.png';
     
 
 
@@ -236,7 +236,7 @@ export class LogginService {
       school: regData[3],
       birthday: regData[4],
       grade: regData[5],
-      image: ''
+      image: 'assets/profile/default_profile.png'
     };
 
     return new Promise<any>((resolve, reject) => {

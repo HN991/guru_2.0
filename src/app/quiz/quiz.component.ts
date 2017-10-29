@@ -185,7 +185,7 @@ export class QuizComponent implements OnInit {
 
       this.userDB.get(this.userKey+subPath).then((res:any)=>{
         if (res){
-          this.settings = res.settings;
+          //this.settings = res.settings;
           if (res.tries) this.questionAttempts = res.tries+1;
           if (res.strake) this.strake = res.strake;
         }
@@ -202,7 +202,7 @@ export class QuizComponent implements OnInit {
       this.userKey = "chapter_exam_";
       this.userDB.get(this.userKey+subPath).then((res:any)=>{
         if (res){
-          this.settings = res.settings;
+          //this.settings = res.settings;
           if (res.tries) this.questionAttempts = res.tries+1;
           if (res.strake) this.strake = res.strake;
         }

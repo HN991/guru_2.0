@@ -8,6 +8,13 @@
   .profile-pic {
     width: 30%;
     display: inline-block;
+    position: relative;
+
+    #logout{
+      position: absolute;
+      right: 10px;
+      bottom: 5px;
+    }
 
     #profilePicture {
       width: 120px;
@@ -60,18 +67,15 @@
   }
 
   .browse-image{
-    border-radius: 50% !important;
-    background-color: #fff;
-    left:5px;
-    top:95px;
+    left: 0;
+    bottom: 0;
     position: absolute;
+    background-color: #fff;
   }
 
   .edit-profile{
-    border-radius: 50% !important;
-    background-color: #fff;
-    left:100px;
-    top:115px;
+    right: 0;
+    bottom: 0;
     position: absolute;
   }
   .badges {
@@ -98,13 +102,6 @@
     }
   }
 
-  .edit-profile {
-    background-color: #6599ef;
-    color: #ffffff;
-    float: right;
-    margin-top: -20px;
-  }
-
   #profile-top {
     background-color: #fff;
     margin: 0px;
@@ -119,50 +116,61 @@
     }
   }
 
-  #profile-bottom {
-    height: 100%;
-    background-color: #fff;
-    border-radius: 5px;
+  #profile-card{
+    position: relative;
+    height: calc(100% - 16px);
 
-    .mat-list-item {
-      border-top: 1px solid #DDDDDD;
-      cursor: pointer;
+    #profile-bottom {
+      position: absolute;
+      left: 8px;
+      top: 8px;
+      width: calc(100% - 16px);
+      height: calc(100% - 16px);
+      background-color: #fff;
+      border-radius: 5px;
 
-      /* &, *, /deep/ * {
-        transition: color 0s !important;        
-      } */
+      .mat-list-item {
+        border-top: 1px solid #DDDDDD;
+        cursor: pointer;
 
-      &:hover, &.active {
+        /* &, *, /deep/ * {
+          transition: color 0s !important;        
+        } */
+
+        &:hover, &.active {
+          background-color: #6739b7;
+          color: #ffffff;
+        }
+        /deep/ .mat-list-item-content {
+          height: auto;
+          min-height: 48px;
+          padding: 10px 16px;
+        }
+      }
+
+      .clicked{
         background-color: #6739b7;
         color: #ffffff;
       }
-      /deep/ .mat-list-item-content {
-        height: auto;
-        min-height: 48px;
-        padding: 10px 16px;
-      }
-    }
 
-    .clicked{
-      background-color: #6739b7;
-      color: #ffffff;
-    }
-
-    #report {
-      text-align: center;
-
-      /deep/ .mat-card {
-        margin: 50px 45px;
-      }
-    }
-    .my-lesson-menu {
-      border-right: 1px solid #DDDDDD;
-      overflow: auto;
-      .menu-topic {
+      #report {
         text-align: center;
+        overflow: auto;
+        /deep/ .mat-card {
+          margin: 50px 45px;
+        }
+      }
+      .my-lesson-menu {
+        border-right: 1px solid #DDDDDD;
+        overflow: auto;
+        height: 100%;
+        .menu-topic {
+          text-align: center;
+        }
       }
     }
   }
+
   .heatmap{
     padding: 10px;
   }

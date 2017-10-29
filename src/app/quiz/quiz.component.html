@@ -13,26 +13,12 @@
                         <br/>
                         <div layout="column" id="actions">
                             <div layout="row" flex="80">
-                                <span *ngIf="reviewMode == true" flex="20">
-                                    <button md-raised-button primary class="btn  tc-grey-50"
-                                    [ngClass]="{'bgc-blue-600':canGoPrevious, 'bgc-grey-300':!canGoPrevious}"
-                                    (click)="doPrevQuestion()">
-                                        <md-icon class="tc-grey-50" >arrow_back</md-icon>
-                                    </button>
-                                </span>
                                 <span flex style="padding: 0 20px;">
                                     <button flex="70" *ngIf="reviewMode == false" md-raised-button primary id="submit"
                                     class="btn bgc-blue-600 tc-grey-50" (click)="submitAnswer()" tapSound="button">තහවුරු කරන්න</button>
 
                                     <button flex="25" *ngIf="reviewMode == false" md-raised-button primary id="submit"
-                                    class="btn bgc-deep-orange-600 tc-grey-50" (click)="exitExam()" tapSound="button">ඉවත්වන්න</button>
-                                </span>
-                                <span *ngIf="reviewMode == true" flex="20">
-                                    <button md-raised-button primary class="btn tc-grey-50"
-                                    [ngClass]="{'bgc-blue-600':canGoNext, 'bgc-grey-300':!canGoNext}"
-                                    (click)="doNextQuestion()">
-                                        <md-icon class="tc-grey-50" >arrow_forward</md-icon>
-                                    </button>
+                                    class="btn" color="warn" (click)="exitExam()" tapSound="button">ඉවත්වන්න</button>
                                 </span>
                             </div>
                             <br/>

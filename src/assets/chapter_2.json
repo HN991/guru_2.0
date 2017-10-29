@@ -12,7 +12,7 @@
           "exam": [
               {
                 "max" : 2,
-                "time" : "1m"
+                "time" : "2m"
               }
           ],
           "shortnote": 1,

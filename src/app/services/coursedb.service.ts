@@ -394,8 +394,8 @@ export class ChapterListService {
   }
 
   private reBuildKnowladgeMaps() {
-    ChapterListService.instance.init().then(r => {
-      if (r !== false) {
+    //ChapterListService.instance.init().then(r => {
+      //if (r !== false) {
         ChapterListService._db.forEach((chap: Chapter) => {
           // get chapter knowladge
           this.userDbService.getChapterKnowladge(chap.id).then((k: number) => {
@@ -428,8 +428,8 @@ export class ChapterListService {
             });
           }
         });
-      }
-    });
+      //}
+    //});
   }
 
   static AllChapters() {
