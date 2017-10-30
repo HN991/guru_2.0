@@ -62,11 +62,11 @@ export class HomeComponent implements AfterViewInit {
       this.pageService.updatePageTitle('');
       this.subscriptions.push(this.pageService.common.subscribe((e)=>{
         if (e == 'switchView') this.view = !this.view; 
-      }))
+      }));
 
       //if (!LogginService.isLogged()) return;
 
-      LogginService.loginEvent.subscribe(r=>{
+      this.subscriptions.push(LogginService.loginEvent.subscribe(r=>{
         this.userDB.get('firsttime_dialog').then((res:any)=>{
             if (
               (res.value == undefined || !res.value) && 
@@ -75,7 +75,7 @@ export class HomeComponent implements AfterViewInit {
           }
           ,error => this.showDialog() 
         );
-      });
+      }));
     });
   }
 

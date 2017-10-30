@@ -57,11 +57,11 @@
 
 
 
-<h5>
+<h5 *ngIf="!isLoggedGuest">
     <md-checkbox [checked]="changePasswd" (change)="changePasswd = !changePasswd">Change Password</md-checkbox>
 </h5>
 
-<div class="container" *ngIf="changePasswd"> 
+<div class="container" *ngIf="changePasswd && !isLoggedGuest"> 
 <div class="right-box">
     <div class="form-container">
       <md-input-container class="full-width">

@@ -19,10 +19,19 @@
             <!--<button tapSound="button" class="edit-profile" routerLink="leaderboard">-->
               <!--leaderboard-->
               <!--</button>-->
+
           </div>
           <div style="display: table-cell; vertical-align: middle; padding-left: 20px;">
             <p>{{user ? user.fullName : ''}}</p>
             <p>Points {{points}}</p>
+          </div>
+          <div layout="row" style="display: table;">
+              <div style="display: table-cell;">
+            <button class="btn" id="logout"
+              md-raised-button tapSound="button"
+              color="warn"
+              (click)="logout()" >Logout</button>
+            </div>
           </div>
         </div>
         <!-- <div layout="row" style="display: table;">
@@ -31,6 +40,7 @@
           </div>
         </div> -->
       </div>
+
       <div  class="process div-border">
         <span class="overall-progress">
             <md-progress-spinner
@@ -68,6 +78,7 @@
       <!--<div flex="20" class="btn-div" style="padding: 35px 10px;">-->
         <!--<button class="profile-btn" tapSound="button">Change Password</button>-->
       <!--</div>-->
+
     </div>
   </md-card>
 

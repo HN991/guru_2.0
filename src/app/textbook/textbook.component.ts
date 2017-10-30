@@ -614,7 +614,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
   }
 
   clear(){
-    AlertService.alert("","ඔබට මෙය සම්පූර්ණයෙන්ම මකා දැමීමට අවශ්‍යද ?",[AlertService.BTN_YES, AlertService.BTN_CANCEL])
+    AlertService.alert("","ඔබට මෙය සම්පූර්ණයෙන්ම මකා දැමීමට අවශ්‍යද ?",[AlertService.BTN_YES, AlertService.BTN_NO])
     .then(ret=>{
       if (ret == AlertService.BTN_YES){
         this.clear_canvas();

@@ -12,14 +12,16 @@ export class LoginComponent implements OnInit {
   email = '';
   password = '';
   errormsg = '';
-
+  checkConnection =true;
   constructor(
     private router: Router,
     private logginService: LogginService,
   ) {
+
   }
 
   ngOnInit() {
+
   }
 
   login(){
@@ -42,7 +44,7 @@ export class LoginComponent implements OnInit {
           if (data === 404) {
             this.errormsg = 'Invaid username or password';
           
-            AlertService.info('No network', 'Cannot connect to internet. Do you want to loggin as guest user?', [AlertService.BTN_YES, AlertService.BTN_CANCEL])
+            AlertService.info('ජාලය නොමැත', 'අන්තර්ජාලයට සම්බන්ධ විය නොහැක. Guest ලෙස ඔබට ලොග් වීමට අවශ්යද ?', [AlertService.BTN_YES, AlertService.BTN_CANCEL])
             .then(r=>{
               if (r == AlertService.BTN_YES){
                 LogginService.loginAsGuest();
@@ -61,7 +63,9 @@ export class LoginComponent implements OnInit {
     // LogginService.login(true);
     }
   }
-
+  loginasGuest(){
+    LogginService.loginAsGuest();
+  }
   register(){
     this.router.navigate(['register']);
   }

@@ -26,14 +26,16 @@ export class EditDialogComponent implements OnInit {
   schoolerr;
   doberr;
   gradeerr;
-
+isLoggedGuest:boolean=false;
 
   constructor(
     public dialogRef: MdDialogRef<EditDialogComponent>,
     private logginService: LogginService,
     private ng2ImgMax: Ng2ImgMaxService,
     public sanitizer: DomSanitizer
-  ) { }
+  ) { 
+    this.isLoggedGuest=LogginService._isLoggedGuest;
+  }
   
 
   ngOnInit() {

@@ -13,6 +13,7 @@ import 'rxjs/add/operator/timeout';
 @Injectable()
 export class LogginService {
   private static _isLogged = false;
+  public static _isLoggedGuest = false;
   private static serverURL = 'http://52.187.174.120:5984/';
   private static databaseName = 'dbusers';
   public static userData:User;
@@ -26,6 +27,7 @@ export class LogginService {
 
   constructor() {
     LogginService._isLogged = false;
+    LogginService._isLoggedGuest = false;
     this.authDB = new PouchDB(LogginService.serverURL + '_users') as any;
   }
 
@@ -40,8 +42,8 @@ export class LogginService {
 
   public logout(){
     // LogginService._isLogged = false;
-    // sessionStorage.removeItem('_12');
-    // sessionStorage.removeItem('_21');
+    sessionStorage.removeItem('_12');
+    sessionStorage.removeItem('_21');
     this.authDB.logout(function(err,response){
         if(err){
 
@@ -65,6 +67,7 @@ export class LogginService {
   //       error =>{
   //         console.debug('ERROR', error);
   //         progress.close();
+  //         reject(false);
   //       },
   //       () => console.log('END')
   //     );
@@ -93,14 +96,37 @@ export class LogginService {
 
   public static loginAsGuest(){
     this._isLogged = true;
+    this._isLoggedGuest = true;
     this.userData = new User();
     this.userData.userName = 'guest';
     this.userData.fullName = 'Guest User';
-    this.userData.email = 'guest@smartbook.lk';
-    this.userData.school = 'Smart book';
-    this.userData.birthday = '2017-10-02';
-    this.userData.grade = '11';
-    this.loginEvent.emit({action:'login', value: true});
+    this.userData.email = '';
+    this.userData.school = '';
+    this.userData.birthday = '';
+    this.userData.grade = '';
+    this.userData.image = 'assets/profile/default_profile.png';
+    
+
+
+      if(localStorage.getItem('birthday')){
+        this.userData.birthday=localStorage.getItem('birthday')
+      }
+      if(localStorage.getItem('email')){
+          this.userData.email =localStorage.getItem('email') 
+      }
+      if(localStorage.getItem('fullName')){
+          this.userData.fullName=  localStorage.getItem('fullName');
+      }
+      if(localStorage.getItem('grade')){
+          this.userData.grade =localStorage.getItem('grade')
+      }
+      if(localStorage.getItem('image')){
+          this.userData.image=localStorage.getItem('image')
+      }
+       if(localStorage.getItem('school')){
+          this.userData.school =localStorage.getItem('school')
+      }
+        this.loginEvent.emit({action:'login', value:true});
   }
 
   public login(credentials){
@@ -131,6 +157,7 @@ export class LogginService {
           console.log('Login',LogginService.userData);
           sessionStorage.setItem('_12', credentials.username);
           sessionStorage.setItem('_21', credentials.password);
+          LogginService._isLoggedGuest=false;
           LogginService.loginEvent.emit({action:'login', value: true});
           resolve(200);
         })
@@ -140,7 +167,13 @@ export class LogginService {
         });
       })
       .catch(error => {
-        console.log(error);
+        if(error.status==404 || error.status==0 ){
+               AlertService.info('දෝෂයකි', 'ඔබගේ අන්තර්ජාල සම්බන්ධතාව පරික්ෂා කරන්න.', [AlertService.BTN_OK]);
+                  
+        }else{
+          console.log(error);
+          
+        }
         reject(false);
       });
     });
@@ -203,7 +236,7 @@ export class LogginService {
       school: regData[3],
       birthday: regData[4],
       grade: regData[5],
-      image: ''
+      image: 'assets/profile/default_profile.png'
     };
 
     return new Promise<any>((resolve, reject) => {
@@ -212,8 +245,8 @@ export class LogginService {
       }).then(response => {
         console.log(response);
         console.log('Succesfully created user');
-        AlertService.info('Success', 
-          'You have registered successfully. Please use your credentials to login to the system.',
+        AlertService.info('සාර්ථකයි', 
+          'ඔබ සාර්ථකව ලියාපදිංචි වී ඇත. කරුණාකර පද්ධතිය වෙත පිවිසීමට ඔබේ පරිශීලක නම හා මුරපදය භාවිතා කරන්න.',
         [AlertService.BTN_OK]);
 
         // If guest user data is there, pushing those in to new user db
@@ -223,8 +256,13 @@ export class LogginService {
         resolve(true);
       })
       .catch(response => {
-        console.error(response);
-        resolve(false);
+
+         if(response.status==404 || response.status==0 ){
+               AlertService.info('දෝෂයකි', 'ඔබගේ අන්තර්ජාල සම්බන්ධතාව පරික්ෂා කරන්න.', [AlertService.BTN_OK]);
+                  
+        }
+        console.log(response);
+        reject(false);
       });
     });
 
@@ -276,7 +314,6 @@ export class LogginService {
 
   public updateUserProfile(data:any){
     let progress = AlertService.showProgress();
-    let dbname = new PouchDB(LogginService.serverURL + 'dbusers');
     return new Promise<any>((resolve, reject) => {
       this.authDB.getUser(data.userName)
         .then((udata:any)=>{
@@ -303,7 +340,7 @@ export class LogginService {
                   .then((response:any)=>{
                     console.log(response);
                     progress.close();
-                    AlertService.info('Success', 'Your profile successfully updated.', [AlertService.BTN_OK]);
+                    AlertService.info('සාර්ථකයි', 'ඔබගේ ප්‍රොෆයිල් එක සාර්ථකව යාවත්කාලීන කරන ලදි.', [AlertService.BTN_OK]);
                     resolve(true);
                     LogginService.loginEvent.emit({action:'profile_update', value: LogginService.userData});
                   })
@@ -313,7 +350,7 @@ export class LogginService {
                   });
                 }else{
                    progress.close();
-                  AlertService.info('Success', 'Your profile successfully updated.', [AlertService.BTN_OK]);
+                  AlertService.info('සාර්ථකයි', 'ඔබගේ ප්‍රොෆයිල් එක සාර්ථකව යාවත්කාලීන කරන ලදි.', [AlertService.BTN_OK]);
                   resolve(true);
                   LogginService.loginEvent.emit({action:'profile_update', value: LogginService.userData});
                     
@@ -321,9 +358,15 @@ export class LogginService {
             })
             .catch((err:any)=>{
               console.log(err);
-                AlertService.error('Error',err.toString());
+              if(err.status==404){
+
+              }else{
+               
+                AlertService.error('දෝෂයකි',err.toString());
                 progress.close();
                 resolve(false);
+              }
+                
             });
 
              
@@ -338,9 +381,29 @@ export class LogginService {
         // }
       })
       .catch(function (err) {
-        AlertService.error('Error', err.toString());
-        progress.close();
-        resolve(false);
+        console.log(err);
+        if((err.status==404 || err.status==0) && LogginService._isLoggedGuest){
+
+            localStorage.setItem('birthday' ,data.birthday);
+            localStorage.setItem('email' ,data.email);
+            localStorage.setItem('fullName' ,data.fullName);
+            localStorage.setItem('grade' ,data.grade);
+            localStorage.setItem('image' ,data.image);
+            localStorage.setItem('school' ,data.school);
+            LogginService.userData.birthday = data.birthday;
+            LogginService.userData.email = data.email;
+            LogginService.userData.fullName = data.fullName;
+            LogginService.userData.grade = data.grade;
+            LogginService.userData.image = data.image;
+            LogginService.userData.school = data.school;
+            LogginService.loginEvent.emit({action:'profile_update', value: LogginService.userData});
+            progress.close();
+          resolve(false);       
+        }else{
+          AlertService.error('දෝෂයකි', err.toString());
+          progress.close();
+          resolve(false);
+        }
       });
     });
   }

@@ -5,7 +5,7 @@
 
 $primary: mat-palette($mat-light-blue, 700);
 $accent: mat-palette($mat-amber, 800, A100, A400);
-$warn: mat-palette($mat-red, 600);
+$warn: mat-palette($mat-deep-orange, 600);
 $theme: mat-light-theme($primary, $accent, $warn);
 
 // Include theme styles for core and each component used in your app.
@@ -127,11 +127,14 @@ button{
     transition: color 0s !important;
   }
 }
-/deep/ .mat-list-text{
-  transition: color 0s !important;
+md-list-item /deep/ .mat-list-item-content *{
 }
 .mat-list-item-content {
   font-family: 'Malithi Web', RobotoDraft, Roboto, "Helvetica Neue", sans-serif !important;
+  transition: color 0s !important;
+  /deep/ * {
+    transition: color 0s !important;        
+  }
 }
 
 button {
