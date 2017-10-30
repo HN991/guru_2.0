@@ -42,6 +42,7 @@
   md-card-header {
     margin-bottom: 0;
   }
+
   md-card-title {
     color: white;
     padding-bottom: 10px;
@@ -141,5 +142,35 @@
   }
  /deep/ .td-expansion-panel-header-content {
     padding: 0 4px !important;
+  }
+}
+
+
+@media only screen and (max-width: 855px) {
+  .lesson-info-header{
+    .text-upper{
+      .mobile-hide{
+        display: none;
+      }
+    }
+    button{
+      width: auto !important;
+      min-width: auto !important;
+      text-align: center !important;
+    }
+  }
+  .home-lessoninfo{
+    .button-container{
+      .button-wrap{
+          button{
+            span{
+              font-size: 0.9em !important;
+            }
+            img{
+              width: 100% !important;
+            }
+          }
+      }
+    }
   }
 }

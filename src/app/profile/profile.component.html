@@ -19,7 +19,6 @@
             <!--<button tapSound="button" class="edit-profile" routerLink="leaderboard">-->
               <!--leaderboard-->
               <!--</button>-->
-
           </div>
           <div style="display: table-cell; vertical-align: middle; padding-left: 20px;">
             <p>{{user ? user.fullName : ''}}</p>
@@ -32,7 +31,6 @@
           </div>
         </div> -->
       </div>
-
       <div  class="process div-border">
         <span class="overall-progress">
             <md-progress-spinner
@@ -70,7 +68,6 @@
       <!--<div flex="20" class="btn-div" style="padding: 35px 10px;">-->
         <!--<button class="profile-btn" tapSound="button">Change Password</button>-->
       <!--</div>-->
-
     </div>
   </md-card>
 
@@ -85,11 +82,11 @@
 
   <md-card flex>
     <div layout="row" id="profile-bottom">
-      <div flex="30" class="my-lesson-menu" [style.height.px]="height() - 300">
+      <div flex="30" class="my-lesson-menu" [style.height.px]="height() - 225">
         <p class="menu-topic">My Lessons</p>
         <md-list tapSound="button">
           <span *ngFor="let chapter of chapters">
-          <md-list-item *ngIf="chapter" [ngClass]="{'active':selectedChapter == chapter.id}" (click)="updateChart(chapter.id)" 
+          <md-list-item *ngIf="chapter" [ngClass]="{'active':selectedChapter == chapter.id}" (click)="updateChart(chapter.id)"
             [ngClass]="{'clicked': chapter.id == chartData.length }">{{chapter.name}}</md-list-item>
           </span>
         </md-list>
@@ -113,7 +110,7 @@
           <img src="../../../assets/images/notbook_blank.png">
           <p>Please select a lesson to view report</p>
         </div>
-        
+
         <p>{{chart_msg}}</p>
 
       </div>
