@@ -1,30 +1,15 @@
-node {
-    // Clean workspace before doing anything
-    deleteDir()
+pipeline {
 
-    try {
-        stage ('Clone') {
-            checkout scm
-        }
-        stage ('Build') {
-            sh "echo 'shell scripts to build project...'"
-        }
-        stage ('Tests') {
-            parallel 'static': {
-                sh "echo 'shell scripts to run static tests...'"
-            },
-            'unit': {
-                sh "echo 'shell scripts to run unit tests...'"
-            },
-            'integration': {
-                sh "echo 'shell scripts to run integration tests...'"
+    agent { 
+        node { label 'Angular2' } 
+    },
+
+    stages {
+        stage('Build') {
+            steps {
+                npm install
+                ng build
             }
         }
-        stage ('Deploy') {
-            sh "echo 'shell scripts to deploy to server...'"
-        }
-    } catch (err) {
-        currentBuild.result = 'FAILED'
-        throw err
     }
 }
