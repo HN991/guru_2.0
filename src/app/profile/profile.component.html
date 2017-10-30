@@ -4,43 +4,56 @@
       <div  id="profile-top">
           <input #fileInput type="file" hidden id="profImage" visbility="hidden" (change)="onProfileImageChange($event)" />
 
-        <div  class="profile-pic div-border">
-          <div layout="row" style="display: table;">
-            <div style="display: table-cell; position: relative;">
-                <img id="profilePicture" [src]="sanitizer.bypassSecurityTrustUrl(user.image)" />
-                <button md-mini-fab tapSound="button" class="browse-image" (click)="openFileDialog()">
-                    <md-icon>camera_alt</md-icon>
-                </button>
 
+      <div  class="profile-pic div-border">
+        <div layout="row" style="display: table;">
+          <div style="display: table-cell; position: relative">
+              <img id="profilePicture" [src]="sanitizer.bypassSecurityTrustUrl(user.image)" />
+              <button md-mini-fab tapSound="button" class="browse-image" (click)="openFileDialog()">
+                  <md-icon>camera_alt</md-icon>
+              </button>
+
+            <!--<button tapSound="button" class="edit-profile" routerLink="leaderboard">-->
+              <!--leaderboard-->
+              <!--</button>-->
                 <button md-mini-fab tapSound="button" color="primary" class="edit-profile" (click)="editProfile()">
                     <md-icon>mode_edit</md-icon>
                 </button>
 
             </div>
+
             <div style="display: table-cell; vertical-align: middle; padding-left: 20px;">
               <p>{{user ? user.fullName : ''}}</p>
               <p>Points {{points}}</p>
             </div>
+
           </div>
-          <div layout="row" style="display: table;">
+
+          <div style="display: table;">
               <div style="display: table-cell;">
             <button class="btn" id="logout"
-              md-raised-button tapSound="button" 
+              md-raised-button tapSound="button"
               color="warn"
               (click)="logout()" >Logout</button>
             </div>
           </div>
         </div>
 
+        <!-- <div layout="row" style="display: table;">
+            <div style="display: table-cell;">
+          <button class="btn" md-raised-button tapSound="button" (click)="logout()" >Logout</button>
+          </div>
+        </div> -->
+
         <div  class="process div-border">
           <span class="overall-progress">
               <md-progress-spinner
-              width="150"
-              height="150"
-              [strokeWidth]="4"
-              color="black"
-              mode="determinate"
-              [value]="progress" style="width: auto; height: 130px">
+                width="150"
+                height="150"
+                [strokeWidth]="4"
+                color="black"
+                mode="determinate"
+                [value]="progress" style="width: auto; height: 130px">
               </md-progress-spinner>
               <span class="progress-value">{{progress}}%</span>
             <p class="process-title">Overall Process</p>
@@ -56,23 +69,28 @@
                   fill="#ced7dc"
                   stroke-width="2"
                   [attr.stroke]="chapter.knowladgeColor"
-                  />
+                />
               </svg>
               <md-icon class="svg md-45"
-                [id]="'profile_chapter_'+chapter.id"
-                [svgIcon]="'chapter_'+chapter.id"
-                [color]="chapter.knowladgeColor"></md-icon>
+                       [id]="'profile_chapter_'+chapter.id"
+                       [svgIcon]="'chapter_'+chapter.id"
+                       [color]="chapter.knowladgeColor"></md-icon>
             </span>
           </span>
         </div>
+      </div>
 
+
+    </md-card>
+      <!--<div flex="20" class="btn-div" style="padding: 35px 10px;">-->
+        <!--<button class="profile-btn" tapSound="button">Change Password</button>-->
+      <!--</div>-->
+    </div>
         <!--<div flex="20" class="btn-div" style="padding: 35px 10px;">-->
           <!--<button class="profile-btn" tapSound="button">Change Password</button>-->
         <!--</div>-->
 
-      </div>
-    </md-card>
-  </div>
+
 
 <!--   <div flex><md-card class="heatmap">
     <calendar-heatmap
@@ -83,6 +101,7 @@
     </calendar-heatmap>
   </md-card></div> -->
 
+
   <div flex>
     <md-card id="profile-card">
       <div layout="row" id="profile-bottom">
@@ -90,7 +109,7 @@
           <p class="menu-topic">My Lessons</p>
           <md-list tapSound="button">
             <span *ngFor="let chapter of chapters">
-            <md-list-item *ngIf="chapter" [ngClass]="{'active':selectedChapter == chapter.id}" (click)="updateChart(chapter.id)" 
+            <md-list-item *ngIf="chapter" [ngClass]="{'active':selectedChapter == chapter.id}" (click)="updateChart(chapter.id)"
               [ngClass]="{'clicked': chapter.id == lineChartData.length }">{{chapter.name}}</md-list-item>
             </span>
           </md-list>
@@ -115,7 +134,7 @@
             <img src="../../../assets/images/notbook_blank.png">
             <p>Please select a lesson to view report</p>
           </div>
-          
+
           <p>{{chart_msg}}</p>
 
         </div>

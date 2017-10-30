@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { MdDialog, MdDialogRef, MdInputModule } from '@angular/material';
 import { User, LogginService } from '../../services/loggin.service';
+import { UserdbService } from '../../services/userdb.service';
 import { Ng2ImgMaxService } from 'ng2-img-max';
 import { DomSanitizer } from '@angular/platform-browser';
 
@@ -11,7 +12,7 @@ import { DomSanitizer } from '@angular/platform-browser';
 })
 export class EditDialogComponent implements OnInit {
   changePasswd = false;
-
+  syncuseronline =false;
   userName;
   fullname;
   email;
@@ -19,6 +20,7 @@ export class EditDialogComponent implements OnInit {
   school;
   birthday;
   grade;
+  
 
   pwderr;
   fnameerr;
@@ -27,12 +29,13 @@ export class EditDialogComponent implements OnInit {
   doberr;
   gradeerr;
 isLoggedGuest:boolean=false;
-
+unameerr:any;
   constructor(
     public dialogRef: MdDialogRef<EditDialogComponent>,
     private logginService: LogginService,
     private ng2ImgMax: Ng2ImgMaxService,
-    public sanitizer: DomSanitizer
+    public sanitizer: DomSanitizer,
+    private userdbService :UserdbService
   ) { 
     this.isLoggedGuest=LogginService._isLoggedGuest;
   }
@@ -69,6 +72,10 @@ isLoggedGuest:boolean=false;
     this.school = (<HTMLInputElement>document.getElementById('school')).value; 
     this.birthday = (<HTMLInputElement>document.getElementById('bday')).value; 
     this.grade = (<HTMLInputElement>document.getElementById('grade')).value; 
+    let uname ="";
+    if(this.isLoggedGuest && this.syncuseronline){
+      uname = (<HTMLInputElement>document.getElementById('uname')).value; 
+    }
 
 
     let data = {
@@ -96,14 +103,66 @@ isLoggedGuest:boolean=false;
         }
       }
     }
+    if(this.isLoggedGuest && this.syncuseronline){ 
+      let newpass = (<HTMLInputElement>document.getElementById('newpass')).value; 
+      let regData=[];
+      regData[0]=uname;
+      regData[1]=this.fullname;
+      regData[2]=this.email;
+      regData[3]=this.school;
+      regData[4]=this.birthday;
+      regData[5]=this.grade;
+      regData[6]=newpass;
+      regData[7]=this.image;
+      this.logginService.registerUser(regData)
+        .then(result=>{
+          console.log(result);
+          
+          let credentials=[];
+          credentials[0]=uname;
+          credentials[1]=newpass;
+          this.logginService.login(credentials).then(res=>{
+                this.userdbService.guestUserSync();
+                this.dialogRef.close();
+          });
 
-    this.logginService.updateUserProfile(data)
-    .then(result => {
-      this.dialogRef.close();
-    })
-    .catch(result => {
-      this.dialogRef.close();
-    });
+        
+          ;
+        })
+        .catch(result=>{
+             console.log(result);
+             this.dialogRef.close();
+        })
+
+    }else{
+      this.logginService.updateUserProfile(data)
+          .then(result => {
+            this.dialogRef.close();
+          }) 
+          .catch(result => {
+          this.dialogRef.close();
+           });
+    }
+   
+   
   }
+
+     usernameCheck() {
+        this.unameerr=false;
+        let uname = (<HTMLInputElement>document.getElementById("uname")).value.toLowerCase();
+        if (uname == "") 
+          this.unameerr = "පරිශීලක නම අවශ්‍යයි";
+        else {
+          console.log(uname);
+          this.logginService.validateUsername(uname).then(data=>{
+            if(data){
+              console.log("True : " + data);
+            } else {
+              console.log("False : " + data);
+              this.unameerr = "වෙනත් පරිශීලකයෙකු ඔබ බාවිතා කල පරිශීලක නාමයෙන් දැනටමත් ලියාපදිංච ඇත.";
+            }
+          }).catch(r=>console.log(r));
+        }
+      }
 
 }

@@ -18,6 +18,7 @@ export class PouchDBService {
     protected serverURL = 'http://52.187.174.120:5984/';
     public listener: EventEmitter<any> = new EventEmitter();
     private __readonly = true;
+    private _localonly = false;
 
     public static isOffline(){
         return new Promise((resolve, reject) => {
@@ -67,6 +68,14 @@ export class PouchDBService {
         return this.__readonly;
     }
 
+    public set dbLocalOnly(value: boolean){
+        this._localonly = value;
+    }
+
+    public get dbLocalOnly():boolean{
+        return this._localonly;
+    }
+
     public init(){
         console.log('initializing : ' + this.databaseName);
         
@@ -86,16 +95,18 @@ export class PouchDBService {
         }else{
             this.database = new PouchDB(this.databaseName);
             PouchDBService.dbOpened[this.databaseName] = this.database;
-            PouchDBService.isOffline().then(r=>{
-                if (r == false){
-                    this.sync(this.serverURL + this.databaseName);
-                    this.getChangeListener().subscribe(data => {
-                        for (let i = 0; i < data.change.docs.length; i++) {
-                            console.log('reflect changers for ---> '+this.databaseName);
-                        }
-                    });
-                }
-            });
+            if(this.dbLocalOnly === false){
+                PouchDBService.isOffline().then(r=>{
+                    if (r == false){
+                        this.sync(this.serverURL + this.databaseName);
+                        this.getChangeListener().subscribe(data => {
+                            for (let i = 0; i < data.change.docs.length; i++) {
+                                console.log('reflect changers for ---> '+this.databaseName);
+                            }
+                        });
+                    }
+                });
+            }
         }
     }
 
@@ -199,6 +210,20 @@ export class PouchDBService {
                 this.listener.emit(change);
             });
         }
+    }
+
+    public guestUserSync(){
+        this.serverURL + this.databaseName;
+         let userdbguest = PouchDB.sync('userdb-guest', this.serverURL + this.databaseName,{
+             live:true}).on('complete',function(info){
+                 console.log(info);
+                    return info;
+             })
+             .on('error',function(err){
+                 console.log(err);
+                    return err;
+             })
+             
     }
 
     public getChangeListener() {

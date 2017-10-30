@@ -230,13 +230,17 @@ export class LogginService {
   public registerUser(regData){
 
     const username = regData[0];
+    let image = 'assets/profile/default_profile.png';
+    if(regData.length == 8 ){
+      image = regData[7];
+    }
     const newuser = {
       fullName: regData[1],
       email: regData[2],
       school: regData[3],
       birthday: regData[4],
       grade: regData[5],
-      image: 'assets/profile/default_profile.png'
+      image: image
     };
 
     return new Promise<any>((resolve, reject) => {

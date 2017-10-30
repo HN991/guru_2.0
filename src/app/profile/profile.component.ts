@@ -279,6 +279,7 @@ export class ProfileComponent implements OnInit {
 
   logout(){
     this.logginService.logout();
+    this.userDB.close();
   }
 
 }
