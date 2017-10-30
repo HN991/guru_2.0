@@ -171,6 +171,7 @@ export class LogginService {
                AlertService.info('දෝෂයකි', 'ඔබගේ අන්තර්ජාල සම්බන්ධතාව පරික්ෂා කරන්න.', [AlertService.BTN_OK]);
                   
         }else{
+               AlertService.info('දෝෂයකි', 'ඔබගේ පරිශීලක නාමය හෝ මුර පදය වැරදි,  නැවත පරික්ෂා කරන්න.', [AlertService.BTN_OK]);          
           console.log(error);
           
         }
