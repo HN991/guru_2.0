@@ -37,6 +37,7 @@ export class LoginComponent implements OnInit {
     }
     else{
       this.logginService.login({username: uname, password: password}).then(data => {
+        console.log(data);
         if (data === 200) {
           //this.userDB.init();
           //this.router.navigate(['home']);
