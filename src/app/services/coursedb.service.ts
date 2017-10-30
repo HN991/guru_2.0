@@ -394,6 +394,9 @@ export class ChapterListService {
   }
 
   private reBuildKnowladgeMaps() {
+    if (!ChapterListService._db){
+      return;
+    }
     //ChapterListService.instance.init().then(r => {
       //if (r !== false) {
         ChapterListService._db.forEach((chap: Chapter) => {

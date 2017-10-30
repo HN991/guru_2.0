@@ -65,7 +65,6 @@
     "ts-md5": "^1.2.2",
     "videogular2": "^4.2.0",
     "web-animations-js": "^2.3.1",
-    "worker-pouch": "^2.0.0",
     "yuki-createjs": "0.0.3",
     "zone.js": "0.8.12"
   },

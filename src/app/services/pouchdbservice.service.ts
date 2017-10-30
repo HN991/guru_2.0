@@ -3,7 +3,6 @@ import { AppDefaultsService } from './app-defaults.service';
 import * as PouchDB from 'pouchdb';
 import * as upsert from 'pouchdb-upsert';
 import PouchDBLoad from 'pouchdb-load';
-import PouchDBWorker from 'worker-pouch';
 import 'rxjs/add/operator/toPromise';
 
 @Injectable()
@@ -36,8 +35,6 @@ export class PouchDBService {
     public constructor() {
         PouchDB.plugin(upsert);
         PouchDB.plugin(PouchDBLoad);
-        (PouchDB as  any).adapter('worker', PouchDBWorker);
-        //PouchDB.adapter('worker', require('worker-pouch'));
     }
     
     public set databaseName(value:string){
@@ -85,7 +82,7 @@ export class PouchDBService {
         if(PouchDBService.dbOpened[this.databaseName]){
             this.database = PouchDBService.dbOpened[this.databaseName];
         }else if(this.local !== ''){
-            this.database = new PouchDB(this.databaseName, {adapter: 'worker'});
+            this.database = new PouchDB(this.databaseName);
             this.database.load(this.local, {
                 proxy: this.serverURL + this.databaseName,
             }).then(response => {
@@ -195,13 +192,10 @@ export class PouchDBService {
     public sync(remote: string) {
         PouchDBService.dbCount++;
         console.log('DB Opened : ' + PouchDBService.dbCount);
-        //const remoteDatabase = new PouchDB(remote, this.databaseOptions);
-
+        const remoteDatabase = new PouchDB(remote, this.databaseOptions);
         if(this.__readonly){
             console.info('Replicate : ' + this.databaseName);
-            this.database.replicate.from(remote, {
-                live: false,
-              })
+            this.database.replicate.from(remoteDatabase, {live: false})
             .then(response => {
                 console.log(response);
             })
@@ -210,9 +204,8 @@ export class PouchDBService {
             })
         }else{
             console.info('Sync : ' + this.databaseName);
-            this.database.sync(remote, {
-                live: true,
-                skip_setup : true
+            this.database.sync(remoteDatabase, {
+                live: true
             }).on('change', change => {
                 this.listener.emit(change);
             });
@@ -220,17 +213,17 @@ export class PouchDBService {
     }
 
     public guestUserSync(){
-         const userdbguest = PouchDB.replicate('userdb-guest', this.serverURL + this.databaseName, {
-             live: true
-            }).on('complete',function(info){
-                console.log('Userdb replication finish',info);
-                return info;
-             })
-             .on('error',function(err){
-                console.log('Userdb replication error',err);
-                return err;
-             });
-    }
+        const userdbguest = PouchDB.replicate('userdb-guest', this.serverURL + this.databaseName, {
+            live: true
+           }).on('complete',function(info){
+               console.log('Userdb replication finish',info);
+               return info;
+            })
+            .on('error',function(err){
+               console.log('Userdb replication error',err);
+               return err;
+            });
+   }
 
     public getChangeListener() {
         return this.listener;
