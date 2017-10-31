@@ -207,6 +207,9 @@ export class ProfileComponent implements OnInit {
     let svg = document.getElementById(id);
     if (svg){
       let color = svg.getAttribute('ng-reflect-color');
+      if(color === null){
+        color = '#cecece';
+      }
       this.addNewStyle(`#${id} /deep/ path {color:${color} !important; stroke:${color} !important; fill:${color} !important; }`)
     }
   }
