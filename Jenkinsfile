@@ -13,13 +13,13 @@ pipeline {
         stage('Build') {
             steps {
                 echo 'Building...'
-                ng build --target=production --environment=prod --base-href=./
+                sh "ng build --target=production --environment=prod --base-href=./"
             }
         }
         stage('Deploy') {
             steps {
                 echo 'Deploying...'
-                cp . "/var/www/html/stb/" -R
+                sh "cp . /var/www/html/stb/ -R"
             }
         }
     }
