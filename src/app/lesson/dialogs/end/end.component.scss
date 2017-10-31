@@ -130,7 +130,7 @@ button {
   .big {
     height: 95% !important;
     .step-topic {
-      font-size: 10px !important;
+      font-size: 16px !important;
     }
   }
   button .score {
@@ -142,6 +142,12 @@ button {
   #button-container{
     .big{
       width: 94%;
+    }
+    .step-topic {
+      font-size: 16px !important;
+    }
+    button .score {
+      font-size: 14px;
     }
   }
 }
