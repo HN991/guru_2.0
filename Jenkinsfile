@@ -7,6 +7,11 @@ pipeline {
   }
  
   stages {
+    when {
+        expression {
+          return !(csmg.contains('skip_ci') || csmg.contains('skip ci'))
+        }
+    }
     stage('Install Dependencies') {
       steps {
         echo 'Install Dependencies...'
