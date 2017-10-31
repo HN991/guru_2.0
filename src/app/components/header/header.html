@@ -49,7 +49,7 @@
         <span class="other_buttons" flex>
           <button md-button (click)="showTags()" tapSound="lesson"><md-icon class="tc-blue-500">local_offer</md-icon> <span class="mobile-hide">Tags</span></button>
           <button md-button (click)="showBookmarks()" tapSound="lesson"><md-icon class="tc-blue-500">folder_special</md-icon> <span class="mobile-hide"> Bookmarks </span> </button>
-          <button md-button (click)="notebook()" tapSound="lesson"> <img src="assets/icons/notebook.svg" style="width: 18px"> <span class="mobile-hide"> Note book </span></button>
+          <button md-button (click)="notebook()" tapSound="lesson"> <md-icon class="tc-blue-500" svgIcon="tb_notebookfill"></md-icon> <span class="mobile-hide"> Notebook </span></button>
           <button md-button (click)="userprofile()" tapSound="lesson" id="user-icon" >
             &nbsp;<img id="profilePicture" *ngIf="user !== undefined && user.image !== undefined" [src]="sanitizer.bypassSecurityTrustUrl(user.image)" />
             <!-- <div id="profilepic-wrapper"> -->
@@ -109,10 +109,11 @@
         </span>
   
         <span flex *ngIf="largeHeader" id="extra-buttons">
-          <button md-icon-button *ngIf="this.current_page == 'lesson'" (click)="overlayNotepad()" tapSound="lesson" mdTooltip="Overlay Notepad"><md-icon class="tc-blue-500">web_asset</md-icon></button>
-          <button md-icon-button (click)="bookmark()" tapSound="lesson" mdTooltip="Add bookmark"><md-icon class="tc-blue-500" svgIcon="tb_bookmark"></md-icon></button>
-          <button md-icon-button (click)="tags()" tapSound="lesson" mdTooltip="Add Tag"><md-icon class="tc-blue-500" svgIcon="tb_tags"></md-icon></button>
-          <!--<button md-icon-button (click)="summary()" tapSound="lesson" mdTooltip="Summary"><md-icon class="tc-blue-500" svgIcon="tb_summary"></md-icon></button>-->
+          <button md-icon-button *ngIf="this.current_page == 'lesson'" (click)="overlayNotepad()" tapSound="lesson" mdTooltip="Overlay Notepad"><md-icon class="tc-blue-500" svgIcon="tb_overlay"></md-icon></button>
+          
+          <button md-icon-button (click)="tags()" tapSound="lesson" mdTooltip="Add Tags"><md-icon class="tc-blue-500" svgIcon="tb_tags"></md-icon></button>
+          <button md-icon-button (click)="bookmark()" tapSound="lesson" mdTooltip="Add Bookmark"><md-icon class="tc-blue-500" svgIcon="tb_bookmark"></md-icon></button>
+          
           <button md-icon-button (click)="textbook()" tapSound="lesson" mdTooltip="Add Notebook"><md-icon class="tc-blue-500" svgIcon="tb_textbook"></md-icon></button>
           <!--<button md-icon-button (click)="home()"><md-icon class="tc-blue-500">local_offer</md-icon></button>
           <button md-icon-button (click)="home()"><md-icon class="tc-blue-500">subject</md-icon></button>

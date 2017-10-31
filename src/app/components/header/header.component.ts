@@ -144,6 +144,12 @@ export class HeaderComponent {
     this
       .iconService
       .addSvgIcon('tb_textbook', 'assets/icons/tb_textbook.svg');
+    this
+      .iconService
+      .addSvgIcon('tb_overlay', 'assets/icons/tb_overlay.svg');
+    this
+      .iconService
+      .addSvgIcon('tb_notebookfill', 'assets/icons/tb_notebookfill.svg');
 
     this
       .iconService
