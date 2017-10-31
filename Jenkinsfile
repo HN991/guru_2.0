@@ -4,8 +4,8 @@ pipeline {
     stage('Install Dependencies') {
       steps {
         echo 'Install Dependencies...'
+        slackSend(message: "STARTED: Job '${env.GIT_COMMIT} [${env.BUILD_NUMBER}]' (${env.BUILD_URL})", color: '#FFFF00')
         sh 'npm install'
-        slackSend(message: 'STARTED: Job \'${env.JOB_NAME} [${env.BUILD_NUMBER}]\' (${env.BUILD_URL})"', botUser: true, color: '#FFFF00', channel: 'jenkins', baseUrl: 'https://innolablk.slack.com/services/hooks/jenkins-ci/', token: 'PTc7Kobt2nZ54Ri06e1M8xmc')
       }
     }
     stage('Build') {
@@ -17,8 +17,7 @@ pipeline {
     stage('Deploy') {
       steps {
         echo 'Deploying...'
-        sh '''rm -rf /var/www/html/stb/*.*
-cp dist/* /var/www/html/stb/ -R'''
+        sh 'rm -rf /var/www/html/stb/*.* && cp dist/* /var/www/html/stb/ -R'
       }
     }
   }
