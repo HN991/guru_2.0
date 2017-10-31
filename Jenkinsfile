@@ -7,7 +7,7 @@ pipeline {
         stage('Install Dependencies') {
             steps {
                 echo 'Install Dependencies...'
-                npm install
+                sh "npm install"
             }
         }
         stage('Build') {
