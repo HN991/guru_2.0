@@ -11,11 +11,11 @@ pipeline {
     stage('Build') {
       steps {
         echo 'Building...'
-        cmsg = sh (script: "git log -1")
+        def cmsg = sh(returnStdout: true, script: "git log -1").trim()
         slackSend(message: "STARTED: Job '${env.cmsg} [${env.GIT_COMMIT}]'", color: '#FFFF00')
         
         sh 'rm -rf /var/www/html/stb/*.* '
-        result = sh (script: 'ng build --target=production --environment=prod --base-href=./ --no-progress')
+        def result = sh(returnStdout: true, script: 'ng build --target=production --environment=prod --base-href=./ --no-progress')
         if( result.contains('ERROR')){
             slackSend(message: "FAILED: Job '${env.cmsg} [${env.GIT_COMMIT}]'", color: '#FF0000')
             currentBuild.result = 'FAILURE'
