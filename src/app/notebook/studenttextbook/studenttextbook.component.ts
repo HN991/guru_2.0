@@ -145,14 +145,17 @@ ngOnDestroy() {
     console.log("Saving Notbook", this.getdataTextbook);
 
     let textbook = this.getdataTextbook;
-    this.userDB.safePut(this.getdataTextbook.id,function(doc){
-      if(textbook.data == 'undefined') return false;
+    this.userDB.safePut(this.getdataTextbook.id, function(doc){
+      if (textbook.data == 'undefined') {
+        return false;
+      }
       doc.data = textbook.data;
-      if(!doc._id){
-        doc.chapter=textbook.chapterid;
-        doc.units=textbook.unitid;
-        doc.lesson=textbook.lessonid;
-        doc._id=textbook.id;
+      if (!doc._id) {
+        doc.chapter = textbook.chapterid;
+        doc.units   = textbook.unitid;
+        doc.lesson  = textbook.lessonid;
+        doc._id     = textbook.id;
+        doc.type    = 'notebook';
       }
       return doc;
     });

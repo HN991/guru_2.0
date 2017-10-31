@@ -3,7 +3,7 @@
     <div layout="row" style="display: flex; height: 100%;">
 
       <div flex="50" class="mylessons">
-        <div class="topic mylesson-div"><p>My Lessons</p>  <i class="material-icons download-icon" tapSound="button">file_download</i>
+        <div class="topic mylesson-div"><p>My Lessons</p>  <i class="material-icons download-icon" tapSound="button" (click)="download()">file_download</i>
         </div>
 
         <div layout="row" [style.height]="lessonsHeight+'px'">
