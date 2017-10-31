@@ -3,7 +3,9 @@
     <div layout="row" style="display: flex; height: 100%;">
 
       <div flex="50" class="mylessons">
-        <div class="topic mylesson-div"><p>My Lessons</p>  <i class="material-icons download-icon" tapSound="button" (click)="download()">file_download</i>
+
+        <div class="topic mylesson-div"><p i18n="Notebook text@@ntbkParaTxt1">My Lessons</p>  <i class="material-icons download-icon" tapSound="button" (click)="download()">file_download</i>
+
         </div>
 
         <div layout="row" [style.height]="lessonsHeight+'px'">
@@ -35,17 +37,19 @@
         </div>
       </div>
 
+
       <div flex="50" class="topic" #notbookarea >
-        <div class="notebook-charts"><P>Notes</P>
+        <div class="notebook-charts"><P i18n="Notebook text@@ntbkParaTxt2">Notes</P>
           <div id="my-notetextbox-maindiv">
             <textarea id='my-notetextbox'></textarea>
           </div>
 
           <div class="text-editor-blank" id="empty-notes" *ngIf="!editorLoaded">
             <img src="../../../assets/images/notbook_blank.png">
-            <p>Please select a lesson to view note</p>
+            <p i18n="Notebook paragraph text@@ntbkParaTxtViewNt">Please select a lesson to view note</p>
           </div>
         </div>
+
       </div>
     </div>
   </md-card>
