@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy,Component, OnInit, Input } from '@angular/core';
-import { Chapter } from '../../../services/coursedb.service';
+import { Chapter } from '../../../models/chapter.model';
 
 import { List } from 'immutable';
 
