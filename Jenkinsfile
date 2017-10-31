@@ -7,12 +7,12 @@ pipeline {
   }
  
   stages {
-    when {
-        expression {
-          return !(csmg.contains('skip_ci') || csmg.contains('skip ci'))
-        }
-    }
     stage('Install Dependencies') {
+      when {
+          expression {
+            return !(csmg.contains('skip_ci') || csmg.contains('skip ci'))
+          }
+      }
       steps {
         echo 'Install Dependencies...'
         sh 'npm install'
