@@ -1,10 +1,5 @@
 pipeline {
-  agent {
-    node {
-      label 'Angular2'
-    }
-    
-  }
+  agent any
   stages {
     stage('Install Dependencies') {
       steps {
