@@ -2,7 +2,7 @@ pipeline {
   agent any
 
   environment {
-    cmsg = sh(returnStdout: true, script: "git log -1").trim()
+    cmsg = sh(returnStdout: true, script: "git log -1 --pretty=%B").trim()
     result = ''
   }
  
