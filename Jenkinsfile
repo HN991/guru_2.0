@@ -14,9 +14,7 @@ pipeline {
           }
       }
       steps {
-        script {
-          currentBuild.result = 'ABORTED'
-        }
+        error("Specified to Skip CI")
       }
     }
     stage('Install Dependencies') {
