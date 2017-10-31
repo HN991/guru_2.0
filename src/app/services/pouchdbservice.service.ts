@@ -76,38 +76,43 @@ export class PouchDBService {
         return this._localonly;
     }
 
-    public init(){
+    public init() {
         console.log('initializing : ' + this.databaseName);
-        
-        if(PouchDBService.dbOpened[this.databaseName]){
-            this.database = PouchDBService.dbOpened[this.databaseName];
-        }else if(this.local !== ''){
-            this.database = new PouchDB(this.databaseName);
-            this.database.load(this.local, {
-                proxy: this.serverURL + this.databaseName,
-            }).then(response => {
-                // done loading! handoff to regular replication
-                console.log('Load local success: ' + this.databaseName, response);
-                this.database.replicate.from(this.serverURL + this.databaseName, {});
-            }).catch(error => {
-                console.log('Load local fail: ' + this.databaseName, error);
-            });
-        }else{
-            this.database = new PouchDB(this.databaseName);
-            PouchDBService.dbOpened[this.databaseName] = this.database;
-            if(this.dbLocalOnly === false){
-                PouchDBService.isOffline().then(r=>{
-                    if (r == false){
-                        this.sync(this.serverURL + this.databaseName);
-                        this.getChangeListener().subscribe(data => {
-                            for (let i = 0; i < data.change.docs.length; i++) {
-                                console.log('reflect changers for ---> '+this.databaseName);
-                            }
-                        });
-                    }
+        return new Promise((resolve, reject) => {
+            if (PouchDBService.dbOpened[this.databaseName]){
+                this.database = PouchDBService.dbOpened[this.databaseName];
+                resolve(true);
+            }else if(this.local !== ''){
+                this.database = new PouchDB(this.databaseName);
+                this.database.load(this.local, {
+                    proxy: this.serverURL + this.databaseName,
+                }).then(response => {
+                    // done loading! handoff to regular replication
+                    console.log('Load local success: ' + this.databaseName, response);
+                    this.database.replicate.from(this.serverURL + this.databaseName, {});
+                    resolve(true);
+                }).catch(error => {
+                    console.log('Load local fail: ' + this.databaseName, error);
+                    reject(false);
                 });
+            }else{
+                this.database = new PouchDB(this.databaseName);
+                PouchDBService.dbOpened[this.databaseName] = this.database;
+                if(this.dbLocalOnly === false){
+                    PouchDBService.isOffline().then(r => {
+                        if (r == false){
+                            this.sync(this.serverURL + this.databaseName);
+                            this.getChangeListener().subscribe(data => {
+                                for (let i = 0; i < data.change.docs.length; i++) {
+                                    console.log('reflect changers for ---> ' + this.databaseName);
+                                }
+                            });
+                        }
+                        resolve(true);
+                    });
+                }
             }
-        }
+        });
     }
 
     private _sync(){

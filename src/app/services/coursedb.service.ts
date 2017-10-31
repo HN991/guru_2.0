@@ -97,11 +97,6 @@ export class mainDB extends PouchDBService {
     this.init();
   }
 
-  public init() {
-    console.log('Main db init');
-    super.init();
-  }
-
   public getData() {
     return new Promise < any > ((resolve, reject) => {
       this.database.get("chapters").then((result) => {
