@@ -7,6 +7,16 @@ pipeline {
   }
  
   stages {
+    stage('Check Build') {
+      when {
+          expression {
+            return (cmsg.contains('skip_ci') || cmsg.contains('skip ci'))
+          }
+      }
+      steps {
+        currentBuild.result = 'ABORTED'
+      }
+    }
     stage('Install Dependencies') {
       when {
           expression {
