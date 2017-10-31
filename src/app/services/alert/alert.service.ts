@@ -33,6 +33,7 @@ export class AlertService {
     return this.popup(title, message, this.ICON_WARNING, buttons);
   }
 
+
   private static popup(title:string, message:string, icon:string = "info", buttons:Array<string> = [AlertService.BTN_OK, AlertService.BTN_CANCEL]){
     return new Promise((resolve, reject) => {
       const dialogRef = this.dialog.open(AlertDialogComponent);

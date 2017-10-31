@@ -252,7 +252,7 @@ export class HeaderComponent {
       AlertService.alert("ඉවත්වීම", "ඔබ දැනුම පරීක්ෂණය හැරයාමට කැමැති ද ? ඔබ මෙතෙක් ලබාගත් ලකුණු අහිමි වි යා හැක.", 
       [AlertService.BTN_CONFIRM,AlertService.BTN_NOTCONFIRM])
       .then(ret=>{
-        if (ret == AlertService.BTN_YES) this._location.back();
+        if (ret == AlertService.BTN_CONFIRM) this._location.back();
       });
     } else 
       this._location.back();
