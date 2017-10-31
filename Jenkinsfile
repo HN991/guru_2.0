@@ -14,7 +14,9 @@ pipeline {
           }
       }
       steps {
-        currentBuild.result = 'ABORTED'
+        script {
+          currentBuild.result = 'ABORTED'
+        }
       }
     }
     stage('Install Dependencies') {
