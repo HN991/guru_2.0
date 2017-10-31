@@ -41,6 +41,8 @@ export class CourseComponent implements OnInit {
       let poster_url = 'assets/data/' + this.data.id + '/poster.png';
       this.isFileExist(poster_url).then(()=>{
        this.poster = poster_url;        
+      }).catch(()=>{
+
       });
       
 
@@ -50,6 +52,9 @@ export class CourseComponent implements OnInit {
       this.background = background_url;
       this.isFileExist(background_url).then(()=>{
         backgroundHTML.style.backgroundImage = 'url('+ background_url +')';
+      }).catch(()=>{
+        
+           backgroundHTML.style.backgroundImage = 'url()';
       });
 
     }));
