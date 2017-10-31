@@ -18,14 +18,9 @@ pipeline {
         echo 'Building...'
         slackSend(message: "STARTED: Job '${env.cmsg} [${env.GIT_COMMIT}]'", color: '#FFFF00')
         sh 'rm -rf /var/www/html/stb/*.* '
+        sh 'ng build --target=production --environment=prod --base-href=./ --no-progress')
         
-        if(sh(returnStdout: true, script: 'ng build --target=production --environment=prod --base-href=./ --no-progress').contains('ERROR')){
-            slackSend(message: "FAILED: Job '${env.cmsg} [${env.GIT_COMMIT}]'", color: '#FF0000')
-            currentBuild.result = 'FAILURE'
-        }else{
-            slackSend(message: "SUCCESS: Job '${env.cmsg} [${env.GIT_COMMIT}]'", color: '#00FF00')
-            currentBuild.result = 'SUCCESS'
-        }
+        slackSend(message: "SUCCESS: Job '${env.cmsg} [${env.GIT_COMMIT}]'", color: '#00FF00')
       }
     }
     stage('Deploy') {
