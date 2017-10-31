@@ -1,5 +1,9 @@
 pipeline {
   agent any
+
+  environment {
+    cmsg = sh(returnStdout: true, script: "git log -1").trim()
+  }
  
   stages {
     stage('Install Dependencies') {
@@ -11,7 +15,6 @@ pipeline {
     stage('Build') {
       steps {
         echo 'Building...'
-        def cmsg = sh(returnStdout: true, script: "git log -1").trim()
         slackSend(message: "STARTED: Job '${env.cmsg} [${env.GIT_COMMIT}]'", color: '#FFFF00')
         
         sh 'rm -rf /var/www/html/stb/*.* '
