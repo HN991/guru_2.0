@@ -14,6 +14,8 @@ export class PageService {
   private _isFullscreen:boolean;
   @Output() fullscreen: EventEmitter<boolean> = new EventEmitter();
 
+  private _state: string;
+
   constructor(
     private router: Router) {
      router.events.subscribe(data => {
@@ -27,6 +29,14 @@ export class PageService {
         this.route.emit(this._currentPage);
       }
     });
+  }
+
+  setState(val){
+    this._state = val;
+  }
+
+  getState(){
+    return this._state;
   }
 
   setFullscreen(val){

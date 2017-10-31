@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, Output, EventEmitter, ViewChild } from '@angular/core';
+import { Component, OnInit, OnDestroy, Input, Output, EventEmitter, ViewChild } from '@angular/core';
 import { Router, ActivatedRoute, Params } from '@angular/router';
 import { DomSanitizer } from '@angular/platform-browser';
 import { Chapter, Unit, Lesson, ChapterListService } from '../services/coursedb.service';
@@ -25,7 +25,7 @@ import { LearningPointsService } from '../services/learning-points.service';
   templateUrl: './quiz.component.html',
   styleUrls: ['./quiz.component.scss']
 })
-export class QuizComponent implements OnInit {
+export class QuizComponent implements OnInit, OnDestroy {
   
   @Input() data: any = {};
   @Output() callBack: EventEmitter<Object> = new EventEmitter();
@@ -94,6 +94,10 @@ export class QuizComponent implements OnInit {
 
   ngOnInit() {
     this.pageService.updatePageTitle('Quiz');
+  }
+
+  ngOnDestroy(){
+    this.pageService.setState('');
   }
 
   ngAfterViewInit(){
@@ -249,14 +253,14 @@ export class QuizComponent implements OnInit {
         this.quizcount = question_bank.length;
         if (this.settings && this.settings.time){
           this.header.timer = {timerAvailable: true, timerLength: this.settings.time + 1};
-          //this.update();
-          this.header.startTimer();
         }
         //this.update();
         this.header.startTimer();
+        this.pageService.setState('QUIZ_INPROGRESS');
       } else {
         question_bank = [];
         this.status = 'No quiz available.';
+        this.pageService.setState('QUIZ_NOQUIZ');
       }
 
       this.question_bank_pool = question_bank;
@@ -519,8 +523,9 @@ export class QuizComponent implements OnInit {
           this.slideEnd.updateButtons(bigButton);
         })
       }
-
+      this.pageService.setState('QUIZ_COMPLETE');
       this.slideEnd.slideScale(parentElementHeight-100, parentElementWidth);
+
     }
   }
 
@@ -535,6 +540,7 @@ export class QuizComponent implements OnInit {
       this.quizreview.showAnswers = false;
       this.quizreview.questions = this.userQuestion;
 
+      this.pageService.setState('QUIZ_REVIEW');
       setTimeout(() => {
         let subs = this.quizreview.emitter.subscribe(r=>{
           this.showResult = true;
