@@ -1,23 +1,35 @@
 pipeline {
   agent any
+ 
   stages {
     stage('Install Dependencies') {
       steps {
         echo 'Install Dependencies...'
-        slackSend(message: "STARTED: Job '${env.GIT_COMMIT} [${env.BUILD_NUMBER}]' (${env.BUILD_URL})", color: '#FFFF00')
         sh 'npm install'
       }
     }
     stage('Build') {
       steps {
         echo 'Building...'
-        sh 'ng build --target=production --environment=prod --base-href=./'
+        cmsg = sh (script: "git log -1")
+        slackSend(message: "STARTED: Job '${env.cmsg} [${env.GIT_COMMIT}]'", color: '#FFFF00')
+        
+        sh 'rm -rf /var/www/html/stb/*.* '
+        result = sh (script: 'ng build --target=production --environment=prod --base-href=./ --no-progress')
+        if( result.contains('ERROR')){
+            slackSend(message: "FAILED: Job '${env.cmsg} [${env.GIT_COMMIT}]'", color: '#FF0000')
+            currentBuild.result = 'FAILURE'
+        }else{
+            slackSend(message: "SUCCESS: Job '${env.cmsg} [${env.GIT_COMMIT}]'", color: '#00FF00')
+            currentBuild.result = 'SUCCESS'
+        }
       }
     }
     stage('Deploy') {
       steps {
         echo 'Deploying...'
-        sh 'rm -rf /var/www/html/stb/*.* && cp dist/* /var/www/html/stb/ -R'
+        sh 'cp dist/* /var/www/html/stb/ -R'
+        slackSend(message: "DEPLOYED: Job '${env.cmsg} [${env.GIT_COMMIT}]'", color: '#00FF00')
       }
     }
   }
