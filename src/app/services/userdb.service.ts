@@ -52,9 +52,10 @@ export class UserdbService extends PouchDBService {
       this.dbLocalOnly = true;
     }
     console.log(this.databaseName);
-    super.init();
+    const promise = super.init();
     this.isLoaded = true;
     this.loaded.emit();
+    return promise;
   }
 
   private static callOnce:Boolean = false;

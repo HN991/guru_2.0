@@ -21,28 +21,55 @@ export class StructureService extends PouchDBService {
 
   private chapters;
 
-  constructor(private http: Http) { 
+
+  constructor(private http: Http) {
     super();
     this.databaseName = 'stb_science';
-    this.init();
+    this.local = 'assets/db/stb_science.txt';
+    this.dbReadOnly = true;
+  }
+
+  public init(){
+      const initPromise = super.init();
+      return new Promise((resolve, reject){
+        initPromise.then(result => {
+            if (result === true) {
+                this.getAllChapters()
+                .then(chapters => {
+                    resolve(true);
+                })
+                .catch(error => {
+                    reject(false);
+                });
+            }else {
+                reject(false);
+            }
+        })
+        .catch(error => {
+            reject(false);
+        });
+      });
   }
 
 
-  public getAllChapters(){
+  public getAllChapters() {
     return new Promise<any>((resolve, reject) => {
-        if (this.chapters !== undefined){
+        if (this.chapters !== undefined) {
             resolve(this.chapters);
         } else {
             this.get('chapters')
             .then((result:any) => {
                 this.chapters = result.chapters as Chapter[];
+                this.chapters.array.forEach((chapter: Chapter) => {
+                    
+                });
                 resolve(this.chapters);
             }, error => {
                 this.http.get('assets/chapters.json?' + Date.now())
                 .toPromise().then((result:any) => {
                     this.chapters = result.json().chapters as Chapter[]; 
                     resolve(this.chapters);
-                }).catch(r=>console.log(r));
+                }).catch(r => console.log(r));
             })
         }
     });
