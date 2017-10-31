@@ -32,7 +32,15 @@ export class ProfileComponent implements OnInit {
   ];
   public lineChartLabels:Array<any> = [];
   public lineChartOptions:any = {
-    responsive: true
+    responsive: true,
+      scales: {
+        xAxes: [{
+          scaleLabel: {
+            display: true,
+            labelString: 'Attempt'
+          }
+        }]
+      }
   };
   public lineChartColors:Array<any> = [
     { // Goal 1
