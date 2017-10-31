@@ -4,7 +4,7 @@
   <div id="form" class="loginform">
     <div style="color:red">{{errormsg}}</div>
         
-    <h4 class="login-tittle">ඇතුල් වන්න</h4>
+    <h4 class="login-tittle" i18n="Login text@@loginHeaderTxt">ඇතුල් වන්න</h4>
     <md-input-container class="full-width input-filed">
       <input mdInput placeholder="පරිශීලක නම*" type="Email" value="" id="uname">
     </md-input-container>
@@ -12,10 +12,10 @@
     <md-input-container class="full-width input-filed">
       <input mdInput placeholder="මුර පදය*" type="Password" value="" id="password">
     </md-input-container>
-    <P class="login-intro">* පරිශීලක නාමය හරහා ඇතුලත් වීම සදහා අන්තර්ජාලය හා සම්බන්ධ වී තිබීම අනිවාර්ය බව සලකන්න.</P>
-    <button class="bgc-blue-500 tc-blue-50 btn" md-raised-button (click)="login()" tapSound="button">තහවුරු කරන්න</button>
-    <h5 style="margin: 15px; ">ඔබට ගිණුමක් නැතිද?</h5>
-    <button class="bgc-blue-500 tc-blue-50 btn" md-raised-button (click)="register()" tapSound="button">ලියාපදිංචි වන්න</button>
+    <P class="login-intro" i18n="Login sub header text@@loginSubHedTxt">* පරිශීලක නාමය හරහා ඇතුලත් වීම සදහා අන්තර්ජාලය හා සම්බන්ධ වී තිබීම අනිවාර්ය බව සලකන්න.</P>
+    <button class="bgc-blue-500 tc-blue-50 btn" md-raised-button (click)="login()" tapSound="button" i18n="Login button text@@loginBtnEnter">තහවුරු කරන්න</button>
+    <h5 style="margin: 15px; " i18n="Login button text@@loginHedMsg">ඔබට ගිණුමක් නැතිද?</h5>
+    <button class="bgc-blue-500 tc-blue-50 btn" md-raised-button (click)="register()" tapSound="button" i18n="Register button text@@loginBtnReg">ලියාපදිංචි වන්න</button>
     <img style="margin: 25px 0px 10px ; width: 32%;" src="assets/images/MOE.png"/>
   </div>
 </div>

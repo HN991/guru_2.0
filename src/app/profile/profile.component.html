@@ -27,7 +27,7 @@
             </md-progress-spinner>
             <span class="progress-value">100%</span>
         </span>
-        <p style="margin: -15px">Overall Process</p>
+        <p style="margin: -15px" i18n="Profile process text@@profileParaProcess">Overall Process</p>
       </div>
 
       <div flex="40" class="div-border" style="text-align: center;">
@@ -50,8 +50,8 @@
       </div>
 
       <div flex="20" class="btn-div" style="padding: 35px 10px;">
-        <button class="profile-btn edit-profile" tapSound="button">Edit Profile</button>
-        <button class="profile-btn" tapSound="button">Change Password</button>
+        <button class="profile-btn edit-profile" tapSound="button" i18n="Profile text@@profileBtnEdit">Edit Profile</button>
+        <button class="profile-btn" tapSound="button" i18n="Profile password text@@profileBtnChng">Change Password</button>
       </div>
 
     </div>
@@ -60,7 +60,7 @@
   <md-card>
     <div layout="row" id="profile-bottom">
       <div flex="30" class="my-lesson-menu">
-        <p class="menu-topic">My Lessons</p>
+        <p class="menu-topic" i18n="Profile my lesson text@@profileParaLsn">My Lessons</p>
         <md-list tapSound="button">
           <span *ngFor="let chapter of chapters">
           <md-list-item *ngIf="chapter" (click)="updateChart(chapter.id)">{{chapter.name}}</md-list-item>
@@ -68,7 +68,7 @@
         </md-list>
       </div>
       <div flex="70" id="report">
-        <p>Report</p>
+        <p i18n="Profile report text@@profileParaRprt">Report</p>
         <md-card class="components-margin">
           <div *ngIf="chartData.length > 0" style="display: block">
             <canvas baseChart

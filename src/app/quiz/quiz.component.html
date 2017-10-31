@@ -17,7 +17,7 @@
                                 <button md-raised-button primary id="submit"
                                 class="btn bgc-grey-300"
                                 [ngClass]="{'bgc-blue-600 selected':question && question.isAnswered != undefined && question.isAnswered == true, 'bgc-grey-300':question && question.isAnswered != undefined && !question.isAnswered}"
-                                (click)="submitAnswer()" tapSound="button">තහවුරු කරන්න</button>
+                                (click)="submitAnswer()" tapSound="button" i18n="Span text@@quizaMainSpanTxt">තහවුරු කරන්න</button>
                             </span>
                         </div>
                         <br/>
@@ -35,10 +35,10 @@
                 <div id="results" [ngClass]="{'hidden':!showResult}">
                     <div id="results_text">
                         <div id="header">{{resultsData.feedback}}</div>
-                        <div id="feedback">
+                        <div id="feedback" i18n="Result header text@@quizMainHed">
                         සුහුරු පෙළ පොත මගින් ඔබට නිර්දේශනය කොට ඇති කොටස වෙත යොමු වී ඔබගේ දැනුම වර්ධනය කර ගැනීමට උනන්දු වන්න
                         </div>
-                        <p id="marks">ඔබේ ලකුණු : {{resultsData.percentage}}%</p>
+                        <p id="marks" i18n="Result header text@@quizMainParaRes">ඔබේ ලකුණු : {{resultsData.percentage}}%</p>
                     </div>
                    <!-- <div id="buttons">
                       <button md-raised-button (click)="doOK()" [ngClass]="{'bgc-blue-500 active':data.isPassed, 'bcg-grey-300':!data.isPassed}">හරි</button>
