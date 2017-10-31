@@ -31,7 +31,7 @@ export class StructureService extends PouchDBService {
 
   public init(){
       const initPromise = super.init();
-      return new Promise((resolve, reject){
+      return new Promise((resolve, reject) => {
         initPromise.then(result => {
             if (result === true) {
                 this.getAllChapters()

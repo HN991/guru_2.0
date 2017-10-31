@@ -7,18 +7,20 @@
                 <div [ngClass]="{'hidden':dataFound == false}">
                     <md-spinner [ngClass]="{'hidden':loaded}"></md-spinner>
 
+
                     <div style="height: 100%;" [ngClass]="{'hidden':!loaded || showResult}">
                         <quiz-header #header (callBack)="headerCallBack($event)"></quiz-header>
                         <quiz-view #view [question]="question" (callBack)="viewCallBack($event)"></quiz-view>
+
                         <br/>
                         <div layout="column" id="actions">
                             <div layout="row" flex="80">
                                 <span flex style="padding: 0 20px;">
                                     <button flex="70" *ngIf="reviewMode == false" md-raised-button primary id="submit"
-                                    class="btn bgc-blue-600 tc-grey-50" (click)="submitAnswer()" tapSound="button">තහවුරු කරන්න</button>
+                                    class="btn bgc-blue-600 tc-grey-50" (click)="submitAnswer()" tapSound="button" i18n="Submit button text@@quizMainSubmitTxt">තහවුරු කරන්න</button>
 
                                     <button flex="25" *ngIf="reviewMode == false" md-raised-button primary id="submit"
-                                    class="btn" color="warn" (click)="exitExam()" tapSound="button">ඉවත්වන්න</button>
+                                    class="btn" color="warn" (click)="exitExam()" tapSound="button" i18n="Cancel button text@@quizMainCancelTxt">ඉවත්වන්න</button>
                                 </span>
                             </div>
                             <br/>
@@ -28,7 +30,7 @@
                     <div id="results" [ngClass]="{'hidden':!showResult}">
                         <div id="results_text">
                             <div id="header">{{resultsData.feedback}}</div>
-                            <div id="feedback">
+                            <div id="feedback" i18n="Result header text@@quizMainHed">
                                 සුහුරු පෙළ පොත මගින් ඔබට නිර්දේශනය කොට ඇති කොටස වෙත යොමු වී ඔබගේ දැනුම වර්ධනය කර ගැනීමට උනන්දු වන්න
                             </div>
                             <div *ngIf="unitFeedBack.length > 0" flex>
@@ -46,15 +48,17 @@
                                 </span>
                                 </button>
                             </div>
-                            <p id="marks">ඔබේ ලකුණු : {{resultsData.percentage}}%</p>
+                            <p id="marks" i18n="Result header text@@quizMainParaRes">ඔබේ ලකුණු : {{resultsData.percentage}}%</p>
                         </div>
+
 
                         <div id="result_endslide">
                             <app-lesson-end #slideEnd [ngClass]="{'hidden':reviewMode}">
                             </app-lesson-end>
                             <button *ngIf="reviewMode == true" md-raised-button id="reviewButton"
-                            (click)="startReview()">Review</button>
+                            (click)="startReview()" i18n="Review button text@@quizMainRvwTxt">Review</button>
                         </div>
+
                     </div>
 
                 </div>

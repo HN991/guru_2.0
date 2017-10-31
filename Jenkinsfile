@@ -7,7 +7,22 @@ pipeline {
   }
  
   stages {
+    stage('Check Build') {
+      when {
+          expression {
+            return (cmsg.contains('skip_ci') || cmsg.contains('skip ci'))
+          }
+      }
+      steps {
+        error("Specified to Skip CI")
+      }
+    }
     stage('Install Dependencies') {
+      when {
+          expression {
+            return !(cmsg.contains('skip_ci') || cmsg.contains('skip ci'))
+          }
+      }
       steps {
         echo 'Install Dependencies...'
         sh 'npm install'
