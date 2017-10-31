@@ -10,7 +10,7 @@ pipeline {
     stage('Install Dependencies') {
       when {
           expression {
-            return !(csmg.contains('skip_ci') || csmg.contains('skip ci'))
+            return !(cmsg.contains('skip_ci') || cmsg.contains('skip ci'))
           }
       }
       steps {
