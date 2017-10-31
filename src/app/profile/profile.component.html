@@ -45,20 +45,39 @@
           </div>
         </div> -->
 
-        <div  class="process div-border">
-          <span class="overall-progress">
-              <md-progress-spinner
+        <div  class="process div-border" >
+        <div style="position: relative ;    position: relative;
+    width: 100px;
+    height: 100px;
+    margin: 14px auto;">
+            <md-progress-spinner
                 width="150"
                 height="150"
                 [strokeWidth]="4"
-                color="black"
+                color="#cecece"
                 mode="determinate"
-                [value]="progress" style="width: auto; height: 130px">
+                [value]="100" style="width: auto; height: 130px"
+                style="position: absolute" class="shadow-progress">
               </md-progress-spinner>
+                <md-progress-spinner
+                width="150"
+                height="150"
+                [strokeWidth]="4"
+                mode="determinate"
+                color="black"
+                [value]="progress" style="width: auto; height: 130px"
+                style="position: absolute">
+              </md-progress-spinner>
+        </div>    
+          <span class="overall-progress">
               <span class="progress-value">{{progress}}%</span>
             <p class="process-title">Overall Process</p>
           </span>
         </div>
+
+       
+            
+       
 
         <div  class="badges div-border">
           <span class="badge" *ngFor="let chapter of chapters">

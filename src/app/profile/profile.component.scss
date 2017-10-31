@@ -49,19 +49,19 @@
       text-align: center;
       .progress-value {
         font-size: 35px;
-        line-height: 135px;
+        line-height: 145px;
         text-align: center;
         position: absolute;
         top: 0%;
-        left: 36.5%;
+        left: 38%;
       }
       .process-title {
-        font-size: 12px;
-        line-height: 143px;
-        text-align: center;
-        position: absolute;
-        top: 3%;
-        left: 37%;
+          font-size: 12px;
+          line-height: 161px;
+          text-align: center;
+          position: absolute;
+          top: 0%;
+          left: 36.6%;
       }
     }
   }
@@ -174,6 +174,9 @@
   .heatmap{
     padding: 10px;
   }
+}
+/deep/ .shadow-progress path{  
+    stroke: #cecece !important;
 }
 
 @media only screen and (max-width: 1117px) {
