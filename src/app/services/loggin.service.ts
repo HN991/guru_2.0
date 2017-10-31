@@ -171,6 +171,7 @@ export class LogginService {
                AlertService.info('දෝෂයකි', 'ඔබගේ අන්තර්ජාල සම්බන්ධතාව පරික්ෂා කරන්න.', [AlertService.BTN_OK]);
                   
         }else{
+               AlertService.info('දෝෂයකි', 'ඔබගේ පරිශීලක නාමය හෝ මුර පදය වැරදි,  නැවත පරික්ෂා කරන්න.', [AlertService.BTN_OK]);          
           console.log(error);
           
         }
@@ -230,13 +231,17 @@ export class LogginService {
   public registerUser(regData){
 
     const username = regData[0];
+    let image = 'assets/profile/default_profile.png';
+    if(regData.length == 8 ){
+      image = regData[7];
+    }
     const newuser = {
       fullName: regData[1],
       email: regData[2],
       school: regData[3],
       birthday: regData[4],
       grade: regData[5],
-      image: 'assets/profile/default_profile.png'
+      image: image
     };
 
     return new Promise<any>((resolve, reject) => {

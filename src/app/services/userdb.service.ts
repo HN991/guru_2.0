@@ -42,11 +42,16 @@ export class UserdbService extends PouchDBService {
   // tslint:disable-next-line:member-ordering
   public init(){
     console.log('Initialize the user db', LogginService.userData.userName);
-    this.databaseName = 'userdb-' + this.hexencode(LogginService.userData.userName);
-    console.log(this.databaseName);
     this.databaseOptions = {
-      skip_setup : false
+        skip_setup : false
+      }
+    if(LogginService.userData.userName !== 'guest'){
+      this.databaseName = 'userdb-' + this.hexencode(LogginService.userData.userName);
+    }else{
+      this.databaseName = 'userdb-guest';
+      this.dbLocalOnly = true;
     }
+    console.log(this.databaseName);
     super.init();
     this.isLoaded = true;
     this.loaded.emit();
@@ -238,8 +243,8 @@ export class UserdbService extends PouchDBService {
     }
     return '#cccccc';
   }
-  
 }
+
 
 
 export class knowladgeEventData {

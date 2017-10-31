@@ -53,7 +53,7 @@
         <td>
           <md-input-container class="full-width" [ngClass]="{'mat-input-invalid':gradeerr}">
             <input mdInput type="number" style="height: 24px;" placeholder="ශ්‍රේණිය *" 
-            id="grade" (focusout)="gradeCheck()" autocomplete="false" >
+            id="grade" (focusout)="gradeCheck()" autocomplete="off" >
             <small *ngIf="gradeerr"style="top: 40px;">{{gradeerr}}</small>
           </md-input-container>
         </td>

@@ -32,7 +32,15 @@ export class ProfileComponent implements OnInit {
   ];
   public lineChartLabels:Array<any> = [];
   public lineChartOptions:any = {
-    responsive: true
+    responsive: true,
+      scales: {
+        xAxes: [{
+          scaleLabel: {
+            display: true,
+            labelString: 'Attempt'
+          }
+        }]
+      }
   };
   public lineChartColors:Array<any> = [
     { // Goal 1
@@ -199,6 +207,9 @@ export class ProfileComponent implements OnInit {
     let svg = document.getElementById(id);
     if (svg){
       let color = svg.getAttribute('ng-reflect-color');
+      if(color === null){
+        color = '#cecece';
+      }
       this.addNewStyle(`#${id} /deep/ path {color:${color} !important; stroke:${color} !important; fill:${color} !important; }`)
     }
   }
@@ -279,6 +290,7 @@ export class ProfileComponent implements OnInit {
 
   logout(){
     this.logginService.logout();
+    this.userDB.close();
   }
 
 }

@@ -49,7 +49,6 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
   @ViewChild('sidebar') sidebar: SidebarComponent;
 
   @ViewChild('header') header: HeaderComponent;
-  public headerData: any = {view: false, settings: {}, user: {name: 'Kasun Jayawardana'}};
   sources: Array<Object>;
   oldHeaderHeight = 0;
 

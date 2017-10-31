@@ -2,6 +2,7 @@ import { Component, OnInit , AfterViewInit,  Output,EventEmitter ,ViewChild} fro
 import { StudenttextbookDBService }  from '../../services/studenttextbook.dbservice.service';
 import { ChapterListService, Chapter } from '../../services/coursedb.service';
 import { UserdbService } from '../../services/userdb.service';
+import { saveAs } from 'file-saver';
 
 import 'tinymce';
 import 'tinymce/themes/modern';
@@ -166,6 +167,7 @@ getdataTextbook:any={
         doc.units=textbook.unitid;
         doc.lesson=textbook.lessonid;
         doc._id=textbook.id;
+        doc.type = 'notebook';
       }
       return doc;
     });
@@ -175,5 +177,81 @@ getdataTextbook:any={
       this.savenotebook()
       tinymce.remove(this.editor);
       StudenttextbookDBService.studentTextBook$.emit(false);
+  }
+
+
+  public download(){
+    console.log('Downlaod notebook');
+    let notes = [];
+    this.userDB.getDatabase().find({selector: {type: 'notebook'}})
+    .then(docs => {
+      console.log('Notebooks', docs);
+      docs.docs.forEach(doc => {
+        notes[doc._id] = doc.data;
+      });
+      this._download(notes);
+    });
+  }
+
+  private _download(notes: any[]){
+    console.log('Downlaod notebook', notes);
+    var content = '<style>  \
+    ol {  \
+      list-style-type: none;  \
+      counter-reset: item;  \
+      margin: 0;  \
+      padding: 0; \
+    } \
+    ol > li { \
+      display: table; \
+      counter-increment: item;  \
+      margin-bottom: 0.6em; \
+    } \
+    ol > li:before {  \
+      content: counters(item, ".") ". ";  \
+      display: table-cell;  \
+      padding-right: 0.6em;    \
+    } \
+    li ol > li {  \
+      margin: 0;  \
+    } \
+    li ol > li:before { \
+      content: counters(item, ".") " "; \
+    } \
+    h4 {  \
+      margin-bottom: 0px; \
+    } \
+    h3 {  \
+      padding-top: 10px; \
+    } \
+    p {  \
+      padding-bottom: 15px; \
+    } \
+    </style>';
+
+    ChapterListService.AllChapters().then((chapters: Chapter[]) => {
+      content += '<ol>';
+      chapters.forEach(chapter => {
+        content += '<li><h2>' + chapter.name + '</h2>';
+        content += '<ol>';
+          chapter.units.forEach(unit => {
+            content += '<li><h3>' + unit.name + '</h3>';
+            content += '<ol>';
+              unit.lessons.forEach(lesson => {
+                content += '<li><h4>' + lesson.name + '</h4>';
+                let id = 'notebook_' + chapter.id + '_' + unit.id + '_' + lesson.id;
+                if (notes[id]) {
+                  content += notes[id];
+                }
+                content += '</li>';
+              });
+            content += '</ol></li>';
+          });
+        content += '</ol></li>';
+      });
+      content += '</ol>';
+      const file = new File([content], 'my notebook.htm', {type: "text/html;charset=utf-8"});
+      saveAs(file);
+    });
   }
 }
