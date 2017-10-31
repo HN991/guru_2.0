@@ -250,7 +250,7 @@ export class HeaderComponent {
   back() {
     if (this.current_page === 'quiz'){
       AlertService.alert("ඉවත්වීම", "ඔබ දැනුම පරීක්ෂණය හැරයාමට කැමැති ද ? ඔබ මෙතෙක් ලබාගත් ලකුණු අහිමි වි යා හැක.", 
-      [AlertService.BTN_YES,AlertService.BTN_NO])
+      [AlertService.BTN_CONFIRM,AlertService.BTN_NOTCONFIRM])
       .then(ret=>{
         if (ret == AlertService.BTN_YES) this._location.back();
       });
