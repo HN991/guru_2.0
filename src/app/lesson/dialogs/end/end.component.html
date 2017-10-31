@@ -1,48 +1,98 @@
-<div id="end-comp" [style.background-image]="'url(assets/images/lesson_end_bg.png)'" [style.width]="(mainImage.width*scale)+'px'" [style.height]="(mainImage.height*scale)+'px'" >
+<!--<div id="end-comp" [style.background-image]="'url(assets/images/lesson_end_bg.jpg)'"-->
+     <!--[style.width]="(mainImage.width*scale)+'px'" [style.height]="(mainImage.height*scale)+'px'">-->
+<div id="end-comp" [style.background-image]="'url(assets/images/lesson_end_bg.jpg)'">
   <!--<img id="mainImage" class="end-img"  src="assets/endlessonback.jpg">      -->
   <p class="heading" *ngIf="heading != undefined">{{heading}}</p>
 
-  <div id="button-container">
-  <!--<div flex>-->
-      <!--Exams-->
-      <button md-raised-button [style.height]="smallImage.height*scale+'px'"
-      [style.width]="smallImage.width*scale+'px'" [style.top]="(112+p_top)*scale+'px'" [style.left]="152*scale+'px'"
-      (click)="close(buttons[0][2],lesson)" tapSound="button">
-        <img style="width: 100%;" src="assets/icons/{{buttons[0][1]}}" />
+  <p class="heading">අපි දැන් රසායනික ප්‍රතික්‍රියා ආශ්‍රිත තාප විපර්යාස පාඩමේ ඉදිරියට යමු</p>
+
+  <div id="button-container" layout="row">
+    <!--<div flex>-->
+    <!--Exams-->
+    <div class="left-side-button">
+      <button md-raised-button (click)="close(buttons[0][2],lesson)" tapSound="button">
+        <img style="width: 100%;" src="assets/icons/{{buttons[0][1]}}"/>
         <p class="score">{{buttons[0][0]}}</p>
         <!--<p class="score">0/100</p>-->
       </button>
       <!--Short note-->
-      <button md-raised-button class="big" [style.height]="bigImage.height*scale+'px'"
-      [style.width]="bigImage.width*scale+'px'" [style.top]="(79+p_top)*scale+'px'" [style.left]="522*scale+'px'"
-      (click)="close(buttons[1][2],lesson)" tapSound="button">
-        <img style="width: 100%;" src="assets/icons/{{buttons[1][1]}}" />
+      <button md-raised-button  (click)="close(buttons[1][2],lesson)" tapSound="button">
+        <img style="width: 100%;" src="assets/icons/{{buttons[1][1]}}"/>
         <p class="score">{{buttons[1][0]}}</p>
       </button>
-      <!--Activity-->
-      <button md-raised-button [style.height]="smallImage.height*scale+'px'"
-      [style.width]="smallImage.width*scale+'px'" [style.top]="(112+p_top)*scale+'px'" [style.left]="987*scale+'px'"
-      (click)="close(buttons[2][2],lesson)" tapSound="button">
-        <img style="width: 100%;" src="assets/icons/{{buttons[2][1]}}" />
-        <p class="score">{{buttons[2][0]}}</p>
-      </button>
-    <!--</div>-->
+    </div>
 
-    <!--<div class="buttom" flex>-->
-        <!--Lesson-->
-      <button md-raised-button class="" [style.height]="smallImage.height*scale+'px'"
-      [style.width]="smallImage.width*scale+'px'" [style.top]="(413+p_top)*scale+'px'" [style.left]="275*scale+'px'"
-      (click)="close(buttons[3][2],lesson)" tapSound="button">
-        <img style="width: 100%;" src="assets/icons/{{buttons[3][1]}}" />
+    <div class="short-note-div">
+
+      <button md-raised-button class="big" (click)="close(buttons[3][2],lesson)" tapSound="button">
+        <p class="step-topic">නිර්දේශිත පියවර</p>
+        <img style="width: 100%;" src="assets/icons/{{buttons[3][1]}}"/>
         <p class="score">{{buttons[3][0]}}</p>
       </button>
+    </div>
+
+    <div class="right-side-button">
+      <!--Activity-->
+      <button md-raised-button (click)="close(buttons[2][2],lesson)" tapSound="button">
+        <img style="width: 100%;" src="assets/icons/{{buttons[2][1]}}"/>
+        <p class="score">{{buttons[2][0]}}</p>
+      </button>
       <!--Text book-->
-      <button md-raised-button class="" [style.height]="smallImage.height*scale+'px'"
-      [style.width]="smallImage.width*scale+'px'" [style.top]="(413+p_top)*scale+'px'" [style.left]="865*scale+'px'"
-      (click)="close(buttons[4][2],lesson)" tapSound="button">
-        <img style="width: 100%;" src="assets/icons/{{buttons[4][1]}}" />
+      <button md-raised-button (click)="close(buttons[4][2],lesson)" tapSound="button">
+        <img style="width: 100%;" src="assets/icons/{{buttons[4][1]}}"/>
         <p class="score">{{buttons[4][0]}}</p>
       </button>
-   <!-- </div>-->
+      <!-- </div>-->
+    </div>
   </div>
-</div>
+
+
+  <div divid="button-container">
+    <!--&lt;!&ndash;<div flex>&ndash;&gt;-->
+    <!--&lt;!&ndash;Exams&ndash;&gt;-->
+    <!--<button md-raised-button [style.height]="smallImage.height*scale+'px'"-->
+    <!--[style.width]="smallImage.width*scale+'px'" [style.top]="(112+p_top)*scale+'px'"-->
+    <!--[style.left]="152*scale+'px'"-->
+    <!--(click)="close(buttons[0][2],lesson)" tapSound="button">-->
+    <!--<img style="width: 100%;" src="assets/icons/{{buttons[0][1]}}"/>-->
+    <!--<p class="score">{{buttons[0][0]}}</p>-->
+    <!--&lt;!&ndash;<p class="score">0/100</p>&ndash;&gt;-->
+    <!--</button>-->
+    <!--&lt;!&ndash;Short note&ndash;&gt;-->
+    <!--<button md-raised-button class="big" [style.height]="bigImage.height*scale+'px'"-->
+    <!--[style.width]="bigImage.width*scale+'px'" [style.top]="(79+p_top)*scale+'px'" [style.left]="522*scale+'px'"-->
+    <!--(click)="close(buttons[1][2],lesson)" tapSound="button">-->
+    <!--<img style="width: 100%;" src="assets/icons/{{buttons[1][1]}}"/>-->
+    <!--<p class="score">{{buttons[1][0]}}</p>-->
+    <!--</button>-->
+    <!--&lt;!&ndash;Activity&ndash;&gt;-->
+    <!--<button md-raised-button [style.height]="smallImage.height*scale+'px'"-->
+    <!--[style.width]="smallImage.width*scale+'px'" [style.top]="(112+p_top)*scale+'px'"-->
+    <!--[style.left]="987*scale+'px'"-->
+    <!--(click)="close(buttons[2][2],lesson)" tapSound="button">-->
+    <!--<img style="width: 100%;" src="assets/icons/{{buttons[2][1]}}"/>-->
+    <!--<p class="score">{{buttons[2][0]}}</p>-->
+    <!--</button>-->
+    <!--&lt;!&ndash;</div>&ndash;&gt;-->
+
+    <!--&lt;!&ndash;<div class="buttom" flex>&ndash;&gt;-->
+    <!--&lt;!&ndash;Lesson&ndash;&gt;-->
+    <!--<button md-raised-button class="" [style.height]="smallImage.height*scale+'px'"-->
+    <!--[style.width]="smallImage.width*scale+'px'" [style.top]="(413+p_top)*scale+'px'"-->
+    <!--[style.left]="275*scale+'px'"-->
+    <!--(click)="close(buttons[3][2],lesson)" tapSound="button">-->
+    <!--<img style="width: 100%;" src="assets/icons/{{buttons[3][1]}}"/>-->
+    <!--<p class="score">{{buttons[3][0]}}</p>-->
+    <!--</button>-->
+    <!--&lt;!&ndash;Text book&ndash;&gt;-->
+    <!--<button md-raised-button class="" [style.height]="smallImage.height*scale+'px'"-->
+    <!--[style.width]="smallImage.width*scale+'px'" [style.top]="(413+p_top)*scale+'px'"-->
+    <!--[style.left]="865*scale+'px'"-->
+    <!--(click)="close(buttons[4][2],lesson)" tapSound="button">-->
+    <!--<img style="width: 100%;" src="assets/icons/{{buttons[4][1]}}"/>-->
+    <!--<p class="score">{{buttons[4][0]}}</p>-->
+    <!--</button>-->
+    <!--&lt;!&ndash; </div>&ndash;&gt;-->
+    <!--</div>-->
+
+  </div>
