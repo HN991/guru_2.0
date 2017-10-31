@@ -5,10 +5,22 @@ pipeline {
     },
 
     stages {
+        stage('Install Dependencies') {
+            steps {
+                echo 'Install Dependencies...'
+                npm install
+            }
+        }
         stage('Build') {
             steps {
-                npm install
-                ng build
+                echo 'Building...'
+                ng build --target=production --environment=prod --base-href=./
+            }
+        }
+        stage('Deploy') {
+            steps {
+                echo 'Deploying...'
+                cp . "/var/www/html/stb/" -R
             }
         }
     }
