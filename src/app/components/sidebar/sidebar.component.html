@@ -1,28 +1,7 @@
 <div layout="column" id="side-bar">
     <td-expansion-panel #courses label="පාඩම් මාලාව" [expand]="true"
-                        id="chapters" [ngClass]="{'unit':selectedUnit}">
-        <md-list>
-            <span *ngFor="let chapter of chapters">
-            <md-list-item *ngIf="chapter !== undefined" (click)="chapterClick(chapter.id)">
-                <button md-raised-button flex mdTooltip='{{chapter.name}}'
-                [ngClass]="{'bgc-purple-800 tc-grey-50': units && selectedChapter && chapter.id==selectedChapter.id}"
-                class="btn-chapter" tapSound="button">
-                    <img src="assets/icons/{{chapter.icon}}" /> {{chapter.name}}
-                        <span class="item-progress">
-                            <svg class="progressDummy" height="20" width="20">
-                            <circle 
-                                [attr.cx]="10" 
-                                [attr.cy]="10" 
-                                [attr.r]="10"
-                                [attr.fill]="chapter.knowladgeColor" />
-                            </svg>
-                        </span>
-                       
-                </button>
-                 
-            </md-list-item>
-            </span>
-        </md-list>
+                         [ngClass]="{'unit':selectedUnit}">
+        <app-chapter-list [chapters]="chapters"></app-chapter-list>
     </td-expansion-panel>
     <td-expansion-panel *ngIf="selectedUnit !== undefined"
             #unitspanel expand="true"

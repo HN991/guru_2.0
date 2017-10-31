@@ -1,18 +1,20 @@
-import { Component, AfterViewInit, OnInit, Input, Output, ViewChild, EventEmitter, OnDestroy } from '@angular/core';
-import { Router, ActivatedRoute, Params }               from '@angular/router';
+import { ChangeDetectionStrategy, Component, AfterViewInit, OnInit, Input, 
+          Output, ViewChild, EventEmitter, OnDestroy } from '@angular/core';
+import { Router, ActivatedRoute, Params } from '@angular/router';
 import { ChapterListService, Chapter, Unit } from '../../services/coursedb.service';
 import { IconService } from '../../services/icon.service';
 import { PageService } from '../../services/page.service';
 import { LogginService } from '../../services/loggin.service';
 import { TdExpansionPanelComponent } from '@covalent/core';
+import { List } from 'immutable';
 
 @Component({
   selector: 'app-home-sidebar',
   templateUrl: './sidebar.component.html',
-  styleUrls: ['./sidebar.component.scss']
+  styleUrls: ['./sidebar.component.scss'],
 })
 export class SidebarComponent implements AfterViewInit {
-  chapters:Chapter[];
+  chapters: List<Chapter> = List<Chapter>();
   units;
   @Input() appdata: any = {view: false, settings: {}, user: {name: 'Kasun Jayawardana'}}; ;
   @Output() callBack: EventEmitter<Object> = new EventEmitter();
@@ -40,6 +42,10 @@ export class SidebarComponent implements AfterViewInit {
     this.subscriptions.push(this.pageService.route.subscribe(val => {
       if (LogginService.isLogged()) this.updateChapterList();
     }));
+
+    let ch = new Chapter();
+    ch.name = "test";
+    console.log(ch.name);
   }
 
   ngAfterViewInit() {
@@ -47,8 +53,21 @@ export class SidebarComponent implements AfterViewInit {
   }
   
   updateChapterList() {
-    ChapterListService.AllChapters().then((chaps:Chapter[])=> {
-      this.chapters = chaps;
+    console.log('updateChapterList');
+    ChapterListService.AllChapters().then((chaps: Chapter[])=> {
+      let tmp = List<Chapter>();
+      chaps.forEach(elem => {
+        let ch = new Chapter();
+        ch.name = elem.name;
+        ch.icon = elem.icon;
+        ch.poster = elem.poster;
+        ch.objective = elem.objective;
+        ch.summary = elem.summary;
+        ch.exam = elem.exam;
+        ch.units = elem.units;
+        tmp = tmp.push(ch);
+      });
+      this.chapters = tmp;
       const pageData: string[] = this.pageService.getCurrentPageData();
       
       if (pageData[0] == 'chapter' || pageData[0] == 'home') {
