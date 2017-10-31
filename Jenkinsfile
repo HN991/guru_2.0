@@ -16,7 +16,7 @@ pipeline {
     stage('Deploy') {
       steps {
         echo 'Deploying...'
-        sh 'cp . /var/www/html/stb/ -R'
+        sh 'cp dist/* /var/www/html/stb/ -R'
       }
     }
   }
