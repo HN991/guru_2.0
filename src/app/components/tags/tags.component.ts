@@ -26,6 +26,7 @@ export class TagsComponent  {
     //         }).catch(r=>console.log(r));
     //     })
     // );
+    this.alltags=TagsService.alltags;
     this.subscriptions.push(
       this.tagsService.onChange.subscribe(data=>{
         this.alltags=data;
@@ -33,7 +34,7 @@ export class TagsComponent  {
     );
    }
    ngAfterViewInit() {
-   this.alltags=TagsService.alltags;
+   
   }
 
   remove(tagid,index: number){
