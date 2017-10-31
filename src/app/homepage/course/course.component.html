@@ -4,18 +4,18 @@
       <h3 class="md-headline tc-grey-50 data-name">{{data.name}}</h3>
       <button md-raised-button class="bgc-gray-300" (click)="lessonExam(data.id)" tapSound="button" style="width: 180px; min-width: 180px">
         <img src="assets/icons/main_exam.svg" style="width: 72px; float: left">
-        <p class="mobile-hide">පාඩම් පරීක්ෂණය</p>
+        <p class="mobile-hide" i18n="Paragraph text@@crsParaTxt1">පාඩම් පරීක්ෂණය</p>
       </button>
       <button md-raised-button class="bgc-gray-300" tapSound="button">
         <img src="assets/icons/helpers.svg" style="width: 72px; float: left">
-        <p class="mobile-hide">අතිරේක ඉගෙනුම් ආධාරක</p>
+        <p class="mobile-hide" i18n="Paragraph text@@crsParaTxt2">අතිරේක ඉගෙනුම් ආධාරක</p>
       </button>
     </div>
   </div>
 
   <div id="section2" flex>
     <br>
-    <h3 class="md-headline tc-grey-50">පාඩමේ අනු කොටස්</h3>
+    <h3 class="md-headline tc-grey-50" i18n="Header text@@crsHeaderTxt">පාඩමේ අනු කොටස්</h3>
     <div layout="row">
       <div flex="100">
         <md-grid-list cols="2" rowHeight="65px" class="unit-buttons">
@@ -44,7 +44,7 @@
 
   <div id="section1" flex style="margin-bottom: 15px;">
 
-    <h3 class="md-headline tc-grey-50">ඉගෙනුම් පල</h3>
+    <h3 class="md-headline tc-grey-50" i18n="Sub-header text@@crsParaTxtSubHed">ඉගෙනුම් පල</h3>
 
     <div layout="row">
       <div flex="30" *ngIf="poster !== undefined">

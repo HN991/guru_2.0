@@ -16,7 +16,7 @@ export class EndComponent implements OnInit {
   @Input() heading: string = "";
 
   p_top = 0;
-  
+
   buttons = [
     ['දැනුම පරීක්ෂණය', 'test.gif', 'exam'],
     ['කෙටි සටහන්', 'shortnotes.gif', 'shortnote'],
@@ -41,13 +41,13 @@ export class EndComponent implements OnInit {
   scale:number =1;
   parentElementHeight :number
   parentElementWidth :number
-  mainImage={"height": 840,
-              "width": 1390};
+  mainImage={"height": 1000,
+              "width": 1500};
   smallImage={"height": 250,
-                "width":250  
+                "width":360
               }
-  bigImage={"height": 350,
-                "width":350  
+  bigImage={"height": 518,
+                "width":600
               }
 
   ngOnInit() {
@@ -63,7 +63,7 @@ export class EndComponent implements OnInit {
     this.parentElementHeight = bg.parentElement.parentElement.clientHeight;
     this.parentElementWidth = bg.parentElement.parentElement.clientWidth;
 
-    setTimeout(()=> {        
+    setTimeout(()=> {
       this.slideScale(this.parentElementHeight, this.parentElementWidth);
     });
   }
@@ -117,12 +117,12 @@ export class EndComponent implements OnInit {
   styleUrls: ['./end.component.scss']
 })
 export class EndComponentDialog extends EndComponent implements OnInit {
-  constructor(public dialogRef: MdDialogRef<EndComponent>, private _router: Router) { 
+  constructor(public dialogRef: MdDialogRef<EndComponent>, private _router: Router) {
     super(_router);
     this.p_top = 100;
   }
 
-  close(page, id){    
+  close(page, id){
     this.dialogRef.close(super.close(page, id));
   }
 }

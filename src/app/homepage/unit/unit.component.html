@@ -5,12 +5,12 @@
 
     <button md-raised-button class="text-upper" (click)="startShortNote()" tapSound="button">
     <img src="assets/icons/lesson-info-header/short_notes.png" />
-    <span class="mobile-hide">කෙටි සටහන් </span>
+    <span class="mobile-hide" i18n="Span text@@spanUnitShrtNtTxt">කෙටි සටහන් </span>
     </button>
 
     <button md-raised-button class="text-upper" (click)="startActivities()" tapSound="button">
       <img src="assets/icons/lesson-info-header/activites.png" />
-      <span class="mobile-hide">ක්‍රියාකාරකම</span>
+      <span class="mobile-hide" i18n="Span text@@spanUnitActvtTxt">ක්‍රියාකාරකම</span>
     </button>
 
   </div>
@@ -43,7 +43,7 @@
                   <!--<img *ngIf="SVGRect == 'undefined'" src="assets/icons/test.gif" />
                   <div *ngIf="SVGRect != 'undefined'" class="svg img-test"></div>-->
                   <p class="score">{{lesson.marks}}/100</p>
-                  <span>දැනුම පරීක්ෂණය</span>
+                  <span i18n="Span text@@spanUnit1">දැනුම පරීක්ෂණය</span>
                 </button>
               </div>
               <div class="button-wrap" flex>
@@ -52,9 +52,10 @@
                 <img src="assets/icons/lesson-section.gif" />
                 <!--<img *ngIf="SVGRect == 'undefined'" src="assets/icons/lesson-section.gif" />
                 <div *ngIf="SVGRect != 'undefined'" class="svg img-section"></div>-->
-                <span>පාඩම් කොටස</span>
+                <span i18n="Span text@@spanUnit2">පාඩම් කොටස</span>
               </button>
               </div>
+
               <!--<div class="button-wrap" flex>-->
               <!--&lt;!&ndash;Short note&ndash;&gt;-->
               <!--<button md-raised-button class="text-upper" (click)="startShortNote(lesson.id)" tapSound="button">-->
@@ -64,13 +65,14 @@
                 <!--<span>කෙටි සටහන් </span>-->
               <!--</button>-->
               <!--</div>-->
+
               <div class="button-wrap" flex>
               <!--Text book-->
               <button md-raised-button class="text-upper" (click)="startTextBook(lesson.id)" tapSound="button">
                 <img src="assets/icons/textbook.gif" />
                 <!--<img *ngIf="SVGRect == 'undefined'" src="assets/icons/textbook.gif" />
                 <div *ngIf="SVGRect != 'undefined'" class="svg img-textbook"></div>-->
-                <span>පෙළ පොත</span>
+                <span i18n="Span text@@spanUnit4">පෙළ පොත</span>
               </button>
               </div>
               <div class="button-wrap" flex>
@@ -79,7 +81,7 @@
                 <img src="assets/icons/activity.gif" />
                 <!--<img *ngIf="SVGRect == 'undefined'" src="assets/icons/activity.gif" />
                 <div *ngIf="SVGRect != 'undefined'" class="svg img-activity"></div>-->
-                <span>ක්‍රියාකාරකම</span>
+                <span i18n="Span text@@spanUnit5">ක්‍රියාකාරකම</span>
               </button>
               </div>
           </div>

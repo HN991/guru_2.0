@@ -7,7 +7,22 @@ pipeline {
   }
  
   stages {
+    stage('Check Build') {
+      when {
+          expression {
+            return (cmsg.contains('skip_ci') || cmsg.contains('skip ci'))
+          }
+      }
+      steps {
+        error("Specified to Skip CI")
+      }
+    }
     stage('Install Dependencies') {
+      when {
+          expression {
+            return !(cmsg.contains('skip_ci') || cmsg.contains('skip ci'))
+          }
+      }
       steps {
         echo 'Install Dependencies...'
         sh 'npm install'
@@ -20,14 +35,14 @@ pipeline {
         sh 'rm -rf /var/www/html/stb/*.* '
         sh 'ng build --target=production --environment=prod --base-href=./ --no-progress'
         
-        slackSend(message: "SUCCESS: Job '${env.cmsg} [${env.GIT_COMMIT}]'", color: '#00FF00')
+        slackSend(message: "SUCCESS: Job 'https://headstartlk.atlassian.net/browse/${env.cmsg} [${env.GIT_COMMIT}]'", color: '#00FF00')
       }
     }
     stage('Deploy') {
       steps {
         echo 'Deploying...'
         sh 'cp dist/* /var/www/html/stb/ -R'
-        slackSend(message: "DEPLOYED: Job '${env.cmsg} [${env.GIT_COMMIT}]'", color: '#00FF00')
+        slackSend(message: "DEPLOYED: Job 'https://headstartlk.atlassian.net/browse/${env.cmsg} [${env.GIT_COMMIT}]'", color: '#00FF00')
       }
     }
   }
