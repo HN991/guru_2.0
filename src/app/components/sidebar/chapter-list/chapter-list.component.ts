@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy,Component, OnInit, Input } from '@angular/core';
+import { ChangeDetectionStrategy,Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 import { Chapter } from '../../../models/chapter.model';
 
 import { List } from 'immutable';
@@ -12,10 +12,16 @@ import { List } from 'immutable';
 export class ChapterListComponent implements OnInit {
 
   @Input() chapters: List<Chapter>;
+  @Input() selectedChapter: Chapter;
+
+  @Output() chapterClicked = new EventEmitter();
 
   constructor() { }
 
   ngOnInit() {
   }
 
+  chapterClick(chapterId){
+    this.chapterClicked.emit(chapterId);
+  }
 }

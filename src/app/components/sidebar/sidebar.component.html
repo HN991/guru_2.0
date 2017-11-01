@@ -1,7 +1,9 @@
 <div layout="column" id="side-bar">
     <td-expansion-panel #courses label="පාඩම් මාලාව" [expand]="true"
                          [ngClass]="{'unit':selectedUnit}">
-        <app-chapter-list [chapters]="chapters"></app-chapter-list>
+        <app-chapter-list (chapterClicked)="chapterClick($event)"
+                             [chapters]="chapters"
+                                [selectedChapter]="selectedChapter"></app-chapter-list>
     </td-expansion-panel>
     <td-expansion-panel *ngIf="selectedUnit !== undefined"
             #unitspanel expand="true"

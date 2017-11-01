@@ -71,6 +71,7 @@ export class SidebarComponent implements AfterViewInit {
       if (pageData[0] == 'chapter' || pageData[0] == 'home') {
         this.units = undefined;
         this.selectedUnit = undefined;
+        this.selectedChapter = undefined;
       }
 
       if (pageData[0] == 'chapter' || pageData[0] == 'unit'){
