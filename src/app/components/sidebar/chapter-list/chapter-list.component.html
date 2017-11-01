@@ -1,7 +1,7 @@
 <md-list id="chapters">
   <span *ngFor="let chapter of chapters">
   <md-list-item *ngIf="chapter !== undefined" (click)="chapterClick(chapter.id)">
-      <button md-raised-button flex mdTooltip='{{chapter.name}}'
+      <button md-raised-button flex 
       [ngClass]="{'bgc-purple-800 tc-grey-50': selectedChapter && chapter.id==selectedChapter.id}"
       class="btn-chapter" tapSound="button">
           <img src="assets/icons/{{chapter.icon}}" /> {{chapter.name}}
