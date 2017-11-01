@@ -1,7 +1,7 @@
 <div id="view" layout="row">
     <div flex="10" [ngClass]="{'tc-blue-A200':canGoPrevious, 'tc-blue-grey-400':!canGoPrevious}"
         class="slide-navigation prev" (click)="PreviousPage()" tapSound="button">
-        <md-icon>arrow_back</md-icon>
+        <md-icon *ngIf="this.type != 'shortnote'">arrow_back</md-icon>
     </div>
     <div flex="80" class="slide-view">
         <md-spinner [ngClass]="{'hidden':loaded}"></md-spinner>
@@ -67,7 +67,7 @@
     </div>
     <div flex="10" [ngClass]="{'tc-blue-A200':canGoNext, 'tc-blue-grey-400':!canGoNext}"
         class="slide-navigation next" (click)="nextPage()" tapSound="button">
-        <md-icon>arrow_forward</md-icon>
+        <md-icon *ngIf="this.type != 'shortnote'">arrow_forward</md-icon>
     </div>
 </div>
 

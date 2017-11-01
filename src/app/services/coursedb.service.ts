@@ -28,7 +28,7 @@ import { AppDefaultsService } from './app-defaults.service';
 
 export class Chapter {
   id: number;
-  name: string = '';
+  _name: string = '';
   icon: string = '';
   poster: string = '';
   objective: string = '';
@@ -37,6 +37,15 @@ export class Chapter {
   knowladgeColor: string = '#cccccc';
   exam: any = '';
   units: Array < any > ;
+
+  get name(){
+    console.log('Get name', this._name);
+    return this._name;
+  }
+
+  set name(val: string){
+    this._name = val;
+  }
 }
 export class Unit {
   id: number;

@@ -6,7 +6,7 @@
       <tr>
         <td>
           <md-input-container class="full-width" [ngClass]="{'mat-input-invalid':fnameerr}">
-            <input mdInput placeholder="නම *" id="fname" (focusout)="fullnameCheck()">
+            <input mdInput placeholder="නම *" id="fname" name="fullname" (focusout)="fullnameCheck()">
             <small *ngIf="fnameerr">{{fnameerr}}</small>
           </md-input-container>
         </td>
@@ -25,7 +25,7 @@
       <tr>
         <td>
           <md-input-container class="full-width" [ngClass]="{'mat-input-invalid':emailerr}">
-            <input mdInput type=email placeholder="විද්‍යුත් තැපෑල *" id="email" (focusout)="emailCheck()">
+            <input mdInput type=email placeholder="විද්‍යුත් තැපෑල *" name="email" id="email" (focusout)="emailCheck()">
             <small *ngIf="emailerr">{{emailerr}}</small>
           </md-input-container>
         </td>
@@ -34,7 +34,7 @@
       <tr>
         <td>
           <md-input-container class="full-width" [ngClass]="{'mat-input-invalid':schoolerr}">
-            <input mdInput placeholder="පාසැල *" id="school" (focusout)="schoolCheck()">
+            <input mdInput placeholder="පාසැල *" name="school" id="school" (focusout)="schoolCheck()">
             <small *ngIf="schoolerr">{{schoolerr}}</small>
           </md-input-container>
         </td>
@@ -46,14 +46,14 @@
       <tr>
         <td>
           <md-input-container class="full-width" [ngClass]="{'mat-input-invalid':doberr}">
-            <input mdInput type="date" placeholder="උපන්දිනය *" id="bday" (focusout)="dobCheck()" style="color: #acacac">
+            <input mdInput type="date" placeholder="උපන්දිනය *" name="birthday" id="bday" (focusout)="dobCheck()">
             <small *ngIf="doberr" style="top: 40px;">{{doberr}}</small>
           </md-input-container>
         </td>
         <td>
           <md-input-container class="full-width" [ngClass]="{'mat-input-invalid':gradeerr}">
-            <input mdInput type="number" style="height: 24px;" placeholder="ශ්‍රේණිය *"
-            id="grade" (focusout)="gradeCheck()" autocomplete="off" >
+            <input mdInput type="number" style="height: 24px;" placeholder="ශ්‍රේණිය *" 
+            id="grade" (focusout)="gradeCheck()" name="grade" autocomplete="off" >
             <small *ngIf="gradeerr"style="top: 40px;">{{gradeerr}}</small>
           </md-input-container>
         </td>
@@ -64,13 +64,13 @@
       <tr>
         <td>
           <md-input-container class="full-width" [ngClass]="{'mat-input-invalid':pwderr}">
-            <input mdInput type="password" placeholder="මුරපදය *" id="password" (focusout)="passCheck()">
+            <input mdInput type="password" placeholder="මුරපදය *" name="password" id="password" (focusout)="passCheck()">
             <small *ngIf="pwderr">{{pwderr}}</small>
           </md-input-container>
         </td>
         <td>
           <md-input-container class="full-width" [ngClass]="{'mat-input-invalid':pwderr}">
-            <input mdInput type="password" placeholder="මුරපදය යළි ටයිප් කරන්න *" id="confirmpwd" (focusout)="passCheck()">
+            <input mdInput type="password" placeholder="මුරපදය යළි ටයිප් කරන්න *" name="password2" id="confirmpwd" (focusout)="passCheck()">
           </md-input-container>
         </td>
       </tr>

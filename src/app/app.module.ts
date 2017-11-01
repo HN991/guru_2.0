@@ -48,6 +48,7 @@ import { PouchDBService } from './services/pouchdbservice.service';
 
 import { OverlayNotpadService } from './services/overlay-notpad.service';
 import { LearningPointsService } from './services/learning-points.service';
+import { ChapterListComponent } from './components/sidebar/chapter-list/chapter-list.component';
 
 @NgModule(
   {
@@ -101,6 +102,7 @@ import { LearningPointsService } from './services/learning-points.service';
       StudenttextbookComponent,
       AlertDialogComponent,
       AlertProgressComponent,
+      ChapterListComponent,
     ],
     entryComponents: [
       AddDialogComponent,

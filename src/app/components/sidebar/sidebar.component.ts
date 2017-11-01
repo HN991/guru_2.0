@@ -1,18 +1,21 @@
-import { Component, AfterViewInit, OnInit, Input, Output, ViewChild, EventEmitter, OnDestroy } from '@angular/core';
-import { Router, ActivatedRoute, Params }               from '@angular/router';
-import { ChapterListService, Chapter, Unit } from '../../services/coursedb.service';
+import { ChangeDetectionStrategy, Component, AfterViewInit, OnInit, Input, 
+          Output, ViewChild, EventEmitter, OnDestroy } from '@angular/core';
+import { Router, ActivatedRoute, Params } from '@angular/router';
+import { ChapterListService, Unit } from '../../services/coursedb.service';
 import { IconService } from '../../services/icon.service';
 import { PageService } from '../../services/page.service';
 import { LogginService } from '../../services/loggin.service';
 import { TdExpansionPanelComponent } from '@covalent/core';
+import { List } from 'immutable';
+import { Chapter } from '../../models/chapter.model';
 
 @Component({
   selector: 'app-home-sidebar',
   templateUrl: './sidebar.component.html',
-  styleUrls: ['./sidebar.component.scss']
+  styleUrls: ['./sidebar.component.scss'],
 })
 export class SidebarComponent implements AfterViewInit {
-  chapters:Chapter[];
+  chapters: List<Chapter> = List<Chapter>();
   units;
   @Input() appdata: any = {view: false, settings: {}, user: {name: 'Kasun Jayawardana'}}; ;
   @Output() callBack: EventEmitter<Object> = new EventEmitter();
@@ -47,13 +50,21 @@ export class SidebarComponent implements AfterViewInit {
   }
   
   updateChapterList() {
-    ChapterListService.AllChapters().then((chaps:Chapter[])=> {
-      this.chapters = chaps;
+    console.log('updateChapterList');
+    ChapterListService.AllChapters().then((chaps: Chapter[])=> {
+      let tmp = List<Chapter>();
+      chaps.forEach(elem => {
+        let ch = new Chapter(elem);
+        tmp = tmp.push(ch);
+      });
+      this.chapters = tmp;
+      console.log('Chapters', tmp);
       const pageData: string[] = this.pageService.getCurrentPageData();
       
       if (pageData[0] == 'chapter' || pageData[0] == 'home') {
         this.units = undefined;
         this.selectedUnit = undefined;
+        this.selectedChapter = undefined;
       }
 
       if (pageData[0] == 'chapter' || pageData[0] == 'unit'){

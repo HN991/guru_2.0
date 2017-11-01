@@ -10,7 +10,9 @@ export class AlertService {
   public static ICON_WARNING = "warning";
 
   public static BTN_OK      = "හරි";
+  public static BTN_CONFIRM      = "එකඟයි";
   public static BTN_YES     = "ඔව්";
+  public static BTN_NOTCONFIRM     = "එකඟ නොවේ";
   public static BTN_NO      = "නැත";
   public static BTN_CANCEL  = "අවලංගු කරන්න";
   public static BTN_RETRY   = "නැවත උත්සාහ කරන්න";
@@ -30,6 +32,7 @@ export class AlertService {
   static alert(title:string, message:string, buttons:Array<string> = [AlertService.BTN_OK]){
     return this.popup(title, message, this.ICON_WARNING, buttons);
   }
+
 
   private static popup(title:string, message:string, icon:string = "info", buttons:Array<string> = [AlertService.BTN_OK, AlertService.BTN_CANCEL]){
     return new Promise((resolve, reject) => {
