@@ -447,7 +447,7 @@ export class QuizComponent implements OnInit, OnDestroy {
       answerPattern : this.answerPattern,
       extrafeedback : '',
       feedback      : isPassed ? 'සුබ පැතුම්. මෙම පාඩම සම්බන්දයෙන් ඔබගේ දැනුම ඉහල මට්ටමක පවතී.' :
-                                'මෙම පාඩම සම්බන්දයෙන් ඔබගේ දැනුම සාමාන්‍ය මට්ටමක පවතී.' 
+                                'මෙම පාඩම සම්බන්දයෙන් ඔබගේ දැනුම සාමාන්‍ය මට්ටමක පවතී.'
     };
 
     if (this.unitid == undefined) {
