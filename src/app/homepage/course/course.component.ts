@@ -7,30 +7,44 @@ import { IconService } from '../../services/icon.service';
 import { PageService } from '../../services/page.service';
 import { UserdbService } from '../../services/userdb.service';
 import { Http } from '@angular/http';
+import {MdDialog, MdDialogRef} from '@angular/material';
+import {ExtraResourcesComponent} from './extra-resources/extra-resources.component';
 
 @Component({
   selector: 'app-home-course',
   templateUrl: './course.component.html',
   styleUrls: ['./course.component.scss']
 })
+
+
 export class CourseComponent implements OnInit {
   @Input() data: any= {units: []};
   @Output() callBack: EventEmitter<Object> = new EventEmitter();
   poster:any;
   background:any;
-  
+
   constructor(
     private iconService: IconService,
     private route: ActivatedRoute,
     private router: Router,
     private pageService: PageService,
     private userDB: UserdbService,
-    private http: Http
+    private http: Http,
+    public dialog: MdDialog
   ) {
   }
 
-  subscriptions = [];
- 
+  openDialog(): void {
+    const dialogRef = this.dialog.open(ExtraResourcesComponent, {
+      width: 'auto',
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      console.log('The dialog was closed');
+    });
+  }
+subscriptions = [];
+
   ngOnInit() {
     this.subscriptions.push(this.route.params.subscribe((value: Params) => {
       this.data = ChapterListService.getChapterById(value.id)
@@ -40,11 +54,11 @@ export class CourseComponent implements OnInit {
       this.poster = undefined;
       let poster_url = 'assets/data/' + this.data.id + '/poster.png';
       this.isFileExist(poster_url).then(()=>{
-       this.poster = poster_url;        
+       this.poster = poster_url;
       }).catch(()=>{
 
       });
-      
+
 
       let backgroundHTML:any = document.getElementsByClassName('background')[0];
       backgroundHTML.style.backgroundImage = 'none';
@@ -53,7 +67,7 @@ export class CourseComponent implements OnInit {
       this.isFileExist(background_url).then(()=>{
         backgroundHTML.style.backgroundImage = 'url('+ background_url +')';
       }).catch(()=>{
-        
+
            backgroundHTML.style.backgroundImage = 'url()';
       });
 

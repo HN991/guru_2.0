@@ -12,6 +12,7 @@ import { IntroComponent } from './intro/intro.component';
 
 import { CovalentLayoutModule, CovalentExpansionPanelModule } from '@covalent/core';
 import { DirectivesModule } from '../directives/directives.module';
+import {ExtraResourcesComponent} from './course/extra-resources/extra-resources.component';
 
 @NgModule({
   imports: [
@@ -26,13 +27,16 @@ import { DirectivesModule } from '../directives/directives.module';
     HomeComponent,
     IntroComponent,
     CourseComponent,
-    LessoninfoComponent
+    LessoninfoComponent,
+    ExtraResourcesComponent
   ],
   providers: [
     IconService
   ],
-  entryComponents:[
-    IntroComponent
+  entryComponents: [
+    IntroComponent,
+    ExtraResourcesComponent
   ]
 })
+
 export class HomepageModule { }
