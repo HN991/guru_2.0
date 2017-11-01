@@ -248,7 +248,7 @@ export class HeaderComponent {
   }
 
   back() {
-    if (this.current_page === 'quiz'){
+    if (this.current_page === 'quiz' && 'QUIZ_INPROGRESS' === this.pageService.getState()) {
       AlertService.alert("ඉවත්වීම", "ඔබ දැනුම පරීක්ෂණය හැරයාමට කැමැති ද ? ඔබ මෙතෙක් ලබාගත් ලකුණු අහිමි වි යා හැක.", 
       [AlertService.BTN_CONFIRM,AlertService.BTN_NOTCONFIRM])
       .then(ret=>{
