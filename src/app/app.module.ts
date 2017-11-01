@@ -48,6 +48,7 @@ import { PouchDBService } from './services/pouchdbservice.service';
 
 import { OverlayNotpadService } from './services/overlay-notpad.service';
 import { LearningPointsService } from './services/learning-points.service';
+import { MessageService } from './services/message.service';
 import { ChapterListComponent } from './components/sidebar/chapter-list/chapter-list.component';
 
 @NgModule(
@@ -88,7 +89,8 @@ import { ChapterListComponent } from './components/sidebar/chapter-list/chapter-
       OverlayNotpadService,
       PouchDBService,
       AlertService,
-      LearningPointsService
+      LearningPointsService,
+      MessageService
     ],
     declarations: [
       AppComponent,

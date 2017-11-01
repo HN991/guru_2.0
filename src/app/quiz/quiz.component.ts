@@ -7,7 +7,7 @@ import { UserdbService } from '../services/userdb.service';
 import { AlertService } from '../services/alert/alert.service';
 import { IconService } from '../services/icon.service';
 import { AdaptiveLearningService } from '../services/adaptive-learning.service';
-
+import { MessageService } from '../services/message.service';
 import { QuizHeaderComponent } from './header/header.component';
 import { FooterComponent } from './footer/footer.component';
 import { QuizViewComponent } from './view/view.component';
@@ -89,7 +89,8 @@ export class QuizComponent implements OnInit, OnDestroy {
     private pageService: PageService,
     private router: Router,
     private userDB: UserdbService,
-    private learningPointsService: LearningPointsService) {
+    private learningPointsService: LearningPointsService,
+    private messageService: MessageService) {
   }
 
   ngOnInit() {
@@ -569,7 +570,7 @@ export class QuizComponent implements OnInit, OnDestroy {
   }
 
   exitExam(){
-    AlertService.alert("ඉවත්වීම", "ඔබ දැනුම පරීක්ෂණය අවසන් කිරිමට කැමැති ද ?", [AlertService.BTN_YES,AlertService.BTN_NO])
+    AlertService.alert(this.messageService.get('quit'), this.messageService.get('leave_knowledge_test'), [AlertService.BTN_YES,AlertService.BTN_NO])
     .then(ret=>{
       if (ret == AlertService.BTN_YES) this.processResult();
     });
