@@ -93,7 +93,11 @@ export class PouchDBService {
                     resolve(true);
                 }).catch(error => {
                     console.log('Load local fail: ' + this.databaseName, error);
-                    reject(false);
+                    this.database.load(this.local).then(resp => {
+                        resolve(true);
+                    }).catch(err => {
+                        reject(false);
+                    });
                 });
             }else{
                 this.database = new PouchDB(this.databaseName);
