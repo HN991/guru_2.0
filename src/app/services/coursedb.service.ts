@@ -39,7 +39,7 @@ export class Chapter {
   units: Array < any > ;
 
   get name(){
-    console.log('Get name',this._name);
+    console.log('Get name', this._name);
     return this._name;
   }
 

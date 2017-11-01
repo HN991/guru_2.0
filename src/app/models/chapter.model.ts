@@ -1,0 +1,93 @@
+import { Map } from 'immutable';
+import { UUID } from 'angular2-uuid';
+
+export class Chapter {
+
+    _data: Map<string, any>;
+
+    constructor(data: any = undefined) {
+        data = data || { id: 0, name: '', uuid: UUID.UUID() };
+        this._data = Map<string, any>(data);
+    }
+
+    get id(){
+        return <number> this._data.get('id');
+    }
+
+    setId(value: number) {
+        return new Chapter(this._data.set('id', value));
+    }
+
+    get name(){
+        //console.log('Get', this._data);
+        return <string> this._data.get('name');
+    }
+
+    setName(value: string) {
+        return new Chapter(this._data.set('name', value));
+    }
+
+    get icon(){
+        return <string> this._data.get('icon');
+    }
+
+    setIcon(value: string) {
+        return new Chapter(this._data.set('icon', value));
+    }
+
+    get poster(){
+        return <string> this._data.get('poster');
+    }
+
+    setPoster(value: string) {
+        return new Chapter(this._data.set('poster', value));
+    }
+
+    get objective(){
+        return <string> this._data.get('objective');
+    }
+
+    setObjective(value: string) {
+        return new Chapter(this._data.set('objective', value));
+    }
+
+    get summary(){
+        return <string> this._data.get('summary');
+    }
+
+    setSummary(value: string) {
+        return new Chapter(this._data.set('summary', value));
+    }
+
+    get knowladge(){
+        return <number> this._data.get('knowladge');
+    }
+
+    setKnowladge(value: number) {
+        return new Chapter(this._data.set('knowladge', value));
+    }
+
+    get knowladgeColor(){
+        return <number> this._data.get('knowladge');
+    }
+
+    setKnowladgeColor(value: number) {
+        return new Chapter(this._data.set('knowladge', value));
+    }
+
+    setExam(value: any) {
+        return new Chapter(this._data.set('exam', value));
+    }
+
+    get exam(){
+        return <any> this._data.get('exam');
+    }
+
+    setUnits(value: Array<any>) {
+        return new Chapter(this._data.set('units', value));
+    }
+
+    get units(){
+        return <Array<any>> this._data.get('units');
+    }
+}

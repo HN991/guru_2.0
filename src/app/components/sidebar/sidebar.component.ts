@@ -55,13 +55,6 @@ export class SidebarComponent implements AfterViewInit {
       let tmp = List<Chapter>();
       chaps.forEach(elem => {
         let ch = new Chapter(elem);
-        // ch = ch.setName(elem.name);
-        // ch = ch.setIcon(elem.icon);
-        // ch = ch.setPoster(elem.poster);
-        // ch = ch.setObjective(elem.objective);
-        // ch = ch.setSummary(elem.summary);
-        // ch = ch.setExam(elem.exam);
-        // ch = ch.setUnits(elem.units);
         tmp = tmp.push(ch);
       });
       this.chapters = tmp;

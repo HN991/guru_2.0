@@ -7,7 +7,7 @@ import { List } from 'immutable';
   selector: 'app-chapter-list',
   templateUrl: './chapter-list.component.html',
   styleUrls: ['./chapter-list.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ChapterListComponent implements OnInit {
 
