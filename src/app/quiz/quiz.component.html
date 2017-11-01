@@ -55,7 +55,12 @@
 
 
                         <div id="result_endslide">
-                            <app-lesson-end #slideEnd [ngClass]="{'hidden':reviewMode}">
+                            <app-lesson-end #slideEnd 
+                                [ngClass]="{'hidden':reviewMode}"
+                                [chapter]="chapterid"
+                                [unit]="unitid"
+                                [lesson]="lessonid"
+                                [heading]="">
                             </app-lesson-end>
                             <button *ngIf="reviewMode == true" md-raised-button id="reviewButton"
                             (click)="startReview()" i18n="Review button text@@quizMainRvwTxt">Review</button>

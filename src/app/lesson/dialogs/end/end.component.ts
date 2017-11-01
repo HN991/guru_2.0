@@ -13,7 +13,25 @@ export class EndComponent implements OnInit {
   @Input() unit: number;
   @Input() lesson: number;
   @Input() isDialog: boolean = true;
-  @Input() heading: string = "";
+  @Input() heading: string = '';
+
+  scale:number =1;
+  parentElementHeight :number;
+  parentElementWidth :number;
+
+  mainImage = {
+                "height": 1000,
+                "width": 1500
+              };
+  smallImage= {
+                "height": 250,
+                "width":360
+              };
+
+  bigImage= {
+              "height": 518,
+              "width":600
+            }
 
   p_top = 0;
 
@@ -26,29 +44,23 @@ export class EndComponent implements OnInit {
   ];
   newButtons = [];
 
-  updateButtons(bigOne){
-    let i = 1;
+  updateButtons(bigOne) {
+    let i = 3;
     this.buttons.forEach((element, index) => {
-      if (element[2] == bigOne) i = index;
+      if (element[2] === bigOne) {
+        i = index;
+      }
     });
-    let t = this.buttons[1];
-    this.buttons[1] = this.buttons[i];
-    this.buttons[i] = t;
+    if (i !== 3) {
+      const t = this.buttons[3];
+      this.buttons[3] = this.buttons[i];
+      this.buttons[i] = t;
+    }
   }
 
   constructor(private router: Router) { }
 
-  scale:number =1;
-  parentElementHeight :number
-  parentElementWidth :number
-  mainImage={"height": 1000,
-              "width": 1500};
-  smallImage={"height": 250,
-                "width":360
-              }
-  bigImage={"height": 518,
-                "width":600
-              }
+  
 
   ngOnInit() {
   }
@@ -69,17 +81,17 @@ export class EndComponent implements OnInit {
   }
 
   slideScale(divHeight, divWidth){
-     let imageHeight = this.mainImage.height;
-     let scaleHeight = divHeight/imageHeight;
+    //  let imageHeight = this.mainImage.height;
+    //  let scaleHeight = divHeight/imageHeight;
 
-      let imageWidth = this.mainImage.width;
-      let scaleWidth = divWidth/imageWidth;
-      this.scale=scaleHeight
-      if(scaleHeight >scaleWidth){
-       this.scale=scaleWidth
-      }else{
-        this.scale=scaleHeight
-      }
+    //   let imageWidth = this.mainImage.width;
+    //   let scaleWidth = divWidth/imageWidth;
+    //   this.scale=scaleHeight
+    //   if(scaleHeight >scaleWidth){
+    //    this.scale=scaleWidth
+    //   }else{
+    //     this.scale=scaleHeight
+    //   }
      // this.scale=1;
   }
 
@@ -103,7 +115,7 @@ export class EndComponent implements OnInit {
         break;
     }
     if (this.isDialog) {
-      this.router.navigate([link+"/"+Date.now()]);
+      this.router.navigate([link + '/' + Date.now()]);
       return;
     }
     return link;
