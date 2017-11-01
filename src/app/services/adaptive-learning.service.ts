@@ -127,4 +127,8 @@ export class AdaptiveLearningService {
         return ewma;
     }
 
+     // tslint:disable-next-line:member-ordering
+     static calculateWeight(T, C){
+        return C/AdaptiveLearningService.adaptive_k*T;
+    }
 }
