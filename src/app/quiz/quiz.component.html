@@ -29,10 +29,13 @@
 
                     <div id="results" [ngClass]="{'hidden':!showResult}">
                         <div id="results_text">
-                            <div id="header">{{resultsData.feedback}}</div>
-                            <div id="feedback" i18n="Result header text@@quizMainHed">
-                                සුහුරු පෙළ පොත මගින් ඔබට නිර්දේශනය කොට ඇති කොටස වෙත යොමු වී ඔබගේ දැනුම වර්ධනය කර ගැනීමට උනන්දු වන්න
+                            <div class="feedback-container"  *ngIf="!this.unitid">
+                                <div id="header">{{resultsData.feedback}}</div>
+                                <div id="feedback" i18n="Result header text@@quizMainHed">
+                                    සුහුරු පෙළ පොත මගින් ඔබට නිර්දේශනය කොට ඇති කොටස වෙත යොමු වී ඔබගේ දැනුම වර්ධනය කර ගැනීමට උනන්දු වන්න
+                                </div>
                             </div>
+                            <p id="marks" i18n="Result header text@@quizMainParaRes">ඔබේ ලකුණු : {{resultsData.percentage}}%</p>
                             <div *ngIf="unitFeedBack.length > 0" flex>
                                 <!-- Unit buttons -->
                                 <button md-raised-button flex 
@@ -48,12 +51,16 @@
                                 </span>
                                 </button>
                             </div>
-                            <p id="marks" i18n="Result header text@@quizMainParaRes">ඔබේ ලකුණු : {{resultsData.percentage}}%</p>
                         </div>
 
 
                         <div id="result_endslide">
-                            <app-lesson-end #slideEnd [ngClass]="{'hidden':reviewMode}">
+                            <app-lesson-end #slideEnd 
+                                [ngClass]="{'hidden':reviewMode}"
+                                [chapter]="chapterid"
+                                [unit]="unitid"
+                                [lesson]="lessonid"
+                                [heading]="">
                             </app-lesson-end>
                             <button *ngIf="reviewMode == true" md-raised-button id="reviewButton"
                             (click)="startReview()" i18n="Review button text@@quizMainRvwTxt">Review</button>

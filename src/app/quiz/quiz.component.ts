@@ -7,7 +7,7 @@ import { UserdbService } from '../services/userdb.service';
 import { AlertService } from '../services/alert/alert.service';
 import { IconService } from '../services/icon.service';
 import { AdaptiveLearningService } from '../services/adaptive-learning.service';
-
+import { MessageService } from '../services/message.service';
 import { QuizHeaderComponent } from './header/header.component';
 import { FooterComponent } from './footer/footer.component';
 import { QuizViewComponent } from './view/view.component';
@@ -89,7 +89,8 @@ export class QuizComponent implements OnInit, OnDestroy {
     private pageService: PageService,
     private router: Router,
     private userDB: UserdbService,
-    private learningPointsService: LearningPointsService) {
+    private learningPointsService: LearningPointsService,
+    private messageService: MessageService) {
   }
 
   ngOnInit() {
@@ -446,7 +447,7 @@ export class QuizComponent implements OnInit, OnDestroy {
       answerPattern : this.answerPattern,
       extrafeedback : '',
       feedback      : isPassed ? 'සුබ පැතුම්. මෙම පාඩම සම්බන්දයෙන් ඔබගේ දැනුම ඉහල මට්ටමක පවතී.' :
-                                'මෙම පාඩම සම්බන්දයෙන් ඔබගේ දැනුම සාමාන්‍ය මට්ටමක පවතී.' 
+                                'මෙම පාඩම සම්බන්දයෙන් ඔබගේ දැනුම සාමාන්‍ය මට්ටමක පවතී.'
     };
 
     if (this.unitid == undefined) {
@@ -502,26 +503,23 @@ export class QuizComponent implements OnInit, OnDestroy {
     let parentElementWidth = bg.clientWidth;
     
     if (this.unitid !== undefined) {
-      this.slideEnd.chapter = this.chapterid;
-      this.slideEnd.unit = this.unitid;
-      this.slideEnd.lesson = this.lessonid;
-      this.slideEnd.heading = undefined;
+      // this.slideEnd.chapter = this.chapterid;
+      // this.slideEnd.unit = this.unitid;
+      // this.slideEnd.lesson = this.lessonid;
+      //this.slideEnd.heading = undefined;
       //this.slideEnd.updateButtons((this.data.marks*100/this.data.max_mark) > 69 ? 'shortnote' : 'lesson');        
-      if (Number(this.percentage(this.data.marks,this.data.max_mark)) > 69){
+      if ( this.resultsData.percentage > 69) {
         this.slideEnd.updateButtons('shortnote');
       } else {
         this.learningPointsService.getBestEvent(
-          [LearningPointsService.EVENT_LESSON_VIEW, LearningPointsService.EVENT_ACTIVITY_VIEW]).then(r=>{
-          let bigButton = "lesson";
-          switch(r){
+          [LearningPointsService.EVENT_LESSON_VIEW, LearningPointsService.EVENT_ACTIVITY_VIEW]).then(r => {
+          let bigButton = 'lesson';
+          switch(r) {
             case LearningPointsService.EVENT_LESSON_VIEW: bigButton = 'lesson'; break;
             case LearningPointsService.EVENT_ACTIVITY_VIEW: bigButton = 'activity'; break;
-            //case LearningPointsService.EVENT_SHORTNOTE_VIEW: bigButton = 'shortnote'; break;
-            //case LearningPointsService.EVENT_EXAM_VIEW: bigButton = 'exam'; break;
-            //case LearningPointsService.EVENT_TEXTBOOK_VIEW: bigButton = 'textbook'; break;
           }
           this.slideEnd.updateButtons(bigButton);
-        })
+        });
       }
       this.pageService.setState('QUIZ_COMPLETE');
       this.slideEnd.slideScale(parentElementHeight-100, parentElementWidth);
@@ -569,7 +567,7 @@ export class QuizComponent implements OnInit, OnDestroy {
   }
 
   exitExam(){
-    AlertService.alert("ඉවත්වීම", "ඔබ දැනුම පරීක්ෂණය අවසන් කිරිමට කැමැති ද ?", [AlertService.BTN_YES,AlertService.BTN_NO])
+    AlertService.alert(this.messageService.get('quit'), this.messageService.get('leave_knowledge_test'), [AlertService.BTN_YES,AlertService.BTN_NO])
     .then(ret=>{
       if (ret == AlertService.BTN_YES) this.processResult();
     });

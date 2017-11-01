@@ -31,9 +31,11 @@ export class LoginComponent implements OnInit {
     let password = (<HTMLInputElement>document.getElementById("password")).value;
     if(uname == ''){
       this.errormsg = 'Username required';
+      progress.close();
     }
     else if(password == ''){
       this.errormsg = 'Password required';
+      progress.close();
     }
     else{
       this.logginService.login({username: uname, password: password}).then(data => {

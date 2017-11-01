@@ -18,6 +18,7 @@ import {IconService} from '../../services/icon.service';
 import {TextbookService} from '../../services/textbook.service';
 import {LogginService, User} from '../../services/loggin.service';
 import { AlertService } from '../../services/alert/alert.service';
+import { MessageService } from '../../services/message.service';
 
 import {BookmarkService} from '../../components/bookmarks/service/bookmark.service';
 import {TagsService} from '../../components/tags/service/tags-add-dialog.service';
@@ -64,7 +65,20 @@ export class HeaderComponent {
   user : User;
   profileImage;
 
-  constructor(private zone : NgZone, private bookmarkService : BookmarkService, private tagsService : TagsService, private pageService : PageService, private iconService : IconService, private textbookService : TextbookService, private _location : Location, private router : Router, private dialog : MdDialog, private overlayNotpadService : OverlayNotpadService, private logginService : LogginService, public sanitizer : DomSanitizer) {
+  constructor(
+    private zone : NgZone, 
+    private bookmarkService : BookmarkService, 
+    private tagsService : TagsService, 
+    private pageService : PageService, 
+    private iconService : IconService, 
+    private textbookService : TextbookService, 
+    private _location : Location, 
+    private router : Router, 
+    private dialog : MdDialog, 
+    private overlayNotpadService : OverlayNotpadService, 
+    private logginService : LogginService, 
+    public sanitizer : DomSanitizer,
+    private messageService: MessageService) {
 
     this.color = this.colorPalette[0];
 
@@ -249,8 +263,8 @@ export class HeaderComponent {
 
   back() {
     if (this.current_page === 'quiz' && 'QUIZ_INPROGRESS' === this.pageService.getState()) {
-      AlertService.alert("ඉවත්වීම", "ඔබ දැනුම පරීක්ෂණය හැරයාමට කැමැති ද ? ඔබ මෙතෙක් ලබාගත් ලකුණු අහිමි වි යා හැක.", 
-      [AlertService.BTN_CONFIRM,AlertService.BTN_NOTCONFIRM])
+      AlertService.alert(this.messageService.get('quit'), this.messageService.get('leave_knowledge_test'), 
+      [AlertService.BTN_CONFIRM, AlertService.BTN_NOTCONFIRM])
       .then(ret=>{
         if (ret == AlertService.BTN_CONFIRM) this._location.back();
       });
