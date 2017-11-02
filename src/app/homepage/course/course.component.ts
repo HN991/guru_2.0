@@ -8,7 +8,7 @@ import { PageService } from '../../services/page.service';
 import { UserdbService } from '../../services/userdb.service';
 import { Http } from '@angular/http';
 import {MdDialog, MdDialogRef} from '@angular/material';
-import {ExtraResourcesComponent} from './extra-resources/extra-resources.component';
+//import {ExtraResourcesComponent} from './extra-resources/extra-resources.component';
 
 @Component({
   selector: 'app-home-course',
@@ -35,13 +35,13 @@ export class CourseComponent implements OnInit {
   }
 
   openDialog(): void {
-    const dialogRef = this.dialog.open(ExtraResourcesComponent, {
-      width: 'auto',
-    });
+  //  const dialogRef = this.dialog.open(ExtraResourcesComponent, {
+  //    width: 'auto',
+  //  });
 
-    dialogRef.afterClosed().subscribe(result => {
-      console.log('The dialog was closed');
-    });
+  //  dialogRef.afterClosed().subscribe(result => {
+  //    console.log('The dialog was closed');
+  //  });
   }
 subscriptions = [];
 
