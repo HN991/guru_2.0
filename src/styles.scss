@@ -133,7 +133,7 @@ md-list-item /deep/ .mat-list-item-content *{
   font-family: 'Malithi Web', RobotoDraft, Roboto, "Helvetica Neue", sans-serif !important;
   transition: color 0s !important;
   /deep/ * {
-    transition: color 0s !important;        
+    transition: color 0s !important;
   }
 }
 
@@ -156,6 +156,9 @@ button {
   display: block;
 }
 
+br{
+  color: transparent;
+}
 .item-progress {
   /* .progressDummy, md-progress-spinner {
     position: absolute;
@@ -366,3 +369,4 @@ md-icon.md-48 {
   }
 }
  */
+
