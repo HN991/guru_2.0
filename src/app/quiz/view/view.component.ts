@@ -1,11 +1,13 @@
-import { Component, OnInit, Input, Output, EventEmitter, ViewChildren, QueryList } from '@angular/core';
+import { Component, OnInit, Input, Output, ChangeDetectionStrategy, ChangeDetectorRef,
+  EventEmitter, ViewChildren, QueryList } from '@angular/core';
 import { MdCheckboxModule, MdCheckbox } from '@angular/material';
 import { Question } from '../../services/chapter-question-bank.service';
 
 @Component({
   selector: 'quiz-view',
   templateUrl: './view.component.html',
-  styleUrls: ['./view.component.scss']
+  styleUrls: ['./view.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class QuizViewComponent implements OnInit {
   @Input() question: Question;

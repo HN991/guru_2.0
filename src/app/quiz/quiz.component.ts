@@ -1,5 +1,6 @@
 import { Component, OnInit, OnDestroy, Input, Output, EventEmitter, ViewChild } from '@angular/core';
-import { Router, ActivatedRoute, Params } from '@angular/router';
+import { Router, ActivatedRoute, ActivatedRouteSnapshot, RouterStateSnapshot,
+   Params, NavigationStart } from '@angular/router';
 import { DomSanitizer } from '@angular/platform-browser';
 import { ChapterListService } from '../services/coursedb.service';
 import { PageService } from '../services/page.service';
@@ -21,6 +22,7 @@ import { EndComponent } from '../lesson/dialogs/end/end.component';
 import { LearningPointsService } from '../services/learning-points.service';
 import { Unit } from '../models/unit.model';
 import { Lesson } from '../models/lesson.model';
+import { Observable } from 'rxjs';
 
 @Component({
   selector: 'app-quiz',
@@ -32,7 +34,9 @@ export class QuizComponent implements OnInit, OnDestroy {
   @Input() data: any = {};
   @Output() callBack: EventEmitter<Object> = new EventEmitter();
   @Input() loaded = false;
-
+  private subscriptions = [];
+  private forceQuit:boolean = false;
+  
   chapterid :number;
   unitid    :number;
   lessonid  :number;
@@ -74,7 +78,7 @@ export class QuizComponent implements OnInit, OnDestroy {
   resultsData:any={};
   reviewMode:boolean = false;
 
-  unitFeedBack:Array<any> = [];
+  unitFeedBack:Array<any> = [];  
 
   /* Adaptive learning values */
   strake:number = 0; // Number of continuous correct responses
@@ -83,17 +87,50 @@ export class QuizComponent implements OnInit, OnDestroy {
   H:number = 0;
 
   constructor(
-    private sanitizer: DomSanitizer, 
-    private iconService: IconService,
-    private mcqService: MCQService,
-    private adaptiveLearningService: AdaptiveLearningService, 
-    private route: ActivatedRoute,
-    private pageService: PageService,
-    private router: Router,
-    private userDB: UserdbService,
-    private learningPointsService: LearningPointsService,
-    private messageService: MessageService) {
+      private sanitizer: DomSanitizer, 
+      private iconService: IconService,
+      private mcqService: MCQService,
+      private adaptiveLearningService: AdaptiveLearningService, 
+      private route: ActivatedRoute,
+      private pageService: PageService,
+      private router: Router,
+      private userDB: UserdbService,
+      private learningPointsService: LearningPointsService,
+      private messageService: MessageService) 
+    {
+
+      /* this.subscriptions.push(router.events.subscribe(data => {
+        if (data instanceof NavigationStart){
+          console.log(data);
+          let url = data.url;
+          AlertService.alert(this.messageService.get('quit'), this.messageService.get('leave_knowledge_test'), 
+          [AlertService.BTN_CONFIRM, AlertService.BTN_NOTCONFIRM])
+          .then(ret=>{
+            if (ret == AlertService.BTN_CONFIRM){
+              this.forceQuit = true;
+              this.router.navigateByUrl(url);
+            }
+          });
+        }
+    })); */
   }
+  
+/*   canDeactivate(
+    component: QuizComponent,
+    currentRoute: ActivatedRouteSnapshot,
+    currentState: RouterStateSnapshot,
+    nextState: RouterStateSnapshot
+  ): Observable<boolean>|Promise<boolean>|boolean {
+    console.log("canDeactivate");
+    
+    AlertService.alert(this.messageService.get('quit'), this.messageService.get('leave_knowledge_test'), 
+    [AlertService.BTN_CONFIRM, AlertService.BTN_NOTCONFIRM])
+    .then(ret=>{
+      console.log(ret);
+      return (ret == AlertService.BTN_CONFIRM);
+    });
+    return false;
+  } */
 
   ngOnInit() {
     this.pageService.updatePageTitle('Quiz');
@@ -101,6 +138,9 @@ export class QuizComponent implements OnInit, OnDestroy {
 
   ngOnDestroy(){
     this.pageService.setState('');
+    this.subscriptions.forEach(element => {
+      element.unsubscribe();
+    });
   }
 
   ngAfterViewInit(){

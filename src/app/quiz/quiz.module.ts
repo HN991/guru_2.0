@@ -1,10 +1,12 @@
-import { NgModule }             from '@angular/core';
+import { NgModule, Injectable } from '@angular/core';
+import { RouterModule, CanDeactivate, ActivatedRouteSnapshot, RouterStateSnapshot } from '@angular/router';
 import { CommonModule }         from '@angular/common';
 import { MaterialModule, MdDialogModule }       from '@angular/material';
 
 import { CovalentPagingModule } from '@covalent/core';
 
 import { QuizRoutingModule }    from './quiz.routing.module';
+import { DeactivateGuardService }    from './can-deactivate-guard.service';
 
 import { QuizComponent }        from './quiz.component';
 import { MCQService }           from './mcq/services/mcq.service';
@@ -18,6 +20,8 @@ import { FooterComponent }      from './footer/footer.component';
 import { DialogsModule }        from '../lesson/dialogs/dialogs.module';
 import { DirectivesModule } from '../directives/directives.module';
 import { AdaptiveLearningService } from '../services/adaptive-learning.service';
+import { AlertService } from '../services/alert/alert.service';
+
 
 @NgModule({
   imports: [
@@ -41,7 +45,10 @@ import { AdaptiveLearningService } from '../services/adaptive-learning.service';
   ],
   providers: [
     MCQService,
-    AdaptiveLearningService
+    AdaptiveLearningService,
+    //QuizComponent,
+    DeactivateGuardService
   ]
 })
 export class QuizModule { }
+
