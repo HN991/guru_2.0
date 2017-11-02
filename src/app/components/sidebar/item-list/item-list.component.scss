@@ -3,7 +3,7 @@
     text-shadow: none;
   }
 
-  #chapters,
+  #items,
   #units {
     overflow-y: auto;
     background-color: transparent;
@@ -19,7 +19,7 @@
     border-radius: 4px;
   }
 
-  #chapters {
+  #items {
     &.unit {
       max-height: 50%;
     }

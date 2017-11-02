@@ -2,7 +2,7 @@ import { ViewChild, Renderer, ElementRef, Component, OnInit, EventEmitter, Input
 import { PageService } from '../services/page.service';
 import { UserdbService } from '../services/userdb.service';
 import { User, LogginService } from '../services/loggin.service';
-import { ChapterListService, Chapter, Unit, Lesson } from '../services/coursedb.service';
+import { ChapterListService} from '../services/coursedb.service';
 import { LearningPointsService } from '../services/learning-points.service';
 import { IconService } from '../services/icon.service';
 import { flush } from "@angular/core/testing";
@@ -13,6 +13,10 @@ import { Ng2ImgMaxService } from 'ng2-img-max';
 import { window } from "rxjs/operator/window";
 import * as moment from 'moment';
 import * as d3 from 'd3';
+import { List } from 'immutable';
+import { Chapter } from '../models/chapter.model';
+import { Unit } from '../models/unit.model';
+import { Lesson } from '../models/lesson.model';
 
 @Component({
   selector: 'app-profile',
@@ -128,7 +132,12 @@ export class ProfileComponent implements OnInit {
     private renderer:Renderer
   ) {
     ChapterListService.AllChapters().then((chaps:Chapter[])=>{
-      this.chapters = chaps;
+      let tmp = List<Chapter>();
+      chaps.forEach(elem => {
+        let ch = new Chapter(elem);
+        tmp = tmp.push(ch);
+      });
+      this.chapters = tmp;
       this.chapters.forEach((element:Chapter) => {
         this.iconService.buildChapterIcon(`chapter_${element.id}`, element.icon);
         setTimeout(()=>{

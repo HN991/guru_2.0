@@ -79,24 +79,24 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
 
   createBreadCrumb(name){
     const bc = [];
-    let c = ChapterListService.getChapterById(this.c_chapter);
-    bc.push ( {name: c.name, url: `/chapter/${c.id}`} );
+    ChapterListService.getChapterById(this.c_chapter).then(c=>{
+      bc.push ( {name: c.name, url: `/chapter/${c.id}`} );
 
-    let u = ChapterListService.getUnitById(this.c_chapter, this.c_unit);
-    bc.push ({name: u.name, url: `/unit/${c.id}/${u.id}`});
-
-    let l;
-    if (this.c_lesson > 0){
-      let l = ChapterListService.getLessonById(this.c_chapter, this.c_unit, this.c_lesson);
-      bc.push ({name: l.name, url: `${c.id}/${u.id}/${l.id}`});
-    }
-
-    if (l !== undefined)
-      bc.push ({name: name, url: `${c.id}/${u.id}/${l.id}`});
-    else
-      bc.push ({name: name, url: `${this.type}/${c.id}/${u.id}`});
-  
-    this.pageService.updatePageBreadCrumb(bc);
+      ChapterListService.getUnitById(this.c_chapter, this.c_unit).then(u =>{
+        bc.push ({name: u.name, url: `/unit/${c.id}/${u.id}`});
+          if (this.c_lesson > 0){
+            ChapterListService.getLessonById(this.c_chapter, this.c_unit, this.c_lesson).then(l =>{
+            bc.push ({name: l.name, url: `${c.id}/${u.id}/${l.id}`});
+            if (l !== undefined)
+              bc.push ({name: name, url: `${c.id}/${u.id}/${l.id}`});
+            else
+              bc.push ({name: name, url: `${this.type}/${c.id}/${u.id}`});
+          
+            this.pageService.updatePageBreadCrumb(bc);
+          });
+        }
+      });
+    });
   }
   constructor(
     private route: ActivatedRoute,
@@ -202,27 +202,20 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
       this.activate_hand(null);
       //this.textbookDBService.getTextbook().then((pages: any) => {
         //this.pages = pages;
-        let lesson = ChapterListService.getLessonById(Number(this.c_chapter), Number(this.c_unit), Number(this.c_lesson));
-        if (typeof lesson.textbook == "string"){
-          this.loadPage(lesson.textbook, this.currentPage);
-        } else {
-          /* this.textbookDBService.getTextbookById(lesson.textbook).then((bookPage: any) => {
-            this.loadPage(bookPage, this.currentPage);
-          }); */
-        }
-      //});
+        ChapterListService.getLessonById(Number(this.c_chapter), Number(this.c_unit), Number(this.c_lesson))
+        .then(lesson=>{
+          if (typeof lesson.textbook == "string"){
+            this.loadPage(lesson.textbook, this.currentPage);
+          } else {
+            /* this.textbookDBService.getTextbookById(lesson.textbook).then((bookPage: any) => {
+              this.loadPage(bookPage, this.currentPage);
+            }); */
+          }
+        //});
+      })
     } else {
       if (this.type == 'shortnote') this.activate_hand(null);
       setTimeout(()=>this.initBookPage());
-      //this.pages = pages;
-      //let lesson = ChapterListService.getLessonById(Number(value.chapter), Number(value.unit), Number(value.lesson))
-      //this.loadPage(`${value.chapter}_${value.unit}`, 0);
-      //this.shortnoteDBService.getShortNotes().then((pages: any) => {
-        /* this.shortnoteDBService.getShortNoteById(lesson.shortnote)
-        .then((bookPage: any) => {
-          this.loadPage(bookPage, 0);
-        }); */
-      //});
     }
   }
 

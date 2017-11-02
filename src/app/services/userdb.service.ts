@@ -207,7 +207,7 @@ export class UserdbService extends PouchDBService {
   public getUnitKnowladge(c_id, u_id){
     return new Promise((resolve, reject) => {
       this.getKnowladge().then(map=>{
-        if (map[c_id] != undefined && map[c_id].units[u_id] != undefined){
+        if (map[c_id] != undefined && map[c_id].units != undefined && map[c_id].units[u_id] != undefined){
           let o = map[c_id].units[u_id].knowladge;
           resolve (o[o.length -1]);
         }
@@ -220,8 +220,8 @@ export class UserdbService extends PouchDBService {
   public getLessonKnowladge(c_id, u_id, l_id){
     return new Promise((resolve, reject) => {
       this.getKnowladge().then(map=>{
-        if (map[c_id] != undefined && map[c_id].units[u_id] != undefined 
-          && map[c_id].units[u_id].lessons[l_id] != undefined){
+        if (map[c_id] != undefined && map[c_id].units && map[c_id].units[u_id] != undefined 
+          && map[c_id].units[u_id].lessons != undefined && map[c_id].units[u_id].lessons[l_id] != undefined){
             let o = map[c_id].units[u_id].lessons[l_id].knowladge;
             resolve (o[o.length -1]);
           }

@@ -1,0 +1,17 @@
+<md-grid-list cols="2" rowHeight="65px" class="unit-buttons">
+  <span *ngFor="let unit of units">
+    <md-grid-tile *ngIf="unit">
+
+      <button md-raised-button flex (click)="unitClick(unit.id)" class="btn-unit" tapSound="button">
+        <md-icon class="svg md-45 gray" svgIcon="uniticon"></md-icon>
+        <p>{{unit.name}}</p>
+        <span class="item-progress">
+          <svg class="progressDummy" height="20" width="20">
+            <circle [attr.cx]="10" [attr.cy]="10" [attr.r]="10" [attr.fill]="unit.knowladgeColor" />
+          </svg>
+        </span>
+      </button>
+
+    </md-grid-tile>
+  </span>
+</md-grid-list>

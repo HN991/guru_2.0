@@ -1,7 +1,7 @@
 import { Component, OnInit, OnDestroy, Input, Output, EventEmitter, ViewChild } from '@angular/core';
 import { Router, ActivatedRoute, Params } from '@angular/router';
 import { DomSanitizer } from '@angular/platform-browser';
-import { Chapter, Unit, Lesson, ChapterListService } from '../services/coursedb.service';
+import { ChapterListService } from '../services/coursedb.service';
 import { PageService } from '../services/page.service';
 import { UserdbService } from '../services/userdb.service';
 import { AlertService } from '../services/alert/alert.service';
@@ -19,6 +19,8 @@ import { ChapterQuestionBankService, Question } from '../services/chapter-questi
 
 import { EndComponent } from '../lesson/dialogs/end/end.component';
 import { LearningPointsService } from '../services/learning-points.service';
+import { Unit } from '../models/unit.model';
+import { Lesson } from '../models/lesson.model';
 
 @Component({
   selector: 'app-quiz',
@@ -113,7 +115,7 @@ export class QuizComponent implements OnInit, OnDestroy {
 
         if (value.id){
           this.lessonid = value.id;
-          this.lesson = ChapterListService.getLessonById(value.chapter, value.unit, value.id);
+          ChapterListService.getLessonById(value.chapter, value.unit, value.id).then(les=> this.lesson  = les);
           if (value.id) subPath +=  '/' + value.id;
         }
         
@@ -136,12 +138,13 @@ export class QuizComponent implements OnInit, OnDestroy {
     return new Promise((resolve, reject) => {
       let U = 0;
       let L = 0;
-      let r = ChapterListService.getChapterById(this.chapterid);
-      U = r.units.length;                   // get units count for the specific chapter
-      r.units.forEach((element:any) => {
-          L += element.lessons.length;      // get lessons count for the specific chapter
+      let r = ChapterListService.getChapterById(this.chapterid).then(r=>{
+        U = r.units.size;                   // get units count for the specific chapter
+        r.units.forEach((element:any) => {
+            L += element.lessons.length;      // get lessons count for the specific chapter
+        });
+        resolve(L + Math.pow(U, 2));                     // calculate and return complexity value based on (C = L + U^2)
       });
-      resolve(L + Math.pow(U, 2));                     // calculate and return complexity value based on (C = L + U^2)
     });
   }
 
@@ -176,16 +179,18 @@ export class QuizComponent implements OnInit, OnDestroy {
       if (this.lessonid) {
         subPath += "_"+this.lessonid
         // Loading question bank
-        this.data.lesson = ChapterListService.getLessonById(this.chapterid, this.unitid, this.lessonid)
-        if (this.data.lesson.exam !== undefined && this.data.lesson.exam.length > 0){
-          if (this.data.lesson.exam[0].max) this.question_maxitems_count = this.data.lesson.exam[0].max;
-          if (this.data.lesson.exam[0].time) this.settings.time = this.parseTime(this.data.lesson.exam[0].time);
-        }
-        this.loadQuestionBank(this.chapterid, this.unitid, this.lessonid).then(val =>{
-          this.dataFound = val;
-          this.status = '';
-        });
-        this.loaded = true;
+        ChapterListService.getLessonById(this.chapterid, this.unitid, this.lessonid).then(l=>{
+          this.data.lesson = l;
+          if (this.data.lesson.exam !== undefined && this.data.lesson.exam.length > 0){
+            if (this.data.lesson.exam[0].max) this.question_maxitems_count = this.data.lesson.exam[0].max;
+            if (this.data.lesson.exam[0].time) this.settings.time = this.parseTime(this.data.lesson.exam[0].time);
+          }
+          this.loadQuestionBank(this.chapterid, this.unitid, this.lessonid).then(val =>{
+            this.dataFound = val;
+            this.status = '';
+          });
+          this.loaded = true;
+        })
       }
 
       this.userDB.get(this.userKey+subPath).then((res:any)=>{
@@ -227,17 +232,18 @@ export class QuizComponent implements OnInit, OnDestroy {
             this.renderQuestions(result).then(r=>resolve(r)).catch(r=>reject(r));
         });
       else {
-        let data = ChapterListService.getChapterById(chapter);
+        ChapterListService.getChapterById(chapter).then(data=>{
         //this.iconService.buildUnitIcon(this.data.icon);
-        let filter;
-        if (data.exam) {
-          if (data.exam.catalog) filter = data.exam.catalog;
-          if (data.exam.max) this.question_maxitems_count = data.exam.max;
-          if (data.exam.time) this.settings.time = this.parseTime(data.exam.time);
-        }
-        CQBService.getAllQuestions(filter)
-        .then(result => {
-          this.renderQuestions(result).then(r=>resolve(r)).catch(r=>reject(r))
+          let filter;
+          if (data.exam) {
+            if (data.exam.catalog) filter = data.exam.catalog;
+            if (data.exam.max) this.question_maxitems_count = data.exam.max;
+            if (data.exam.time) this.settings.time = this.parseTime(data.exam.time);
+          }
+          CQBService.getAllQuestions(filter)
+          .then(result => {
+            this.renderQuestions(result).then(r=>resolve(r)).catch(r=>reject(r))
+          });
         });
       }
     });
@@ -293,7 +299,8 @@ export class QuizComponent implements OnInit, OnDestroy {
 
     let quest = this.pickARandomQuestion();
     let uid = quest.unit[0].toString();
-    let unitName = ChapterListService.getUnitById(this.chapterid, uid).name;
+    
+
     quest.id = this.userQuestion.length + 1;
     this.userQuestion.push(quest);
     if (quest.userAnswer == undefined) quest.userAnswer = [];
@@ -304,15 +311,15 @@ export class QuizComponent implements OnInit, OnDestroy {
     }
 
     // Adding into serverd units
-    let s_u = this.questionServedUnits[uid];
-    
-    if (s_u == undefined) 
-      s_u = {count:1, correct:0, unitname: unitName};
-    else 
-      s_u.count++;
+    ChapterListService.getUnitById(this.chapterid, uid).then(un=>{;
+      let s_u = this.questionServedUnits[uid];
+      if (s_u == undefined) 
+        s_u = {count:1, correct:0, unitname: un.name};
+      else 
+        s_u.count++;
+      this.questionServedUnits[uid] = s_u;
+    });
 
-    this.questionServedUnits[uid] = s_u;
-    
     this.view.question = quest;
     this.view.qnumber = `${this.servedQuestionCount} / ${this.quizcount}`;
     this.view.ngOnInit();

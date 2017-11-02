@@ -27,7 +27,7 @@ import { LogginService } from './services/loggin.service';
 import { SoundService } from './services/sound.service';
 import { TextbookService } from './services/textbook.service';
 import { SharedservicesModule } from './services/sharedservices.module';
-import { ChaptersDBService, UnitsDBService, LessonsDBService, ChapterListService } from './services/coursedb.service';
+import { ChaptersDBService, UnitsDBService, ChapterListService } from './services/coursedb.service';
 import { AppDefaultsService } from './services/app-defaults.service';
 import { AlertService, AlertDialogComponent, AlertProgressComponent } from './services/alert/alert.service';
 
@@ -49,7 +49,7 @@ import { PouchDBService } from './services/pouchdbservice.service';
 import { OverlayNotpadService } from './services/overlay-notpad.service';
 import { LearningPointsService } from './services/learning-points.service';
 import { MessageService } from './services/message.service';
-import { ChapterListComponent } from './components/sidebar/chapter-list/chapter-list.component';
+import { ItemListComponent } from './components/sidebar/item-list/item-list.component';
 
 @NgModule(
   {
@@ -82,7 +82,7 @@ import { ChapterListComponent } from './components/sidebar/chapter-list/chapter-
       ChaptersDBService,
       ChapterListService,
       UnitsDBService,
-      LessonsDBService,
+      //LessonsDBService,
       InteractiveDBService,
       AppDefaultsService,
       StudenttextbookDBService,
@@ -104,7 +104,7 @@ import { ChapterListComponent } from './components/sidebar/chapter-list/chapter-
       StudenttextbookComponent,
       AlertDialogComponent,
       AlertProgressComponent,
-      ChapterListComponent,
+      ItemListComponent,
     ],
     entryComponents: [
       AddDialogComponent,

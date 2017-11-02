@@ -1,0 +1,102 @@
+import { Map } from 'immutable';
+import { UUID } from 'angular2-uuid';
+
+export class Lesson {
+
+    _data: Map<string, any>;
+
+    constructor(data: any = undefined) {
+        data = data || { id: 0, name: '', uuid: UUID.UUID() };
+        this._data = Map<string, any>(data);
+    }
+
+    get id(){
+        return <number> this._data.get('id');
+    }
+
+    setId(value: number) {
+        return new Lesson(this._data.set('id', value));
+    }
+
+    get name(){
+        console.log('Get', this._data);
+        return <string> this._data.get('name');
+    }
+
+    setName(value: string) {
+        return new Lesson(this._data.set('name', value));
+    }
+
+    get color(){
+        return <string> this._data.get('icon');
+    }
+
+    setColor(value: string) {
+        return new Lesson(this._data.set('icon', value));
+    }
+
+    get exam(){
+        return <any> this._data.get('exam');
+    }
+
+    setExam(value: any) {
+        return new Lesson(this._data.set('exam', value));
+    }
+
+    get shortnote(){
+        return <number> this._data.get('shortnote');
+    }
+
+    setShortnote(value: number) {
+        return new Lesson(this._data.set('shortnote', value));
+    }
+
+    get textbook(){
+        return <number> this._data.get('textbook');
+    }
+
+    setTextbook(value: number) {
+        return new Lesson(this._data.set('textbook', value));
+    }
+
+    get marks(){
+        return <number> this._data.get('marks');
+    }
+
+    setMarks(value: number) {
+        return new Lesson(this._data.set('marks', value));
+    }
+
+    get knowladge(){
+        return <number> this._data.get('knowladge');
+    }
+
+    setKnowladge(value: number) {
+        return new Lesson(this._data.set('knowladge', value));
+    }
+
+    get knowladgeColor(){
+        return <string> this._data.get('knowladgeColor');
+    }
+
+    setKnowladgeColor(value: string) {
+        return new Lesson(this._data.set('knowladgeColor', value));
+    }
+
+    get activity(){
+        return <boolean> this._data.get('activity');
+    }
+
+    setActivity(value: boolean) {
+        return new Lesson(this._data.set('activity', value));
+    }
+
+    get content(){
+        return <Array<any>> this._data.get('content');
+    }
+
+    setContent(value: Array<any>) {
+        return new Lesson(this._data.set('content', value));
+    }
+
+}

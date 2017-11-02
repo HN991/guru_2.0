@@ -1,15 +1,24 @@
 <div layout="column" id="side-bar">
     <td-expansion-panel #courses label="පාඩම් මාලාව" [expand]="true"
-                         [ngClass]="{'unit':selectedUnit}">
-        <app-chapter-list (chapterClicked)="chapterClick($event)"
-                             [chapters]="chapters"
-                                [selectedChapter]="selectedChapter"></app-chapter-list>
+        id="chapters" [ngClass]="{'unit':selectedUnit}">
+        <sidebar-item-list 
+            [items]="chapters"
+            [selected]="selectedChapter"
+            (itemClicked)="chapterClick($event)"
+            ></sidebar-item-list>
     </td-expansion-panel>
-    <td-expansion-panel *ngIf="selectedUnit !== undefined"
-            #unitspanel expand="true"
-            label = "{{selectedChapter.name}}"
-            id="units" tapSound="button">
-        <md-list *ngIf="units">
+    <td-expansion-panel 
+        *ngIf="selectedUnit !== undefined"
+        #unitspanel expand="true"
+        label = "{{selectedChapter.name}}"
+        id="units" tapSound="button">
+
+        <sidebar-item-list (itemClicked)="unitClick($event)"
+            [items]="units"
+            [icon]="true"
+            [selected]="selectedUnit"></sidebar-item-list>
+
+        <!-- <md-list *ngIf="units">
             <span *ngFor="let unit of units">
             <md-list-item *ngIf="unit !== undefined"
                 class="unit-buttons" (click)="unitClick(unit.id)">
@@ -30,7 +39,7 @@
                 </button>
             </md-list-item>
             </span>
-        </md-list>
+        </md-list> -->
     </td-expansion-panel>
 
 </div>

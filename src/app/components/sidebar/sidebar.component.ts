@@ -1,13 +1,14 @@
 import { ChangeDetectionStrategy, Component, AfterViewInit, OnInit, Input, 
           Output, ViewChild, EventEmitter, OnDestroy } from '@angular/core';
 import { Router, ActivatedRoute, Params } from '@angular/router';
-import { ChapterListService, Unit } from '../../services/coursedb.service';
+import { ChapterListService } from '../../services/coursedb.service';
 import { IconService } from '../../services/icon.service';
 import { PageService } from '../../services/page.service';
 import { LogginService } from '../../services/loggin.service';
 import { TdExpansionPanelComponent } from '@covalent/core';
 import { List } from 'immutable';
 import { Chapter } from '../../models/chapter.model';
+import { Unit } from '../../models/unit.model';
 
 @Component({
   selector: 'app-home-sidebar',
@@ -51,14 +52,14 @@ export class SidebarComponent implements AfterViewInit {
   
   updateChapterList() {
     console.log('updateChapterList');
-    ChapterListService.AllChapters().then((chaps: Chapter[])=> {
-      let tmp = List<Chapter>();
+    ChapterListService.AllChapters().then((chaps: List<Chapter>)=> {
+      /* let tmp = List<Chapter>();
       chaps.forEach(elem => {
         let ch = new Chapter(elem);
         tmp = tmp.push(ch);
-      });
-      this.chapters = tmp;
-      console.log('Chapters', tmp);
+      }); */
+      this.chapters = chaps;
+      //console.log('Chapters', tmp);
       const pageData: string[] = this.pageService.getCurrentPageData();
       
       if (pageData[0] == 'chapter' || pageData[0] == 'home') {
@@ -68,13 +69,16 @@ export class SidebarComponent implements AfterViewInit {
       }
 
       if (pageData[0] == 'chapter' || pageData[0] == 'unit'){
-        let chapter = ChapterListService.getChapterById(Number(pageData[1]))
-        this.iconService.buildUnitIcon(chapter.icon);
-        this.selectedChapter = chapter;
-        this.units = chapter.units;
-        if (pageData[0] == 'unit') {
-          this.selectedUnit = ChapterListService.getUnitById(chapter.id, Number(pageData[2]));
-        }
+        ChapterListService.getChapterById(Number(pageData[1])).then(chapter=>{
+          //this.iconService.buildUnitIcon(chapter.icon);
+          this.selectedChapter = chapter;
+          this.units = chapter.units;
+          if (pageData[0] == 'unit') {
+            ChapterListService.getUnitById(chapter.id, Number(pageData[2])).then(
+              u=> this.selectedUnit = u
+            )
+          }
+        });
       }
     });
   }

@@ -9,10 +9,13 @@ import { PageService } from '../services/page.service';
 import { LogginService } from '../services/loggin.service';
 import { UserdbService } from '../services/userdb.service';
 import { SoundService } from '../services/sound.service';
-import { ChapterListService, Chapter} from '../services/coursedb.service';
+import { ChapterListService } from '../services/coursedb.service';
 import { LearningPointsService} from '../services/learning-points.service';
 
 import { IntroComponent } from './intro/intro.component';
+
+import { List } from 'immutable';
+import { Chapter } from '../models/chapter.model';
 
 //import bodymovin from 'bodymovin';
 
@@ -43,6 +46,12 @@ export class HomeComponent implements AfterViewInit {
     //   this.userDB = inst;
     // }).catch(r=>console.log(r));
     ChapterListService.AllChapters().then((chaps:Chapter[])=>{
+      let tmp = List<Chapter>();
+      chaps.forEach(elem => {
+        let ch = new Chapter(elem);
+        tmp = tmp.push(ch);
+      });
+      this.chapters = tmp;
       this.chapters = chaps;
     });
     this.learningPointsService.init();

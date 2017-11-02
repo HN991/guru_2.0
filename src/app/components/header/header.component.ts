@@ -273,43 +273,25 @@ export class HeaderComponent {
   }
 
   bookmark() {
-    //this.callBack.emit("bookmark");
     const name = '';
-    /*if (this.current_page == 'lesson'){
-     let pageData:string[] = this.pageService.getCurrentPageData();
-     this.db.getLessonById(pageData[1],pageData[2],pageData[3]).then((lesson:any)=>{
-     this.bookmarkService.add(this._location.path(), this.pageTitle);
-     });
-     } else
-     this.bookmarkService.add(this._location.path());*/
-    this
-      .bookmarkService
-      .add();
+    this.bookmarkService.add();
   }
 
   tags() {
     const name = '';
-    this
-      .tagsService
-      .add();
+    this.tagsService.add();
   }
 
   showBookmarks() {
-    this
-      .callBack
-      .emit('show_bookmarks');
+    this.callBack.emit('show_bookmarks');
   }
 
   showTags() {
-    this
-      .callBack
-      .emit('show_tags');
+    this.callBack.emit('show_tags');
   }
 
   showMenu() {
-    this
-      .callBack
-      .emit('menu');
+    this.callBack.emit('menu');
   }
 
   userprofile() {

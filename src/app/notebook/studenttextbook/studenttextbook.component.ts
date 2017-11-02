@@ -114,31 +114,6 @@ ngOnDestroy() {
     tinymce.remove(this.editor);
     StudenttextbookDBService.studentTextBook$.emit(false);
   }
-// private schedule(seconds){
-//   let timer = Observable.timer(seconds);
-//   timer.subscribe(t => {
-//    this.savenotebook();
-//   });
-// }
-// private savenotebook(){
-
-
-//   let c = ChapterListService.getChapterById(this.chapter);
-//   let u = ChapterListService.getUnitById(this.chapter, this.units);
-//   let l = ChapterListService.getLessonById(Number(this.chapter), Number(this.units), Number(this.lesson));
-//   let notetextbox:any = this.editor.save();
-//   console.log(notetextbox);
-//   let id:string ="notebook_"+this.chapter+"_"+this.units+"_"+this.lesson;
-//   this.getdataTextbook.chapter=this.chapter;
-//   this.getdataTextbook.chaptername=c.name;
-//   this.getdataTextbook.units=this.units;
-//   this.getdataTextbook.unitsname=u.name;
-//   this.getdataTextbook.lesson=this.lesson;
-//   this.getdataTextbook.lessonname=l.name;
-//   this.getdataTextbook.data=notetextbox;
-//    this.userDB.put(id,this.getdataTextbook);
-
-// }
 
   private savenotebook(){
     this.getdataTextbook.data = this.editor.save();

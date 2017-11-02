@@ -1,5 +1,7 @@
 import { Map } from 'immutable';
 import { UUID } from 'angular2-uuid';
+import { List } from 'immutable';
+import { Unit } from './unit.model';
 
 export class Chapter {
 
@@ -25,6 +27,14 @@ export class Chapter {
 
     setName(value: string) {
         return new Chapter(this._data.set('name', value));
+    }
+
+    get color(){
+        return <string> this._data.get('icon');
+    }
+
+    setColor(value: string) {
+        return new Chapter(this._data.set('icon', value));
     }
 
     get icon(){
@@ -68,11 +78,11 @@ export class Chapter {
     }
 
     get knowladgeColor(){
-        return <number> this._data.get('knowladge');
+        return <string> this._data.get('knowladgeColor');
     }
 
-    setKnowladgeColor(value: number) {
-        return new Chapter(this._data.set('knowladge', value));
+    setKnowladgeColor(value: string) {
+        return new Chapter(this._data.set('knowladgeColor', value));
     }
 
     setExam(value: any) {
@@ -83,11 +93,11 @@ export class Chapter {
         return <any> this._data.get('exam');
     }
 
-    setUnits(value: Array<any>) {
+    setUnits(value: List<Unit>) {
         return new Chapter(this._data.set('units', value));
     }
 
     get units(){
-        return <Array<any>> this._data.get('units');
+        return <List<Unit>> this._data.get('units');
     }
 }

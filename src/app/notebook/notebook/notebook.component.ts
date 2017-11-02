@@ -1,8 +1,12 @@
 import { Component, OnInit , AfterViewInit,  Output,EventEmitter ,ViewChild} from '@angular/core';
 import { StudenttextbookDBService }  from '../../services/studenttextbook.dbservice.service';
-import { ChapterListService, Chapter } from '../../services/coursedb.service';
+import { ChapterListService } from '../../services/coursedb.service';
 import { UserdbService } from '../../services/userdb.service';
 import { saveAs } from 'file-saver';
+import { List } from 'immutable';
+import { Chapter } from '../../models/chapter.model';
+import { Unit } from '../../models/unit.model';
+import { Lesson } from '../../models/lesson.model';
 
 import 'tinymce';
 import 'tinymce/themes/modern';
@@ -47,7 +51,12 @@ getdataTextbook:any={
 };
   constructor(private userDB: UserdbService) {
     ChapterListService.AllChapters().then((chaps:Chapter[])=>{
-      this.chapters = chaps;
+      let tmp = List<Chapter>();
+      chaps.forEach(elem => {
+        let ch = new Chapter(elem);
+        tmp = tmp.push(ch);
+      });
+      this.chapters = tmp;
       console.log(this.chapters);
     });
    }
@@ -72,8 +81,8 @@ getdataTextbook:any={
     this.unitid =null;
     this.chapterid=chapterid;
     this.lessons=[];
-     setTimeout(()=> {this.units =ChapterListService.getChapterById(chapterid).units
-      console.log(this.units);
+    ChapterListService.getChapterById(chapterid).then(units=>{
+      this.units = units;
     });
   }
   unitClick(unitid){
@@ -83,8 +92,8 @@ getdataTextbook:any={
     }
     this.lessonid=null;
     this.unitid=unitid;
-      setTimeout(()=> {this.lessons =ChapterListService.getUnitById(this.chapterid,unitid).lessons
-      console.log(this.lessons);
+    ChapterListService.getUnitById(this.chapterid,unitid).then(lessons=>{
+      this.lessons = lessons;
     });
   }
 
@@ -229,15 +238,15 @@ getdataTextbook:any={
     } \
     </style>';
 
-    ChapterListService.AllChapters().then((chapters: Chapter[]) => {
+/*     ChapterListService.AllChapters().then((chapters: Chapter[]) => {
       content += '<ol>';
       chapters.forEach(chapter => {
         content += '<li><h2>' + chapter.name + '</h2>';
         content += '<ol>';
-          chapter.units.forEach(unit => {
+          chapter.units.forEach((unit:Unit) => {
             content += '<li><h3>' + unit.name + '</h3>';
             content += '<ol>';
-              unit.lessons.forEach(lesson => {
+              unit.lessons.forEach((lesson:Lesson) => {
                 content += '<li><h4>' + lesson.name + '</h4>';
                 let id = 'notebook_' + chapter.id + '_' + unit.id + '_' + lesson.id;
                 if (notes[id]) {
@@ -252,6 +261,6 @@ getdataTextbook:any={
       content += '</ol>';
       const file = new File([content], 'my notebook.htm', {type: "text/html;charset=utf-8"});
       saveAs(file);
-    });
+    }); */
   }
 }

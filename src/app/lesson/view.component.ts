@@ -16,7 +16,7 @@ import { McqComponent } from './activities/mcq/mcq.component';
 import { PageService } from '../services/page.service';
 import { BookmarkService } from '../components/bookmarks/service/bookmark.service';
 import { TagsService } from '../components/tags/service/tags-add-dialog.service';
-import { ChapterListService, Chapter, Unit, Lesson } from '../services/coursedb.service';
+import { ChapterListService } from '../services/coursedb.service';
 import { QuestionBankDBService } from '../services/questionbank.dbservice.service';
 
 import { MdDialog, MdDialogRef } from '@angular/material';
@@ -33,6 +33,9 @@ import {OverlayNotpadService} from '../services/overlay-notpad.service';
 import {OverlayNotepadComponent} from './overlay-notepad/overlay-notepad.component';
 
 import { LearningPointsService } from '../services/learning-points.service';
+import { Unit } from '../models/unit.model';
+import { Lesson } from '../models/lesson.model';
+
 
 @Component({
   selector: 'app-view',
@@ -51,7 +54,7 @@ export class ViewComponent implements AfterViewInit {
 
   currentSlide = 0;
   path = '';
-  lesson: any = false;
+  lesson: any;
   slide: any = false;
   tmpUrl: string;
 
@@ -106,32 +109,34 @@ export class ViewComponent implements AfterViewInit {
       
       if (value.id !== undefined) {
         this.c_lesson = Number(value.id);
-        this.lesson = ChapterListService.getLessonById(value.chapter,value.unit,value.id);
-
         if (value.slide !== undefined && Number(value.slide) < 1000) 
           this.currentSlide = Number(value.slide)-1;
+        ChapterListService.getLessonById(value.chapter,value.unit,value.id).then(l => {
+          this.lesson = l;
+          this.startSlides();
+        })
       } else {
         this.lesson = [];
         //let chap = ChapterListService.getChapterById(this.c_chapter);
-        let unit = ChapterListService.getUnitById(this.c_chapter, this.c_unit);
-        this.lesson = new Lesson();
-        this.lesson.name = "Activities"
-        this.lesson.content = [];
-        //for(let u=1; u < chap.units.length; u++){
-          //let unit = chap.units[u];
-          for(let l=0; l < unit.lessons.length; l++){
-            let lesson = unit.lessons[l];
-            for(let c=0; c < lesson.content.length; c++){
-            let content = lesson.content[c];
-              if (content.activity !== undefined && content.activity === true){
-                this.lesson.content.push(content);
-              }
-            };
-          }
-         
+        ChapterListService.getUnitById(this.c_chapter, this.c_unit).then(unit=>{
+          this.lesson = new Lesson();
+          this.lesson.name = "Activities"
+          this.lesson.content = [];
+          //for(let u=1; u < chap.units.length; u++){
+            //let unit = chap.units[u];
+            for(let l=0; l < unit.lessons.size; l++){
+              let lesson = unit.lessons[l];
+              for(let c=0; c < lesson.content.length; c++){
+              let content = lesson.content[c];
+                if (content.activity !== undefined && content.activity === true){
+                  this.lesson.content.push(content);
+                }
+              };
+            }
+        })
+        this.startSlides();
         //}
       }
-      this.startSlides();
     }));
   }
 
@@ -160,23 +165,25 @@ export class ViewComponent implements AfterViewInit {
 
   createBreadCrumb(){
     const bc = [];
-    let c = ChapterListService.getChapterById(this.c_chapter);
-    bc.push ( {name: c.name, url: `/chapter/${c.id}`} );
+    ChapterListService.getChapterById(this.c_chapter).then(c=>{
+      bc.push ( {name: c.name, url: `/chapter/${c.id}`} );
+      ChapterListService.getUnitById(this.c_chapter, this.c_unit).then(u=>{
+        bc.push ({name: u.name, url: `/unit/${c.id}/${u.id}`});
+        if (this.c_lesson){
+          ChapterListService.getLessonById(this.c_chapter, this.c_unit, this.c_lesson).then(l=>{
 
-    let u = ChapterListService.getUnitById(this.c_chapter, this.c_unit);
-    bc.push ({name: u.name, url: `/unit/${c.id}/${u.id}`});
+          bc.push ({name: l.name, url: `${c.id}/${u.id}/${l.id}`});
+          
+          if (this.c_lesson !== undefined){
+            const slide = this.lesson.content[this.currentSlide];
+            bc.push ({name: slide.name, url: `${c.id}/${u.id}/${l.id}/${slide.id}`});
+          }
+          this.pageService.updatePageBreadCrumb(bc);
+        });
+        } else this.pageService.updatePageBreadCrumb(bc);
+      });
+    });
     
-    if (this.c_lesson){
-      let l = ChapterListService.getLessonById(this.c_chapter, this.c_unit, this.c_lesson);
-      bc.push ({name: l.name, url: `${c.id}/${u.id}/${l.id}`});
-      
-      if (this.c_lesson !== undefined){
-        const slide = this.lesson.content[this.currentSlide];
-        bc.push ({name: slide.name, url: `${c.id}/${u.id}/${l.id}/${slide.id}`});
-      }
-    }
-    
-    this.pageService.updatePageBreadCrumb(bc);
   }
 
   startSlides(){

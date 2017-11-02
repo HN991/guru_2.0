@@ -1,10 +1,11 @@
-import { Component, OnInit, AfterViewInit, ViewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, AfterViewInit, ViewChild } from '@angular/core';
 import { MdDialog, MdDialogRef, MdInputModule, MdCheckbox } from '@angular/material';
 
 @Component({
   selector: 'app-intro',
   templateUrl: './intro.component.html',
-  styleUrls: ['./intro.component.scss']
+  styleUrls: ['./intro.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class IntroComponent implements OnInit {
 

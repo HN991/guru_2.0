@@ -1,25 +1,30 @@
-import { Component, OnInit, Input, Output, EventEmitter, ViewContainerRef, ElementRef } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, Input, Output, 
+  EventEmitter, ViewContainerRef, ElementRef } from '@angular/core';
 import { Router, ActivatedRoute, Params } from '@angular/router';
 
-import { ChapterListService, Unit, Lesson } from '../../services/coursedb.service';
+import { ChapterListService} from '../../services/coursedb.service';
 import { PageService } from '../../services/page.service';
 import { UserdbService } from '../../services/userdb.service';
 import { TdExpansionPanelComponent, TdExpansionPanelGroupComponent }    from '@covalent/core';
 
 import { LearningPointsService } from '../../services/learning-points.service';
+import { Unit } from '../../models/unit.model';
+import { Lesson } from '../../models/lesson.model';
+
 //import bodymovin    from 'bodymovin';
 
 @Component({
   selector: 'app-unit',
   templateUrl: './unit.component.html',
-  styleUrls: ['./unit.component.scss']
+  styleUrls: ['./unit.component.scss'],
 })
 export class LessoninfoComponent implements OnInit {
-  @Input() data: Unit;
+  data: Unit;
   @Input() selectedLessonId: any;
   @Output() callBack: EventEmitter<any> = new EventEmitter();
   private index: Number = 0;
   private chapter_id:number;
+  lessons:any;
 
   constructor(
     private viewContainerRef: ViewContainerRef,
@@ -38,18 +43,17 @@ export class LessoninfoComponent implements OnInit {
     this.subscriptions.push(this.route.params.subscribe((value: Params) => {
       this.chapter_id = value.chapter;
 
-      this.data = ChapterListService.getUnitById(value.chapter, value.id);
-          this.userDB.get(`settings`)
-          .then((r:any)=>{
-            if (r[`selectedLesson_${value.chapter}_${value.id}`] != undefined)
-              this.selectedLessonId = r[`selectedLesson_${value.chapter}_${value.id}`]
-            else 
-              this.selectedLessonId = this.data.lessons[0]
-          }).catch(e=>
-            this.selectedLessonId = this.data.lessons[0]
-          );
-            this.createBreadCrumb();
-
+      ChapterListService.getUnitById(value.chapter, value.id).then(data => {
+        this.data = data;
+        this.lessons = data.lessons;
+        this.selectedLessonId = this.data.lessons.get(0).id;
+        this.userDB.get(`settings`)
+        .then((r:any)=>{
+          if (r[`selectedLesson_${value.chapter}_${value.id}`] != undefined)
+            this.selectedLessonId = r[`selectedLesson_${value.chapter}_${value.id}`]
+        })
+          this.createBreadCrumb();
+      })
     }));
   }
 
@@ -104,10 +108,31 @@ export class LessoninfoComponent implements OnInit {
 
   createBreadCrumb(){
     const bc = [];
-    let c = ChapterListService.getChapterById(this.chapter_id);
-    bc.push ( {name: c.name, url: `/chapter/${c.id}`} );
-    bc.push ({name: this.data.name, url: `/unit/${c.id}/${this.data.id}`});
-    this.pageService.updatePageBreadCrumb(bc);
+    ChapterListService.getChapterById(this.chapter_id).then(c=>{
+      bc.push ( {name: c.name, url: `/chapter/${c.id}`} );
+      bc.push ({name: this.data.name, url: `/unit/${c.id}/${this.data.id}`});
+      this.pageService.updatePageBreadCrumb(bc);
+    })
+  }
+
+  LessonItemClicked(ev){
+    switch (ev[0]){
+      case "exam":
+        this.startExam(ev[1]);
+        break;
+      case "lesson":
+        this.startLesson(ev[1]);
+        break;
+      case "textbook":
+        this.startTextBook(ev[1]);
+        break;
+      case "activity":
+        this.startActivities(ev[1]);
+        break;
+      case "expand":
+        this.expandedEvent(ev[1]);
+        break;
+    }
   }
 
   startLesson(id: any){

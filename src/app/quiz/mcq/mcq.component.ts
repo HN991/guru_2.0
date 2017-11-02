@@ -41,11 +41,15 @@ export class MCQComponent{
   }
   ngOnInit() {
     this.data.path = 'assets/data/' + this.data.chapterid + '_' + this.data.unitid + '_' + this.data.lessonid + '/';
-    this.data.lesson = ChapterListService.getLessonById(this.data.chapterid, this.data.unitid, this.data.lessonid);
+    
+    ChapterListService.getLessonById(this.data.chapterid, this.data.unitid, this.data.lessonid)
+    .then(l =>{
+      this.data.lesson = l;
 
-    //load the question bank
-    this.loadQuestionBank(this.data.path + this.data.lesson.exam[0].data.url);
-
+      //load the question bank
+      this.loadQuestionBank(this.data.path + this.data.lesson.exam[0].data.url);
+    });
+  
     //show loading animation here while question bank is loading
   }
 

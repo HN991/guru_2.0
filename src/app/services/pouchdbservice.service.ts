@@ -77,7 +77,7 @@ export class PouchDBService {
     }
 
     public init() {
-        console.log('initializing : ' + this.databaseName);
+        //console.log('initializing : ' + this.databaseName);
         return new Promise((resolve, reject) => {
             if (PouchDBService.dbOpened[this.databaseName]){
                 this.database = PouchDBService.dbOpened[this.databaseName];
@@ -88,7 +88,7 @@ export class PouchDBService {
                     proxy: this.serverURL + this.databaseName,
                 }).then(response => {
                     // done loading! handoff to regular replication
-                    console.log('Load local success: ' + this.databaseName, response);
+                    //console.log('Load local success: ' + this.databaseName, response);
                     this.database.replicate.from(this.serverURL + this.databaseName, {});
                     resolve(true);
                 }).catch(error => {
@@ -108,7 +108,7 @@ export class PouchDBService {
                             this.sync(this.serverURL + this.databaseName);
                             this.getChangeListener().subscribe(data => {
                                 for (let i = 0; i < data.change.docs.length; i++) {
-                                    console.log('reflect changers for ---> ' + this.databaseName);
+                                    //console.log('reflect changers for ---> ' + this.databaseName);
                                 }
                             });
                         }
@@ -200,16 +200,16 @@ export class PouchDBService {
 
     public sync(remote: string) {
         PouchDBService.dbCount++;
-        console.log('DB Opened : ' + PouchDBService.dbCount);
+        //console.log('DB Opened : ' + PouchDBService.dbCount);
         const remoteDatabase = new PouchDB(remote, this.databaseOptions);
         if(this.__readonly){
             console.info('Replicate : ' + this.databaseName);
             this.database.replicate.from(remoteDatabase, {live: false})
             .then(response => {
-                console.log(response);
+                //console.log(response);
             })
             .catch(error => {
-                console.log(error);
+                //console.log(error);
             })
         }else{
             console.info('Sync : ' + this.databaseName);
@@ -225,11 +225,11 @@ export class PouchDBService {
         const userdbguest = PouchDB.replicate('userdb-guest', this.serverURL + this.databaseName, {
             live: true
            }).on('complete',function(info){
-               console.log('Userdb replication finish',info);
+               //console.log('Userdb replication finish',info);
                return info;
             })
             .on('error',function(err){
-               console.log('Userdb replication error',err);
+               //console.log('Userdb replication error',err);
                return err;
             });
    }

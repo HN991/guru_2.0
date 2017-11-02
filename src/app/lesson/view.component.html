@@ -26,8 +26,8 @@
         [ngClass]="{'hide':isFullscreen, 'show':!isFullscreen}">
         <!--   *ngClass="{'hide':isFullscreen}"  -->
 
-        <div id="thumbs-wrapper">
-            <div *ngFor="let page of this.lesson.content; let i = index" class="thumbnail" 
+        <div id="thumbs-wrapper" *ngIf="lesson">
+            <div *ngFor="let page of lesson.content; let i = index" class="thumbnail" 
             [ngClass]="{'selected' : i == currentSlide, 'hidden':this.type=='activities' && page.type=='video'}"
                 (click)="gotoSlide(i)" layout="row" tapSound="lesson">
                 <!--<span class="number" [ngClass]="{'active':currentSlide==i}">{{page.id}}</span>-->
