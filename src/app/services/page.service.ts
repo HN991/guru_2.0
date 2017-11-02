@@ -16,9 +16,8 @@ export class PageService {
 
   private _state: string;
 
-  constructor(
-    private router: Router) {
-     router.events.subscribe(data => {
+  constructor(private router: Router) {
+    router.events.subscribe(data => {
       if (data instanceof NavigationEnd){
         console.log(data);
         const url = data.urlAfterRedirects ? data.urlAfterRedirects : data.url;

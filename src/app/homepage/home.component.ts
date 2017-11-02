@@ -1,4 +1,4 @@
-import { Component, AfterViewInit, ViewChild, 
+import { ChangeDetectionStrategy, Component, AfterViewInit, ViewChild, ChangeDetectorRef,
          Input, Output, ComponentFactoryResolver, EventEmitter }      from '@angular/core';
 import { MdDialog, MdDialogRef } from '@angular/material';
 import { Router, ActivatedRoute, Params } from '@angular/router';
@@ -24,13 +24,16 @@ declare var SVGRect;
 @Component({
   selector: 'app-home',
   templateUrl: 'home.component.html',
-  styleUrls: ['./home.component.scss']
+  styleUrls: ['./home.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HomeComponent implements AfterViewInit {
 
   @ViewChild('video') video;
+  @Input() view:boolean;
   chapters;
-
+  subscriptions = [];
+  
   constructor(public http: Http, 
     private _componentFactoryResolver: ComponentFactoryResolver,
     private router: Router,
@@ -39,7 +42,8 @@ export class HomeComponent implements AfterViewInit {
     private soundService: SoundService,
     private userDB: UserdbService,
     private chapterListService: ChapterListService,
-    private learningPointsService: LearningPointsService
+    private learningPointsService: LearningPointsService,
+    private changeDetectorRef: ChangeDetectorRef
   ){
 
     // UserdbService.getInstance().then((inst:UserdbService)=>{
@@ -58,9 +62,6 @@ export class HomeComponent implements AfterViewInit {
     
   }
 
-  view:boolean;
-
-  subscriptions = [];
 
   ngAfterViewInit(){
     setTimeout(()=>{
@@ -70,7 +71,10 @@ export class HomeComponent implements AfterViewInit {
       
       this.pageService.updatePageTitle('');
       this.subscriptions.push(this.pageService.common.subscribe((e)=>{
-        if (e == 'switchView') this.view = !this.view; 
+        if (e == 'switchView') {
+          this.view = !this.view;
+          this.changeDetectorRef.markForCheck();
+        };
       }));
 
       //if (!LogginService.isLogged()) return;

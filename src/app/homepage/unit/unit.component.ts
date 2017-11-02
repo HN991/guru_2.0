@@ -46,7 +46,7 @@ export class LessoninfoComponent implements OnInit {
       ChapterListService.getUnitById(value.chapter, value.id).then(data => {
         this.data = data;
         this.lessons = data.lessons;
-        this.selectedLessonId = this.data.lessons.get(0).id;
+        this.selectedLessonId = 0;
         this.userDB.get(`settings`)
         .then((r:any)=>{
           if (r[`selectedLesson_${value.chapter}_${value.id}`] != undefined)

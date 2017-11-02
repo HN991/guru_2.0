@@ -1,13 +1,5 @@
-import {
-  Injectable,
-  Component,
-  Input,
-  Output,
-  EventEmitter,
-  NgZone,
-  ViewChild,
-  AfterViewInit
-} from '@angular/core';
+import { ChangeDetectionStrategy, Injectable, Component, Input, Output, EventEmitter,
+         NgZone, ViewChild, AfterViewInit } from '@angular/core';
 import {Router, ActivatedRoute, Params} from '@angular/router';
 import {Headers, Http} from '@angular/http';
 import {Location} from '@angular/common';
@@ -188,9 +180,7 @@ export class HeaderComponent {
   }
 
   ngOnDestroy() {
-    this
-      .subscriptions
-      .forEach(element => {
+    this.subscriptions.forEach(element => {
         element.unsubscribe();
       });
   }
@@ -252,23 +242,18 @@ export class HeaderComponent {
 
   switchView() {
     this.view = !this.view;
-    this
-      .callBack
-      .emit('switchView');
-    this
-      .pageService
-      .common
-      .emit('switchView');
+    this.callBack.emit('switchView');
+    this.pageService.common.emit('switchView');
   }
 
   back() {
-    if (this.current_page === 'quiz' && 'QUIZ_INPROGRESS' === this.pageService.getState()) {
+    /* if (this.current_page === 'quiz' && 'QUIZ_INPROGRESS' === this.pageService.getState()) {
       AlertService.alert(this.messageService.get('quit'), this.messageService.get('leave_knowledge_test'), 
       [AlertService.BTN_CONFIRM, AlertService.BTN_NOTCONFIRM])
       .then(ret=>{
         if (ret == AlertService.BTN_CONFIRM) this._location.back();
       });
-    } else 
+    } else  */
       this._location.back();
   }
 

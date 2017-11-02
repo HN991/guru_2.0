@@ -18,6 +18,7 @@
   <div layout="column" *ngIf="lessons">
     <home-lesson-item
       [lessons]="lessons"
+      [selected]="selectedLessonId"
       (itemClick)="LessonItemClicked($event)"
     ></home-lesson-item>
   </div>

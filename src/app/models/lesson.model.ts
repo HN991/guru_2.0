@@ -19,7 +19,7 @@ export class Lesson {
     }
 
     get name(){
-        console.log('Get', this._data);
+        //console.log('Get', this._data);
         return <string> this._data.get('name');
     }
 
