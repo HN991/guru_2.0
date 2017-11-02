@@ -132,12 +132,12 @@ export class ProfileComponent implements OnInit {
     private renderer:Renderer
   ) {
     ChapterListService.AllChapters().then((chaps:Chapter[])=>{
-      let tmp = List<Chapter>();
-      chaps.forEach(elem => {
-        let ch = new Chapter(elem);
-        tmp = tmp.push(ch);
-      });
-      this.chapters = tmp;
+      /* let tmp = List<Chapter>();
+        chaps.forEach(elem => {
+          let ch = new Chapter(elem);
+          tmp = tmp.push(ch);
+        }); */
+      this.chapters = chaps;
       this.chapters.forEach((element:Chapter) => {
         this.iconService.buildChapterIcon(`chapter_${element.id}`, element.icon);
         setTimeout(()=>{
