@@ -72,6 +72,22 @@ md-nav-list {
 $foreground: map-get($theme, foreground);
 $background: map-get($theme, background);
 
+
+
+/* ----------- IE FIX ------------ */
+/* IE9 and IE10 rule sets go here, although IE9 is dead to angular material because no flexbox */
+// http://www.impressivewebs.com/ie10-css-hacks/
+@media screen and (min-width:0\0) {
+  // Seems to fix flexbox type layout issues in IE10
+  span[flex], md-card-content, md-dialog-content {
+    display: block;
+  }
+}
+
+/* ----------- IE FIX ------------ */
+
+
+
 // Apply theme for this app
 
 // NGX Charts
