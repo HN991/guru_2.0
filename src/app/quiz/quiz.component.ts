@@ -423,6 +423,9 @@ export class QuizComponent implements OnInit, OnDestroy {
 
   private processResult(){
     this.header.stopTimer();
+
+    this.pageService.setState('QUIZ_COMPLETE');
+
     let X2Data = [];
     
     let corrects = 0;
@@ -536,7 +539,6 @@ export class QuizComponent implements OnInit, OnDestroy {
           this.slideEnd.updateButtons(bigButton);
         });
       }
-      this.pageService.setState('QUIZ_COMPLETE');
       this.slideEnd.slideScale(parentElementHeight-100, parentElementWidth);
 
     }
@@ -582,8 +584,8 @@ export class QuizComponent implements OnInit, OnDestroy {
   }
 
   exitExam(){
-    AlertService.alert(this.messageService.get('quit'), this.messageService.get('leave_knowledge_test'), [AlertService.BTN_YES,AlertService.BTN_NO])
-    .then(ret=>{
+    AlertService.alert(this.messageService.get('quit'), this.messageService.get('leave_knowledge_test'), 
+    [AlertService.BTN_CONFIRM, AlertService.BTN_NOTCONFIRM]).then(ret=>{
       if (ret == AlertService.BTN_YES) this.processResult();
     });
   }

@@ -17,6 +17,7 @@ import { PageService } from '../services/page.service';
 import { BookmarkService } from '../components/bookmarks/service/bookmark.service';
 import { TagsService } from '../components/tags/service/tags-add-dialog.service';
 import { ChapterListService } from '../services/coursedb.service';
+import { MessageService } from '../services/message.service';
 import { QuestionBankDBService } from '../services/questionbank.dbservice.service';
 
 import { MdDialog, MdDialogRef } from '@angular/material';
@@ -86,6 +87,7 @@ export class ViewComponent implements AfterViewInit {
     private adaptiveService: AdaptiveLearningService,
     private overlayNotpadService: OverlayNotpadService,
     private userdbService: UserdbService,
+    private messageService: MessageService,
     private learningPointsService: LearningPointsService
     ){
       this.subscriptions.push (
