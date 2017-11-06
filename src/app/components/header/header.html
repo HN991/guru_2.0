@@ -1,5 +1,5 @@
 <div id="st-header" [style.height]="_height">
-  
+
   <md-toolbar [ngClass]="{'large':largeHeader}">
     <md-toolbar-row class="toolbar1" layout="row" [ngClass]="{'shadow':largeHeader}">
       <!--<div class="toolbar1" layout="row" [style.background-image]="'url(assets/images/top-banner.jpg)'">
@@ -9,7 +9,7 @@
             <b style="padding-left: 5px;">{{data.settings.name}}</b>
           </button>
         </span>
-  
+
         <span flex style="text-align: right;">
           <button md-button  (click)="menu_settings()" >
             <img src="assets/propic_tmp.png"
@@ -19,17 +19,17 @@
         </span>
         <md-divider></md-divider>
       </div>-->
-  
+
         <span flex="25" class="left-btnset">
           <button md-icon-button *ngIf="current_page=='home'" (click)="switchView()" tapSound="lesson" [mdTooltip]="view?'Show list':'Show modules'" mdTooltipPosition="right">
             <md-icon class="tc-blue-500">{{view?'view_list':'view_module'}}</md-icon>
           </button>
-  
+
           <button md-icon-button *ngIf="current_page!='home'" (click)="home()" tapSound="lesson" mdTooltip="Home"><md-icon class="tc-blue-500">home</md-icon></button>
           <button md-icon-button *ngIf="current_page!='home'" (click)="showMenu()" tapSound="lesson" mdTooltip="Menu"><md-icon class="tc-blue-500">menu</md-icon></button>
           <button md-icon-button *ngIf="current_page!='home'" (click)="back()" tapSound="lesson" mdTooltip="Back"><md-icon class="tc-blue-500">chevron_left</md-icon></button>
         </span>
-  
+
         <span flex>
           <span *ngIf="breadCrumb">
             <p *ngIf="pageTitle !== ''" class="page_title">{{pageTitle}}</p>
@@ -39,17 +39,17 @@
             </p>
           </span>
         </span>
-  
+
       <!--<form class="example-form">-->
         <!--<md-input-container class="example-full-width">-->
           <!--<input mdInput placeholder="Favorite food" type="search">-->
         <!--</md-input-container>-->
       <!--</form>form-->
-  
+
         <span class="other_buttons" flex>
           <button md-button (click)="showTags()" tapSound="lesson"><md-icon class="tc-blue-500">local_offer</md-icon> <span class="mobile-hide">Tags</span></button>
           <button md-button (click)="showBookmarks()" tapSound="lesson"><md-icon class="tc-blue-500">folder_special</md-icon> <span class="mobile-hide"> Bookmarks </span> </button>
-          <button md-button (click)="notebook()" tapSound="lesson"> <md-icon class="tc-blue-500" svgIcon="tb_notebookfill"></md-icon> <span class="mobile-hide"> Notebook </span></button>
+          <button md-button (click)="notebook()" tapSound="lesson"> <md-icon class="tc-blue-500 notebook-icon" svgIcon="tb_notebookfill"></md-icon> <span class="mobile-hide"> Notebook </span></button>
           <button md-button (click)="userprofile()" tapSound="lesson" id="user-icon" mdTooltip="Show Profile" mdTooltipPosition="left" >
             &nbsp;<img id="profilePicture" *ngIf="user !== undefined && user.image !== undefined" [src]="sanitizer.bypassSecurityTrustUrl(user.image)" />
             <!-- <div id="profilepic-wrapper"> -->
@@ -59,7 +59,7 @@
           </button>
         </span>
     </md-toolbar-row>
-  
+
     <md-toolbar-row class="toolbar2" [ngClass]="{'in':largeHeader}">
         <!--<button md-icon-button *ngIf="data.view == 'home'" (click)="showAllBookmark()">
           <md-icon class="tc-blue-500">collections_bookmark</md-icon></button>
@@ -73,7 +73,7 @@
             <button md-icon-button (click)="gotoActivitiy()" tapSound="lesson" mdTooltip="ක්‍රියාකාරකම"><img src="assets/icons/s_acti.png" /></button>
           </span>
         </span>
-  
+
         <span flex id="optionButtons">
           <div *ngIf="current_page === 'textbook' || current_page === 'shortnote'|| overlayNotpadst === true">
             <md-select #colorselect floatPlaceholder="never" [(ngModel)]="color" class="header-select-color" tapSound="lesson">
@@ -107,13 +107,13 @@
                   </button>
           </div>
         </span>
-  
+
         <span flex *ngIf="largeHeader" id="extra-buttons">
           <button md-icon-button *ngIf="this.current_page == 'lesson'" (click)="overlayNotepad()" tapSound="lesson" mdTooltip="Overlay Notepad"><md-icon class="tc-blue-500" svgIcon="tb_overlay"></md-icon></button>
-          
+
           <button md-icon-button (click)="tags()" tapSound="lesson" mdTooltip="Add Tags"><md-icon class="tc-blue-500" svgIcon="tb_tags"></md-icon></button>
           <button md-icon-button (click)="bookmark()" tapSound="lesson" mdTooltip="Add Bookmark"><md-icon class="tc-blue-500" svgIcon="tb_bookmark"></md-icon></button>
-          
+
           <button md-icon-button (click)="textbook()" tapSound="lesson" mdTooltip="Add Notebook"><md-icon class="tc-blue-500" svgIcon="tb_textbook"></md-icon></button>
           <!--<button md-icon-button (click)="home()"><md-icon class="tc-blue-500">local_offer</md-icon></button>
           <button md-icon-button (click)="home()"><md-icon class="tc-blue-500">subject</md-icon></button>
@@ -121,6 +121,6 @@
           <button md-icon-button (click)="home()"><md-icon class="tc-blue-500">insert_drive_file</md-icon></button>-->
         </span>
     </md-toolbar-row>
-  
+
   </md-toolbar>
   </div>

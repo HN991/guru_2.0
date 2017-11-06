@@ -70,12 +70,13 @@
     }
 
     .other_buttons {
+      width: 439px;
       text-align: right;
       &, & /deep/ span {
         color: #424242;
       }
+      .notebook-icon{}
     }
-
     #user-icon {
       width: 50px;
       min-width: 50px;
@@ -169,7 +170,7 @@
         background-color: #e0e0e0;
       }
     }
-    ///deep/ .mat-tooltip {
+        ///deep/ .mat-tooltip {
     //  font-weight-size: 30px;
     //}
   }
@@ -266,6 +267,11 @@ input[type=search] {
 input[type=search]:focus {
   width: 100%;
 }
+
+/deep/ .mat-select-panel{
+  min-width: auto !important;
+}
+
 
 @media only screen and (max-width: 831px) {
   .other_buttons{

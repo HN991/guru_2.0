@@ -46,7 +46,7 @@
       <tr>
         <td>
           <md-input-container class="full-width" [ngClass]="{'mat-input-invalid':doberr}">
-            <input mdInput type="date" placeholder="උපන්දිනය *" name="birthday" id="bday" (focusout)="dobCheck()" style="color: #aaabaa;
+            <input mdInput limit-to="4" type="date" placeholder="උපන්දිනය *" name="birthday" id="bday" (focusout)="dobCheck()" style="color: #aaabaa;
     font-size: 15px;">
             <small *ngIf="doberr" style="top: 40px;">{{doberr}}</small>
           </md-input-container>
