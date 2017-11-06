@@ -393,8 +393,27 @@ export class ChapterListService {
       } else {
         this.chapterDB.getAllChapters().then((chaps: List<Chapter>) => {
           let i = 1;
-          ChapterListService._db = chaps;
-          resolve(true);
+          let chapterList = List<Chapter>();
+          chaps.forEach(item => {
+            this.unitDB.getAllUinits(item.id).then((uns: any) => {
+              item = item.setUnits(uns);
+              chapterList = chapterList.push(item);
+              if (i === chaps.size) {
+                ChapterListService._db = chapterList;
+                resolve(true);
+              }
+              i++;
+            }).catch(e => { 
+              if (i === chaps.size) {
+                ChapterListService._db = chapterList;
+                resolve(true);
+              }
+              i++;
+            });
+          });
+
+
+          
         }).catch(r => {
           //console.log(r);
           resolve(false);
