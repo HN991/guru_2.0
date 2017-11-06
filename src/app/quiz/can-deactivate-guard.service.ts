@@ -18,7 +18,7 @@ export class DeactivateGuardService implements CanDeactivate<QuizComponent> {
                 .then(ret=>{
                     resolve(ret == AlertService.BTN_CONFIRM);
                 });
-            } else return true;
+            } else resolve(true);
         });
     }
 }
