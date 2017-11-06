@@ -1,6 +1,7 @@
-import { Component, Input, Output, EventEmitter, ChangeDetectionStrategy,
+import { Component, Input, Output, EventEmitter, ChangeDetectionStrategy, ChangeDetectorRef,
   AfterViewInit, OnDestroy, ViewChild, ElementRef } from '@angular/core';
 import { Headers, Http }                from '@angular/http';
+import { MessageService }  from '../../services/message.service';
 
 import { ContentComponentInterface, ContentDirective, ContentItem }    from '../contents';
 
@@ -31,6 +32,7 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
   @Input() data: any;
   @Output() callBack: EventEmitter<Object> = new EventEmitter();
   stage: any;
+  error:boolean;
 
   slide_view_div: HTMLDivElement
   canvas: HTMLCanvasElement
@@ -47,20 +49,20 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
   subscriptions = [];
 
   constructor(
-    public http: Http, 
     private pageService: PageService,
+    private messageService: MessageService,
+    private learningPointsService: LearningPointsService,
+    private changeRef: ChangeDetectorRef,
+    public http: Http,
     public script: Script,
-    private learningPointsService: LearningPointsService) {
-
+  ) {
     var images = images || {};
     var ss = ss || {};
-
     this.subscriptions.push(this.pageService.fullscreen.subscribe((val: boolean) => {
       setTimeout(()=> {
         this.resizeCanvas();
       }, 400);
     }));
-
     window['playSound'] = function (id, loop) {
       return createjs.Sound.play(id, createjs.Sound.INTERRUPT_EARLY, 0, 0, loop);
     };
@@ -68,20 +70,21 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
   
   ngAfterViewInit() {
     let exportRoot, anim_container, fnStartAnimation;
-
-    this.slide_view_div = <HTMLDivElement>document.getElementsByClassName('slide-view')[0];
-    this.canvas = <HTMLCanvasElement>document.getElementById('html5-canvas');
-    const canvas: HTMLCanvasElement = this.canvas ;
-
-    anim_container = document.getElementById('animation_container');
-    this.dom_overlay_container = <HTMLDivElement>document.getElementById('dom_overlay_container');
-
-    this.canvas.width = this.slide_view_div.clientWidth - 16;
-    this.canvas.height = this.slide_view_div.clientHeight - 32;
+    this.error = false;
 
     this.script.loadScriptInject(this.data.url, 'html5' + this.data.id)
     .then(data => {
-      const _t = this;
+
+      this.slide_view_div = <HTMLDivElement>document.getElementsByClassName('slide-view')[0];
+      this.canvas = <HTMLCanvasElement>document.getElementById('html5-canvas');
+      const canvas: HTMLCanvasElement = this.canvas ;
+
+      anim_container = document.getElementById('animation_container');
+      this.dom_overlay_container = <HTMLDivElement>document.getElementById('dom_overlay_container');
+
+      this.canvas.width = this.slide_view_div.clientWidth - 16;
+      this.canvas.height = this.slide_view_div.clientHeight - 32;
+      
       const _data = this.data;
       const manifest = lib.properties.manifest;
 
@@ -127,21 +130,25 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
       if (lib.properties.manifest.length > 0){
         loader.addEventListener('fileload', handleFileLoad);
         loader.addEventListener('complete', (evt) => this.handleComplete(evt));
-        this.callBack.emit({loaded: true});    
+        //this.callBack.emit({loaded: true});    
+        //this.changeRef.markForCheck();
         loader.loadManifest(lib.properties.manifest);
       } else {
         this.handleComplete();
-        this.callBack.emit({loaded: true});
+        //this.callBack.emit({loaded: true});
+        //this.changeRef.markForCheck(); 
       }
 
       function handleFileLoad(evt) {
         if (evt.item.type == 'image') { images[evt.item.id] = evt.result; }
       }
       this.learningPointsService.addPoints(LearningPointsService.EVENT_ACTIVITY_VIEW);
-
     })
-    .catch(error =>{
-      console.log(error);
+    .catch((e)=>{
+      console.log(e);
+      this.error = true;
+      this.callBack.emit({loaded: true});
+      this.changeRef.markForCheck();
     });
   }
 
@@ -171,6 +178,9 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
     });
 
     this.makeResponsive(true, 'both', false, 1);
+
+    this.callBack.emit({loaded: true});
+    this.changeRef.markForCheck();    
   }
 
   makeResponsive(isResp, respDim, isScale, scaleType) {
@@ -234,9 +244,12 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
     this.callBack = new EventEmitter();
     this.stage = undefined;
 
-    const context: CanvasRenderingContext2D = this.canvas.getContext('2d');
-    context.clearRect(0, 0, this.canvas.width, this.canvas.height);
-    this.dom_overlay_container.innerHTML = "";
+    try {
+      const context: CanvasRenderingContext2D = this.canvas.getContext('2d');
+      context.clearRect(0, 0, this.canvas.width, this.canvas.height);
+      this.dom_overlay_container.innerHTML = "";
+    } catch (error) {
+    }
 
     this.slide_view_div = undefined;
     this.canvas = undefined;
