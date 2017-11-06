@@ -21,11 +21,11 @@ md-sidenav-container, router-outlet{
     }
 }
 
-/deep/ .mat-tooltip {  
+.mat-tooltip {  
     margin: 4px 14px !important;
 }
 
-/deep/ .mat-sidenav-content{
+.mat-sidenav-content{
     background-color: transparent;
     overflow: hidden;
 }
@@ -35,10 +35,6 @@ md-sidenav-container, router-outlet{
     background-size: cover;
     background-repeat: no-repeat;
     background-position: center;
-    
-    video{
-        
-    }
 }
 
 md-sidenav{

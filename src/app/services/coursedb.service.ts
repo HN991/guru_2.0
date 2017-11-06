@@ -420,30 +420,32 @@ export class ChapterListService {
             chap = chap.setKnowladgeColor(this.userDbService.getKnowladgeColor(k));
           }).catch(r => console.log(r));
 
-          if (ChapterListService._db[chap.id].units != undefined) {
-            ChapterListService._db[chap.id].units.forEach((unit: Unit) => {
-              let uid = unit.id;
+          ChapterListService.getChapterById(chap.id).then((chap:Chapter)=>{
+            if (chap.units != undefined) {
+              chap.units.forEach((unit: Unit) => {
+                let uid = unit.id;
 
-              // get unit knowladge
-              this.userDbService.getUnitKnowladge(chap.id, uid).then((k: number) => {
-                unit = unit.setKnowladge(k);
-                unit = unit.setKnowladgeColor(this.userDbService.getKnowladgeColor(k));
-              }).catch(r => console.log(r));
+                // get unit knowladge
+                this.userDbService.getUnitKnowladge(chap.id, uid).then((k: number) => {
+                  unit = unit.setKnowladge(k);
+                  unit = unit.setKnowladgeColor(this.userDbService.getKnowladgeColor(k));
+                }).catch(r => console.log(r));
 
-              unit.lessons.forEach((les: Lesson) => {
-                let lid = les.id;
-                let key: string = 'lesson_exam_' + chap.id + "_" + uid + "_" + lid;
-                this.userDbService.get(key).then((res: any) => {
-                  les = les.setMarks(Math.ceil(res.marks * 100 / res.max_mark));
-                  les = les.setKnowladge(res.knowladge);
-                  les = les.setKnowladgeColor(this.userDbService.getKnowladgeColor(res.knowladge));
-                }).catch(err => {
-                  ////console.log(`No data found for ${key}`);
+                unit.lessons.forEach((les: Lesson) => {
+                  let lid = les.id;
+                  let key: string = 'lesson_exam_' + chap.id + "_" + uid + "_" + lid;
+                  this.userDbService.get(key).then((res: any) => {
+                    les = les.setMarks(Math.ceil(res.marks * 100 / res.max_mark));
+                    les = les.setKnowladge(res.knowladge);
+                    les = les.setKnowladgeColor(this.userDbService.getKnowladgeColor(res.knowladge));
+                  }).catch(err => {
+                    ////console.log(`No data found for ${key}`);
+                  });
                 });
-              });
 
-            });
-          }
+              });
+            }
+          });
         });
       //}
     //});
