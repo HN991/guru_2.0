@@ -48,14 +48,14 @@
           <md-input-container class="full-width" [ngClass]="{'mat-input-invalid':doberr}">
             <input mdInput type="date" placeholder="උපන්දිනය *" name="birthday" id="bday" (focusout)="dobCheck()" style="color: #aaabaa;
     font-size: 15px;">
-            <small *ngIf="doberr" style="top: 40px;">{{doberr}}</small>
+            <small *ngIf="doberr">{{doberr}}</small>
           </md-input-container>
         </td>
         <td>
           <md-input-container class="full-width" [ngClass]="{'mat-input-invalid':gradeerr}">
             <input mdInput type="number" style="height: 24px;" placeholder="ශ්‍රේණිය *"
             id="grade" (focusout)="gradeCheck()" name="grade" autocomplete="off" >
-            <small *ngIf="gradeerr"style="top: 40px;">{{gradeerr}}</small>
+            <small *ngIf="gradeerr">{{gradeerr}}</small>
           </md-input-container>
         </td>
       </tr>

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { Router, ActivatedRoute, Params } from '@angular/router';
 import { LogginService } from '../../services/loggin.service';
 import { AlertService } from '../../services/alert/alert.service'
@@ -6,7 +6,8 @@ import { AlertService } from '../../services/alert/alert.service'
 @Component({
   selector: 'app-login',
   templateUrl: './login.component.html',
-  styleUrls: ['./login.component.scss']
+  styleUrls: ['./login.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class LoginComponent implements OnInit {
   email = '';
@@ -16,6 +17,7 @@ export class LoginComponent implements OnInit {
   constructor(
     private router: Router,
     private logginService: LogginService,
+    private changeRef: ChangeDetectorRef,
   ) {
 
   }
