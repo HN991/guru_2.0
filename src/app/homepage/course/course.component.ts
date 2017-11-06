@@ -1,5 +1,5 @@
-import { ChangeDetectionStrategy, Component, OnInit, 
-  AfterViewInit, Input, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit, AfterViewInit, Input, Output, EventEmitter,
+  ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import { Router, ActivatedRoute, Params } from '@angular/router';
 
 import { ChapterListService } from '../../services/coursedb.service';
@@ -15,8 +15,8 @@ import {ExtraResourcesComponent} from './extra-resources/extra-resources.compone
   selector: 'app-home-course',
   templateUrl: './course.component.html',
   styleUrls: ['./course.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
-
 
 export class CourseComponent implements OnInit {
   @Input() data: any;
@@ -32,7 +32,8 @@ export class CourseComponent implements OnInit {
     private pageService: PageService,
     private userDB: UserdbService,
     private http: Http,
-    public dialog: MdDialog
+    private changeRef: ChangeDetectorRef,
+    public dialog: MdDialog,
   ) {
   }
 
@@ -63,9 +64,9 @@ subscriptions = [];
         let background_url = 'assets/data/' + this.data.id + '/background.jpg';
         this.background = background_url;
         backgroundHTML.style.backgroundImage = 'url()';
-        this.isFileExist(background_url).then(()=> backgroundHTML.style.backgroundImage = 'url('+ background_url +')'  )
+        this.isFileExist(background_url).then(()=> backgroundHTML.style.backgroundImage = 'url('+ background_url +')' );
+        this.changeRef.markForCheck();
       });
-    
     }));
   }
 

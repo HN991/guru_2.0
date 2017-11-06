@@ -1,5 +1,5 @@
-import { ChangeDetectionStrategy, Component, OnInit, Input, Output, 
-  EventEmitter, ViewContainerRef, ElementRef } from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter, 
+  ViewContainerRef, ElementRef, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import { Router, ActivatedRoute, Params } from '@angular/router';
 
 import { ChapterListService} from '../../services/coursedb.service';
@@ -17,6 +17,7 @@ import { Lesson } from '../../models/lesson.model';
   selector: 'app-unit',
   templateUrl: './unit.component.html',
   styleUrls: ['./unit.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class LessoninfoComponent implements OnInit {
   data: Unit;
@@ -33,6 +34,7 @@ export class LessoninfoComponent implements OnInit {
     private router: Router,
     private pageService: PageService,
     private userDB: UserdbService,
+    private changeRef: ChangeDetectorRef,
     private learningPointsService:LearningPointsService) {
 
   }
@@ -47,12 +49,12 @@ export class LessoninfoComponent implements OnInit {
         this.data = data;
         this.lessons = data.lessons;
         this.selectedLessonId = 0;
-        this.userDB.get(`settings`)
-        .then((r:any)=>{
+        this.userDB.get(`settings`).then((r:any)=>{
           if (r[`selectedLesson_${value.chapter}_${value.id}`] != undefined)
-            this.selectedLessonId = r[`selectedLesson_${value.chapter}_${value.id}`]
+            this.selectedLessonId = r[`selectedLesson_${value.chapter}_${value.id}`];
+            this.changeRef.markForCheck();
         })
-          this.createBreadCrumb();
+        this.createBreadCrumb();
       })
     }));
   }
@@ -112,7 +114,8 @@ export class LessoninfoComponent implements OnInit {
       bc.push ( {name: c.name, url: `/chapter/${c.id}`} );
       bc.push ({name: this.data.name, url: `/unit/${c.id}/${this.data.id}`});
       this.pageService.updatePageBreadCrumb(bc);
-    })
+    });
+    this.changeRef.markForCheck();
   }
 
   LessonItemClicked(ev){

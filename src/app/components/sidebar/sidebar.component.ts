@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, AfterViewInit, OnInit, Input, 
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, AfterViewInit, OnInit, Input, 
           Output, ViewChild, EventEmitter, OnDestroy } from '@angular/core';
 import { Router, ActivatedRoute, Params } from '@angular/router';
 import { ChapterListService } from '../../services/coursedb.service';
@@ -34,13 +34,11 @@ export class SidebarComponent implements AfterViewInit {
     private route: ActivatedRoute,
     private router: Router,
     private iconService: IconService,
+    private changeRef: ChangeDetectorRef,
     ) {
   }
 
   ngOnInit(){
-    /* this.subscriptions.push(this.route.params.subscribe((value: Params) => {
-      this.params = value;
-    })); */
     this.subscriptions.push(this.pageService.route.subscribe(val => {
       if (LogginService.isLogged()) this.updateChapterList();
     }));
@@ -60,6 +58,7 @@ export class SidebarComponent implements AfterViewInit {
         this.units = undefined;
         this.selectedUnit = undefined;
         this.selectedChapter = undefined;
+        this.changeRef.markForCheck();
       }
 
       if (pageData[0] == 'chapter' || pageData[0] == 'unit'){
@@ -68,10 +67,12 @@ export class SidebarComponent implements AfterViewInit {
           this.selectedChapter = chapter;
           this.units = chapter.units;
           if (pageData[0] == 'unit') {
-            ChapterListService.getUnitById(chapter.id, Number(pageData[2])).then(
-              u=> this.selectedUnit = u
+            ChapterListService.getUnitById(chapter.id, Number(pageData[2])).then(u=>{
+                this.selectedUnit = u
+                this.changeRef.markForCheck();
+              }
             )
-          }
+          } else this.changeRef.markForCheck();
         });
       }
     });
@@ -95,4 +96,3 @@ export class SidebarComponent implements AfterViewInit {
     this.courses.open();
   }
 }
-
