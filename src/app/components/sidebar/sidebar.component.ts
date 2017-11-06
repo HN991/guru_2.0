@@ -53,13 +53,7 @@ export class SidebarComponent implements AfterViewInit {
   updateChapterList() {
     console.log('updateChapterList');
     ChapterListService.AllChapters().then((chaps: List<Chapter>)=> {
-      /* let tmp = List<Chapter>();
-      chaps.forEach(elem => {
-        let ch = new Chapter(elem);
-        tmp = tmp.push(ch);
-      }); */
       this.chapters = chaps;
-      //console.log('Chapters', tmp);
       const pageData: string[] = this.pageService.getCurrentPageData();
       
       if (pageData[0] == 'chapter' || pageData[0] == 'home') {

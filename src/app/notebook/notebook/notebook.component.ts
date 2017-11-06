@@ -51,12 +51,7 @@ getdataTextbook:any={
 };
   constructor(private userDB: UserdbService) {
     ChapterListService.AllChapters().then((chaps:Chapter[])=>{
-      let tmp = List<Chapter>();
-      chaps.forEach(elem => {
-        let ch = new Chapter(elem);
-        tmp = tmp.push(ch);
-      });
-      this.chapters = tmp;
+      this.chapters = chaps;
       console.log(this.chapters);
     });
    }
