@@ -29,8 +29,8 @@ import { DragAndDropComponent } from './activities/drag-and-drop/drag-and-drop.c
 import { YesNoComponent } from './activities/yes-no/yes-no.component';
 import { YesNoType2Component } from './activities/yes-no-type2/yes-no-type2.component';
 import { ShortAnswerComponent } from './activities/short-answer/short-answer.component';
-import {OverlayNotpadService} from '../services/overlay-notpad.service';
-import {OverlayNotepadComponent} from './overlay-notepad/overlay-notepad.component';
+import { OverlayNotpadService } from '../services/overlay-notpad.service';
+import { OverlayNotepadComponent } from './overlay-notepad/overlay-notepad.component';
 
 import { LearningPointsService } from '../services/learning-points.service';
 import { Unit } from '../models/unit.model';

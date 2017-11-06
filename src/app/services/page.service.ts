@@ -5,6 +5,7 @@ import { Observable, Subscription } from 'rxjs';
 @Injectable()
 export class PageService {
   private _currentPage = '';
+  private _currentPageURL = '';
   private _pagedata: string[] = [];
   @Output() route: EventEmitter<string> = new EventEmitter();
   @Output() pageTitle: EventEmitter<string> = new EventEmitter();
@@ -21,6 +22,7 @@ export class PageService {
       if (data instanceof NavigationEnd){
         console.log(data);
         const url = data.urlAfterRedirects ? data.urlAfterRedirects : data.url;
+        this._currentPageURL = url;
         let i = url.indexOf('/', 1);
         i = i > 0 ? i - 1 : url.length;
         this._currentPage = url.substr(1, i);
@@ -36,6 +38,10 @@ export class PageService {
 
   getState(){
     return this._state;
+  }
+
+  getURL(){
+    return this._currentPageURL;
   }
 
   setFullscreen(val){
