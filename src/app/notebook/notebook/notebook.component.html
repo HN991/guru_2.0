@@ -14,8 +14,8 @@
             <md-list tapSound="button">
               <span *ngFor="let chapter of chapters; let i=index">
                 <md-list-item *ngIf="chapter !== undefined" (click)="chapterClick(chapter.id)"
-                              [ngClass]="{'clicked': chapter.id == chapterid}"> <P style="    vertical-align: middle;
-    display: inline-table;">{{i}}. &nbsp;</P> <P>{{chapter.name}}</P></md-list-item>
+                              [ngClass]="{'clicked': chapter.id == chapterid}"> 
+                  <P style="vertical-align: middle; display: inline-table;">{{chapter.id}}. &nbsp;</P> <P>{{chapter.name}}</P></md-list-item>
               </span>
             </md-list>
           </div>
@@ -23,7 +23,8 @@
             <md-list tapSound="button">
             <span *ngFor="let unit of units; ">
               <md-list-item *ngIf="unit !== undefined" (click)="unitClick(unit.id)"
-                            [ngClass]="{'clicked': unit.id == unitid}"> <p> {{unit.name}}</p></md-list-item>
+                      [ngClass]="{'clicked': unit.id == unitid}">
+                    <p> {{unit.name}}</p></md-list-item>
             </span>
             </md-list>
           </div>

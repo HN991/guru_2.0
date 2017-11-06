@@ -1,25 +1,25 @@
-import { ChangeDetectionStrategy, Component, OnInit, 
-  AfterViewInit, Input, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit, AfterViewInit, Input, Output, EventEmitter,
+  ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import { Router, ActivatedRoute, Params } from '@angular/router';
-
 import { ChapterListService } from '../../services/coursedb.service';
 import { AppDefaultsService } from '../../services/app-defaults.service';
 import { IconService } from '../../services/icon.service';
 import { PageService } from '../../services/page.service';
 import { UserdbService } from '../../services/userdb.service';
 import { Http } from '@angular/http';
-import {MdDialog, MdDialogRef} from '@angular/material';
-import {ExtraResourcesComponent} from './extra-resources/extra-resources.component';
+import { MdDialog, MdDialogRef } from '@angular/material';
+import { ExtraResourcesComponent } from './extra-resources/extra-resources.component';
+import { Chapter } from '../../models/chapter.model';
 
 @Component({
   selector: 'app-home-course',
   templateUrl: './course.component.html',
   styleUrls: ['./course.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 
-
 export class CourseComponent implements OnInit {
-  @Input() data: any;
+  @Input() data: Chapter;
   @Input() units:any;
   @Output() callBack: EventEmitter<Object> = new EventEmitter();
   poster:any;
@@ -32,18 +32,19 @@ export class CourseComponent implements OnInit {
     private pageService: PageService,
     private userDB: UserdbService,
     private http: Http,
-    public dialog: MdDialog
+    private changeRef: ChangeDetectorRef,
+    public dialog: MdDialog,
   ) {
   }
 
   openDialog(): void {
-   const dialogRef = this.dialog.open(ExtraResourcesComponent, {
-     width: 'auto',
-   });
-
-   dialogRef.afterClosed().subscribe(result => {
-     console.log('The dialog was closed');
-   });
+    const dialogRef = this.dialog.open(ExtraResourcesComponent, {
+      width: 'auto',
+    });
+    dialogRef.componentInstance.links = this.data.links;
+    dialogRef.afterClosed().subscribe(result => {
+      console.log('The dialog was closed');
+    });
   }
 subscriptions = [];
 
@@ -63,9 +64,9 @@ subscriptions = [];
         let background_url = 'assets/data/' + this.data.id + '/background.jpg';
         this.background = background_url;
         backgroundHTML.style.backgroundImage = 'url()';
-        this.isFileExist(background_url).then(()=> backgroundHTML.style.backgroundImage = 'url('+ background_url +')'  )
+        this.isFileExist(background_url).then(()=> backgroundHTML.style.backgroundImage = 'url('+ background_url +')' );
+        this.changeRef.markForCheck();
       });
-    
     }));
   }
 

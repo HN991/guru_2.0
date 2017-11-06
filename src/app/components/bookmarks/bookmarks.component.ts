@@ -1,11 +1,13 @@
-import { Component, AfterViewInit, Output, EventEmitter } from '@angular/core';
+import { Component, AfterViewInit, Output, EventEmitter,
+ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import { BookmarkService } from './service/bookmark.service';
 import { Router, ActivatedRoute, Params, NavigationExtras } from '@angular/router';
 
 @Component({
   selector: 'app-bookmarks',
   templateUrl: './bookmarks.component.html',
-  styleUrls: ['./bookmarks.component.scss']
+  styleUrls: ['./bookmarks.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BookmarksComponent implements AfterViewInit {
 
@@ -14,12 +16,14 @@ export class BookmarksComponent implements AfterViewInit {
 
   constructor(
     private bookmarkService: BookmarkService,
-    private router: Router
+    private router: Router,
+    private changeRef: ChangeDetectorRef
   ) { }
 
   ngAfterViewInit() {
     this.bookmarkService.getAllBookmarks().then((data: any) => {
       this.allBookmarks = data;
+      this.changeRef.markForCheck();
     }).catch(r=>console.log(r));
   }
 
@@ -29,6 +33,8 @@ export class BookmarksComponent implements AfterViewInit {
       this.callBack.emit('hide_bookmarks');
       if (result.data.type == 'lesson'){
         this.router.navigate([`${result.data.url}/${result.data.slide}/`+Date.now()]);
+      } else {
+        this.router.navigate([`${result.data.url}/`+Date.now()]);        
       }
     }).catch(r=>console.log(r));
   }

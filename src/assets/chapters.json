@@ -19,7 +19,11 @@
                     "4": 4,
                     "5": 5
                 }
-            }
+            },
+            "links":[
+                {"name": "Animal Tissues", "url":"http://www.biology-pages.info/A/AnimalTissues.html"},
+                {"name": "Types of Animal TissueBack to Top", "url":"http://biology.tutorvista.com/organism/animal-tissue.html"}
+            ]
         },
         {
             "id": 2,

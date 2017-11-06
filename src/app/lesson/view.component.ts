@@ -17,6 +17,7 @@ import { PageService } from '../services/page.service';
 import { BookmarkService } from '../components/bookmarks/service/bookmark.service';
 import { TagsService } from '../components/tags/service/tags-add-dialog.service';
 import { ChapterListService } from '../services/coursedb.service';
+import { MessageService } from '../services/message.service';
 import { QuestionBankDBService } from '../services/questionbank.dbservice.service';
 
 import { MdDialog, MdDialogRef } from '@angular/material';
@@ -29,8 +30,8 @@ import { DragAndDropComponent } from './activities/drag-and-drop/drag-and-drop.c
 import { YesNoComponent } from './activities/yes-no/yes-no.component';
 import { YesNoType2Component } from './activities/yes-no-type2/yes-no-type2.component';
 import { ShortAnswerComponent } from './activities/short-answer/short-answer.component';
-import {OverlayNotpadService} from '../services/overlay-notpad.service';
-import {OverlayNotepadComponent} from './overlay-notepad/overlay-notepad.component';
+import { OverlayNotpadService } from '../services/overlay-notpad.service';
+import { OverlayNotepadComponent } from './overlay-notepad/overlay-notepad.component';
 
 import { LearningPointsService } from '../services/learning-points.service';
 import { Unit } from '../models/unit.model';
@@ -86,6 +87,7 @@ export class ViewComponent implements AfterViewInit {
     private adaptiveService: AdaptiveLearningService,
     private overlayNotpadService: OverlayNotpadService,
     private userdbService: UserdbService,
+    private messageService: MessageService,
     private learningPointsService: LearningPointsService
     ){
       this.subscriptions.push (
