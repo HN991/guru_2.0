@@ -42,7 +42,7 @@ export class HeaderComponent {
   private subscriptions = [];
 
   color;
-  colorPalette = ['255,000,000', '190,000,255', '255,200,000', '000,090,255', '020,255,000'];
+  colorPalette = ['255,000,000', '190,000,255', '255,255,000', '000,090,255', '020,255,000'];
   largeHeader : boolean;
   overlayNotpadst : boolean = false;
   @Input()_height = 50;
@@ -58,17 +58,17 @@ export class HeaderComponent {
   profileImage;
 
   constructor(
-    private zone : NgZone, 
-    private bookmarkService : BookmarkService, 
-    private tagsService : TagsService, 
-    private pageService : PageService, 
-    private iconService : IconService, 
-    private textbookService : TextbookService, 
-    private _location : Location, 
-    private router : Router, 
-    private dialog : MdDialog, 
-    private overlayNotpadService : OverlayNotpadService, 
-    private logginService : LogginService, 
+    private zone : NgZone,
+    private bookmarkService : BookmarkService,
+    private tagsService : TagsService,
+    private pageService : PageService,
+    private iconService : IconService,
+    private textbookService : TextbookService,
+    private _location : Location,
+    private router : Router,
+    private dialog : MdDialog,
+    private overlayNotpadService : OverlayNotpadService,
+    private logginService : LogginService,
     public sanitizer : DomSanitizer,
     private messageService: MessageService) {
 
@@ -89,7 +89,7 @@ export class HeaderComponent {
             this.hand.checked = true;
             this.optbtn_activate('scroll');
             this.updateColorBox();
-          }, 100); 
+          }, 100);
         }
         let pdata = this
           .pageService
@@ -98,7 +98,7 @@ export class HeaderComponent {
         this.c_unit = Number(pdata[2]);
         if (pdata[3] !== undefined) {
           this.c_lesson = Number(pdata[3]);
-        } else 
+        } else
           this.c_lesson = undefined;
         }
       ));
@@ -190,17 +190,17 @@ export class HeaderComponent {
   updateColorBox() {
     setTimeout(() => {
       //default select
-      if (this.pencil.checked) 
+      if (this.pencil.checked)
         this.optbtn_activate('pencil');
-      else if (this.brush.checked) 
+      else if (this.brush.checked)
         this.optbtn_activate('brush');
-      else if (this.erase.checked) 
+      else if (this.erase.checked)
         this.optbtn_activate('eraser');
-      else if (this.hand.checked) 
+      else if (this.hand.checked)
         this.optbtn_activate('scroll');
-      else 
+      else
         this.brush.checked = true;
-      
+
       let o : any = document
         .getElementById('optionButtons')
         .getElementsByClassName('mat-select-value-text')[0];
@@ -211,7 +211,7 @@ export class HeaderComponent {
           .subscriptions
           .push(this.colorSelect.change.subscribe((e) => {
             console.log(e);
-            if (o) 
+            if (o)
               o.style.backgroundColor = `rgb(${e.value})`;
             this
               .textbookService
@@ -248,7 +248,7 @@ export class HeaderComponent {
 
   back() {
     /* if (this.current_page === 'quiz' && 'QUIZ_INPROGRESS' === this.pageService.getState()) {
-      AlertService.alert(this.messageService.get('quit'), this.messageService.get('leave_knowledge_test'), 
+      AlertService.alert(this.messageService.get('quit'), this.messageService.get('leave_knowledge_test'),
       [AlertService.BTN_CONFIRM, AlertService.BTN_NOTCONFIRM])
       .then(ret=>{
         if (ret == AlertService.BTN_CONFIRM) this._location.back();
