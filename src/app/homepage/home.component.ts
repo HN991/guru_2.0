@@ -50,12 +50,6 @@ export class HomeComponent implements AfterViewInit {
     //   this.userDB = inst;
     // }).catch(r=>console.log(r));
     ChapterListService.AllChapters().then((chaps:Chapter[])=>{
-      let tmp = List<Chapter>();
-      chaps.forEach(elem => {
-        let ch = new Chapter(elem);
-        tmp = tmp.push(ch);
-      });
-      this.chapters = tmp;
       this.chapters = chaps;
     });
     this.learningPointsService.init();
