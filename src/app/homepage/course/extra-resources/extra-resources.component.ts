@@ -7,6 +7,8 @@ import { Component, OnInit } from '@angular/core';
 })
 export class ExtraResourcesComponent implements OnInit {
 
+  links:Array<any>;
+  
   constructor() { }
 
   ngOnInit() {

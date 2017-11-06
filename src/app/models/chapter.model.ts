@@ -93,6 +93,14 @@ export class Chapter {
         return <any> this._data.get('exam');
     }
 
+    setLinks(value: any) {
+        return new Chapter(this._data.set('links', value));
+    }
+
+    get links(){
+        return <any> this._data.get('links');
+    }
+
     setUnits(value: List<Unit>) {
         return new Chapter(this._data.set('units', value));
     }

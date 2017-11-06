@@ -7,7 +7,8 @@
         <img src="assets/icons/main_exam.svg" style="width: 72px; float: left">
         <p class="mobile-hide" i18n="Paragraph text@@crsParaTxt1">පාඩම් පරීක්ෂණය</p>
       </button>
-      <button md-raised-button (click)="openDialog()" class="bgc-gray-300" tapSound="button">
+      <button md-raised-button (click)="openDialog()" class="bgc-gray-300" tapSound="button"
+      *ngIf="data && data.links && data.links.length > 0">
         <img src="assets/icons/helpers.svg" style="width: 72px; float: left">
         <p class="mobile-hide" i18n="Paragraph text@@crsParaTxt2">අතිරේක ඉගෙනුම් ආධාරක</p>
       </button>

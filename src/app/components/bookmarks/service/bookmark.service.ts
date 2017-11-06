@@ -28,14 +28,14 @@ export class BookmarkService {
       if (BookmarkService.bookmarks != undefined && BookmarkService.bookmarks.length > 0){
         resolve(BookmarkService.bookmarks);
       } else {
-          this.userDB.get('bookmarks').then((result:any) => {
-            BookmarkService.bookmarks = result.data;
-            resolve(BookmarkService.bookmarks);
-          }, error => {
-            console.log(error);
-            BookmarkService.bookmarks = [];
-            resolve([]);
-          }).catch(r=>console.log(r));
+        this.userDB.get('bookmarks').then((result:any) => {
+          BookmarkService.bookmarks = result.data;
+          resolve(BookmarkService.bookmarks);
+        }, error => {
+          console.log(error);
+          BookmarkService.bookmarks = [];
+          resolve([]);
+        }).catch(r=>console.log(r));
       }
     });
   }
