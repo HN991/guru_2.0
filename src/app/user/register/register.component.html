@@ -1,5 +1,5 @@
 <div id="register-form">
-  <img id="title" src="assets/images/app-title.png" />
+  <img id="title" src="assets/images/app-title.png"/>
   <div id="form" style="background-color: #fff">
 
     <table class="form-container" cellspacing="0">
@@ -16,7 +16,7 @@
         <td>
           <md-input-container class="full-width" [ngClass]="{'mat-input-invalid':unameerr}">
             <input mdInput type="text" placeholder="පරිශීලක නම *" id="uname" (focusout)="usernameCheck()"
-            name="username">
+                   name="username">
             <small *ngIf="unameerr">{{unameerr}}</small>
           </md-input-container>
         </td>
@@ -46,25 +46,29 @@
       <tr>
         <td>
           <md-input-container class="full-width" [ngClass]="{'mat-input-invalid':doberr}">
-            <input mdInput limit-to="4" type="date" placeholder="උපන්දිනය *" name="birthday" id="bday" (focusout)="dobCheck()" style="color: #aaabaa;
+            <input mdInput limit-to="4" type="date" placeholder="උපන්දිනය *" name="birthday" id="bday"
+                   (focusout)="dobCheck()" style="color: #aaabaa;
     font-size: 15px;">
             <small *ngIf="doberr">{{doberr}}</small>
           </md-input-container>
         </td>
         <td>
           <!--<md-input-container class="full-width" [ngClass]="{'mat-input-invalid':gradeerr}">-->
-            <!--<input mdInput type="number" style="height: 24px;" placeholder="ශ්‍රේණිය *"-->
-            <!--id="grade" (focusout)="gradeCheck()" name="grade" autocomplete="off" >-->
-            <!--<small *ngIf="gradeerr">{{gradeerr}}</small>-->
+          <!--<input mdInput type="number" style="height: 24px;" placeholder="ශ්‍රේණිය *"-->
+          <!--id="grade" (focusout)="gradeCheck()" name="grade" autocomplete="off" >-->
+          <!--<small *ngIf="gradeerr">{{gradeerr}}</small>-->
           <!--</md-input-container>-->
-          <md-select  class="full-width" [ngClass]="{'mat-input-invalid':gradeerr}" placeholder="ශ්‍රේණිය *"
- id="grade" (focusout)="gradeCheck()" name="grade" autocomplete="off"  tapSound="lesson">
+
+          <md-select class="full-width" [ngClass]="{'mat-input-invalid':gradeerr}" placeholder="ශ්‍රේණිය *"
+                     id="grade" (focusout)="gradeCheck()" name="grade" autocomplete="off" tapSound="lesson">
             <md-option>9</md-option>
             <md-option>10</md-option>
             <md-option>11</md-option>
             <md-option>12</md-option>
             <md-option>13</md-option>
           </md-select>
+
+
         </td>
       </tr>
     </table>
@@ -73,13 +77,15 @@
       <tr>
         <td>
           <md-input-container class="full-width" [ngClass]="{'mat-input-invalid':pwderr}">
-            <input mdInput type="password" placeholder="මුරපදය *" name="password" id="password" (focusout)="passCheck()">
+            <input mdInput type="password" placeholder="මුරපදය *" name="password" id="password"
+                   (focusout)="passCheck()">
             <small *ngIf="pwderr">{{pwderr}}</small>
           </md-input-container>
         </td>
         <td>
           <md-input-container class="full-width" [ngClass]="{'mat-input-invalid':pwderr}">
-            <input mdInput type="password" placeholder="මුරපදය යළි ටයිප් කරන්න *" name="password2" id="confirmpwd" (focusout)="passCheck()">
+            <input mdInput type="password" placeholder="මුරපදය යළි ටයිප් කරන්න *" name="password2" id="confirmpwd"
+                   (focusout)="passCheck()">
           </md-input-container>
         </td>
       </tr>
@@ -87,8 +93,12 @@
 
 
     <button class="bgc-blue-500 tc-blue-50" style="margin-top: 30px; width: 30%;"
-    md-raised-button (click)="register()" tapSound="button" i18n="Register button text@@regBtnTxt">ලියාපදිංචි වන්න</button>
-    <button class="bgc-grey-400" md-raised-button (click)="login()" style="width: 30%;" tapSound="button" i18n="Login button text@@RegBtnLogin">ඇතුල් වන්න</button>
+            md-raised-button (click)="register()" tapSound="button" i18n="Register button text@@regBtnTxt">ලියාපදිංචි
+      වන්න
+    </button>
+    <button class="bgc-grey-400" md-raised-button (click)="login()" style="width: 30%;" tapSound="button"
+            i18n="Login button text@@RegBtnLogin">ඇතුල් වන්න
+    </button>
 
   </div>
 </div>
