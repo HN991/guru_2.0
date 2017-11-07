@@ -18,6 +18,12 @@
         background-size: contain;
         margin-top: 20px;
         padding-top: 100px;
+      .bd-input{
+       /deep/ .mat-input-placeholder{
+         font-size: 20px;
+         margin-top: -3px;
+        }
+      }
     }
 
     .form-container{
