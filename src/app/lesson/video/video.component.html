@@ -1,4 +1,5 @@
-<vg-player #player class="videogular-container" (onPlayerReady)="onPlayerReady($event)" >
+<div *ngIf="error" style="text-align: center;">{{messageService.get('no_video')}}</div>
+<vg-player *ngIf="!error" #player class="videogular-container" (onPlayerReady)="onPlayerReady($event)" >
 <!--    <vg-overlay-play></vg-overlay-play>
     <vg-buffering></vg-buffering>
 
@@ -16,14 +17,10 @@
         <vg-volume></vg-volume>
 
         <vg-fullscreen></vg-fullscreen>
-    </vg-controls>-->
+    </vg-controls>
+-->
     <video controls controlsList="nodownload nofullscreen"
-           #myMedia
-           [vgMedia]="myMedia"
-           id="singleVideo"
-           class="singleVideo"
-           preload="auto"
-           crossorigin playsinline autoplay>
+           #myMedia [vgMedia]="myMedia" id="singleVideo" class="singleVideo" preload="auto" crossorigin playsinline autoplay>
         <source *ngFor="let video of sources" [src]="video.src" [type]="video.type">
     </video>
 </vg-player>

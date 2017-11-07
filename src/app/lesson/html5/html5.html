@@ -1,4 +1,5 @@
-<div id="animation_container">
+<div *ngIf="error === true" style="text-align: center;">{{messageService.get('no_html_activity')}}</div>
+<div [style.display]="error === true ? 'none' : 'block' " id="animation_container">
     <canvas id="html5-canvas"></canvas>
     <div id="dom_overlay_container">
 </div>
