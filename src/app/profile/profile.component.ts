@@ -214,7 +214,7 @@ export class ProfileComponent implements OnInit {
       if(color === null){
         color = '#cecece';
       }
-      this.addNewStyle(`#${id} /deep/ path {color:${color} !important; stroke:${color} !important; fill:${color} !important; }`)
+      this.addNewStyle(`#${id} path {color:${color} !important; stroke:${color} !important; fill:${color} !important; }`)
     }
   }
 

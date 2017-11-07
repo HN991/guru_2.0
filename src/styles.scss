@@ -301,7 +301,7 @@ app-home {
 }
 
 md-icon.svg.gray {
-  /deep/ * {
+   * {
     color: #c2c2c2 !important;
     stroke: #c2c2c2 !important;
     fill: #c2c2c2 !important;
