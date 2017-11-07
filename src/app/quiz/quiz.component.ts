@@ -149,7 +149,7 @@ export class QuizComponent implements OnInit, OnDestroy {
       let r = ChapterListService.getChapterById(this.chapterid).then(r=>{
         U = r.units.size;                   // get units count for the specific chapter
         r.units.forEach((element:any) => {
-            L += element.lessons.length;      // get lessons count for the specific chapter
+            L += element.lessons.size;      // get lessons count for the specific chapter
         });
         resolve(L + Math.pow(U, 2));                     // calculate and return complexity value based on (C = L + U^2)
       });
@@ -495,8 +495,9 @@ export class QuizComponent implements OnInit, OnDestroy {
     ]);
 
     if (this.unitid == undefined)       
-    this.userDB.updateKnowladge(this.chapterid, this.unitid, this.lessonid, Knowladge, c_grade);
-    else this.userDB.updateChapterKnowladge(this.chapterid, Knowladge, c_grade);
+      this.userDB.updateChapterKnowladge(this.chapterid, Knowladge, c_grade);
+    else
+      this.userDB.updateKnowladge(this.chapterid, this.unitid, this.lessonid, Knowladge, Number(c_grade));
     // ------------------------------------------
 
     let key:string = this.userKey+subPath;

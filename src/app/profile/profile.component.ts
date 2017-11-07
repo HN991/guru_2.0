@@ -239,7 +239,7 @@ export class ProfileComponent implements OnInit {
         knw = knw.slice(knw.length-100, knw.length);
         grd = grd.slice(grd.length-100, grd.length);
         for (var index = 0; index < knw.length; index++) {
-          labels.push(index);
+          labels.push(index+1);
           xdata[index] = knw[index];
           xGrade[index] = grd[index];
         }
@@ -247,9 +247,9 @@ export class ProfileComponent implements OnInit {
           xdata[index] = knw[index];
         }
 
-        labels.shift();
+        /* labels.shift();
         xdata.shift();
-        xGrade.shift();
+        xGrade.shift(); */
 
         /* this.chartLabels = labels;
         this.chartData = [{data: xdata, label: 'Marks'}]; */
