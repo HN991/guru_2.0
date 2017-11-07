@@ -29,7 +29,6 @@ export class UserdbService extends PouchDBService {
     });
   }
 
-
   private hexencode(str){
     let hex, i;
     let result = '';
@@ -39,6 +38,7 @@ export class UserdbService extends PouchDBService {
     }
     return result;
   }
+
   // tslint:disable-next-line:member-ordering
   public init(){
     console.log('Initialize the user db', LogginService.userData.userName);
@@ -140,54 +140,20 @@ export class UserdbService extends PouchDBService {
       // get unit count that actually have knowladge
       let unitCount = map[c_id].units.length - 1;
       
-/*       let unitKnow = 0, unitGrade = 0;
-      for (let index = 1; index < lessonCount+1; index++) {
-        if (index !== l_id){
-          let lesson = map[c_id].units[u_id].lessons[index];
-          
-          if (lesson !== undefined 
-            && lesson.knowladge[lesson.knowladge.length - 1]) 
-            unitKnow += lesson.knowladge[lesson.knowladge.length - 1];
-          
-            if (lesson !== undefined 
-            && lesson.grade[lesson.grade.length - 1]) 
-            unitGrade += Number(lesson.grade[lesson.grade.length - 1]);
-        }
-      }
-      unitKnow = unitKnow/lessonCount;
-      map[c_id].units[u_id].knowladge.push(unitKnow);
-      map[c_id].units[u_id].grade.push(unitGrade);
 
-      let chapterKnow = 0, chapterGrade = 0;
-      for (let index = 1; index < unitCount+1; index++) {
-        if (index !== u_id){
-          let unit = map[c_id].units[index];
-
-          if (unit !== undefined && unit !== null && 
-            unit.knowladge[unit.knowladge.length - 1] !== undefined) 
-              chapterKnow += unit.knowladge[unit.knowladge.length - 1];
-
-          if (unit !== undefined && unit !== null && 
-            unit.grade[unit.grade.length - 1] !== undefined) 
-              chapterGrade += Number(unit.grade[unit.grade.length - 1]);
-        }
-      }
-      chapterKnow = chapterKnow/unitCount;
-
-      map[c_id].knowladge.push(chapterKnow);
-      map[c_id].grade.push(chapterGrade); 
-*/
 
       let unitKnow = 0, unitGrade = 0;
       for (let i = 1; i <= lessonCount; i++) {
         let ks = 0, gs = 0;
         let k = map[c_id].units[u_id].lessons[i].knowladge;
-        for (let j = 0; j < k.length; j++) if (k !== undefined) ks += k[j];        
+        for (let j = 0; j < k.length; j++) 
+          if (k !== undefined && k[j] !== null && !isNaN(k[j])) ks += k[j];
         ks = ks/k.length;
         unitKnow += ks;
 
         let g = map[c_id].units[u_id].lessons[i].grade;
-        for (let j = 0; j < g.length; j++) if (g !== undefined) gs += g[j];
+        for (let j = 0; j < g.length; j++) 
+          if (g !== undefined && g[j] !== null && !isNaN(g[j])) gs += g[j];
         gs = gs/g.length;
         unitGrade += gs;
       }
@@ -200,12 +166,14 @@ export class UserdbService extends PouchDBService {
       for (let i = 1; i <= unitCount; i++) {
         let ks = 0, gs = 0;
         let k = map[c_id].units[i].knowladge;
-        for (let j = 0; j < k.length; j++) if (k !== undefined) ks += k[j];
+        for (let j = 0; j < k.length; j++) 
+          if (k !== undefined && k[j] !== null && !isNaN(k[j])) ks += k[j];
         ks = ks/k.length;
         chapterKnow += ks;
       
         let g = map[c_id].units[i].grade;
-        for (let j = 0; j < g.length; j++) if (g !== undefined) gs += g[j];
+        for (let j = 0; j < g.length; j++) 
+          if (g !== undefined && g[j] !== null && !isNaN(g[j])) gs += g[j];
         gs = gs/g.length;
         chapterGrade += gs;
       }

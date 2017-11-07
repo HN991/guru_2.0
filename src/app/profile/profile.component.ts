@@ -240,11 +240,11 @@ export class ProfileComponent implements OnInit {
         grd = grd.slice(grd.length-100, grd.length);
         for (var index = 0; index < knw.length; index++) {
           labels.push(index+1);
-          xdata[index] = knw[index];
-          xGrade[index] = grd[index];
+          xdata[index] = isNaN(knw[index]) ? 0 : knw[index];
+          xGrade[index] = isNaN(grd[index]) ? 0 : grd[index];
         }
         for (var index = 0; index < knw.length; index++) {
-          xdata[index] = knw[index];
+          xdata[index] = isNaN(knw[index]) ? 0 : knw[index];
         }
 
         /* labels.shift();

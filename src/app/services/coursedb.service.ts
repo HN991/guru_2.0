@@ -361,6 +361,8 @@ export class ChapterListService {
   private static unitDB;
   private static userDbService;
 
+  public static EVENT_KNOWLEDGE_UPDATED = 'KNOWLEDGE_UPDATED';
+
   public static events: EventEmitter <any> = new EventEmitter();
 
   public static instance: ChapterListService;
@@ -435,7 +437,61 @@ export class ChapterListService {
       }
       if (this.knowladgeBuildOnce) return; else this.knowladgeBuildOnce = true;
 
-      let _chapters:List<Chapter> = List<Chapter>();
+      let chapterList:List<Chapter> = List<Chapter>();
+      this.userDbService.getKnowladge().then(map=>{
+        ChapterListService._db.forEach((chap: Chapter) => {
+          let k:any = -1;
+          if (map[chap.id] !== undefined){
+            k = map[chap.id].knowladge;
+            k = k[k.length-1];
+            if (k !== undefined && !isNaN(k)){
+              chap = chap.setKnowladge(k);
+              chap = chap.setKnowladgeColor(this.userDbService.getKnowladgeColor(k));
+
+              let unitList:List<Unit> = List<Unit>();
+              chap.units.forEach( (unit:Unit) => {
+                let k:any = -1;
+                if (map[chap.id].units !== undefined && 
+                    map[chap.id].units[unit.id] !== undefined){
+                  k = map[chap.id].units[unit.id].knowladge;
+                  k = k[k.length-1];
+                  if (k !== undefined && !isNaN(k)){
+
+                    unit = unit.setKnowladge(k);
+                    unit = unit.setKnowladgeColor(this.userDbService.getKnowladgeColor(k));
+
+                    let lessonList:List<Lesson> = List<Lesson>();
+                    unit.lessons.forEach( (lesson:Lesson) => {
+                      let k:any = -1;
+                      if (map[chap.id].units[unit.id].lessons !== undefined && 
+                          map[chap.id].units[unit.id].lessons[lesson.id] !== undefined){
+                        k = map[chap.id].units[unit.id].lessons[lesson.id].knowladge;
+                        k = k[k.length-1];
+                        if (k !== undefined && !isNaN(k)){                          
+                          lesson = lesson.setKnowladge(k);
+                          lesson = lesson.setKnowladgeColor(this.userDbService.getKnowladgeColor(k));
+                        }
+                        lessonList = lessonList.push(lesson);
+                      }
+                    });
+
+                    unit = unit.setLessons(lessonList);
+                  }
+                }
+                unitList = unitList.push(unit);
+              });
+              chap = chap.setUnits(unitList);
+            }
+          }
+          chapterList = chapterList.push(chap);          
+        });
+        ChapterListService._db = chapterList;
+      });
+
+      setTimeout(() => { 
+        ChapterListService.events.emit(ChapterListService.EVENT_KNOWLEDGE_UPDATED);
+      }, 1000);
+      
       ChapterListService._db.forEach((chap: Chapter) => {
         // get chapter knowladge
         this.userDbService.getChapterKnowladge(chap.id).then((k: number) => {
@@ -469,9 +525,11 @@ export class ChapterListService {
             });
           }
         });
+
+
       });
 
-      
+
     }, 100);
   }
 
@@ -492,16 +550,19 @@ export class ChapterListService {
   static getChapterById(cid) {
     return new Promise<Chapter>((resolve, reject) => {
       const index = this._db.findIndex((c: Chapter) => { return (Number(c.id) === Number(cid)) });
-      let item:Chapter = this._db.get(index);
-      
-      this.unitDB.getAllUinits(cid).then((uns: any) => {
-        item = item.setUnits(uns);
+      if (index !== -1) {
+        let item:Chapter = this._db.get(index);
         resolve(item);
+      } else 
+        reject(false);
+      
+      /* this.unitDB.getAllUinits(cid).then((uns: any) => {
+        item = item.setUnits(uns);
       }).catch(r => {
         //console.log(r);
         reject(false);
-      });
-    })
+      }); */
+    });
   }
 
   static getUnitById(cid, uid) {

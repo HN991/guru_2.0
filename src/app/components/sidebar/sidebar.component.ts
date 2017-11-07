@@ -46,6 +46,11 @@ export class SidebarComponent implements AfterViewInit {
 
   ngAfterViewInit() {
     if (LogginService.isLogged()) this.updateChapterList();
+    this.subscriptions.push( ChapterListService.events.subscribe(event =>{
+      if (event == ChapterListService.EVENT_KNOWLEDGE_UPDATED) {
+        this.updateChapterList();
+      };
+    }));
   }
   
   updateChapterList() {
