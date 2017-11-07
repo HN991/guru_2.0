@@ -52,11 +52,19 @@
           </md-input-container>
         </td>
         <td>
-          <md-input-container class="full-width" [ngClass]="{'mat-input-invalid':gradeerr}">
-            <input mdInput type="number" style="height: 24px;" placeholder="ශ්‍රේණිය *"
-            id="grade" (focusout)="gradeCheck()" name="grade" autocomplete="off" >
-            <small *ngIf="gradeerr">{{gradeerr}}</small>
-          </md-input-container>
+          <!--<md-input-container class="full-width" [ngClass]="{'mat-input-invalid':gradeerr}">-->
+            <!--<input mdInput type="number" style="height: 24px;" placeholder="ශ්‍රේණිය *"-->
+            <!--id="grade" (focusout)="gradeCheck()" name="grade" autocomplete="off" >-->
+            <!--<small *ngIf="gradeerr">{{gradeerr}}</small>-->
+          <!--</md-input-container>-->
+          <md-select  class="full-width" [ngClass]="{'mat-input-invalid':gradeerr}" placeholder="ශ්‍රේණිය *"
+ id="grade" (focusout)="gradeCheck()" name="grade" autocomplete="off"  tapSound="lesson">
+            <md-option>9</md-option>
+            <md-option>10</md-option>
+            <md-option>11</md-option>
+            <md-option>12</md-option>
+            <md-option>13</md-option>
+          </md-select>
         </td>
       </tr>
     </table>
