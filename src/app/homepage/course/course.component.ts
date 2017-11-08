@@ -22,7 +22,7 @@ export class CourseComponent implements OnInit {
   @Input() data: Chapter;
   @Input() units:any;
   @Output() callBack: EventEmitter<Object> = new EventEmitter();
-  poster:any;
+  poster:any = false;
   background:any;
 
   constructor(
@@ -55,16 +55,23 @@ subscriptions = [];
         this.pageService.updatePageTitle(this.data.name);
         this.iconService.buildUnitIcon(this.data.icon);
 
-        this.poster = undefined;
+        this.poster = false;
         let poster_url = 'assets/data/' + this.data.id + '/poster.png';
-        this.isFileExist(poster_url).then(()=>this.poster = poster_url);
+        this.isFileExist(poster_url).then(()=>{
+          this.poster = poster_url;
+          this.changeRef.markForCheck();
+        });
         
         let backgroundHTML:any = document.getElementsByClassName('background')[0];
         backgroundHTML.style.backgroundImage = 'none';
         let background_url = 'assets/data/' + this.data.id + '/background.jpg';
         this.background = background_url;
         backgroundHTML.style.backgroundImage = 'url()';
-        this.isFileExist(background_url).then(()=> backgroundHTML.style.backgroundImage = 'url('+ background_url +')' );
+        this.isFileExist(background_url).then(()=> {
+          backgroundHTML.style.backgroundImage = 'url('+ background_url +')';
+          this.changeRef.markForCheck();
+        });
+        
         this.changeRef.markForCheck();
       });
     }));

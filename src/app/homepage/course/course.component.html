@@ -37,7 +37,7 @@
     <h3 class="md-headline tc-grey-50" i18n="Sub-header text@@crsParaTxtSubHed">ඉගෙනුම් පල</h3>
 
     <div layout="row">
-      <div flex="30" *ngIf="poster !== undefined">
+      <div flex="30" *ngIf="poster !== false">
         <div id="poster" [style.background-image]="'url('+poster+')'"></div>
       </div>
       <div flex>
