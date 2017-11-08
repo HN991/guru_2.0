@@ -1,4 +1,5 @@
-import { ViewChild, Renderer, ElementRef, Component, OnInit, EventEmitter, Input, Output, OnDestroy, HostListener } from '@angular/core';
+import { ViewChild, Renderer, ElementRef, Component, OnInit, EventEmitter, 
+  Input, Output, OnDestroy, HostListener, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import { PageService } from '../services/page.service';
 import { UserdbService } from '../services/userdb.service';
 import { User, LogginService } from '../services/loggin.service';
@@ -21,7 +22,8 @@ import { Lesson } from '../models/lesson.model';
 @Component({
   selector: 'app-profile',
   templateUrl: './profile.component.html',
-  styleUrls: ['./profile.component.scss']
+  styleUrls: ['./profile.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProfileComponent implements OnInit {
   // @Input() data: any;
@@ -129,6 +131,7 @@ export class ProfileComponent implements OnInit {
     private logginService: LogginService,
     public sanitizer: DomSanitizer,
     private ng2ImgMax: Ng2ImgMaxService,
+    private changeRef: ChangeDetectorRef,
     private renderer:Renderer
   ) {
     ChapterListService.AllChapters().then((chaps:Chapter[])=>{
@@ -139,16 +142,12 @@ export class ProfileComponent implements OnInit {
           this.updateColor(`profile_chapter_${element.id}`);
         });
       });
-      console.log(this.chapters);
+      this.changeRef.markForCheck();
     });
 
     this.logginService.getUser()
-    .then((u:User)=>
-    this.user = u )
+    .then((u:User)=> this.user = u )
     .catch(r=>console.log(r));
-
-    console.log('height', document.documentElement.clientHeight);
-
   }
 
   @HostListener('window:resize')
@@ -159,31 +158,29 @@ export class ProfileComponent implements OnInit {
 
   openFileDialog(){
     let event = new MouseEvent('click', {bubbles: true});
-    this.renderer.invokeElementMethod(
-        this.fileInput.nativeElement, 'dispatchEvent', [event]);
+    this.renderer.invokeElementMethod(this.fileInput.nativeElement, 'dispatchEvent', [event]);
   }
 
   onProfileImageChange(event){
     console.log("File ", event);
     const image = event.target.files[0];
-      this.ng2ImgMax.resizeImage(image, 125, 125).subscribe(
-        result => {
-          const uploadedImage = new File([result], result.name);
-          this.getImagePreview(uploadedImage);
-        },
-        error => {
-          console.log('😢 Oh no!', error);
-        }
-      );
+    this.ng2ImgMax.resizeImage(image, 125, 125).subscribe(
+      result => {
+        const uploadedImage = new File([result], result.name);
+        this.getImagePreview(uploadedImage);
+      },
+      error => {
+        console.log('😢 Oh no!', error);
+      }
+    );
   }
 
   getImagePreview(file: File) {
     const reader: FileReader = new FileReader();
     reader.onload = (e:any) => {
       this.user.image = e.target.result;
-
-    this.logginService.updateUserProfile(this.user);
-
+      this.logginService.updateUserProfile(this.user);
+      this.changeRef.markForCheck();
     };
     reader.readAsDataURL(file);
   }
@@ -199,7 +196,8 @@ export class ProfileComponent implements OnInit {
     .then(result => {
       const cnt = result.docs.length;
       this.progress = Math.ceil(cnt * 100/ 500);
-    })
+      this.changeRef.markForCheck();
+    });
   }
 
   ngOnDestroy(){
@@ -256,18 +254,24 @@ export class ProfileComponent implements OnInit {
 
         setTimeout(()=>{
           setTimeout(()=>this.lineChartLabels = labels);
-          setTimeout(()=>this.lineChartData = [
-            {data: xGrade, label: 'Marks'},
-            {data: xdata, label: 'Knowladge'}
-          ], 100);
+          setTimeout(()=>{
+            this.lineChartData = [
+              {data: xGrade, label: 'Marks'},
+              {data: xdata, label: 'Knowladge'}
+            ];
+            this.changeRef.markForCheck();
+          }, 100);
         });
         this.chart_loded = true;
       } else {
         this.chart_msg = 'පරික්ෂණ දත්ත නොමැත';
       }
+
+      this.changeRef.markForCheck();
     }).catch(r=>{
       console.log(r);
       this.chart_msg = 'පරික්ෂණ දත්ත නොමැත';
+      this.changeRef.markForCheck();
     });
   }
 
@@ -287,6 +291,7 @@ export class ProfileComponent implements OnInit {
       dialogRef.componentInstance.image = user.image;
 
       let ds = dialogRef.afterClosed().subscribe(val => {
+        this.changeRef.markForCheck();
         ds.unsubscribe();
       });
     });
