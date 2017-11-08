@@ -31,6 +31,7 @@
         "../node_modules/tinymce/plugins/link/plugin.js",
         "../node_modules/tinymce/plugins/paste/plugin.js",
         "../node_modules/tinymce/plugins/table/plugin.js",
+        "../node_modules/tinymce/plugins/advlist/plugin.js",
         "../node_modules/blueimp-canvas-to-blob/js/canvas-to-blob.min.js"
       ],
       "environmentSource": "environments/environment.ts",

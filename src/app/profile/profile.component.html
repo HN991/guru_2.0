@@ -2,7 +2,8 @@
   <div>
     <md-card>
       <div  id="profile-top">
-          <input #fileInput type="file" hidden id="profImage" visbility="hidden" (change)="onProfileImageChange($event)" />
+          <input #fileInput type="file" hidden id="profImage" visbility="hidden"
+           (change)="onProfileImageChange($event)" />
 
 
       <div  class="profile-pic div-border">
@@ -22,9 +23,9 @@
 
             </div>
 
-            <div style="display: table-cell; vertical-align: middle; padding-left: 20px;">
-              <p>{{user ? user.fullName : ''}}</p>
-              <p i18n="Points text@@profilePointPara">Points {{points}}</p>
+            <div class="user-details">
+              <span>{{user ? user.fullName : ''}}</span>
+              <span i18n="Points text@@profilePointPara">Points {{points}}</span>
             </div>
 
           </div>
@@ -45,13 +46,9 @@
           </div>
         </div> -->
 
-        <div  class="process div-border" >
-        <div style="position: relative ;    position: relative;
-    width: 100px;
-    height: 100px;
-    margin: 14px auto;">
+        <div class="process div-border" >
+          <div class="process-wrapper">
             <md-progress-spinner
-
                 width="150"
                 height="150"
                 [strokeWidth]="4"
@@ -59,21 +56,22 @@
                 mode="determinate"
                 [value]="100" style="width: auto; height: 130px"
                 style="position: absolute" class="shadow-progress">
-              </md-progress-spinner>
-                <md-progress-spinner
-                width="150"
-                height="150"
-                [strokeWidth]="4"
-                mode="determinate"
-                color="black"
-                [value]="progress" style="width: auto; height: 130px"
-                style="position: absolute">
-              </md-progress-spinner>
-        </div>    
-          <span class="overall-progress">
-              <span class="progress-value">{{progress}}%</span>
-            <p class="process-title" i18n="Profile process text@@profileParaProcess">Overall Process</p>
-          </span>
+            </md-progress-spinner>
+            <md-progress-spinner
+              width="150"
+              height="150"
+              [strokeWidth]="4"
+              mode="determinate"
+              color="black"
+              [value]="progress" style="width: auto; height: 130px"
+              style="position: absolute">
+            </md-progress-spinner>
+            
+            <span class="overall-progress">
+                <span class="progress-value">{{progress}}%</span>
+              <p class="process-title" i18n="Profile process text@@profileParaProcess">Overall Process</p>
+            </span>
+          </div>
         </div>
 
        
