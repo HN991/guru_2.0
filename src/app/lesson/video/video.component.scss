@@ -1,7 +1,20 @@
-vg-player{
-    background-color: #ffffff;
+:host{
+    vg-player{
+        background-color: #ffffff;
+    }
+    
+    .videogular-container{
+        height: calc(100% - 32px); 
+    }
+    
+    .not-found{
+        position: absolute;
+        text-align: center;
+        margin: 0 auto;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        top: 50%;
+    }
 }
 
-.videogular-container{
-    height: calc(100% - 32px); 
-}

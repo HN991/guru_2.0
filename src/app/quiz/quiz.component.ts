@@ -62,7 +62,7 @@ export class QuizComponent implements OnInit, OnDestroy {
 
   @Input() quizcount:any = 0;
 
-  status:string = "Loading ..."
+  status:string = "පූරණය වෙමින් ..."
 
   quizExceptions:Array<any> = [];
   AdaptiveLearningService
@@ -226,7 +226,7 @@ export class QuizComponent implements OnInit, OnDestroy {
         }
       }).catch(r=>console.log(r));
     } else {
-      this.status = 'No quiz available.';
+      this.status = MessageService.get('no_quizes');
     }
   }
 
@@ -274,7 +274,7 @@ export class QuizComponent implements OnInit, OnDestroy {
         this.pageService.setState('QUIZ_INPROGRESS');
       } else {
         question_bank = [];
-        this.status = 'No quiz available.';
+        this.status = MessageService.get('no_quizes');
         this.pageService.setState('QUIZ_NOQUIZ');
       }
 
