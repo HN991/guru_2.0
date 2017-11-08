@@ -22,7 +22,7 @@ export class RegisterComponent implements OnInit {
     // pdb.databaseName = "_users";
     // pdb.init();
   }
-
+  selectedValue:string;
   unameerr:any=false;
   fnameerr:any=false;
   emailerr:any=false;
@@ -82,8 +82,10 @@ export class RegisterComponent implements OnInit {
 
   gradeCheck(){
     this.gradeerr= false;
-    let test = (<HTMLInputElement>document.getElementById('grade')).value; 
+    //let test = (<HTMLInputElement>document.getElementById('grade')).value; 
+    let test =document.getElementById("grade").querySelector(".mat-select-value-text").innerHTML;
     if(test == "") this.gradeerr = "ශ්‍රේණිය අවශ්‍යයි";
+    this.selectedValue = test;
     return this.gradeerr;
   }
 
@@ -97,14 +99,18 @@ export class RegisterComponent implements OnInit {
     }
     return this.pwderr;
   }
-
+  setGrade(grade){
+    this.selectedValue=grade;
+   
+  }
   register() {
     let uname = (<HTMLInputElement>document.getElementById("uname")).value.toLowerCase();
     let fname = (<HTMLInputElement>document.getElementById("fname")).value; 
     let email = (<HTMLInputElement>document.getElementById("email")).value; 
     let school = (<HTMLInputElement>document.getElementById("school")).value; 
     let dob = (<HTMLInputElement>document.getElementById("bday")).value; 
-    let grade = (<HTMLInputElement>document.getElementById("grade")).value; 
+   // let grade = (<HTMLInputElement>document.getElementById("grade")).value; 
+    let grade =this.selectedValue; 
     let password = (<HTMLInputElement>document.getElementById("password")).value;
     let confirmpassword = (<HTMLInputElement>document.getElementById("confirmpwd")).value; 
 
@@ -116,7 +122,7 @@ export class RegisterComponent implements OnInit {
     this.dobCheck();
     this.gradeCheck();
     this.passCheck();
-    
+    console.log(this.selectedValue);
     if (!this.unameerr && !this.fnameerr && !this.emailerr && 
         !this.schoolerr && !this.doberr && !this.gradeerr && !this.pwderr){
 

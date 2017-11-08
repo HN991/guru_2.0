@@ -45,12 +45,14 @@
     </div>
     <div class="form-container">
         <md-input-container class="full-width">
-            <input mdInput type="number" placeholder="ශ්‍රේණිය" id="grade" value="{{grade}}">
+            <input mdInput type="number" placeholder="ශ්‍රේණිය" (focusout)="gradeCheck()" id="grade" value="{{grade}}">
           </md-input-container>
           <p style="color:red">
               {{gradeerr}}
           </p>
     </div>
+
+   
 </div>
 <div class="clearfix"></div>
 </div>

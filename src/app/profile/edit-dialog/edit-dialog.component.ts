@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { MdDialog, MdDialogRef, MdInputModule } from '@angular/material';
+import { MdDialog, MdDialogRef, MdInputModule ,MdSelectModule } from '@angular/material';
 import { User, LogginService } from '../../services/loggin.service';
 import { UserdbService } from '../../services/userdb.service';
 import { Ng2ImgMaxService } from 'ng2-img-max';
@@ -20,7 +20,7 @@ export class EditDialogComponent implements OnInit {
   school;
   birthday;
   grade;
-  
+  selectedValue;
 
   pwderr;
   fnameerr;
@@ -71,7 +71,9 @@ unameerr:any;
     this.email = (<HTMLInputElement>document.getElementById('email')).value; 
     this.school = (<HTMLInputElement>document.getElementById('school')).value; 
     this.birthday = (<HTMLInputElement>document.getElementById('bday')).value; 
-    this.grade = (<HTMLInputElement>document.getElementById('grade')).value; 
+    if(this.gradeerr ==false || this.gradeerr== ""){
+      this.grade = (<HTMLInputElement>document.getElementById('grade')).value; 
+    }
     let uname ="";
     if(this.isLoggedGuest && this.syncuseronline){
       uname = (<HTMLInputElement>document.getElementById('uname')).value; 
@@ -164,5 +166,27 @@ unameerr:any;
           }).catch(r=>console.log(r));
         }
       }
+  setGrade(grade){
+    this.selectedValue=grade;
+   
+  }
+   gradeCheck(){
+    this.gradeerr= false;
+    let test = (<HTMLInputElement>document.getElementById('grade')).value; 
+   // let test =document.getElementById("grade").querySelector(".mat-select-value-text").innerHTML;
+    
+    if(Number(test) < 1 || Number(test) > 13 ){
+       this.gradeerr = "ශ්‍රේණිය 1ත් 13ත් අතර විය යුතුයි";
+        this.selectedValue = this.grade;
+    }else{
+      this.gradeerr ="";
+      this.selectedValue = test;
+    }
+    if(test == ""){
+     this.gradeerr = "ශ්‍රේණිය අවශ්‍යයි";
+      this.selectedValue = this.grade;
+    }
+    return this.gradeerr;
+  }
 
 }
