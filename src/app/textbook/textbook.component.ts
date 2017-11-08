@@ -105,30 +105,17 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
         
         if (pageData[3] !== undefined && Number(pageData[3]) > 0 && Number(pageData[3]) < 1000 ) {
           this.c_lesson = Number(pageData[3]);
-
           this.tmpUrl += `${this.c_lesson}/`;
-
-          const value = {chapter: pageData[1], unit: pageData[2], lesson: pageData[3], page: null};
-          if (pageData[4] != undefined && Number(pageData[4]) > 0 && Number(pageData[4]) < 1000 ) {
-            this.currentPage = Number(pageData[4]);
-            this.tmpUrl += `${this.currentPage}`;
-            value.page = pageData[4];
-          }
         } else
           this.c_lesson = 0;
-
-        if (this.type == TextbookComponent.TEXTBOOK){
-          this.activate_hand(null);
-            ChapterListService.getLessonById(Number(this.c_chapter), Number(this.c_unit), Number(this.c_lesson))
-            .then(lesson=>{
-              if (typeof lesson.textbook == "string"){
-                this.loadPage(lesson.textbook, this.currentPage);
-              }
-          })
-        } else {
-          if (this.type == 'shortnote') this.activate_hand(null);
-          setTimeout(()=>this.initBookPage());
+          
+        this.currentPage = null;
+        if (pageData[4] != undefined && Number(pageData[4]) > 0 && Number(pageData[4]) < 1000 ) {
+          this.currentPage = Number(pageData[4]);
+          this.tmpUrl += `${this.currentPage}`;
         }
+
+        
 
       }));
   }
@@ -216,7 +203,19 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
       }
     }));
 
-    this.buildPageCache();
+    if (this.type == TextbookComponent.TEXTBOOK){
+      this.activate_hand(null);
+        ChapterListService.getLessonById(Number(this.c_chapter), Number(this.c_unit), Number(this.c_lesson))
+        .then(lesson=>{
+          if (typeof lesson.textbook == "string"){
+            this.loadPage(lesson.textbook, this.currentPage);
+          }
+      })
+    } else {
+      if (this.type == 'shortnote') this.activate_hand(null);
+      setTimeout(()=>this.initBookPage());
+    }
+
   }
 
   ngOnDestroy() {
@@ -274,22 +273,23 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
     if (basePage){
       this.currentPage = basePage - 1;
     }
+    this.buildPageCache();    
     this.initBookPage();
 }
 
   initBookPage(){
-    this.canGoPrevious = (this.currentPage > 0);
-    this.canGoNext = (this.currentPage < this.pages[this.currentBook].length - 1);
-
     if (this.type !== TextbookComponent.TEXTBOOK){
       this.canGoPrevious = false;
       this.canGoNext = false;
-    }
+    } else {
+      this.canGoPrevious = (this.currentPage > 0);
+      this.canGoNext = (this.currentPage < this.pages[this.currentBook].length - 1);
 
-    if (this.pages[this.currentBook][this.currentPage] == undefined) {
-      this.nextPage();
-    }
 
+      if (this.pages[this.currentBook][this.currentPage] == undefined) {
+        this.nextPage();
+      }
+    }
     let url = this.pages.length > 0 ? this.pages[this.currentBook][this.currentPage].url : '';
     if (this.type !== TextbookComponent.TEXTBOOK){
       url = `shortnotes/${this.c_chapter}_${this.c_unit}.jpg`;
