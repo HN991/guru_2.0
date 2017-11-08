@@ -587,7 +587,7 @@ export class QuizComponent implements OnInit, OnDestroy {
   exitExam(){
     AlertService.alert(this.messageService.get('quit'), this.messageService.get('leave_knowledge_test'), 
     [AlertService.BTN_CONFIRM, AlertService.BTN_NOTCONFIRM]).then(ret=>{
-      if (ret == AlertService.BTN_YES) this.processResult();
+      if (ret == AlertService.BTN_CONFIRM) this.processResult();
     });
   }
 
