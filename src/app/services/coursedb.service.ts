@@ -402,12 +402,14 @@ export class ChapterListService {
               chapterList = chapterList.push(item);
               if (i === chaps.size) {
                 ChapterListService._db = chapterList;
+                console.log(ChapterListService._db);
                 resolve(true);
               }
               i++;
             }).catch(e => { 
               if (i === chaps.size) {
                 ChapterListService._db = chapterList;
+                console.log(ChapterListService._db);
                 resolve(true);
               }
               i++;
@@ -486,6 +488,7 @@ export class ChapterListService {
           chapterList = chapterList.push(chap);          
         });
         ChapterListService._db = chapterList;
+        console.log(ChapterListService._db);        
       });
 
       setTimeout(() => { 

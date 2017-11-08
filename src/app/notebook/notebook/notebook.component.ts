@@ -10,6 +10,10 @@ import { Lesson } from '../../models/lesson.model';
 
 import 'tinymce';
 import 'tinymce/themes/modern';
+import 'tinymce/plugins/link';
+import 'tinymce/plugins/paste';
+import 'tinymce/plugins/table';
+import 'tinymce/plugins/advlist';
 
 declare var tinymce: any;
 @Component({
@@ -145,6 +149,7 @@ getdataTextbook:any={
       height: (this.notbookarea.nativeElement.clientHeight -148),
       menubar:false,
       statusbar:false,
+      plugins: ['advlist', 'link', 'paste', 'table'],
       setup: editor => {
         this.editor = editor;
         this.editor.on('keyup', () => {

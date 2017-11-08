@@ -1,4 +1,5 @@
-#animation_container{
+:host{ 
+  #animation_container{
     width: 100%; 
     height: calc(100% - 25px); 
     position: relative;
@@ -15,4 +16,16 @@
       overflow:hidden; 
       display: block;
     }
+  }
+
+  .not-found{
+    position: absolute;
+    text-align: center;
+    margin: 0 auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    top: 50%;
+  }
 }
+

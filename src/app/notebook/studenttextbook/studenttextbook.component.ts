@@ -1,17 +1,19 @@
-import { Component, OnInit,
-  OnDestroy,
-  AfterViewInit,
-  EventEmitter,
-  Input,
-  Output } from '@angular/core';
+import { Component, OnInit, OnDestroy, AfterViewInit, EventEmitter, Input, Output } from '@angular/core';
 import { MdDialog, MdDialogRef, MdInputModule } from '@angular/material';
-import { Headers, Http }                from '@angular/http';
-import {Observable} from 'rxjs/Rx';
+import { Headers, Http } from '@angular/http';
+import { Observable } from 'rxjs/Rx';
 import { StudenttextbookDBService }  from '../../services/studenttextbook.dbservice.service';
-import 'tinymce';
-import 'tinymce/themes/modern';
+
 import { ChapterListService } from '../../services/coursedb.service';
 import { UserdbService } from '../../services/userdb.service';
+
+import 'tinymce';
+import 'tinymce/themes/modern';
+import 'tinymce/plugins/link';
+import 'tinymce/plugins/paste';
+import 'tinymce/plugins/table';
+import 'tinymce/plugins/advlist';
+
 declare var tinymce: any;
 
 @Component({
@@ -20,29 +22,29 @@ declare var tinymce: any;
   styleUrls: ['./studenttextbook.component.scss']
 })
 
-
 export class StudenttextbookComponent implements OnInit {
 
-@Input() elementId: String;
-@Output() onEditorKeyup = new EventEmitter<any>();
-chapter:Number;
-chaptername:string;
-units:Number;
-unitsname:string;
-lesson:Number;
-lessonname:string;
-slide:string;
-text:string="";
-getdataTextbook:any={
-"chapter":"",
-"chaptername":"",
-"units":"",
-"unitsname":"",
-"lesson":"",
-"lessonname":"",
-"data":""};
-parentElementHeight=0;
-parentElementWidth=0;
+  @Input() elementId: String;
+  @Output() onEditorKeyup = new EventEmitter<any>();
+  chapter:Number;
+  chaptername:string;
+  units:Number;
+  unitsname:string;
+  lesson:Number;
+  lessonname:string;
+  slide:string;
+  text:string="";
+  getdataTextbook:any={
+  "chapter":"",
+  "chaptername":"",
+  "units":"",
+  "unitsname":"",
+  "lesson":"",
+  "lessonname":"",
+  "data":""};
+  parentElementHeight=0;
+  parentElementWidth=0;
+
   constructor(public dialogRef: MdDialogRef<StudenttextbookComponent>
   ,public http: Http, private userDB: UserdbService) { 
   }
@@ -85,31 +87,34 @@ parentElementWidth=0;
         this.addeditor();
     });
   }
+
   ngAfterViewInit() {
 
   }
-private addeditor(){
-    console.log(this.getdataTextbook.data);
-    StudenttextbookDBService.studentTextBook$.emit(true);
-    tinymce.init({
-      selector: '#my-notetextbox',
-      skin_url: 'assets/skins/lightgray',
-      width:'95vw',
-      menubar:false,
-      statusbar:false,
-      height:(this.parentElementHeight-174),
-      setup: editor => {
-        this.editor = editor;
-        editor.on('keyup', () => {
-          const content = editor.getContent();
-          this.onEditorKeyup.emit(content);
-        });
-       
-      },
-    });
-    tinymce.activeEditor.setContent(this.getdataTextbook.data);
-}
-ngOnDestroy() {
+
+  private addeditor(){
+      console.log(this.getdataTextbook.data);
+      StudenttextbookDBService.studentTextBook$.emit(true);
+      tinymce.init({
+        selector: '#my-notetextbox',
+        skin_url: 'assets/skins/lightgray',
+        width:'95vw',
+        menubar:false,
+        statusbar:false,
+        plugins: ['advlist', 'link', 'paste', 'table'],
+        height:(this.parentElementHeight-174),
+        setup: editor => {
+          this.editor = editor;
+          editor.on('keyup', () => {
+            const content = editor.getContent();
+            this.onEditorKeyup.emit(content);
+          });
+        
+        },
+      });
+      tinymce.activeEditor.setContent(this.getdataTextbook.data);
+  }
+  ngOnDestroy() {
     this.savenotebook()
     tinymce.remove(this.editor);
     StudenttextbookDBService.studentTextBook$.emit(false);
@@ -138,7 +143,7 @@ ngOnDestroy() {
   }
 
   response(response){
-      this.dialogRef.close(response);
+    this.dialogRef.close(response);
   }
 }
 

@@ -1,4 +1,5 @@
-<div class="home-info" layout="column">
+<div class="home-info">
+
   <div>
     <div class="extra-buttons" layout-margin>
       <h3 class="md-headline tc-grey-50 data-name" *ngIf="data">{{data.name}}</h3>
@@ -15,7 +16,7 @@
     </div>
   </div>
 
-  <div id="section2" flex>
+  <div id="section2">
     <br>
     <h3 class="md-headline tc-grey-50" i18n="Header text@@crsHeaderTxt">පාඩමේ අනු කොටස්</h3>
     <div layout="row">
@@ -32,12 +33,12 @@
 
   <span class="hr" style="margin: 20px 0px;"></span>
 
-  <div id="section1" flex style="margin-bottom: 15px;">
+  <div id="section1" style="margin-bottom: 15px;">
 
     <h3 class="md-headline tc-grey-50" i18n="Sub-header text@@crsParaTxtSubHed">ඉගෙනුම් පල</h3>
 
     <div layout="row">
-      <div flex="30" *ngIf="poster !== undefined">
+      <div flex="30" *ngIf="poster !== false">
         <div id="poster" [style.background-image]="'url('+poster+')'"></div>
       </div>
       <div flex>

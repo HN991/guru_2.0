@@ -72,7 +72,7 @@ export class ViewComponent implements AfterViewInit {
   subscriptions = [];
   type;// = 'lesson';
   activityCount:number=0;
-  activityFound:boolean=true;
+  activityFound:boolean=false;
 
   constructor(private http: Http,
     private questionBankService: QuestionBankDBService,
@@ -101,6 +101,13 @@ export class ViewComponent implements AfterViewInit {
 
     }
 
+
+    /* if(this.activityCount == 0 && this.type == 'activities'){
+      this.activityFound = false;
+      this.loaded = true;
+    } else this.activityFound = true; */
+
+
   ngOnInit() {
     this.subscriptions.push (this.route.params.subscribe((value: Params) => {
       this.currentSlide = 0;
@@ -115,14 +122,24 @@ export class ViewComponent implements AfterViewInit {
           this.currentSlide = Number(value.slide)-1;
         ChapterListService.getLessonById(value.chapter,value.unit,value.id).then(l => {
           this.lesson = l;
+          for(let i=0; i < l.content.length; i++){
+            let e = l.content[i];
+            if (this.type == 'activities' && (e.type == "activity" || (e.activity === true && e.activity !== undefined))){
+              this.activityFound = true;
+              break;
+            }
+          };
+
           this.startSlides();
+          if(!this.activityFound && this.type == 'activities') this.loaded = true;
+          if(this.type !== 'activities') this.activityFound = true;
         })
       } else {
         this.lesson = [];
         //let chap = ChapterListService.getChapterById(this.c_chapter);
         ChapterListService.getUnitById(this.c_chapter, this.c_unit).then(unit=>{
           this.lesson = new Lesson();
-          this.lesson.name = "Activities"
+          this.lesson.name = "Activities";
           this.lesson.content = [];
           //for(let u=1; u < chap.units.length; u++){
             //let unit = chap.units[u];
@@ -130,13 +147,17 @@ export class ViewComponent implements AfterViewInit {
               let lesson = unit.lessons[l];
               for(let c=0; c < lesson.content.length; c++){
               let content = lesson.content[c];
-                if (content.activity !== undefined && content.activity === true){
+                if (this.type == 'activities' && content.activity !== undefined && content.activity === true){
                   this.lesson.content.push(content);
+                  this.activityFound = true;
                 }
               };
             }
         })
         this.startSlides();
+        if(!this.activityFound && this.type == 'activities') this.loaded = true;
+        if(this.type !== 'activities') this.activityFound = true;
+        
         //}
       }
     }));
@@ -149,12 +170,10 @@ export class ViewComponent implements AfterViewInit {
   ngAfterViewInit() {
     //this.adaptiveService.test();
     //  this.fsToggle = setTimeout(()=>this.toggleFullscreen(), 3000);
-     if(this.activityCount==0 && this.type == 'activities'){
-            this.activityFound =false;
-            this.loaded=true;
-          }else{
-            this.activityFound =true;
-    }
+    /* if(this.activityCount == 0 && this.type == 'activities'){
+      this.activityFound = false;
+      this.loaded = true;
+    } else this.activityFound = true; */
   }
 
   ngOnDestroy(){

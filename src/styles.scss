@@ -143,6 +143,9 @@ button{
     transition: color 0s !important;
   }
 }
+.mce-container *{
+  transition: none;
+}
 md-list-item /deep/ .mat-list-item-content *{
 }
 .mat-list-item-content {
