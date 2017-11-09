@@ -1,9 +1,11 @@
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Router, ActivatedRoute, Params } from '@angular/router';
-
+import * as PouchDB from 'pouchdb';
 import { MdSnackBar } from '@angular/material';
 import { LogginService } from '../../services/loggin.service';
 import { PouchDBService } from '../../services/pouchdbservice.service';
+
+import { AlertService } from '../../services/alert/alert.service';
 
 @Component({
   selector: 'app-register',
@@ -12,6 +14,8 @@ import { PouchDBService } from '../../services/pouchdbservice.service';
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class RegisterComponent implements OnInit {
+
+  protected serverURL = 'http://52.187.174.120:5984/';
 
   constructor(
         private router: Router,
@@ -44,20 +48,28 @@ export class RegisterComponent implements OnInit {
   usernameCheck() {
     this.unameerr=false;
     let uname = (<HTMLInputElement>document.getElementById("uname")).value.toLowerCase();
-    if (uname == "") 
+    if (uname == ""){
       this.unameerr = "පරිශීලක නම අවශ්‍යයි";
-    else {
-      console.log(uname);
-      this.logginService.validateUsername(uname).then(data=>{
-        if(data){
-          console.log("True : " + data);
-        } else {
-          console.log("False : " + data);
+    }else{
+      const url =this.serverURL + 'userdb-' + this.hexencode(uname);
+      const db = new PouchDB(url, { skip_setup: true });
+      db.info()
+        .then(() => {
           this.unameerr = "වෙනත් පරිශීලකයෙකු ඔබ බාවිතා කල පරිශීලක නාමයෙන් දැනටමත් ලියාපදිංච ඇත.";
-        }
-      }).catch(r=>console.log(r));
+        });
+
     }
   }
+  private hexencode(str){
+    let hex, i;
+    let result = '';
+    for (i=0; i<str.length; i++) {
+        hex = str.charCodeAt(i).toString(16);
+        result += (hex).slice(-4);
+    }
+    return result;
+  }
+
 
   emailCheck(){
     this.emailerr = false;
@@ -103,7 +115,10 @@ export class RegisterComponent implements OnInit {
     this.selectedValue=grade;
    
   }
+
+  loader = null;
   register() {
+    this.loader = AlertService.showProgress();
     let uname = (<HTMLInputElement>document.getElementById("uname")).value.toLowerCase();
     let fname = (<HTMLInputElement>document.getElementById("fname")).value; 
     let email = (<HTMLInputElement>document.getElementById("email")).value; 
@@ -127,20 +142,30 @@ export class RegisterComponent implements OnInit {
         !this.schoolerr && !this.doberr && !this.gradeerr && !this.pwderr){
 
       let registerData:Array<any> = [uname,fname,email,school,dob,grade,password];
-      this.logginService.registerUser(registerData).then(data=>{
+      this.logginService.registerUser(registerData).then( data =>{
+        this.loader.close();
         if(data){
           let snackBarRef = this.snackBar.open('Registration Successful', 'ok', {
             duration: 3000
           });
           let ss = snackBarRef.afterDismissed().subscribe(() => {
-            console.log('The snack-bar was dismissed');
             this.login();
             ss.unsubscribe();
           });
         } else {
           this.unameerr = "වෙනත් පරිශීලකයෙකු ඔබ බාවිතා කල පරිශීලක නාමයෙන් දැනටමත් ලියාපදිංච ඇත.";
         }
-      }).catch(r=>console.log(r));
+      }).catch( error => {
+        this.loader.close();
+        if(error.status==404 || error.status==0 ){
+          AlertService.info('දෝෂයකි', 'ඔබගේ අන්තර්ජාල සම්බන්ධතාව පරික්ෂා කරන්න.', [AlertService.BTN_OK]);
+        }else if(error.status==409){
+          AlertService.info('දෝෂයකි', 'වෙනත් පරිශීලකයෙකු ඔබ බාවිතා කල පරිශීලක නාමයෙන් දැනටමත් ලියාපදිංච ඇත.', [AlertService.BTN_OK]);
+        }else{
+          AlertService.info('දෝෂයකි', 'ඔබගේ අන්තර්ජාල සම්බන්ධතාව පරික්ෂා කරන්න.', [AlertService.BTN_OK]);
+        }
+        console.log(error);
+      });
 
     }
   }

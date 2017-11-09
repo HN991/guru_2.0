@@ -261,60 +261,9 @@ export class LogginService {
         resolve(true);
       })
       .catch(response => {
-
-         if(response.status==404 || response.status==0 ){
-               AlertService.info('දෝෂයකි', 'ඔබගේ අන්තර්ජාල සම්බන්ධතාව පරික්ෂා කරන්න.', [AlertService.BTN_OK]);
-                  
-        }
-        console.log(response);
-        reject(false);
+        reject(response);
       });
     });
-
-    // console.log('Your name is: ' + regData[0]);
-    // let dbname = new PouchDB(LogginService.serverURL + LogginService.databaseName, {skip_setup: true});
-    // console.log('New server is : ' + LogginService.serverURL + LogginService.databaseName);
-    // return new Promise<any>((resolve, reject) => {
-    //   this.validateUsername(regData[0]).then(data => {
-    //     if(data){
-    //       let newuser = {
-    //         _id: regData[0],
-    //         fullName: regData[1],
-    //         email: regData[2],
-    //         school: regData[3],
-    //         birthday: regData[4],
-    //         grade: regData[5],
-    //         password: LogginService.makePasswordHash(regData[0].toString(), regData[6].toString()),
-    //         image: ''
-    //       }
-    //       dbname.put(newuser).then(function (response) {
-    //         // handle response
-    //         console.log('Succesfully created user');
-    //         AlertService.info('Success', 
-    //           'You have registered successfully. Please use your credentials to login to the system.',
-    //         [AlertService.BTN_OK]);
-
-    //         // If guest user data is there, pushing those in to new user db
-    //         this.pushGuestToNewUser(newuser._id);
-
-    //         LogginService.loginEvent.emit({action:'register', value: true});
-
-
-    //         resolve(true);
-    //       }).catch(err => {
-    //         console.log(err);
-    //         AlertService.info('Unknown error', err);
-    //         resolve(false);
-    //       });
-    //     }
-    //     else{
-    //       console.log('User already exist');
-    //       AlertService.alert('User already exist', 'Please use another username.');
-    //       resolve(false);
-    //     }
-    //   }).catch(r=>console.log(r));
-    // });
-
   }
 
   public updateUserProfile(data:any){
@@ -339,7 +288,6 @@ export class LogginService {
                 LogginService.userData.grade = data.grade;
                 LogginService.userData.image = data.image;
                 LogginService.userData.school = data.school;
-               
                 if(data.password !== undefined) {
                   this.authDB.changePassword(data.userName, data.newPassword)
                   .then((response:any)=>{
@@ -358,7 +306,6 @@ export class LogginService {
                   AlertService.info('සාර්ථකයි', 'ඔබගේ ප්‍රොෆයිල් එක සාර්ථකව යාවත්කාලීන කරන ලදි.', [AlertService.BTN_OK]);
                   resolve(true);
                   LogginService.loginEvent.emit({action:'profile_update', value: LogginService.userData});
-                    
                 }
             })
             .catch((err:any)=>{
@@ -366,24 +313,12 @@ export class LogginService {
               if(err.status==404){
 
               }else{
-               
                 AlertService.error('දෝෂයකි',err.toString());
                 progress.close();
                 resolve(false);
               }
-                
-            });
 
-             
-            
-        // if  (data.password !== undefined && 
-        //       (
-        //         udata.password == LogginService.makePasswordHash(udata._id, data.password) ||
-        //         udata.password == LogginService.oldPasswordHash(udata._id, data.password)
-        //       ) 
-        //     ) {
-        //   udata.password = LogginService.makePasswordHash(udata._id, data.newPassword);
-        // }
+            });
       })
       .catch(function (err) {
         console.log(err);
@@ -403,7 +338,7 @@ export class LogginService {
             LogginService.userData.school = data.school;
             LogginService.loginEvent.emit({action:'profile_update', value: LogginService.userData});
             progress.close();
-          resolve(false);       
+          resolve(false);
         }else{
           AlertService.error('දෝෂයකි', err.toString());
           progress.close();
@@ -416,18 +351,18 @@ export class LogginService {
   public validateUsername(uname){
     let dbname = new PouchDB(LogginService.serverURL + LogginService.databaseName, {skip_setup: true});
       return new Promise<any>((resolve, reject) => {
-        dbname.allDocs().then(data=>{
+        dbname.allDocs().then(data => {
         console.log(data);
         for (let i = 0; i < data.rows.length; i++) {
           console.log('Username is : ' + data.rows[i].id);
-          if(data.rows[i].id === uname){
+          if(data.rows[i].id === uname) {
             console.log('Username already taken');
             resolve(false);
           }
         }
         resolve(true);
       });
-    }).catch(r=>console.log(r));
+    }).catch(r => console.log(r));
   }
 
   public getUser(){
