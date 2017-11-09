@@ -227,7 +227,7 @@ export class ProfileComponent implements OnInit {
     this.chart_loded = false;
     this.chart_msg = '';
     this.userDB.getKnowladge().then((map:any)=>{
-      if (map[c_id] != undefined){
+      if (map != undefined && map[c_id] != undefined){
         let labels = [];
         let xdata = [];
         let xGrade = [];
