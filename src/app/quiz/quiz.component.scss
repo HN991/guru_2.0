@@ -100,6 +100,8 @@ md-spinner {
   }
   #result_endslide {
     background-color: transparent !important;
+    max-width: 990px;
+    min-width: 500px;
   }
   &>* {
     //width: 80%;
