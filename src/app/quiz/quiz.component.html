@@ -1,5 +1,5 @@
 <div id="view" layout="column" ng>
-    <div flex layout="row">
+    <div  layout="row">
 
         <span flex="10"></span>
         <div flex="80" id="slide-view" class="slide-view" [ngClass]="{'started':!showResult}">
@@ -13,15 +13,15 @@
                         <quiz-view #view [question]="question" (callBack)="viewCallBack($event)"></quiz-view>
 
                         <br/>
-                        <div layout="column" id="actions">
-                            <div layout="row" flex="80">
-                                <span flex style="padding: 0 20px;">
+                        <div id="actions">
+                            <div layout="row" flex="100">
+                                <div flex style="padding: 0 20px;">
                                     <button flex="70" *ngIf="reviewMode == false" md-raised-button primary id="submit"
                                     class="btn bgc-blue-600 tc-grey-50" (click)="submitAnswer()" tapSound="button" i18n="Submit button text@@quizMainSubmitTxt">තහවුරු කරන්න</button>
 
                                     <button flex="25" *ngIf="reviewMode == false" md-raised-button primary id="submit"
                                     class="btn" color="warn" (click)="exitExam()" tapSound="button" i18n="Cancel button text@@quizMainCancelTxt">ඉවත්වන්න</button>
-                                </span>
+                                </div>
                             </div>
                             <br/>
                         </div>
@@ -39,16 +39,16 @@
                             <div *ngIf="unitFeedBack.length > 0" flex>
                                 <!-- Unit buttons -->
                                 <button md-raised-button flex 
-                                *ngFor="let unit of unitFeedBack"
-                                (click)="showUnit(unit.id)" class="btn-unit" tapSound="button">
-                                <md-icon class="svg md-45 gray" svgIcon="uniticon"></md-icon>
-                                <p>{{unit.name}}</p>
-                                <span class="item-progress">
-                                    <svg class="progressDummy" height="20" width="20">
-                                    <circle [attr.cx]="10" [attr.cy]="10" [attr.r]="10" 
-                                    [attr.fill]="unit.knowladgeColor" />
-                                    </svg>
-                                </span>
+                                    *ngFor="let unit of unitFeedBack"
+                                    (click)="showUnit(unit.id)" class="btn-unit" tapSound="button">
+                                    <md-icon class="svg md-45 gray" svgIcon="uniticon"></md-icon>
+                                    <p>{{unit.name}}</p>
+                                    <span class="item-progress">
+                                        <svg class="progressDummy" height="20" width="20">
+                                        <circle [attr.cx]="10" [attr.cy]="10" [attr.r]="10" 
+                                        [attr.fill]="unit.knowladgeColor" />
+                                        </svg>
+                                    </span>
                                 </button>
                             </div>
                         </div>
