@@ -216,8 +216,10 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
     this.canvas.height = (h * pRatio * sRatio) - 4;
     this.canvas.style.width = this.dom_overlay_container.style.width = w * sRatio + 'px';
     this.canvas.style.height = this.dom_overlay_container.style.height = h * sRatio + 'px';
-    stage.scaleX = pRatio * sRatio;
-    stage.scaleY = pRatio * sRatio;
+    if (stage) {
+      stage.scaleX = pRatio * sRatio;
+      stage.scaleY = pRatio * sRatio;
+    }
     this.lastW = iw; this.lastH = ih; this.lastS = sRatio;
   }
 
