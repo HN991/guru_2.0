@@ -17,6 +17,8 @@
     md-icon {
       position: relative;
       top: 50%;
+      width: auto;
+      display: block;
       transform: translateY(-50%);
     }
   }
