@@ -4,14 +4,14 @@ import { LogginService, User } from './loggin.service';
 
 @Injectable()
 export class UserdbService extends PouchDBService {
-  private static knowladge_colors:Array<knowladgeColor> = [
+  private static knowledge_colors:Array<knowledgeColor> = [
     {'color': 'red', 'min': 0, 'max': 25}, 
     {'color': 'yellow', 'min': 26, 'max': 50}, 
     {'color': 'blue', 'min': 51, 'max': 75}, 
     {'color': 'green', 'min': 76, 'max': 100}
   ];
 
-  public knowladgeEvents:EventEmitter<any> = new EventEmitter();
+  public knowledgeEvents:EventEmitter<any> = new EventEmitter();
   public loaded:EventEmitter<any> = new EventEmitter();
   public isLoaded = false;
 
@@ -72,46 +72,50 @@ export class UserdbService extends PouchDBService {
     });
   }
 
-  private static knowladgeMap:Array<any>;
+  private static KMap:any;
 
-  public getKnowladge(){
+  public getKnowledge(){
     return new Promise((resolve, reject) => {
-        this.get('knowladge').then((data:any)=>{
-          resolve(data.knowlageMap);
+        this.get('knowledge').then((data:any)=>{
+          UserdbService.KMap = data;
+          if (UserdbService.KMap.knowledgeMap === undefined) UserdbService.KMap.knowledgeMap = [];
+          if (UserdbService.KMap.chapterknowledgeMap === undefined) UserdbService.KMap.chapterknowledgeMap = [];
+          resolve(UserdbService.KMap);
         }).catch(()=>{
-          resolve([]);
+          UserdbService.KMap = {knowledgeMap:[],chapterknowledgeMap:[]}
+          resolve(UserdbService.KMap);
         });
     });
   }
 
-  public updateKnowladge(c_id,u_id,l_id, _know, grade:number = 0){
-    this.getKnowladge().then(map=>{
+  public updateKnowledge(c_id,u_id,l_id, _know, grade:number = 0){
+    this.getKnowledge().then((kmap:any)=>{
       // Pre definition for map
-      
+      let map = kmap.knowledgeMap;
       if (map == undefined) map = [];
-      if (map[c_id] == undefined) map[c_id] = {knowladge:[], grade:[]};
+      if (map[c_id] == undefined) map[c_id] = {knowledge:[], grade:[]};
       if (map[c_id].units == undefined) map[c_id].units = [];
-      if (map[c_id].units[u_id] == undefined) map[c_id].units[u_id] = {knowladge:[], grade:[]};
+      if (map[c_id].units[u_id] == undefined) map[c_id].units[u_id] = {knowledge:[], grade:[]};
       if (map[c_id].units[u_id].lessons == undefined) map[c_id].units[u_id].lessons = [];
       if (map[c_id].units[u_id].lessons[l_id] == undefined) 
-          map[c_id].units[u_id].lessons[l_id] = {knowladge:[], grade:[]};
+          map[c_id].units[u_id].lessons[l_id] = {knowledge:[], grade:[]};
       
       /* 
         if (map[c_id] == undefined) {
           let lessons = [];
-          lessons[l_id] = {knowladge:[0]};
+          lessons[l_id] = {knowledge:[0]};
           let units = [];
-          units[u_id] = {knowladge:[0], lessons:lessons};
-          map[c_id] = {knowladge:[0], units:units}; 
+          units[u_id] = {knowledge:[0], lessons:lessons};
+          map[c_id] = {knowledge:[0], units:units}; 
         }*/
         /* if (map[c_id].units && map[c_id].units[u_id] == undefined) {
           let lessons = [];
-          lessons[l_id] = {knowladge:[0]};
-          map[c_id].units[u_id] = {knowladge:[0], lessons:lessons};
+          lessons[l_id] = {knowledge:[0]};
+          map[c_id].units[u_id] = {knowledge:[0], lessons:lessons};
         } 
         */
         /* if (map[c_id].units[u_id].lessons && map[c_id].units[u_id].lessons[l_id] == undefined) {
-          map[c_id].units[u_id].lessons[l_id] = {knowladge:[0]};
+          map[c_id].units[u_id].lessons[l_id] = {knowledge:[0]};
         } 
       */
 
@@ -121,31 +125,29 @@ export class UserdbService extends PouchDBService {
       if (map[c_id].units[u_id].lessons[l_id].grade == undefined)
         map[c_id].units[u_id].lessons[l_id].grade = [];
 
-      map[c_id].units[u_id].lessons[l_id].knowladge.push(_know);
+      map[c_id].units[u_id].lessons[l_id].knowledge.push(_know);
       map[c_id].units[u_id].lessons[l_id].grade.push(Number(grade));
 
-      // If old knowladge have marked, we should remove it from chapter and unit
-      let oldKnowladge = 0
+      // If old knowledge have marked, we should remove it from chapter and unit
+      let oldknowledge = 0
       if (map[c_id] != undefined 
           && map[c_id].units[u_id] != undefined 
           && map[c_id].units[u_id].lessons[l_id] != undefined
-          && map[c_id].units[u_id].lessons[l_id].knowladge.length > 0){
-        let o = map[c_id].units[u_id].lessons[l_id].knowladge;
-        oldKnowladge = o[o.length-1];
+          && map[c_id].units[u_id].lessons[l_id].knowledge.length > 0){
+        let o = map[c_id].units[u_id].lessons[l_id].knowledge;
+        oldknowledge = o[o.length-1];
       }
 
-      // get lesson count that actually have knowladge
+      // get lesson count that actually have knowledge
       let lessonCount = map[c_id].units[u_id].lessons.length - 1;
       
-      // get unit count that actually have knowladge
+      // get unit count that actually have knowledge
       let unitCount = map[c_id].units.length - 1;
-      
-
 
       let unitKnow = 0, unitGrade = 0;
       for (let i = 1; i <= lessonCount; i++) {
         let ks = 0, gs = 0;
-        let k = map[c_id].units[u_id].lessons[i].knowladge;
+        let k = map[c_id].units[u_id].lessons[i].knowledge;
         for (let j = 0; j < k.length; j++) 
           if (k !== undefined && k[j] !== null && !isNaN(k[j])) ks += k[j];
         ks = ks/k.length;
@@ -159,14 +161,14 @@ export class UserdbService extends PouchDBService {
       }
       unitKnow  = unitKnow/unitCount;
       unitGrade = unitGrade/unitCount;
-      map[c_id].units[u_id].knowladge.push(unitKnow);
+      map[c_id].units[u_id].knowledge.push(unitKnow);
       map[c_id].units[u_id].grade.push(unitGrade);
 
       let chapterKnow = 0, chapterGrade = 0;
       for (let i = 1; i <= unitCount; i++) {
         let ks = 0, gs = 0;
         if (map[c_id].units[i] !== undefined) {
-          let k = map[c_id].units[i].knowladge;
+          let k = map[c_id].units[i].knowledge;
             for (let j = 0; j < k.length; j++) 
             if (k !== undefined && k[j] !== null && !isNaN(k[j])) ks += k[j];
           ks = ks/k.length;
@@ -184,10 +186,10 @@ export class UserdbService extends PouchDBService {
       chapterKnow  = chapterKnow/unitCount;
       chapterGrade = chapterGrade/unitCount;
 
-      map[c_id].knowladge.push(chapterKnow);
+      map[c_id].knowledge.push(chapterKnow);
       map[c_id].grade.push(chapterGrade);
       
-      let data:knowladgeEventData = new knowladgeEventData();
+      let data:knowledgeEventData = new knowledgeEventData();
       data.chapter = c_id;
       data.unit = u_id;
       data.lesson = l_id;
@@ -195,46 +197,62 @@ export class UserdbService extends PouchDBService {
       data.uknow = unitKnow;
       data.lknow = _know;
 
-      this.knowladgeEvents.emit(data);
+      this.knowledgeEvents.emit(data);
 
-      this.put('knowladge', {knowlageMap: map})
-      }).catch(r=>console.log(r));
+      UserdbService.KMap.knowledgeMap = map;
+
+      this.put('knowledge', UserdbService.KMap)
+    }).catch(r=>console.log(r));
   }
 
-  public updateChapterKnowladge(c_id,  _know, grade:any = 0){
-    this.getKnowladge().then(map=>{
+  public updateChapterknowledge(c_id,  _know, grade:any = 0){
+    this.getKnowledge().then( (kmap:any)=>{
+
+      let map = kmap.chapterknowledgeMap;
       // Pre definition for map
-      if (map[c_id] == undefined) {
-        map[c_id] = {knowladge:[0], grade:[0]};
-      }
+      if (map == undefined) map = [];
+      if (map[c_id] == undefined) map[c_id] = {knowledge:[0], grade:[0]};
       // --------------------
 
-      // Adding lesson knowladge
+      // Adding lesson knowledge
       if (map[c_id].grade == undefined) map[c_id].grade = [];
 
-      map[c_id].knowladge.push(_know);
+      map[c_id].knowledge.push(_know);
       map[c_id].grade.push(grade);
 
-      this.put('knowladge', {chapterKnowlageMap: map})
+      UserdbService.KMap.chapterknowledgeMap = map;
+      
+      this.put('knowledge', UserdbService.KMap)
       }).catch(r=>console.log(r));
   }
 
-  public getChapterKnowladge(c_id){
+  public getChapterKnowledge(c_id){
     return new Promise((resolve, reject) => {
-      this.getKnowladge().then(map=>{
-        if (map[c_id] != undefined)
-          resolve (map[c_id].knowladge[map[c_id].knowladge.length-1]);
+      this.getKnowledge().then((kmap:any)=>{
+        if (kmap.knowledgeMap) {
+          resolve (-1);
+          return;
+        }
+        let map = kmap.chapterknowledgeMap;
+        if (map.chapterknowledgeMap[c_id] != undefined)
+          resolve (map[c_id].knowledge[map[c_id].knowledge.length-1]);
         else 
           resolve (-1);
       }).catch(r=>console.log(r));
     })
   }
 
-  public getUnitKnowladge(c_id, u_id){
+  public getUnitKnowledge(c_id, u_id){
     return new Promise((resolve, reject) => {
-      this.getKnowladge().then(map=>{
+      this.getKnowledge().then((kmap:any)=>{
+        if (kmap.knowledgeMap) {
+          resolve (-1);
+          return;
+        }
+        let map = kmap.knowledgeMap;
+        
         if (map[c_id] != undefined && map[c_id].units != undefined && map[c_id].units[u_id] != undefined){
-          let o = map[c_id].units[u_id].knowladge;
+          let o = map[c_id].units[u_id].knowledge;
           resolve (o[o.length -1]);
         }
         else
@@ -243,12 +261,17 @@ export class UserdbService extends PouchDBService {
     });
   }
 
-  public getLessonKnowladge(c_id, u_id, l_id){
+  public getLessonKnowledge(c_id, u_id, l_id){
     return new Promise((resolve, reject) => {
-      this.getKnowladge().then(map=>{
+      this.getKnowledge().then((kmap:any)=>{
+        if (kmap.knowledgeMap) {
+          resolve (-1);
+          return;
+        }
+        let map = kmap.knowledgeMap;
         if (map[c_id] != undefined && map[c_id].units && map[c_id].units[u_id] != undefined 
           && map[c_id].units[u_id].lessons != undefined && map[c_id].units[u_id].lessons[l_id] != undefined){
-            let o = map[c_id].units[u_id].lessons[l_id].knowladge;
+            let o = map[c_id].units[u_id].lessons[l_id].knowledge;
             resolve (o[o.length -1]);
           }
         else
@@ -257,13 +280,13 @@ export class UserdbService extends PouchDBService {
     })
   }
 
-  public setKnowladgeColors(data:Array<knowladgeColor>){
-    UserdbService.knowladge_colors = data;
+  public setKnowledgeColors(data:Array<knowledgeColor>){
+    UserdbService.knowledge_colors = data;
   }
 
-  public getKnowladgeColor(k){
-    for (var index = 0; index < UserdbService.knowladge_colors.length; index++) {
-      var element = UserdbService.knowladge_colors[index];
+  public getKnowledgeColor(k){
+    for (var index = 0; index < UserdbService.knowledge_colors.length; index++) {
+      var element = UserdbService.knowledge_colors[index];
       if (k >= element.min && k <= element.max){
         return element.color;
       }
@@ -272,7 +295,7 @@ export class UserdbService extends PouchDBService {
   }
 }
 
-export class knowladgeEventData {
+export class knowledgeEventData {
   chapter:number = 0;
   unit:number    = 0;
   lesson:number  = 0; 
@@ -281,7 +304,7 @@ export class knowladgeEventData {
   lknow:number   = 0;
 }
 
-export class knowladgeColor{
+export class knowledgeColor{
   color:string;
   min:number;
   max:number;

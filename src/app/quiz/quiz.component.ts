@@ -479,7 +479,7 @@ export class QuizComponent implements OnInit, OnDestroy {
           id:s_u, 
           name:s.unitname, 
           result:this.percentage(s.correct, s.count),
-          knowladgeColor: this.userDB.getKnowladgeColor(this.percentage(s.correct, s.count))
+          knowladgeColor: this.userDB.getKnowledgeColor(this.percentage(s.correct, s.count))
         })
       }
     }
@@ -498,9 +498,9 @@ export class QuizComponent implements OnInit, OnDestroy {
     ]);
 
     if (this.unitid == undefined)       
-      this.userDB.updateChapterKnowladge(this.chapterid, Knowladge, c_grade);
+      this.userDB.updateChapterknowledge(this.chapterid, Knowladge, c_grade);
     else
-      this.userDB.updateKnowladge(this.chapterid, this.unitid, this.lessonid, Knowladge, Number(c_grade));
+      this.userDB.updateKnowledge(this.chapterid, this.unitid, this.lessonid, Knowladge, Number(c_grade));
     // ------------------------------------------
 
     let key:string = this.userKey+subPath;

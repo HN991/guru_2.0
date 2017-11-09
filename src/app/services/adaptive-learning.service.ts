@@ -27,10 +27,10 @@ export class AdaptiveLearningService {
 
     static MaxLimit = 25
 
-    /* Calculate knowladge
+    /* Calculate knowledge
        ---------------------
 
-       This method is use to calculate knowlage value of a student usin algorythm
+       This method is use to calculate knowledge value of a student usin algorythm
 
        @data - Array
             [   X1 - Strake, 

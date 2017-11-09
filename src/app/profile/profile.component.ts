@@ -34,7 +34,7 @@ export class ProfileComponent implements OnInit {
 
   public lineChartData:Array<any> = [
     {data: [], label: 'Marks'},
-    {data: [], label: 'Knowladge'},
+    {data: [], label: 'knowledge'},
   ];
   public lineChartLabels:Array<any> = [];
   public lineChartOptions:any = {
@@ -226,13 +226,14 @@ export class ProfileComponent implements OnInit {
     this.selectedChapter = c_id;
     this.chart_loded = false;
     this.chart_msg = '';
-    this.userDB.getKnowladge().then((map:any)=>{
-      if (map != undefined && map[c_id] != undefined){
+    this.userDB.getKnowledge().then((kmap:any)=>{
+      if (kmap !== undefined && kmap.knowledgeMap !== undefined && kmap.knowledgeMap[c_id] !== undefined){
+        let map = kmap.knowledgeMap;
         let labels = [];
         let xdata = [];
         let xGrade = [];
 
-        let knw:Array<any> = map[c_id].knowladge;
+        let knw:Array<any> = map[c_id].knowledge;
         let grd:Array<any> = map[c_id].grade;
         knw = knw.slice(knw.length-100, knw.length);
         grd = grd.slice(grd.length-100, grd.length);
@@ -257,7 +258,7 @@ export class ProfileComponent implements OnInit {
           setTimeout(()=>{
             this.lineChartData = [
               {data: xGrade, label: 'Marks'},
-              {data: xdata, label: 'Knowladge'}
+              {data: xdata, label: 'knowledge'}
             ];
             this.changeRef.markForCheck();
           }, 100);
