@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, EventEmitter } from '@angular/core';
 import { UserdbService } from '../../../services/userdb.service';
 
 import { MdDialog, MdDialogRef } from '@angular/material';
@@ -16,7 +16,8 @@ export class Bookmark {
 @Injectable()
 export class BookmarkService {
   private static bookmarks: Bookmark[];
-
+  public events:EventEmitter<any> = new EventEmitter();
+  
   tmpData: any = false;
   tmpName: string = null;
 
@@ -70,6 +71,7 @@ export class BookmarkService {
       if (val) {
         BookmarkService.bookmarks.push(new Bookmark(val, this.tmpData));
         this.userDB.put('bookmarks', {data: BookmarkService.bookmarks});
+        this.events.emit("ADDED");
       }
       ds.unsubscribe();
     });
@@ -78,10 +80,12 @@ export class BookmarkService {
   public remove(index){
     BookmarkService.bookmarks.splice(index, 1);
     this.userDB.put('bookmarks', {data: BookmarkService.bookmarks});
+    this.events.emit("REMOVED");    
   }
 
   public clear(){
     this.userDB.put('bookmarks', {data: []});
+    this.events.emit("CLEAR");    
   }
 
 }

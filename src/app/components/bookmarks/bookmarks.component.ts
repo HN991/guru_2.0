@@ -18,7 +18,11 @@ export class BookmarksComponent implements AfterViewInit {
     private bookmarkService: BookmarkService,
     private router: Router,
     private changeRef: ChangeDetectorRef
-  ) { }
+  ) { 
+    this.bookmarkService.events.subscribe(e=>{
+      this.changeRef.markForCheck();
+    });
+  }
 
   ngAfterViewInit() {
     this.bookmarkService.getAllBookmarks().then((data: any) => {
