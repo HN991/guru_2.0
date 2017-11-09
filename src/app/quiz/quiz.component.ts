@@ -138,11 +138,11 @@ export class QuizComponent implements OnInit, OnDestroy {
   }
 
   ngAfterViewChecked(){
-    if (!this.showResult) return;
+/*     if (!this.showResult) return;
     let endComp = document.getElementById('end-comp');
     let w1 = document.getElementById('results').offsetWidth;
     let w2 = endComp.offsetWidth;
-    endComp.style.zoom = String(w1/w2);
+    endComp.style.zoom = String(w1/w2); */
   }
 
   private getComplexity(){
