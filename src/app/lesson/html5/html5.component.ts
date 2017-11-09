@@ -253,6 +253,16 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
     } catch (error) {
     }
 
+    try {
+      let videos: any = document.getElementsByTagName("video");
+      Array.from(videos).forEach((element:any) => {
+        if (element.id.indexOf("vid_") > -1){
+          element.parentNode.removeChild(element);
+        }
+      });
+    } catch (error) {
+    }
+
     this.slide_view_div = undefined;
     this.canvas = undefined;
     this.dom_overlay_container = undefined;
