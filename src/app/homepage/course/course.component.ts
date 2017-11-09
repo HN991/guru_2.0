@@ -98,6 +98,8 @@ subscriptions = [];
     this.subscriptions.forEach(element => {
       element.unsubscribe();
     });
+    let backgroundHTML:any = document.getElementsByClassName('background')[0];
+    backgroundHTML.style.backgroundImage = 'none';
   }
 
 }
