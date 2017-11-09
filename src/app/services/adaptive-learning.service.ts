@@ -76,7 +76,7 @@ export class AdaptiveLearningService {
         X8 = data[1].length - corrects;
         Z = (W1 * X1 + W2 * X2 + W3 * X3 + W4 * X4 + W5 * X5 + W6 * X6 + W7 * X7 + W8 * X8) + intercept;
 
-        return (1/ (1 + Math.pow(Math.E, -Z) )) * 100;
+        return Math.round((1/ (1 + Math.pow(Math.E, -Z) )) * 100);
     }
 
     // tslint:disable-next-line:member-ordering
