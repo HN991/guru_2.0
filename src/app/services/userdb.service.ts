@@ -165,16 +165,20 @@ export class UserdbService extends PouchDBService {
       let chapterKnow = 0, chapterGrade = 0;
       for (let i = 1; i <= unitCount; i++) {
         let ks = 0, gs = 0;
-        let k = map[c_id].units[i].knowladge;
-        for (let j = 0; j < k.length; j++) 
-          if (k !== undefined && k[j] !== null && !isNaN(k[j])) ks += k[j];
-        ks = ks/k.length;
+        if (map[c_id].units[i] !== undefined) {
+          let k = map[c_id].units[i].knowladge;
+            for (let j = 0; j < k.length; j++) 
+            if (k !== undefined && k[j] !== null && !isNaN(k[j])) ks += k[j];
+          ks = ks/k.length;
+        }
         chapterKnow += ks;
       
-        let g = map[c_id].units[i].grade;
-        for (let j = 0; j < g.length; j++) 
-          if (g !== undefined && g[j] !== null && !isNaN(g[j])) gs += g[j];
-        gs = gs/g.length;
+        if (map[c_id].units[i] !== undefined){
+          let g = map[c_id].units[i].grade;
+          for (let j = 0; j < g.length; j++) 
+            if (g !== undefined && g[j] !== null && !isNaN(g[j])) gs += g[j];
+          gs = gs/g.length;
+        }
         chapterGrade += gs;
       }
       chapterKnow  = chapterKnow/unitCount;
