@@ -5,7 +5,7 @@
       background-color: #fff;
     }
     padding: 0 4%;
-    padding-bottom: 4%;
+    //padding-bottom: 4%;
   }
   &.in {
     background-color: #fff;
@@ -87,11 +87,17 @@ md-spinner {
   color: white;
 }
 
+#view-wrapper{
+  height: 100%;
+  padding-bottom: 4%;
+}
+
 #results {
   width: 100%;
   text-align: center;
   margin: 0 auto;
   margin-top: 4%;
+  margin-bottom: -4%;
   background-color: transparent !important; //padding: 5% 0 0 0;
   #results_text {
     //background-color: rgba(255, 255, 255, 0.62);
@@ -156,6 +162,11 @@ md-spinner {
       //top: 23px;
     }
   }
+}
+
+#status{
+  height: 100%; 
+  position: relative;
 }
 
 app-lesson-end {

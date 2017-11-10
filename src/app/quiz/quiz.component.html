@@ -3,27 +3,20 @@
 
         <span flex="10"></span>
         <div flex="80" id="slide-view" class="slide-view" [ngClass]="{'started':!showResult}">
-            <span  [ngClass]="{'hidden':reviewStarted == true}">
-                <div [ngClass]="{'hidden':dataFound == false}">
+            <span [ngClass]="{'hidden':reviewStarted == true}">
+                <div [ngClass]="{'hidden':dataFound == false}" style="padding-bottom: 4%;">
                     <md-spinner [ngClass]="{'hidden':loaded}"></md-spinner>
 
-
-                    <div style="height: 100%;" [ngClass]="{'hidden':!loaded || showResult}">
+                    <div id="view-wrapper" [ngClass]="{'hidden':!loaded || showResult}">
                         <quiz-header #header (callBack)="headerCallBack($event)"></quiz-header>
                         <quiz-view #view [question]="question" (callBack)="viewCallBack($event)"></quiz-view>
 
                         <br/>
-                        <div id="actions">
-                            <div layout="row" flex="80">
-                                <span flex style="padding: 0 20px;">
-                                    <button flex="70" *ngIf="reviewMode == false" md-raised-button primary id="submit"
-                                    class="btn bgc-blue-600 tc-grey-50" (click)="submitAnswer()" tapSound="button" i18n="Submit button text@@quizMainSubmitTxt">තහවුරු කරන්න</button>
-
-                                    <button flex="25" *ngIf="reviewMode == false" md-raised-button primary id="submit"
-                                    class="btn" color="warn" (click)="exitExam()" tapSound="button" i18n="Cancel button text@@quizMainCancelTxt">ඉවත්වන්න</button>
-                                </span>
-                            </div>
-                            <br/>
+                        <div id="actions" style="text-align: center; width: 80%; margin-left: 10%">
+                            <button flex="70" *ngIf="reviewMode == false" md-raised-button primary id="submit"
+                            class="btn bgc-blue-600 tc-grey-50" (click)="submitAnswer()" tapSound="button" i18n="Submit button text@@quizMainSubmitTxt">තහවුරු කරන්න</button>
+                            <button flex="25" *ngIf="reviewMode == false" md-raised-button primary id="submit"
+                            class="btn" color="warn" (click)="exitExam()" tapSound="button" i18n="Cancel button text@@quizMainCancelTxt">ඉවත්වන්න</button>
                         </div>
                     </div>
 
@@ -67,10 +60,9 @@
                         </div>
 
                     </div>
-
                 </div>
 
-                <div [ngClass]="{'hidden':dataFound == true}" style="height: 100%; position: relative;">
+                <div id="status" [ngClass]="{'hidden':dataFound == true}">
                     <div style="position: absolute; text-align: center; margin: 0 auto; left: 0; right: 0; bottom: 0; top: 50%;">
                         {{status}}
                     </div>
