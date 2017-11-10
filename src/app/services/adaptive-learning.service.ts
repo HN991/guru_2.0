@@ -47,7 +47,7 @@ export class AdaptiveLearningService {
 
     */
     // tslint:disable-next-line:member-ordering
-    static calculateKnowladge(data){
+    static calculateKnowledge(data){
         let W1 = 2.4543, 
             W2 = 0, 
             W3 = -0.00296456, 

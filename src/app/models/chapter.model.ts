@@ -69,20 +69,20 @@ export class Chapter {
         return new Chapter(this._data.set('summary', value));
     }
 
-    get knowladge(){
-        return <number> this._data.get('knowladge');
+    get knowledge(){
+        return <number> this._data.get('knowledge');
     }
 
-    setKnowladge(value: number) {
-        return new Chapter(this._data.set('knowladge', value));
+    setKnowledge(value: number) {
+        return new Chapter(this._data.set('knowledge', value));
     }
 
-    get knowladgeColor(){
-        return <string> this._data.get('knowladgeColor');
+    get knowledgeColor(){
+        return <string> this._data.get('knowledgeColor');
     }
 
-    setKnowladgeColor(value: string) {
-        return new Chapter(this._data.set('knowladgeColor', value));
+    setKnowledgeColor(value: string) {
+        return new Chapter(this._data.set('knowledgeColor', value));
     }
 
     setExam(value: any) {

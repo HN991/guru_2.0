@@ -8,7 +8,7 @@ export class AppDefaultsService {
   public static RemoteSettings:any;
   public static serverURL = 'http://52.187.174.120:5984/';
   private static http: Http;
-  public static knowladge_colors;
+  public static knowledge_colors;
 
 
 

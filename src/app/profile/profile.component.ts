@@ -227,7 +227,8 @@ export class ProfileComponent implements OnInit {
     this.chart_loded = false;
     this.chart_msg = '';
     this.userDB.getKnowledge().then((kmap:any)=>{
-      if (kmap !== undefined && kmap.knowledgeMap !== undefined && kmap.knowledgeMap[c_id] !== undefined){
+      if (kmap !== undefined && kmap.knowledgeMap !== undefined 
+        && kmap.knowledgeMap[c_id] !== undefined){
         let map = kmap.knowledgeMap;
         let labels = [];
         let xdata = [];

@@ -479,7 +479,7 @@ export class QuizComponent implements OnInit, OnDestroy {
           id:s_u, 
           name:s.unitname, 
           result:this.percentage(s.correct, s.count),
-          knowladgeColor: this.userDB.getKnowledgeColor(this.percentage(s.correct, s.count))
+          knowledgeColor: this.userDB.getKnowledgeColor(this.percentage(s.correct, s.count))
         })
       }
     }
@@ -493,18 +493,18 @@ export class QuizComponent implements OnInit, OnDestroy {
     if (this.lessonid) subPath += "_"+this.lessonid;
     
     // Calculating adaptive weight --------------
-    let Knowladge = AdaptiveLearningService.calculateKnowladge([
+    let Knowledge = AdaptiveLearningService.calculateKnowledge([
       this.strake, X2Data, this.userQuestion.length, corrects
     ]);
 
     if (this.unitid == undefined)       
-      this.userDB.updateChapterknowledge(this.chapterid, Knowladge, c_grade);
+      this.userDB.updateChapterknowledge(this.chapterid, Knowledge, c_grade);
     else
-      this.userDB.updateKnowledge(this.chapterid, this.unitid, this.lessonid, Knowladge, Number(c_grade));
+      this.userDB.updateKnowledge(this.chapterid, this.unitid, this.lessonid, Knowledge, Number(c_grade));
     // ------------------------------------------
 
     let key:string = this.userKey+subPath;
-    this.resultsData.knowladge = Knowladge;
+    this.resultsData.knowledge = Knowledge;
     this.userDB.put(key, this.resultsData);
     /* this.resultsPage.update(); */
 
@@ -611,10 +611,10 @@ export class QuizComponent implements OnInit, OnDestroy {
 
   // support functions
   private grade(a, c, m){
-    return Math.round(a * m / c).toFixed(2);
+    return Math.round(a * m / c);
   }
   private percentage(val, max){
-    return Math.round(val * 100 / max).toFixed(2);
+    return Math.round(val * 100 / max);
   }
   private parseTime(timestamp:any){
     if (typeof timestamp == "number"){

@@ -229,12 +229,12 @@ export class UserdbService extends PouchDBService {
   public getChapterKnowledge(c_id){
     return new Promise((resolve, reject) => {
       this.getKnowledge().then((kmap:any)=>{
-        if (kmap.knowledgeMap) {
+        if (kmap.knowledgeMap === undefined) {
           resolve (-1);
           return;
         }
-        let map = kmap.chapterknowledgeMap;
-        if (map.chapterknowledgeMap[c_id] != undefined)
+        let map = kmap.knowledgeMap;
+        if (map[c_id] != undefined)
           resolve (map[c_id].knowledge[map[c_id].knowledge.length-1]);
         else 
           resolve (-1);
@@ -245,13 +245,15 @@ export class UserdbService extends PouchDBService {
   public getUnitKnowledge(c_id, u_id){
     return new Promise((resolve, reject) => {
       this.getKnowledge().then((kmap:any)=>{
-        if (kmap.knowledgeMap) {
+        if (kmap.knowledgeMap === undefined) {
           resolve (-1);
           return;
         }
         let map = kmap.knowledgeMap;
         
-        if (map[c_id] != undefined && map[c_id].units != undefined && map[c_id].units[u_id] != undefined){
+        if (map[c_id] !== undefined 
+          && map[c_id].units !== undefined 
+          && map[c_id].units[u_id] !== undefined){
           let o = map[c_id].units[u_id].knowledge;
           resolve (o[o.length -1]);
         }
@@ -264,13 +266,15 @@ export class UserdbService extends PouchDBService {
   public getLessonKnowledge(c_id, u_id, l_id){
     return new Promise((resolve, reject) => {
       this.getKnowledge().then((kmap:any)=>{
-        if (kmap.knowledgeMap) {
+        if (kmap.knowledgeMap === undefined) {
           resolve (-1);
           return;
         }
         let map = kmap.knowledgeMap;
-        if (map[c_id] != undefined && map[c_id].units && map[c_id].units[u_id] != undefined 
-          && map[c_id].units[u_id].lessons != undefined && map[c_id].units[u_id].lessons[l_id] != undefined){
+        if (map[c_id] !== undefined && map[c_id].units !== undefined 
+          && map[c_id].units[u_id] !== undefined 
+          && map[c_id].units[u_id].lessons !== undefined 
+          && map[c_id].units[u_id].lessons[l_id] !== undefined){
             let o = map[c_id].units[u_id].lessons[l_id].knowledge;
             resolve (o[o.length -1]);
           }

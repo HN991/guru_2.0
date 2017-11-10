@@ -10,8 +10,8 @@ export class Chapter{
   poster:string = '';
   objective:string = '';
   summary:string = '';
-  knowladge:number = 0;
-  knowladgeColor:string = '#cccccc';
+  knowledge:number = 0;
+  knowledgeColor:string = '#cccccc';
   exam:any = '';
   units:Array<any>;
 }
