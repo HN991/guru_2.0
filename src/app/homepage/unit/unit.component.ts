@@ -1,6 +1,7 @@
 import { Component, OnInit, Input, Output, EventEmitter, 
   ViewContainerRef, ElementRef, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import { Router, ActivatedRoute, Params } from '@angular/router';
+import { Http } from '@angular/http';
 
 import { ChapterListService} from '../../services/coursedb.service';
 import { PageService } from '../../services/page.service';
@@ -32,6 +33,7 @@ export class LessoninfoComponent implements OnInit {
     private elementRef: ElementRef,
     private route: ActivatedRoute,
     private router: Router,
+    private http: Http,    
     private pageService: PageService,
     private userDB: UserdbService,
     private changeRef: ChangeDetectorRef,
@@ -53,10 +55,29 @@ export class LessoninfoComponent implements OnInit {
           if (r[`selectedLesson_${value.chapter}_${value.id}`] != undefined)
             this.selectedLessonId = r[`selectedLesson_${value.chapter}_${value.id}`];
             this.changeRef.markForCheck();
-        })
+        });
+
+        let backgroundHTML:any = document.getElementsByClassName('background')[0];
+        //backgroundHTML.style.backgroundImage = 'none';
+        let background_url = 'assets/data/' + this.chapter_id + '/background.jpg';
+        //backgroundHTML.style.backgroundImage = 'url()';
+        this.isFileExist(background_url).then(()=> {
+          backgroundHTML.style.backgroundImage = 'url('+ background_url +')';
+          this.changeRef.markForCheck();
+        });
+
         this.createBreadCrumb();
       })
     }));
+  }
+
+  public isFileExist(file){
+    return new Promise<any>((resolve, reject)=>{
+      this.http.get(file).toPromise().then(r=>resolve(true)).catch(e=> {
+        console.log(e);
+        reject(e);
+      });
+    });
   }
 
   ngOnDestroy(){
@@ -76,7 +97,9 @@ export class LessoninfoComponent implements OnInit {
     this.subscriptions.forEach(element => {
       element.unsubscribe();
     });
-    console.log('ngOnDestroy');
+
+    /* let backgroundHTML:any = document.getElementsByClassName('background')[0];
+    backgroundHTML.style.backgroundImage = 'none'; */
   }
 
   ngAfterViewInit(){

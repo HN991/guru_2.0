@@ -102,14 +102,20 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
           i = i > 0 ? i - 1 : url.length;
           let _currentPage = url.substr(1, i);
 
-            if (!LogginService.isLogged() &&
-              _currentPage !== '' &&
-              _currentPage !== "data" &&
-              _currentPage !== "login" &&
-              _currentPage !== "register"){
-                LogginService.redirectAfterLogin = url;
-                this.router.navigate(['login']);
-              }
+          if (!LogginService.isLogged() &&
+            _currentPage !== '' &&
+            _currentPage !== "data" &&
+            _currentPage !== "login" &&
+            _currentPage !== "register")
+          {
+              LogginService.redirectAfterLogin = url;
+              this.router.navigate(['login']);
+          }
+
+          if (_currentPage !== "chapter" && _currentPage !== "unit"){
+            let backgroundHTML:any = document.getElementsByClassName('background')[0];
+            backgroundHTML.style.backgroundImage = 'none';
+          }
         }
       }));
 

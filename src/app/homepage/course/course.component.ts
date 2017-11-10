@@ -66,7 +66,7 @@ subscriptions = [];
         backgroundHTML.style.backgroundImage = 'none';
         let background_url = 'assets/data/' + this.data.id + '/background.jpg';
         this.background = background_url;
-        backgroundHTML.style.backgroundImage = 'url()';
+        //backgroundHTML.style.backgroundImage = 'url()';
         this.isFileExist(background_url).then(()=> {
           backgroundHTML.style.backgroundImage = 'url('+ background_url +')';
           this.changeRef.markForCheck();
@@ -98,8 +98,9 @@ subscriptions = [];
     this.subscriptions.forEach(element => {
       element.unsubscribe();
     });
-    let backgroundHTML:any = document.getElementsByClassName('background')[0];
-    backgroundHTML.style.backgroundImage = 'none';
+    
+    /* let backgroundHTML:any = document.getElementsByClassName('background')[0];
+    backgroundHTML.style.backgroundImage = 'none'; */
   }
 
 }
