@@ -2,9 +2,9 @@
      <!--[style.width]="(mainImage.width*scale)+'px'" [style.height]="(mainImage.height*scale)+'px'">-->
 <div id="end-comp" [style.background-image]="'url(assets/images/lesson_end_bg.jpg)'">
   <!--<img id="mainImage" class="end-img"  src="assets/endlessonback.jpg">      -->
-  <p class="heading" *ngIf="heading != undefined">{{heading}}</p>
+  <div class="heading" *ngIf="heading != undefined">{{heading}}</div>
 
-  <p class="heading">අපි දැන් රසායනික ප්‍රතික්‍රියා ආශ්‍රිත තාප විපර්යාස පාඩමේ ඉදිරියට යමු</p>
+  <div class="subheading">{{subheading}}</div>
 
   <div id="button-container" layout="row">
     <!--<div flex>-->

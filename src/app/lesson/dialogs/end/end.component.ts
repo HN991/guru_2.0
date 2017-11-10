@@ -14,6 +14,8 @@ export class EndComponent implements OnInit {
   @Input() lesson: number;
   @Input() isDialog: boolean = true;
   @Input() heading: string = '';
+  @Input() subheading: string = '';
+  @Input() lessonLink:string;
 
   scale:number =1;
   parentElementHeight :number;
@@ -108,7 +110,8 @@ export class EndComponent implements OnInit {
         link = `activities/${this.chapter}/${this.unit}/${this.lesson}`;
         break;
       case 'lesson':
-        link = `lesson/${this.chapter}/${this.unit}/${this.lesson}`;
+        if (this.lessonLink == undefined) this.lessonLink = `lesson/${this.chapter}/${this.unit}/${this.lesson}`;
+        link = this.lessonLink;
         break;
       case 'textbook':
         link = `textbook/${this.chapter}/${this.unit}/${this.lesson}`;

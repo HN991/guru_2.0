@@ -16,7 +16,6 @@ import { McqComponent } from './activities/mcq/mcq.component';
 import { PageService } from '../services/page.service';
 import { BookmarkService } from '../components/bookmarks/service/bookmark.service';
 import { TagsService } from '../components/tags/service/tags-add-dialog.service';
-import { ChapterListService } from '../services/coursedb.service';
 import { MessageService } from '../services/message.service';
 import { QuestionBankDBService } from '../services/questionbank.dbservice.service';
 
@@ -32,8 +31,11 @@ import { YesNoType2Component } from './activities/yes-no-type2/yes-no-type2.comp
 import { ShortAnswerComponent } from './activities/short-answer/short-answer.component';
 import { OverlayNotpadService } from '../services/overlay-notpad.service';
 import { OverlayNotepadComponent } from './overlay-notepad/overlay-notepad.component';
-
 import { LearningPointsService } from '../services/learning-points.service';
+
+import { ChapterListService } from '../services/coursedb.service';
+import { List } from 'immutable';
+import { Chapter } from '../models/chapter.model';
 import { Unit } from '../models/unit.model';
 import { Lesson } from '../models/lesson.model';
 
@@ -55,13 +57,16 @@ export class ViewComponent implements AfterViewInit {
 
   currentSlide = 0;
   path = '';
-  lesson: any;
   slide: any = false;
   tmpUrl: string;
-
+  
+  chapters: List<Chapter>;
   c_chapter: number;
+  chapter: Chapter;
   c_unit: number;
+  unit: Unit;
   c_lesson: number;
+  lesson: any;
 
   adaptive = false;
   inAdaptiveSession = false;
@@ -115,12 +120,22 @@ export class ViewComponent implements AfterViewInit {
       this.path = `assets/data/${this.tmpUrl}`;
       this.c_chapter = Number(value.chapter);
       this.c_unit = Number(value.unit);
-      
+      ChapterListService.AllChapters().then((chaps: List<Chapter>) => {
+        this.chapters = chaps;
+      });
+      ChapterListService.getChapterById(this.c_chapter).then(c => {
+        this.chapter = c;
+      });
+      ChapterListService.getUnitById(this.c_chapter, this.c_unit).then(u => {
+        this.unit = u;
+      });
+
       if (value.id !== undefined) {
         this.c_lesson = Number(value.id);
         if (value.slide !== undefined && Number(value.slide) < 1000) 
-          this.currentSlide = Number(value.slide)-1;
-        ChapterListService.getLessonById(value.chapter,value.unit,value.id).then(l => {
+          this.currentSlide = Number(value.slide)-1;  
+      
+          ChapterListService.getLessonById(value.chapter,value.unit,value.id).then(l => {
           this.lesson = l;
           for(let i=0; i < l.content.length; i++){
             let e = l.content[i];
@@ -382,6 +397,11 @@ export class ViewComponent implements AfterViewInit {
         dialogRef.componentInstance.chapter = this.c_chapter;
         dialogRef.componentInstance.unit = this.c_unit;
         dialogRef.componentInstance.lesson = this.c_lesson;
+
+        let nextLessonData:any = this.getNextLessonData();
+        
+        dialogRef.componentInstance.subheading = nextLessonData[0];
+        dialogRef.componentInstance.lessonLink = nextLessonData[1];
         this.learningPointsService.getBestEvent().then(r=>{
           let bigButton = "lesson";
           switch(r){
@@ -433,6 +453,65 @@ export class ViewComponent implements AfterViewInit {
     } else {
       this.loaded = (_data && _data.loaded);
     }
+  }
+
+  getNextLessonData(){
+    let heading_msg_row = "";
+    let lessonName = "";
+    let lessonLink;
+
+    let c_index = this.chapters.findIndex((c: Chapter) => { return (Number(c.id) === Number(this.c_chapter)) });
+    let u_index = this.chapter.units.findIndex((u: Unit) => { return (Number(u.id) === Number(this.c_unit)) });
+    let l_index = this.unit.lessons.findIndex((l: Lesson) => { return (Number(l.id) === Number(this.c_lesson)) });
+    
+    // If next lesson section available
+    if (l_index < this.unit.lessons.size-1){
+      l_index++;
+      let item = this.unit.lessons.get(l_index);
+      lessonName = item.name;
+      lessonLink = `lesson/${this.c_chapter}/${this.c_unit}/${item.id}`;
+      heading_msg_row = MessageService.get('next_section');
+      heading_msg_row = heading_msg_row.replace("[[lesson]]", lessonName); 
+    }
+
+    // else if next unit available
+    else if (l_index+1 == this.unit.lessons.size
+    && u_index < this.chapter.units.size-1 ) {
+      u_index++;
+      let item_unit = this.chapter.units.get(u_index);
+      let item = item_unit.lessons.get(0);
+      lessonName = item.name;
+      lessonLink = `lesson/${this.c_chapter}/${item_unit.id}/${item.id}`;
+
+      heading_msg_row = MessageService.get('next_section_unit');
+      heading_msg_row = heading_msg_row.replace("[[unit]]", item_unit.name);
+      heading_msg_row = heading_msg_row.replace("[[lesson]]", item.name);
+    }
+
+    // else if next chapter available
+    else if (u_index < this.chapter.units.size 
+    && c_index < this.chapters.size-1) {
+      c_index++;
+      let item_chap = this.chapters.get(c_index);
+      let item_unit = item_chap.units.get(1);
+      let item = item_unit.lessons.get(0);
+      lessonName = item.name;
+      lessonLink = `lesson/${item_chap.id}/${item_unit.id}/${item.id}`;
+
+      heading_msg_row = MessageService.get('next_section_chapter');
+      heading_msg_row = heading_msg_row.replace("[[chapter]]", item_chap.name);
+      heading_msg_row = heading_msg_row.replace("[[unit]]", item_unit.name);
+      heading_msg_row = heading_msg_row.replace("[[lesson]]", item.name);
+    } 
+    
+    // Else end of all lessons
+    else {
+      heading_msg_row = MessageService.get('all_lessons_view_end');
+    }
+
+    lessonName = heading_msg_row;    
+
+    return [lessonName, lessonLink];
   }
 
   toggleFullscreen(){
