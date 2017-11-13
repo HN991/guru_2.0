@@ -495,9 +495,9 @@ export class ChapterListService {
 
       setTimeout(() => { 
         ChapterListService.events.emit(ChapterListService.EVENT_KNOWLEDGE_UPDATED);
-      }, 1000);
+      }, 500);
       
-      ChapterListService._db.forEach((chap: Chapter) => {
+      /* ChapterListService._db.forEach((chap: Chapter) => {
         // get chapter knowledge
         this.userDbService.getChapterKnowledge(chap.id).then((k: number) => {
           chap = chap.setKnowledge(k);
@@ -530,9 +530,7 @@ export class ChapterListService {
             });
           }
         });
-
-
-      });
+      }); */
 
 
     }, 100);
