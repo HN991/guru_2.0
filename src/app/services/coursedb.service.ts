@@ -360,6 +360,7 @@ export class ChapterListService {
   private static chapterDB;
   private static unitDB;
   private static userDbService;
+  private static inReBuilding:boolean;
 
   public static EVENT_KNOWLEDGE_UPDATED = 'KNOWLEDGE_UPDATED';
 
@@ -432,15 +433,19 @@ export class ChapterListService {
 
   private knowledgeBuildOnce:boolean;
   private reBuildKnowledgeMaps() {
-    setTimeout(() => {  
-      if (!ChapterListService._db){
+      /* if (ChapterListService._db === undefined){
         this.reBuildKnowledgeMaps();
         return;
-      }
-      if (this.knowledgeBuildOnce) return; else this.knowledgeBuildOnce = true;
+      } */
+    ChapterListService.AllChapters().then(all=>{
+      if (ChapterListService.inReBuilding) return; 
+        else this.knowledgeBuildOnce = true;
+
+      ChapterListService.inReBuilding = true;
 
       let chapterList:List<Chapter> = List<Chapter>();
       this.userDbService.getKnowledge().then((kmap:any)=>{
+      
         let map = kmap.knowledgeMap;
         if (map === undefined) return;
         ChapterListService._db.forEach((chap: Chapter) => {
@@ -491,11 +496,15 @@ export class ChapterListService {
         });
         ChapterListService._db = chapterList;
         console.log(ChapterListService._db);        
+        ChapterListService.inReBuilding = false;
+        
+        setTimeout(() => { 
+          ChapterListService.events.emit(ChapterListService.EVENT_KNOWLEDGE_UPDATED);
+        }, 500);
+      
       });
+    });
 
-      setTimeout(() => { 
-        ChapterListService.events.emit(ChapterListService.EVENT_KNOWLEDGE_UPDATED);
-      }, 500);
       
       /* ChapterListService._db.forEach((chap: Chapter) => {
         // get chapter knowledge
@@ -531,9 +540,6 @@ export class ChapterListService {
           }
         });
       }); */
-
-
-    }, 100);
   }
 
   static AllChapters() {
