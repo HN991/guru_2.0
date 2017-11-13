@@ -188,7 +188,7 @@ export class ProfileComponent implements OnInit {
   ngOnInit() {
     this.pageService.updatePageTitle('My Profile');
     this.points = LearningPointsService.TOTAL_POINTS;
-    this.userDB.getDatabase().find({
+    /* this.userDB.getDatabase().find({
       selector : {
         type : 'completion'
       }
@@ -197,7 +197,24 @@ export class ProfileComponent implements OnInit {
       const cnt = result.docs.length;
       this.progress = Math.ceil(cnt * 100/ 500);
       this.changeRef.markForCheck();
-    });
+    }); */
+
+    /* this.userDB.getChapter_Exam_Knowledge().then(r=>{
+
+    });*/
+
+    /* ChapterListService.events.subscribe(r=>{
+      if (r === ChapterListService.EVENT_CHAPTER_EXAM_KNOWLEDGE_UPDATED){
+        this.progress = ChapterListService.getChapterExamKnowladge().avarage;
+        this.changeRef.markForCheck();
+      }
+    }); */
+
+    ChapterListService.getChapterExamKnowladge().then((r:any)=>{
+      this.progress = r.avarage;
+      this.changeRef.markForCheck();
+    })
+    
   }
 
   ngOnDestroy(){

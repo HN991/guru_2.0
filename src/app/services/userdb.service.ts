@@ -205,7 +205,7 @@ export class UserdbService extends PouchDBService {
     }).catch(r=>console.log(r));
   }
 
-  public updateChapterknowledge(c_id,  _know, grade:any = 0){
+  public updateChapter_Exam_knowledge(c_id,  _know, grade:any = 0){
     this.getKnowledge().then( (kmap:any)=>{
 
       let map = kmap.chapterknowledgeMap;
@@ -221,9 +221,27 @@ export class UserdbService extends PouchDBService {
       map[c_id].grade.push(grade);
 
       UserdbService.KMap.chapterknowledgeMap = map;
+
+      this.knowledgeEvents.emit({});
       
       this.put('knowledge', UserdbService.KMap)
       }).catch(r=>console.log(r));
+  }
+
+  public getChapter_Exam_Knowledge(c_id){
+    return new Promise((resolve, reject) => {
+      this.getKnowledge().then((kmap:any)=>{
+        if (kmap.chapterknowledgeMap === undefined) {
+          resolve (0);
+          return;
+        }
+        let map = kmap.chapterknowledgeMap;
+        if (map[c_id] !== undefined && map[c_id].knowledge !== undefined)
+          resolve (map[c_id].knowledge[map[c_id].knowledge.length-1]);
+        else 
+          resolve (0);
+      }).catch(r=>console.log(r));
+    })
   }
 
   public getChapterKnowledge(c_id){
