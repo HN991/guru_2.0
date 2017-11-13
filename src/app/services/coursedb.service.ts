@@ -362,7 +362,7 @@ export class ChapterListService {
   private static userDbService;
   private static inReBuilding:boolean;
 
-  private static _chapterExamKnowladge:any;
+  private static _chapterExamKnowledge:any;
 
   public static EVENT_KNOWLEDGE_UPDATED = 'KNOWLEDGE_UPDATED';
   public static EVENT_CHAPTER_EXAM_KNOWLEDGE_UPDATED = 'EVENT_CHAPTER_EXAM_KNOWLEDGE_UPDATED';
@@ -600,16 +600,16 @@ export class ChapterListService {
     });
   }
 
-  static getChapterExamKnowladge(){
-    //return ChapterListService._chapterExamKnowladge;
+  static getChapterExamKnowledge(){
+    //return ChapterListService._chapterExamKnowledge;
     return new Promise<Lesson>((resolve, reject) => {
 
-      /* if (ChapterListService._chapterExamKnowladge !== undefined){
-        resolve(ChapterListService._chapterExamKnowladge);
+      /* if (ChapterListService._chapterExamKnowledge !== undefined){
+        resolve(ChapterListService._chapterExamKnowledge);
         return;
       } */
 
-      ChapterListService._chapterExamKnowladge = {avarage:0, map:{}};
+      ChapterListService._chapterExamKnowledge = {avarage:0, map:{}};
       ChapterListService.AllChapters().then((all:List<Chapter>)=>{
         let chapExKnowAvg = 0;
         all.forEach(chap => {
@@ -617,13 +617,13 @@ export class ChapterListService {
           this.userDbService.getChapter_Exam_Knowledge(chap.id).then((r:number)=>{
           
             chapExKnowAvg += r;
-            ChapterListService._chapterExamKnowladge.map[chap.id] = r;
-            let obj = ChapterListService._chapterExamKnowladge.map;
+            ChapterListService._chapterExamKnowledge.map[chap.id] = r;
+            let obj = ChapterListService._chapterExamKnowledge.map;
             if (Object.keys(obj).length == all.size){
               let cek = Math.round(chapExKnowAvg/all.size);
-              ChapterListService._chapterExamKnowladge.avarage = cek;
+              ChapterListService._chapterExamKnowledge.avarage = cek;
               //ChapterListService.events.emit(ChapterListService.EVENT_CHAPTER_EXAM_KNOWLEDGE_UPDATED);
-              resolve(ChapterListService._chapterExamKnowladge);
+              resolve(ChapterListService._chapterExamKnowledge);
             }
           });
 

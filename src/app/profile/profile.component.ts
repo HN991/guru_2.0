@@ -205,12 +205,12 @@ export class ProfileComponent implements OnInit {
 
     /* ChapterListService.events.subscribe(r=>{
       if (r === ChapterListService.EVENT_CHAPTER_EXAM_KNOWLEDGE_UPDATED){
-        this.progress = ChapterListService.getChapterExamKnowladge().avarage;
+        this.progress = ChapterListService.getChapterExamKnowledge().avarage;
         this.changeRef.markForCheck();
       }
     }); */
 
-    ChapterListService.getChapterExamKnowladge().then((r:any)=>{
+    ChapterListService.getChapterExamKnowledge().then((r:any)=>{
       this.progress = r.avarage;
       this.changeRef.markForCheck();
     })

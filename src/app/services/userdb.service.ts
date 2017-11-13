@@ -159,8 +159,8 @@ export class UserdbService extends PouchDBService {
         gs = gs/g.length;
         unitGrade += gs;
       }
-      unitKnow  = unitKnow/unitCount;
-      unitGrade = unitGrade/unitCount;
+      unitKnow  = (unitKnow/lessonCount)/unitCount;
+      unitGrade = (unitGrade/lessonCount)/unitCount;
       map[c_id].units[u_id].knowledge.push(unitKnow);
       map[c_id].units[u_id].grade.push(unitGrade);
 

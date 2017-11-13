@@ -81,8 +81,13 @@ export class LessoninfoComponent implements OnInit {
   }
 
   ngOnDestroy(){
+
+    this.subscriptions.forEach(element => {
+      element.unsubscribe();
+    });
+    
     if (this.chapter_id == undefined || 
-        this.data.id == undefined || 
+        (this.data == undefined && this.data.id == undefined) || 
         this.selectedLessonId == undefined ) return false;
     this.userDB.get(`settings`)
     .then((r:any)=>{
@@ -92,10 +97,6 @@ export class LessoninfoComponent implements OnInit {
       let r={};
       r[`selectedLesson_${this.chapter_id}_${this.data.id}`] = this.selectedLessonId;
       this.userDB.put(`settings`, r)
-    });
-
-    this.subscriptions.forEach(element => {
-      element.unsubscribe();
     });
 
     /* let backgroundHTML:any = document.getElementsByClassName('background')[0];
