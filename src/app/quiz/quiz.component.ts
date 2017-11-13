@@ -481,7 +481,7 @@ export class QuizComponent implements OnInit, OnDestroy {
                                 'මෙම පාඩම සම්බන්දයෙන් ඔබගේ දැනුම සාමාන්‍ය මට්ටමක පවතී.'
     };
 
-    for (let s_u in this.questionServedUnits){
+    /* for (let s_u in this.questionServedUnits){
         //extrafeedback += `<p>${this.questionServedUnits[s_u]} question(s) served from Unit : ${s_u}</p>`;
       let s = this.questionServedUnits[s_u];
       let s_know = AdaptiveLearningService.calculateKnowledge([s.strake, s.X2Data, s.X2Data.length, s.corrects]);
@@ -496,7 +496,7 @@ export class QuizComponent implements OnInit, OnDestroy {
         
       if (this.unitid == undefined) this.unitFeedBack.push(_sd);
     }
-    this.resultsData.extrafeedback = this.unitFeedBack;
+    this.resultsData.extrafeedback = this.unitFeedBack; */
     
     this.data.marks = this.resultsData.marks;
     this.data.max_mark = this.resultsData.max_mark;
@@ -521,6 +521,20 @@ export class QuizComponent implements OnInit, OnDestroy {
     this.resultsData.knowledge = Knowledge;
     this.userDB.put(key, this.resultsData);
     /* this.resultsPage.update(); */
+
+    for (let s_u in this.questionServedUnits){
+      let s = this.questionServedUnits[s_u];
+      let s_know = AdaptiveLearningService.calculateKnowledge([s.strake, s.X2Data, s.X2Data.length, s.corrects]);
+      let _sd = {
+        id:s_u, 
+        name:s.unitname,
+        result:this.percentage(s.correct, s.count),
+        Knowledge: s_know,
+        knowledgeColor: this.userDB.getKnowledgeColor(s_know)
+      };
+      this.userDB.updateUnitKnowledge(this.chapterid, s_u, _sd.Knowledge, Number(_sd.result));
+      if (this.unitid == undefined) this.unitFeedBack.push(_sd);
+    }
 
     this.learningPointsService.addPoints(LearningPointsService.EVENT_EXAM_COMPLETE, this.data.marks);
     

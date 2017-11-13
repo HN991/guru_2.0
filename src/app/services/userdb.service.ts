@@ -176,23 +176,25 @@ export class UserdbService extends PouchDBService {
     //}).catch(r=>console.log(r));
   }
 
-  public updateUnitKnowledge(c_id,u_id, _u_know, _u_grade:number = 0){
+  public updateUnitKnowledge(c_id,u_id, _u_know, _u_grade:number = 0, _allLessonsCount = 0, _allunitscount = 0){
     //this.getKnowledge().then((kmap:any)=>{
 
       // Pre definition for map
       let map = UserdbService.KMap.knowledgeMap;
       if (map == undefined) map = [];
-      if (map[c_id] == undefined) map[c_id] = {knowledge:[], grade:[]};
+      if (map[c_id] == undefined) map[c_id] = {knowledge:[], knowledge_avg:[], grade:[]};
       if (map[c_id].units == undefined) map[c_id].units = [];
-      if (map[c_id].units[u_id] == undefined) map[c_id].units[u_id] = {knowledge:[], grade:[]};
+      if (map[c_id].units[u_id] == undefined) map[c_id].units[u_id] = {knowledge:[], knowledge_avg:[], grade:[]};
       if (map[c_id].units[u_id].lessons == undefined) map[c_id].units[u_id].lessons = [];
       // --------------------
 
       // get unit count that actually have knowledge
+      let lessonCount = this.arrayRealLength(map[c_id].units[u_id].lessons);
       let unitCount = this.arrayRealLength(map[c_id].units);
       
-      map[c_id].units[u_id].knowledge.push(_u_know);
-      map[c_id].units[u_id].grade.push(_u_grade);
+      map[c_id].units[u_id].knowledge_avg.push(Math.round(_u_know/_allLessonsCount));
+      map[c_id].units[u_id].knowledge.push(Math.round(_u_know/lessonCount));
+      map[c_id].units[u_id].grade.push(Math.round(_u_grade/lessonCount));
 
       let chapterKnow = 0, chapterGrade = 0;
       for (let i = 1; i <= map[c_id].units.length - 1; i++) {
@@ -213,9 +215,11 @@ export class UserdbService extends PouchDBService {
         }
         chapterGrade += gs;
       }
-      chapterKnow  = chapterKnow/unitCount;
+      let chapterKnowAvg  = Math.round(chapterKnow/_allunitscount);
+      chapterKnow  = Math.round(chapterKnow/unitCount);
       chapterGrade = chapterGrade/unitCount;
 
+      map[c_id].knowledge_avg.push(chapterKnowAvg);
       map[c_id].knowledge.push(chapterKnow);
       map[c_id].grade.push(chapterGrade);
       

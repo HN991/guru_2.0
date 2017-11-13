@@ -201,6 +201,12 @@ br{
     height: 20px;
     width: 20px;
     top: 15px;
+
+    &.outer{
+      height: 26px;
+      width: 26px;
+      top: 12px;
+    }
   }
 }
 

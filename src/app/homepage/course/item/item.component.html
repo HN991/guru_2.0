@@ -6,9 +6,17 @@
         <md-icon class="svg md-45 gray" svgIcon="uniticon"></md-icon>
         <p>{{unit.name}}</p>
         <span class="item-progress">
-          <svg class="progressDummy" height="20" width="20">
-            <circle [attr.cx]="10" [attr.cy]="10" [attr.r]="10" [attr.fill]="unit.knowledgeColor" />
-          </svg>
+
+          <svg class="progressDummy outer" height="26" width="26">
+            <circle 
+                [attr.cx]="13" 
+                [attr.cy]="13"
+                [attr.r]="10"
+                stroke-width="3"
+                [attr.stroke]="unit.knowledgeColor" 
+                fill="#eeeeee" />
+            </svg>
+            
         </span>
       </button>
 
