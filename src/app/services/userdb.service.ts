@@ -89,9 +89,9 @@ export class UserdbService extends PouchDBService {
   }
 
   public updateKnowledge(c_id,u_id,l_id, _know, grade:number = 0){
-    this.getKnowledge().then((kmap:any)=>{
+    //this.getKnowledge().then((kmap:any)=>{
       // Pre definition for map
-      let map = kmap.knowledgeMap;
+      let map = UserdbService.KMap.knowledgeMap;
       if (map == undefined) map = [];
       if (map[c_id] == undefined) map[c_id] = {knowledge:[], grade:[]};
       if (map[c_id].units == undefined) map[c_id].units = [];
@@ -99,26 +99,6 @@ export class UserdbService extends PouchDBService {
       if (map[c_id].units[u_id].lessons == undefined) map[c_id].units[u_id].lessons = [];
       if (map[c_id].units[u_id].lessons[l_id] == undefined) 
           map[c_id].units[u_id].lessons[l_id] = {knowledge:[], grade:[]};
-      
-      /* 
-        if (map[c_id] == undefined) {
-          let lessons = [];
-          lessons[l_id] = {knowledge:[0]};
-          let units = [];
-          units[u_id] = {knowledge:[0], lessons:lessons};
-          map[c_id] = {knowledge:[0], units:units}; 
-        }*/
-        /* if (map[c_id].units && map[c_id].units[u_id] == undefined) {
-          let lessons = [];
-          lessons[l_id] = {knowledge:[0]};
-          map[c_id].units[u_id] = {knowledge:[0], lessons:lessons};
-        } 
-        */
-        /* if (map[c_id].units[u_id].lessons && map[c_id].units[u_id].lessons[l_id] == undefined) {
-          map[c_id].units[u_id].lessons[l_id] = {knowledge:[0]};
-        } 
-      */
-
       // --------------------
 
       // Adding lesson grade
@@ -128,41 +108,91 @@ export class UserdbService extends PouchDBService {
       map[c_id].units[u_id].lessons[l_id].knowledge.push(_know);
       map[c_id].units[u_id].lessons[l_id].grade.push(Number(grade));
 
-      // If old knowledge have marked, we should remove it from chapter and unit
-      let oldknowledge = 0
-      if (map[c_id] != undefined 
-          && map[c_id].units[u_id] != undefined 
-          && map[c_id].units[u_id].lessons[l_id] != undefined
-          && map[c_id].units[u_id].lessons[l_id].knowledge.length > 0){
-        let o = map[c_id].units[u_id].lessons[l_id].knowledge;
-        oldknowledge = o[o.length-1];
-      }
+      /*       // get lesson count that actually have knowledge
+            let lessonCount = this.arrayRealLength(map[c_id].units[u_id].lessons);
+            
+            // get unit count that actually have knowledge
+            let unitCount = this.arrayRealLength(map[c_id].units);
 
-      // get lesson count that actually have knowledge
-      let lessonCount = this.arrayRealLength(map[c_id].units[u_id].lessons);
+            let unitKnow = 0, unitGrade = 0;
+            for (let i = 1; i <= map[c_id].units[u_id].lessons.length -1; i++) {
+              let ks = 0, gs = 0;
+              let k = map[c_id].units[u_id].lessons[i].knowledge;
+              for (let j = 0; j < k.length; j++) 
+                if (k !== undefined && k[j] !== null && !isNaN(k[j])) ks += k[j];
+              ks = ks/k.length;
+              unitKnow += ks;
+
+              let g = map[c_id].units[u_id].lessons[i].grade;
+              for (let j = 0; j < g.length; j++) 
+                if (g !== undefined && g[j] !== null && !isNaN(g[j])) gs += g[j];
+              gs = gs/g.length;
+              unitGrade += gs;
+            }
+            unitKnow  = (unitKnow/lessonCount);
+            unitGrade = (unitGrade/lessonCount);
+            map[c_id].units[u_id].knowledge.push(unitKnow);
+            map[c_id].units[u_id].grade.push(unitGrade);
+
+            let chapterKnow = 0, chapterGrade = 0;
+            for (let i = 1; i <= map[c_id].units.length - 1; i++) {
+              let ks = 0, gs = 0;
+              if (map[c_id].units[i] !== undefined) {
+                let k = map[c_id].units[i].knowledge;
+                  for (let j = 0; j < k.length; j++) 
+                  if (k !== undefined && k[j] !== null && !isNaN(k[j])) ks += k[j];
+                ks = ks/k.length;
+              }
+              chapterKnow += ks;
+            
+              if (map[c_id].units[i] !== undefined){
+                let g = map[c_id].units[i].grade;
+                for (let j = 0; j < g.length; j++) 
+                  if (g !== undefined && g[j] !== null && !isNaN(g[j])) gs += g[j];
+                gs = gs/g.length;
+              }
+              chapterGrade += gs;
+            }
+            chapterKnow  = chapterKnow/unitCount;
+            chapterGrade = chapterGrade/unitCount;
+
+            map[c_id].knowledge.push(chapterKnow);
+            map[c_id].grade.push(chapterGrade);
+      */   
+ 
+      let data:knowledgeEventData = new knowledgeEventData();
+      data.chapter = c_id;
+      data.unit = u_id;
+      data.lesson = l_id;
+      data.l_know = _know;
+      data.l_grade = _know;
+
+      UserdbService.KMap.knowledgeMap = map;
+
+      //this.put('knowledge', UserdbService.KMap).then( ()=> this.knowledgeEvents.emit(data) );
+      this.safePut('knowledge', (doc) => { return UserdbService.KMap; })
+        .then( ()=> this.knowledgeEvents.emit(data) );
       
+    //}).catch(r=>console.log(r));
+  }
+
+  public updateUnitKnowledge(c_id,u_id, _u_know, _u_grade:number = 0){
+    //this.getKnowledge().then((kmap:any)=>{
+
+      // Pre definition for map
+      let map = UserdbService.KMap.knowledgeMap;
+      if (map == undefined) map = [];
+      if (map[c_id] == undefined) map[c_id] = {knowledge:[], grade:[]};
+      if (map[c_id].units == undefined) map[c_id].units = [];
+      if (map[c_id].units[u_id] == undefined) map[c_id].units[u_id] = {knowledge:[], grade:[]};
+      if (map[c_id].units[u_id].lessons == undefined) map[c_id].units[u_id].lessons = [];
+      // --------------------
+
       // get unit count that actually have knowledge
       let unitCount = this.arrayRealLength(map[c_id].units);
-
-      let unitKnow = 0, unitGrade = 0;
-      for (let i = 1; i <= map[c_id].units[u_id].lessons.length -1; i++) {
-        let ks = 0, gs = 0;
-        let k = map[c_id].units[u_id].lessons[i].knowledge;
-        for (let j = 0; j < k.length; j++) 
-          if (k !== undefined && k[j] !== null && !isNaN(k[j])) ks += k[j];
-        ks = ks/k.length;
-        unitKnow += ks;
-
-        let g = map[c_id].units[u_id].lessons[i].grade;
-        for (let j = 0; j < g.length; j++) 
-          if (g !== undefined && g[j] !== null && !isNaN(g[j])) gs += g[j];
-        gs = gs/g.length;
-        unitGrade += gs;
-      }
-      unitKnow  = (unitKnow/lessonCount);
-      unitGrade = (unitGrade/lessonCount);
-      map[c_id].units[u_id].knowledge.push(unitKnow);
-      map[c_id].units[u_id].grade.push(unitGrade);
+      
+      map[c_id].units[u_id].knowledge.push(_u_know);
+      map[c_id].units[u_id].grade.push(_u_grade);
 
       let chapterKnow = 0, chapterGrade = 0;
       for (let i = 1; i <= map[c_id].units.length - 1; i++) {
@@ -192,15 +222,17 @@ export class UserdbService extends PouchDBService {
       let data:knowledgeEventData = new knowledgeEventData();
       data.chapter = c_id;
       data.unit = u_id;
-      data.lesson = l_id;
-      data.cknow = chapterKnow;
-      data.uknow = unitKnow;
-      data.lknow = _know;
+      data.c_know = chapterKnow;
+      data.c_grade = chapterGrade;
+      data.u_know = _u_know;
+      data.u_grade = _u_grade;
 
       UserdbService.KMap.knowledgeMap = map;
 
-      this.put('knowledge', UserdbService.KMap).then( ()=> this.knowledgeEvents.emit(data) );
-    }).catch(r=>console.log(r));
+      //this.put('knowledge', UserdbService.KMap).then( ()=> this.knowledgeEvents.emit(data) );
+      this.safePut('knowledge', (doc) => { return UserdbService.KMap; })
+        .then( ()=> this.knowledgeEvents.emit(data) );
+    //}).catch(r=>console.log(r));
   }
 
   public updateChapter_Exam_knowledge(c_id,  _know, grade:any = 0){
@@ -322,9 +354,12 @@ export class knowledgeEventData {
   chapter:number = 0;
   unit:number    = 0;
   lesson:number  = 0; 
-  cknow:number   = 0;
-  uknow:number   = 0;
-  lknow:number   = 0;
+  c_know:number   = 0;
+  c_grade:number   = 0;
+  u_know:number   = 0;
+  u_grade:number   = 0;
+  l_know:number   = 0;
+  l_grade:number   = 0;
 }
 
 export class knowledgeColor{

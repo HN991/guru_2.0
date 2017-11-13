@@ -436,18 +436,28 @@ export class QuizComponent implements OnInit, OnDestroy {
     let questionList:Array<any> = [];
     
     for(let i=0; i < this.userQuestion.length; i++) {
-      let e:Question = <Question> this.userQuestion[i];
-    //this.userQuestion.forEach((e:Question) => {
-      questionList.push(e._id);
+      let que:Question = <Question> this.userQuestion[i];
+
+      questionList.push(que._id);
+      
       // days, complexity, isCorrect
-      X2Data.push([ e.adaptive_days, this.C, e.isCorrect ? 1 : 0]);
-      if (e.isCorrect) {
+      X2Data.push([ que.adaptive_days, this.C, que.isCorrect ? 1 : 0]);
+      
+      let _un = que.unit[0];
+      if (this.questionServedUnits[_un].correct == undefined) this.questionServedUnits[_un].correct = 0;
+      if (this.questionServedUnits[_un].strake == undefined) this.questionServedUnits[_un].strake = 0;
+
+      if (que.isCorrect) {
         corrects++;
-        if (this.questionServedUnits[e.unit[0]].correct == undefined)
-          this.questionServedUnits[e.unit[0]].correct = 1;
-        else this.questionServedUnits[e.unit[0]].correct++
+        this.questionServedUnits[_un].correct++
+        this.questionServedUnits[_un].strake++;
+      } else {
+        this.questionServedUnits[_un].strake = 0;        
       }
-    //});
+
+      // days, complexity, isCorrect
+      if (this.questionServedUnits[_un].X2Data == undefined) this.questionServedUnits[_un].X2Data = [];
+      this.questionServedUnits[_un].X2Data.push([ que.adaptive_days, this.C, que.isCorrect ? 1 : 0]);
     }
 
     const c_grade = this.grade(corrects, this.userQuestion.length, this.settings.maxgrade);
@@ -471,17 +481,20 @@ export class QuizComponent implements OnInit, OnDestroy {
                                 'මෙම පාඩම සම්බන්දයෙන් ඔබගේ දැනුම සාමාන්‍ය මට්ටමක පවතී.'
     };
 
-    if (this.unitid == undefined) {
-      for (let s_u in this.questionServedUnits){
+    for (let s_u in this.questionServedUnits){
         //extrafeedback += `<p>${this.questionServedUnits[s_u]} question(s) served from Unit : ${s_u}</p>`;
-        let s = this.questionServedUnits[s_u];
-        this.unitFeedBack.push({
-          id:s_u, 
-          name:s.unitname, 
-          result:this.percentage(s.correct, s.count),
-          knowledgeColor: this.userDB.getKnowledgeColor(this.percentage(s.correct, s.count))
-        })
-      }
+      let s = this.questionServedUnits[s_u];
+      let s_know = AdaptiveLearningService.calculateKnowledge([s.strake, s.X2Data, s.X2Data.length, s.corrects]);
+      let _sd = {
+        id:s_u, 
+        name:s.unitname,
+        result:this.percentage(s.correct, s.count),
+        Knowledge: s_know,
+        knowledgeColor: this.userDB.getKnowledgeColor(s_know)
+      };
+      this.userDB.updateUnitKnowledge(this.chapterid, s_u, _sd.Knowledge, Number(_sd.result));
+        
+      if (this.unitid == undefined) this.unitFeedBack.push(_sd);
     }
     this.resultsData.extrafeedback = this.unitFeedBack;
     
@@ -497,9 +510,10 @@ export class QuizComponent implements OnInit, OnDestroy {
       this.strake, X2Data, this.userQuestion.length, corrects
     ]);
 
-    if (this.unitid == undefined)       
-      this.userDB.updateChapter_Exam_knowledge(this.chapterid, Knowledge, c_grade);
-    else
+/*     if (this.unitid == undefined)       
+    this.userDB.updateChapter_Exam_knowledge(this.chapterid, Knowledge, c_grade);
+    else */
+    if (this.unitid !== undefined)       
       this.userDB.updateKnowledge(this.chapterid, this.unitid, this.lessonid, Knowledge, Number(c_grade));
     // ------------------------------------------
 
