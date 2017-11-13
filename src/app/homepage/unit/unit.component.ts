@@ -37,8 +37,15 @@ export class LessoninfoComponent implements OnInit {
     private pageService: PageService,
     private userDB: UserdbService,
     private changeRef: ChangeDetectorRef,
-    private learningPointsService:LearningPointsService) {
-
+    private learningPointsService:LearningPointsService) 
+    {
+    this.subscriptions.push(
+      ChapterListService.events.subscribe(r=>{
+        if (r === ChapterListService.EVENT_KNOWLEDGE_UPDATED){
+          this.changeRef.markForCheck();
+        }
+      })
+    )
   }
   
   subscriptions = [];

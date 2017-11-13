@@ -139,13 +139,13 @@ export class UserdbService extends PouchDBService {
       }
 
       // get lesson count that actually have knowledge
-      let lessonCount = map[c_id].units[u_id].lessons.length - 1;
+      let lessonCount = this.arrayRealLength(map[c_id].units[u_id].lessons);
       
       // get unit count that actually have knowledge
-      let unitCount = map[c_id].units.length - 1;
+      let unitCount = this.arrayRealLength(map[c_id].units);
 
       let unitKnow = 0, unitGrade = 0;
-      for (let i = 1; i <= lessonCount; i++) {
+      for (let i = 1; i <= map[c_id].units[u_id].lessons.length -1; i++) {
         let ks = 0, gs = 0;
         let k = map[c_id].units[u_id].lessons[i].knowledge;
         for (let j = 0; j < k.length; j++) 
@@ -159,13 +159,13 @@ export class UserdbService extends PouchDBService {
         gs = gs/g.length;
         unitGrade += gs;
       }
-      unitKnow  = (unitKnow/lessonCount)/unitCount;
-      unitGrade = (unitGrade/lessonCount)/unitCount;
+      unitKnow  = (unitKnow/lessonCount);
+      unitGrade = (unitGrade/lessonCount);
       map[c_id].units[u_id].knowledge.push(unitKnow);
       map[c_id].units[u_id].grade.push(unitGrade);
 
       let chapterKnow = 0, chapterGrade = 0;
-      for (let i = 1; i <= unitCount; i++) {
+      for (let i = 1; i <= map[c_id].units.length - 1; i++) {
         let ks = 0, gs = 0;
         if (map[c_id].units[i] !== undefined) {
           let k = map[c_id].units[i].knowledge;
@@ -197,11 +197,9 @@ export class UserdbService extends PouchDBService {
       data.uknow = unitKnow;
       data.lknow = _know;
 
-      this.knowledgeEvents.emit(data);
-
       UserdbService.KMap.knowledgeMap = map;
 
-      this.put('knowledge', UserdbService.KMap)
+      this.put('knowledge', UserdbService.KMap).then( ()=> this.knowledgeEvents.emit(data) );
     }).catch(r=>console.log(r));
   }
 
@@ -209,6 +207,7 @@ export class UserdbService extends PouchDBService {
     this.getKnowledge().then( (kmap:any)=>{
 
       let map = kmap.chapterknowledgeMap;
+      
       // Pre definition for map
       if (map == undefined) map = [];
       if (map[c_id] == undefined) map[c_id] = {knowledge:[0], grade:[0]};
@@ -222,10 +221,8 @@ export class UserdbService extends PouchDBService {
 
       UserdbService.KMap.chapterknowledgeMap = map;
 
-      this.knowledgeEvents.emit({});
-      
-      this.put('knowledge', UserdbService.KMap)
-      }).catch(r=>console.log(r));
+      this.put('knowledge', UserdbService.KMap).then(()=> this.knowledgeEvents.emit({}) );
+    }).catch(r=>console.log(r));
   }
 
   public getChapter_Exam_Knowledge(c_id){
@@ -314,6 +311,10 @@ export class UserdbService extends PouchDBService {
       }
     }
     return '#cccccc';
+  }
+
+  private arrayRealLength(array:Array<any>){
+    return array.filter(function(value) { return value !== undefined }).length;
   }
 }
 
