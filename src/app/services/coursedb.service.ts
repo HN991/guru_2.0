@@ -471,8 +471,9 @@ export class ChapterListService {
               let unitList:List<Unit> = List<Unit>();
               chap.units.forEach( (unit:Unit) => {
                 let k:any = -1;
-                if (map[chap.id].units !== undefined && 
-                    map[chap.id].units[unit.id] !== undefined){
+                if (map[chap.id].units !== undefined &&  map[chap.id].units !== null &&
+                    map[chap.id].units[unit.id] !== undefined && map[chap.id].units[unit.id] !== null
+                  && map[chap.id].units[unit.id].knowledge !== undefined && map[chap.id].units[unit.id].knowledge !== null){
                   k = map[chap.id].units[unit.id].knowledge;
                   k = k[k.length-1];
                   if (k !== undefined && !isNaN(k)){
