@@ -867,10 +867,10 @@
           "textbook": 5,
           "activity": [],
           "content": [
-
             {
               "id": "1",
               "name": "ක්‍රියාකාරකම",
+              "activity": true,
               "type": "activity",
               "data": {
                 "id": "slide_10",

@@ -135,6 +135,7 @@
           "content": [{
               "id": "1",
               "name": "ක්‍රියාකාරකම ",
+              "activity": true,
               "type": "activity",
               "data": {
                 "id": "slide_10",
@@ -275,6 +276,7 @@
             {
               "id": "1",
               "name": "ක්‍රියාකාරකම",
+              "activity": true,
               "type": "activity",
               "data": {
                 "id": "slide_09",
@@ -285,6 +287,7 @@
             {
               "id": "2",
               "name": "ක්‍රියාකාරකම",
+              "activity": true,
               "type": "activity",
               "data": {
                 "id": "slide_10",
@@ -429,6 +432,7 @@
           "content": [{
             "id": "1",
             "name": "ක්‍රියාකාරකම ",
+            "activity": true,
             "type": "activity",
             "data": {
               "id": "slide_20",
@@ -728,6 +732,7 @@
 
               "id": "1",
               "name": "ක්‍රියාකාරකම",
+              "activity": true,
               "type": "interactive",
               "data": {
                 "type": "yesno",
@@ -738,6 +743,7 @@
 
               "id": "2",
               "name": "ක්‍රියාකාරකම",
+              "activity": true,
               "type": "interactive",
               "data": {
                 "type": "yesno",
@@ -884,6 +890,7 @@
           "content": [{
             "id": "1",
             "name": "ක්‍රියාකාරකම",
+            "activity": true,
             "type": "activity",
             "data": {
               "id": "slide_10",

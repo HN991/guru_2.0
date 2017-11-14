@@ -91,6 +91,14 @@ export class Lesson {
         return new Lesson(this._data.set('activity', value));
     }
 
+    get hide(){
+        return <boolean> this._data.get('hide');
+    }
+
+    setHide(value: boolean) {
+        return new Lesson(this._data.set('hide', value));
+    }
+
     get content(){
         return <Array<any>> this._data.get('content');
     }

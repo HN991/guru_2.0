@@ -212,6 +212,7 @@
               "id": "1",
               "name": "ක්‍රියාකාරකම",
               "type": "interactive",
+              "activity": true,              
               "data": {
                 "type": "yesno",
                 "count": 5
@@ -219,6 +220,7 @@
             },
             {
               "id": "2",
+              "activity": true,              
               "name": "ක්‍රියාකාරකම",
               "type": "interactive",
               "data": {
@@ -229,6 +231,7 @@
             {
               "id": "3",
               "name": "ක්‍රියාකාරකම",
+              "activity": true,              
               "type": "interactive",
               "data": {
                 "type": "yesno",
@@ -237,6 +240,7 @@
             },
             {
               "id": "4",
+              "activity": true,              
               "name": "ක්‍රියාකාරකම",
               "type": "interactive",
               "data": {
@@ -351,6 +355,7 @@
           "content": [{
               "id": "1",
               "name": "ක්‍රියාකාරකම",
+              "activity": true,              
               "type": "interactive",
               "data": {
                 "type": "yesno",
@@ -360,6 +365,7 @@
             {
               "id": "2",
               "name": "ක්‍රියාකාරකම",
+              "activity": true,              
               "type": "interactive",
               "data": {
                 "type": "mcq",
@@ -683,6 +689,7 @@
           "content": [{
               "id": "1",
               "name": "ක්‍රියාකාරකම",
+              "activity": true,              
               "type": "activity",
               "data": {
                 "url": [{
@@ -695,6 +702,7 @@
             {
               "id": "2",
               "name": "ක්‍රියාකාරකම",
+              "activity": true,
               "type": "activity",
               "data": {
                 "url": [{
@@ -707,6 +715,7 @@
             {
               "id": "3",
               "name": "ක්‍රියාකාරකම",
+              "activity": true,              
               "type": "activity",
               "data": {
                 "url": [{

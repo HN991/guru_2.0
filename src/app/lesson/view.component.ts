@@ -148,28 +148,37 @@ export class ViewComponent implements AfterViewInit {
           this.startSlides();
           if(!this.activityFound && this.type == 'activities') this.loaded = true;
           if(this.type !== 'activities') this.activityFound = true;
-        })
+
+          this.startSlides();
+        });
       } else {
         this.lesson = [];
         //let chap = ChapterListService.getChapterById(this.c_chapter);
         ChapterListService.getUnitById(this.c_chapter, this.c_unit).then(unit=>{
-          this.lesson = new Lesson();
-          this.lesson.name = "Activities";
-          this.lesson.content = [];
+          let lesson = new Lesson();
+          lesson = lesson.setName("Activities");
+
+          let allContent:Array<any> = [];
           //for(let u=1; u < chap.units.length; u++){
             //let unit = chap.units[u];
             for(let l=0; l < unit.lessons.size; l++){
-              let lesson = unit.lessons[l];
-              for(let c=0; c < lesson.content.length; c++){
-              let content = lesson.content[c];
-                if (this.type == 'activities' && content.activity !== undefined && content.activity === true){
-                  this.lesson.content.push(content);
+              let _les = unit.lessons.get(l);
+              for(let c=0; c < _les.content.length; c++){
+                let content = _les.content[c];
+                content.lesson = _les.id;
+                if (this.type == 'activities' && 
+                    content.activity !== undefined && 
+                    content.activity === true)
+                {
+                  allContent.push(content);
                   this.activityFound = true;
                 }
               };
             }
-        })
-        this.startSlides();
+          lesson = lesson.setContent(allContent);
+          this.lesson = lesson;
+          this.startSlides();
+        });
         if(!this.activityFound && this.type == 'activities') this.loaded = true;
         if(this.type !== 'activities') this.activityFound = true;
         
@@ -269,11 +278,19 @@ export class ViewComponent implements AfterViewInit {
         this.currentModule = this.loadComponent(new ContentItem(VideoComponent, {sources: sources}));
         break;
       case 'activity':
-        if (this.type == 'activities') this.activityCount++;
+        if (this.type == 'activities') {
+          this.activityCount++;
+          this.tmpUrl = `${this.c_chapter}/${this.c_unit}/${slide.lesson}/`;
+          this.path = `assets/data/${this.tmpUrl}`;
+        }
         this.currentModule = this.loadComponent(new ContentItem(html5Component, {path: this.path, url: this.path + slide.data.url, id: slide.data.id, call: slide.data.call}));
         break;
       case 'interactive':
-        if (this.type == 'activities') this.activityCount++;
+        if (this.type == 'activities') {
+          this.activityCount++;
+          this.tmpUrl = `${this.c_chapter}/${this.c_unit}/${slide.lesson}/`;
+          this.path = `assets/data/${this.tmpUrl}`;
+        }
         this.currentModule = this.loadComponent(new ContentItem(InteractiveComponent, {data:slide.data,c_chapter:this.c_chapter, c_unit:this.c_unit, c_lesson:this.c_lesson, currentSlide:this.currentSlide}));
         break;
     }

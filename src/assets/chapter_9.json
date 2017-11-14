@@ -234,6 +234,7 @@
             {
               "id": "1",
               "name": "ක්‍රියාකාරකම",
+              "activity": true,              
               "type": "activity",
               "data": {
                 "id": "slide_17",
@@ -244,6 +245,7 @@
             {
               "id": "2",
               "name": "ක්‍රියාකාරකම",
+              "activity": true,              
               "type": "activity",
               "data": {
                 "id": "slide_18",
@@ -254,6 +256,7 @@
             {
               "id": "3",
               "name": "ක්‍රියාකාරකම",
+              "activity": true,              
               "type": "activity",
               "data": {
                 "url": [{
@@ -585,6 +588,7 @@
           "content": [{
               "id": "1",
               "name": "ක්‍රියාකාරකම",
+              "activity": true,              
               "type": "activity",
               "data": {
                 "id": "slide_23",
@@ -595,6 +599,7 @@
             {
               "id": "2",
               "name": "ක්‍රියාකාරකම",
+              "activity": true,        
               "type": "activity",
               "data": {
                 "id": "slide_24",
@@ -765,6 +770,7 @@
             {
               "id": "1",
               "name": "ක්‍රියාකාරකම",
+              "activity": true,        
               "type": "activity",
               "data": {
                 "id": "slide_11",
@@ -775,6 +781,7 @@
             {
               "id": "2",
               "name": "ක්‍රියාකාරකම",
+              "activity": true,        
               "type": "activity",
               "data": {
                 "id": "slide_12",
@@ -1013,6 +1020,7 @@
           "content": [{
             "id": "1",
             "name": "ක්‍රියාකාරකම",
+            "activity": true,
             "type": "activity",
             "data": {
               "url": [{
@@ -1424,6 +1432,7 @@
           "content": [{
               "id": "1",
               "name": "ක්‍රියාකාරකම ",
+              "activity": true,
               "type": "activity",
               "data": {
                 "id": "slide_31",
@@ -1434,6 +1443,7 @@
             {
               "id": "2",
               "name": "ක්‍රියාකාරකම ",
+              "activity": true,
               "type": "activity",
               "data": {
                 "id": "slide_32",

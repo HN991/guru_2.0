@@ -315,6 +315,7 @@
             "id": "1",
             "name": "ක්‍රියාකාරකම",
             "type": "interactive",
+            "activity": true,
             "data": {
               "type": "mcq",
               "count": 5
@@ -628,6 +629,7 @@
           "content": [{
               "id": "1",
               "name": "ක්‍රියාකාරකම",
+              "activity": true,
               "type": "interactive",
               "data": {
                 "type": "mcq",
@@ -637,6 +639,7 @@
             {
               "id": "2",
               "name": "ක්‍රියාකාරකම",
+              "activity": true,
               "type": "interactive",
               "data": {
                 "type": "dnd",
