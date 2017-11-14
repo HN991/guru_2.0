@@ -6,6 +6,8 @@ import { Http } from '@angular/http';
 import { ChapterListService} from '../../services/coursedb.service';
 import { PageService } from '../../services/page.service';
 import { UserdbService } from '../../services/userdb.service';
+import { Common } from '../../services/common';
+
 import { TdExpansionPanelComponent, TdExpansionPanelGroupComponent }    from '@covalent/core';
 
 import { LearningPointsService } from '../../services/learning-points.service';
@@ -68,7 +70,7 @@ export class LessoninfoComponent implements OnInit {
         //backgroundHTML.style.backgroundImage = 'none';
         let background_url = 'assets/data/' + this.chapter_id + '/background.jpg';
         //backgroundHTML.style.backgroundImage = 'url()';
-        this.isFileExist(background_url).then(()=> {
+        Common.isFileExist(this.http, background_url).then(()=> {
           backgroundHTML.style.backgroundImage = 'url('+ background_url +')';
           this.changeRef.markForCheck();
         });
@@ -76,15 +78,6 @@ export class LessoninfoComponent implements OnInit {
         this.createBreadCrumb();
       })
     }));
-  }
-
-  public isFileExist(file){
-    return new Promise<any>((resolve, reject)=>{
-      this.http.get(file).toPromise().then(r=>resolve(true)).catch(e=> {
-        console.log(e);
-        reject(e);
-      });
-    });
   }
 
   ngOnDestroy(){

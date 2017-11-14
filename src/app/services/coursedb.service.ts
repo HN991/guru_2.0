@@ -13,6 +13,7 @@ import { Unit } from '../models/unit.model';
 import { Lesson } from '../models/lesson.model';
 
 import { AppDefaultsService } from './app-defaults.service';
+import { Common } from './common';
 
 /* export class Chapter {
   id: number;
@@ -453,13 +454,16 @@ export class ChapterListService {
         if (map === undefined) return;
         ChapterListService._db.forEach((chap: Chapter) => {
           let k:any = -1;
+          // Chapter knowledge
           if (map[chap.id] !== undefined){
             k = map[chap.id].knowledge;
             k = k[k.length-1];
             if (k !== undefined && !isNaN(k)){
               chap = chap.setKnowledge(k);
               chap = chap.setKnowledgeColor(this.userDbService.getKnowledgeColor(k));
+              chap = chap.setComplete(chap.units.size === Common.arrayRealLength(map[chap.id].units));
 
+              // unit knowledge              
               let unitList:List<Unit> = List<Unit>();
               chap.units.forEach( (unit:Unit) => {
                 let k:any = -1;
@@ -471,7 +475,9 @@ export class ChapterListService {
 
                     unit = unit.setKnowledge(k);
                     unit = unit.setKnowledgeColor(this.userDbService.getKnowledgeColor(k));
-
+                    unit = unit.setComplete(unit.lessons.size === Common.arrayRealLength(map[chap.id].units[unit.id].lessons));
+                    
+                    // Lesson knowledge
                     let lessonList:List<Lesson> = List<Lesson>();
                     unit.lessons.forEach( (lesson:Lesson) => {
                       let k:any = -1;
