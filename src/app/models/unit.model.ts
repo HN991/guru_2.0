@@ -53,6 +53,14 @@ export class Unit {
         return new Unit(this._data.set('knowledgeColor', value));
     }
 
+    get complete(){
+        return <boolean> this._data.get('complete');
+    }
+
+    setComplete(value: boolean) {
+        return new Unit(this._data.set('complete', value));
+    }
+
     get lessons(){
         return <List<Lesson>> this._data.get('lessons');
     }

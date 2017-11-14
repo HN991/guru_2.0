@@ -85,6 +85,14 @@ export class Chapter {
         return new Chapter(this._data.set('knowledgeColor', value));
     }
 
+    get complete(){
+        return <boolean> this._data.get('complete');
+    }
+
+    setComplete(value: boolean) {
+        return new Chapter(this._data.set('complete', value));
+    }
+
     setExam(value: any) {
         return new Chapter(this._data.set('exam', value));
     }

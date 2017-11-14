@@ -1,6 +1,7 @@
 import { NgZone, Injectable,EventEmitter } from '@angular/core';
 import { PouchDBService } from './pouchdbservice.service';
 import { LogginService, User } from './loggin.service';
+import { Common } from './common';
 
 @Injectable()
 export class UserdbService extends PouchDBService {
@@ -189,8 +190,8 @@ export class UserdbService extends PouchDBService {
       // --------------------
 
       // get unit count that actually have knowledge
-      let lessonCount = this.arrayRealLength(map[c_id].units[u_id].lessons);
-      let unitCount = this.arrayRealLength(map[c_id].units);
+      let lessonCount = Common.arrayRealLength(map[c_id].units[u_id].lessons);
+      let unitCount = Common.arrayRealLength(map[c_id].units);
       
       map[c_id].units[u_id].knowledge_avg.push(Math.round(_u_know/_allLessonsCount));
       map[c_id].units[u_id].knowledge.push(Math.round(_u_know/lessonCount));
@@ -347,10 +348,6 @@ export class UserdbService extends PouchDBService {
       }
     }
     return '#cccccc';
-  }
-
-  private arrayRealLength(array:Array<any>){
-    return array.filter(function(value) { return value !== undefined }).length;
   }
 }
 
