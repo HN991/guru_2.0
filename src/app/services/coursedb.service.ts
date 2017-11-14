@@ -173,8 +173,8 @@ export class ChaptersDBService {
 
               result.chapters.forEach(elem => {
                 let ch = new Chapter(elem);
-                ch = ch.setKnowledgeColor('#cccccc');
                 ch = ch.setCompleteColor('#cccccc');
+                ch = ch.setKnowledgeColor('#cccccc');
                 tmp = tmp.push(ch);
               });
               ChaptersDBService.chapters = tmp;
@@ -186,6 +186,7 @@ export class ChaptersDBService {
 
                   result.json().chapters.forEach(elem => {
                     let ch = new Chapter(elem);
+                    ch = ch.setCompleteColor('#cccccc');
                     ch = ch.setKnowledgeColor('#cccccc');
                     tmp = tmp.push(ch);
                   });
@@ -236,8 +237,8 @@ export class UnitsDBService {
 
               result.units.forEach(elem => {
                 let un = new Unit(elem);
-                un = un.setKnowledgeColor('#cccccc');
                 un = un.setCompleteColor('#cccccc');
+                un = un.setKnowledgeColor('#cccccc');
                 let les = List<Lesson>();
                 let lessons: any = un.lessons;
                 for (let i = 0; i < lessons.length; i++){
@@ -267,7 +268,8 @@ export class UnitsDBService {
                   result.json().units.forEach(elem => {
                     let un = new Unit(elem);
                     un = un.setKnowledgeColor('#cccccc');
-
+                    un = un.setCompleteColor('#cccccc');              
+                    
                     let les = List<Lesson>();
                     let lessons: any = un.lessons;
                     for (let i = 0; i < lessons.length; i++){
