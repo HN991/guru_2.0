@@ -1,14 +1,15 @@
 <md-list id="items">
   <span *ngFor="let item of items">
   <md-list-item *ngIf="item !== undefined" (click)="itemClick(item.id)">
-      <button md-raised-button flex 
+      <button md-raised-button flex
       [ngClass]="{'bgc-purple-800 tc-grey-50': selected && item.id==selected.id}"
       class="btn-item" tapSound="button">
         <md-icon class="svg md-45 gray" svgIcon="uniticon" *ngIf="icon"></md-icon>
         <img src="assets/icons/{{item.icon}}" *ngIf="!icon" /> 
         {{item.name}}
-        <span class="item-progress">
-            <svg class="progressDummy outer" height="26" width="26">
+        <span class="item-progress" >
+            <svg class="progressDummy outer" height="26" width="26" 
+                mdTooltip="{{item.knowledge}}" mdTooltipPosition="right">
             <circle 
                 [attr.cx]="13" 
                 [attr.cy]="13"
