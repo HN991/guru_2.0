@@ -93,6 +93,14 @@ export class Chapter {
         return new Chapter(this._data.set('complete', value));
     }
 
+    get completeColor(){
+        return <string> this._data.get('completeColor');
+    }
+
+    setCompleteColor(value: string) {
+        return new Chapter(this._data.set('completeColor', value));
+    }
+
     setExam(value: any) {
         return new Chapter(this._data.set('exam', value));
     }

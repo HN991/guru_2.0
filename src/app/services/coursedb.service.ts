@@ -174,6 +174,7 @@ export class ChaptersDBService {
               result.chapters.forEach(elem => {
                 let ch = new Chapter(elem);
                 ch = ch.setKnowledgeColor('#cccccc');
+                ch = ch.setCompleteColor('#cccccc');
                 tmp = tmp.push(ch);
               });
               ChaptersDBService.chapters = tmp;
@@ -236,6 +237,7 @@ export class UnitsDBService {
               result.units.forEach(elem => {
                 let un = new Unit(elem);
                 un = un.setKnowledgeColor('#cccccc');
+                un = un.setCompleteColor('#cccccc');
                 let les = List<Lesson>();
                 let lessons: any = un.lessons;
                 for (let i = 0; i < lessons.length; i++){
@@ -461,7 +463,9 @@ export class ChapterListService {
             if (k !== undefined && !isNaN(k)){
               chap = chap.setKnowledge(k);
               chap = chap.setKnowledgeColor(this.userDbService.getKnowledgeColor(k));
-              chap = chap.setComplete(chap.units.size === Common.arrayRealLength(map[chap.id].units));
+              let chapComplete = chap.units.size === Common.arrayRealLength(map[chap.id].units);
+              chap = chap.setComplete(chapComplete);
+              chap = chap.setCompleteColor(chapComplete ? chap.knowledgeColor : "#ccc");
 
               // unit knowledge              
               let unitList:List<Unit> = List<Unit>();
@@ -475,7 +479,9 @@ export class ChapterListService {
 
                     unit = unit.setKnowledge(k);
                     unit = unit.setKnowledgeColor(this.userDbService.getKnowledgeColor(k));
-                    unit = unit.setComplete(unit.lessons.size === Common.arrayRealLength(map[chap.id].units[unit.id].lessons));
+                    let complete = unit.lessons.size === Common.arrayRealLength(map[chap.id].units[unit.id].lessons);
+                    unit = unit.setComplete(complete);
+                    unit = unit.setCompleteColor(complete ? unit.knowledgeColor : "#ccc");
                     
                     // Lesson knowledge
                     let lessonList:List<Lesson> = List<Lesson>();
