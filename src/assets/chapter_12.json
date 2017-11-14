@@ -259,6 +259,7 @@
           "color": "#62ff00",
           "name": "ක්‍රියාකාරකම",
           "exam": [],
+          "hide":true,
           "shortnote": 1,
           "textbook": 5,
           "activity": [],
@@ -582,6 +583,7 @@
           "name": "ක්‍රියාකාරකම",
           "exam": [],
           "shortnote": 1,
+          "hide":true,
           "textbook": 5,
           "activity": [],
           "content": [{
