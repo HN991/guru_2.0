@@ -8,11 +8,13 @@ import { TdExpansionPanelComponent } from '@covalent/core';
 import { List } from 'immutable';
 import { Chapter } from '../../models/chapter.model';
 import { Unit } from '../../models/unit.model';
+import { ItemListComponent } from './item-list/item-list.component';
 
 @Component({
   selector: 'app-home-sidebar',
   templateUrl: './sidebar.component.html',
   styleUrls: ['./sidebar.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SidebarComponent implements AfterViewInit {
   chapters: List<Chapter> = List<Chapter>();
@@ -23,6 +25,8 @@ export class SidebarComponent implements AfterViewInit {
   selectedUnit: any;
 
   @ViewChild('courses') courses: TdExpansionPanelComponent;
+  @ViewChild('ChapterList') ChapterList: ItemListComponent;
+  @ViewChild('UnitList') UnitList: ItemListComponent;
 
   params;
 
@@ -56,13 +60,13 @@ export class SidebarComponent implements AfterViewInit {
     console.log('updateChapterList');
     ChapterListService.AllChapters().then((chaps: List<Chapter>)=> {
       this.chapters = chaps;
+      this.ChapterList.update();
       const pageData: string[] = this.pageService.getCurrentPageData();
 
       if (pageData[0] == 'chapter' || pageData[0] == 'home') {
         this.units = undefined;
         this.selectedUnit = undefined;
         this.selectedChapter = undefined;
-        this.changeRef.markForCheck();
       }
 
       if (pageData[0] == 'chapter' || pageData[0] == 'unit'){
@@ -70,6 +74,7 @@ export class SidebarComponent implements AfterViewInit {
           //this.iconService.buildUnitIcon(chapter.icon);
           this.selectedChapter = chapter;
           this.units = chapter.units;
+          this.UnitList.update();
           if (pageData[0] == 'unit') {
             ChapterListService.getUnitById(chapter.id, Number(pageData[2])).then(u=>{
                 this.selectedUnit = u
@@ -79,6 +84,8 @@ export class SidebarComponent implements AfterViewInit {
           } else this.changeRef.markForCheck();
         });
       }
+
+      this.changeRef.markForCheck();
     });
   }
 

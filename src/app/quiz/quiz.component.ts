@@ -1,4 +1,5 @@
-import { Component, OnInit, OnDestroy, Input, Output, EventEmitter, ViewChild } from '@angular/core';
+import { Component, OnInit, OnDestroy, Input, Output, EventEmitter, ViewChild,
+ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import { Router, ActivatedRoute, ActivatedRouteSnapshot, RouterStateSnapshot,
    Params, NavigationStart } from '@angular/router';
 import { DomSanitizer } from '@angular/platform-browser';
@@ -27,7 +28,8 @@ import { Observable } from 'rxjs';
 @Component({
   selector: 'app-quiz',
   templateUrl: './quiz.component.html',
-  styleUrls: ['./quiz.component.scss']
+  styleUrls: ['./quiz.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class QuizComponent implements OnInit, OnDestroy {
   
@@ -87,6 +89,7 @@ export class QuizComponent implements OnInit, OnDestroy {
   H:number = 0;
 
   constructor(
+      private changeRef: ChangeDetectorRef, 
       private sanitizer: DomSanitizer, 
       private iconService: IconService,
       private mcqService: MCQService,
@@ -102,6 +105,7 @@ export class QuizComponent implements OnInit, OnDestroy {
   
   ngOnInit() {
     this.pageService.updatePageTitle('Quiz');
+    this.changeRef.markForCheck();
   }
 
   ngOnDestroy(){
@@ -290,6 +294,7 @@ export class QuizComponent implements OnInit, OnDestroy {
       } else {
         reject(false);
       }
+      this.changeRef.markForCheck();  
     });
   }
 
@@ -311,7 +316,6 @@ export class QuizComponent implements OnInit, OnDestroy {
     let quest = this.pickARandomQuestion();
     let uid = quest.unit[0].toString();
     
-
     quest.id = this.userQuestion.length + 1;
     this.userQuestion.push(quest);
     if (quest.userAnswer == undefined) quest.userAnswer = [];
@@ -506,9 +510,11 @@ export class QuizComponent implements OnInit, OnDestroy {
     if (this.lessonid) subPath += "_"+this.lessonid;
     
     // Calculating adaptive weight --------------
-    let Knowledge = AdaptiveLearningService.calculateKnowledge([
-      this.strake, X2Data, this.userQuestion.length, corrects
-    ]);
+    let dt = [
+      this.strake, X2Data
+    ];
+    console.log(dt);
+    let Knowledge = AdaptiveLearningService.calculateKnowledge(dt);
 
 /*     if (this.unitid == undefined)       
     this.userDB.updateChapter_Exam_knowledge(this.chapterid, Knowledge, c_grade);
@@ -524,7 +530,7 @@ export class QuizComponent implements OnInit, OnDestroy {
 
     for (let s_u in this.questionServedUnits){
       let s = this.questionServedUnits[s_u];
-      let s_know = AdaptiveLearningService.calculateKnowledge([s.strake, s.X2Data, s.X2Data.length, s.corrects]);
+      let s_know = AdaptiveLearningService.calculateKnowledge([s.strake, s.X2Data]);
       let _sd = {
         id:s_u, 
         name:s.unitname,
@@ -574,6 +580,7 @@ export class QuizComponent implements OnInit, OnDestroy {
       this.slideEnd.slideScale(parentElementHeight-100, parentElementWidth);
 
     }
+    this.changeRef.markForCheck();    
   }
 
   reviewStarted = false;
@@ -593,9 +600,10 @@ export class QuizComponent implements OnInit, OnDestroy {
           this.showResult = true;
           this.reviewStarted = false;
           subs.unsubscribe();
-        })
+        });
+        this.changeRef.markForCheck();    
       }, 1000); 
-  
+      this.changeRef.markForCheck();    
     }
   }
 

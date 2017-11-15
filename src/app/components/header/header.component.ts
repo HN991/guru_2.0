@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Injectable, Component, Input, Output, EventEmitter,
+import { ChangeDetectionStrategy, ChangeDetectorRef, 
+  Injectable, Component, Input, Output, EventEmitter,
          NgZone, ViewChild, AfterViewInit } from '@angular/core';
 import {Router, ActivatedRoute, Params} from '@angular/router';
 import {Headers, Http} from '@angular/http';
@@ -21,7 +22,12 @@ import {OverlayNotpadService} from '../../services/overlay-notpad.service';
 
 import {DomSanitizer} from '@angular/platform-browser';
 
-@Component({selector: 'app-header-comp', templateUrl: './header.html', styleUrls: ['./header.scss']})
+@Component({
+  selector: 'app-header-comp', 
+  templateUrl: './header.html', 
+  styleUrls: ['./header.scss'],
+  changeDetection:ChangeDetectionStrategy.OnPush
+})
 export class HeaderComponent {
   @Input()data : any = {
     settings: {
@@ -69,120 +75,82 @@ export class HeaderComponent {
     private dialog : MdDialog,
     private overlayNotpadService : OverlayNotpadService,
     private logginService : LogginService,
+    private changeRef : ChangeDetectorRef,
     public sanitizer : DomSanitizer,
     private messageService: MessageService) {
 
     this.color = this.colorPalette[0];
 
     window['header'] = this;
-    this
-      .subscriptions
-      .push(this.pageService.route.subscribe(val => {
-        this.current_page = val;
-        this.overlayNotpadst = false;
-        this.largeHeader = (val === 'lesson' || val === 'activities' || val === 'textbook' || val === 'shortnote');
-        this.realHeight = this.largeHeader
-          ? 100
-          : 50;
-        if (this.current_page === 'textbook' || this.current_page === 'shortnote') {
-          setTimeout(() => {
-            this.hand.checked = true;
-            this.optbtn_activate('scroll');
-            this.updateColorBox();
-          }, 100);
-        }
-        let pdata = this
-          .pageService
-          .getCurrentPageData();
-        this.c_chapter = Number(pdata[1]);
-        this.c_unit = Number(pdata[2]);
-        if (pdata[3] !== undefined) {
-          this.c_lesson = Number(pdata[3]);
-        } else
-          this.c_lesson = undefined;
-        }
-      ));
-
-    this
-      .subscriptions
-      .push(this.pageService.pageTitle.subscribe(val => {
+    this.subscriptions.push(this.pageService.route.subscribe(val => {
+      this.current_page = val;
+      this.overlayNotpadst = false;
+      this.largeHeader = (val === 'lesson' || val === 'activities' || val === 'textbook' || val === 'shortnote');
+      this.realHeight = this.largeHeader ? 100 : 50;
+      if (this.current_page === 'textbook' || this.current_page === 'shortnote') {
         setTimeout(() => {
-          this.pageTitle = val;
-          this.breadCrumb = [];
-        });
-      }));
+          this.hand.checked = true;
+          this.optbtn_activate('scroll');
+          this.updateColorBox();
+        }, 100);
+      }
+      let pdata = this.pageService.getCurrentPageData();
+      this.c_chapter = Number(pdata[1]);
+      this.c_unit = Number(pdata[2]);
+      if (pdata[3] !== undefined) {
+        this.c_lesson = Number(pdata[3]);
+      } else this.c_lesson = undefined;
 
-    this
-      .subscriptions
-      .push(this.pageService.pageTitleBreadCrumb.subscribe(val => {
-        this.pageTitle = '';
-        setTimeout(() => {
-          this.breadCrumb = JSON.parse(val);
-        });
-      }));
+      this.changeRef.markForCheck();      
+
+    }));
+
+    this.subscriptions.push(this.pageService.pageTitle.subscribe(val => {
+      setTimeout(() => {
+        this.pageTitle = val;
+        this.breadCrumb = [];
+        this.changeRef.markForCheck();    
+      });
+    }));
+
+    this.subscriptions.push(this.pageService.pageTitleBreadCrumb.subscribe(val => {
+      this.pageTitle = '';
+      setTimeout(() => {
+        this.breadCrumb = JSON.parse(val);
+        this.changeRef.markForCheck();    
+      });
+    }));
 
     //----
-    this
-      .iconService
-      .addSvgIcon('s_exam', 'assets/icons/s_test.svg');
-    this
-      .iconService
-      .addSvgIcon('s_lesson', 'assets/icons/s_lesson-section.svg');
-    this
-      .iconService
-      .addSvgIcon('s_shortnotes', 'assets/icons/s_shortnotes.svg');
-    this
-      .iconService
-      .addSvgIcon('s_textbook', 'assets/icons/s_textbook.svg');
-    this
-      .iconService
-      .addSvgIcon('s_acti', 'assets/icons/s_acti.svg');
+    this.iconService.addSvgIcon('s_exam', 'assets/icons/s_test.svg');
+    this.iconService.addSvgIcon('s_lesson', 'assets/icons/s_lesson-section.svg');
+    this.iconService.addSvgIcon('s_shortnotes', 'assets/icons/s_shortnotes.svg');
+    this.iconService.addSvgIcon('s_textbook', 'assets/icons/s_textbook.svg');
+    this.iconService.addSvgIcon('s_acti', 'assets/icons/s_acti.svg');
 
-    this
-      .iconService
-      .addSvgIcon('tb_bookmark', 'assets/icons/tb_bookmark.svg');
-    this
-      .iconService
-      .addSvgIcon('tb_tags', 'assets/icons/tb_tags.svg');
-    this
-      .iconService
-      .addSvgIcon('tb_summary', 'assets/icons/tb_summary.svg');
-    this
-      .iconService
-      .addSvgIcon('tb_textbook', 'assets/icons/tb_textbook.svg');
-    this
-      .iconService
-      .addSvgIcon('tb_overlay', 'assets/icons/tb_overlay.svg');
-    this
-      .iconService
-      .addSvgIcon('tb_notebookfill', 'assets/icons/tb_notebookfill.svg');
+    this.iconService.addSvgIcon('tb_bookmark', 'assets/icons/tb_bookmark.svg');
+    this.iconService.addSvgIcon('tb_tags', 'assets/icons/tb_tags.svg');
+    this.iconService.addSvgIcon('tb_summary', 'assets/icons/tb_summary.svg');
+    this.iconService.addSvgIcon('tb_textbook', 'assets/icons/tb_textbook.svg');
+    this.iconService.addSvgIcon('tb_overlay', 'assets/icons/tb_overlay.svg');
+    this.iconService.addSvgIcon('tb_notebookfill', 'assets/icons/tb_notebookfill.svg');
 
-    this
-      .iconService
-      .addSvgIcon('tb_undo', 'assets/icons/undo.svg');
-    this
-      .iconService
-      .addSvgIcon('tb_redo', 'assets/icons/redo.svg');
-    this
-      .iconService
-      .addSvgIcon('tb_higligter', 'assets/icons/higligter.svg');
-    this
-      .iconService
-      .addSvgIcon('tb_eraser', 'assets/icons/eraser.svg');
+    this.iconService.addSvgIcon('tb_undo', 'assets/icons/undo.svg');
+    this.iconService.addSvgIcon('tb_redo', 'assets/icons/redo.svg');
+    this.iconService.addSvgIcon('tb_higligter', 'assets/icons/higligter.svg');
+    this.iconService.addSvgIcon('tb_eraser', 'assets/icons/eraser.svg');
 
-    this
-      .logginService
-      .getUser()
-      .then((u : User) => {
-        this.user = u;
-        this.profileImage = u.image;
-      })
+    this.logginService.getUser().then((u : User) => {
+      this.user = u;
+      this.profileImage = u.image;
+      this.changeRef.markForCheck();
+    });   
   }
 
   ngOnDestroy() {
     this.subscriptions.forEach(element => {
-        element.unsubscribe();
-      });
+      element.unsubscribe();
+    });
   }
 
   ngAfterViewInit() {}
@@ -218,13 +186,13 @@ export class HeaderComponent {
               .setColor(e.value);
           }));
       }
+
+      this.changeRef.markForCheck();      
     });
   }
 
   optbtn_activate(type) {
-    this
-      .textbookService
-      .trigger(type);
+    this.textbookService.trigger(type);
   }
 
   updateSettings(key, value) {
@@ -233,9 +201,7 @@ export class HeaderComponent {
 
   home() {
     //this.callBack.emit("home");
-    this
-      .router
-      .navigate(['home']);
+    this.router.navigate(['home']);
   }
 
   view : boolean;
@@ -281,15 +247,11 @@ export class HeaderComponent {
 
   userprofile() {
     //this.callBack.emit("menu_settings");
-    this
-      .router
-      .navigate(['profile']);
+    this.router.navigate(['profile']);
   }
 
   notebook() {
-    this
-      .router
-      .navigate(['notebook']);
+    this.router.navigate(['notebook']);
   }
 
   search() {}
@@ -297,63 +259,38 @@ export class HeaderComponent {
   showNotesBookmarks() {}
 
   gotoExam() {
-    let pdata = this
-      .pageService
-      .getCurrentPageData();
-    this
-      .router
-      .navigate(['quiz', this.c_chapter, this.c_unit, this.c_lesson]);
+    let pdata = this.pageService.getCurrentPageData();
+    this.router.navigate(['quiz', this.c_chapter, this.c_unit, this.c_lesson]);
   }
 
   gotoLesson() {
-    let pdata = this
-      .pageService
-      .getCurrentPageData();
-    this
-      .router
-      .navigate(['lesson', this.c_chapter, this.c_unit, this.c_lesson]);
+    let pdata = this.pageService.getCurrentPageData();
+    this.router.navigate(['lesson', this.c_chapter, this.c_unit, this.c_lesson]);
   }
 
   gotoShortnotes() {
-    let pdata = this
-      .pageService
-      .getCurrentPageData();
+    let pdata = this.pageService.getCurrentPageData();
     let navData = ['shortnote', this.c_chapter, this.c_unit];
     if (this.c_lesson !== undefined) {
       navData.push(this.c_lesson);
     }
-    this
-      .router
-      .navigate(navData);
+    this.router.navigate(navData);
   }
 
   gotoTextBook() {
-    let pdata = this
-      .pageService
-      .getCurrentPageData();
-    this
-      .router
-      .navigate(['textbook', this.c_chapter, this.c_unit, this.c_lesson]);
+    let pdata = this.pageService.getCurrentPageData();
+    this.router.navigate(['textbook', this.c_chapter, this.c_unit, this.c_lesson]);
   }
 
   gotoActivitiy() {
-    let pdata = this
-      .pageService
-      .getCurrentPageData();
-    this
-      .router
-      .navigate(['activities', this.c_chapter, this.c_unit, this.c_lesson]);
+    let pdata = this.pageService.getCurrentPageData();
+    this.router.navigate(['activities', this.c_chapter, this.c_unit, this.c_lesson]);
   }
 
   textbook() {
-
-    let pdata = this
-      .pageService
-      .getCurrentPageData();
-    console.log(pdata);
-    const dialogRef = this
-      .dialog
-      .open(StudenttextbookComponent);
+    let pdata = this.pageService.getCurrentPageData();
+    //console.log(pdata);
+    const dialogRef = this.dialog.open(StudenttextbookComponent);
     dialogRef.componentInstance.chapter = this.c_chapter;
     dialogRef.componentInstance.units = this.c_unit;
     dialogRef.componentInstance.lesson = this.c_lesson;
@@ -365,18 +302,11 @@ export class HeaderComponent {
     if (this.overlayNotpadst == false) {
       this.overlayNotpadst = true;
       this.updateColorBox();
-      this
-        .overlayNotpadService
-        .trigger(this.overlayNotpadst);
-
+      this.overlayNotpadService.trigger(this.overlayNotpadst);
     } else {
       this.overlayNotpadst = false;
-      this
-        .overlayNotpadService
-        .trigger(this.overlayNotpadst);
-
+      this.overlayNotpadService.trigger(this.overlayNotpadst);
     }
-
   }
 }
 

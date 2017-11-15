@@ -3,7 +3,7 @@
     <div class="questions">
       <md-card class="question-header">
         <md-card class="question-header-inner">
-          {{data.title}}
+          <p [innerHtml]="data.title"></p>
             <div *ngIf="data.optional" class="question-header-inner2">
               <div *ngFor="let opt of data.optional; let i = index;"> <p>{{opt.text}}<p></div>
             </div>

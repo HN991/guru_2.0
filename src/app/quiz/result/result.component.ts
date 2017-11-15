@@ -1,10 +1,11 @@
-import { Component, OnInit, Input, Output, ViewChild, EventEmitter } from '@angular/core';
+import { Component, OnInit, Input, Output, ViewChild, EventEmitter, ChangeDetectionStrategy,ChangeDetectorRef } from '@angular/core';
 import { EndComponent } from '../../lesson/dialogs/end/end.component';
 
 @Component({
   selector: 'quiz-result',
   templateUrl: './result.component.html',
-  styleUrls: ['./result.component.scss']
+  styleUrls: ['./result.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class QuizResultComponent implements OnInit {
   @Input() data: any = { marks: '0', max_mark: '0', outof: '0/0', percentage: '0', tries: '0',
@@ -17,7 +18,7 @@ export class QuizResultComponent implements OnInit {
 
   @ViewChild('slideEnd') slideEnd:EndComponent;
 
-  constructor() { }
+  constructor(private changeRef:ChangeDetectorRef) { }
 
   ngOnInit() {
   }
@@ -29,6 +30,7 @@ export class QuizResultComponent implements OnInit {
     this.slideEnd.heading = undefined;
     this.slideEnd.updateButtons((this.data.marks*100/this.data.max_mark) > 69 ? 'shortnote' : 'lesson');
     this.slideEnd.slideScale(parentElementHeight-100, parentElementWidth);
+    this.changeRef.markForCheck();    
   }
 
   doRetry(){

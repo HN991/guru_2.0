@@ -104,8 +104,8 @@ export class RegisterComponent implements OnInit {
   passCheck(){
     this.pwderr = false;
     let password = (<HTMLInputElement>document.getElementById("password")).value;
-    let confirmpassword = (<HTMLInputElement>document.getElementById("confirmpwd")).value;
-    if(password != confirmpassword || password == ""){
+    let confirmpassword = (<HTMLInputElement>document.getElementById("confirmpwd")).value; 
+    if (password !== "" && confirmpassword !== "" && password !== confirmpassword){
       console.log("password is not correct");
       this.pwderr = "මුරපද නොගැලපේ";
     }

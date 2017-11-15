@@ -1,4 +1,5 @@
 import { Component, Input, Output, EventEmitter,
+         ChangeDetectionStrategy, ChangeDetectorRef,
          ComponentFactoryResolver, AfterViewInit,
          ViewChild, OnChanges } from '@angular/core';
 import { Router, ActivatedRoute, Params } from '@angular/router';
@@ -43,7 +44,8 @@ import { Lesson } from '../models/lesson.model';
 @Component({
   selector: 'app-view',
   styleUrls: ['./view.component.scss'],
-  templateUrl: './view.component.html'
+  templateUrl: './view.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ViewComponent implements AfterViewInit {
   loaded = false;
@@ -93,6 +95,7 @@ export class ViewComponent implements AfterViewInit {
     private overlayNotpadService: OverlayNotpadService,
     private userdbService: UserdbService,
     private messageService: MessageService,
+    private changeRef: ChangeDetectorRef,
     private learningPointsService: LearningPointsService
     ){
       this.subscriptions.push (
@@ -224,8 +227,12 @@ export class ViewComponent implements AfterViewInit {
             bc.push ({name: slide.name, url: `${c.id}/${u.id}/${l.id}/${slide.id}`});
           }
           this.pageService.updatePageBreadCrumb(bc);
+          this.changeRef.markForCheck();          
         });
-        } else this.pageService.updatePageBreadCrumb(bc);
+        } else {
+          this.pageService.updatePageBreadCrumb(bc);
+          this.changeRef.markForCheck();
+        }
       });
     });
     
@@ -294,6 +301,8 @@ export class ViewComponent implements AfterViewInit {
         this.currentModule = this.loadComponent(new ContentItem(InteractiveComponent, {data:slide.data,c_chapter:this.c_chapter, c_unit:this.c_unit, c_lesson:this.c_lesson, currentSlide:this.currentSlide}));
         break;
     }
+
+    this.changeRef.markForCheck();
   }
 
   testAdaptive(){
@@ -339,20 +348,16 @@ export class ViewComponent implements AfterViewInit {
   }
 
   nextSlide(){
-     if(this.type == 'lesson'){
+    if(this.type == 'lesson'){
       if (!this.inAdaptiveSession) {
-        this.testAdaptive()
-        /* .then((val:boolean)=>{
-          //this.inAdaptiveSession = val;
-        }).catch(()=>{
-          this._startNextSlide();
-        }); */
+        this.testAdaptive();
       } else {
         this._startNextSlide();
       }
     }else{
       this._startNextSlide();
     }
+    this.changeRef.markForCheck();    
   }
 
   _startNextSlide(){
@@ -389,7 +394,8 @@ export class ViewComponent implements AfterViewInit {
     this.currentComponent = ref;
     ref.data = item.data;
     this.loaded = false;
-    this.subscriptions.push (ref.callBack.subscribe((_data) => {this.viewCallBack(_data); }));
+    this.subscriptions.push (ref.callBack.subscribe((_data) => { this.viewCallBack(_data); }));
+    this.changeRef.markForCheck();    
   }
 
   viewCallBack(_data){
@@ -470,6 +476,7 @@ export class ViewComponent implements AfterViewInit {
     } else {
       this.loaded = (_data && _data.loaded);
     }
+    this.changeRef.markForCheck();
   }
 
   getNextLessonData(){
@@ -527,7 +534,8 @@ export class ViewComponent implements AfterViewInit {
     }
 
     lessonName = heading_msg_row;    
-
+    this.changeRef.markForCheck(); 
+    
     return [lessonName, lessonLink];
   }
 
@@ -535,6 +543,7 @@ export class ViewComponent implements AfterViewInit {
     this.isFullscreen = !this.isFullscreen;
     this.pageService.setFullscreen(this.isFullscreen);
     this.fsIcon = this.isFullscreen ? 'fullscreen_exit' : 'zoom_out_map';
+    this.changeRef.markForCheck(); 
   }
 
   getOverlayNotpad(){

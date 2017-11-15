@@ -6,7 +6,7 @@ import { Md5 } from 'ts-md5/dist/md5';
 declare function require(a);
 PouchDB.plugin(require('pouchdb-authentication'));
 import { Headers, Http } from '@angular/http';
-import {AppDefaultsService} from './app-defaults.service';
+import { AppDefaultsService } from './app-defaults.service';
 
 import 'rxjs/add/operator/timeout';
 
@@ -20,6 +20,8 @@ export class LogginService {
   private static instance: LogginService;
   public static redirectAfterLogin:string='home';
   public static loginEvent:EventEmitter<any> = new EventEmitter();
+  public static EVENT_LOGIN = "login";
+  public static EVENT_LOGOUT = "logout";
 
   private subscriptions = [];
 
@@ -50,7 +52,7 @@ export class LogginService {
         }
         console.log(response);
     });
-    LogginService.loginEvent.emit({action:'logout', value: true});
+    LogginService.loginEvent.emit({action:LogginService.EVENT_LOGOUT, value: true});
   }
 
   // tslint:disable-next-line:member-ordering
@@ -126,7 +128,7 @@ export class LogginService {
        if(localStorage.getItem('school')){
           this.userData.school =localStorage.getItem('school')
       }
-        this.loginEvent.emit({action:'login', value:true});
+      this.loginEvent.emit({action:LogginService.EVENT_LOGIN, value:true});
   }
 
   public login(credentials){
@@ -158,7 +160,7 @@ export class LogginService {
           sessionStorage.setItem('_12', credentials.username);
           sessionStorage.setItem('_21', credentials.password);
           LogginService._isLoggedGuest=false;
-          LogginService.loginEvent.emit({action:'login', value: true});
+          LogginService.loginEvent.emit({action:LogginService.EVENT_LOGIN, value: true});
           resolve(200);
         })
         .catch(error => {

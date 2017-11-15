@@ -1,9 +1,14 @@
-import {Component, OnInit, ViewChild} from '@angular/core';
+import {ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit, ViewChild} from '@angular/core';
 import {MdDialog, MdDialogRef, MdInputModule, MdSelect} from '@angular/material';
 //import {TagsService} from "../../tags-add-dialog.service";
 import {UserdbService} from '../../../../../services/userdb.service';
 
-@Component({selector: 'app-tags-add', templateUrl: './tags-add.component.html', styleUrls: ['./tags-add.component.scss']})
+@Component({
+  selector: 'app-tags-add', 
+  templateUrl: './tags-add.component.html', 
+  styleUrls: ['./tags-add.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
 export class TagsAddComponent implements OnInit {
   private userDB : UserdbService;
   //private tagsService: TagsService;

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import { MdDialog, MdDialogRef, MdInputModule ,MdSelectModule } from '@angular/material';
 import { User, LogginService } from '../../services/loggin.service';
 import { UserdbService } from '../../services/userdb.service';
@@ -8,7 +8,8 @@ import { DomSanitizer } from '@angular/platform-browser';
 @Component({
   selector: 'app-edit-dialog',
   templateUrl: './edit-dialog.component.html',
-  styleUrls: ['./edit-dialog.component.scss']
+  styleUrls: ['./edit-dialog.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class EditDialogComponent implements OnInit {
   changePasswd = false;
@@ -33,13 +34,13 @@ unameerr:any;
   constructor(
     public dialogRef: MdDialogRef<EditDialogComponent>,
     private logginService: LogginService,
+    private changeRef: ChangeDetectorRef,
     private ng2ImgMax: Ng2ImgMaxService,
     public sanitizer: DomSanitizer,
     private userdbService :UserdbService
   ) { 
     this.isLoggedGuest=LogginService._isLoggedGuest;
   }
-  
 
   ngOnInit() {
   }
@@ -50,6 +51,7 @@ unameerr:any;
         result => {
           const uploadedImage = new File([result], result.name);
           this.getImagePreview(uploadedImage);
+          this.changeRef.markForCheck();
         },
         error => {
           console.log('😢 Oh no!', error);
@@ -62,6 +64,7 @@ unameerr:any;
     const _this = this;
     reader.onload = (e:any) => {
       _this.image = e.target.result;
+      _this.changeRef.markForCheck();      
     };
     reader.readAsDataURL(file);
   }
@@ -78,7 +81,6 @@ unameerr:any;
     if(this.isLoggedGuest && this.syncuseronline){
       uname = (<HTMLInputElement>document.getElementById('uname')).value; 
     }
-
 
     let data = {
       userName:this.userName,
@@ -145,32 +147,31 @@ unameerr:any;
           this.dialogRef.close();
            });
     }
-   
-   
   }
 
-     usernameCheck() {
-        this.unameerr=false;
-        let uname = (<HTMLInputElement>document.getElementById("uname")).value.toLowerCase();
-        if (uname == "") 
-          this.unameerr = "පරිශීලක නම අවශ්‍යයි";
-        else {
-          console.log(uname);
-          this.logginService.validateUsername(uname).then(data=>{
-            if(data){
-              console.log("True : " + data);
-            } else {
-              console.log("False : " + data);
-              this.unameerr = "වෙනත් පරිශීලකයෙකු ඔබ බාවිතා කල පරිශීලක නාමයෙන් දැනටමත් ලියාපදිංච ඇත.";
-            }
-          }).catch(r=>console.log(r));
+  usernameCheck() {
+    this.unameerr=false;
+    let uname = (<HTMLInputElement>document.getElementById("uname")).value.toLowerCase();
+    if (uname == "") 
+      this.unameerr = "පරිශීලක නම අවශ්‍යයි";
+    else {
+      console.log(uname);
+      this.logginService.validateUsername(uname).then(data=>{
+        if(data){
+          console.log("True : " + data);
+        } else {
+          console.log("False : " + data);
+          this.unameerr = "වෙනත් පරිශීලකයෙකු ඔබ බාවිතා කල පරිශීලක නාමයෙන් දැනටමත් ලියාපදිංච ඇත.";
         }
-      }
+      }).catch(r=>console.log(r));
+    }
+  }
+
   setGrade(grade){
     this.selectedValue=grade;
-   
   }
-   gradeCheck(){
+
+  gradeCheck(){
     this.gradeerr= false;
     let test = (<HTMLInputElement>document.getElementById('grade')).value; 
    // let test =document.getElementById("grade").querySelector(".mat-select-value-text").innerHTML;

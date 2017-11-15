@@ -1,7 +1,7 @@
 <div layout="column" id="side-bar">
     <td-expansion-panel #courses label="පාඩම් මාලාව" [expand]="true"
         id="chapters" [ngClass]="{'unit':selectedUnit}">
-        <sidebar-item-list 
+        <sidebar-item-list #ChapterList
             [items]="chapters"
             [selected]="selectedChapter"
             (itemClicked)="chapterClick($event)"
@@ -13,7 +13,8 @@
         label = "{{selectedChapter.name}}"
         id="units" tapSound="button">
 
-        <sidebar-item-list (itemClicked)="unitClick($event)"
+        <sidebar-item-list #UnitList 
+            (itemClicked)="unitClick($event)"
             [items]="units"
             [icon]="true"
             [selected]="selectedUnit"></sidebar-item-list>
