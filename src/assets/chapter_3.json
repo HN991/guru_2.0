@@ -474,13 +474,15 @@
           "color": "#62ff00",
           "name": "ක්‍රියාකාරකම",
           "exam": [],
+          "hide":true,         
           "shortnote": 1,
           "textbook": 5,
           "activity": [],
           "content": [{
               "id": "1",
-              "name": "ක්‍රියාකාරකම -1",
+              "name": "ක්‍රියාකාරකම - 1",
               "type": "activity",
+              "activity": true,
               "data": {
                 "id": "slide_38",
                 "url": "html5/slide_38/slide_35.js",
@@ -490,6 +492,7 @@
             {
               "id": "2",
               "name": "ක්‍රියාකාරකම -2",
+              "activity": true,
               "type": "activity",
               "data": {
                 "id": "slide_17",
@@ -858,6 +861,7 @@
           "id": 7,
           "color": "#62ff00",
           "name": "ක්‍රියාකාරකම",
+          "hide":true,         
           "exam": [],
           "shortnote": 1,
           "textbook": 5,
@@ -865,6 +869,7 @@
           "content": [{
               "id": "1",
               "name": "ක්‍රියාකාරකම",
+              "activity": true,
               "type": "interactive",
               "data": {
                 "type": "shortanswer",
@@ -873,6 +878,7 @@
             },
             {
               "id": "2",
+              "activity": true,
               "name": "ක්‍රියාකාරකම",
               "type": "interactive",
               "data": {
@@ -883,6 +889,7 @@
             {
               "id": "3",
               "name": "ක්‍රියාකාරකම",
+              "activity": true,
               "type": "interactive",
               "data": {
                 "type": "shortanswer",
@@ -892,6 +899,7 @@
             {
               "id": "4",
               "name": "ක්‍රියාකාරකම",
+              "activity": true,
               "type": "interactive",
               "data": {
                 "type": "yesno",
@@ -1363,12 +1371,14 @@
           "id": 9,
           "color": "#62ff00",
           "name": "ක්‍රියාකාරකම",
+          "hide":true,         
           "exam": [],
           "shortnote": 1,
           "textbook": 5,
           "activity": [],
           "content": [{
             "id": "1",
+            "activity": true,
             "name": "ක්‍රියාකාරකම",
             "type": "interactive",
             "data": {
@@ -1581,6 +1591,7 @@
           "id": 4,
           "color": "#62ff00",
           "name": "වෙන් කිරීමේ ශිල්පක‍්‍රමවල භාවිත",
+          "hide":true,         
           "exam": [],
           "shortnote": 1,
           "textbook": 5,
@@ -1588,6 +1599,7 @@
           "content": [{
             "id": "1",
             "name": "ක්‍රියාකාරකම",
+            "activity": true,
             "type": "activity",
             "data": {
               "id": "slide_16",

@@ -13,6 +13,7 @@ import { Unit } from '../models/unit.model';
 import { Lesson } from '../models/lesson.model';
 
 import { AppDefaultsService } from './app-defaults.service';
+import { Common } from './common';
 
 /* export class Chapter {
   id: number;
@@ -172,6 +173,7 @@ export class ChaptersDBService {
 
               result.chapters.forEach(elem => {
                 let ch = new Chapter(elem);
+                ch = ch.setCompleteColor('#cccccc');
                 ch = ch.setKnowledgeColor('#cccccc');
                 tmp = tmp.push(ch);
               });
@@ -184,6 +186,7 @@ export class ChaptersDBService {
 
                   result.json().chapters.forEach(elem => {
                     let ch = new Chapter(elem);
+                    ch = ch.setCompleteColor('#cccccc');
                     ch = ch.setKnowledgeColor('#cccccc');
                     tmp = tmp.push(ch);
                   });
@@ -234,6 +237,7 @@ export class UnitsDBService {
 
               result.units.forEach(elem => {
                 let un = new Unit(elem);
+                un = un.setCompleteColor('#cccccc');
                 un = un.setKnowledgeColor('#cccccc');
                 let les = List<Lesson>();
                 let lessons: any = un.lessons;
@@ -264,7 +268,8 @@ export class UnitsDBService {
                   result.json().units.forEach(elem => {
                     let un = new Unit(elem);
                     un = un.setKnowledgeColor('#cccccc');
-
+                    un = un.setCompleteColor('#cccccc');              
+                    
                     let les = List<Lesson>();
                     let lessons: any = un.lessons;
                     for (let i = 0; i < lessons.length; i++){
@@ -453,6 +458,7 @@ export class ChapterListService {
         if (map === undefined) return;
         ChapterListService._db.forEach((chap: Chapter) => {
           let k:any = -1;
+          // Chapter knowledge
           if (map[chap.id] !== undefined){
             k = map[chap.id].knowledge;
             k = k[k.length-1];
@@ -460,18 +466,26 @@ export class ChapterListService {
               chap = chap.setKnowledge(k);
               chap = chap.setKnowledgeColor(this.userDbService.getKnowledgeColor(k));
 
+              let allUnitsCompleted:boolean = true;
+              // unit knowledge              
               let unitList:List<Unit> = List<Unit>();
               chap.units.forEach( (unit:Unit) => {
                 let k:any = -1;
-                if (map[chap.id].units !== undefined && 
-                    map[chap.id].units[unit.id] !== undefined){
+                if (map[chap.id].units !== undefined &&  map[chap.id].units !== null &&
+                    map[chap.id].units[unit.id] !== undefined && map[chap.id].units[unit.id] !== null
+                  && map[chap.id].units[unit.id].knowledge !== undefined && map[chap.id].units[unit.id].knowledge !== null){
                   k = map[chap.id].units[unit.id].knowledge;
                   k = k[k.length-1];
                   if (k !== undefined && !isNaN(k)){
 
                     unit = unit.setKnowledge(k);
                     unit = unit.setKnowledgeColor(this.userDbService.getKnowledgeColor(k));
-
+                    let complete = unit.lessons.size === Common.arrayRealLength(map[chap.id].units[unit.id].lessons);
+                    if (!complete) allUnitsCompleted = false;
+                    unit = unit.setComplete(complete);
+                    unit = unit.setCompleteColor(complete ? unit.knowledgeColor : "#ccc");
+                    
+                    // Lesson knowledge
                     let lessonList:List<Lesson> = List<Lesson>();
                     unit.lessons.forEach( (lesson:Lesson) => {
                       let k:any = -1;
@@ -492,6 +506,11 @@ export class ChapterListService {
                 }
                 unitList = unitList.push(unit);
               });
+
+              let chapComplete = allUnitsCompleted && chap.units.size === Common.arrayRealLength(map[chap.id].units);
+              chap = chap.setComplete(chapComplete);
+              chap = chap.setCompleteColor(chapComplete ? chap.knowledgeColor : "#ccc");
+
               chap = chap.setUnits(unitList);
             }
           }

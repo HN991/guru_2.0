@@ -128,12 +128,14 @@
           "color": "#62ff00",
           "name": "ක්‍රියාකාරකම ",
           "exam": [],
+          "hide":true,
           "shortnote": 1,
           "textbook": 5,
           "activity": [],
           "content": [{
               "id": "1",
               "name": "ක්‍රියාකාරකම ",
+              "activity": true,
               "type": "activity",
               "data": {
                 "id": "slide_10",
@@ -264,6 +266,7 @@
           "id": 3,
           "color": "#62ff00",
           "name": "ක්‍රියාකාරකම",
+          "hide":true,
           "exam": [],
           "shortnote": 1,
           "textbook": 5,
@@ -273,6 +276,7 @@
             {
               "id": "1",
               "name": "ක්‍රියාකාරකම",
+              "activity": true,
               "type": "activity",
               "data": {
                 "id": "slide_09",
@@ -283,6 +287,7 @@
             {
               "id": "2",
               "name": "ක්‍රියාකාරකම",
+              "activity": true,
               "type": "activity",
               "data": {
                 "id": "slide_10",
@@ -420,12 +425,14 @@
           "color": "#62ff00",
           "name": "ක්‍රියාකාරකම ",
           "exam": [],
+          "hide":true,
           "shortnote": 1,
           "textbook": 5,
           "activity": [],
           "content": [{
             "id": "1",
             "name": "ක්‍රියාකාරකම ",
+            "activity": true,
             "type": "activity",
             "data": {
               "id": "slide_20",
@@ -717,6 +724,7 @@
           "color": "#62ff00",
           "name": "ක්‍රියාකාරකම",
           "exam": [],
+          "hide":true,
           "shortnote": 1,
           "textbook": 5,
           "activity": [],
@@ -724,6 +732,7 @@
 
               "id": "1",
               "name": "ක්‍රියාකාරකම",
+              "activity": true,
               "type": "interactive",
               "data": {
                 "type": "yesno",
@@ -734,6 +743,7 @@
 
               "id": "2",
               "name": "ක්‍රියාකාරකම",
+              "activity": true,
               "type": "interactive",
               "data": {
                 "type": "yesno",
@@ -872,6 +882,7 @@
           "id": 3,
           "color": "#62ff00",
           "name": "ක්‍රියාකාරකම",
+          "hide":true,
           "exam": [],
           "shortnote": 1,
           "textbook": 5,
@@ -879,6 +890,7 @@
           "content": [{
             "id": "1",
             "name": "ක්‍රියාකාරකම",
+            "activity": true,
             "type": "activity",
             "data": {
               "id": "slide_10",

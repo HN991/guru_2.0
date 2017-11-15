@@ -215,6 +215,7 @@
           "color": "#ff0000",
           "name": "ක්‍රියාකාරකම",
           "exam": [],
+          "hide":true,
           "shortnote": 7,
           "textbook": 5,
           "activity": [],
@@ -222,6 +223,7 @@
             "id": "1",
             "name": "ක්‍රියාකාරකම",
             "type": "interactive",
+            "activity": true,
             "data": {
               "type": "mcq",
               "count": 5
@@ -387,6 +389,7 @@
         {
           "id": 4,
           "color": "#62ff00",
+          "hide":true,
           "name": "ක්‍රියාකාරකම",
           "exam": [],
           "shortnote": 1,
@@ -395,7 +398,8 @@
           "content": [{
               "id": "1",
               "name": "ක්‍රියාකාරකම",
-              "type": "interactive",
+            "activity": true,
+            "type": "interactive",
               "data": {
                 "type": "yesno",
                 "count": 5
@@ -404,7 +408,8 @@
             {
               "id": "2",
               "name": "ක්‍රියාකාරකම",
-              "type": "interactive",
+            "activity": true,
+            "type": "interactive",
               "data": {
                 "type": "yesno",
                 "count": 5
@@ -571,6 +576,7 @@
           "id": 4,
           "color": "#ff0000",
           "name": "ක්‍රියාකාරකම",
+          "hide":true,
           "exam": [],
           "shortnote": 7,
           "textbook": 5,
@@ -578,6 +584,7 @@
           "content": [{
               "id": "1",
               "name": "ක්‍රියාකාරකම",
+              "activity": true,
               "type": "interactive",
               "data": {
                 "type": "dnd",
@@ -587,6 +594,7 @@
             {
               "id": "2",
               "name": "ක්‍රියාකාරකම",
+              "activity": true,
               "type": "interactive",
               "data": {
                 "type": "dnd",
@@ -808,6 +816,7 @@
           "id": 5,
           "color": "#ff0000",
           "name": "ක්‍රියාකාරකම",
+          "hide":true,
           "exam": [],
           "shortnote": 7,
           "textbook": 5,
@@ -815,6 +824,7 @@
           "content": [{
               "id": "1",
               "name": "ක්‍රියාකාරකම",
+              "activity": true,
               "type": "interactive",
               "data": {
                 "type": "dnd",
@@ -824,6 +834,7 @@
             {
               "id": "2",
               "name": "ක්‍රියාකාරකම",
+              "activity": true,
               "type": "interactive",
               "data": {
                 "type": "dnd",
@@ -1089,6 +1100,7 @@
           "id": 5,
           "color": "#ff0000",
           "name": "ක්‍රියාකාරකම",
+          "hide":true,
           "exam": [],
           "shortnote": 7,
           "textbook": 5,
@@ -1096,6 +1108,7 @@
           "content": [{
               "id": "1",
               "name": "ක්‍රියාකාරකම",
+              "activity": true,
               "type": "interactive",
               "data": {
                 "type": "mcq",
@@ -1105,6 +1118,7 @@
             {
               "id": "2",
               "name": "ක්‍රියාකාරකම",
+              "activity": true,
               "type": "interactive",
               "data": {
                 "type": "mcq",

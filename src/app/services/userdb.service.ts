@@ -1,6 +1,7 @@
 import { NgZone, Injectable,EventEmitter } from '@angular/core';
 import { PouchDBService } from './pouchdbservice.service';
 import { LogginService, User } from './loggin.service';
+import { Common } from './common';
 
 @Injectable()
 export class UserdbService extends PouchDBService {
@@ -189,37 +190,41 @@ export class UserdbService extends PouchDBService {
       // --------------------
 
       // get unit count that actually have knowledge
-      let lessonCount = this.arrayRealLength(map[c_id].units[u_id].lessons);
-      let unitCount = this.arrayRealLength(map[c_id].units);
+      let lessonCount = Common.arrayRealLength(map[c_id].units[u_id].lessons);
+      let unitCount = Common.arrayRealLength(map[c_id].units);
       
-      map[c_id].units[u_id].knowledge_avg.push(Math.round(_u_know/_allLessonsCount));
+      /* if (map[c_id].units[u_id].knowledge_avg === undefined) map[c_id].units[u_id].knowledge_avg = [];
+      map[c_id].units[u_id].knowledge_avg.push(Math.round(_u_know/_allLessonsCount)); */
       map[c_id].units[u_id].knowledge.push(Math.round(_u_know/lessonCount));
       map[c_id].units[u_id].grade.push(Math.round(_u_grade/lessonCount));
 
       let chapterKnow = 0, chapterGrade = 0;
       for (let i = 1; i <= map[c_id].units.length - 1; i++) {
         let ks = 0, gs = 0;
-        if (map[c_id].units[i] !== undefined) {
-          let k = map[c_id].units[i].knowledge;
-            for (let j = 0; j < k.length; j++) 
-            if (k !== undefined && k[j] !== null && !isNaN(k[j])) ks += k[j];
-          ks = ks/k.length;
+        if (map[c_id].units[i] !== undefined && map[c_id].units[i] !== null) {
+          if (map[c_id].units[i].knowledge !== undefined) {
+            let k = map[c_id].units[i].knowledge;
+              for (let j = 0; j < k.length; j++) 
+              if (k !== undefined && k[j] !== null && !isNaN(k[j])) ks += k[j];
+            ks = ks/k.length;
+          }
+        
+          if (map[c_id].units[i].grade !== undefined){
+            let g = map[c_id].units[i].grade;
+            for (let j = 0; j < g.length; j++) 
+              if (g !== undefined && g[j] !== null && !isNaN(g[j])) gs += g[j];
+            gs = gs/g.length;
+          }
         }
         chapterKnow += ks;
-      
-        if (map[c_id].units[i] !== undefined){
-          let g = map[c_id].units[i].grade;
-          for (let j = 0; j < g.length; j++) 
-            if (g !== undefined && g[j] !== null && !isNaN(g[j])) gs += g[j];
-          gs = gs/g.length;
-        }
         chapterGrade += gs;
       }
       let chapterKnowAvg  = Math.round(chapterKnow/_allunitscount);
       chapterKnow  = Math.round(chapterKnow/unitCount);
       chapterGrade = chapterGrade/unitCount;
 
-      map[c_id].knowledge_avg.push(chapterKnowAvg);
+      /* if (map[c_id].knowledge_avg === undefined) map[c_id].knowledge_avg = [];      
+      map[c_id].knowledge_avg.push(chapterKnowAvg); */
       map[c_id].knowledge.push(chapterKnow);
       map[c_id].grade.push(chapterGrade);
       
@@ -347,10 +352,6 @@ export class UserdbService extends PouchDBService {
       }
     }
     return '#cccccc';
-  }
-
-  private arrayRealLength(array:Array<any>){
-    return array.filter(function(value) { return value !== undefined }).length;
   }
 }
 

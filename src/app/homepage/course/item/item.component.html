@@ -7,14 +7,15 @@
         <p>{{unit.name}}</p>
         <span class="item-progress">
 
-          <svg class="progressDummy outer" height="26" width="26">
+          <svg class="progressDummy outer" height="26" width="26"
+            mdTooltip="{{unit.knowledge}}">
             <circle 
                 [attr.cx]="13" 
                 [attr.cy]="13"
                 [attr.r]="10"
                 stroke-width="3"
                 [attr.stroke]="unit.knowledgeColor" 
-                fill="#eeeeee" />
+                [attr.fill]="unit.completeColor" />
             </svg>
             
         </span>

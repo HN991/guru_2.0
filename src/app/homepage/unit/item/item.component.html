@@ -1,5 +1,5 @@
 <div flex *ngFor="let lesson of lessons; let i = index">
-    <td-expansion-panel *ngIf="lesson" id="exp{{i}}" [expand]="i == selected"
+    <td-expansion-panel *ngIf="lesson && lesson.hide !== true" id="exp{{i}}" [expand]="i == selected"
     (expanded)="expandedEvent(i)" tapSound="button">
       <ng-template td-expansion-panel-label>
         <md-icon class="svg md-45 gray" svgIcon="uniticon"></md-icon>
@@ -7,7 +7,8 @@
         <span>{{lesson.name}}</span>
 
         <span class="item-progress">
-          <svg class="progressDummy" height="20" width="20">
+          <svg class="progressDummy" height="20" width="20"
+            mdTooltip="{{lesson.knowledge}}" mdTooltipPosition="left" >
             <circle
             [attr.cx]="10"
             [attr.cy]="10"

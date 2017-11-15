@@ -270,7 +270,8 @@
         {
           "id": 6,
           "color": "#62ff00",
-          "name": "ක්‍රියාකාරකම",
+          "name": "ක්‍රියාකාරකම",          
+          "hide":true,
           "exam": [],
           "shortnote": 1,
           "textbook": 5,
@@ -682,6 +683,7 @@
           "id": 9,
           "color": "#62ff00",
           "name": "ක්‍රියාකාරකම",
+          "hide":true,
           "exam": [],
           "shortnote": 1,
           "textbook": 5,
@@ -859,15 +861,16 @@
           "id": 3,
           "color": "#62ff00",
           "name": "ක්‍රියාකාරකම",
+          "hide":true,
           "exam": [],
           "shortnote": 1,
           "textbook": 5,
           "activity": [],
           "content": [
-
             {
               "id": "1",
               "name": "ක්‍රියාකාරකම",
+              "activity": true,
               "type": "activity",
               "data": {
                 "id": "slide_10",

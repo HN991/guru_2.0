@@ -202,6 +202,7 @@
           "color": "#ff0000",
           "name": "ක්‍රියාකාරකම",
           "exam": [],
+          "hide":true,
           "shortnote": 7,
           "textbook": 5,
           "activity": [],
@@ -209,6 +210,7 @@
               "id": "1",
               "name": "ක්‍රියාකාරකම",
               "type": "activity",
+              "activity": true,              
               "data": {
                 "id": "slide_14",
                 "url": "html5/slide_14/slide_14.js",
@@ -217,6 +219,7 @@
             },
             {
               "id": "3",
+              "activity": true,              
               "name": "ක්‍රියාකාරකම",
               "type": "interactive",
               "data": {

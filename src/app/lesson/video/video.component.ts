@@ -1,11 +1,13 @@
 import { Component, Input, Output, EventEmitter, ChangeDetectionStrategy, ChangeDetectorRef,
   OnInit, AfterViewInit, OnDestroy, ViewChild, ElementRef } from '@angular/core';
-import { Headers, Http }                from '@angular/http';
+import { Headers, Http } from '@angular/http';
 import { VgCoreModule, VgAPI, VgPlayer, VgMedia, VgEvents, VgFullscreenAPI } from 'videogular2/core';
 import { ContentComponentInterface }    from '../contents';
 import { StudenttextbookDBService }  from '../../services/studenttextbook.dbservice.service';
 import { MessageService }  from '../../services/message.service';
 import { LearningPointsService }  from '../../services/learning-points.service';
+import { Common } from '../../services/common';
+
 import 'rxjs/Rx';
 
 @Component({
@@ -38,7 +40,7 @@ export class VideoComponent implements ContentComponentInterface, OnDestroy {
   ngOnInit() {
     this.error = false;
   
-    this.isFileExist(this.data.sources[0].src).then(()=>{
+    Common.isFileExist(this.http, this.data.sources[0].src).then(()=>{
       this.sources = this.data.sources;
       this.startVideo();
     }).catch(()=>{
@@ -58,12 +60,6 @@ export class VideoComponent implements ContentComponentInterface, OnDestroy {
         }
       })
     );
-  }
-
-  public isFileExist(file){
-    return new Promise<any>((resolve, reject)=>{
-      this.http.get(file).toPromise().then(r=>resolve(true)).catch(e=>reject(e));
-    });
   }
 
   startVideo(){

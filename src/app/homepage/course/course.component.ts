@@ -6,6 +6,8 @@ import { AppDefaultsService } from '../../services/app-defaults.service';
 import { IconService } from '../../services/icon.service';
 import { PageService } from '../../services/page.service';
 import { UserdbService } from '../../services/userdb.service';
+import { Common } from '../../services/common';
+
 import { Http } from '@angular/http';
 import { MdDialog, MdDialogRef } from '@angular/material';
 import { ExtraResourcesComponent } from './extra-resources/extra-resources.component';
@@ -57,7 +59,7 @@ subscriptions = [];
 
         this.poster = false;
         let poster_url = 'assets/data/' + this.data.id + '/poster.png';
-        this.isFileExist(poster_url).then(()=>{
+        Common.isFileExist(this.http, poster_url).then(()=>{
           this.poster = poster_url;
           this.changeRef.markForCheck();
         });
@@ -67,7 +69,7 @@ subscriptions = [];
         let background_url = 'assets/data/' + this.data.id + '/background.jpg';
         this.background = background_url;
         //backgroundHTML.style.backgroundImage = 'url()';
-        this.isFileExist(background_url).then(()=> {
+        Common.isFileExist(this.http, background_url).then(()=> {
           backgroundHTML.style.backgroundImage = 'url('+ background_url +')';
           this.changeRef.markForCheck();
         });
@@ -75,15 +77,6 @@ subscriptions = [];
         this.changeRef.markForCheck();
       });
     }));
-  }
-
-  public isFileExist(file){
-    return new Promise<any>((resolve, reject)=>{
-      this.http.get(file).toPromise().then(r=>resolve(true)).catch(e=> {
-        console.log(e);
-        reject(e);
-      });
-    });
   }
 
   showUnit(id: any){
