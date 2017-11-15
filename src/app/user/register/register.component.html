@@ -85,6 +85,7 @@
           <md-input-container class="full-width" [ngClass]="{'mat-input-invalid':pwderr}">
             <input mdInput type="password" placeholder="මුරපදය යළි ටයිප් කරන්න *" name="password2" id="confirmpwd"
                    (focusout)="passCheck()">
+            <small *ngIf="pwderr">&nbsp;</small>            
           </md-input-container>
         </td>
       </tr>
