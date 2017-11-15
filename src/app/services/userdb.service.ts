@@ -19,12 +19,6 @@ export class UserdbService extends PouchDBService {
   constructor() {
     super();
     this.dbReadOnly = false;
-
-    LogginService.loginEvent.subscribe().then((r:any)=>{
-      if (r.action == LogginService.EVENT_LOGOUT){
-        this.close();
-      }
-    });
   }
 
   public put(id: string, document: any) {

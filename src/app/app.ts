@@ -87,120 +87,125 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     private logginService: LogginService,
     private userDB: UserdbService,
     private questionBankDBService: QuestionBankDBService
-    ){
+    )
+  {
+    this._construct();
+  }
 
-      this.appLoading = true;
-      this.userLoggerd = false;
-     // LogginService.softLogout();
-      this.start_time = (new Date()).getTime();
-      console.info('Starting');
+  _construct(){
+    this.appLoading = true;
+    this.userLoggerd = false;
+    // LogginService.softLogout();
+    this.start_time = (new Date()).getTime();
+    console.info('Starting');
 
-      this.subscriptions.push(this.router.events.subscribe(data => {
-        if (data instanceof NavigationEnd){
-          const url = data.urlAfterRedirects ? data.urlAfterRedirects : data.url;
-          let i = url.indexOf('/', 1);
-          i = i > 0 ? i - 1 : url.length;
-          let _currentPage = url.substr(1, i);
+    this.subscriptions.push(this.router.events.subscribe(data => {
+      if (data instanceof NavigationEnd){
+        const url = data.urlAfterRedirects ? data.urlAfterRedirects : data.url;
+        let i = url.indexOf('/', 1);
+        i = i > 0 ? i - 1 : url.length;
+        let _currentPage = url.substr(1, i);
 
-          if (!LogginService.isLogged() &&
-            _currentPage !== '' &&
-            _currentPage !== "data" &&
-            _currentPage !== "login" &&
-            _currentPage !== "register")
-          {
-              LogginService.redirectAfterLogin = url;
-              this.router.navigate(['login']);
+        if (!LogginService.isLogged() &&
+          _currentPage !== '' &&
+          _currentPage !== "data" &&
+          _currentPage !== "login" &&
+          _currentPage !== "register")
+        {
+            LogginService.redirectAfterLogin = url;
+            this.router.navigate(['login']);
+        }
+
+        if (_currentPage !== "chapter" && _currentPage !== "unit"){
+          let backgroundHTML:any = document.getElementsByClassName('background')[0];
+          backgroundHTML.style.backgroundImage = 'none';
+        }
+      }
+    }));
+
+    let promiseLoadLocal = this.appDefaultsService.getLocalSettings();
+      promiseLoadLocal.then(val => {
+      this.loadedLocalSettings = true;
+    })
+    .catch(err => {
+      console.log('Loading Error (LoadLocal)', err);
+    });
+
+    let promiseLoadRemote = this.appDefaultsService.getRemoteSettings();
+      promiseLoadRemote.then(val => {
+      this.loadedRemoteettings = true;
+    })
+    .catch(err => {
+      console.log('Loading Error (LoadRemote)', err); 
+    });
+
+    let promiseChapterList = this.chapterListService.init();
+    promiseChapterList.then(val => {
+      this.courseChached = true;
+    })
+    .catch(err => {
+      console.log('Loading Error (ChapterList)', err);
+    });
+
+    let promiseCredentialTest = this.logginService.checkExistingCredentials();
+    promiseCredentialTest.then(val => {
+      this.userLoggerd = val;
+    })
+    .catch(err => {
+      console.log('Loading Error (CredentialTest)', err);
+    });
+
+    this.questionBankDBService.init();
+    this.chapterInits();
+
+    LogginService.loginEvent.subscribe((ev:any) => {
+      this.progress.close();
+      if (ev.action == LogginService.EVENT_LOGIN){
+        this.userLoggerd = true;
+        this.userDB.init();
+        this.router.navigate(['home']);
+        this.bookmarkService.getAllBookmarks();
+        this.tagsService.getAllTags();
+        this.chapterListService.init();
+      } else if (ev.action === LogginService.EVENT_LOGOUT){
+        this.userLoggerd = false;
+        this.userDB.close();
+        this.router.navigate(['login']);
+      }
+    });
+
+    this.progress = AlertService.showProgress();
+    Promise.all([
+      promiseLoadLocal,
+      promiseLoadRemote,
+      promiseChapterList,
+      promiseCredentialTest
+    ]).then(result => {
+      console.log('Completed : ' + ((new Date()).getTime()- this.start_time));
+      this.progress.close();
+      this.appLoading = false;
+      if (this.userLoggerd) {
+        this.userDB.init();
+        this.router.navigate(['home']);
+      } else {
+        this.router.navigate(['login']);
+        /* LogginService.loginEvent.subscribe((ev:any) => {
+          this.progress.close();
+          if (ev.action == "login"){
+            this.userLoggerd = true;
+            this.userDB.init();
+            this.router.navigate(['home']);
+          } else if (ev.action === "logout"){
+            this.userLoggerd = false;
+            this.userDB.close();
+            this.router.navigate(['login']);
           }
-
-          if (_currentPage !== "chapter" && _currentPage !== "unit"){
-            let backgroundHTML:any = document.getElementsByClassName('background')[0];
-            backgroundHTML.style.backgroundImage = 'none';
-          }
-        }
-      }));
-
-      let promiseLoadLocal = appDefaultsService.getLocalSettings();
-        promiseLoadLocal.then(val => {
-        this.loadedLocalSettings = true;
-      })
-      .catch(err => {
-        console.log('Loading Error (LoadLocal)', err);
-      });
-
-      let promiseLoadRemote = appDefaultsService.getRemoteSettings();
-        promiseLoadRemote.then(val => {
-        this.loadedRemoteettings = true;
-      })
-      .catch(err => {
-        console.log('Loading Error (LoadRemote)', err); 
-      });
-
-      let promiseChapterList = chapterListService.init();
-      promiseChapterList.then(val => {
-        this.courseChached = true;
-      })
-      .catch(err => {
-        console.log('Loading Error (ChapterList)', err);
-      });
-
-      let promiseCredentialTest = logginService.checkExistingCredentials();
-      promiseCredentialTest.then(val => {
-        this.userLoggerd = val;
-      })
-      .catch(err => {
-        console.log('Loading Error (CredentialTest)', err);
-      });
-
-      questionBankDBService.init();
-      this.chapterInits();
-
-      LogginService.loginEvent.subscribe((ev:any) => {
-        this.progress.close();
-        if (ev.action == LogginService.EVENT_LOGIN){
-          this.userLoggerd = true;
-          this.userDB.init();
-          this.router.navigate(['home']);
-          bookmarkService.getAllBookmarks();
-          tagsService.getAllTags();
-        } else if (ev.action === LogginService.EVENT_LOGOUT){
-          this.userLoggerd = false;
-          this.userDB.close();
-          this.router.navigate(['login']);
-        }
-      });
-
-      this.progress = AlertService.showProgress();
-      Promise.all([
-        promiseLoadLocal,
-        promiseLoadRemote,
-        promiseChapterList,
-        promiseCredentialTest
-      ]).then(result => {
-        console.log('Completed : ' + ((new Date()).getTime()- this.start_time));
-        this.progress.close();
-        this.appLoading = false;
-        if (this.userLoggerd) {
-          this.userDB.init();
-          this.router.navigate(['home']);
-        } else {
-          this.router.navigate(['login']);
-          /* LogginService.loginEvent.subscribe((ev:any) => {
-            this.progress.close();
-            if (ev.action == "login"){
-              this.userLoggerd = true;
-              this.userDB.init();
-              this.router.navigate(['home']);
-            } else if (ev.action === "logout"){
-              this.userLoggerd = false;
-              this.userDB.close();
-              this.router.navigate(['login']);
-            }
-          }); */
-        }
-      }).catch(error => {
-        console.log('Loading Error ' + error);
-        this.errorLoading();
-      });
+        }); */
+      }
+    }).catch(error => {
+      console.log('Loading Error ' + error);
+      this.errorLoading();
+    });
   }
 
   cChap = 1;
@@ -281,7 +286,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
           if (val != 'lesson') this.pageService.setFullscreen(false);
         });
     })
-  );
+    );
 
     /*this.http.get('assets/app.json').toPromise().then(response => {
         this.header.data.settings = response.json();
@@ -352,9 +357,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
       this.messages.push({'text': value});
   }
 
-
-  errorLoading(){
-    
+  errorLoading(){    
   }
 
 }

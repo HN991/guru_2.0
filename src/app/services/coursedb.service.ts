@@ -389,6 +389,8 @@ export class ChapterListService {
     LogginService.loginEvent.subscribe((data: any) => {
       if (data.action == LogginService.EVENT_LOGIN) {
         this.reBuildKnowledgeMaps();
+      } else if (data.action == LogginService.EVENT_LOGOUT) {
+        delete ChapterListService._db; 
       }
     });
 
@@ -489,8 +491,11 @@ export class ChapterListService {
                     let lessonList:List<Lesson> = List<Lesson>();
                     unit.lessons.forEach( (lesson:Lesson) => {
                       let k:any = -1;
-                      if (map[chap.id].units[unit.id].lessons !== undefined && 
-                          map[chap.id].units[unit.id].lessons[lesson.id] !== undefined){
+                      let l = map[chap.id].units[unit.id].lessons;
+                      if (l !== undefined && l !== null &&
+                          l[lesson.id] !== undefined && l[lesson.id] !== null &&
+                          l[lesson.id].knowledge !== undefined && l[lesson.id].knowledge !== null
+                        ){
                         k = map[chap.id].units[unit.id].lessons[lesson.id].knowledge;
                         k = k[k.length-1];
                         if (k !== undefined && !isNaN(k)){
