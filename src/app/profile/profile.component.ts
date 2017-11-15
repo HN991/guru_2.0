@@ -257,11 +257,8 @@ export class ProfileComponent implements OnInit {
         grd = grd.slice(grd.length-100, grd.length);
         for (let index:number = 0; index < knw.length; index++) {
           labels.push((index+1).toString());
-          xdata.push(isNaN(knw[index]) ? 0 : knw[index]);
-          xGrade.push(isNaN(grd[index]) ? 0 : grd[index]);
-        }
-        for (let index:number = 0; index < knw.length; index++) {
-          xdata.push(isNaN(knw[index]) ? 0 : knw[index]);
+          xdata.push(isNaN(knw[index]) || knw[index] == Infinity ? 0 : knw[index]);
+          xGrade.push(isNaN(grd[index]) || knw[index] == Infinity ? 0 : grd[index]);
         }
 
         /* labels.shift();

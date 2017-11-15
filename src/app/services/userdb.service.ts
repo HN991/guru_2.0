@@ -80,10 +80,10 @@ export class UserdbService extends PouchDBService {
         this.get('knowledge').then((data:any)=>{
           UserdbService.KMap = data;
           if (UserdbService.KMap.knowledgeMap === undefined) UserdbService.KMap.knowledgeMap = [];
-          if (UserdbService.KMap.chapterknowledgeMap === undefined) UserdbService.KMap.chapterknowledgeMap = [];
+          //if (UserdbService.KMap.chapterknowledgeMap === undefined) UserdbService.KMap.chapterknowledgeMap = [];
           resolve(UserdbService.KMap);
         }).catch(()=>{
-          UserdbService.KMap = {knowledgeMap:[],chapterknowledgeMap:[]}
+          UserdbService.KMap = {knowledgeMap:[]}
           resolve(UserdbService.KMap);
         });
     });
@@ -191,7 +191,9 @@ export class UserdbService extends PouchDBService {
 
       // get unit count that actually have knowledge
       let lessonCount = Common.arrayRealLength(map[c_id].units[u_id].lessons);
+      if (lessonCount == 0) lessonCount = 1;
       let unitCount = Common.arrayRealLength(map[c_id].units);
+      if (unitCount == 0) unitCount = 1;
       
       /* if (map[c_id].units[u_id].knowledge_avg === undefined) map[c_id].units[u_id].knowledge_avg = [];
       map[c_id].units[u_id].knowledge_avg.push(Math.round(_u_know/_allLessonsCount)); */
@@ -205,21 +207,21 @@ export class UserdbService extends PouchDBService {
           if (map[c_id].units[i].knowledge !== undefined) {
             let k = map[c_id].units[i].knowledge;
               for (let j = 0; j < k.length; j++) 
-              if (k !== undefined && k[j] !== null && !isNaN(k[j])) ks += k[j];
+              if (k !== undefined && k[j] !== null && k[j] !== Infinity && !isNaN(k[j])) ks += k[j];
             ks = ks/k.length;
           }
         
           if (map[c_id].units[i].grade !== undefined){
             let g = map[c_id].units[i].grade;
             for (let j = 0; j < g.length; j++) 
-              if (g !== undefined && g[j] !== null && !isNaN(g[j])) gs += g[j];
+              if (g !== undefined && g[j] !== null && g[j] !== Infinity && !isNaN(g[j])) gs += g[j];
             gs = gs/g.length;
           }
         }
         chapterKnow += ks;
         chapterGrade += gs;
       }
-      let chapterKnowAvg  = Math.round(chapterKnow/_allunitscount);
+      //let chapterKnowAvg  = Math.round(chapterKnow/_allunitscount);
       chapterKnow  = Math.round(chapterKnow/unitCount);
       chapterGrade = chapterGrade/unitCount;
 
@@ -247,7 +249,7 @@ export class UserdbService extends PouchDBService {
   public updateChapter_Exam_knowledge(c_id,  _know, grade:any = 0){
     this.getKnowledge().then( (kmap:any)=>{
 
-      let map = kmap.chapterknowledgeMap;
+      let map = kmap.knowledgeMap;
       
       // Pre definition for map
       if (map == undefined) map = [];
@@ -260,7 +262,7 @@ export class UserdbService extends PouchDBService {
       map[c_id].knowledge.push(_know);
       map[c_id].grade.push(grade);
 
-      UserdbService.KMap.chapterknowledgeMap = map;
+      UserdbService.KMap.knowledgeMap = map;
 
       this.put('knowledge', UserdbService.KMap).then(()=> this.knowledgeEvents.emit({}) );
     }).catch(r=>console.log(r));
@@ -269,11 +271,11 @@ export class UserdbService extends PouchDBService {
   public getChapter_Exam_Knowledge(c_id){
     return new Promise((resolve, reject) => {
       this.getKnowledge().then((kmap:any)=>{
-        if (kmap.chapterknowledgeMap === undefined) {
+        if (kmap.knowledgeMap === undefined) {
           resolve (0);
           return;
         }
-        let map = kmap.chapterknowledgeMap;
+        let map = kmap.knowledgeMap;
         if (map[c_id] !== undefined && map[c_id].knowledge !== undefined)
           resolve (map[c_id].knowledge[map[c_id].knowledge.length-1]);
         else 

@@ -516,9 +516,9 @@ export class QuizComponent implements OnInit, OnDestroy {
     console.log(dt);
     let Knowledge = AdaptiveLearningService.calculateKnowledge(dt);
 
-/*     if (this.unitid == undefined)       
-    this.userDB.updateChapter_Exam_knowledge(this.chapterid, Knowledge, c_grade);
-    else */
+    /* if (this.unitid == undefined)       
+      this.userDB.updateChapter_Exam_knowledge(this.chapterid, Knowledge, c_grade);
+    else  */
     if (this.unitid !== undefined)       
       this.userDB.updateKnowledge(this.chapterid, this.unitid, this.lessonid, Knowledge, Number(c_grade));
     // ------------------------------------------
