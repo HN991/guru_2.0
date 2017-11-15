@@ -430,6 +430,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
   }
 
   prev;
+  prev_scaled;
   curXPos = 0;
   curYPos = 0;
   curDown = false;
@@ -460,7 +461,11 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
 
         this.ctx.miterLimit = 10;
 
-        this.ctx.moveTo(mousePos.x * this.scaleX, mousePos.y * this.scaleY);
+        this.prev_scaled = {
+          x: Math.round(mousePos.x * this.scaleX),
+          y: Math.round(mousePos.y * this.scaleY)
+        }
+        this.ctx.moveTo(this.prev_scaled.x, this.prev_scaled.y);
 
         this.prev = { x: mousePos.x, y: mousePos.y};
   }
@@ -483,16 +488,22 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
     const smoothingFactor = Math.min(0.87, 0.85 + (rawDist - 60) / 3000);
     const x = mousePos.x - (mousePos.x - this.prev.x) * smoothingFactor;
     const y = mousePos.y - (mousePos.y - this.prev.y) * smoothingFactor;
+    
+    const scaled = {
+      x: Math.round(x * this.scaleX),
+      y: Math.round(y * this.scaleY)
+    }
 
     this.ctx.quadraticCurveTo(
-      this.prev.x * this.scaleX, this.prev.y * this.scaleY,
-      x * this.scaleX, y * this.scaleY
+      this.prev_scaled.x , this.prev_scaled.y,
+      scaled.x, scaled.y
     );
 
     this.points.push({ x: x, y: y});
 
     this.prev.x = x;
     this.prev.y = y;
+    this.prev_scaled = scaled;
 
     this.ctx.stroke();
 
@@ -599,8 +610,8 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
 
     for (let i = 1; i < points.length; i++) {
       this.ctx.quadraticCurveTo(
-        points[i-1].x * this.scaleX, points[i-1].y * this.scaleY,
-        points[i].x * this.scaleX, points[i].y * this.scaleY
+        Math.round(points[i-1].x * this.scaleX), Math.round(points[i-1].y * this.scaleY),
+          Math.round(points[i].x * this.scaleX), Math.round(points[i].y * this.scaleY)
       );
       this.ctx.stroke();
     }
