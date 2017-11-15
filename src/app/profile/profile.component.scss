@@ -17,7 +17,7 @@
     }
 
     #profilePicture {
-      width: 120px;
+      width: 100%;
       height: 120px;
       border: 2px solid #6599ef;
       border-radius: 50%;
@@ -41,8 +41,8 @@
     }
 
     .user-details{
-      display: table-cell; 
-      vertical-align: top; 
+      display: table-cell;
+      vertical-align: top;
       padding-left: 20px;
       padding-top: 20px;
     }
@@ -59,7 +59,7 @@
       width: 100px;
       height: 100px;
       margin: 0 auto;
-    
+
       .overall-progress {
         text-align: center;
         position: absolute;

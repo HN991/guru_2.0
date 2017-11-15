@@ -2,6 +2,7 @@ import { Component, OnInit, ChangeDetectionStrategy, ChangeDetectorRef } from '@
 import { MdDialog, MdDialogRef, MdInputModule ,MdSelectModule } from '@angular/material';
 import { User, LogginService } from '../../services/loggin.service';
 import { UserdbService } from '../../services/userdb.service';
+import { MessageService } from '../../services/message.service';
 import { Ng2ImgMaxService } from 'ng2-img-max';
 import { DomSanitizer } from '@angular/platform-browser';
 
@@ -97,14 +98,14 @@ unameerr:any;
     if(this.changePasswd){
       let oldpass = (<HTMLInputElement>document.getElementById('oldpass')).value;
       let newpass = (<HTMLInputElement>document.getElementById('newpass')).value; 
-      if (oldpass !== '' && newpass !== '') {
-        if (oldpass == newpass && newpass.length >= 6){
-          data.password = newpass;
-          data.newPassword = newpass;
-        } else {
-          this.pwderr = 'password should not equal and at least 6 char need.';
-          return false;
-        }
+      if (oldpass !== '' && newpass !== '' && (newpass.length < 4 || newpass.length > 8)){
+        this.pwderr = MessageService.get('password_error');        
+      } else if (oldpass !== '' && newpass !== '' && oldpass == newpass){
+        data.password = newpass;
+        data.newPassword = newpass;
+      } else {
+        this.pwderr = MessageService.get('password_missmatch');
+        return false;
       }
     }
     if(this.isLoggedGuest && this.syncuseronline){ 
@@ -153,7 +154,7 @@ unameerr:any;
     this.unameerr=false;
     let uname = (<HTMLInputElement>document.getElementById("uname")).value.toLowerCase();
     if (uname == "") 
-      this.unameerr = "පරිශීලක නම අවශ්‍යයි";
+      this.unameerr = MessageService.get('username_required');
     else {
       console.log(uname);
       this.logginService.validateUsername(uname).then(data=>{
@@ -161,7 +162,7 @@ unameerr:any;
           console.log("True : " + data);
         } else {
           console.log("False : " + data);
-          this.unameerr = "වෙනත් පරිශීලකයෙකු ඔබ බාවිතා කල පරිශීලක නාමයෙන් දැනටමත් ලියාපදිංච ඇත.";
+          this.unameerr = MessageService.get('username_cannot_use');
         }
       }).catch(r=>console.log(r));
     }
@@ -176,15 +177,15 @@ unameerr:any;
     let test = (<HTMLInputElement>document.getElementById('grade')).value; 
    // let test =document.getElementById("grade").querySelector(".mat-select-value-text").innerHTML;
     
-    if(Number(test) < 1 || Number(test) > 13 ){
-       this.gradeerr = "ශ්‍රේණිය 1ත් 13ත් අතර විය යුතුයි";
+    if(Number(test) < 9 || Number(test) > 13 ){
+       this.gradeerr = MessageService.get('grade_not_matched');
         this.selectedValue = this.grade;
     }else{
       this.gradeerr ="";
       this.selectedValue = test;
     }
     if(test == ""){
-     this.gradeerr = "ශ්‍රේණිය අවශ්‍යයි";
+     this.gradeerr = MessageService.get('grade_required');
       this.selectedValue = this.grade;
     }
     return this.gradeerr;
