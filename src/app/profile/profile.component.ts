@@ -256,7 +256,7 @@ export class ProfileComponent implements OnInit {
         knw = knw.slice(knw.length-100, knw.length);
         grd = grd.slice(grd.length-100, grd.length);
         for (let index:number = 0; index < knw.length; index++) {
-          labels.push(index+1);
+          labels.push((index+1).toString());
           xdata.push(isNaN(knw[index]) ? 0 : knw[index]);
           xGrade.push(isNaN(grd[index]) ? 0 : grd[index]);
         }
@@ -271,16 +271,20 @@ export class ProfileComponent implements OnInit {
         /* this.chartLabels = labels;
         this.chartData = [{data: xdata, label: 'Marks'}]; */
 
-        setTimeout(()=>{
-          setTimeout(()=>this.lineChartLabels = labels);
-          setTimeout(()=>{
+        //setTimeout(()=>{
+          setTimeout(()=>
+          {
+            this.lineChartLabels = labels;
+            this.changeRef.markForCheck();
+          }, 50);
+          //setTimeout(()=>{
             this.lineChartData = [
               {data: xGrade, label: 'Marks'},
-              {data: xdata, label: 'knowledge'}
+              //{data: xdata, label: 'knowledge'}
             ];
             this.changeRef.markForCheck();
-          }, 100);
-        });
+          //}, 100);
+        //});
         this.chart_loded = true;
       } else {
         this.chart_msg = 'පරික්ෂණ දත්ත නොමැත';
