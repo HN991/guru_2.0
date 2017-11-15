@@ -209,9 +209,9 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
       this.activate_hand(null);
         ChapterListService.getLessonById(Number(this.c_chapter), Number(this.c_unit), Number(this.c_lesson))
         .then(lesson=>{
-          if (typeof lesson.textbook == "string"){
+          //if (typeof lesson.textbook == "string"){
             this.loadPage(lesson.textbook, this.currentPage);
-          }
+          //}
       })
     } else {
       if (this.type == 'shortnote') this.activate_hand(null);
@@ -363,7 +363,6 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
       this.breadCrumb = [];
     }
     this.changeRef.markForCheck();
-    
   }
 
   calcScale(){
