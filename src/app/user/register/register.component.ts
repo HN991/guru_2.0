@@ -22,7 +22,7 @@ export class RegisterComponent implements OnInit {
         public snackBar: MdSnackBar,
         private pdb: PouchDBService,
         private logginService: LogginService
-  ) { 
+  ) {
     // pdb.databaseName = "_users";
     // pdb.init();
   }
@@ -40,7 +40,7 @@ export class RegisterComponent implements OnInit {
 
   fullnameCheck(){
     this.fnameerr = false;
-    let test = (<HTMLInputElement>document.getElementById('fname')).value; 
+    let test = (<HTMLInputElement>document.getElementById('fname')).value;
     if(test == "") this.fnameerr = "ශිෂ්‍යයාගේ නම අවශ්‍යයි";
     return this.fnameerr;
   }
@@ -73,14 +73,14 @@ export class RegisterComponent implements OnInit {
 
   emailCheck(){
     this.emailerr = false;
-    let email = (<HTMLInputElement>document.getElementById("email")).value; 
+    let email = (<HTMLInputElement>document.getElementById("email")).value;
     if(!this.validateEmail(email)) this.emailerr = "විද්‍යුත් තැපෑල නිවරදි නොවේ";
     return this.emailerr;
   }
 
   schoolCheck(){
     this.schoolerr = false;
-    let test = (<HTMLInputElement>document.getElementById('school')).value; 
+    let test = (<HTMLInputElement>document.getElementById('school')).value;
     if(test == "") this.schoolerr = "පාසල අවශ්‍යයි";
     return this.schoolerr;
   }
@@ -94,7 +94,7 @@ export class RegisterComponent implements OnInit {
 
   gradeCheck(){
     this.gradeerr= false;
-    //let test = (<HTMLInputElement>document.getElementById('grade')).value; 
+    //let test = (<HTMLInputElement>document.getElementById('grade')).value;
     let test =document.getElementById("grade").querySelector(".mat-select-value-text").innerHTML;
     if(test == "") this.gradeerr = "ශ්‍රේණිය අවශ්‍යයි";
     this.selectedValue = test;
@@ -104,7 +104,7 @@ export class RegisterComponent implements OnInit {
   passCheck(){
     this.pwderr = false;
     let password = (<HTMLInputElement>document.getElementById("password")).value;
-    let confirmpassword = (<HTMLInputElement>document.getElementById("confirmpwd")).value; 
+    let confirmpassword = (<HTMLInputElement>document.getElementById("confirmpwd")).value;
     if(password != confirmpassword || password == ""){
       console.log("password is not correct");
       this.pwderr = "මුරපද නොගැලපේ";
@@ -113,21 +113,21 @@ export class RegisterComponent implements OnInit {
   }
   setGrade(grade){
     this.selectedValue=grade;
-   
+
   }
 
   loader = null;
   register() {
     this.loader = AlertService.showProgress();
     let uname = (<HTMLInputElement>document.getElementById("uname")).value.toLowerCase();
-    let fname = (<HTMLInputElement>document.getElementById("fname")).value; 
-    let email = (<HTMLInputElement>document.getElementById("email")).value; 
-    let school = (<HTMLInputElement>document.getElementById("school")).value; 
-    let dob = (<HTMLInputElement>document.getElementById("bday")).value; 
-   // let grade = (<HTMLInputElement>document.getElementById("grade")).value; 
-    let grade =this.selectedValue; 
+    let fname = (<HTMLInputElement>document.getElementById("fname")).value;
+    let email = (<HTMLInputElement>document.getElementById("email")).value;
+    let school = (<HTMLInputElement>document.getElementById("school")).value;
+    let dob = (<HTMLInputElement>document.getElementById("bday")).value;
+   // let grade = (<HTMLInputElement>document.getElementById("grade")).value;
+    let grade =this.selectedValue;
     let password = (<HTMLInputElement>document.getElementById("password")).value;
-    let confirmpassword = (<HTMLInputElement>document.getElementById("confirmpwd")).value; 
+    let confirmpassword = (<HTMLInputElement>document.getElementById("confirmpwd")).value;
 
     this.unameerr = this.fnameerr= this.emailerr= this.schoolerr= this.doberr= this.gradeerr= this.pwderr = false;
     this.fullnameCheck();
@@ -138,7 +138,7 @@ export class RegisterComponent implements OnInit {
     this.gradeCheck();
     this.passCheck();
     console.log(this.selectedValue);
-    if (!this.unameerr && !this.fnameerr && !this.emailerr && 
+    if (!this.unameerr && !this.fnameerr && !this.emailerr &&
         !this.schoolerr && !this.doberr && !this.gradeerr && !this.pwderr){
 
       let registerData:Array<any> = [uname,fname,email,school,dob,grade,password];
@@ -174,13 +174,13 @@ export class RegisterComponent implements OnInit {
     this.router.navigate(["login"])
   }
 
-  // name:string = ''; 
+  // name:string = '';
 
 
 
   validateEmail(email) {
     var regex = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
     return regex.test(email);
-  } 
+  }
 
 }
