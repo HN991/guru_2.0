@@ -387,7 +387,7 @@ export class ChapterListService {
     ChapterListService.userDbService = userDbService;
     
     LogginService.loginEvent.subscribe((data: any) => {
-      if (data.action == "login") {
+      if (data.action == LogginService.EVENT_LOGIN) {
         this.reBuildKnowledgeMaps();
       }
     });

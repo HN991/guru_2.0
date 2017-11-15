@@ -156,13 +156,13 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
 
       LogginService.loginEvent.subscribe((ev:any) => {
         this.progress.close();
-        if (ev.action == "login"){
+        if (ev.action == LogginService.EVENT_LOGIN){
           this.userLoggerd = true;
           this.userDB.init();
           this.router.navigate(['home']);
           bookmarkService.getAllBookmarks();
           tagsService.getAllTags();
-        } else if (ev.action === "logout"){
+        } else if (ev.action === LogginService.EVENT_LOGOUT){
           this.userLoggerd = false;
           this.userDB.close();
           this.router.navigate(['login']);
