@@ -62,7 +62,7 @@ export class AdaptiveLearningService {
         let X1 = 0, X2 = 0, X3 = 0, X4 = 0, X5 = 0, X6 = 0, X7 = 0, X8 = 0;
         let X2Data = [];
         let Z = 0;
-        let corrects = -0.872868;
+        let corrects = 0;
         data[1].forEach(e => {
           corrects += e[2];
         });
@@ -70,7 +70,7 @@ export class AdaptiveLearningService {
         X2 = this.calculateX2(data[1]);
         X3 = Math.log(data[1].length);
         X4 = Math.log(corrects);
-        X5 = Math.ceil(corrects / data[1].length);
+        X5 = (corrects / data[1].length);
         X6 = this.moving_average(data[1], 3, 0.5);
         X7 = this.moving_average(data[1], 5, 0.5);
         X8 = data[1].length - corrects;

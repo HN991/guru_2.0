@@ -247,21 +247,21 @@ export class ProfileComponent implements OnInit {
       if (kmap !== undefined && kmap.knowledgeMap !== undefined 
         && kmap.knowledgeMap[c_id] !== undefined){
         let map = kmap.knowledgeMap;
-        let labels = [];
-        let xdata = [];
-        let xGrade = [];
+        let labels:any = [""];
+        let xdata = [0];
+        let xGrade = [0];
 
         let knw:Array<any> = map[c_id].knowledge;
         let grd:Array<any> = map[c_id].grade;
         knw = knw.slice(knw.length-100, knw.length);
         grd = grd.slice(grd.length-100, grd.length);
-        for (var index = 0; index < knw.length; index++) {
+        for (let index:number = 0; index < knw.length; index++) {
           labels.push(index+1);
-          xdata[index] = isNaN(knw[index]) ? 0 : knw[index];
-          xGrade[index] = isNaN(grd[index]) ? 0 : grd[index];
+          xdata.push(isNaN(knw[index]) ? 0 : knw[index]);
+          xGrade.push(isNaN(grd[index]) ? 0 : grd[index]);
         }
-        for (var index = 0; index < knw.length; index++) {
-          xdata[index] = isNaN(knw[index]) ? 0 : knw[index];
+        for (let index:number = 0; index < knw.length; index++) {
+          xdata.push(isNaN(knw[index]) ? 0 : knw[index]);
         }
 
         /* labels.shift();

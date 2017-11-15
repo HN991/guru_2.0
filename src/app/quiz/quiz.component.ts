@@ -506,9 +506,11 @@ export class QuizComponent implements OnInit, OnDestroy {
     if (this.lessonid) subPath += "_"+this.lessonid;
     
     // Calculating adaptive weight --------------
-    let Knowledge = AdaptiveLearningService.calculateKnowledge([
-      this.strake, X2Data, this.userQuestion.length, corrects
-    ]);
+    let dt = [
+      this.strake, X2Data
+    ];
+    console.log(dt);
+    let Knowledge = AdaptiveLearningService.calculateKnowledge(dt);
 
 /*     if (this.unitid == undefined)       
     this.userDB.updateChapter_Exam_knowledge(this.chapterid, Knowledge, c_grade);
@@ -524,7 +526,7 @@ export class QuizComponent implements OnInit, OnDestroy {
 
     for (let s_u in this.questionServedUnits){
       let s = this.questionServedUnits[s_u];
-      let s_know = AdaptiveLearningService.calculateKnowledge([s.strake, s.X2Data, s.X2Data.length, s.corrects]);
+      let s_know = AdaptiveLearningService.calculateKnowledge([s.strake, s.X2Data]);
       let _sd = {
         id:s_u, 
         name:s.unitname,
