@@ -1,5 +1,4 @@
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, AfterViewInit, OnInit, Input, 
-          Output, ViewChild, EventEmitter, OnDestroy } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, AfterViewInit, OnInit, Input, Output, ViewChild, EventEmitter, OnDestroy } from '@angular/core';
 import { Router, ActivatedRoute, Params } from '@angular/router';
 import { ChapterListService } from '../../services/coursedb.service';
 import { IconService } from '../../services/icon.service';
@@ -52,13 +51,13 @@ export class SidebarComponent implements AfterViewInit {
       };
     }));
   }
-  
+
   updateChapterList() {
     console.log('updateChapterList');
     ChapterListService.AllChapters().then((chaps: List<Chapter>)=> {
       this.chapters = chaps;
       const pageData: string[] = this.pageService.getCurrentPageData();
-      
+
       if (pageData[0] == 'chapter' || pageData[0] == 'home') {
         this.units = undefined;
         this.selectedUnit = undefined;
