@@ -1,4 +1,5 @@
 import { Component, Input, Output, EventEmitter,
+  ChangeDetectionStrategy, ChangeDetectorRef,
   ViewChild, AfterViewInit, AfterContentChecked, SimpleChanges,
   OnDestroy, OnInit } from '@angular/core';
 
@@ -17,7 +18,8 @@ import { TagsService } from '../components/tags/service/tags-add-dialog.service'
 @Component({
   selector: 'app-textbook',
   templateUrl: './textbook.component.html',
-  styleUrls: ['./textbook.component.scss']
+  styleUrls: ['./textbook.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TextbookComponent implements AfterContentChecked, AfterViewInit, OnDestroy {
   @Input() data: any;
@@ -82,8 +84,8 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
   c_lesson=0;
   pagename:string;
 
-
   constructor(
+    private changeRef: ChangeDetectorRef,
     private route: ActivatedRoute,
     private router: Router,
     private pageService: PageService,
@@ -141,13 +143,13 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
               bc.push ({name: name, url: `${this.type}/${c.id}/${u.id}`});
           
             this.pageService.updatePageBreadCrumb(bc);
+            this.changeRef.markForCheck();
           });
         } else {
           this.tmpUrl = `${this.type}/${this.c_chapter}/${this.c_unit}/`;
           this.pagename = `${u.name} (${this.type})`;
           this.bookmarkService.setData({ url: this.tmpUrl }, `${this.pagename}`);
           this.tagsService.setData({ url: this.tmpUrl }, `${this.pagename}`);
-          
         }
       });
     });
@@ -338,8 +340,8 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
       this.userDB.get(this.store).then((result:any) => {
         if (result.value) lines = JSON.parse(result.value);
         if (result.width && result.height)
-          //this.scaleX = Math.min(this.canvas.width,result.width)/Math.max(this.canvas.width,result.width);
-          //this.scaleY = Math.min(this.canvas.height,result.height)/Math.max(this.canvas.height,result.height);
+        //this.scaleX = Math.min(this.canvas.width,result.width)/Math.max(this.canvas.width,result.width);
+        //this.scaleY = Math.min(this.canvas.height,result.height)/Math.max(this.canvas.height,result.height);
         if (lines != '') this.lines = lines;
         this.redrawLines();
       }, error => {
@@ -349,6 +351,8 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
       this.redrawLines();
 
       this.loaded = true;
+
+      this.changeRef.markForCheck();      
     };
     this.img.src = 'assets/' + url;
 
@@ -358,6 +362,8 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
       this.createBreadCrumb('කෙටි සටහන් ');
       this.breadCrumb = [];
     }
+    this.changeRef.markForCheck();
+    
   }
 
   calcScale(){
@@ -569,32 +575,30 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
     };
   }
 
-
-
   redrawLines(){
-      this.clear_canvas();
-      this.lines.forEach(async (line) => {
-        this.drawLine(line.points,
-          line.lineWidth,
-          line.color,
-          line.opacity || 0.01,
-          line.gco || 'multiply'
-        );
-      })
-      /*
-      for (let i = 0; i < this.lines.length; i++) {
-        if (!this.lines[i]){
-          this.clear_canvas();
-        }else{
-          this.drawLine(this.lines[i].points,
-                        this.lines[i].lineWidth,
-                        this.lines[i].color,
-                        this.lines[i].opacity || 0.01,
-                        this.lines[i].gco || 'multiply'
-                        );
-        }
+    this.clear_canvas();
+    this.lines.forEach(async (line) => {
+      this.drawLine(line.points,
+        line.lineWidth,
+        line.color,
+        line.opacity || 0.01,
+        line.gco || 'multiply'
+      );
+    })
+    /*
+    for (let i = 0; i < this.lines.length; i++) {
+      if (!this.lines[i]){
+        this.clear_canvas();
+      }else{
+        this.drawLine(this.lines[i].points,
+                      this.lines[i].lineWidth,
+                      this.lines[i].color,
+                      this.lines[i].opacity || 0.01,
+                      this.lines[i].gco || 'multiply'
+                      );
       }
-      */
+    }
+    */    
   }
 
   drawLine(points, lineWidth= 30, color = '255,200,0', opacity = 0.01, globalCompositeOperation){
@@ -617,6 +621,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
     }
 
     this.ctx.closePath();
+    this.changeRef.markForCheck();    
   }
 
   lineDistance(x1, y1, x2, y2) {

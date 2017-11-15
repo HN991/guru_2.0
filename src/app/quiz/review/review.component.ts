@@ -4,7 +4,7 @@ import { Question } from '../../services/chapter-question-bank.service';
 @Component({
   selector: 'quiz-review',
   templateUrl: './review.component.html',
-  styleUrls: ['./review.component.scss']
+  styleUrls: ['./review.component.scss'],
 })
 export class ReviewComponent implements OnInit {
 
@@ -15,9 +15,6 @@ export class ReviewComponent implements OnInit {
   constructor() { }
 
   ngOnInit() {
-    /* this.questions.forEach((quest:Question) => {
-      
-    }); */
   }
 
   goBack(){

@@ -1,11 +1,12 @@
-import { Component, OnInit, AfterViewInit ,Input } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit, AfterViewInit ,Input } from '@angular/core';
 import { MdDialog, MdDialogRef, MdInputModule } from '@angular/material';
 import { Router, ActivatedRoute, Params } from '@angular/router';
 
 @Component({
   selector: 'app-lesson-end',
   templateUrl: './end.component.html',
-  styleUrls: ['./end.component.scss']
+  styleUrls: ['./end.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class EndComponent implements OnInit {
 
@@ -58,9 +59,10 @@ export class EndComponent implements OnInit {
       this.buttons[3] = this.buttons[i];
       this.buttons[i] = t;
     }
+    this.changeRef.markForCheck();
   }
 
-  constructor(private router: Router) { }
+  constructor(private router: Router, private changeRef:ChangeDetectorRef) { }
 
   
 
@@ -79,6 +81,7 @@ export class EndComponent implements OnInit {
 
     setTimeout(()=> {
       this.slideScale(this.parentElementHeight, this.parentElementWidth);
+      this.changeRef.markForCheck();
     });
   }
 
@@ -129,11 +132,12 @@ export class EndComponent implements OnInit {
 @Component({
   selector: 'app-lesson-end-dialog',
   templateUrl: './end.component.html',
-  styleUrls: ['./end.component.scss']
+  styleUrls: ['./end.component.scss'],
+  changeDetection:ChangeDetectionStrategy.OnPush,
 })
 export class EndComponentDialog extends EndComponent implements OnInit {
-  constructor(public dialogRef: MdDialogRef<EndComponent>, private _router: Router) {
-    super(_router);
+  constructor(public dialogRef: MdDialogRef<EndComponent>, private _router: Router, private _changeRef:ChangeDetectorRef) {
+    super(_router, _changeRef);
     this.p_top = 100;
   }
 

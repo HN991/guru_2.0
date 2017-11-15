@@ -1,9 +1,10 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 
 @Component({
   selector: 'app-extra-resources',
   templateUrl: './extra-resources.component.html',
-  styleUrls: ['./extra-resources.component.scss']
+  styleUrls: ['./extra-resources.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,  
 })
 export class ExtraResourcesComponent implements OnInit {
 

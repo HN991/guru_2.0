@@ -14,6 +14,7 @@ import { Unit } from '../../models/unit.model';
   selector: 'app-home-sidebar',
   templateUrl: './sidebar.component.html',
   styleUrls: ['./sidebar.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SidebarComponent implements AfterViewInit {
   chapters: List<Chapter> = List<Chapter>();

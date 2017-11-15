@@ -1,4 +1,4 @@
-import { Component, Input, Output, NgModule, EventEmitter } from '@angular/core';
+import { Component, Input, Output, NgModule, EventEmitter, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 import { MCQService } from './services/mcq.service';
 import { ChapterListService } from '../../services/coursedb.service';
@@ -7,7 +7,8 @@ import { ChapterListService } from '../../services/coursedb.service';
   selector: 'mcq-window',
   templateUrl: './mcq.component.html',
   styleUrls: ['./mcq.component.scss'],
-  providers: [MCQService]
+  providers: [MCQService],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class MCQComponent{
   question_bank;
@@ -32,7 +33,9 @@ export class MCQComponent{
   @Input() data: any = {};
   @Output() callBack: EventEmitter<Object> = new EventEmitter();
 
-  constructor(private sanitizer: DomSanitizer, private mcqService: MCQService
+  constructor(private sanitizer: DomSanitizer, 
+    private mcqService: MCQService,
+    private changeRef: ChangeDetectorRef
   ){
     this.safeDefaultStyle = this.sanitizer.bypassSecurityTrustStyle('');
     this.safePickStyle = this.sanitizer.bypassSecurityTrustStyle('background-color:#344273;');

@@ -45,8 +45,8 @@ export class VideoComponent implements ContentComponentInterface, OnDestroy {
       this.startVideo();
     }).catch(()=>{
       this.error = true;
-      this.changeRef.markForCheck();
       this.callBack.emit({loaded: true});
+      this.changeRef.markForCheck();
     });
     
     this.subscriptions.push(
@@ -71,6 +71,7 @@ export class VideoComponent implements ContentComponentInterface, OnDestroy {
       video.height = slide_view_div.clientHeight;
       this.callBack.emit({loaded: true});
     }, false);
+    this.changeRef.markForCheck();
   }
 
   ngOnDestroy() {

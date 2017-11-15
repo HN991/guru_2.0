@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter,
+import { Component, Input, Output, EventEmitter, ChangeDetectionStrategy, ChangeDetectorRef,
   OnInit, AfterViewInit, OnDestroy, ViewChild, ElementRef ,ComponentFactoryResolver} from '@angular/core';
 import { Headers, Http }                from '@angular/http';
 
@@ -15,7 +15,8 @@ import { LearningPointsService }                 from './../../services/learning
 @Component({
   selector: 'app-interactive',
   templateUrl: './interactive.component.html',
-  styleUrls: ['./interactive.component.scss']
+  styleUrls: ['./interactive.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class InteractiveComponent implements ContentComponentInterface, OnDestroy {
   @Input() data: any;
@@ -35,6 +36,7 @@ export class InteractiveComponent implements ContentComponentInterface, OnDestro
   //private questionBankService: InteractiveDBService;
 
   constructor(public http: Http, 
+    private changeRef:ChangeDetectorRef,
     private _componentFactoryResolver: ComponentFactoryResolver,
     private interactiveDBService: InteractiveDBService,
     private learningPointsService: LearningPointsService) { }
@@ -72,7 +74,7 @@ export class InteractiveComponent implements ContentComponentInterface, OnDestro
 
         if (quizes.length > 0){
 
-        //pick a random one
+          //pick a random one
         
           let quiz:any= quizes[this.questionnumber];
           let count=0;
@@ -113,10 +115,12 @@ export class InteractiveComponent implements ContentComponentInterface, OnDestro
         } else {
 
         }
+        this.changeRef.markForCheck();
+    
       }).catch(r=>console.log(r));
   }
 
-   viewCallBack(_data){
+  viewCallBack(_data){
 
     if (_data.result == true) {
          if(this.data.data.count-1>this.questionnumber){
@@ -144,7 +148,7 @@ export class InteractiveComponent implements ContentComponentInterface, OnDestro
     }else {
       this.loaded = (_data && _data.loaded);
     }
-
+    this.changeRef.markForCheck();
 
    }
 

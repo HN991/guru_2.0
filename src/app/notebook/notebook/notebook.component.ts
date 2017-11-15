@@ -1,4 +1,5 @@
-import { Component, OnInit , AfterViewInit,  Output,EventEmitter ,ViewChild} from '@angular/core';
+import { Component, OnInit , AfterViewInit, 
+  ChangeDetectionStrategy, ChangeDetectorRef, Output,EventEmitter ,ViewChild} from '@angular/core';
 import { StudenttextbookDBService }  from '../../services/studenttextbook.dbservice.service';
 import { ChapterListService } from '../../services/coursedb.service';
 import { UserdbService } from '../../services/userdb.service';
@@ -19,7 +20,8 @@ declare var tinymce: any;
 @Component({
   selector: 'app-notebook',
   templateUrl: './notebook.component.html',
-  styleUrls: ['./notebook.component.scss']
+  styleUrls: ['./notebook.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 
 export class NotebookComponent implements OnInit {
@@ -53,17 +55,17 @@ getdataTextbook:any={
 "lessonname":"",
 "data":""
 };
-  constructor(private userDB: UserdbService) {
+  constructor(private userDB: UserdbService, private changeRef:ChangeDetectorRef) {
     ChapterListService.AllChapters().then((chaps:Chapter[])=>{
       this.chapters = chaps;
-      console.log(this.chapters);
+      this.changeRef.markForCheck();
     });
    }
    editor;
    @Output() onEditorKeyup = new EventEmitter<any>();
 
   ngOnInit() {
-     console.log(this.notbookarea.nativeElement.clientHeight);
+    console.log(this.notbookarea.nativeElement.clientHeight);
     this.lessonsHeight=this.notbookarea.nativeElement.clientHeight-69;
   }
 
@@ -85,9 +87,9 @@ getdataTextbook:any={
     });
   }
   unitClick(unitid){
-     if(this.lessonid>0 && this.chapterid>0 && this.unitid>0){
-        this.savenotebook();
-        tinymce.activeEditor.setContent("");
+    if(this.lessonid>0 && this.chapterid>0 && this.unitid>0){
+      this.savenotebook();
+      tinymce.activeEditor.setContent("");
     }
     this.lessonid=null;
     this.unitid=unitid;
@@ -160,6 +162,7 @@ getdataTextbook:any={
     });
     tinymce.activeEditor.setContent(this.getdataTextbook.data);
     this.editorLoaded=true;
+    this.changeRef.markForCheck();
   }
   private savenotebook(){
     if(this.editor){

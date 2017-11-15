@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter,
+import { Component, Input, Output, EventEmitter, ChangeDetectionStrategy, ChangeDetectorRef,
   ViewChild, AfterViewInit, AfterContentChecked, SimpleChanges,
   OnDestroy, OnInit } from '@angular/core';
 import { Headers, Http }                from '@angular/http';
@@ -11,7 +11,8 @@ import { PageService }                    from '../../services/page.service';
 @Component({
   selector: 'app-overlay-notepad',
   templateUrl: './overlay-notepad.component.html',
-  styleUrls: ['./overlay-notepad.component.scss']
+  styleUrls: ['./overlay-notepad.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class OverlayNotepadComponent implements OnInit {
 
@@ -27,7 +28,6 @@ export class OverlayNotepadComponent implements OnInit {
   //@ViewChild('mdgroup') mdgroup: MdButtonToggleGroup;
 
   type = 'textbook';
-
 
   pages = [];
   store = '';
@@ -79,8 +79,8 @@ export class OverlayNotepadComponent implements OnInit {
   c_unit = 0;
   c_lesson = 0;
 
-
   constructor(
+    private changeRef: ChangeDetectorRef,
     private textbookService: TextbookService,
     private iconService: IconService,
     private overlayNotpadService: OverlayNotpadService,
@@ -89,9 +89,9 @@ export class OverlayNotepadComponent implements OnInit {
   ) {
     iconService.addSvgIcon('brush', 'assets/icons/higligter.svg');
 
-
     this.subscriptions.push(this.textbookService.onColorChange.subscribe(c => {
       this.color = c;
+      this.changeRef.markForCheck();      
     }));
 
     this.subscriptions.push(this.textbookService.event.subscribe(type => {
@@ -122,15 +122,16 @@ export class OverlayNotepadComponent implements OnInit {
           this.activate_brush(null);
           break;
       }
+      this.changeRef.markForCheck();      
     }));
 
     const pageData = this.pageService.getCurrentPageData();
-        this.c_chapter = Number(pageData[1]);
-        this.c_unit = Number(pageData[2]);
-        if (pageData[3] !== undefined && Number(pageData[3]) > 0 && Number(pageData[3]) < 1000 ) 
-          this.c_lesson = Number(pageData[3]);
-        else
-          this.c_lesson = 0;
+    this.c_chapter = Number(pageData[1]);
+    this.c_unit = Number(pageData[2]);
+    if (pageData[3] !== undefined && Number(pageData[3]) > 0 && Number(pageData[3]) < 1000 ) 
+      this.c_lesson = Number(pageData[3]);
+    else
+      this.c_lesson = 0;
   }
 
   ngOnDestroy() {
@@ -140,12 +141,10 @@ export class OverlayNotepadComponent implements OnInit {
   }
 
   loadPage() {
-
     this.initBookPage();
   }
 
   ngOnInit() {
-
     this.subscriptions.push(
       this.overlayNotpadService.event.subscribe((val) => {
         if (val) {
@@ -187,9 +186,7 @@ export class OverlayNotepadComponent implements OnInit {
 
   initBookPage() {
 
-  this.store = `overlay_${this.c_chapter}_${this.c_unit}_${this.c_lesson}`;
-   
-
+    this.store = `overlay_${this.c_chapter}_${this.c_unit}_${this.c_lesson}`;
     const canvasSize = {
       width: 1000,
       height: 450
@@ -402,8 +399,6 @@ export class OverlayNotepadComponent implements OnInit {
     };
   }
 
-
-
   redrawLines() {
     this.clear_canvas();
     this.lines.forEach(async(line) => {
@@ -450,6 +445,8 @@ export class OverlayNotepadComponent implements OnInit {
     }
 
     this.ctx.closePath();
+
+    this.changeRef.markForCheck();    
   }
 
   lineDistance(x1, y1, x2, y2) {
@@ -468,6 +465,7 @@ export class OverlayNotepadComponent implements OnInit {
     this.ctx.clearRect(0, 0, this.ctx.canvas.width, this.ctx.canvas.height);
     this.ctxImage.drawImage(this.img,
       this.canvas_rect.x, this.canvas_rect.y, this.canvas_rect.width, this.canvas_rect.height);
+    this.changeRef.markForCheck();      
   }
 
   colorBoxClick(event) {

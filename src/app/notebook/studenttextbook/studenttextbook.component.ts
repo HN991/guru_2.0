@@ -1,4 +1,5 @@
-import { Component, OnInit, OnDestroy, AfterViewInit, EventEmitter, Input, Output } from '@angular/core';
+import { Component, OnInit, OnDestroy, AfterViewInit, 
+  ChangeDetectionStrategy, ChangeDetectorRef, EventEmitter, Input, Output } from '@angular/core';
 import { MdDialog, MdDialogRef, MdInputModule } from '@angular/material';
 import { Headers, Http } from '@angular/http';
 import { Observable } from 'rxjs/Rx';
@@ -19,7 +20,8 @@ declare var tinymce: any;
 @Component({
   selector: 'app-textbook',
   templateUrl: './studenttextbook.component.html',
-  styleUrls: ['./studenttextbook.component.scss']
+  styleUrls: ['./studenttextbook.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 
 export class StudenttextbookComponent implements OnInit {
@@ -35,18 +37,21 @@ export class StudenttextbookComponent implements OnInit {
   slide:string;
   text:string="";
   getdataTextbook:any={
-  "chapter":"",
-  "chaptername":"",
-  "units":"",
-  "unitsname":"",
-  "lesson":"",
-  "lessonname":"",
-  "data":""};
+    "chapter":"",
+    "chaptername":"",
+    "units":"",
+    "unitsname":"",
+    "lesson":"",
+    "lessonname":"",
+    "data":""
+  };
   parentElementHeight=0;
   parentElementWidth=0;
 
-  constructor(public dialogRef: MdDialogRef<StudenttextbookComponent>
-  ,public http: Http, private userDB: UserdbService) { 
+  constructor(public dialogRef: MdDialogRef<StudenttextbookComponent>,
+    private changeRef:ChangeDetectorRef,
+    public http: Http,
+    private userDB: UserdbService) { 
   }
   editor;
  
@@ -63,7 +68,8 @@ export class StudenttextbookComponent implements OnInit {
      this.userDB.get(id).then(data=>{
       if(data){
         console.log(data);
-        this.getdataTextbook=data;
+        this.getdataTextbook = data;
+        this.changeRef.markForCheck();
       }else{
         this.getdataTextbook = {
           chapter:this.chapter,
@@ -76,15 +82,15 @@ export class StudenttextbookComponent implements OnInit {
       this.addeditor();
       //this.schedule(5000);
     }).catch((er:any)=>{
-    console.log(er);
-    this.getdataTextbook = {
-          id: id,
-          chapter:this.chapter,
-          units:this.units,
-          lesson:this.lesson,
-          data:""
-        }
-        this.addeditor();
+      console.log(er);
+      this.getdataTextbook = {
+        id: id,
+        chapter:this.chapter,
+        units:this.units,
+        lesson:this.lesson,
+        data:""
+      }
+      this.addeditor();
     });
   }
 
@@ -93,26 +99,27 @@ export class StudenttextbookComponent implements OnInit {
   }
 
   private addeditor(){
-      console.log(this.getdataTextbook.data);
-      StudenttextbookDBService.studentTextBook$.emit(true);
-      tinymce.init({
-        selector: '#my-notetextbox',
-        skin_url: 'assets/skins/lightgray',
-        width:'95vw',
-        menubar:false,
-        statusbar:false,
-        plugins: ['advlist', 'link', 'paste', 'table'],
-        height:(this.parentElementHeight-174),
-        setup: editor => {
-          this.editor = editor;
-          editor.on('keyup', () => {
-            const content = editor.getContent();
-            this.onEditorKeyup.emit(content);
-          });
-        
-        },
-      });
-      tinymce.activeEditor.setContent(this.getdataTextbook.data);
+    console.log(this.getdataTextbook.data);
+    StudenttextbookDBService.studentTextBook$.emit(true);
+    tinymce.init({
+      selector: '#my-notetextbox',
+      skin_url: 'assets/skins/lightgray',
+      width:'95vw',
+      menubar:false,
+      statusbar:false,
+      plugins: ['advlist', 'link', 'paste', 'table'],
+      height:(this.parentElementHeight-174),
+      setup: editor => {
+        this.editor = editor;
+        editor.on('keyup', () => {
+          const content = editor.getContent();
+          this.onEditorKeyup.emit(content);
+        });
+      
+      },
+    });
+    tinymce.activeEditor.setContent(this.getdataTextbook.data);
+    this.changeRef.markForCheck();    
   }
   ngOnDestroy() {
     this.savenotebook()

@@ -1,10 +1,12 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef,
+   Component, OnInit, ViewChild } from '@angular/core';
 import { MdDialog, MdDialogRef, MdInputModule } from '@angular/material';
 
 @Component({
   selector: 'bookmark-add-dialog',
   templateUrl: './add-dialog.component.html',
-  styleUrls: ['./add-dialog.component.scss']
+  styleUrls: ['./add-dialog.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AddDialogComponent implements OnInit {
   public defaultValue = '';

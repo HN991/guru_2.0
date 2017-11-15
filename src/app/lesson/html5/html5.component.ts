@@ -193,7 +193,7 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
   }
 
   resizeCanvas() {
-    if (!lib && !this.slide_view_div) return;
+    if (typeof(lib) == 'undefined' && !this.slide_view_div) return;
     const w = lib.properties.width - 16, h = lib.properties.height - 32;
     const iw = this.slide_view_div.clientWidth - 16, ih = this.slide_view_div.clientHeight - 32;
     let pRatio = window.devicePixelRatio || 1, xRatio = iw / w, yRatio = ih / h, sRatio = 1;
