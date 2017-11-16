@@ -1,10 +1,11 @@
-import { Component, Input, Output, EventEmitter,
+import { Component, Input, Output, EventEmitter, ChangeDetectionStrategy, ChangeDetectorRef,
          OnInit, AfterViewInit, OnDestroy} from '@angular/core';
 
 @Component({
   selector: 'quiz-header',
   templateUrl: './header.component.html',
-  styleUrls: ['./header.component.scss']
+  styleUrls: ['./header.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class QuizHeaderComponent implements OnInit, AfterViewInit, OnDestroy {
   @Output() callBack: EventEmitter<Object> = new EventEmitter();
@@ -14,7 +15,7 @@ export class QuizHeaderComponent implements OnInit, AfterViewInit, OnDestroy {
   timerCurrent = 0;
   time = '';
 
-  constructor() {
+  constructor(private changeRef:ChangeDetectorRef) {
   }
 
   ngOnInit() {
@@ -50,6 +51,7 @@ export class QuizHeaderComponent implements OnInit, AfterViewInit, OnDestroy {
       clearInterval(this._timer);
     }
     this.timerCurrent++;
+    this.changeRef.markForCheck();    
   }
 
 
