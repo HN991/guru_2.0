@@ -9,6 +9,13 @@ export class MessageService {
   constructor() { }
   
   private static messages_si = Map({
+    'error': 'දෝෂයකි',
+    'success': 'සාර්ථකයි',
+
+    'check_internet_connection': 'ඔබගේ අන්තර්ජාල සම්බන්ධතාව පරික්ෂා කරන්න.',
+    'profile_update_succesful': 'ඔබගේ ගිණුම එක සාර්ථකව යාවත්කාලීන කරන ලදි.',
+    'check_username_or_password': 'ඔබගේ පරිශීලක නාමය හෝ මුර පදය වැරදි,  නැවත පරික්ෂා කරන්න.',
+
     'no_activity': 'ක්‍රියාකාරකම් නොමැත',
     'no_video': 'වීඩියෝව නොමැත',
     'no_html_activity': 'ක්‍රියාකාරකම නොමැත',
@@ -19,6 +26,17 @@ export class MessageService {
     'all_lessons_view_end' : 'සුභපැතුම්! සියලුම පාඩම අවසානයි',
     'quit': 'ඉවත්වීම',
     'leave_knowledge_test' : 'ඔබ දැනුම පරීක්ෂණය හැරයාමට කැමැති ද ? ඔබ මෙතෙක් ලබාගත් ලකුණු අහිමි වි යා හැක.',
+    
+    'fullname_required': "ශිෂ්‍යයාගේ නම අවශ්‍යයි",
+    'username_required': 'පරිශීලක නම අවශ්‍යයි',
+    'username_cannot_use': 'වෙනත් පරිශීලකයෙකු ඔබ බාවිතා කල පරිශීලක නාමයෙන් දැනටමත් ලියාපදිංච ඇත.',
+    'grade_not_matched': "ශ්‍රේණිය 9 ත් 13 ත් අතර විය යුතුයි",
+    'grade_required': "ශ්‍රේණිය අවශ්‍යයි",
+    'password_missmatch': "මුරපද සමාන නොවේ.",
+    'password_error': "මුරපදය අක්ෂර 4 කට අඩු හා 8 කට වැඩි නොවිය යුතුය.",
+    'email_error': "විද්‍යුත් තැපෑල නිවරදි නොවේ",
+    'school_required': "පාසල අවශ්‍යයි",
+    'birthday_required': "උපන්දිනය අවශ්‍යයි",
   });
 
   public static get(key: string) {

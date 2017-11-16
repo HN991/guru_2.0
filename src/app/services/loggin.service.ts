@@ -7,6 +7,7 @@ declare function require(a);
 PouchDB.plugin(require('pouchdb-authentication'));
 import { Headers, Http } from '@angular/http';
 import { AppDefaultsService } from './app-defaults.service';
+import { MessageService } from './message.service';
 
 import 'rxjs/add/operator/timeout';
 
@@ -169,14 +170,12 @@ export class LogginService {
         });
       })
       .catch(error => {
-        if(error.status==404 || error.status==0 ){
-               AlertService.info('දෝෂයකි', 'ඔබගේ අන්තර්ජාල සම්බන්ධතාව පරික්ෂා කරන්න.', [AlertService.BTN_OK]);
-                  
-        }else{
-               AlertService.info('දෝෂයකි', 'ඔබගේ පරිශීලක නාමය හෝ මුර පදය වැරදි,  නැවත පරික්ෂා කරන්න.', [AlertService.BTN_OK]);          
-          console.log(error);
-          
-        }
+        AlertService.info(MessageService.get('error'),
+          (error.status==404 || error.status==0 ) ?
+            MessageService.get('check_internet_connection') :
+            MessageService.get('check_username_or_password')
+        , [AlertService.BTN_OK]);
+        console.log(error);
         reject(false);
       });
     });
@@ -252,9 +251,7 @@ export class LogginService {
       }).then(response => {
         console.log(response);
         console.log('Succesfully created user');
-        AlertService.info('සාර්ථකයි', 
-          'ඔබ සාර්ථකව ලියාපදිංචි වී ඇත. කරුණාකර පද්ධතිය වෙත පිවිසීමට ඔබේ පරිශීලක නම හා මුරපදය භාවිතා කරන්න.',
-        [AlertService.BTN_OK]);
+        AlertService.info(MessageService.get('error'), MessageService.get('username_cannot_use'), [AlertService.BTN_OK]);
 
         // If guest user data is there, pushing those in to new user db
         //this.pushGuestToNewUser(username);
@@ -295,7 +292,7 @@ export class LogginService {
                   .then((response:any)=>{
                     console.log(response);
                     progress.close();
-                    AlertService.info('සාර්ථකයි', 'ඔබගේ ප්‍රොෆයිල් එක සාර්ථකව යාවත්කාලීන කරන ලදි.', [AlertService.BTN_OK]);
+                    AlertService.info(MessageService.get('success'), MessageService.get('profile_update_succesful'), [AlertService.BTN_OK]);
                     resolve(true);
                     LogginService.loginEvent.emit({action:'profile_update', value: LogginService.userData});
                   })
@@ -305,7 +302,7 @@ export class LogginService {
                   });
                 }else{
                    progress.close();
-                  AlertService.info('සාර්ථකයි', 'ඔබගේ ප්‍රොෆයිල් එක සාර්ථකව යාවත්කාලීන කරන ලදි.', [AlertService.BTN_OK]);
+                  AlertService.info(MessageService.get('success'), MessageService.get('profile_update_succesful'), [AlertService.BTN_OK]);
                   resolve(true);
                   LogginService.loginEvent.emit({action:'profile_update', value: LogginService.userData});
                 }

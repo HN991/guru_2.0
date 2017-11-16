@@ -6,6 +6,7 @@ import { LogginService } from '../../services/loggin.service';
 import { PouchDBService } from '../../services/pouchdbservice.service';
 
 import { AlertService } from '../../services/alert/alert.service';
+import { MessageService } from '../../services/message.service';
 
 @Component({
   selector: 'app-register',
@@ -41,7 +42,7 @@ export class RegisterComponent implements OnInit {
   fullnameCheck(){
     this.fnameerr = false;
     let test = (<HTMLInputElement>document.getElementById('fname')).value;
-    if(test == "") this.fnameerr = "ශිෂ්‍යයාගේ නම අවශ්‍යයි";
+    if(test == "") this.fnameerr = MessageService.get('fullname_required');;
     return this.fnameerr;
   }
 
@@ -49,13 +50,13 @@ export class RegisterComponent implements OnInit {
     this.unameerr=false;
     let uname = (<HTMLInputElement>document.getElementById("uname")).value.toLowerCase();
     if (uname == ""){
-      this.unameerr = "පරිශීලක නම අවශ්‍යයි";
+      this.unameerr = MessageService.get('username_required');
     }else{
       const url =this.serverURL + 'userdb-' + this.hexencode(uname);
       const db = new PouchDB(url, { skip_setup: true });
       db.info()
         .then(() => {
-          this.unameerr = "වෙනත් පරිශීලකයෙකු ඔබ බාවිතා කල පරිශීලක නාමයෙන් දැනටමත් ලියාපදිංච ඇත.";
+          this.unameerr = MessageService.get('username_cannot_use');;
         });
 
     }
@@ -74,21 +75,21 @@ export class RegisterComponent implements OnInit {
   emailCheck(){
     this.emailerr = false;
     let email = (<HTMLInputElement>document.getElementById("email")).value;
-    if(!this.validateEmail(email)) this.emailerr = "විද්‍යුත් තැපෑල නිවරදි නොවේ";
+    if(!this.validateEmail(email)) this.emailerr = MessageService.get('email_error');;
     return this.emailerr;
   }
 
   schoolCheck(){
     this.schoolerr = false;
     let test = (<HTMLInputElement>document.getElementById('school')).value;
-    if(test == "") this.schoolerr = "පාසල අවශ්‍යයි";
+    if(test == "") this.schoolerr = MessageService.get('school_required');;
     return this.schoolerr;
   }
 
   dobCheck(){
     this.doberr = false;
     let test = (<HTMLInputElement>document.getElementById("bday")).value;
-    if(test == "") this.doberr = "උපන්දිනය අවශ්‍යයි";
+    if(test == "") this.doberr = MessageService.get('birthday_required');;
     return this.doberr;
   }
 
@@ -96,7 +97,7 @@ export class RegisterComponent implements OnInit {
     this.gradeerr= false;
     //let test = (<HTMLInputElement>document.getElementById('grade')).value;
     let test =document.getElementById("grade").querySelector(".mat-select-value-text").innerHTML;
-    if(test == "") this.gradeerr = "ශ්‍රේණිය අවශ්‍යයි";
+    if(test == "") this.gradeerr = MessageService.get('grade_required');;
     this.selectedValue = test;
     return this.gradeerr;
   }
@@ -105,9 +106,11 @@ export class RegisterComponent implements OnInit {
     this.pwderr = false;
     let password = (<HTMLInputElement>document.getElementById("password")).value;
     let confirmpassword = (<HTMLInputElement>document.getElementById("confirmpwd")).value; 
-    if (password !== "" && confirmpassword !== "" && password !== confirmpassword){
+    if (password !== "" && confirmpassword !== "" && (password.length < 4 || password.length > 8)){
+      this.pwderr = MessageService.get('password_error');      
+    } else if (password !== "" && confirmpassword !== "" && password !== confirmpassword){
       console.log("password is not correct");
-      this.pwderr = "මුරපද නොගැලපේ";
+      this.pwderr = MessageService.get('password_missmatch');
     }
     return this.pwderr;
   }
@@ -153,16 +156,16 @@ export class RegisterComponent implements OnInit {
             ss.unsubscribe();
           });
         } else {
-          this.unameerr = "වෙනත් පරිශීලකයෙකු ඔබ බාවිතා කල පරිශීලක නාමයෙන් දැනටමත් ලියාපදිංච ඇත.";
+          this.unameerr = MessageService.get('username_cannot_use');
         }
       }).catch( error => {
         this.loader.close();
         if(error.status==404 || error.status==0 ){
-          AlertService.info('දෝෂයකි', 'ඔබගේ අන්තර්ජාල සම්බන්ධතාව පරික්ෂා කරන්න.', [AlertService.BTN_OK]);
+          AlertService.info(MessageService.get('error'), MessageService.get('check_internet_connection'), [AlertService.BTN_OK]);
         }else if(error.status==409){
-          AlertService.info('දෝෂයකි', 'වෙනත් පරිශීලකයෙකු ඔබ බාවිතා කල පරිශීලක නාමයෙන් දැනටමත් ලියාපදිංච ඇත.', [AlertService.BTN_OK]);
+          AlertService.info(MessageService.get('error'), MessageService.get('username_cannot_use'), [AlertService.BTN_OK]);
         }else{
-          AlertService.info('දෝෂයකි', 'ඔබගේ අන්තර්ජාල සම්බන්ධතාව පරික්ෂා කරන්න.', [AlertService.BTN_OK]);
+          AlertService.info(MessageService.get('error'), MessageService.get('check_internet_connection'), [AlertService.BTN_OK]);
         }
         console.log(error);
       });
@@ -175,8 +178,6 @@ export class RegisterComponent implements OnInit {
   }
 
   // name:string = '';
-
-
 
   validateEmail(email) {
     var regex = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;

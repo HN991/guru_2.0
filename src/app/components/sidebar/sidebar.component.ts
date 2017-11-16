@@ -74,7 +74,7 @@ export class SidebarComponent implements AfterViewInit {
           //this.iconService.buildUnitIcon(chapter.icon);
           this.selectedChapter = chapter;
           this.units = chapter.units;
-          this.UnitList.update();
+          //this.UnitList.update();
           if (pageData[0] == 'unit') {
             ChapterListService.getUnitById(chapter.id, Number(pageData[2])).then(u=>{
                 this.selectedUnit = u
