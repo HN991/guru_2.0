@@ -72,7 +72,7 @@
     .other_buttons {
       width: 439px;
       text-align: right;
-      display: block;
+      display: flex;
       &, & /deep/ span {
         color: #424242;
       }
