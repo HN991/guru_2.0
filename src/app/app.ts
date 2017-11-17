@@ -28,6 +28,8 @@ import { LogginService } from './services/loggin.service';
 import { AppDefaultsService } from './services/app-defaults.service';
 import { QuestionBankDBService } from './services/questionbank.dbservice.service'
 
+import * as PouchDB from 'pouchdb';
+
 @Component({
   selector: 'app-root',
   templateUrl: './app.html',
@@ -160,17 +162,21 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
 
     LogginService.loginEvent.subscribe((ev:any) => {
       if (ev.action == LogginService.EVENT_LOGIN){
+        let progress = AlertService.showProgress();
         this.userLoggerd = true;
         const databaseName = 'userdb-' + UserdbService.hexencode(LogginService.userData.userName);
         const db = new PouchDB(databaseName);
+        console.log('User Replicating');
         db.replicate.from('http://52.187.174.120:5984/' + databaseName, { live: false})
         .on('complete', (info) => {
+          console.log('Login Complete');
           db.close();
           this.userDB.init();
-          this.router.navigate(['home']);
           this.bookmarkService.getAllBookmarks();
           this.tagsService.getAllTags();
           this.chapterListService.init();
+          this.router.navigate(['home']);
+          progress.close();
         });
       } else if (ev.action === LogginService.EVENT_LOGOUT){
         this.userLoggerd = false;
