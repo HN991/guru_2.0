@@ -25,7 +25,7 @@
 
             <div class="user-details">
               <span>{{user ? user.fullName : ''}}</span><br>
-              <span i18n="Points text@@profilePointPara">Points {{points}}</span>
+              <span i18n="Points text@@profilePointPara">ලකුණු {{points}}</span>
             </div>
 
           </div>
@@ -35,7 +35,7 @@
             <button class="btn" id="logout"
               md-raised-button tapSound="button"
               color="warn"
-              (click)="logout()" i18n="Logout button text@@profileLogoutTxtBtn">Logout</button>
+              (click)="logout()" i18n="Logout button text@@profileLogoutTxtBtn">ඉවත් වන්න</button>
             </div>
           </div>
         </div>
@@ -69,7 +69,7 @@
             
             <span class="overall-progress">
                 <span class="progress-value">{{progress}}%</span>
-              <p class="process-title" i18n="Profile process text@@profileParaProcess">Overall Process</p>
+              <p class="process-title" i18n="Profile process text@@profileParaProcess">සමස්ථ ප්‍රගතිය</p>
             </span>
           </div>
         </div>
@@ -124,7 +124,7 @@
     <md-card id="profile-card">
       <div layout="row" id="profile-bottom">
         <div flex="30" class="my-lesson-menu" >
-          <p class="menu-topic" i18n="Profile my lesson text@@profileParaLsn">My Lessons</p>
+          <p class="menu-topic" i18n="Profile my lesson text@@profileParaLsn">මගේ පාඩම්</p>
           <md-list tapSound="button">
             <span *ngFor="let chapter of chapters">
             <md-list-item *ngIf="chapter" [ngClass]="{'active':selectedChapter == chapter.id}" (click)="updateChart(chapter.id)"
@@ -133,7 +133,7 @@
           </md-list>
         </div>
         <div flex="70" id="report">
-          <p i18n="Profile report text@@profileParaRprt">Report</p>
+          <p i18n="Profile report text@@profileParaRprt">වාර්තාව</p>
           <md-card class="components-margin">
             <div [style.display]="lineChartData.length > 0 && chart_loded ? 'block' : 'none'">
                 <canvas baseChart
@@ -150,7 +150,7 @@
 
           <div class="text-editor-blank" id="empty-notes" *ngIf="!chart_loded && selectedChapter == undefined">
             <img src="../../../assets/images/notbook_blank.png">
-            <p i18n="View report text@@profileParaViewRprt">Please select a lesson to view report</p>
+            <p i18n="View report text@@profileParaViewRprt">වාර්තාව බැලීමට අවශ්‍ය පාඩම තෝරන්න</p>
 
           </div>
 

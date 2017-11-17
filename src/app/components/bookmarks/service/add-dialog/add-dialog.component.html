@@ -1,12 +1,12 @@
 <p i18n="Dialog text@@dialogParaTxt">
-  Bookmark
+  පොත් සළකුණ
 </p>
 
   <md-input-container>
-    <input mdInput placeholder="Name" value="{{defaultValue}}" #bookmarkName>
+    <input mdInput placeholder="නම" value="{{defaultValue}}" #bookmarkName>
   </md-input-container>
 
 <p>
-  <button md-button (click)="dialogRef.close(bookmarkName.value)" i18n="Button text@@dialogBtnTxt1"><md-icon>add</md-icon> Add</button>
-  <button md-button (click)="dialogRef.close(false)" i18n="Button text@@dialogBtnTxt2">Cancel</button>
+  <button md-button (click)="dialogRef.close(bookmarkName.value)" i18n="Button text@@dialogBtnTxt1"><md-icon>add</md-icon> එක් කරන්න</button>
+  <button md-button (click)="dialogRef.close(false)" i18n="Button text@@dialogBtnTxt2">අවලංගු කරන්න </button>
 </p>

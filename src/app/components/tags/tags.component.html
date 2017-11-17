@@ -1,6 +1,6 @@
 <div class="my-tags">
 
-  <p class="tags-tittle" i18n="Tags text@@tagsParaMytag">My Tags</p>
+  <p class="tags-tittle" i18n="Tags text@@tagsParaMytag">මගේ ටැග්ස්</p>
 
   <div class="tags-div" *ngIf="alltags">
     <button md-button *ngFor="let tag of alltags ; let i =index" class="tag-btn" tapSound="button"(click)="selectTag(i)" value="{{tag._id}}">{{tag._id}}
