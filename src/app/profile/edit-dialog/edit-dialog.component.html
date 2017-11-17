@@ -1,4 +1,4 @@
-<h3>Edit profile</h3>
+<h3 i18n="Profile header text@@editPrflHdrTxt">Edit profile</h3>
 
 <div class="container">    
 <div class="left-box">
@@ -60,7 +60,7 @@
 
 
 <h5 *ngIf="!isLoggedGuest">
-    <md-checkbox [checked]="changePasswd" (change)="changePasswd = !changePasswd">Change Password</md-checkbox>
+    <md-checkbox [checked]="changePasswd" (change)="changePasswd = !changePasswd" i18n="Change password text@@editProPswrdTxt">Change Password</md-checkbox>
 </h5>
 
 
@@ -120,10 +120,10 @@
 </div>
 
 <div class="container">
-  <button md-button class="bgc-blue-500 tc-blue-50" (click)="save()" tapSound="button">
+  <button md-button class="bgc-blue-500 tc-blue-50" (click)="save()" tapSound="button" i18n="Save button text@@editProSaveBtn">
     Save
   </button>
-  <button md-button class="bgc-grey-400" (click)="dialogRef.close(false)" tapSound="button">
+  <button md-button class="bgc-grey-400" (click)="dialogRef.close(false)" tapSound="button" i18n="Cancel button text@@editProCancelBtn">
     Cancel
   </button>
 </div>
