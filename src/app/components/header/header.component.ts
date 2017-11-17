@@ -290,7 +290,7 @@ export class HeaderComponent {
   textbook() {
     let pdata = this.pageService.getCurrentPageData();
     //console.log(pdata);
-    const dialogRef = this.dialog.open(StudenttextbookComponent);
+    const dialogRef = this.dialog.open(StudenttextbookComponent, {width: '98%'});
     dialogRef.componentInstance.chapter = this.c_chapter;
     dialogRef.componentInstance.units = this.c_unit;
     dialogRef.componentInstance.lesson = this.c_lesson;
