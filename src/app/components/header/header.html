@@ -30,15 +30,15 @@
           <button md-icon-button *ngIf="current_page!='home'" (click)="back()" tapSound="lesson" mdTooltip="Back"><md-icon class="tc-blue-500">chevron_left</md-icon></button>
         </span>
 
-        <span flex>
-          <span *ngIf="breadCrumb">
+        <div style="width: 37%">
+          <div *ngIf="breadCrumb">
             <p *ngIf="pageTitle !== ''" class="page_title">{{pageTitle}}</p>
             <p *ngIf="breadCrumb.length > 0"  class="page_title">
               <a *ngFor="let crumb of breadCrumb; let i = index"
                 routerLink="{{crumb.url}}" routerLinkActive="active" tapSound="lesson" class="pagetitle-link">{{crumb.name}}<span *ngIf="i<breadCrumb.length-1" > <i class="material-icons" style="vertical-align: middle; font-size: 18px">keyboard_arrow_right</i> </span></a>
             </p>
-          </span>
-        </span>
+          </div>
+        </div>
 
       <!--<form class="example-form">-->
         <!--<md-input-container class="example-full-width">-->
@@ -58,6 +58,7 @@
             <!--<md-icon class="tc-blue-500">arrow_drop_down</md-icon>-->
           </button>
         </span>
+
     </md-toolbar-row>
 
     <md-toolbar-row class="toolbar2" [ngClass]="{'in':largeHeader}">
