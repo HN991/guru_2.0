@@ -252,7 +252,7 @@ export class LogginService {
       }).then(response => {
         console.log(response);
         console.log('Succesfully created user');
-        AlertService.info(MessageService.get('error'), MessageService.get('username_cannot_use'), [AlertService.BTN_OK]);
+        AlertService.info(MessageService.get('success'), MessageService.get('registration_success'), [AlertService.BTN_OK]);
 
         // If guest user data is there, pushing those in to new user db
         //this.pushGuestToNewUser(username);
