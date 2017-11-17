@@ -2,7 +2,6 @@
   <img id="title" src="assets/images/app-title.png" style="width: 35%;"/>
 
   <div id="form" class="loginform">
-    <div style="color:red">{{errormsg}}</div>
         
     <h4 class="login-tittle" i18n="Login text@@loginHeaderTxt">ඇතුල් වන්න</h4>
     <md-input-container class="full-width input-filed">
@@ -14,6 +13,7 @@
     </md-input-container>
 
     <P class="login-intro" i18n="Login sub header text@@loginSubHedTxt">* පරිශීලක නාමය හරහා ඇතුලත් වීම සදහා අන්තර්ජාලය හා සම්බන්ධ වී තිබීම අනිවාර්ය බව සලකන්න.</P>
+    <div *ngIf="errormsg" style="color:red; padding-bottom: 10px;">{{errormsg}}</div>
     <button id="btnLogin" class="bgc-blue-500 tc-blue-50 btn" md-raised-button (click)="login()" tapSound="button" i18n="Login button text@@loginBtnEnter">තහවුරු කරන්න</button>
     <button id="btnLoginGuest" class="bgc-blue-500 tc-blue-50 btn" md-raised-button (click)="loginasGuest()" tapSound="button" style="margin-top: 20px;" i18n="Register guest button text@@loginBtnGuestReg">ආගන්තුක පරිශීලකයා</button>
     <h5 style="margin: 15px; " i18n="Login button text@@loginHedMsg">ඔබට ගිණුමක් නැතිද?</h5>

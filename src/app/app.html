@@ -7,15 +7,16 @@
     [style.padding-top]="style.body.paddingTop"
     [style.background-image]="appLoading ? 'url(assets/main-back.jpg)' : 'url(assets/images/main-background.png)'">
         <md-sidenav-container>
-            <md-sidenav *ngIf="userLoggerd" #sidenav mode="side" opened="true" flex="25">
-                <app-home-sidebar #sidebar
-                    (callBack)="handleSideBarCallbackEvent($event)"></app-home-sidebar>
+            <md-sidenav *ngIf="userLoggerd" 
+                #sidenav mode="side" opened="true" flex="25">
+                <app-home-sidebar #sidebar (callBack)="handleSideBarCallbackEvent($event)"></app-home-sidebar>
             </md-sidenav>
             <div class="background" flex>
                 <!--<ng-template app-router-outlet></ng-template>-->
                 <router-outlet></router-outlet>
             </div>
-            <md-sidenav #sidenavRight mode="over" align="end" opened="false" flex="25" class="right-side-nav">
+            <md-sidenav #sidenavRight *ngIf="userLoggerd" 
+                mode="over" align="end" opened="false" flex="25" class="right-side-nav">
                 <app-bookmarks *ngIf="bookmark" (callBack)="headerCallBack($event)"></app-bookmarks>
                 <app-tags *ngIf="!bookmark" (callBack)="headerCallBack($event)"></app-tags>
             </md-sidenav>

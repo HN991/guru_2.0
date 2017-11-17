@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit } from '@
 import { Router, ActivatedRoute, Params } from '@angular/router';
 import { LogginService } from '../../services/loggin.service';
 import { AlertService } from '../../services/alert/alert.service'
+import { MessageService } from '../../services/message.service';
 
 @Component({
   selector: 'app-login',
@@ -31,12 +32,8 @@ export class LoginComponent implements OnInit {
     this.errormsg = '';
     let uname = (<HTMLInputElement>document.getElementById("uname")).value;
     let password = (<HTMLInputElement>document.getElementById("password")).value;
-    if(uname == ''){
-      this.errormsg = 'Username required';
-      progress.close();
-    }
-    else if(password == ''){
-      this.errormsg = 'Password required';
+    if(uname == '' || password == ''){
+      this.errormsg = MessageService.get('required_username_password');
       progress.close();
     }
     else{
@@ -45,11 +42,11 @@ export class LoginComponent implements OnInit {
         if (data === 200) {
           //this.userDB.init();
           //this.router.navigate(['home']);
+          this.errormsg = '';          
         } else {
           if (data === 404) {
-            this.errormsg = 'Invaid username or password';
-            AlertService.info('ජාලය නොමැත', 
-              'අන්තර්ජාලයට සම්බන්ධ විය නොහැක. Guest ලෙස ඔබට ලොග් වීමට අවශ්යද ?', 
+            this.errormsg = MessageService.get('invaid_username_password');
+            AlertService.info(MessageService.get('internet_error'), MessageService.get('ask_guest_login'), 
               [AlertService.BTN_YES, AlertService.BTN_CANCEL]
             )
             .then(r=>{
@@ -59,12 +56,15 @@ export class LoginComponent implements OnInit {
             });
 
           } else if (data === 500) {
-            this.errormsg = 'Unknown error';
+            this.errormsg = MessageService.get('unkown_error');
           }
         }
+        this.changeRef.markForCheck();
         progress.close();
       }).catch(r => {
         console.log(r);
+        this.errormsg = MessageService.get('check_username_or_password');
+        this.changeRef.markForCheck();
         progress.close();
       });
     }

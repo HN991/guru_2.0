@@ -127,6 +127,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
 
     let promiseLoadLocal = this.appDefaultsService.getLocalSettings();
       promiseLoadLocal.then(val => {
+      console.log('promiseLoadLocal Complete');
       this.loadedLocalSettings = true;
     })
     .catch(err => {
@@ -135,15 +136,17 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
 
     let promiseLoadRemote = this.appDefaultsService.getRemoteSettings();
       promiseLoadRemote.then(val => {
+      console.log('promiseLoadRemote Complete');
       this.loadedRemoteettings = true;
     })
     .catch(err => {
       console.log('Loading Error (LoadRemote)', err); 
     });
-
     let promiseChapterList = this.chapterListService.init();
     promiseChapterList.then(val => {
       this.courseChached = true;
+      this.chapterListService.reBuildKnowledgeMaps();
+      console.log('promiseChapterList Complete');
     })
     .catch(err => {
       console.log('Loading Error (ChapterList)', err);
@@ -151,7 +154,8 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
 
     let promiseCredentialTest = this.logginService.checkExistingCredentials();
     promiseCredentialTest.then(val => {
-      this.userLoggerd = val;
+      console.log('promiseCredentialTest Complete');
+      //this.userLoggerd = val;
     })
     .catch(err => {
       console.log('Loading Error (CredentialTest)', err);
@@ -163,19 +167,22 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     LogginService.loginEvent.subscribe((ev:any) => {
       if (ev.action == LogginService.EVENT_LOGIN){
         let progress = AlertService.showProgress();
-        this.userLoggerd = true;
         const databaseName = 'userdb-' + UserdbService.hexencode(LogginService.userData.userName);
         const db = new PouchDB(databaseName);
         console.log('User Replicating');
         db.replicate.from('http://52.187.174.120:5984/' + databaseName, { live: false})
         .on('complete', (info) => {
-          console.log('Login Complete');
+          console.log('Login Complete');      
           db.close();
           this.userDB.init();
           this.bookmarkService.getAllBookmarks();
           this.tagsService.getAllTags();
-          this.chapterListService.init();
-          this.router.navigate(['home']);
+          this.chapterListService.init().then(()=>{
+            this.chapterListService.reBuildKnowledgeMaps();
+          })
+          this.router.navigate(['home']).then(r=>{
+            this.userLoggerd = true;     
+          })
           progress.close();
         });
       } else if (ev.action === LogginService.EVENT_LOGOUT){

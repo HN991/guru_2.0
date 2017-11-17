@@ -442,7 +442,7 @@ export class ChapterListService {
   }
 
   private knowledgeBuildOnce:boolean;
-  private reBuildKnowledgeMaps() {
+  public reBuildKnowledgeMaps() {
     /* if (ChapterListService._db === undefined){
       this.reBuildKnowledgeMaps();
       return;

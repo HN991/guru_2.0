@@ -11,11 +11,18 @@ export class MessageService {
   private static messages_si = Map({
     'error': 'දෝෂයකි',
     'success': 'සාර්ථකයි',
+    'internet_error': 'අන්තර්ජාල දෝෂයකි',
 
     'check_internet_connection': 'ඔබගේ අන්තර්ජාල සම්බන්ධතාව පරික්ෂා කරන්න.',
     'profile_update_succesful': 'ඔබගේ ගිණුම එක සාර්ථකව යාවත්කාලීන කරන ලදි.',
     'check_username_or_password': 'ඔබගේ පරිශීලක නාමය හෝ මුර පදය වැරදි,  නැවත පරික්ෂා කරන්න.',
+    'registration_success': 'ඔබ සාර්ථකව ලියාපදිංචි වී ඇත. කරුණාකර පද්ධතිය වෙත පිවිසීමට ඔබේ පරිශීලක නම හා මුරපදය භාවිතා කරන්න.',
+    'ask_guest_login': 'අන්තර්ජාලයට සම්බන්ධ විය නොහැක. Guest ලෙස ඔබට ලොග් වීමට අවශ්යද ?',
 
+    'unkown_error': 'හඳුනාගත නොහැකි දෝෂයකි',
+    'invaid_username_password': 'පරිශීලක නාමය හෝ මුරපදය නිවැරදි නොවේ',
+    'required_username_password': 'පරිශීලක නාමය හා මුරපදය ඇතුලත් කිරීම අනිවාර්යයි ',
+    
     'no_activity': 'ක්‍රියාකාරකම් නොමැත',
     'no_video': 'වීඩියෝව නොමැත',
     'no_html_activity': 'ක්‍රියාකාරකම නොමැත',
