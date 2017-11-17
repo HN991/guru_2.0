@@ -159,17 +159,23 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     this.chapterInits();
 
     LogginService.loginEvent.subscribe((ev:any) => {
-      this.progress.close();
       if (ev.action == LogginService.EVENT_LOGIN){
         this.userLoggerd = true;
-        this.userDB.init();
-        this.router.navigate(['home']);
-        this.bookmarkService.getAllBookmarks();
-        this.tagsService.getAllTags();
-        this.chapterListService.init();
+        const databaseName = 'userdb-' + UserdbService.hexencode(LogginService.userData.userName);
+        const db = new PouchDB(databaseName);
+        db.replicate.from('http://52.187.174.120:5984/' + databaseName, { live: false})
+        .on('complete', (info) => {
+          db.close();
+          this.userDB.init();
+          this.router.navigate(['home']);
+          this.bookmarkService.getAllBookmarks();
+          this.tagsService.getAllTags();
+          this.chapterListService.init();
+        });
       } else if (ev.action === LogginService.EVENT_LOGOUT){
         this.userLoggerd = false;
         this.userDB.close();
+        this.progress.close();
         this.router.navigate(['login']);
       }
     });

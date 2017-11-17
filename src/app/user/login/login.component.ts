@@ -48,8 +48,10 @@ export class LoginComponent implements OnInit {
         } else {
           if (data === 404) {
             this.errormsg = 'Invaid username or password';
-          
-            AlertService.info('ජාලය නොමැත', 'අන්තර්ජාලයට සම්බන්ධ විය නොහැක. Guest ලෙස ඔබට ලොග් වීමට අවශ්යද ?', [AlertService.BTN_YES, AlertService.BTN_CANCEL])
+            AlertService.info('ජාලය නොමැත', 
+              'අන්තර්ජාලයට සම්බන්ධ විය නොහැක. Guest ලෙස ඔබට ලොග් වීමට අවශ්යද ?', 
+              [AlertService.BTN_YES, AlertService.BTN_CANCEL]
+            )
             .then(r=>{
               if (r == AlertService.BTN_YES){
                 LogginService.loginAsGuest();
@@ -65,7 +67,6 @@ export class LoginComponent implements OnInit {
         console.log(r);
         progress.close();
       });
-    // LogginService.login(true);
     }
   }
   loginasGuest(){

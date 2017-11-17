@@ -97,6 +97,7 @@ export class LogginService {
 
   }
 
+  // tslint:disable-next-line:member-ordering
   public static loginAsGuest(){
     this._isLogged = true;
     this._isLoggedGuest = true;
