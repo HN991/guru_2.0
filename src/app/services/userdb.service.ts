@@ -30,7 +30,7 @@ export class UserdbService extends PouchDBService {
     });
   }
 
-  private hexencode(str){
+  public static hexencode(str){
     let hex, i;
     let result = '';
     for (i=0; i<str.length; i++) {
@@ -47,7 +47,7 @@ export class UserdbService extends PouchDBService {
         skip_setup : false
       }
     if(LogginService.userData.userName !== 'guest'){
-      this.databaseName = 'userdb-' + this.hexencode(LogginService.userData.userName);
+      this.databaseName = 'userdb-' + UserdbService.hexencode(LogginService.userData.userName);
     }else{
       this.databaseName = 'userdb-guest';
       this.dbLocalOnly = true;
