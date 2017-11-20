@@ -1,6 +1,6 @@
 export class Common{
   public static arrayRealLength(array:Array<any>){
-    return array.filter(function(value) { return value !== undefined }).length;
+    return array.filter(function(value) { return value !== undefined && value !== null }).length;
   }
 
   public static isFileExist(http, file){

@@ -482,7 +482,9 @@ export class ChapterListService {
 
                     unit = unit.setKnowledge(k);
                     unit = unit.setKnowledgeColor(this.userDbService.getKnowledgeColor(k));
-                    let complete = unit.lessons.size === Common.arrayRealLength(map[chap.id].units[unit.id].lessons);
+                    let aus = unit.lessons.filter((l:Lesson)=> (l.hide === undefined || l.hide === false)).size;
+                    let rus = Common.arrayRealLength(map[chap.id].units[unit.id].lessons);
+                    let complete = aus === rus;
                     if (!complete) allUnitsCompleted = false;
                     unit = unit.setComplete(complete);
                     unit = unit.setCompleteColor(complete ? unit.knowledgeColor : "#ccc");
@@ -512,7 +514,8 @@ export class ChapterListService {
                 unitList = unitList.push(unit);
               });
 
-              let chapComplete = allUnitsCompleted && chap.units.size === Common.arrayRealLength(map[chap.id].units);
+              let ul = Common.arrayRealLength(map[chap.id].units);
+              let chapComplete = allUnitsCompleted && chap.units.size === ul;
               chap = chap.setComplete(chapComplete);
               chap = chap.setCompleteColor(chapComplete ? chap.knowledgeColor : "#ccc");
 
