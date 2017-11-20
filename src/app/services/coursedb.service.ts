@@ -638,15 +638,13 @@ export class ChapterListService {
         let chapExKnowAvg = 0;
         all.forEach(chap => {
 
-          this.userDbService.getChapter_Exam_Knowledge(chap.id).then((r:number)=>{
-          
+          this.userDbService.getChapter_Exam_grade(chap.id).then((r:number)=>{
             chapExKnowAvg += r;
             ChapterListService._chapterExamKnowledge.map[chap.id] = r;
             let obj = ChapterListService._chapterExamKnowledge.map;
             if (Object.keys(obj).length == all.size){
               let cek = Math.round(chapExKnowAvg/all.size);
               ChapterListService._chapterExamKnowledge.avarage = cek;
-              //ChapterListService.events.emit(ChapterListService.EVENT_CHAPTER_EXAM_KNOWLEDGE_UPDATED);
               resolve(ChapterListService._chapterExamKnowledge);
             }
           });

@@ -34,7 +34,7 @@ export class ProfileComponent implements OnInit {
 
   public lineChartData:Array<any> = [
     {data: [], label: 'Marks'},
-    {data: [], label: 'knowledge'},
+    //{data: [], label: 'knowledge'},
   ];
   public lineChartLabels:Array<any> = [];
   public lineChartOptions:any = {
@@ -243,45 +243,81 @@ export class ProfileComponent implements OnInit {
     this.selectedChapter = c_id;
     this.chart_loded = false;
     this.chart_msg = '';
-    this.userDB.getKnowledge().then((kmap:any)=>{
-      if (kmap !== undefined && kmap.knowledgeMap !== undefined 
-        && kmap.knowledgeMap[c_id] !== undefined){
-        let map = kmap.knowledgeMap;
+
+    // this.userDB.getKnowledge().then((kmap:any)=>{
+      //   if (kmap !== undefined && kmap.knowledgeMap !== undefined 
+      //     && kmap.knowledgeMap[c_id] !== undefined){
+      //     let map = kmap.knowledgeMap;
+      //     let labels:any = [""];
+      //     let xdata = [0];
+      //     let xGrade = [0];
+
+      //     let knw:Array<any> = map[c_id].knowledge;
+      //     let grd:Array<any> = map[c_id].grade;
+      //     knw = knw.slice(knw.length-100, knw.length);
+      //     grd = grd.slice(grd.length-100, grd.length);
+      //     for (let index:number = 0; index < knw.length; index++) {
+      //       labels.push((index+1).toString());
+      //       xdata.push(isNaN(knw[index]) || knw[index] == Infinity ? 0 : knw[index]);
+      //       xGrade.push(isNaN(grd[index]) || knw[index] == Infinity ? 0 : grd[index]);
+      //     }
+
+      //     /* labels.shift();
+      //     xdata.shift();
+      //     xGrade.shift(); */
+
+      //     /* this.chartLabels = labels;
+      //     this.chartData = [{data: xdata, label: 'Marks'}]; */
+
+      //     //setTimeout(()=>{
+      //       setTimeout(()=>
+      //       {
+      //         this.lineChartLabels = labels;
+      //         this.changeRef.markForCheck();
+      //       }, 50);
+      //       //setTimeout(()=>{
+      //         this.lineChartData = [
+      //           {data: xGrade, label: 'Marks'},
+      //           //{data: xdata, label: 'knowledge'}
+      //         ];
+      //         this.changeRef.markForCheck();
+      //       //}, 100);
+      //     //});
+      //     this.chart_loded = true;
+      //   } else {
+      //     this.chart_msg = 'පරික්ෂණ දත්ත නොමැත';
+      //   }
+
+      //   this.changeRef.markForCheck();
+      // }).catch(r=>{
+      //   console.log(r);
+      //   this.chart_msg = 'පරික්ෂණ දත්ත නොමැත';
+      //   this.changeRef.markForCheck();
+    // });
+    
+    this.userDB.getChapterGrades().then((kmap:any)=>{
+      if (kmap !== undefined && kmap.chapterknowledgeMap !== undefined 
+        && kmap.chapterknowledgeMap[c_id] !== undefined){
+        let map = kmap.chapterknowledgeMap;
         let labels:any = [""];
-        let xdata = [0];
         let xGrade = [0];
 
-        let knw:Array<any> = map[c_id].knowledge;
         let grd:Array<any> = map[c_id].grade;
-        knw = knw.slice(knw.length-100, knw.length);
         grd = grd.slice(grd.length-100, grd.length);
-        for (let index:number = 0; index < knw.length; index++) {
+        for (let index:number = 0; index < grd.length; index++) {
           labels.push((index+1).toString());
-          xdata.push(isNaN(knw[index]) || knw[index] == Infinity ? 0 : knw[index]);
-          xGrade.push(isNaN(grd[index]) || knw[index] == Infinity ? 0 : grd[index]);
+          xGrade.push(isNaN(grd[index]) || grd[index] == Infinity ? 0 : grd[index]);
         }
 
-        /* labels.shift();
-        xdata.shift();
-        xGrade.shift(); */
-
-        /* this.chartLabels = labels;
-        this.chartData = [{data: xdata, label: 'Marks'}]; */
-
-        //setTimeout(()=>{
-          setTimeout(()=>
-          {
-            this.lineChartLabels = labels;
-            this.changeRef.markForCheck();
-          }, 50);
-          //setTimeout(()=>{
-            this.lineChartData = [
-              {data: xGrade, label: 'Marks'},
-              //{data: xdata, label: 'knowledge'}
-            ];
-            this.changeRef.markForCheck();
-          //}, 100);
-        //});
+        setTimeout(()=>
+        {
+          this.lineChartLabels = labels;
+          this.changeRef.markForCheck();
+        }, 50);
+          this.lineChartData = [
+            {data: xGrade, label: 'Marks'},
+          ];
+          this.changeRef.markForCheck();
         this.chart_loded = true;
       } else {
         this.chart_msg = 'පරික්ෂණ දත්ත නොමැත';
@@ -293,6 +329,7 @@ export class ProfileComponent implements OnInit {
       this.chart_msg = 'පරික්ෂණ දත්ත නොමැත';
       this.changeRef.markForCheck();
     });
+
   }
 
   chartHovered(e){ }
