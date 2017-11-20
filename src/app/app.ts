@@ -94,6 +94,11 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     this._construct();
   }
 
+  promiseLoadLocal;
+  promiseLoadRemote;
+  promiseChapterList;
+  promiseCredentialTest;
+
   _construct(){
     this.appLoading = true;
     this.userLoggerd = false;
@@ -115,7 +120,6 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
           _currentPage !== "register")
         {
             LogginService.redirectAfterLogin = url;
-            this.router.navigate(['login']);
         }
 
         if (_currentPage !== "chapter" && _currentPage !== "unit"){
@@ -125,66 +129,12 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
       }
     }));
 
-    let promiseLoadLocal = this.appDefaultsService.getLocalSettings();
-      promiseLoadLocal.then(val => {
-      console.log('promiseLoadLocal Complete');
-      this.loadedLocalSettings = true;
-    })
-    .catch(err => {
-      console.log('Loading Error (LoadLocal)', err);
-    });
-
-    let promiseLoadRemote = this.appDefaultsService.getRemoteSettings();
-      promiseLoadRemote.then(val => {
-      console.log('promiseLoadRemote Complete');
-      this.loadedRemoteettings = true;
-    })
-    .catch(err => {
-      console.log('Loading Error (LoadRemote)', err); 
-    });
-    let promiseChapterList = this.chapterListService.init();
-    promiseChapterList.then(val => {
-      this.courseChached = true;
-      this.chapterListService.reBuildKnowledgeMaps();
-      console.log('promiseChapterList Complete');
-    })
-    .catch(err => {
-      console.log('Loading Error (ChapterList)', err);
-    });
-
-    let promiseCredentialTest = this.logginService.checkExistingCredentials();
-    promiseCredentialTest.then(val => {
-      console.log('promiseCredentialTest Complete');
-      //this.userLoggerd = val;
-    })
-    .catch(err => {
-      console.log('Loading Error (CredentialTest)', err);
-    });
-
     this.questionBankDBService.init();
     this.chapterInits();
 
     LogginService.loginEvent.subscribe((ev:any) => {
       if (ev.action == LogginService.EVENT_LOGIN){
-        let progress = AlertService.showProgress();
-        const databaseName = 'userdb-' + UserdbService.hexencode(LogginService.userData.userName);
-        const db = new PouchDB(databaseName);
-        console.log('User Replicating');
-        db.replicate.from('http://52.187.174.120:5984/' + databaseName, { live: false})
-        .on('complete', (info) => {
-          console.log('Login Complete');      
-          db.close();
-          this.userDB.init();
-          this.bookmarkService.getAllBookmarks();
-          this.tagsService.getAllTags();
-          this.chapterListService.init().then(()=>{
-            this.chapterListService.reBuildKnowledgeMaps();
-          })
-          this.router.navigate(['home']).then(r=>{
-            this.userLoggerd = true;     
-          })
-          progress.close();
-        });
+        this.afterLogin();
       } else if (ev.action === LogginService.EVENT_LOGOUT){
         this.userLoggerd = false;
         this.userDB.close();
@@ -193,37 +143,88 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
       }
     });
 
-    this.progress = AlertService.showProgress();
-    Promise.all([
-      promiseLoadLocal,
-      promiseLoadRemote,
-      promiseChapterList,
-      promiseCredentialTest
-    ]).then(result => {
-      console.log('Completed : ' + ((new Date()).getTime()- this.start_time));
-      this.progress.close();
-      this.appLoading = false;
-      if (this.userLoggerd) {
-        this.userDB.init();
-        this.router.navigate(['home']);
-      } else {
-        this.router.navigate(['login']);
-        /* LogginService.loginEvent.subscribe((ev:any) => {
-          this.progress.close();
-          if (ev.action == "login"){
-            this.userLoggerd = true;
-            this.userDB.init();
-            this.router.navigate(['home']);
-          } else if (ev.action === "logout"){
-            this.userLoggerd = false;
-            this.userDB.close();
-            this.router.navigate(['login']);
-          }
-        }); */
-      }
-    }).catch(error => {
-      console.log('Loading Error ' + error);
-      this.errorLoading();
+    this.prepaireApp().then(r=>{
+      if (!this.userLoggerd) this.router.navigate(['login']);
+      else this.afterLogin();
+    }).catch(r=>{
+      if (!this.userLoggerd) this.router.navigate(['login']);
+    });
+  }
+
+  prepaireApp(){
+    return new Promise<any>((resolve, reject) => {      
+      this.promiseLoadLocal = this.appDefaultsService.getLocalSettings();
+      this.promiseLoadLocal.then(val => {
+        console.log('promiseLoadLocal Complete');
+        this.loadedLocalSettings = true;
+      })
+      .catch(err => {
+        console.log('Loading Error (LoadLocal)', err);
+      });
+      this.promiseLoadRemote = this.appDefaultsService.getRemoteSettings();
+      this.promiseLoadRemote.then(val => {
+        console.log('promiseLoadRemote Complete');
+        this.loadedRemoteettings = true;
+      })
+      .catch(err => {
+        console.log('Loading Error (LoadRemote)', err); 
+      });
+      this.promiseChapterList = this.chapterListService.init();
+      this.promiseChapterList.then(val => {
+        this.courseChached = true;
+        this.chapterListService.reBuildKnowledgeMaps();
+        console.log('promiseChapterList Complete');
+      })
+      .catch(err => {
+        console.log('Loading Error (ChapterList)', err);
+      });
+      this.promiseCredentialTest = this.logginService.checkExistingCredentials();
+      this.promiseCredentialTest.then(val => {
+        console.log('promiseCredentialTest Complete');
+      })
+      .catch(err => {
+        console.log('Loading Error (CredentialTest)', err);
+      });
+
+      this.progress = AlertService.showProgress();
+      Promise.all([
+        this.promiseLoadLocal,
+        this.promiseLoadRemote,
+        this.promiseChapterList,
+        this.promiseCredentialTest
+      ]).then(result => {
+        console.log('Completed : ' + ((new Date()).getTime()- this.start_time));
+        this.progress.close();
+        this.appLoading = false;
+        resolve(true);
+      }).catch(error => {
+        console.log('Loading Error ' + error);
+        this.progress.close();
+        this.errorLoading();
+        reject(false);
+      });
+    });
+  }
+
+  afterLogin(){
+    let progress = AlertService.showProgress();
+    const databaseName = 'userdb-' + UserdbService.hexencode(LogginService.userData.userName);
+    const db = new PouchDB(databaseName);
+    console.log('User Replicating');
+    db.replicate.from('http://52.187.174.120:5984/' + databaseName, {live: false})
+    .on('complete', (info) => {
+      console.log('Login Complete');      
+      db.close();
+      this.userDB.init();
+      this.bookmarkService.getAllBookmarks();
+      this.tagsService.getAllTags();
+      this.chapterListService.init().then(()=>{
+        this.chapterListService.reBuildKnowledgeMaps();
+      })
+      this.router.navigate(['home']).then(r=>{
+        this.userLoggerd = true;
+      })
+      progress.close();
     });
   }
 
