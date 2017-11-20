@@ -109,13 +109,19 @@ export class RegisterComponent implements OnInit {
 
   gradeCheck(){
     this.gradeerr= false;
-    //let test = (<HTMLInputElement>document.getElementById('grade')).value;
-    let test =document.getElementById("grade").querySelector(".mat-select-value-text").innerHTML;
-    if(test == "") {
-      this.gradeerr = MessageService.get('grade_required');
-      if (this.loader) this.loader.close();
+    let test = (<HTMLInputElement>document.getElementById('grade')).value; 
+   // let test =document.getElementById("grade").querySelector(".mat-select-value-text").innerHTML;
+    
+    if(Number(test) < 9 || Number(test) > 13 ){
+       this.gradeerr = MessageService.get('grade_not_matched');
+    }else{
+      this.gradeerr ="";
+      this.selectedValue = test;
     }
-    this.selectedValue = test;
+    if(test == ""){
+     this.gradeerr = MessageService.get('grade_required');
+  
+    }
     return this.gradeerr;
   }
 
@@ -147,7 +153,7 @@ export class RegisterComponent implements OnInit {
     let school = (<HTMLInputElement>document.getElementById("school")).value;
     let dob = (<HTMLInputElement>document.getElementById("bday")).value;
    // let grade = (<HTMLInputElement>document.getElementById("grade")).value;
-    let grade =this.selectedValue;
+    let grade =(<HTMLInputElement>document.getElementById('grade')).value;
     let password = (<HTMLInputElement>document.getElementById("password")).value;
     let confirmpassword = (<HTMLInputElement>document.getElementById("confirmpwd")).value;
 

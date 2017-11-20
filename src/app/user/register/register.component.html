@@ -1,13 +1,55 @@
 <div id="register-form">
   <img id="title" src="assets/images/app-title.png"/>
   <div id="form" style="background-color: #fff">
-
+<form autocomplete="off">
     <table class="form-container" cellspacing="0">
       <tr>
         <td>
           <md-input-container class="full-width" [ngClass]="{'mat-input-invalid':fnameerr}">
             <input mdInput placeholder="නම *" id="fname" name="fullname" (focusout)="fullnameCheck()">
             <small *ngIf="fnameerr">{{fnameerr}}</small>
+          </md-input-container>
+        </td>
+      </tr>
+      
+      <tr>
+        <td>
+          <md-input-container class="full-width" [ngClass]="{'mat-input-invalid':schoolerr}">
+            <input mdInput placeholder="පාසැල *" name="school" id="school" (focusout)="schoolCheck()">
+            <small *ngIf="schoolerr">{{schoolerr}}</small>
+          </md-input-container>
+        </td>
+      </tr>
+
+
+    </table>
+     <table class="form-container" cellspacing="0">
+      <tr>
+        <td>
+
+          <md-input-container class="full-width">
+            <input mdInput type="number" style="height: 24px;" placeholder="ශ්‍රේණිය" (focusout)="gradeCheck()" id="grade" autocomplete="off">
+          </md-input-container>
+          <small *ngIf="doberr">{{gradeerr}}</small>
+
+        </td>
+        <td>
+          <md-input-container class="full-width bd-input" [ngClass]="{'mat-input-invalid':doberr}">
+            <input mdInput  limit-to="4" type="date" placeholder="උපන්දිනය *" name="birthday" id="bday"
+                   (focusout)="dobCheck()" value='2003-06-01' style="color: #aaabaa; font-size: 15px;">
+            <small *ngIf="doberr">{{doberr}}</small>
+          </md-input-container>
+        </td>
+      </tr>
+    </table>
+
+
+    <table class="form-container" cellspacing="0">
+      <tr>
+        <td>
+          <md-input-container class="full-width" [ngClass]="{'mat-input-invalid':emailerr}">
+            <input mdInput type=email placeholder="විද්‍යුත් තැපෑල *" name="email" id="email" (focusout)="emailCheck()">
+            <small *ngIf="emailerr">{{emailerr}}</small>
           </md-input-container>
         </td>
       </tr>
@@ -21,57 +63,7 @@
           </md-input-container>
         </td>
       </tr>
-
-      <tr>
-        <td>
-          <md-input-container class="full-width" [ngClass]="{'mat-input-invalid':emailerr}">
-            <input mdInput type=email placeholder="විද්‍යුත් තැපෑල *" name="email" id="email" (focusout)="emailCheck()">
-            <small *ngIf="emailerr">{{emailerr}}</small>
-          </md-input-container>
-        </td>
-      </tr>
-
-      <tr>
-        <td>
-          <md-input-container class="full-width" [ngClass]="{'mat-input-invalid':schoolerr}">
-            <input mdInput placeholder="පාසැල *" name="school" id="school" (focusout)="schoolCheck()">
-            <small *ngIf="schoolerr">{{schoolerr}}</small>
-          </md-input-container>
-        </td>
-      </tr>
-
     </table>
-
-    <table class="form-container" cellspacing="0">
-      <tr>
-        <td>
-          <md-input-container class="full-width bd-input" [ngClass]="{'mat-input-invalid':doberr}">
-            <input mdInput  limit-to="4" type="date" placeholder="උපන්දිනය *" name="birthday" id="bday"
-                   (focusout)="dobCheck()" value='2003-06-01' style="color: #aaabaa; font-size: 15px;">
-            <small *ngIf="doberr">{{doberr}}</small>
-          </md-input-container>
-        </td>
-        <td>
-          <!--<md-input-container class="full-width" [ngClass]="{'mat-input-invalid':gradeerr}">-->
-          <!--<input mdInput type="number" style="height: 24px;" placeholder="ශ්‍රේණිය *"-->
-          <!--id="grade" (focusout)="gradeCheck()" name="grade" autocomplete="off" >-->
-          <!--<small *ngIf="gradeerr">{{gradeerr}}</small>-->
-          <!--</md-input-container>-->
-
-          <md-select class="full-width" [ngClass]="{'mat-input-invalid':gradeerr}" placeholder="ශ්‍රේණිය *"
-                     id="grade" (focusout)="gradeCheck()" (change)="setGrade(9)" name="grade"   autocomplete="off" tapSound="lesson">
-            <md-option value="9"  (click)="setGrade(9)"  >9</md-option>
-            <md-option value="10" (click)="setGrade(10)" >10</md-option>
-            <md-option value="11" (click)="setGrade(11)" >11</md-option>
-            <md-option value="12" (click)="setGrade(12)" >12</md-option>
-            <md-option value="13" (click)="setGrade(13)" >13</md-option>
-          </md-select>
-
-
-        </td>
-      </tr>
-    </table>
-
     <table class="form-container" cellspacing="0">
       <tr>
         <td>
@@ -89,9 +81,14 @@
           </md-input-container>
         </td>
       </tr>
-    </table>
+    </table> 
+   
 
+   
 
+   
+
+</form>
     <button class="bgc-blue-500 tc-blue-50" style="margin-top: 30px; width: 30%;"
             md-raised-button (click)="register()" tapSound="button" i18n="Register button text@@regBtnTxt">ලියාපදිංචි
       වන්න
