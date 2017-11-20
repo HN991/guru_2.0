@@ -53,8 +53,12 @@ export class RegisterComponent implements OnInit {
   usernameCheck() {
     this.unameerr=false;
     let uname = (<HTMLInputElement>document.getElementById("uname")).value.toLowerCase();
+    let rx = /[ !@#$%^&*()+\-=\[\]{};':"\\|,.<>\/?]/g;
     if (uname == ""){
       this.unameerr = MessageService.get('username_required');
+      if (this.loader) this.loader.close();
+    } else if (rx.test(uname)){
+      this.unameerr = MessageService.get('username_error');
       if (this.loader) this.loader.close();
     } else {
       const url =this.serverURL + 'userdb-' + this.hexencode(uname);
@@ -110,17 +114,11 @@ export class RegisterComponent implements OnInit {
   gradeCheck(){
     this.gradeerr= false;
     let test = (<HTMLInputElement>document.getElementById('grade')).value; 
-   // let test =document.getElementById("grade").querySelector(".mat-select-value-text").innerHTML;
     
     if(Number(test) < 9 || Number(test) > 13 ){
        this.gradeerr = MessageService.get('grade_not_matched');
-    }else{
-      this.gradeerr ="";
+    } else {
       this.selectedValue = test;
-    }
-    if(test == ""){
-     this.gradeerr = MessageService.get('grade_required');
-  
     }
     return this.gradeerr;
   }
