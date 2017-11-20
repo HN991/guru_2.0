@@ -133,6 +133,23 @@ export class LogginService {
       this.loginEvent.emit({action:LogginService.EVENT_LOGIN, value:true});
   }
 
+  public static login_test(credentials){
+    if(credentials instanceof Array){
+      credentials = {
+        username: credentials[0],
+        password: credentials[1]
+      }
+    }
+    let _authDB:any = new PouchDB(LogginService.serverURL + '_users');
+    return new Promise<any>((resolve, reject) => {
+      _authDB.login(credentials.username, credentials.password)
+      .then(response => {
+        resolve(true);
+      })
+      .catch(error =>reject(false));
+    });
+  }
+
   public login(credentials){
     if(credentials instanceof Array){
       credentials = {
@@ -282,31 +299,31 @@ export class LogginService {
               }
             })
             .then((response:any)=>{
-                LogginService.userData.birthday = data.birthday;
-                LogginService.userData.email = data.email;
-                LogginService.userData.fullName = data.fullName;
-                LogginService.userData.grade = data.grade;
-                LogginService.userData.image = data.image;
-                LogginService.userData.school = data.school;
-                if(data.password !== undefined) {
-                  this.authDB.changePassword(data.userName, data.newPassword)
-                  .then((response:any)=>{
-                    console.log(response);
-                    progress.close();
-                    AlertService.info(MessageService.get('success'), MessageService.get('profile_update_succesful'), [AlertService.BTN_OK]);
-                    resolve(true);
-                    LogginService.loginEvent.emit({action:'profile_update', value: LogginService.userData});
-                  })
-                  .catch((err:any)=>{
-                      resolve(false);
-                      console.log(err);
-                  });
-                }else{
-                   progress.close();
+              LogginService.userData.birthday = data.birthday;
+              LogginService.userData.email = data.email;
+              LogginService.userData.fullName = data.fullName;
+              LogginService.userData.grade = data.grade;
+              LogginService.userData.image = data.image;
+              LogginService.userData.school = data.school;
+              if (data.password !== undefined) {
+                this.authDB.changePassword(data.userName, data.newPassword)
+                .then((response:any)=>{
+                  console.log(response);
+                  progress.close();
                   AlertService.info(MessageService.get('success'), MessageService.get('profile_update_succesful'), [AlertService.BTN_OK]);
                   resolve(true);
                   LogginService.loginEvent.emit({action:'profile_update', value: LogginService.userData});
-                }
+                })
+                .catch((err:any)=>{
+                    resolve(false);
+                    console.log(err);
+                });
+              } else {
+                progress.close();
+                AlertService.info(MessageService.get('success'), MessageService.get('profile_update_succesful'), [AlertService.BTN_OK]);
+                resolve(true);
+                LogginService.loginEvent.emit({action:'profile_update', value: LogginService.userData});
+              }
             })
             .catch((err:any)=>{
               console.log(err);
