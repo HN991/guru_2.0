@@ -260,7 +260,8 @@ export class LogginService {
       school: regData[3],
       birthday: regData[4],
       grade: regData[5],
-      image: image
+      image: image,
+      created: (new Date()).getTime(),
     };
 
     return new Promise<any>((resolve, reject) => {
