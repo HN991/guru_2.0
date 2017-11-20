@@ -78,12 +78,13 @@ export class UserdbService extends PouchDBService {
   public getKnowledge(){
     return new Promise((resolve, reject) => {
         this.get('knowledge').then((data:any)=>{
+          if (data === undefined) data = {knowledgeMap:[]}
           UserdbService.KMap = data;
           if (UserdbService.KMap.knowledgeMap === undefined) UserdbService.KMap.knowledgeMap = [];
           //if (UserdbService.KMap.chapterknowledgeMap === undefined) UserdbService.KMap.chapterknowledgeMap = [];
           resolve(UserdbService.KMap);
         }).catch(()=>{
-          UserdbService.KMap = {knowledgeMap:[], chapterknowledgeMap:[]}
+          UserdbService.KMap = {knowledgeMap:[]}
           resolve(UserdbService.KMap);
         });
     });

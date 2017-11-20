@@ -457,14 +457,13 @@ export class ChapterListService {
       this.userDbService.getKnowledge().then((kmap:any)=>{
       
         let map = kmap.knowledgeMap;
-        if (map === undefined) return;
         ChapterListService._db.forEach((chap: Chapter) => {
           let k:any = -1;
           // Chapter knowledge
-          if (map[chap.id] !== undefined){
+          if (map[chap.id]){
             k = map[chap.id].knowledge;
             k = k[k.length-1];
-            if (k !== undefined && !isNaN(k)){
+            if (k && !isNaN(k)){
               chap = chap.setKnowledge(k);
               chap = chap.setKnowledgeColor(this.userDbService.getKnowledgeColor(k));
 
@@ -473,13 +472,10 @@ export class ChapterListService {
               let unitList:List<Unit> = List<Unit>();
               chap.units.forEach( (unit:Unit) => {
                 let k:any = -1;
-                if (map[chap.id].units !== undefined &&  map[chap.id].units !== null &&
-                    map[chap.id].units[unit.id] !== undefined && map[chap.id].units[unit.id] !== null
-                  && map[chap.id].units[unit.id].knowledge !== undefined && map[chap.id].units[unit.id].knowledge !== null){
+                if (map[chap.id].units && map[chap.id].units[unit.id] && map[chap.id].units[unit.id].knowledge){
                   k = map[chap.id].units[unit.id].knowledge;
                   k = k[k.length-1];
-                  if (k !== undefined && !isNaN(k)){
-
+                  if (k && !isNaN(k)){
                     unit = unit.setKnowledge(k);
                     unit = unit.setKnowledgeColor(this.userDbService.getKnowledgeColor(k));
                     let aus = unit.lessons.filter((l:Lesson)=> (l.hide === undefined || l.hide === false)).size;
@@ -494,13 +490,10 @@ export class ChapterListService {
                     unit.lessons.forEach( (lesson:Lesson) => {
                       let k:any = -1;
                       let l = map[chap.id].units[unit.id].lessons;
-                      if (l !== undefined && l !== null &&
-                          l[lesson.id] !== undefined && l[lesson.id] !== null &&
-                          l[lesson.id].knowledge !== undefined && l[lesson.id].knowledge !== null
-                        ){
+                      if (l && l[lesson.id] && l[lesson.id].knowledge){
                         k = map[chap.id].units[unit.id].lessons[lesson.id].knowledge;
                         k = k[k.length-1];
-                        if (k !== undefined && !isNaN(k)){
+                        if (k && !isNaN(k)){
                           lesson = lesson.setKnowledge(k);
                           lesson = lesson.setKnowledgeColor(this.userDbService.getKnowledgeColor(k));
                         }
@@ -523,7 +516,6 @@ export class ChapterListService {
             }
           }
           chapterList = chapterList.push(chap);       
-          
        
         });
 
