@@ -33,7 +33,7 @@ export class ProfileComponent implements OnInit {
   chart_msg: string = undefined;
 
   public lineChartData:Array<any> = [
-    {data: [], label: 'Marks'},
+    {data: [], label: 'ලකුණු'},
     //{data: [], label: 'knowledge'},
   ];
   public lineChartLabels:Array<any> = [];
@@ -43,7 +43,7 @@ export class ProfileComponent implements OnInit {
         xAxes: [{
           scaleLabel: {
             display: true,
-            labelString: 'Attempt'
+            labelString: 'උත්සාහ'
           }
         }]
       }
@@ -186,7 +186,7 @@ export class ProfileComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.pageService.updatePageTitle('My Profile');
+    this.pageService.updatePageTitle('පැතිකඩ');
     this.points = LearningPointsService.TOTAL_POINTS;
     /* this.userDB.getDatabase().find({
       selector : {
@@ -315,7 +315,7 @@ export class ProfileComponent implements OnInit {
           this.changeRef.markForCheck();
         }, 50);
           this.lineChartData = [
-            {data: xGrade, label: 'Marks'},
+            {data: xGrade, label: 'ලකුණු'},
           ];
           this.changeRef.markForCheck();
         this.chart_loded = true;

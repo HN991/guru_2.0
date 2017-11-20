@@ -159,7 +159,7 @@ export class ViewComponent implements AfterViewInit {
         //let chap = ChapterListService.getChapterById(this.c_chapter);
         ChapterListService.getUnitById(this.c_chapter, this.c_unit).then(unit=>{
           let lesson = new Lesson();
-          lesson = lesson.setName("Activities");
+          lesson = lesson.setName("ක්‍රියාකාරකම්");
 
           let allContent:Array<any> = [];
           //for(let u=1; u < chap.units.length; u++){
@@ -250,7 +250,7 @@ export class ViewComponent implements AfterViewInit {
       this.createBreadCrumb();
       this.adaptive = slide.adaptive || false;
     } else {
-      this.pageService.updatePageTitle('Activities');
+      this.pageService.updatePageTitle('ක්‍රියාකාරකම්');
       this.adaptive = false;
     }
    

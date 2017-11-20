@@ -104,7 +104,7 @@ export class QuizComponent implements OnInit, OnDestroy {
   }
   
   ngOnInit() {
-    this.pageService.updatePageTitle('Quiz');
+    this.pageService.updatePageTitle('පරීක්ෂණය');
     this.changeRef.markForCheck();
   }
 
