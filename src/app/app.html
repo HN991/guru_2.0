@@ -1,5 +1,5 @@
 <td-layout navigationRoute="/" layout="row">
-    <app-header-comp *ngIf="userLoggerd" #header
+    <app-header-comp *ngIf="userLoggerd === true" #header
     id="head" [data]="headerData" (callBack)="headerCallBack($event)"
     [_height]="style.head.height"
     ></app-header-comp>
@@ -7,7 +7,7 @@
     [style.padding-top]="style.body.paddingTop"
     [style.background-image]="appLoading ? 'url(assets/main-back.jpg)' : 'url(assets/images/main-background.png)'">
         <md-sidenav-container>
-            <md-sidenav *ngIf="userLoggerd" 
+            <md-sidenav *ngIf="userLoggerd === true" 
                 #sidenav mode="side" opened="true" flex="25">
                 <app-home-sidebar #sidebar (callBack)="handleSideBarCallbackEvent($event)"></app-home-sidebar>
             </md-sidenav>
@@ -15,7 +15,7 @@
                 <!--<ng-template app-router-outlet></ng-template>-->
                 <router-outlet></router-outlet>
             </div>
-            <md-sidenav #sidenavRight *ngIf="userLoggerd" 
+            <md-sidenav #sidenavRight *ngIf="userLoggerd === true" 
                 mode="over" align="end" opened="false" flex="25" class="right-side-nav">
                 <app-bookmarks *ngIf="bookmark" (callBack)="headerCallBack($event)"></app-bookmarks>
                 <app-tags *ngIf="!bookmark" (callBack)="headerCallBack($event)"></app-tags>
