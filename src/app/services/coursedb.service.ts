@@ -475,7 +475,7 @@ export class ChapterListService {
                 if (map[chap.id].units && map[chap.id].units[unit.id] && map[chap.id].units[unit.id].knowledge){
                   k = map[chap.id].units[unit.id].knowledge;
                   k = k[k.length-1];
-                  if (k && !isNaN(k)){
+                  if (k !== undefined && k !== null && !isNaN(k)){
                     unit = unit.setKnowledge(k);
                     unit = unit.setKnowledgeColor(this.userDbService.getKnowledgeColor(k));
                     let aus = unit.lessons.filter((l:Lesson)=> (l.hide === undefined || l.hide === false)).size;
@@ -493,7 +493,7 @@ export class ChapterListService {
                       if (l && l[lesson.id] && l[lesson.id].knowledge){
                         k = map[chap.id].units[unit.id].lessons[lesson.id].knowledge;
                         k = k[k.length-1];
-                        if (k && !isNaN(k)){
+                      if (k !== undefined && k !== null && !isNaN(k)){                
                           lesson = lesson.setKnowledge(k);
                           lesson = lesson.setKnowledgeColor(this.userDbService.getKnowledgeColor(k));
                         }

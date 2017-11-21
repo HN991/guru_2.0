@@ -198,24 +198,24 @@ export class UserdbService extends PouchDBService {
       
       /* if (map[c_id].units[u_id].knowledge_avg === undefined) map[c_id].units[u_id].knowledge_avg = [];
       map[c_id].units[u_id].knowledge_avg.push(Math.round(_u_know/_allLessonsCount)); */
-      map[c_id].units[u_id].knowledge.push(Math.round(_u_know/lessonCount));
+      map[c_id].units[u_id].knowledge.push(Math.round(_u_know));///lessonCount));
       map[c_id].units[u_id].grade.push(Math.round(_u_grade/lessonCount));
 
       let chapterKnow = 0, chapterGrade = 0;
       for (let i = 1; i <= map[c_id].units.length - 1; i++) {
         let ks = 0, gs = 0;
-        if (map[c_id].units[i] !== undefined && map[c_id].units[i] !== null) {
+        if (map[c_id].units[i]) {
           if (map[c_id].units[i].knowledge !== undefined) {
             let k = map[c_id].units[i].knowledge;
               for (let j = 0; j < k.length; j++) 
-              if (k !== undefined && k[j] !== null && k[j] !== Infinity && !isNaN(k[j])) ks += k[j];
+              if (k && k[j] !== null && k[j] !== Infinity && !isNaN(k[j])) ks += k[j];
             ks = ks/k.length;
           }
         
-          if (map[c_id].units[i].grade !== undefined){
+          if (map[c_id].units[i].grade){
             let g = map[c_id].units[i].grade;
             for (let j = 0; j < g.length; j++) 
-              if (g !== undefined && g[j] !== null && g[j] !== Infinity && !isNaN(g[j])) gs += g[j];
+              if (g && g[j] !== null && g[j] !== Infinity && !isNaN(g[j])) gs += g[j];
             gs = gs/g.length;
           }
         }
@@ -293,7 +293,7 @@ export class UserdbService extends PouchDBService {
           return;
         }
         let map = kmap.chapterknowledgeMap;
-        if (map[c_id] !== undefined && map[c_id].grade !== undefined)
+        if (map[c_id] && map[c_id].grade)
           resolve (map[c_id].grade[map[c_id].grade.length-1]);
         else 
           resolve (0);
@@ -309,7 +309,7 @@ export class UserdbService extends PouchDBService {
           return;
         }
         let map = kmap.knowledgeMap;
-        if (map[c_id] != undefined)
+        if (map[c_id])
           resolve (map[c_id].knowledge[map[c_id].knowledge.length-1]);
         else
           resolve (-1);
