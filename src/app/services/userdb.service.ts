@@ -207,16 +207,25 @@ export class UserdbService extends PouchDBService {
         if (map[c_id].units[i]) {
           if (map[c_id].units[i].knowledge !== undefined) {
             let k = map[c_id].units[i].knowledge;
-              for (let j = 0; j < k.length; j++) 
-              if (k && k[j] !== null && k[j] !== Infinity && !isNaN(k[j])) ks += k[j];
-            ks = ks/k.length;
+            /* for (let j = 0; j < k.length; j++) 
+              if (k && k[j] !== null && k[j] !== Infinity && !isNaN(k[j])) ks += k[j]; */
+              if (Array.isArray(k)){
+                let j = k.length - 1;
+                if (k[j] !== null && k[j] !== Infinity && !isNaN(k[j])) ks = k[j];
+              }
           }
         
           if (map[c_id].units[i].grade){
             let g = map[c_id].units[i].grade;
-            for (let j = 0; j < g.length; j++) 
-              if (g && g[j] !== null && g[j] !== Infinity && !isNaN(g[j])) gs += g[j];
-            gs = gs/g.length;
+            /* for (let j = 0; j < g.length; j++) 
+              if (g && g[j] !== null && g[j] !== Infinity && !isNaN(g[j])) gs += g[j]; 
+            */
+            
+            if (Array.isArray(g)) {
+              let j = g.length - 1;
+              if (g[j] !== null && g[j] !== Infinity && !isNaN(g[j]))gs = g[j];
+            }
+            
           }
         }
         chapterKnow += ks;

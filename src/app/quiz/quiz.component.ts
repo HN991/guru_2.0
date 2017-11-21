@@ -83,7 +83,7 @@ export class QuizComponent implements OnInit, OnDestroy {
   unitFeedBack:Array<any> = [];  
 
   /* Adaptive learning values */
-  strake:number = 0; // Number of continuous correct responses
+  //strake:number = 0; // Number of continuous correct responses
   timeSpentOnQuiz:number = 0;
   C:number = 0;
   H:number = 0;
@@ -178,6 +178,7 @@ export class QuizComponent implements OnInit, OnDestroy {
     this.reviewMode = false;
     this.questionAttempts++;
     this.servedQuestionCount = 0;
+    this.questionServedUnits = [];    
     
     let subPath:string = this.chapterid.toString();
 
@@ -212,7 +213,7 @@ export class QuizComponent implements OnInit, OnDestroy {
         if (res){
           //this.settings = res.settings;
           if (res.tries) this.questionAttempts = res.tries+1;
-          if (res.strake) this.strake = res.strake;
+          //if (res.strake) this.strake = res.strake;
         }
       }).catch(err=>{
         console.log(`No data found for ${this.userKey+subPath}`);
@@ -229,7 +230,7 @@ export class QuizComponent implements OnInit, OnDestroy {
         if (res){
           //this.settings = res.settings;
           if (res.tries) this.questionAttempts = res.tries+1;
-          if (res.strake) this.strake = res.strake;
+          //if (res.strake) this.strake = res.strake;
         }
       }).catch(r=>console.log(r));
     } else {
@@ -345,17 +346,19 @@ export class QuizComponent implements OnInit, OnDestroy {
         T = 1;
       } else {
         let l = res[qid];
-        let d = l[l.length-1].date;
+        let d = l[l.length-1].a;
         T = this.dateDiffInDays(new Date(d), new Date()) + 1;
       }
+      quest.adaptive_days = T;
       this._setQuestion(quest);
       progress.close();
-      this.updateAdaptiveValues(quest, qid, T, res);
+      //this.updateAdaptiveValues(quest, qid, T, res);
     }).catch(r=>{
       let res = {};
       res[qid] = [];
       T = 1;
-      this.updateAdaptiveValues(quest, qid, T, res);
+      quest.adaptive_days = T;
+      //this.updateAdaptiveValues(quest, qid, T, res);
       progress.close();
       this._setQuestion(quest);
     });
@@ -366,13 +369,13 @@ export class QuizComponent implements OnInit, OnDestroy {
     this.view.question = quest;
     this.view.qnumber = `${this.servedQuestionCount} / ${this.quizcount}`;
     this.view.ngOnInit();
-    this.timeSpentOnQuiz = Date.now();
     this.question = quest;
+    this.question.timestarted = (new Date()).getTime();    
     this.view.changeRef.markForCheck();
     this.changeRef.markForCheck();
   }
 
-  private updateAdaptiveValues(quest:Question, qid:any, T:any, resourse:any){
+  /* private updateAdaptiveValues(quest:Question, qid:any, T:any, resourse:any){
     // Calculate adaptive weight for a question - Weighted Moving average
     let timespent = Math.floor((Date.now() - this.timeSpentOnQuiz)/1000);
     quest.adaptive_weight = AdaptiveLearningService.calculateWeight(T, this.C);
@@ -385,6 +388,38 @@ export class QuizComponent implements OnInit, OnDestroy {
       timespent: timespent
     });
     this.userDB.put('quiz_log', resourse);
+  } */
+
+  private updateAdaptiveValues(quest:Question){
+    // Calculate adaptive weight for a question - Weighted Moving average
+    let timespent = Math.floor((  (new Date()).getTime() - quest.timestarted) / 1000);
+    quest.adaptive_weight = AdaptiveLearningService.calculateWeight(quest.adaptive_days, this.C);
+    quest.timespent = timespent;
+    let k = `${this.chapterid}_${this.unitid}`;
+    this.userDB.get('quiz_log').then((resourse:any)=>{  
+      resourse[k].push({
+        d: Date.now(),
+        r: Number(quest.isCorrect),
+        /* a: this.questionAttempts,
+        w: quest.adaptive_weight,
+        t: timespent,
+        u: quest.unit,
+        l: quest.lesson, */
+      });
+      this.userDB.put('quiz_log', resourse);
+    }).catch(e=>{
+      let resourse = {};
+      resourse[k] = [{
+        d: Date.now(),
+        r: Number(quest.isCorrect),
+        /* a: this.questionAttempts,
+        w: quest.adaptive_weight,
+        t: timespent,
+        u: quest.unit,
+        l: quest.lesson, */
+      }];
+      this.userDB.put('quiz_log', resourse);
+    })
   }
 
   headerCallBack(data){
@@ -430,7 +465,7 @@ export class QuizComponent implements OnInit, OnDestroy {
     if (found != a.length) correct = false;
     this.question.isCorrect = correct;
 
-    if (correct) this.strake++; else this.strake = 0;
+    //if (correct) this.strake++; else this.strake = 0;
 
     // Get next question
     this.getQuestion();
@@ -453,24 +488,26 @@ export class QuizComponent implements OnInit, OnDestroy {
       questionList.push(que._id);
       
       // days, complexity, isCorrect
-      X2Data.push([ que.adaptive_days, this.C, que.isCorrect ? 1 : 0]);
-      console.log(`X2Data - ${JSON.stringify(X2Data)}`)
+      //X2Data.push([ que.adaptive_days, this.C, que.isCorrect ? 1 : 0]);
+      X2Data.push(Number(que.isCorrect));
+      //console.log(`X2Data - ${JSON.stringify(X2Data)}`)
       
       let _un = que.unit[0];
       if (this.questionServedUnits[_un].correct == undefined) this.questionServedUnits[_un].correct = 0;
-      if (this.questionServedUnits[_un].strake == undefined) this.questionServedUnits[_un].strake = 0;
+      //if (this.questionServedUnits[_un].strake == undefined) this.questionServedUnits[_un].strake = 0;
 
       if (que.isCorrect) {
         corrects++;
         this.questionServedUnits[_un].correct++
-        this.questionServedUnits[_un].strake++;
+        //this.questionServedUnits[_un].strake++;
       } else {
-        this.questionServedUnits[_un].strake = 0;        
+        //this.questionServedUnits[_un].strake = 0;   
       }
 
       // days, complexity, isCorrect
       if (this.questionServedUnits[_un].X2Data == undefined) this.questionServedUnits[_un].X2Data = [];
-      this.questionServedUnits[_un].X2Data.push([ que.adaptive_days, this.C, que.isCorrect ? 1 : 0]);
+      //this.questionServedUnits[_un].X2Data.push([ que.adaptive_days, this.C, que.isCorrect ? 1 : 0]);
+      this.questionServedUnits[_un].X2Data.push(Number(que.isCorrect));
     }
 
     const c_grade = this.grade(corrects, this.userQuestion.length, this.settings.maxgrade);
@@ -486,7 +523,7 @@ export class QuizComponent implements OnInit, OnDestroy {
       tries         : this.questionAttempts,
       isPassed      : isPassed,
       questions     : questionList,
-      strake        : this.strake,
+      //strake        : this.strake,
       settings      : this.settings,
       answerPattern : this.answerPattern,
       extrafeedback : '',
@@ -494,23 +531,6 @@ export class QuizComponent implements OnInit, OnDestroy {
                                 'මෙම පාඩම සම්බන්දයෙන් ඔබගේ දැනුම සාමාන්‍ය මට්ටමක පවතී.'
     };
 
-    /* for (let s_u in this.questionServedUnits){
-        //extrafeedback += `<p>${this.questionServedUnits[s_u]} question(s) served from Unit : ${s_u}</p>`;
-      let s = this.questionServedUnits[s_u];
-      let s_know = AdaptiveLearningService.calculateKnowledge([s.strake, s.X2Data, s.X2Data.length, s.corrects]);
-      let _sd = {
-        id:s_u, 
-        name:s.unitname,
-        result:this.percentage(s.correct, s.count),
-        Knowledge: s_know,
-        knowledgeColor: this.userDB.getKnowledgeColor(s_know)
-      };
-      this.userDB.updateUnitKnowledge(this.chapterid, s_u, _sd.Knowledge, Number(_sd.result));
-        
-      if (this.unitid == undefined) this.unitFeedBack.push(_sd);
-    }
-    this.resultsData.extrafeedback = this.unitFeedBack; */
-    
     this.data.marks = this.resultsData.marks;
     this.data.max_mark = this.resultsData.max_mark;
 
@@ -518,37 +538,68 @@ export class QuizComponent implements OnInit, OnDestroy {
     if (this.unitid) subPath += "_"+this.unitid;
     if (this.lessonid) subPath += "_"+this.lessonid;
     
-    // Calculating adaptive weight --------------
-    let dt = [
-      this.strake, X2Data
-    ];
-    console.log(dt);
-    let Knowledge = AdaptiveLearningService.calculateKnowledge(dt);
-
-    if (this.unitid == undefined)       
+    
+    let log = `quiz_log_${subPath}`;
+    if (this.unitid){
+      this.userDB.get(log).then((res:any)=>{
+        let p:Array<any> = res[`pattern`];
+        if (!p) p = [];
+        let pattern:Array<any> = p.slice(p.length-100, p.length);
+        pattern = pattern.concat(X2Data);
+        
+        this.userDB.put(log, {"pattern":pattern});
+        
+        // Calculating knowledge --------------
+        let Knowledge = AdaptiveLearningService.calculateKnowledge(pattern);
+        this.userDB.updateKnowledge(this.chapterid, this.unitid, this.lessonid, Knowledge, Number(c_grade));
+      }).catch(()=>{
+        this.userDB.put(log, {"pattern":X2Data});
+        let Knowledge = AdaptiveLearningService.calculateKnowledge(X2Data);
+        this.userDB.updateKnowledge(this.chapterid, this.unitid, this.lessonid, Knowledge, Number(c_grade));
+      });
+    } else {
       this.userDB.updateChapter_Exam_grade(this.chapterid, c_grade);
-
-    if (this.unitid !== undefined)       
-      this.userDB.updateKnowledge(this.chapterid, this.unitid, this.lessonid, Knowledge, Number(c_grade));
-    // ------------------------------------------
-
+    }
     let key:string = this.userKey+subPath;
-    this.resultsData.knowledge = Knowledge;
     this.userDB.put(key, this.resultsData);
-    /* this.resultsPage.update(); */
 
+    // Calc unit knowledge 
     for (let s_u in this.questionServedUnits){
-      let s = this.questionServedUnits[s_u];
-      let s_know = AdaptiveLearningService.calculateKnowledge([s.strake, s.X2Data]);
-      let _sd = {
-        id:s_u, 
-        name:s.unitname,
-        result:this.percentage(s.correct, s.count),
-        Knowledge: s_know,
-        knowledgeColor: this.userDB.getKnowledgeColor(s_know)
-      };
-      this.userDB.updateUnitKnowledge(this.chapterid, s_u, _sd.Knowledge, Number(_sd.result));
-      if (this.unitid == undefined) this.unitFeedBack.push(_sd);
+      let log = `quiz_log_${this.chapterid}_${s_u}`
+      this.userDB.get(log).then((res:any)=>{
+        let p:Array<any> = res['pattern'];
+        if (!p) p = [];
+        let pattern:Array<any> = p.slice(p.length-100, p.length);
+        let s = this.questionServedUnits[s_u];
+        pattern = pattern.concat(s.X2Data);
+        let s_know = AdaptiveLearningService.calculateKnowledge(pattern);
+        let _sd = {
+          id:s_u, 
+          name:s.unitname,
+          result:this.percentage(s.correct, s.count),
+          Knowledge: s_know,
+          knowledgeColor: this.userDB.getKnowledgeColor(s_know)
+        };
+        res['pattern'] = pattern;
+        this.userDB.put(log, res);
+        this.userDB.updateUnitKnowledge(this.chapterid, s_u, _sd.Knowledge, Number(_sd.result));
+        if (this.unitid == undefined) this.unitFeedBack.push(_sd);
+      }).catch(()=>{
+        let s = this.questionServedUnits[s_u];        
+        let s_know = AdaptiveLearningService.calculateKnowledge(s.X2Data);
+        let _sd = {
+          id:s_u,
+          name:s.unitname,
+          result:this.percentage(s.correct, s.count),
+          Knowledge: s_know,
+          knowledgeColor: this.userDB.getKnowledgeColor(s_know)
+        };
+        let res = {};
+        res['pattern'] = s.X2Data;
+        this.userDB.put(log, res);
+        this.userDB.updateUnitKnowledge(this.chapterid, s_u, _sd.Knowledge, Number(_sd.result));
+        if (this.unitid == undefined) this.unitFeedBack.push(_sd);
+      });
     }
 
     this.learningPointsService.addPoints(LearningPointsService.EVENT_EXAM_COMPLETE, this.data.marks);

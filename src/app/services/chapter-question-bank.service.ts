@@ -20,6 +20,7 @@ export class Question{
   isAnswered  : boolean;
   adaptive_weight   : number;
   adaptive_days     : number;
+  timestarted       : number;
   timespent         : number;
   reviewMode:boolean;
   showAnswer:boolean;
