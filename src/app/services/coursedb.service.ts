@@ -431,7 +431,7 @@ export class ChapterListService {
           
         }).catch(r => {
           //console.log(r);
-          resolve(false);
+          reject(false);
         });
       }
     });
@@ -463,7 +463,7 @@ export class ChapterListService {
           if (map[chap.id]){
             k = map[chap.id].knowledge;
             k = k[k.length-1];
-            if (k && !isNaN(k)){
+            if (k !== undefined && k !== null && !isNaN(k)){
               chap = chap.setKnowledge(k);
               chap = chap.setKnowledgeColor(this.userDbService.getKnowledgeColor(k));
 

@@ -335,16 +335,10 @@ export class QuizComponent implements OnInit, OnDestroy {
       this.questionServedUnits[uid] = s_u;
     });
 
-    this.view.question = quest;
-    this.view.qnumber = `${this.servedQuestionCount} / ${this.quizcount}`;
-    this.view.ngOnInit();
-    //this.update();
-  
-    this.timeSpentOnQuiz = Date.now();
-    this.question = quest;
+    let progress = AlertService.showProgress();
 
     let T:number = 0;
-    let qid = this.chapterid + "_" + this.question._id;
+    let qid = this.chapterid + "_" + quest._id;
     this.userDB.get('quiz_log').then((res:any)=>{
       if (res[qid] == undefined) {
         res[qid] = [];
@@ -354,14 +348,28 @@ export class QuizComponent implements OnInit, OnDestroy {
         let d = l[l.length-1].date;
         T = this.dateDiffInDays(new Date(d), new Date()) + 1;
       }
-      this.updateAdaptiveValues(this.question, qid, T, res);
+      this._setQuestion(quest);
+      progress.close();
+      this.updateAdaptiveValues(quest, qid, T, res);
     }).catch(r=>{
       let res = {};
       res[qid] = [];
       T = 1;
-      this.updateAdaptiveValues(this.question, qid, T, res);
+      this.updateAdaptiveValues(quest, qid, T, res);
+      progress.close();
+      this._setQuestion(quest);
     });
 
+  }
+
+  private _setQuestion(quest){
+    this.view.question = quest;
+    this.view.qnumber = `${this.servedQuestionCount} / ${this.quizcount}`;
+    this.view.ngOnInit();
+    this.timeSpentOnQuiz = Date.now();
+    this.question = quest;
+    this.view.changeRef.markForCheck();
+    this.changeRef.markForCheck();
   }
 
   private updateAdaptiveValues(quest:Question, qid:any, T:any, resourse:any){
@@ -446,6 +454,7 @@ export class QuizComponent implements OnInit, OnDestroy {
       
       // days, complexity, isCorrect
       X2Data.push([ que.adaptive_days, this.C, que.isCorrect ? 1 : 0]);
+      console.log(`X2Data - ${JSON.stringify(X2Data)}`)
       
       let _un = que.unit[0];
       if (this.questionServedUnits[_un].correct == undefined) this.questionServedUnits[_un].correct = 0;

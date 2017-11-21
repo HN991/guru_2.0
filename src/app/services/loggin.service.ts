@@ -83,12 +83,11 @@ export class LogginService {
       let u = sessionStorage.getItem('_12');
       if (u) {
         let p = sessionStorage.getItem('_21');
-        
         this.login({username:u, password:p}).then(val =>{
           resolve(val===200);        
-        })
-      }else{
-        resolve(false);
+        }).catch(()=>reject(false));
+      } else {
+        reject(false);
       }
     });
   }

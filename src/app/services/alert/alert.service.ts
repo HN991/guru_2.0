@@ -50,13 +50,17 @@ export class AlertService {
 
   private static _progressDialogRef:MdDialogRef<any>;
   public static showProgress(text = "", mode = "indeterminate"){
-    this._progressDialogRef = this.dialog.open(AlertProgressComponent);
+    this._progressDialogRef = this.dialog.open(AlertProgressComponent, {disableClose:true});
     this._progressDialogRef.componentInstance.mode = mode;
     this._progressDialogRef.componentInstance.text = text;
     let ds = this._progressDialogRef.afterClosed().subscribe(val => {
       ds.unsubscribe();
     });
     return this._progressDialogRef;
+  }
+
+  public static closeProgress(){
+    if (this._progressDialogRef) this._progressDialogRef.close();
   }
 
   public static updateProgress(value){

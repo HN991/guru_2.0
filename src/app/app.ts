@@ -147,7 +147,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
       if (!this.userLoggerd) this.router.navigate(['login']);
       else this.afterLogin();
     }).catch(r=>{
-      if (!this.userLoggerd) this.router.navigate(['login']);
+      this.router.navigate(['login']);
     });
   }
 
@@ -199,6 +199,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
         resolve(true);
       }).catch(error => {
         console.log('Loading Error ' + error);
+        this.appLoading = false;
         this.progress.close();
         this.errorLoading();
         reject(false);
@@ -211,21 +212,29 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     const databaseName = 'userdb-' + UserdbService.hexencode(LogginService.userData.userName);
     const db = new PouchDB(databaseName);
     console.log('User Replicating');
-    db.replicate.from('http://52.187.174.120:5984/' + databaseName, {live: false})
-    .on('complete', (info) => {
-      console.log('Login Complete');      
-      db.close();
-      this.userDB.init();
-      this.bookmarkService.getAllBookmarks();
-      this.tagsService.getAllTags();
-      this.chapterListService.init().then(()=>{
-        this.chapterListService.reBuildKnowledgeMaps();
-      })
-      this.router.navigate(['home']).then(r=>{
-        this.userLoggerd = true;
-      })
+    if (LogginService.userData.userName == "guest"){
+      this.finishedLogin();
       progress.close();
-    });
+    } else 
+      db.replicate.from('http://52.187.174.120:5984/' + databaseName, {live: false})
+      .on('complete', (info) => {
+        console.log('Login Complete');      
+        db.close();
+        this.finishedLogin();
+        progress.close();
+      });
+  }
+
+  finishedLogin(){
+    this.userDB.init();
+    this.bookmarkService.getAllBookmarks();
+    this.tagsService.getAllTags();
+    this.chapterListService.init().then(()=>{
+      this.chapterListService.reBuildKnowledgeMaps();
+    })
+    this.router.navigate(['home']).then(r=>{
+      this.userLoggerd = true;
+    })
   }
 
   cChap = 1;

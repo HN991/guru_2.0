@@ -16,6 +16,8 @@ export class QuizViewComponent implements OnInit {
   pattern: Array<Number>;
   qnumber = ""
 
+  constructor(public changeRef:ChangeDetectorRef){}
+
   ngOnInit() {
     setTimeout(()=>{
       this.pattern = [];
