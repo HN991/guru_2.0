@@ -489,7 +489,7 @@ export class QuizComponent implements OnInit, OnDestroy {
       
       // days, complexity, isCorrect
       //X2Data.push([ que.adaptive_days, this.C, que.isCorrect ? 1 : 0]);
-      X2Data.push(Number(que.isCorrect));
+      X2Data.push(que.isCorrect ? Number(que.isCorrect) : 0);
       //console.log(`X2Data - ${JSON.stringify(X2Data)}`)
       
       let _un = que.unit[0];
@@ -507,19 +507,19 @@ export class QuizComponent implements OnInit, OnDestroy {
       // days, complexity, isCorrect
       if (this.questionServedUnits[_un].X2Data == undefined) this.questionServedUnits[_un].X2Data = [];
       //this.questionServedUnits[_un].X2Data.push([ que.adaptive_days, this.C, que.isCorrect ? 1 : 0]);
-      this.questionServedUnits[_un].X2Data.push(Number(que.isCorrect));
+      this.questionServedUnits[_un].X2Data.push(que.isCorrect ? Number(que.isCorrect) : 0);
     }
 
-    const c_grade = this.grade(corrects, this.userQuestion.length, this.settings.maxgrade);
+    const c_grade = this.grade(corrects, this.quizcount, this.settings.maxgrade);
     const isPassed = c_grade >= this.settings.passgrade;
 
     this.resultsData = {
       marks         : c_grade,
       max_mark      : this.settings.maxgrade,
       corrects      : corrects,
-      wrongs        : this.userQuestion.length - corrects,
-      outof         : corrects + '/' + this.userQuestion.length,
-      percentage    : this.percentage(corrects, this.userQuestion.length),
+      wrongs        : this.quizcount - corrects,
+      outof         : corrects + '/' + this.quizcount,
+      percentage    : this.percentage(corrects, this.quizcount),
       tries         : this.questionAttempts,
       isPassed      : isPassed,
       questions     : questionList,
