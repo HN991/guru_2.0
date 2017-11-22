@@ -16,8 +16,9 @@ export class LearningPointsService {
   static TOTAL_POINTS = 0;
 
   constructor(private userdbService: UserdbService) { 
-    LogginService.loginEvent.subscribe(r=>{
-      if (r === LogginService.EVENT_LOGIN) this.updatePoint();  
+    console.log("LearningPointsService");
+    userdbService.loaded.subscribe(r=>{
+      this.updatePoint();  
     });
   }
 

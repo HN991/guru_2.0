@@ -23,6 +23,7 @@ import { SoundService } from './services/sound.service';
 import { AlertService } from './services/alert/alert.service';
 import { InteractiveDBService } from './services/interactive.dbservice.service';
 import { UserdbService } from './services/userdb.service'
+import { LearningPointsService } from './services/learning-points.service'
 
 import { LogginService } from './services/loggin.service';
 import { AppDefaultsService } from './services/app-defaults.service';
@@ -88,6 +89,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     private alertService: AlertService,
     private logginService: LogginService,
     private userDB: UserdbService,
+    private learningPointsService: LearningPointsService,
     private questionBankDBService: QuestionBankDBService
     )
   {
