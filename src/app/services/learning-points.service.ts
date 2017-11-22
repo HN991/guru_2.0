@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { UserdbService } from './userdb.service';
+import { LogginService } from './loggin.service';
 
 @Injectable()
 export class LearningPointsService {
@@ -15,13 +16,19 @@ export class LearningPointsService {
   static TOTAL_POINTS = 0;
 
   constructor(private userdbService: UserdbService) { 
+    LogginService.loginEvent.subscribe(r=>{
+      if (r === LogginService.EVENT_LOGIN) this.updatePoint();  
+    });
+  }
+
+  updatePoint(){
     this.userdbService.get('points')
     .then((doc: any) => {
       LearningPointsService.TOTAL_POINTS = doc.points;
     })
     .catch(error => {
       LearningPointsService.TOTAL_POINTS = 0;
-    })
+    });
   }
 
   public init(){
