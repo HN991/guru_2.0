@@ -275,7 +275,7 @@ export class UnitsDBService {
                     for (let i = 0; i < lessons.length; i++){
                       let ls:Lesson = new Lesson(lessons[i]);
                       ls = ls.setKnowledgeColor('#cccccc');
-                      les.push(ls);
+                      les = les.push(ls);
                     };
                     un = un.setLessons(les);
 

@@ -14,7 +14,7 @@ export class TapSoundDirective {
     if(this.tapSound == undefined){
       this.tapSound = "click1";
     }
-    this.sound.src = './assets/sounds/' + this.tapSound + ".mp3";
+    this.sound.src = 'assets/sounds/' + this.tapSound + ".mp3";
     this.sound.load();
   }
 

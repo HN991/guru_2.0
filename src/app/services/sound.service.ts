@@ -14,7 +14,7 @@ export class SoundService {
   constructor() {
     this.clips.forEach(clip => {
       this.sounds[clip] = new Audio();
-      this.sounds[clip].src = './assets/sounds/' + clip + ".mp3";
+      this.sounds[clip].src = 'assets/sounds/' + clip + ".mp3";
       this.sounds[clip].load();
     });
   }
