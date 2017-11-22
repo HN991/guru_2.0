@@ -24,8 +24,8 @@ export class StructureService extends PouchDBService {
 
   constructor(private http: Http) {
     super();
-    this.databaseName = 'stb_science';
-    this.local = 'assets/db/stb_science.txt';
+    this.databaseName = 'si_science';
+    this.local = 'assets/db/si_science.txt';
     this.dbReadOnly = true;
   }
 

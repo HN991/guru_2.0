@@ -250,7 +250,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
   chapterInits(){
     if (this.chaptreCount == this.cChap) return;
     let CQBService = new ChapterQuestionBankService();
-    CQBService.initialize("stb_science_chap"+this.cChap+"_qb");
+    CQBService.initialize("si_science_chap"+this.cChap+"_qb");
     CQBService.fetch().then(r=>{
       this.cChap++;
       setTimeout(() => {

@@ -89,8 +89,8 @@ export class mainDB extends PouchDBService {
 
   constructor() {
     super();
-    this.databaseName = "stb_science";
-    this.local = 'assets/db/stb_science.txt';
+    this.databaseName = "si_science";
+    this.local = 'assets/db/si_science.txt';
     this.dbReadOnly = true;
     this.init();
   }
@@ -148,7 +148,7 @@ export class ChaptersDBService {
       //this.reflectChapterKnowledge(o);
 
       // Hack for init question dbs
-      //let x = new ChapterQuestionBankService("stb_science_chap"+o.id+"_qb")            
+      //let x = new ChapterQuestionBankService("si_science_chap"+o.id+"_qb")            
     });
     return mapto;
   } */

@@ -15,8 +15,8 @@ export class InteractiveDBService extends PouchDBService {
 
   public constructor() {
     super();
-    this.databaseName = "stb_science_interactive";
-    this.local = 'assets/db/stb_science_interactive.txt';
+    this.databaseName = "si_science_interactive";
+    this.local = 'assets/db/si_science_interactive.txt';
     this.dbReadOnly = true;
     this.init();
   }
