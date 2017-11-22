@@ -222,6 +222,14 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
         db.close();
         this.finishedLogin();
         progress.close();
+      })
+      .on('denied', (err) => {
+        // a document failed to replicate (e.g. due to permissions)
+        console.log(err);        
+      })
+      .on('error', (err) => {
+        // handle error
+        console.log(err);
       });
   }
 

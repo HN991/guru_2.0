@@ -36,9 +36,9 @@ export class InteractiveDBService extends PouchDBService {
 
   public find(_chapter, _unit, _lesson, _slide){
     return new Promise((resolve, reject) => {
-        this.database.allDocs({include_docs: true, limit: 200 }).then(r=>{
+        /* this.database.allDocs({include_docs: true, limit: 200 }).then(r=>{
                 console.log(r);
-            })
+            }) */
 
             this.database.find({
                 selector: {
@@ -52,7 +52,7 @@ export class InteractiveDBService extends PouchDBService {
             // yo, a result
             }).catch(function (err) {
             // ouch, an error
-                resolve(err);
+                reject(err);
             });
     });
   }

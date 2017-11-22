@@ -73,7 +73,7 @@ export class InteractiveComponent implements ContentComponentInterface, OnDestro
         console.log(res);
         const quizes = res.docs;
 
-        if (quizes.length > 0){
+        if (quizes && quizes.length > 0){
 
           //pick a random one
         
