@@ -16,7 +16,7 @@ import { LearningPointsService }                 from './../../services/learning
   selector: 'app-interactive',
   templateUrl: './interactive.component.html',
   styleUrls: ['./interactive.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush
+  //changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class InteractiveComponent implements ContentComponentInterface, OnDestroy {
   @Input() data: any;
@@ -63,6 +63,7 @@ export class InteractiveComponent implements ContentComponentInterface, OnDestro
     ref.data = item.data;
     this.loaded = false;
     ref.callBack.subscribe((_data) => {this.viewCallBack(_data); });
+    this.changeRef.markForCheck();
   }
 
   loadInteractive(){

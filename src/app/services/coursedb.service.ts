@@ -399,11 +399,16 @@ export class ChapterListService {
     });
   }
 
+  private onInitializing:boolean;
   public init() {
-    return new Promise((resolve, reject) => {
-      if (ChapterListService._db) {
+    if (this.onInitializing) {
+      setTimeout(()=>{ return this.init(); }, 100);
+    } else {
+      this.onInitializing = true;
+      return new Promise((resolve, reject) => {
+        /* if (ChapterListService._db) {
         resolve(ChapterListService._db);
-      } else {
+      } else { */        
         this.chapterDB.getAllChapters().then((chaps: List<Chapter>) => {
           let i = 1;
           let chapterList = List<Chapter>();
@@ -414,27 +419,28 @@ export class ChapterListService {
               if (i === chaps.size) {
                 ChapterListService._db = chapterList;
                 console.log(ChapterListService._db);
-                resolve(true);
+                this.onInitializing = false;
+                resolve(ChapterListService._db);
               }
               i++;
             }).catch(e => { 
               if (i === chaps.size) {
                 ChapterListService._db = chapterList;
                 console.log(ChapterListService._db);
-                resolve(true);
+                this.onInitializing = false;
+                resolve(ChapterListService._db);
               }
               i++;
             });
           });
 
-
-          
         }).catch(r => {
           //console.log(r);
+          this.onInitializing = false;
           reject(false);
         });
-      }
-    });
+      });
+    }
   }
 
   static getInstance() {
