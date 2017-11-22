@@ -528,9 +528,9 @@ export class ChapterListService {
         ChapterListService._db = chapterList;
         ChapterListService.inReBuilding = false;
 
-        setTimeout(() => { 
+        //setTimeout(() => { 
           ChapterListService.events.emit(ChapterListService.EVENT_KNOWLEDGE_UPDATED);
-        }, 500);
+        //}, 100);
       
       });
 
