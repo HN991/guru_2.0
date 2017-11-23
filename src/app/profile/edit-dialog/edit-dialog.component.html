@@ -67,9 +67,29 @@
 
 <div class="container" *ngIf="changePasswd && !isLoggedGuest"> 
     <div class="right-box">
+        <div class="form-container" style="visibility: hidden">
+            <md-input-container class="full-width">
+                <input mdInput type="password">
+            </md-input-container>
+        </div>
+    </div>
+    <div class="left-box">
+        <div class="form-container">
+            <md-input-container class="full-width">
+                <input mdInput type="password" placeholder="පැරණි මුරපදය" id="oldpassword">
+            </md-input-container>
+            <p style="color:red">{{oldpwderr}}</p>
+        </div>
+    </div>
+    <div class="clearfix"></div>
+</div>
+
+
+<div class="container" *ngIf="changePasswd && !isLoggedGuest"> 
+    <div class="right-box">
         <div class="form-container">
         <md-input-container class="full-width">
-            <input mdInput type="password" placeholder="මුරපදය යළි ටයිප් කරන්න" id="oldpass">
+            <input mdInput type="password" placeholder="මුරපදය යළි ටයිප් කරන්න" id="newpass2">
         </md-input-container>
         </div>
     </div>
@@ -86,6 +106,10 @@
     </div>
     <div class="clearfix"></div>
 </div>
+
+
+
+
 
 <h5 *ngIf="isLoggedGuest">
     <md-checkbox [checked]="syncuseronline" (change)="syncuseronline = !syncuseronline">Register profile</md-checkbox>

@@ -23,13 +23,16 @@ export class EditDialogComponent implements OnInit {
   birthday;
   grade;
   selectedValue;
+  password;
 
   pwderr;
+  oldpwderr;
   fnameerr;
   emailerr;
   schoolerr;
   doberr;
   gradeerr;
+
 isLoggedGuest:boolean=false;
 unameerr:any;
   constructor(
@@ -75,14 +78,40 @@ unameerr:any;
     this.email = (<HTMLInputElement>document.getElementById('email')).value; 
     this.school = (<HTMLInputElement>document.getElementById('school')).value; 
     this.birthday = (<HTMLInputElement>document.getElementById('bday')).value; 
+    let oldpassword = (<HTMLInputElement>document.getElementById('oldpassword')).value;
     if(this.gradeerr ==false || this.gradeerr== ""){
       this.grade = (<HTMLInputElement>document.getElementById('grade')).value; 
     }
-    let uname ="";
-    if(this.isLoggedGuest && this.syncuseronline){
+    let uname = LogginService.userData.userName;
+    if (this.isLoggedGuest && this.syncuseronline){
       uname = (<HTMLInputElement>document.getElementById('uname')).value; 
     }
 
+    this.pwderr =  '';
+    this.password = false;
+    if(this.changePasswd){
+      let newpass2 = (<HTMLInputElement>document.getElementById('newpass2')).value;
+      let newpass = (<HTMLInputElement>document.getElementById('newpass')).value; 
+      if (newpass2 !== '' && newpass !== '' && (newpass.length < 4 || newpass.length > 8)){
+        this.pwderr = MessageService.get('password_error');  
+      } else if (newpass2 !== '' && newpass !== '' && newpass2 === newpass){
+        this.password = newpass;
+      } else {
+        this.pwderr = MessageService.get('password_missmatch');
+      }
+
+      this.oldpwderr = '';
+      LogginService.login_test({username:uname, password:oldpassword}).then(()=>{
+        if (this.password) this.finishSave(uname);
+        this.changeRef.markForCheck();
+      }).catch(()=>{
+        this.oldpwderr = MessageService.get('old_password_error');
+        this.changeRef.markForCheck();      
+      });
+    } else this.finishSave(uname);
+  }
+
+  finishSave(uname){
     let data = {
       userName:this.userName,
       fullName:this.fullname,
@@ -95,58 +124,37 @@ unameerr:any;
       newPassword:undefined
     }
 
-    if(this.changePasswd){
-      let oldpass = (<HTMLInputElement>document.getElementById('oldpass')).value;
-      let newpass = (<HTMLInputElement>document.getElementById('newpass')).value; 
-      if (oldpass !== '' && newpass !== '' && (newpass.length < 4 || newpass.length > 8)){
-        this.pwderr = MessageService.get('password_error');        
-      } else if (oldpass !== '' && newpass !== '' && oldpass == newpass){
-        data.password = newpass;
-        data.newPassword = newpass;
-      } else {
-        this.pwderr = MessageService.get('password_missmatch');
-        return false;
-      }
-    }
-    if(this.isLoggedGuest && this.syncuseronline){ 
-      let newpass = (<HTMLInputElement>document.getElementById('newpass')).value; 
-      let regData=[];
-      regData[0]=uname;
-      regData[1]=this.fullname;
-      regData[2]=this.email;
-      regData[3]=this.school;
-      regData[4]=this.birthday;
-      regData[5]=this.grade;
-      regData[6]=newpass;
-      regData[7]=this.image;
-      this.logginService.registerUser(regData)
-        .then(result=>{
-          console.log(result);
-          
-          let credentials=[];
-          credentials[0]=uname;
-          credentials[1]=newpass;
-          this.logginService.login(credentials).then(res=>{
-                this.userdbService.guestUserSync();
-                this.dialogRef.close();
-          });
+    if(this.changePasswd && this.password) data.password = data.newPassword = this.password;
 
-        
-          ;
-        })
-        .catch(result=>{
-             console.log(result);
-             this.dialogRef.close();
-        })
-
-    }else{
-      this.logginService.updateUserProfile(data)
-          .then(result => {
-            this.dialogRef.close();
-          }) 
-          .catch(result => {
+    if(this.isLoggedGuest && this.syncuseronline){
+      let regData = [];
+      regData[0] = uname;
+      regData[1] = this.fullname;
+      regData[2] = this.email;
+      regData[3] = this.school;
+      regData[4] = this.birthday;
+      regData[5] = this.grade;
+      regData[6] = this.password;
+      regData[7] = this.image;
+      this.logginService.registerUser(regData).then(result=>{
+        //console.log(result);
+        let credentials = [];
+        credentials[0] = uname;
+        credentials[1] = this.password;
+        this.logginService.login(credentials).then(res=>{
+          this.userdbService.guestUserSync();
           this.dialogRef.close();
-           });
+        });
+      }).catch(result=>{
+        console.log(result);
+        this.dialogRef.close();
+      });
+    } else {
+      this.logginService.updateUserProfile(data).then(result => {
+        this.dialogRef.close();
+      }).catch(result => {
+        this.dialogRef.close();
+      });
     }
   }
 

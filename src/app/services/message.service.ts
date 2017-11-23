@@ -40,9 +40,10 @@ export class MessageService {
     'username_cannot_use': 'වෙනත් පරිශීලකයෙකු, ඔබ බාවිතා කල පරිශීලක නාමයෙන් දැනටමත් ලියාපදිංචි වී ඇත.',
     'grade_not_matched': "ශ්‍රේණිය 9 ත් 13 ත් අතර විය යුතුයි.",
     'grade_required': "ශ්‍රේණිය අවශ්‍යයි.",
+    'old_password_error': "පැරණි මුරපද නිවැරදි නොවේ.",
     'password_missmatch': "මුරපද සමාන නොවේ.",
     'password_error': "මුරපදය අක්ෂර 4 කට අඩු හා 8 කට වැඩි නොවිය යුතුය.",
-    'email_error': "විද්‍යුත් තැපෑල නිවරදි නොවේ.",
+    'email_error': "විද්‍යුත් තැපෑල නිවැරදි නොවේ.",
     'school_required': "පාසල අවශ්‍යයි.",
     'birthday_required': "උපන්දිනය අවශ්‍යයි.",
   });
