@@ -144,7 +144,11 @@ export class HeaderComponent {
       this.user = u;
       this.profileImage = u.image;
       this.changeRef.markForCheck();
-    });   
+    });
+
+    window.addEventListener('resize', () => {
+      this.ngAfterViewInit();
+    });
   }
 
   ngOnDestroy() {
@@ -153,7 +157,14 @@ export class HeaderComponent {
     });
   }
 
-  ngAfterViewInit() {}
+  ngAfterViewInit() {
+    //setTimeout(()=>{
+      let _breadcrumb = <HTMLDivElement>document.getElementsByClassName('breadcrumb')[0];
+      let _left_btnset = <HTMLDivElement>document.getElementsByClassName('left-btnset')[0];
+      let _other_buttons = <HTMLDivElement>document.getElementsByClassName('other_buttons')[0];
+      _breadcrumb.style.width = (window.innerWidth - (_left_btnset.clientWidth + _other_buttons.clientWidth) + "px");
+    //}, 100);
+  }
 
   updateColorBox() {
     setTimeout(() => {
