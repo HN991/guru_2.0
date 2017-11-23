@@ -140,9 +140,9 @@ export class ProfileComponent implements OnInit {
         this.iconService.buildChapterIcon(`chapter_${element.id}`, element.icon);
         setTimeout(()=>{
           this.updateColor(`profile_chapter_${element.id}`);
+          this.changeRef.markForCheck();
         });
       });
-      this.changeRef.markForCheck();
     });
 
     this.logginService.getUser()
