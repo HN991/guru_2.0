@@ -143,8 +143,8 @@ export class ProfileComponent implements OnInit {
         setTimeout(()=>{
           this.updateColor(`profile_chapter_${element.id}`);
         });
+        this.changeRef.markForCheck();
       });
-      this.changeRef.markForCheck();
     });
 
     this.logginService.getUser()
@@ -228,10 +228,9 @@ export class ProfileComponent implements OnInit {
     let svg = document.getElementById(id);
     if (svg){
       let color = svg.getAttribute('ng-reflect-color');
-      if(color === null){
-        color = '#cecece';
-      }
+      if(color === null) color = '#cecece';
       this.addNewStyle(`#${id} path {color:${color} !important; stroke:${color} !important; fill:${color} !important; }`)
+      this.changeRef.markForCheck();      
     }
   }
 
