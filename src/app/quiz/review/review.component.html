@@ -1,13 +1,15 @@
 <div *ngIf="questions !== undefined && questions.length > 0" style="margin-top: 20px;">
     
   <button md-raised-button 
-  (click)="showAnswers = !showAnswers" i18n="Correct answers text@@reviewCorrectAnsTxt">{{showAnswers === false ? messageService.get('show') : messageService.get('hide')}} {{messageService.get('correct_answers')}}</button>
-  
+  (click)="showAnswers = !showAnswers" i18n="Correct answers text@@reviewCorrectAnsTxt">{{messageService.get('correct_answers')}} {{showAnswers === false ? messageService.get('show') : messageService.get('hide')}}</button>
+  <br>
+  <br>
   <div *ngFor="let question of questions;">
-    <p>{{question.id}} {{question.title}}</p>
+    <span>{{question.id}}.</span>
+    <p [innerHtml]="question.title"></p>
     <ul>
       <li *ngFor="let answer of question.answers; let i = index" >
-        <span class="answer" [ngClass]=" { 'correct' : showAnswers && (question.correct[0]-1) == i }">{{answer}}</span>
+        <span class="answer" [ngClass]=" { 'correct' : showAnswers && (question.correct[0]-1) == i }" [innerHtml]="answer"></span>
         <span *ngFor="let uAns of question.userAnswer;">
           <span *ngIf="question.answers[uAns-1] == answer" id="answerIcon">
             <i *ngIf="question.isCorrect == true" class="material-icons tc-green-600">check_circle</i>
@@ -17,7 +19,8 @@
       </li>
     </ul>
   </div>
-
+<br>
+<br>
   <button md-raised-button (click)="goBack()" i18n="Back button text@@reviewBackBtnTxt">{{messageService.get('go_back')}}</button>
 <br />
 <br />

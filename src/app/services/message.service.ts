@@ -139,7 +139,7 @@ export class MessageService {
 
     'show' : 'පෙන්වන්න',
     'hide' : 'සඟවන්න',
-    'correct_answers' : 'නිවැරැදී පිළිතුරු',
+    'correct_answers' : 'නිවැරැදි පිළිතුරු',
     'go_back' : 'ආපසු යන්න',
 
     'confirm' : 'තහවුරු කරන්න',
