@@ -19,42 +19,18 @@
             [icon]="true"
             [selected]="selectedUnit"></sidebar-item-list>
 
-        <!-- <md-list *ngIf="units">
-            <span *ngFor="let unit of units">
-            <md-list-item *ngIf="unit !== undefined"
-                class="unit-buttons" (click)="unitClick(unit.id)">
-                <button md-raised-button flex
-                    [ngClass]="{'bgc-purple-800 tc-grey-50': selectedUnit && unit.id == selectedUnit.id}"
-                    class="btn-unit" tapSound="button">
-                    <md-icon class="svg md-45 gray" svgIcon="uniticon"></md-icon>
-                  <p>{{unit.name}}</p>
-                    <span class="item-progress">
-                        <svg class="progressDummy" height="20" width="20">
-                        <circle
-                            [attr.cx]="10"
-                            [attr.cy]="10"
-                            [attr.r]="10"
-                            [attr.fill]="unit.knowledgeColor" />
-                        </svg>
-                    </span>
-                </button>
-            </md-list-item>
-            </span>
-        </md-list> -->
-
     </td-expansion-panel>
 
-
-
-  <md-list id="items">
-  <md-list-item>
-    <button md-raised-button flex mdTooltip="{{messageService.get('final_exam')}}" mdTooltipPosition="above" i18n="Final Exam@@finalExam"
-      (click)="finalExam()" class="btn-item" tapSound="button" style="text-align: left; padding: 0px 15px">
-      <md-icon class="svg md-15 gray" svgIcon="uniticon">
-        <img src="assets/icons/test.svg"/></md-icon>{{messageService.get('final_exam')}}
-    </button>
-  </md-list-item>
-  </md-list>
+    <md-list id="finalExam" *ngIf="selectedUnit === undefined">
+        <md-list-item>
+            <button md-raised-button flex mdTooltip="{{messageService.get('final_exam')}}" 
+            mdTooltipPosition="above" i18n="Final Exam@@finalExam"
+            (click)="finalExam()" class="btn-item" tapSound="button" style="text-align: left; padding: 0px 15px">
+            <md-icon class="svg md-15">
+                <img src="assets/icons/test.svg"/></md-icon>{{messageService.get('final_exam')}}
+            </button>
+        </md-list-item>
+    </md-list>
 
 
 
