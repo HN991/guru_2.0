@@ -78,7 +78,6 @@ export class ProfileComponent implements OnInit {
   public lineChartLegend:boolean = true;
   public lineChartType:string = 'line';
 
-
   // Initialize random data for the demo
   private now = moment().endOf('day').toDate();
   private time_ago = moment().startOf('day').subtract(10, 'year').toDate();
@@ -190,27 +189,6 @@ export class ProfileComponent implements OnInit {
   ngOnInit() {
     this.pageService.updatePageTitle(this.messageService.get('my_profile'));
     this.points = LearningPointsService.TOTAL_POINTS;
-    /* this.userDB.getDatabase().find({
-      selector : {
-        type : 'completion'
-      }
-    })
-    .then(result => {
-      const cnt = result.docs.length;
-      this.progress = Math.ceil(cnt * 100/ 500);
-      this.changeRef.markForCheck();
-    }); */
-
-    /* this.userDB.getChapter_Exam_Knowledge().then(r=>{
-
-    });*/
-
-    /* ChapterListService.events.subscribe(r=>{
-      if (r === ChapterListService.EVENT_CHAPTER_EXAM_KNOWLEDGE_UPDATED){
-        this.progress = ChapterListService.getChapterExamKnowledge().avarage;
-        this.changeRef.markForCheck();
-      }
-    }); */
 
     ChapterListService.getChapterExamKnowledge().then((r:any)=>{
       this.progress = r.avarage;
@@ -245,65 +223,46 @@ export class ProfileComponent implements OnInit {
     this.chart_loded = false;
     this.chart_msg = '';
 
-    // this.userDB.getKnowledge().then((kmap:any)=>{
-      //   if (kmap !== undefined && kmap.knowledgeMap !== undefined 
-      //     && kmap.knowledgeMap[c_id] !== undefined){
-      //     let map = kmap.knowledgeMap;
-      //     let labels:any = [""];
-      //     let xdata = [0];
-      //     let xGrade = [0];
+    if (c_id !== 0){
+      this.userDB.getChapterGrades().then((kmap:any)=>{
+        if (kmap !== undefined && kmap.chapterknowledgeMap !== undefined 
+          && kmap.chapterknowledgeMap[c_id] !== undefined){
+          let map = kmap.chapterknowledgeMap;
+          let labels:any = [""];
+          let xGrade = [0];
 
-      //     let knw:Array<any> = map[c_id].knowledge;
-      //     let grd:Array<any> = map[c_id].grade;
-      //     knw = knw.slice(knw.length-100, knw.length);
-      //     grd = grd.slice(grd.length-100, grd.length);
-      //     for (let index:number = 0; index < knw.length; index++) {
-      //       labels.push((index+1).toString());
-      //       xdata.push(isNaN(knw[index]) || knw[index] == Infinity ? 0 : knw[index]);
-      //       xGrade.push(isNaN(grd[index]) || knw[index] == Infinity ? 0 : grd[index]);
-      //     }
+          let grd:Array<any> = map[c_id].grade;
+          grd = grd.slice(grd.length-100, grd.length);
+          for (let index:number = 0; index < grd.length; index++) {
+            labels.push((index+1).toString());
+            xGrade.push(isNaN(grd[index]) || grd[index] == Infinity ? 0 : grd[index]);
+          }
 
-      //     /* labels.shift();
-      //     xdata.shift();
-      //     xGrade.shift(); */
+          setTimeout(()=>
+          {
+            this.lineChartLabels = labels;
+            this.changeRef.markForCheck();
+          }, 50);
+            this.lineChartData = [
+              {data: xGrade, label: this.messageService.get('marks')},
+            ];
+            this.changeRef.markForCheck();
+          this.chart_loded = true;
+        } else {
+          this.chart_msg = this.messageService.get('no_data');
+        }
 
-      //     /* this.chartLabels = labels;
-      //     this.chartData = [{data: xdata, label: 'Marks'}]; */
-
-      //     //setTimeout(()=>{
-      //       setTimeout(()=>
-      //       {
-      //         this.lineChartLabels = labels;
-      //         this.changeRef.markForCheck();
-      //       }, 50);
-      //       //setTimeout(()=>{
-      //         this.lineChartData = [
-      //           {data: xGrade, label: 'Marks'},
-      //           //{data: xdata, label: 'knowledge'}
-      //         ];
-      //         this.changeRef.markForCheck();
-      //       //}, 100);
-      //     //});
-      //     this.chart_loded = true;
-      //   } else {
-      //     this.chart_msg = 'පරික්ෂණ දත්ත නොමැත';
-      //   }
-
-      //   this.changeRef.markForCheck();
-      // }).catch(r=>{
-      //   console.log(r);
-      //   this.chart_msg = 'පරික්ෂණ දත්ත නොමැත';
-      //   this.changeRef.markForCheck();
-    // });
-    
-    this.userDB.getChapterGrades().then((kmap:any)=>{
-      if (kmap !== undefined && kmap.chapterknowledgeMap !== undefined 
-        && kmap.chapterknowledgeMap[c_id] !== undefined){
-        let map = kmap.chapterknowledgeMap;
+        this.changeRef.markForCheck();
+      }).catch(r=>{
+        console.log(r);
+        this.chart_msg = this.messageService.get('no_data');
+        this.changeRef.markForCheck();
+      });
+    } else {
+      this.userDB.getSystem_Exam_grade().then((grd:Array<any>)=>{
         let labels:any = [""];
         let xGrade = [0];
 
-        let grd:Array<any> = map[c_id].grade;
         grd = grd.slice(grd.length-100, grd.length);
         for (let index:number = 0; index < grd.length; index++) {
           labels.push((index+1).toString());
@@ -320,17 +279,12 @@ export class ProfileComponent implements OnInit {
           ];
           this.changeRef.markForCheck();
         this.chart_loded = true;
-      } else {
+      }).catch(r=>{
+        console.log(r);
         this.chart_msg = this.messageService.get('no_data');
-      }
-
-      this.changeRef.markForCheck();
-    }).catch(r=>{
-      console.log(r);
-      this.chart_msg = this.messageService.get('no_data');
-      this.changeRef.markForCheck();
-    });
-
+        this.changeRef.markForCheck();
+      });        
+    }
   }
 
   chartHovered(e){ }

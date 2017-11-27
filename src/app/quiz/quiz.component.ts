@@ -220,7 +220,7 @@ export class QuizComponent implements OnInit, OnDestroy {
     else {
       // loading system wide evaluation
       this.alertProgress = AlertService.showProgress();
-      this.status = '';
+      this.status = '_quiz';
       this.userKey = "system_exam";
       this._mainDB.get('system_quiz').then((r:any)=>{
         if (r.time) this.settings.time = r.time;
@@ -577,7 +577,7 @@ export class QuizComponent implements OnInit, OnDestroy {
       subPath += this.chapterid.toString();
       if (this.unitid) subPath += "_"+this.unitid;
       if (this.lessonid) subPath += "_"+this.lessonid;
-    } else subPath = "system";
+    } else subPath = "_quiz";
 
     let log = `quiz_log_${subPath}`;
     if (this.unitid){

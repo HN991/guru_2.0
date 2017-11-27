@@ -126,9 +126,15 @@
         <div flex="30" class="my-lesson-menu" >
           <p class="menu-topic" i18n="Profile my lesson text@@profileParaLsn">{{messageService.get('my_lessons')}}</p>
           <md-list tapSound="button">
+            <md-list-item *ngIf="chapter" 
+              [ngClass]="{'active':selectedChapter == 0}" 
+              (click)="updateChart(0)"
+              [ngClass]="{'clicked': chapter.id == lineChartData.length }">Main Exam</md-list-item>
+
             <span *ngFor="let chapter of chapters">
-            <md-list-item *ngIf="chapter" [ngClass]="{'active':selectedChapter == chapter.id}" (click)="updateChart(chapter.id)"
-              [ngClass]="{'clicked': chapter.id == lineChartData.length }">{{chapter.name}}</md-list-item>
+            <md-list-item *ngIf="chapter" 
+              [ngClass]="{'active':selectedChapter == chapter.id}" 
+              (click)="updateChart(chapter.id)">{{chapter.name}}</md-list-item>
             </span>
           </md-list>
         </div>
