@@ -5,6 +5,8 @@ import {
 import {ContentComponentInterface, ContentDirective, ContentItem} from '../../contents';
 import {Subscription} from 'rxjs/Subscription';
 import {PageService} from './../../../services/page.service';
+import { MessageService} from '../../../services/message.service';
+
 @Component({
   selector: 'app-yes-no-type2',
   templateUrl: './yes-no-type2.component.html',
@@ -130,7 +132,7 @@ buttonGroup :any ={
 leftButton;
 rightButton;
 
-  constructor(private changeDetectorRef: ChangeDetectorRef, private pageService: PageService) {
+  constructor(private changeDetectorRef: ChangeDetectorRef, private pageService: PageService, public messageService: MessageService) {
     this.leftButton = "assets/question/yes-no2/default-left.png";
     this.rightButton = "assets/question/yes-no2/default-right.png";
   }

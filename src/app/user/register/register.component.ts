@@ -23,7 +23,8 @@ export class RegisterComponent implements OnInit {
         private changeRef: ChangeDetectorRef,
         public snackBar: MdSnackBar,
         private pdb: PouchDBService,
-        private logginService: LogginService
+        private logginService: LogginService,
+        public messageService: MessageService
   ) {
     // pdb.databaseName = "_users";
     // pdb.init();

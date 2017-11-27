@@ -94,7 +94,7 @@ export class ViewComponent implements AfterViewInit {
     private adaptiveService: AdaptiveLearningService,
     private overlayNotpadService: OverlayNotpadService,
     private userdbService: UserdbService,
-    private messageService: MessageService,
+    public messageService: MessageService,
     private changeRef: ChangeDetectorRef,
     private learningPointsService: LearningPointsService
     ){
@@ -159,7 +159,7 @@ export class ViewComponent implements AfterViewInit {
         //let chap = ChapterListService.getChapterById(this.c_chapter);
         ChapterListService.getUnitById(this.c_chapter, this.c_unit).then(unit=>{
           let lesson = new Lesson();
-          lesson = lesson.setName("ක්‍රියාකාරකම්");
+          lesson = lesson.setName(this.messageService.get('activities'));
 
           let allContent:Array<any> = [];
           //for(let u=1; u < chap.units.length; u++){
@@ -250,7 +250,7 @@ export class ViewComponent implements AfterViewInit {
       this.createBreadCrumb();
       this.adaptive = slide.adaptive || false;
     } else {
-      this.pageService.updatePageTitle('ක්‍රියාකාරකම්');
+      this.pageService.updatePageTitle(this.messageService.get('activities'));
       this.adaptive = false;
     }
    
@@ -449,7 +449,7 @@ export class ViewComponent implements AfterViewInit {
      // this.nextSlide();
 
       const dialogRef = this.dialog.open(ActivityEndComponent);
-      dialogRef.componentInstance.text ="ඔව් ඔබ නිවැරදියි, එහෙමනම් පාඩමේ ඉදිරියට යමු";
+      dialogRef.componentInstance.text = this.messageService.get('you_are_correct');
       this.subscriptions.push (dialogRef.afterClosed().subscribe(val => {
             if (val) {
                 this.nextSlide();
@@ -460,7 +460,7 @@ export class ViewComponent implements AfterViewInit {
     } else if (_data.adaptive && _data.result == false) {
       //this.inAdaptiveSession = false;
       const dialogRef = this.dialog.open(ActivityEndComponent);
-      dialogRef.componentInstance.text ="කණගාටුයි  ඔබේ පිළිතුර වැරදියි, නැවතත් පෙර කොටසට අවධානය යොමු කරන්න";
+      dialogRef.componentInstance.text = this.messageService.get('you_are_wrong');
      // this.gotoSlide(this.currentSlide);
      this.subscriptions.push (dialogRef.afterClosed().subscribe(val => {
         if (val) {

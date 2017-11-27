@@ -1,5 +1,6 @@
 import { Component, OnInit, Input, Output, ViewChild, EventEmitter, ChangeDetectionStrategy,ChangeDetectorRef } from '@angular/core';
 import { EndComponent } from '../../lesson/dialogs/end/end.component';
+import { MessageService} from '../../services/message.service';
 
 @Component({
   selector: 'quiz-result',
@@ -9,7 +10,7 @@ import { EndComponent } from '../../lesson/dialogs/end/end.component';
 })
 export class QuizResultComponent implements OnInit {
   @Input() data: any = { marks: '0', max_mark: '0', outof: '0/0', percentage: '0', tries: '0',
-                    isPassed: false, feedback: 'ඔබ පරීක්ෂණයෙන් අසමත් වී ඇත' };
+                    isPassed: false, feedback: this.messageService.get('you_failed')};
   @Input() chapterid:number;
   @Input() unitid:number = 0;
   @Input() lessonid:number = 0;
@@ -18,7 +19,10 @@ export class QuizResultComponent implements OnInit {
 
   @ViewChild('slideEnd') slideEnd:EndComponent;
 
-  constructor(private changeRef:ChangeDetectorRef) { }
+  constructor(
+    private changeRef:ChangeDetectorRef,
+    public messageService: MessageService
+  ) { }
 
   ngOnInit() {
   }

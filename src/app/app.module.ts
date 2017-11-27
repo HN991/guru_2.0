@@ -27,7 +27,7 @@ import { LogginService } from './services/loggin.service';
 import { SoundService } from './services/sound.service';
 import { TextbookService } from './services/textbook.service';
 import { SharedservicesModule } from './services/sharedservices.module';
-import { ChaptersDBService, UnitsDBService, ChapterListService } from './services/coursedb.service';
+import { ChaptersDBService, UnitsDBService, ChapterListService, mainDB } from './services/coursedb.service';
 import { AppDefaultsService } from './services/app-defaults.service';
 import { AlertService, AlertDialogComponent, AlertProgressComponent } from './services/alert/alert.service';
 
@@ -79,6 +79,7 @@ import { ItemListComponent } from './components/sidebar/item-list/item-list.comp
       IconService,
       LogginService,
       SoundService,
+      mainDB,
       ChaptersDBService,
       ChapterListService,
       UnitsDBService,

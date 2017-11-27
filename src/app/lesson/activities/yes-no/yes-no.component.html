@@ -1,6 +1,6 @@
 <div #contentDiv style="width: 100%; height:calc(100% - 32px); text-align: -webkit-center;">
     <div class="qtype-yno-main" style="position: relative;background-size:cover !important" [style.background] = "qbg" [style.width]="container.width*scale+'px'" [style.height]="container.height*scale+'px'" >
-        <div class="qtype-text" i18n="Activity header text@@yesnoDivTxt">පහත දැක්වෙන ප්‍රකාශයේ නිරවද්‍යතාව තෝරන්න</div>
+        <div class="qtype-text" i18n="Activity header text@@yesnoDivTxt">{{messageService.get('select_correct_answer')}}</div>
         <img src="assets/question/yes-no/{{ball.y_image}}" [style.width]="ball.width*scale+'px'" style="position: absolute" [style.top] = "ball.y_top*scale+'px'" [style.left] = "ball.y_left*scale+'px'" />
         <img src="assets/question/yes-no/{{ball.n_image}}" [style.width]="ball.width*scale+'px'" style="position: absolute" [style.top] = "ball.n_top*scale+'px'" [style.left] = "ball.n_left*scale+'px'" />
 

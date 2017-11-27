@@ -19,6 +19,7 @@ export class LoginComponent implements OnInit {
     private router: Router,
     private logginService: LogginService,
     private changeRef: ChangeDetectorRef,
+    public messageService: MessageService
   ) {
 
   }

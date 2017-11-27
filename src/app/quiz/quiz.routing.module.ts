@@ -5,12 +5,14 @@ import { QuizComponent }          from './quiz.component';
 import { DeactivateGuardService }          from './can-deactivate-guard.service';
 
 const routes: Routes = [
+  { path: '', component: QuizComponent,
+    canDeactivate: [DeactivateGuardService] },
   { path: ':chapter', component: QuizComponent,
-  canDeactivate: [DeactivateGuardService] },
+    canDeactivate: [DeactivateGuardService] },
   { path: ':chapter/:unit/:id', component: QuizComponent,
-  canDeactivate: [DeactivateGuardService] },
+    canDeactivate: [DeactivateGuardService] },
   { path: ':chapter/:unit/:id/:timestamp', component: QuizComponent,
-  canDeactivate: [DeactivateGuardService] }
+    canDeactivate: [DeactivateGuardService] }
 ];
 
 @NgModule({

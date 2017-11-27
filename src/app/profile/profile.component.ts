@@ -18,6 +18,7 @@ import { List } from 'immutable';
 import { Chapter } from '../models/chapter.model';
 import { Unit } from '../models/unit.model';
 import { Lesson } from '../models/lesson.model';
+import { MessageService} from '../services/message.service';
 
 @Component({
   selector: 'app-profile',
@@ -33,7 +34,7 @@ export class ProfileComponent implements OnInit {
   chart_msg: string = undefined;
 
   public lineChartData:Array<any> = [
-    {data: [], label: 'ලකුණු'},
+    {data: [], label: this.messageService.get('marks')},
     //{data: [], label: 'knowledge'},
   ];
   public lineChartLabels:Array<any> = [];
@@ -43,7 +44,7 @@ export class ProfileComponent implements OnInit {
         xAxes: [{
           scaleLabel: {
             display: true,
-            labelString: 'උත්සාහ'
+            labelString: this.messageService.get('try')
           }
         }]
       }
@@ -132,7 +133,8 @@ export class ProfileComponent implements OnInit {
     public sanitizer: DomSanitizer,
     private ng2ImgMax: Ng2ImgMaxService,
     private changeRef: ChangeDetectorRef,
-    private renderer:Renderer
+    private renderer:Renderer,
+    public messageService: MessageService
   ) {
     ChapterListService.AllChapters().then((chaps:Chapter[])=>{
       this.chapters = chaps;
@@ -186,7 +188,7 @@ export class ProfileComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.pageService.updatePageTitle('පැතිකඩ');
+    this.pageService.updatePageTitle(this.messageService.get('my_profile'));
     this.points = LearningPointsService.TOTAL_POINTS;
     /* this.userDB.getDatabase().find({
       selector : {
@@ -314,18 +316,18 @@ export class ProfileComponent implements OnInit {
           this.changeRef.markForCheck();
         }, 50);
           this.lineChartData = [
-            {data: xGrade, label: 'ලකුණු'},
+            {data: xGrade, label: this.messageService.get('marks')},
           ];
           this.changeRef.markForCheck();
         this.chart_loded = true;
       } else {
-        this.chart_msg = 'පරික්ෂණ දත්ත නොමැත';
+        this.chart_msg = this.messageService.get('no_data');
       }
 
       this.changeRef.markForCheck();
     }).catch(r=>{
       console.log(r);
-      this.chart_msg = 'පරික්ෂණ දත්ත නොමැත';
+      this.chart_msg = this.messageService.get('no_data');
       this.changeRef.markForCheck();
     });
 

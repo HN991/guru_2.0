@@ -1,5 +1,6 @@
 import { Component, OnInit, Input, EventEmitter } from '@angular/core';
 import { Question } from '../../services/chapter-question-bank.service';
+import { MessageService} from '../../services/message.service';
 
 @Component({
   selector: 'quiz-review',
@@ -12,7 +13,9 @@ export class ReviewComponent implements OnInit {
   showAnswers:boolean = false;
   emitter:EventEmitter<any> = new EventEmitter();
 
-  constructor() { }
+  constructor(
+    public messageService: MessageService
+  ) { }
 
   ngOnInit() {
   }

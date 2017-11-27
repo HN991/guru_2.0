@@ -6,7 +6,7 @@
       <!--<img *ngIf="SVGRect == 'undefined'" src="assets/instruction.gif" />
       <div *ngIf="SVGRect != 'undefined'" style="width: 250px; height: 250px; margin: 0 auto;" id="img-instruction"></div>-->
         <div>
-            <h3 i18n="Header text@@headerHomeTxt">ඔබට පරිශීලනය කිරීමට අවශ්‍ය පාඩම,<br /> දී ඇති පාඩම් මාලාව අතුරින් තෝරන්න.</h3>
+            <h3 i18n="Header text@@headerHomeTxt">{{messageService.get('select_given_unit_1')}}<br /> {{messageService.get('select_given_unit_2')}}</h3>
         </div>
     </span>
 

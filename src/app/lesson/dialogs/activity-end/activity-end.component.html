@@ -4,7 +4,7 @@
   </div>
   <div class="contentArea">
     <div class="text">{{text}}</div>
-    <div class="back" (click)="response(false)" tapSound="button" i18n="Activity Button text@@actvtyendBtn1">ආපසු</div>
-    <div class="next" (click)="response(true)" tapSound="button" i18n="Activity Button text@@actvtyendBtn2">ඉදිරියට</div>
+    <div class="back" (click)="response(false)" tapSound="button" i18n="Activity Button text@@actvtyendBtn1">{{messageService.get('back')}}</div>
+    <div class="next" (click)="response(true)" tapSound="button" i18n="Activity Button text@@actvtyendBtn2">{{messageService.get('go')}}</div>
   </div>
 </div>

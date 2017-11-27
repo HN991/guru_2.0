@@ -2,6 +2,7 @@ import {ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit, ViewChild
 import {MdDialog, MdDialogRef, MdInputModule, MdSelect} from '@angular/material';
 //import {TagsService} from "../../tags-add-dialog.service";
 import {UserdbService} from '../../../../../services/userdb.service';
+import { MessageService } from '../../../../../services/message.service';
 
 @Component({
   selector: 'app-tags-add', 
@@ -27,7 +28,10 @@ export class TagsAddComponent implements OnInit {
   @ViewChild('colorselect')colorSelect : MdSelect;
   @ViewChild('tagname')tagname : any;
 
-  constructor(public dialogRef : MdDialogRef < TagsAddComponent >) {}
+  constructor(
+    public dialogRef : MdDialogRef < TagsAddComponent >,
+    public messageService: MessageService
+  ) {}
 
   ngOnInit() {
     /* TagsService.getAllTags().then((val:any)=>{

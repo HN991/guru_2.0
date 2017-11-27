@@ -28,7 +28,7 @@ export class VideoComponent implements ContentComponentInterface, OnDestroy {
 
   constructor(
     public http: Http,
-    private messageService: MessageService,
+    public messageService: MessageService,
     private changeRef: ChangeDetectorRef,
     private learningPointsService: LearningPointsService
     ){

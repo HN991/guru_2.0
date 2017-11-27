@@ -15,6 +15,8 @@ import 'tinymce/plugins/paste';
 import 'tinymce/plugins/table';
 import 'tinymce/plugins/advlist';
 
+import { MessageService} from '../../services/message.service';
+
 declare var tinymce: any;
 
 @Component({
@@ -51,7 +53,9 @@ export class StudenttextbookComponent implements OnInit {
   constructor(public dialogRef: MdDialogRef<StudenttextbookComponent>,
     private changeRef:ChangeDetectorRef,
     public http: Http,
-    private userDB: UserdbService) { 
+    private userDB: UserdbService,
+    public messageService: MessageService
+  ) { 
   }
   editor;
  

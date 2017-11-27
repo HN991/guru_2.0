@@ -6,19 +6,19 @@
       <button md-raised-button class="bgc-gray-300" *ngIf="data" 
           (click)="lessonExam(data.id)" tapSound="button" style="width: 180px; min-width: 180px">
         <img src="assets/icons/main_exam.svg" style="width: 72px; float: left">
-        <p class="mobile-hide" i18n="Paragraph text@@crsParaTxt1">පාඩම් පරීක්ෂණය</p>
+        <p class="mobile-hide" i18n="Paragraph text@@crsParaTxt1">{{messageService.get('quiz')}}</p>
       </button>
       <button md-raised-button (click)="openDialog()" class="bgc-gray-300" tapSound="button"
       *ngIf="data && data.links && data.links.length > 0">
         <img src="assets/icons/helpers.svg" style="width: 72px; float: left">
-        <p class="mobile-hide" i18n="Paragraph text@@crsParaTxt2">අතිරේක ඉගෙනුම් ආධාරක</p>
+        <p class="mobile-hide" i18n="Paragraph text@@crsParaTxt2">{{messageService.get('external_resource')}}</p>
       </button>
     </div>
   </div>
 
   <div id="section2">
     <br>
-    <h3 class="md-headline tc-grey-50" i18n="Header text@@crsHeaderTxt">පාඩමේ අනු කොටස්</h3>
+    <h3 class="md-headline tc-grey-50" i18n="Header text@@crsHeaderTxt">{{messageService.get('sub_units')}}</h3>
     <div layout="row">
       <div flex="100">
 
@@ -35,7 +35,7 @@
 
   <div id="section1" style="margin-bottom: 15px;">
 
-    <h3 class="md-headline tc-grey-50" i18n="Sub-header text@@crsParaTxtSubHed">ඉගෙනුම් පල</h3>
+    <h3 class="md-headline tc-grey-50" i18n="Sub-header text@@crsParaTxtSubHed">{{messageService.get('lesson_objectives')}}</h3>
 
     <div layout="row">
       <div flex="30" *ngIf="poster !== false">

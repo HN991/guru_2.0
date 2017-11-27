@@ -2,4 +2,7 @@
   <div *ngIf="timer.timerAvailable == true" id="clock">
     <md-icon class="tc-blue-600">timer</md-icon> {{time}}
   </div>
+  <button md-raised-button primary id="submit" 
+  (click)="exit()" tapSound="button"  class="btn" color="warn" 
+  i18n="Cancel button text@@quizMainCancelTxt">{{messageService.get('quit_2')}}</button>
 </div>

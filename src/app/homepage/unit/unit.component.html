@@ -5,12 +5,12 @@
 
     <button md-raised-button class="text-upper" (click)="startShortNote()" tapSound="button">
     <img src="assets/icons/lesson-info-header/short_notes.png" />
-    <span class="mobile-hide" i18n="Span text@@spanUnitShrtNtTxt">කෙටි සටහන් </span>
+    <span class="mobile-hide" i18n="Span text@@spanUnitShrtNtTxt">{{messageService.get('short_note')}} </span>
     </button>
 
     <button md-raised-button class="text-upper" (click)="startActivities()" tapSound="button">
       <img src="assets/icons/lesson-info-header/activites.png" />
-      <span class="mobile-hide" i18n="Span text@@spanUnitActvtTxt">ක්‍රියාකාරකම</span>
+      <span class="mobile-hide" i18n="Span text@@spanUnitActvtTxt">{{messageService.get('activity')}}</span>
     </button>
 
   </div>

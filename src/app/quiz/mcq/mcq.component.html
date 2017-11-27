@@ -26,10 +26,10 @@
       </div>
       <br/>
       <!-- Button Layer -->
-      <button *ngIf="!question.isAnswered"  (click)="doShowAnswer()" i18n="Quiz button text@@quizMcqBtn1">Show Answer</button>
-      <button *ngIf="question.isAnswered"  (click)="doExplanation()" i18n="Quiz button text@@quizMcqBtn2">Explanation</button>
-      <button *ngIf="current_id != 1" (click)="doPrevQuestion()" i18n="Quiz button text@@quizMcqBtn3">Previous Question</button>
-      <button *ngIf="current_id != question_bank.length" (click)="doNextQuestion()" i18n="Quiz button text@@quizMcqBtn4">Next Question</button>
+      <button *ngIf="!question.isAnswered"  (click)="doShowAnswer()" i18n="Quiz button text@@quizMcqBtn1">{{messageService.get('show_answer')}}</button>
+      <button *ngIf="question.isAnswered"  (click)="doExplanation()" i18n="Quiz button text@@quizMcqBtn2">{{messageService.get('explanation')}}</button>
+      <button *ngIf="current_id != 1" (click)="doPrevQuestion()" i18n="Quiz button text@@quizMcqBtn3">{{messageService.get('previous_question')}}</button>
+      <button *ngIf="current_id != question_bank.length" (click)="doNextQuestion()" i18n="Quiz button text@@quizMcqBtn4">{{messageService.get('next_question')}}</button>
 
       <!-- Explanation Layer -->
       <div *ngIf="isExplained" [innerHTML] ="question.explanation" >

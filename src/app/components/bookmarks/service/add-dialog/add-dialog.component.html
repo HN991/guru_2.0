@@ -1,12 +1,12 @@
 <p i18n="Dialog text@@dialogParaTxt">
-  පොත් සළකුණ
+  {{messageService.get('bookmark')}}
 </p>
 
   <md-input-container>
-    <input mdInput placeholder="නම" value="{{defaultValue}}" #bookmarkName>
+    <input mdInput placeholder="{{messageService.get('name')}}" value="{{defaultValue}}" #bookmarkName>
   </md-input-container>
 
 <p>
-  <button md-button (click)="dialogRef.close(bookmarkName.value)" ><md-icon>add</md-icon> <span i18n="Button text@@dialogBtnTxt1">එක් කරන්න</span></button>
-  <button md-button (click)="dialogRef.close(false)" i18n="Button text@@dialogBtnTxt2">අවලංගු කරන්න </button>
+  <button md-button (click)="dialogRef.close(bookmarkName.value)" ><md-icon>add</md-icon> <span i18n="Button text@@dialogBtnTxt1">{{messageService.get('add')}}</span></button>
+  <button md-button (click)="dialogRef.close(false)" i18n="Button text@@dialogBtnTxt2">{{messageService.get('cancel')}} </button>
 </p>
