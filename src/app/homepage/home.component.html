@@ -1,4 +1,6 @@
 <div class="center">
+
+
     <span id="info" *ngIf="!view">
         <img src="assets/images/instruction.gif"/>
       <!--<img *ngIf="SVGRect == 'undefined'" src="assets/instruction.gif" />
@@ -21,6 +23,14 @@
         <p>{{chapter.name}}</p>
       </div>
     </span>
+
+    <span>
+      <div class="btn-chapter" tapSound="button">
+      <img class="svg md-45" src="assets/icons/test.svg" style="height: 45px; width: auto"/>
+        <p>අවසන් පරීක්ෂණය</p>
+      </div>
+    </span>
+
   </div>
 
   <video #video loop autoplay style="display:none">

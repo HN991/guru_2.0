@@ -2,7 +2,7 @@ import { NgZone, Injectable, EventEmitter } from '@angular/core';
 import { AppDefaultsService } from './app-defaults.service';
 import * as PouchDB from 'pouchdb';
 import * as upsert from 'pouchdb-upsert';
-import PouchDBLoad from 'pouchdb-load';
+import * as PouchDBLoad from 'pouchdb-load';
 import 'rxjs/add/operator/toPromise';
 
 @Injectable()
@@ -36,7 +36,7 @@ export class PouchDBService {
         PouchDB.plugin(upsert);
         PouchDB.plugin(PouchDBLoad);
     }
-    
+
     public set databaseName(value:string){
         this._databaseName = value;
     }
@@ -120,7 +120,7 @@ export class PouchDBService {
     }
 
     private _sync(){
-        
+
     }
 
     public fetch() {
@@ -196,7 +196,7 @@ export class PouchDBService {
         });
     } */
 
-   
+
 
     public sync(remote: string) {
         PouchDBService.dbCount++;
@@ -237,7 +237,7 @@ export class PouchDBService {
     public getChangeListener() {
         return this.listener;
     }
-    
+
     public remove(doc){
         return this.database.remove(doc);
     }

@@ -33,7 +33,7 @@
 }
 
 #allCourses {
-  width: 75%;
+  width: 90%;
   z-index: 100;
   padding: 0 2%;
   padding-top: 2%;
@@ -45,7 +45,7 @@
     float: left;
     text-align: left;
     display: table;
-    width: 29%;
+    width: 21%;
     margin: 2% 2% 1%;
     font-size: 15px;
     color: #333;
@@ -87,11 +87,23 @@ width: 92%;
 
 }
 
-@media only screen and (max-width: 830px) {
+@media only screen and (max-width: 921px) {
+  #allCourses {
+    width: 100%;
+    padding: 0px;
+  }
+
   .btn-chapter {
     min-height: 70px !important;
   }
 }
+
+@media only screen and (max-width: 791px) {
+  .btn-chapter {
+    width: 29% !important;
+  }
+}
+
 
 @media only screen and (max-width: 639px) {
   .btn-chapter {
