@@ -126,10 +126,10 @@
         <div flex="30" class="my-lesson-menu" >
           <p class="menu-topic" i18n="Profile my lesson text@@profileParaLsn">{{messageService.get('my_lessons')}}</p>
           <md-list tapSound="button">
-            <md-list-item *ngIf="chapter" 
+            <md-list-item 
               [ngClass]="{'active':selectedChapter == 0}" 
               (click)="updateChart(0)"
-              [ngClass]="{'clicked': chapter.id == lineChartData.length }">Main Exam</md-list-item>
+              [ngClass]="{'clicked': chapter.id == lineChartData.length }" i18n="Final Exam@@finalExam">{{messageService.get('final_exam')}}</md-list-item>
 
             <span *ngFor="let chapter of chapters">
             <md-list-item *ngIf="chapter" 

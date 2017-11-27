@@ -328,21 +328,21 @@ export class UserdbService extends PouchDBService {
     })
   }
   
-  public updateSystem_Exam_grade(grade:any = 0){
-    this.get('systemQuizGrades').then( (kmap:any)=>{
+  public updateFinal_Exam_grade(grade:any = 0){
+    this.get('finalQuizGrades').then( (kmap:any)=>{
       if (!kmap) kmap = {grades:[]}
       if (!kmap.grades) kmap.grades = [];
       kmap.grades.push(grade);
-      this.put('systemQuizGrades', kmap).then(()=> this.knowledgeEvents.emit({}) );
+      this.put('finalQuizGrades', kmap).then(()=> this.knowledgeEvents.emit({}) );
     }).catch(r=>{
-      this.put('systemQuizGrades', {grades:[grade]}).then(()=> this.knowledgeEvents.emit({}) );
+      this.put('finalQuizGrades', {grades:[grade]}).then(()=> this.knowledgeEvents.emit({}) );
       console.log(r);
     });
   }
 
-  public getSystem_Exam_grade(){
+  public getFinal_Exam_grade(){
     return new Promise((resolve, reject) => {
-      this.get('systemQuizGrades').then((kmap:any)=>{
+      this.get('finalQuizGrades').then((kmap:any)=>{
         if (kmap.grades) {
           resolve (kmap.grades);
           return;

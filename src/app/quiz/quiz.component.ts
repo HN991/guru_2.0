@@ -218,15 +218,16 @@ export class QuizComponent implements OnInit, OnDestroy {
       }).catch(r=>console.log(r));
     } 
     else {
-      // loading system wide evaluation
+      // loading final wide evaluation
+      this.pageService.updatePageTitle(this.messageService.get('final_exam'));
       this.alertProgress = AlertService.showProgress();
       this.status = '_quiz';
-      this.userKey = "system_exam";
-      this._mainDB.get('system_quiz').then((r:any)=>{
+      this.userKey = "final_exam";
+      this._mainDB.get('final_quiz').then((r:any)=>{
         if (r.time) this.settings.time = r.time;
         if (r.maxgrade) this.settings.maxgrade = r.maxgrade;
         if (r.passgrade) this.settings.passgrade = r.passgrade;
-        this.getAllForSystemQuiz(r.selector, 1);
+        this.getAllForFinalQuiz(r.selector, 1);
         this.userDB.get(this.userKey+subPath).then((res:any)=>{
           if (res && res.tries) this.questionAttempts = res.tries+1;
         }).catch(r=>{
@@ -247,7 +248,7 @@ export class QuizComponent implements OnInit, OnDestroy {
 
   sysQuizProcessCount=0;
   sysQuiz = [];
-  private getAllForSystemQuiz(selectors, id){
+  private getAllForFinalQuiz(selectors, id){
     let limit = selectors[id];
     this.question_maxitems_count += limit;
     let length = Array.from(Object.keys(selectors)).length
@@ -263,7 +264,7 @@ export class QuizComponent implements OnInit, OnDestroy {
           this.alertProgress.close();
           this.noQuiz();
         });
-      } else this.getAllForSystemQuiz(selectors, id+1);
+      } else this.getAllForFinalQuiz(selectors, id+1);
     }).catch(r=>{
       console.log(r);
       this.sysQuizProcessCount++;
@@ -275,7 +276,7 @@ export class QuizComponent implements OnInit, OnDestroy {
           this.noQuiz();
           this.alertProgress.close();
         })
-      } else this.getAllForSystemQuiz(selectors, id+1);
+      } else this.getAllForFinalQuiz(selectors, id+1);
     });
   }
 
@@ -600,7 +601,7 @@ export class QuizComponent implements OnInit, OnDestroy {
     } else if (this.chapterid) {
       this.userDB.updateChapter_Exam_grade(this.chapterid, c_grade);
     } else {
-      this.userDB.updateSystem_Exam_grade(c_grade);      
+      this.userDB.updateFinal_Exam_grade(c_grade);      
     }
     let key:string = this.userKey+subPath;
     this.userDB.put(key, this.resultsData);
@@ -655,7 +656,7 @@ export class QuizComponent implements OnInit, OnDestroy {
       knowledgeColor: this.userDB.getKnowledgeColor(s_know)
     };
 
-    // if this is a system wide quiz ----------
+    // if this is a final wide quiz ----------
     if (this.chapterid === undefined) {
       let c_know = 0;
       let c_res = 0;

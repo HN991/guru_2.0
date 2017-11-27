@@ -109,6 +109,10 @@ export class HomeComponent implements AfterViewInit {
     this.router.navigate(['chapter', id]);
   }
 
+  finalExam(){
+    this.router.navigate(['quiz']);
+  }
+
   ngOnDestroy(){
     this.subscriptions.forEach(element => {
       element.unsubscribe();

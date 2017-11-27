@@ -25,9 +25,9 @@
     </span>
 
     <span>
-      <div class="btn-chapter" tapSound="button">
+      <div class="btn-chapter" tapSound="button" (click)="finalExam()" >
       <img class="svg md-45" src="assets/icons/test.svg" style="height: 45px; width: auto"/>
-        <p>අවසන් පරීක්ෂණය</p>
+        <p i18n="Final Exam@@finalExam">{{messageService.get('final_exam')}}</p>
       </div>
     </span>
 

@@ -259,7 +259,7 @@ export class ProfileComponent implements OnInit {
         this.changeRef.markForCheck();
       });
     } else {
-      this.userDB.getSystem_Exam_grade().then((grd:Array<any>)=>{
+      this.userDB.getFinal_Exam_grade().then((grd:Array<any>)=>{
         let labels:any = [""];
         let xGrade = [0];
 

@@ -108,4 +108,8 @@ export class SidebarComponent implements AfterViewInit {
   openChaptersPanel(){
     this.courses.open();
   }
+
+  finalExam(){
+    this.router.navigate(['quiz']);
+  }
 }

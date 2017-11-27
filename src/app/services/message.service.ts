@@ -153,6 +153,7 @@ export class MessageService {
     'my_profile' : 'පැතිකඩ',
     'quiz_3' : 'පරීක්ෂණය',
     'activities' : 'ක්‍රියාකාරකම්',
+    'final_exam' : 'අවසන් පරීක්ෂණය',
 
     'delete_confirmation' : 'මෙම ටැග් එක ඉවත් කිරීමට අවශ්‍ය බව ඔබට විශ්වාසද?',
 
