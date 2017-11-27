@@ -54,7 +54,7 @@ export class StudenttextbookComponent implements OnInit {
     private changeRef:ChangeDetectorRef,
     public http: Http,
     private userDB: UserdbService,
-    private messageService: MessageService
+    public messageService: MessageService
   ) { 
   }
   editor;

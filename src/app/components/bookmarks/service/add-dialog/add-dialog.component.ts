@@ -14,7 +14,7 @@ export class AddDialogComponent implements OnInit {
 
   constructor(
     public dialogRef: MdDialogRef<AddDialogComponent>,
-    private messageService: MessageService
+    public messageService: MessageService
   ) { }
 
   ngOnInit() {

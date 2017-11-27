@@ -41,7 +41,7 @@ export class LessoninfoComponent implements OnInit {
     private userDB: UserdbService,
     private changeRef: ChangeDetectorRef,
     private learningPointsService:LearningPointsService,
-    private messageService: MessageService
+    public messageService: MessageService
   ) 
     {
     this.subscriptions.push(

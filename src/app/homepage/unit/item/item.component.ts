@@ -15,7 +15,7 @@ export class LessonItemComponent implements OnInit {
 
   @Output() itemClick = new EventEmitter();
 
-  constructor(private messageService: MessageService) { }
+  constructor(public messageService: MessageService) { }
 
   ngOnInit() {}
 

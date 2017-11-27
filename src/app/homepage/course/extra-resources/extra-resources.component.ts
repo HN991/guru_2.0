@@ -11,7 +11,7 @@ export class ExtraResourcesComponent implements OnInit {
 
   links:Array<any>;
   
-  constructor(private messageService: MessageService) { }
+  constructor(public messageService: MessageService) { }
 
   ngOnInit() {
   }

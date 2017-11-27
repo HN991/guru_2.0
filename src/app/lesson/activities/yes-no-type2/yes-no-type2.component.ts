@@ -132,7 +132,7 @@ buttonGroup :any ={
 leftButton;
 rightButton;
 
-  constructor(private changeDetectorRef: ChangeDetectorRef, private pageService: PageService, private messageService: MessageService) {
+  constructor(private changeDetectorRef: ChangeDetectorRef, private pageService: PageService, public messageService: MessageService) {
     this.leftButton = "assets/question/yes-no2/default-left.png";
     this.rightButton = "assets/question/yes-no2/default-right.png";
   }

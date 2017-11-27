@@ -134,7 +134,7 @@ export class ProfileComponent implements OnInit {
     private ng2ImgMax: Ng2ImgMaxService,
     private changeRef: ChangeDetectorRef,
     private renderer:Renderer,
-    private messageService: MessageService
+    public messageService: MessageService
   ) {
     ChapterListService.AllChapters().then((chaps:Chapter[])=>{
       this.chapters = chaps;

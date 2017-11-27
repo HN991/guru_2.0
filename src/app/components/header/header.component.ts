@@ -77,7 +77,7 @@ export class HeaderComponent {
     private logginService : LogginService,
     private changeRef : ChangeDetectorRef,
     public sanitizer : DomSanitizer,
-    private messageService: MessageService) {
+    public messageService: MessageService) {
 
     this.color = this.colorPalette[0];
 

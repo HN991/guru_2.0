@@ -39,7 +39,7 @@ export class SidebarComponent implements AfterViewInit {
     private router: Router,
     private iconService: IconService,
     private changeRef: ChangeDetectorRef,
-    private messageService: MessageService
+    public messageService: MessageService
     ) {
   }
 

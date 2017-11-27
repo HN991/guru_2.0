@@ -50,7 +50,7 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
 
   constructor(
     private pageService: PageService,
-    private messageService: MessageService,
+    public messageService: MessageService,
     private learningPointsService: LearningPointsService,
     private changeRef: ChangeDetectorRef,
     public http: Http,

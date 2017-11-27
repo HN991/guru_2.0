@@ -104,7 +104,7 @@ export class YesNoComponent implements ContentComponentInterface,OnInit {
     private sanitization:DomSanitizer,
     private pageService: PageService,
     private changeDetectorRef: ChangeDetectorRef,
-    private messageService: MessageService
+    public messageService: MessageService
     ) {
     if (window['DeviceOrientationEvent']) window.addEventListener('deviceorientation', 
       (eventData:any)=>this.deviceOrientationHandler(eventData), false);

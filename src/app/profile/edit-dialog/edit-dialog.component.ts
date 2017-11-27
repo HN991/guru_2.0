@@ -42,7 +42,7 @@ unameerr:any;
     private ng2ImgMax: Ng2ImgMaxService,
     public sanitizer: DomSanitizer,
     private userdbService :UserdbService,
-    private messageService: MessageService
+    public messageService: MessageService
   ) { 
     this.isLoggedGuest=LogginService._isLoggedGuest;
   }

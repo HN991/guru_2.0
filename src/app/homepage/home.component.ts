@@ -46,7 +46,7 @@ export class HomeComponent implements AfterViewInit {
     private chapterListService: ChapterListService,
     private learningPointsService: LearningPointsService,
     private changeDetectorRef: ChangeDetectorRef,
-    private messageService: MessageService
+    public messageService: MessageService
   ){
 
     // UserdbService.getInstance().then((inst:UserdbService)=>{

@@ -30,7 +30,7 @@ export class TagsAddComponent implements OnInit {
 
   constructor(
     public dialogRef : MdDialogRef < TagsAddComponent >,
-    private messageService: MessageService
+    public messageService: MessageService
   ) {}
 
   ngOnInit() {

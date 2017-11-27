@@ -94,7 +94,7 @@ export class ViewComponent implements AfterViewInit {
     private adaptiveService: AdaptiveLearningService,
     private overlayNotpadService: OverlayNotpadService,
     private userdbService: UserdbService,
-    private messageService: MessageService,
+    public messageService: MessageService,
     private changeRef: ChangeDetectorRef,
     private learningPointsService: LearningPointsService
     ){

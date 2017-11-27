@@ -21,7 +21,7 @@ export class QuizResultComponent implements OnInit {
 
   constructor(
     private changeRef:ChangeDetectorRef,
-    private messageService: MessageService
+    public messageService: MessageService
   ) { }
 
   ngOnInit() {

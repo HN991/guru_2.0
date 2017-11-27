@@ -95,7 +95,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
     private userDB: UserdbService,
     private bookmarkService: BookmarkService,
     private tagsService: TagsService,
-    private messageService: MessageService
+    public messageService: MessageService
     ) {
       iconService.addSvgIcon('brush', 'assets/icons/higligter.svg');
 

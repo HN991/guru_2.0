@@ -99,7 +99,7 @@ export class QuizComponent implements OnInit, OnDestroy {
       private router: Router,
       private userDB: UserdbService,
       private learningPointsService: LearningPointsService,
-      private messageService: MessageService) 
+      public messageService: MessageService) 
     {
   }
   

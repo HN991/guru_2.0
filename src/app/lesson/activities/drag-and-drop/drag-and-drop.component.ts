@@ -82,7 +82,7 @@ confirm:boolean=false;
   dropBoxes:any;
   fullscreen:Subscription;
 
-  constructor(private dragulaService: DragulaService, private pageService: PageService,private changeDetectorRef: ChangeDetectorRef,private messageService: MessageService) {
+  constructor(private dragulaService: DragulaService, private pageService: PageService,private changeDetectorRef: ChangeDetectorRef,public messageService: MessageService) {
  this.correctImagesrc = "assets/question/buttonGroup/theme1/correctAnswerDisable.png";
   }
 

@@ -24,7 +24,7 @@ export class TagsComponent  {
     private tagsService: TagsService,
     private router: Router,
     private changeRef: ChangeDetectorRef,
-    private messageService: MessageService
+    public messageService: MessageService
   ){
     this.alltags = TagsService.alltags;
     this.subscriptions.push(

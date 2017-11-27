@@ -37,7 +37,7 @@ export class CourseComponent implements OnInit {
     private http: Http,
     private changeRef: ChangeDetectorRef,
     public dialog: MdDialog,
-    private messageService: MessageService
+    public messageService: MessageService
   ) {
   }
 

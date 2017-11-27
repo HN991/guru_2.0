@@ -8,7 +8,7 @@ import { RouterModule, CanDeactivate, ActivatedRouteSnapshot, RouterStateSnapsho
 
 @Injectable()
 export class DeactivateGuardService implements CanDeactivate<QuizComponent> {
-    constructor(private messageService: MessageService, private pageService: PageService){};
+    constructor(public messageService: MessageService, private pageService: PageService){};
 
     canDeactivate(): Observable<boolean>|Promise<boolean>|boolean {
         return new Promise((resolve, reject)=> {

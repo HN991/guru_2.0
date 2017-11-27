@@ -37,7 +37,7 @@ export class MCQComponent{
   constructor(private sanitizer: DomSanitizer, 
     private mcqService: MCQService,
     private changeRef: ChangeDetectorRef,
-    private messageService: MessageService
+    public messageService: MessageService
   ){
     this.safeDefaultStyle = this.sanitizer.bypassSecurityTrustStyle('');
     this.safePickStyle = this.sanitizer.bypassSecurityTrustStyle('background-color:#344273;');

@@ -63,7 +63,7 @@ export class EndComponent implements OnInit {
     this.changeRef.markForCheck();
   }
 
-  constructor(private router: Router, private changeRef:ChangeDetectorRef, private messageService: MessageService) { }
+  constructor(private router: Router, private changeRef:ChangeDetectorRef, public messageService: MessageService) { }
 
   
 

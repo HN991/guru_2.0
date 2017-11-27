@@ -14,7 +14,7 @@ export class ReviewComponent implements OnInit {
   emitter:EventEmitter<any> = new EventEmitter();
 
   constructor(
-    private messageService: MessageService
+    public messageService: MessageService
   ) { }
 
   ngOnInit() {

@@ -13,7 +13,7 @@ export class ActivityEndComponent implements OnInit {
   constructor(
     public dialogRef: MdDialogRef<ActivityEndComponent>,
     private changeRef:ChangeDetectorRef,
-    private messageService: MessageService
+    public messageService: MessageService
 ) { }
 
   ngOnInit() {

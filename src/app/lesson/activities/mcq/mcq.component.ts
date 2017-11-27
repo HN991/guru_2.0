@@ -99,7 +99,7 @@ buttonScale :number=0;
 userFeedback  =false;
 correctImagesrc;
 backImagesrc;
-  constructor(private pageService: PageService,private changeDetectorRef: ChangeDetectorRef, private messageService: MessageService) { 
+  constructor(private pageService: PageService,private changeDetectorRef: ChangeDetectorRef, public messageService: MessageService) { 
     this.correctImagesrc = "assets/question/buttonGroup/theme1/correctAnswerDisable.png";
   }
 

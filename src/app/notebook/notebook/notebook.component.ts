@@ -57,7 +57,7 @@ getdataTextbook:any={
 "lessonname":"",
 "data":""
 };
-  constructor(private userDB: UserdbService, private changeRef:ChangeDetectorRef, private messageService: MessageService) {
+  constructor(private userDB: UserdbService, private changeRef:ChangeDetectorRef, public messageService: MessageService) {
     ChapterListService.AllChapters().then((chaps:Chapter[])=>{
       this.chapters = chaps;
       this.changeRef.markForCheck();
