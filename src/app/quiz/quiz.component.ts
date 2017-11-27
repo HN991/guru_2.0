@@ -702,7 +702,7 @@ export class QuizComponent implements OnInit, OnDestroy {
     res['pattern'] = pattern;
     this.userDB.put(log, res);
     this.userDB.updateUnitKnowledge(s_c, s_u, _sd.knowledge, Number(_sd.result));
-    if (this.unitid !== undefined) this.unitFeedBack.push(_sd);
+    if (this.unitid === undefined && this.chapterid !== undefined) this.unitFeedBack.push(_sd);
 
     this.changeRef.markForCheck();
   }
