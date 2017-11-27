@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, OnInit, AfterViewInit, ViewChild } from '@angular/core';
 import { MdDialog, MdDialogRef, MdInputModule, MdCheckbox } from '@angular/material';
+import { MessageService} from '../../services/message.service';
 
 @Component({
   selector: 'app-intro',
@@ -11,7 +12,10 @@ export class IntroComponent implements OnInit {
 
   @ViewChild('check') check:MdCheckbox;
 
-  constructor(public dialogRef: MdDialogRef<IntroComponent>) { }
+  constructor(
+    public dialogRef: MdDialogRef<IntroComponent>,
+    private messageService: MessageService
+  ) { }
 
   ngOnInit() {
   }

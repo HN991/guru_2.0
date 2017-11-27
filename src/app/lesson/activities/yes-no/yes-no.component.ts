@@ -4,6 +4,7 @@ import { ContentComponentInterface, ContentDirective, ContentItem }    from '../
 import { DomSanitizer, SafeHtml, SafeUrl, SafeStyle } from '@angular/platform-browser';
 import { Subscription} from 'rxjs/Subscription';
 import { PageService } from './../../../services/page.service';
+import { MessageService} from '../../../services/message.service';
 /*import { DeviceMotion, DeviceMotionAccelerationData, 
   DeviceMotionAccelerometerOptions } from '@ionic-native/device-motion';
 */
@@ -102,7 +103,8 @@ export class YesNoComponent implements ContentComponentInterface,OnInit {
     //private deviceMotion: DeviceMotion
     private sanitization:DomSanitizer,
     private pageService: PageService,
-    private changeDetectorRef: ChangeDetectorRef
+    private changeDetectorRef: ChangeDetectorRef,
+    private messageService: MessageService
     ) {
     if (window['DeviceOrientationEvent']) window.addEventListener('deviceorientation', 
       (eventData:any)=>this.deviceOrientationHandler(eventData), false);

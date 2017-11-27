@@ -2,6 +2,7 @@ import { Component, Input, Output, NgModule, EventEmitter, ChangeDetectionStrate
 import { DomSanitizer } from '@angular/platform-browser';
 import { MCQService } from './services/mcq.service';
 import { ChapterListService } from '../../services/coursedb.service';
+import { MessageService} from '../../services/message.service';
 
 @Component({
   selector: 'mcq-window',
@@ -35,7 +36,8 @@ export class MCQComponent{
 
   constructor(private sanitizer: DomSanitizer, 
     private mcqService: MCQService,
-    private changeRef: ChangeDetectorRef
+    private changeRef: ChangeDetectorRef,
+    private messageService: MessageService
   ){
     this.safeDefaultStyle = this.sanitizer.bypassSecurityTrustStyle('');
     this.safePickStyle = this.sanitizer.bypassSecurityTrustStyle('background-color:#344273;');

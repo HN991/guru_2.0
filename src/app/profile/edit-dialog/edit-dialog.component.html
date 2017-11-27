@@ -1,10 +1,10 @@
-<h3 i18n="Profile header text@@editPrflHdrTxt">ප්‍රොෆයිලය සංස්කරණය කරන්න</h3>
+<h3 i18n="Profile header text@@editPrflHdrTxt">{{messageService.get('edit_profile')}}</h3>
 
 <div class="container">    
 <div class="left-box">
     <div class="form-container">
         <md-input-container class="full-width">
-            <input mdInput placeholder="මුල් නම" id="fullname" value="{{fullname}}">
+            <input mdInput placeholder="{{messageService.get('first_name')}}" id="fullname" value="{{fullname}}">
           </md-input-container>
     
           <p style="color:red">
@@ -14,7 +14,7 @@
     
         <div class="form-container">
             <md-input-container class="full-width">
-                <input mdInput placeholder="පාසැල" id="school" value="{{school}}">
+                <input mdInput placeholder="{{messageService.get('school')}}" id="school" value="{{school}}">
               </md-input-container>
               <p style="color:red">
                   {{schoolerr}}
@@ -23,7 +23,7 @@
         
     <div class="form-container">
         <md-input-container class="full-width">
-            <input mdInput type="date" placeholder="උපන්දිනය" id="bday" value="{{birthday}}">
+            <input mdInput type="date" placeholder="{{messageService.get('birth_day')}}" id="bday" value="{{birthday}}">
           </md-input-container>
     
           <p style="color:red">
@@ -36,7 +36,7 @@
 <div class="right-box">
     <div class="form-container">
         <md-input-container class="full-width">
-            <input mdInput type=email placeholder="විද්‍යුත් තැපෑල" id="email" value="{{email}}">
+            <input mdInput type=email placeholder="{{messageService.get('email')}}" id="email" value="{{email}}">
           </md-input-container>
     
           <p style="color:red">
@@ -45,7 +45,7 @@
     </div>
     <div class="form-container">
         <md-input-container class="full-width">
-            <input mdInput type="number" placeholder="ශ්‍රේණිය" (focusout)="gradeCheck()" id="grade" value="{{grade}}">
+            <input mdInput type="number" placeholder="{{messageService.get('grade')}}" (focusout)="gradeCheck()" id="grade" value="{{grade}}">
           </md-input-container>
           <p style="color:red">
               {{gradeerr}}
@@ -60,7 +60,7 @@
 
 
 <h5 *ngIf="!isLoggedGuest">
-    <md-checkbox [checked]="changePasswd" (change)="changePasswd = !changePasswd" i18n="Change password text@@editProPswrdTxt">මුරපදය වෙනස් කරන්න</md-checkbox>
+    <md-checkbox [checked]="changePasswd" (change)="changePasswd = !changePasswd" i18n="Change password text@@editProPswrdTxt">{{messageService.get('change_password')}}</md-checkbox>
 </h5>
 
 
@@ -76,7 +76,7 @@
     <div class="left-box">
         <div class="form-container">
             <md-input-container class="full-width">
-                <input mdInput type="password" placeholder="පැරණි මුරපදය" id="oldpassword">
+                <input mdInput type="password" placeholder="{{messageService.get('old_password')}}" id="oldpassword">
             </md-input-container>
             <p style="color:red">{{oldpwderr}}</p>
         </div>
@@ -89,7 +89,7 @@
     <div class="right-box">
         <div class="form-container">
         <md-input-container class="full-width">
-            <input mdInput type="password" placeholder="මුරපදය යළි ටයිප් කරන්න" id="newpass2">
+            <input mdInput type="password" placeholder="{{messageService.get('re_password')}}" id="newpass2">
         </md-input-container>
         </div>
     </div>
@@ -97,7 +97,7 @@
     <div class="left-box">
         <div class="form-container">
             <md-input-container class="full-width">
-                <input mdInput type="password" placeholder="නව මුරපදය" id="newpass">
+                <input mdInput type="password" placeholder="{{messageService.get('new_password')}}" id="newpass">
             </md-input-container>
             <p style="color:red">
                 {{pwderr}}
@@ -112,21 +112,21 @@
 
 
 <h5 *ngIf="isLoggedGuest">
-    <md-checkbox [checked]="syncuseronline" (change)="syncuseronline = !syncuseronline">Register profile</md-checkbox>
+    <md-checkbox [checked]="syncuseronline" (change)="syncuseronline = !syncuseronline">{{messageService.get('register_profile')}}</md-checkbox>
 </h5>
 
 <div class="container" *ngIf="syncuseronline && isLoggedGuest"> 
     <div class="left-box">
          <div class="form-container">
             <md-input-container class="full-width" [ngClass]="{'mat-input-invalid':unameerr}">
-            <input mdInput type="text" placeholder="පරිශීලක නම *" id="uname" (focusout)="usernameCheck()" 
+            <input mdInput type="text" placeholder="{{messageService.get('user_name')}}" id="uname" (focusout)="usernameCheck()" 
             name="username">
             <small *ngIf="unameerr">{{unameerr}}</small>
           </md-input-container>
         </div>
         <div class="form-container">
             <md-input-container class="full-width">
-                <input mdInput type="password" placeholder="මුරපදය" id="newpass">
+                <input mdInput type="password" placeholder="{{messageService.get('password')}}" id="newpass">
             </md-input-container>
             <p style="color:red">
                 {{pwderr}}
@@ -136,7 +136,7 @@
      <div class="right-box">
         <div class="form-container">
             <md-input-container class="full-width">
-                <input mdInput type="password" placeholder="මුරපදය යළි ටයිප් කරන්න" id="oldpass">
+                <input mdInput type="password" placeholder="{{messageService.get('re_password')}}" id="oldpass">
             </md-input-container>
         </div>
     </div>
@@ -145,10 +145,10 @@
 
 <div class="container">
   <button md-button class="bgc-blue-500 tc-blue-50" (click)="save()" tapSound="button" i18n="Save button text@@editProSaveBtn">
-    සුරකින්න
+    {{messageService.get('save')}}
   </button>
   <button md-button class="bgc-grey-400" (click)="dialogRef.close(false)" tapSound="button" i18n="Cancel button text@@editProCancelBtn">
-    අවලංගු කරන්න
+    {{messageService.get('cancel')}}
   </button>
 </div>
 

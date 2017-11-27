@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 import { List } from 'immutable';
+import { MessageService} from '../../../services/message.service';
 
 @Component({
   selector: 'home-lesson-item',
@@ -14,7 +15,7 @@ export class LessonItemComponent implements OnInit {
 
   @Output() itemClick = new EventEmitter();
 
-  constructor() { }
+  constructor(private messageService: MessageService) { }
 
   ngOnInit() {}
 

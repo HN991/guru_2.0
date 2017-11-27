@@ -13,6 +13,7 @@ import { TdExpansionPanelComponent, TdExpansionPanelGroupComponent }    from '@c
 import { LearningPointsService } from '../../services/learning-points.service';
 import { Unit } from '../../models/unit.model';
 import { Lesson } from '../../models/lesson.model';
+import { MessageService} from '../../services/message.service';
 
 //import bodymovin    from 'bodymovin';
 
@@ -39,7 +40,9 @@ export class LessoninfoComponent implements OnInit {
     private pageService: PageService,
     private userDB: UserdbService,
     private changeRef: ChangeDetectorRef,
-    private learningPointsService:LearningPointsService) 
+    private learningPointsService:LearningPointsService,
+    private messageService: MessageService
+  ) 
     {
     this.subscriptions.push(
       ChapterListService.events.subscribe(r=>{

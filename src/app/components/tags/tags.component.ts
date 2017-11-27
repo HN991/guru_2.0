@@ -4,6 +4,8 @@ import { TagsService } from './service/tags-add-dialog.service';
 import { Router, ActivatedRoute, Params } from '@angular/router';
 import { UserdbService } from '../../services/userdb.service';
 import { AlertService } from '../../services/alert/alert.service';
+import { MessageService } from '../../services/message.service';
+
 @Component({
   selector: 'app-tags',
   templateUrl: './tags.component.html',
@@ -21,7 +23,8 @@ export class TagsComponent  {
   constructor(
     private tagsService: TagsService,
     private router: Router,
-    private changeRef: ChangeDetectorRef
+    private changeRef: ChangeDetectorRef,
+    private messageService: MessageService
   ){
     this.alltags = TagsService.alltags;
     this.subscriptions.push(
@@ -42,7 +45,7 @@ export class TagsComponent  {
   removetag(k){
     this.selecttag = this.alltags[k];
     if (this.selecttag.link !== undefined && this.selecttag.link.length > 0){
-      AlertService.alert("","මෙම ටැග් එක ඉවත් කිරීමට අවශ්‍ය බව ඔබට විශ්වාසද?", 
+      AlertService.alert("",this.messageService.get('delete_confirmation'), 
         [AlertService.BTN_YES, AlertService.BTN_NO]).then(rep=>{
           if (rep == AlertService.BTN_YES) this.tagsService.removetag(this.selecttag);
         });

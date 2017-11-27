@@ -4,7 +4,7 @@ import { ContentComponentInterface, ContentDirective, ContentItem }    from '../
 import { DomSanitizer, SafeHtml, SafeUrl, SafeStyle } from '@angular/platform-browser';
 import { Subscription} from 'rxjs/Subscription';
 import { PageService } from './../../../services/page.service';
-
+import { MessageService} from '../../../services/message.service';
 
 @Component({
   selector: 'app-short-answer',
@@ -88,8 +88,11 @@ backImagesrc:string="";
 correctImagesrc:string="";
 buttonScale :number=0;
 
-  constructor(private pageService: PageService,
-    private changeDetectorRef: ChangeDetectorRef) {
+  constructor(
+    private pageService: PageService,
+    private changeDetectorRef: ChangeDetectorRef,
+    private messageService: MessageService
+  ) {
        this.correctImagesrc = "assets/question/buttonGroup/theme1/correctAnswerDisable.png";
      
      }

@@ -5,6 +5,8 @@ import { ContentComponentInterface, ContentDirective, ContentItem }    from '../
 import { DragulaService } from 'ng2-dragula/ng2-dragula';
 import { Subscription} from 'rxjs/Subscription';
 import { PageService } from './../../../services/page.service';
+import { MessageService} from '../../../services/message.service';
+
 @Component({
   selector: 'app-drag-and-drop',
   templateUrl: './drag-and-drop.component.html',
@@ -80,7 +82,7 @@ confirm:boolean=false;
   dropBoxes:any;
   fullscreen:Subscription;
 
-  constructor(private dragulaService: DragulaService, private pageService: PageService,private changeDetectorRef: ChangeDetectorRef) {
+  constructor(private dragulaService: DragulaService, private pageService: PageService,private changeDetectorRef: ChangeDetectorRef,private messageService: MessageService) {
  this.correctImagesrc = "assets/question/buttonGroup/theme1/correctAnswerDisable.png";
   }
 

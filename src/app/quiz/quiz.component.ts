@@ -64,7 +64,7 @@ export class QuizComponent implements OnInit, OnDestroy {
 
   @Input() quizcount:any = 0;
 
-  status:string = "පූරණය වෙමින් ..."
+  status:string = this.messageService.get('loading');
 
   quizExceptions:Array<any> = [];
   AdaptiveLearningService
@@ -104,7 +104,7 @@ export class QuizComponent implements OnInit, OnDestroy {
   }
   
   ngOnInit() {
-    this.pageService.updatePageTitle('පරීක්ෂණය');
+    this.pageService.updatePageTitle(this.messageService.get('quiz_3'));
     this.changeRef.markForCheck();
   }
 
@@ -527,8 +527,8 @@ export class QuizComponent implements OnInit, OnDestroy {
       settings      : this.settings,
       answerPattern : this.answerPattern,
       extrafeedback : '',
-      feedback      : isPassed ? 'සුබ පැතුම්. මෙම පාඩම සම්බන්දයෙන් ඔබගේ දැනුම ඉහල මට්ටමක පවතී.' :
-                                'මෙම පාඩම සම්බන්දයෙන් ඔබගේ දැනුම සාමාන්‍ය මට්ටමක පවතී.'
+      feedback      : isPassed ? this.messageService.get('congratulations') : this.messageService.get('not_congratulations')
+                                
     };
 
     this.data.marks = this.resultsData.marks;

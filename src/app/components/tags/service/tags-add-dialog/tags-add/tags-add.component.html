@@ -1,6 +1,6 @@
 <div>
 
-  <p style="margin-top: 4px; font-size: 14px;" i18n="Tags text@@tagParaTxt1">ටැගයක් එකතු කරන්න</p>
+  <p style="margin-top: 4px; font-size: 14px;" i18n="Tags text@@tagParaTxt1">{{messageService.get('add_a_tag')}}</p>
 
   <div class="tags-div">
     <button md-button *ngFor="let tag of tags" class="tag-btn" tapSound="button" (click)="selectTag(tag._id, tag.color)" value="{{tag._id}}">{{tag._id}}
@@ -12,11 +12,11 @@
 
   <form class="add-newtag-form">
     <md-input-container class="full-width">
-      <input type="text" mdInput #tagname placeholder="අලුතින් නිර්මාණය කරන්න">
+      <input type="text" mdInput #tagname placeholder="{{messageService.get('create_new')}}">
     </md-input-container>
   </form>
 
-  <P class="color-picker-topic" i18n="Color text@@tagParaTxt2">වර්ණයක් තෝරන්න</P>
+  <P class="color-picker-topic" i18n="Color text@@tagParaTxt2">{{messageService.get('select_color')}}</P>
 
   <div #colorselect floatPlaceholder="never" class="header-select-color" tapSound="button">
 
@@ -27,7 +27,7 @@
   </div>
 
   <div class="btn-area">
-    <button md-button tapSound="button" (click)="addtag()" class="btn" tapSound="button" i18n="Tags Button text@@tagBtnTxt1">එක් කරන්න</button>
-    <button md-button class="remove" (click)="dialogRef.close(false)" class="btn" tapSound="button" i18n="Tags button text@@tagBtnTxt2">අවලංගු කරන්න </button>
+    <button md-button tapSound="button" (click)="addtag()" class="btn" tapSound="button" i18n="Tags Button text@@tagBtnTxt1">{{messageService.get('add')}}</button>
+    <button md-button class="remove" (click)="dialogRef.close(false)" class="btn" tapSound="button" i18n="Tags button text@@tagBtnTxt2">{{messageService.get('cancel')}} </button>
   </div>
 </div>

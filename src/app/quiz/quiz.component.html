@@ -14,9 +14,9 @@
                         <br/>
                         <div id="actions" style="text-align: center; width: 80%; margin-left: 10%">
                             <button flex="70" *ngIf="reviewMode == false" md-raised-button primary id="submit"
-                            class="btn bgc-blue-600 tc-grey-50" (click)="submitAnswer()" tapSound="button" i18n="Submit button text@@quizMainSubmitTxt">තහවුරු කරන්න</button>
+                            class="btn bgc-blue-600 tc-grey-50" (click)="submitAnswer()" tapSound="button" i18n="Submit button text@@quizMainSubmitTxt">{{messageService.get('confirm')}}</button>
                             <button flex="25" *ngIf="reviewMode == false" md-raised-button primary id="submit"
-                            class="btn" color="warn" (click)="exitExam()" tapSound="button" i18n="Cancel button text@@quizMainCancelTxt">ඉවත්වන්න</button>
+                            class="btn" color="warn" (click)="exitExam()" tapSound="button" i18n="Cancel button text@@quizMainCancelTxt">{{messageService.get('quit_2')}}</button>
                         </div>
                     </div>
 
@@ -25,10 +25,10 @@
                             <div class="feedback-container">
                                 <div id="header">{{resultsData.feedback}}</div>
                                 <div id="feedback" i18n="Result header text@@quizMainHed">
-                                    සුහුරු පෙළ පොත මගින් ඔබට නිර්දේශනය කොට ඇති කොටස වෙත යොමු වී ඔබගේ දැනුම වර්ධනය කර ගැනීමට උනන්දු වන්න
+                                        {{messageService.get('improve_your_knowledge')}}
                                 </div>
                             </div>
-                            <p id="marks"><span i18n="Result header text@@quizMainParaRes">ඔබේ ලකුණු</span> : {{resultsData.percentage}}%</p>
+                            <p id="marks"><span i18n="Result header text@@quizMainParaRes">{{messageService.get('your_marks')}}</span> : {{resultsData.percentage}}%</p>
                             <div *ngIf="unitFeedBack.length > 0" flex>
                                 <!-- Unit buttons -->
                                 <button md-raised-button flex 
@@ -56,7 +56,7 @@
                                 [heading]="">
                             </app-lesson-end>
                             <button *ngIf="reviewMode == true" md-raised-button id="reviewButton"
-                            (click)="startReview()" i18n="Review button text@@quizMainRvwTxt">සමාලෝචනය</button>
+                            (click)="startReview()" i18n="Review button text@@quizMainRvwTxt">{{messageService.get('summery')}}</button>
                         </div>
 
                     </div>

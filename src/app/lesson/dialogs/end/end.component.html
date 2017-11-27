@@ -25,7 +25,7 @@
     <div class="short-note-div">
 
       <button md-raised-button class="big" (click)="close(buttons[3][2],lesson)" tapSound="button">
-        <p class="step-topic" i18n="Paragraph text@@endParaTxt">නිර්දේශිත පියවර</p>
+        <p class="step-topic" i18n="Paragraph text@@endParaTxt">{{messageService.get('recommended_action')}}</p>
         <img style="width: 100%;" src="assets/icons/{{buttons[3][1]}}"/>
         <p class="score">{{buttons[3][0]}}</p>
       </button>

@@ -17,6 +17,8 @@ import { IntroComponent } from './intro/intro.component';
 import { List } from 'immutable';
 import { Chapter } from '../models/chapter.model';
 
+import { MessageService} from '../services/message.service';
+
 //import bodymovin from 'bodymovin';
 
 declare var SVGRect;
@@ -43,7 +45,8 @@ export class HomeComponent implements AfterViewInit {
     private userDB: UserdbService,
     private chapterListService: ChapterListService,
     private learningPointsService: LearningPointsService,
-    private changeDetectorRef: ChangeDetectorRef
+    private changeDetectorRef: ChangeDetectorRef,
+    private messageService: MessageService
   ){
 
     // UserdbService.getInstance().then((inst:UserdbService)=>{

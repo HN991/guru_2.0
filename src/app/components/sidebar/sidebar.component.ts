@@ -9,6 +9,7 @@ import { List } from 'immutable';
 import { Chapter } from '../../models/chapter.model';
 import { Unit } from '../../models/unit.model';
 import { ItemListComponent } from './item-list/item-list.component';
+import { MessageService } from '../../services/message.service';
 
 @Component({
   selector: 'app-home-sidebar',
@@ -38,6 +39,7 @@ export class SidebarComponent implements AfterViewInit {
     private router: Router,
     private iconService: IconService,
     private changeRef: ChangeDetectorRef,
+    private messageService: MessageService
     ) {
   }
 

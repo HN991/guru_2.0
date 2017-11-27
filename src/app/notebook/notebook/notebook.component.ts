@@ -16,6 +16,8 @@ import 'tinymce/plugins/paste';
 import 'tinymce/plugins/table';
 import 'tinymce/plugins/advlist';
 
+import { MessageService} from '../../services/message.service';
+
 declare var tinymce: any;
 @Component({
   selector: 'app-notebook',
@@ -55,7 +57,7 @@ getdataTextbook:any={
 "lessonname":"",
 "data":""
 };
-  constructor(private userDB: UserdbService, private changeRef:ChangeDetectorRef) {
+  constructor(private userDB: UserdbService, private changeRef:ChangeDetectorRef, private messageService: MessageService) {
     ChapterListService.AllChapters().then((chaps:Chapter[])=>{
       this.chapters = chaps;
       this.changeRef.markForCheck();

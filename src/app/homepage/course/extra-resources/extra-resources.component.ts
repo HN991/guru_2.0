@@ -1,4 +1,5 @@
 import { Component, OnInit, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
+import { MessageService} from '../../../services/message.service';
 
 @Component({
   selector: 'app-extra-resources',
@@ -10,7 +11,7 @@ export class ExtraResourcesComponent implements OnInit {
 
   links:Array<any>;
   
-  constructor() { }
+  constructor(private messageService: MessageService) { }
 
   ngOnInit() {
   }

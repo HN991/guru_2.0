@@ -14,6 +14,7 @@ import { AlertService } from '../services/alert/alert.service';
 
 import { BookmarkService } from '../components/bookmarks/service/bookmark.service';
 import { TagsService } from '../components/tags/service/tags-add-dialog.service';
+import { MessageService} from '../services/message.service';
 
 @Component({
   selector: 'app-textbook',
@@ -94,6 +95,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
     private userDB: UserdbService,
     private bookmarkService: BookmarkService,
     private tagsService: TagsService,
+    private messageService: MessageService
     ) {
       iconService.addSvgIcon('brush', 'assets/icons/higligter.svg');
 
@@ -357,9 +359,9 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
     this.img.src = 'assets/' + url;
 
     if (this.type == TextbookComponent.TEXTBOOK){
-      this.createBreadCrumb('පෙළ පොත');
+      this.createBreadCrumb(this.messageService.get('text_book'));
     } else {
-      this.createBreadCrumb('කෙටි සටහන් ');
+      this.createBreadCrumb(this.messageService.get('short_note'));
       this.breadCrumb = [];
     }
     this.changeRef.markForCheck();
@@ -631,7 +633,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
   }
 
   clear(){
-    AlertService.alert("","ඔබට මෙය සම්පූර්ණයෙන්ම මකා දැමීමට අවශ්‍යද ?",[AlertService.BTN_YES, AlertService.BTN_NO])
+    AlertService.alert("",this.messageService.get('remove_all'),[AlertService.BTN_YES, AlertService.BTN_NO])
     .then(ret=>{
       if (ret == AlertService.BTN_YES){
         this.clear_canvas();

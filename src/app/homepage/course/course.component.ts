@@ -12,6 +12,7 @@ import { Http } from '@angular/http';
 import { MdDialog, MdDialogRef } from '@angular/material';
 import { ExtraResourcesComponent } from './extra-resources/extra-resources.component';
 import { Chapter } from '../../models/chapter.model';
+import { MessageService} from '../../services/message.service';
 
 @Component({
   selector: 'app-home-course',
@@ -36,6 +37,7 @@ export class CourseComponent implements OnInit {
     private http: Http,
     private changeRef: ChangeDetectorRef,
     public dialog: MdDialog,
+    private messageService: MessageService
   ) {
   }
 

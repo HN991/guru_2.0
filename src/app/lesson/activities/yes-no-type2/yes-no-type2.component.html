@@ -98,7 +98,7 @@
         selected="true"
         i18n="Activity text@@yesno2ChipTxt"
         >
-        ක්‍රියකාරකම අසම්පූර්ණයි. නැවත උත්සාහ කරන්න
+        {{messageService.get('incompleted_activity')}}
       </md-chip>
   <div *ngIf="this.review" class="button-group"  [style.width]="contentDivWidth+'px'" [style.height]="(buttonGroup.height*buttonScale)+'px'" [style.background-image]="'url(assets/question/buttonGroup/theme1/buttonConnector.png)'">
    <div class="button-groups-button-div"

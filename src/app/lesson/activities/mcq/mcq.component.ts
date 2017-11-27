@@ -4,6 +4,7 @@ import { ContentComponentInterface, ContentDirective, ContentItem }    from '../
 import { Subscription} from 'rxjs/Subscription';
 import { PageService } from './../../../services/page.service';
 import { MdCheckboxModule, MdCheckbox } from '@angular/material';
+import { MessageService} from '../../../services/message.service';
 
 @Component({
   selector: 'app-mcq',
@@ -98,7 +99,7 @@ buttonScale :number=0;
 userFeedback  =false;
 correctImagesrc;
 backImagesrc;
-  constructor(private pageService: PageService,private changeDetectorRef: ChangeDetectorRef) { 
+  constructor(private pageService: PageService,private changeDetectorRef: ChangeDetectorRef, private messageService: MessageService) { 
     this.correctImagesrc = "assets/question/buttonGroup/theme1/correctAnswerDisable.png";
   }
 
