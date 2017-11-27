@@ -15,15 +15,18 @@ export class QuizHeaderComponent implements OnInit, AfterViewInit, OnDestroy {
   _timer: any = 0;
   timerCurrent = 0;
   time = '';
+  //exitbtn = "";
 
-  constructor(private changeRef:ChangeDetectorRef, public messageService:MessageService) {
+  constructor(private changeRef:ChangeDetectorRef, public messageService:MessageService) 
+  {
+    //this.exitbtn = MessageService.get('quit_2');
   }
 
-  ngOnInit() {
-  }
+  ngOnInit()
+  {}
 
-  ngAfterViewInit() {
-  }
+  ngAfterViewInit()
+  {}
 
   ngOnDestroy(){
     this.stopTimer();
@@ -32,6 +35,7 @@ export class QuizHeaderComponent implements OnInit, AfterViewInit, OnDestroy {
   @Input() stopTimer(){
     clearInterval(this._timer);
   }
+  
   @Input() startTimer(){
     if (this.timer.timerAvailable) {
       this._timer = setInterval(() => {this.tick(); }, 1000);
@@ -59,7 +63,7 @@ export class QuizHeaderComponent implements OnInit, AfterViewInit, OnDestroy {
     return '00'.substring(0, 2 - str.toString().length) + str.toString();
   }
 
-  exitExam(data){
+  exit(){
     this.callBack.emit('exit');
   }
 
