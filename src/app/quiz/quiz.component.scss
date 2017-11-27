@@ -125,9 +125,6 @@ md-spinner {
   }
   button {
     width: 28%;
-    &.active {
-      color: #fff;
-    }
   }
   .btn-unit {
     text-align: left;
@@ -162,6 +159,31 @@ md-spinner {
       //top: 23px;
     }
   }
+
+  .btn-chap {
+    text-align: left;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 0px;
+    padding-right: 35px;
+    color: black;
+    width: 100%;
+    
+    img {
+      padding: 0 5px;
+    }
+    &.flat {
+      height: 45px;
+      background-color: #cfd8dd;
+    }
+    &:hover {
+      background-color: #5d128a !important;
+      font-weight: 600;
+      color: #ffffff
+    }
+
+  }
+
 }
 
 #status{

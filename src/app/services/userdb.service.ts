@@ -272,6 +272,8 @@ export class UserdbService extends PouchDBService {
     });
   }
 
+
+
   public updateChapter_Exam_grade(c_id, grade:any = 0){
     this.getChapterGrades().then( (kmap:any)=>{
 
@@ -325,6 +327,30 @@ export class UserdbService extends PouchDBService {
       }).catch(r=>console.log(r));
     })
   }
+
+
+
+  public updateSystem_Exam_grade(grade:any = 0){
+    this.getChapterGrades().then( (kmap:any)=>{
+      //let map = kmap.systemknowledgeMap;
+      //kmap.systemknowledgeMap = map;
+      kmap.grade = grade;
+      this.put('systemQuizGrades', kmap).then(()=> this.knowledgeEvents.emit({}) );
+    }).catch(r=>console.log(r));
+  }
+
+  public getSystem_Exam_grade(c_id){
+    return new Promise((resolve, reject) => {
+      this.getChapterGrades().then((kmap:any)=>{
+        if (kmap.grade) {
+          resolve (kmap.grade);
+          return;
+        }
+        resolve (0);
+      }).catch(r=>console.log(r));
+    })
+  }
+
 
   public getUnitKnowledge(c_id, u_id){
     return new Promise((resolve, reject) => {

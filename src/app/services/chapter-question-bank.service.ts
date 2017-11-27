@@ -22,8 +22,10 @@ export class Question{
   adaptive_days     : number;
   timestarted       : number;
   timespent         : number;
-  reviewMode:boolean;
-  showAnswer:boolean;
+  reviewMode        : boolean;
+  showAnswer        : boolean;
+  chapter           : number;
+  complexity        : number;
 }
 
 @Injectable()
@@ -42,17 +44,6 @@ export class ChapterQuestionBankService extends PouchDBService {
     this.dbReadOnly = true;
     this.local = 'assets/db/' + dbname + '.txt';
     this.init();
-
-/*     this.database.createIndex({
-    index: {
-        fields: ['unit', 'lesson', 'type', 'qtype']
-    }
-    }).then(function (result) {
-    // yo, a result
-    }).catch(function (err) {
-    // ouch, an error
-    });
- */
   }
 
   private getData(){
@@ -75,7 +66,8 @@ export class ChapterQuestionBankService extends PouchDBService {
           selector: {
             unit: {"$in": units}
           }
-      }).then((result:any) => {
+      })
+      .then((result:any) => {
         resolve(<Question[]>result.docs);
       }).catch((err) => {
         reject(err);
@@ -182,7 +174,8 @@ export class ChapterQuestionBankService extends PouchDBService {
               unit: {"$in":[unit]},
               lesson: {"$eq":[unit+"."+lesson]},
             }
-        }).then((result) => {
+        })
+        .then((result) => {
           resolve(result);
         }).catch((err) => {
           reject(err);

@@ -1,5 +1,6 @@
 import { Component, Input, Output, EventEmitter, ChangeDetectionStrategy, ChangeDetectorRef,
          OnInit, AfterViewInit, OnDestroy} from '@angular/core';
+import { MessageService } from '../../services/message.service';
 
 @Component({
   selector: 'quiz-header',
@@ -15,7 +16,7 @@ export class QuizHeaderComponent implements OnInit, AfterViewInit, OnDestroy {
   timerCurrent = 0;
   time = '';
 
-  constructor(private changeRef:ChangeDetectorRef) {
+  constructor(private changeRef:ChangeDetectorRef, public messageService:MessageService) {
   }
 
   ngOnInit() {
@@ -54,14 +55,12 @@ export class QuizHeaderComponent implements OnInit, AfterViewInit, OnDestroy {
     this.changeRef.markForCheck();    
   }
 
-
-
   pad(str){
     return '00'.substring(0, 2 - str.toString().length) + str.toString();
   }
 
-  showQuestion(data){
-    this.callBack.emit(data);
+  exitExam(data){
+    this.callBack.emit('exit');
   }
 
 }
