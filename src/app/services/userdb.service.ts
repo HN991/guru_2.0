@@ -233,6 +233,7 @@ export class UserdbService extends PouchDBService {
       }
       //let chapterKnowAvg  = Math.round(chapterKnow/_allunitscount);
       chapterKnow  = Math.round(chapterKnow/unitCount);
+      if (chapterKnow > 100) chapterKnow = 100;
       chapterGrade = chapterGrade/unitCount;
 
       /* if (map[c_id].knowledge_avg === undefined) map[c_id].knowledge_avg = [];      
