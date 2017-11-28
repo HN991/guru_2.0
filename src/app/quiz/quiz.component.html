@@ -34,7 +34,9 @@
                                 (click)="showUnit(unit.id)" class="btn-unit" tapSound="button">
                                 <md-icon class="svg md-45 gray" svgIcon="uniticon"></md-icon>
                                 <p>{{unit.name}}</p>
-                                <span class="item-progress">
+                                <span class="item-progress" 
+                                    mdTooltip="{{unit.knowledge}}" mdTooltipPosition="above"
+                                >
                                     <svg class="progressDummy" height="20" width="20">
                                     <circle [attr.cx]="10" [attr.cy]="10" [attr.r]="10" 
                                     [attr.fill]="unit.knowledgeColor" />
@@ -51,7 +53,9 @@
                                             class="btn-chap" tapSound="button">
                                         <img src="assets/icons/{{chap.icon}}" /> 
                                         {{chap.name}}
-                                        <span class="item-progress">
+                                        <span class="item-progress"
+                                            mdTooltip="{{chap.knowledge}}" mdTooltipPosition="above"
+                                        >
                                             <svg class="progressDummy" height="20" width="20">
                                             <circle [attr.cx]="10" [attr.cy]="10" [attr.r]="10" 
                                             [attr.fill]="chap.knowledgeColor" />
