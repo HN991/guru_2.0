@@ -9,10 +9,10 @@ export class MessageService {
   constructor() { }
   
   private static messages_si = Map({
-    'error': 'දෝෂයකි.',
-    'success': 'සාර්ථකයි.',
-    'quit': 'ඉවත්වීම.',
-    'internet_error': 'අන්තර්ජාල දෝෂයකි.',
+    'error': 'දෝෂයකි',
+    'success': 'සාර්ථකයි',
+    'quit': 'ඉවත්වීම',
+    'internet_error': 'අන්තර්ජාල දෝෂයකි',
 
     'check_internet_connection': 'ඔබගේ අන්තර්ජාල සම්බන්ධතාව පරික්ෂා කරන්න.',
     'profile_update_succesful': 'ඔබගේ ගිණුම එක සාර්ථකව යාවත්කාලීන කරන ලදි.',
@@ -134,7 +134,7 @@ export class MessageService {
     'previous_question' : 'කලින් ප්‍රශ්ණය',
     'next_question' : 'ඊලඟ ප්‍රශ්ණය',
 
-    'improve_your_knowledge' : 'සුහුරු පෙළ පොත මගින් ඔබට නිර්දේශනය කොට ඇති කොටස වෙත යොමු වී ඔබගේ දැනුම වර්ධනය කර ගැනීමට උනන්දු වන්න',
+    'improve_your_knowledge' : 'සුහුරු පෙළ පොත මගින් ඔබට නිර්දේශනය කොට ඇති කොටස වෙත යොමු වී ඔබගේ දැනුම වර්ධනය කර ගැනීමට උනන්දු වන්න.',
     'your_marks' : 'ඔබේ ලකුණු',
 
     'show' : 'පෙන්වන්න',
