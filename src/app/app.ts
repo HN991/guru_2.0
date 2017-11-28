@@ -264,13 +264,6 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
 
   courseChached:boolean = false;
   appDefaultsLoaded:boolean = false;
-  /*   appInitializeTest(){
-    if (this.userLoggerd && this.loadedLocalSettings && this.loadedRemoteettings && this.courseChached){
-      this.router.navigate(['home']);
-    } else {
-      setTimeout(()=>{this.appInitializeTest()}, 100);
-    }   
-  } */
 
   ngOnDestroy() {
     this.subscriptions.forEach(element => {
