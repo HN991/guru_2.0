@@ -1,0 +1,644 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file source-language="si" datatype="plaintext" original="ng2.template">
+    <body>
+      <trans-unit id="dialogParaTxt" datatype="html">
+        <source>
+  පොත් සළකුණ
+</source>
+        <target/>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/components/bookmarks/service/add-dialog/add-dialog.component.ts</context>
+          <context context-type="linenumber">1</context>
+        </context-group>
+        <note priority="1" from="description">Dialog text</note>
+      </trans-unit>
+      <trans-unit id="dialogBtnTxt1" datatype="html">
+        <source><x id="START_TAG_MD-ICON" ctype="x-md-icon"/>add<x id="CLOSE_TAG_MD-ICON" ctype="x-md-icon"/> එක් කරන්න</source>
+        <target/>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/components/bookmarks/service/add-dialog/add-dialog.component.ts</context>
+          <context context-type="linenumber">10</context>
+        </context-group>
+        <note priority="1" from="description">Button text</note>
+      </trans-unit>
+      <trans-unit id="dialogBtnTxt2" datatype="html">
+        <source>අවලංගු කරන්න </source>
+        <target/>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/components/bookmarks/service/add-dialog/add-dialog.component.ts</context>
+          <context context-type="linenumber">11</context>
+        </context-group>
+        <note priority="1" from="description">Button text</note>
+      </trans-unit>
+      <trans-unit id="tagParaTxt1" datatype="html">
+        <source>ටැගයක් එකතු කරන්න</source>
+        <target/>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/components/tags/service/tags-add-dialog/tags-add/tags-add.component.ts</context>
+          <context context-type="linenumber">3</context>
+        </context-group>
+        <note priority="1" from="description">Tags text</note>
+      </trans-unit>
+      <trans-unit id="tagParaTxt2" datatype="html">
+        <source>වර්ණයක් තෝරන්න</source>
+        <target/>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/components/tags/service/tags-add-dialog/tags-add/tags-add.component.ts</context>
+          <context context-type="linenumber">19</context>
+        </context-group>
+        <note priority="1" from="description">Color text</note>
+      </trans-unit>
+      <trans-unit id="tagBtnTxt1" datatype="html">
+        <source>එක් කරන්න</source>
+        <target/>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/components/tags/service/tags-add-dialog/tags-add/tags-add.component.ts</context>
+          <context context-type="linenumber">30</context>
+        </context-group>
+        <note priority="1" from="description">Tags Button text</note>
+      </trans-unit>
+      <trans-unit id="tagBtnTxt2" datatype="html">
+        <source>අවලංගු කරන්න </source>
+        <target/>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/components/tags/service/tags-add-dialog/tags-add/tags-add.component.ts</context>
+          <context context-type="linenumber">31</context>
+        </context-group>
+        <note priority="1" from="description">Tags button text</note>
+      </trans-unit>
+      <trans-unit id="stdntNtbkBtnTxt" datatype="html">
+        <source><x id="START_ITALIC_TEXT" ctype="x-i"/>close<x id="CLOSE_ITALIC_TEXT" ctype="x-i"/>වසන්න</source>
+        <target/>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/notebook/studenttextbook/studenttextbook.component.ts</context>
+          <context context-type="linenumber">4</context>
+        </context-group>
+        <note priority="1" from="description">Button text</note>
+      </trans-unit>
+      <trans-unit id="hdrSpanTagTxt" datatype="html">
+        <source>ටැග්ස්</source>
+        <target/>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/components/header/header.component.ts</context>
+          <context context-type="linenumber">50</context>
+        </context-group>
+        <note priority="1" from="description">Tags text</note>
+      </trans-unit>
+      <trans-unit id="hdrSpanBkmrkTxt" datatype="html">
+        <source> පොත් සළකුණු </source>
+        <target/>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/components/header/header.component.ts</context>
+          <context context-type="linenumber">51</context>
+        </context-group>
+        <note priority="1" from="description">Bookmark text</note>
+      </trans-unit>
+      <trans-unit id="hdrSpanNtbkTxt" datatype="html">
+        <source> සටහන් පොත </source>
+        <target/>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/components/header/header.component.ts</context>
+          <context context-type="linenumber">52</context>
+        </context-group>
+        <note priority="1" from="description">Notebook text</note>
+      </trans-unit>
+      <trans-unit id="tagsParaMytag" datatype="html">
+        <source>මගේ ටැග්ස්</source>
+        <target/>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/components/tags/tags.component.ts</context>
+          <context context-type="linenumber">3</context>
+        </context-group>
+        <note priority="1" from="description">Tags text</note>
+      </trans-unit>
+      <trans-unit id="introBtn" datatype="html">
+        <source>පාඩම් මාලාව</source>
+        <target/>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/homepage/intro/intro.component.ts</context>
+          <context context-type="linenumber">8</context>
+        </context-group>
+        <note priority="1" from="description">Intro button text</note>
+      </trans-unit>
+      <trans-unit id="introChkBox" datatype="html">
+        <source>Do not show me again</source>
+        <target/>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/homepage/intro/intro.component.ts</context>
+          <context context-type="linenumber">11</context>
+        </context-group>
+        <note priority="1" from="description">Checkbox text</note>
+      </trans-unit>
+      <trans-unit id="headerHomeTxt" datatype="html">
+        <source>ඔබට පරිශීලනය කිරීමට අවශ්‍ය පාඩම,<x id="LINE_BREAK" ctype="lb"/> දී ඇති පාඩම් මාලාව අතුරින් තෝරන්න.</source>
+        <target/>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/homepage/home.component.ts</context>
+          <context context-type="linenumber">7</context>
+        </context-group>
+        <note priority="1" from="description">Header text</note>
+      </trans-unit>
+      <trans-unit id="extraRsrcParaTxt" datatype="html">
+        <source>අතිරේක ඉගෙනුම් ආධාර</source>
+        <target/>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/homepage/course/extra-resources/extra-resources.component.ts</context>
+          <context context-type="linenumber">3</context>
+        </context-group>
+        <note priority="1" from="description">Paragraph text</note>
+      </trans-unit>
+      <trans-unit id="crsParaTxt1" datatype="html">
+        <source>පාඩම් පරීක්ෂණය</source>
+        <target/>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/homepage/course/course.component.ts</context>
+          <context context-type="linenumber">9</context>
+        </context-group>
+        <note priority="1" from="description">Paragraph text</note>
+      </trans-unit>
+      <trans-unit id="crsParaTxt2" datatype="html">
+        <source>අතිරේක ඉගෙනුම් ආධාරක</source>
+        <target/>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/homepage/course/course.component.ts</context>
+          <context context-type="linenumber">14</context>
+        </context-group>
+        <note priority="1" from="description">Paragraph text</note>
+      </trans-unit>
+      <trans-unit id="crsHeaderTxt" datatype="html">
+        <source>පාඩමේ අනු කොටස්</source>
+        <target/>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/homepage/course/course.component.ts</context>
+          <context context-type="linenumber">21</context>
+        </context-group>
+        <note priority="1" from="description">Header text</note>
+      </trans-unit>
+      <trans-unit id="crsParaTxtSubHed" datatype="html">
+        <source>ඉගෙනුම් පල</source>
+        <target/>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/homepage/course/course.component.ts</context>
+          <context context-type="linenumber">38</context>
+        </context-group>
+        <note priority="1" from="description">Sub-header text</note>
+      </trans-unit>
+      <trans-unit id="spanUnitShrtNtTxt" datatype="html">
+        <source>කෙටි සටහන් </source>
+        <target/>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/homepage/unit/unit.component.ts</context>
+          <context context-type="linenumber">8</context>
+        </context-group>
+        <note priority="1" from="description">Span text</note>
+      </trans-unit>
+      <trans-unit id="spanUnitActvtTxt" datatype="html">
+        <source>ක්‍රියාකාරකම</source>
+        <target/>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/homepage/unit/unit.component.ts</context>
+          <context context-type="linenumber">13</context>
+        </context-group>
+        <note priority="1" from="description">Span text</note>
+      </trans-unit>
+      <trans-unit id="spanUnit1" datatype="html">
+        <source>දැනුම පරීක්ෂණය</source>
+        <target/>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/homepage/unit/item/item.component.ts</context>
+          <context context-type="linenumber">29</context>
+        </context-group>
+        <note priority="1" from="description">Span text</note>
+      </trans-unit>
+      <trans-unit id="spanUnit2" datatype="html">
+        <source>පාඩම් කොටස</source>
+        <target/>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/homepage/unit/item/item.component.ts</context>
+          <context context-type="linenumber">38</context>
+        </context-group>
+        <note priority="1" from="description">Span text</note>
+      </trans-unit>
+      <trans-unit id="spanUnit4" datatype="html">
+        <source>පෙළ පොත</source>
+        <target/>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/homepage/unit/item/item.component.ts</context>
+          <context context-type="linenumber">58</context>
+        </context-group>
+        <note priority="1" from="description">Span text</note>
+      </trans-unit>
+      <trans-unit id="spanUnit5" datatype="html">
+        <source>ක්‍රියාකාරකම</source>
+        <target/>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/homepage/unit/item/item.component.ts</context>
+          <context context-type="linenumber">67</context>
+        </context-group>
+        <note priority="1" from="description">Span text</note>
+      </trans-unit>
+      <trans-unit id="dragChipTxt" datatype="html">
+        <source>
+        ක්‍රියකාරකම අසම්පූර්ණයි. නැවත උත්සාහ කරන්න
+      </source>
+        <target/>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/lesson/activities/drag-and-drop/drag-and-drop.component.ts</context>
+          <context context-type="linenumber">48</context>
+        </context-group>
+        <note priority="1" from="description">Activity text</note>
+      </trans-unit>
+      <trans-unit id="yesnoDivTxt" datatype="html">
+        <source>පහත දැක්වෙන ප්‍රකාශයේ නිරවද්‍යතාව තෝරන්න</source>
+        <target/>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/lesson/activities/yes-no/yes-no.component.ts</context>
+          <context context-type="linenumber">3</context>
+        </context-group>
+        <note priority="1" from="description">Activity header text</note>
+      </trans-unit>
+      <trans-unit id="yesno2ChipTxt" datatype="html">
+        <source>
+        ක්‍රියකාරකම අසම්පූර්ණයි. නැවත උත්සාහ කරන්න
+      </source>
+        <target/>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/lesson/activities/yes-no-type2/yes-no-type2.component.ts</context>
+          <context context-type="linenumber">100</context>
+        </context-group>
+        <note priority="1" from="description">Activity text</note>
+      </trans-unit>
+      <trans-unit id="mcqChipTxt" datatype="html">
+        <source>
+        ක්‍රියකාරකම අසම්පූර්ණයි. නැවත උත්සාහ කරන්න
+  </source>
+        <target/>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/lesson/activities/mcq/mcq.component.ts</context>
+          <context context-type="linenumber">48</context>
+        </context-group>
+        <note priority="1" from="description">Activity text</note>
+      </trans-unit>
+      <trans-unit id="shortChipTxt" datatype="html">
+        <source>
+        ක්‍රියකාරකම අසම්පූර්ණයි. නැවත උත්සාහ කරන්න
+      </source>
+        <target/>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/lesson/activities/short-answer/short-answer.component.ts</context>
+          <context context-type="linenumber">19</context>
+        </context-group>
+        <note priority="1" from="description">Activity text</note>
+      </trans-unit>
+      <trans-unit id="endParaTxt" datatype="html">
+        <source>නිර්දේශිත පියවර</source>
+        <target/>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/lesson/dialogs/end/end.component.ts</context>
+          <context context-type="linenumber">28</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/lesson/dialogs/end/end.component.ts</context>
+          <context context-type="linenumber">28</context>
+        </context-group>
+        <note priority="1" from="description">Paragraph text</note>
+      </trans-unit>
+      <trans-unit id="actvtyendBtn1" datatype="html">
+        <source>ආපසු</source>
+        <target/>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/lesson/dialogs/activity-end/activity-end.component.ts</context>
+          <context context-type="linenumber">7</context>
+        </context-group>
+        <note priority="1" from="description">Activity Button text</note>
+      </trans-unit>
+      <trans-unit id="actvtyendBtn2" datatype="html">
+        <source>ඉදිරියට</source>
+        <target/>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/lesson/dialogs/activity-end/activity-end.component.ts</context>
+          <context context-type="linenumber">8</context>
+        </context-group>
+        <note priority="1" from="description">Activity Button text</note>
+      </trans-unit>
+      <trans-unit id="ntbkParaTxt1" datatype="html">
+        <source>මගේ පාඩම්</source>
+        <target/>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/notebook/notebook/notebook.component.ts</context>
+          <context context-type="linenumber">7</context>
+        </context-group>
+        <note priority="1" from="description">Notebook text</note>
+      </trans-unit>
+      <trans-unit id="ntbkParaTxt2" datatype="html">
+        <source>සටහන්</source>
+        <target/>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/notebook/notebook/notebook.component.ts</context>
+          <context context-type="linenumber">45</context>
+        </context-group>
+        <note priority="1" from="description">Notebook text</note>
+      </trans-unit>
+      <trans-unit id="ntbkParaTxtViewNt" datatype="html">
+        <source>සටහන බැලීමට අවශ්‍ය පාඩම තෝරන්න</source>
+        <target/>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/notebook/notebook/notebook.component.ts</context>
+          <context context-type="linenumber">52</context>
+        </context-group>
+        <note priority="1" from="description">Notebook paragraph text</note>
+      </trans-unit>
+      <trans-unit id="editPrflHdrTxt" datatype="html">
+        <source>ප්‍රොෆයිලය සංස්කරණය කරන්න</source>
+        <target/>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/profile/edit-dialog/edit-dialog.component.ts</context>
+          <context context-type="linenumber">1</context>
+        </context-group>
+        <note priority="1" from="description">Profile header text</note>
+      </trans-unit>
+      <trans-unit id="editProPswrdTxt" datatype="html">
+        <source>මුරපදය වෙනස් කරන්න</source>
+        <target/>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/profile/edit-dialog/edit-dialog.component.ts</context>
+          <context context-type="linenumber">63</context>
+        </context-group>
+        <note priority="1" from="description">Change password text</note>
+      </trans-unit>
+      <trans-unit id="editProSaveBtn" datatype="html">
+        <source>
+    සුරකින්න
+  </source>
+        <target/>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/profile/edit-dialog/edit-dialog.component.ts</context>
+          <context context-type="linenumber">147</context>
+        </context-group>
+        <note priority="1" from="description">Save button text</note>
+      </trans-unit>
+      <trans-unit id="editProCancelBtn" datatype="html">
+        <source>
+    අවලංගු කරන්න
+  </source>
+        <target/>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/profile/edit-dialog/edit-dialog.component.ts</context>
+          <context context-type="linenumber">150</context>
+        </context-group>
+        <note priority="1" from="description">Cancel button text</note>
+      </trans-unit>
+      <trans-unit id="profilePointPara" datatype="html">
+        <source>ලකුණු <x id="INTERPOLATION"/></source>
+        <target/>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/profile/profile.component.ts</context>
+          <context context-type="linenumber">28</context>
+        </context-group>
+        <note priority="1" from="description">Points text</note>
+      </trans-unit>
+      <trans-unit id="profileLogoutTxtBtn" datatype="html">
+        <source>ඉවත් වන්න</source>
+        <target/>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/profile/profile.component.ts</context>
+          <context context-type="linenumber">38</context>
+        </context-group>
+        <note priority="1" from="description">Logout button text</note>
+      </trans-unit>
+      <trans-unit id="profileParaProcess" datatype="html">
+        <source>සමස්ථ ප්‍රගතිය</source>
+        <target/>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/profile/profile.component.ts</context>
+          <context context-type="linenumber">72</context>
+        </context-group>
+        <note priority="1" from="description">Profile process text</note>
+      </trans-unit>
+      <trans-unit id="profileParaLsn" datatype="html">
+        <source>මගේ පාඩම්</source>
+        <target/>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/profile/profile.component.ts</context>
+          <context context-type="linenumber">127</context>
+        </context-group>
+        <note priority="1" from="description">Profile my lesson text</note>
+      </trans-unit>
+      <trans-unit id="profileParaRprt" datatype="html">
+        <source>වාර්තාව</source>
+        <target/>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/profile/profile.component.ts</context>
+          <context context-type="linenumber">136</context>
+        </context-group>
+        <note priority="1" from="description">Profile report text</note>
+      </trans-unit>
+      <trans-unit id="profileParaViewRprt" datatype="html">
+        <source>වාර්තාව බැලීමට අවශ්‍ය පාඩම තෝරන්න</source>
+        <target/>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/profile/profile.component.ts</context>
+          <context context-type="linenumber">153</context>
+        </context-group>
+        <note priority="1" from="description">View report text</note>
+      </trans-unit>
+      <trans-unit id="quizResHed" datatype="html">
+        <source>
+    සුහුරු පෙළ පොත මගින් ඔබට නිර්දේශනය කොට ඇති කොටස වෙත යොමු වී ඔබගේ දැනුම වර්ධනය කර ගැනීමට උනන්දු වන්න 
+  </source>
+        <target/>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/quiz/result/result.component.ts</context>
+          <context context-type="linenumber">3</context>
+        </context-group>
+        <note priority="1" from="description">Result header text</note>
+      </trans-unit>
+      <trans-unit id="quizResMarks" datatype="html">
+        <source>ඔබේ ලකුණු : <x id="INTERPOLATION"/></source>
+        <target/>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/quiz/result/result.component.ts</context>
+          <context context-type="linenumber">6</context>
+        </context-group>
+        <note priority="1" from="description">Result text</note>
+      </trans-unit>
+      <trans-unit id="reviewCorrectAnsTxt" datatype="html">
+        <source><x id="INTERPOLATION"/> නිවැරැදී පිළිතුරු</source>
+        <target/>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/quiz/review/review.component.ts</context>
+          <context context-type="linenumber">4</context>
+        </context-group>
+        <note priority="1" from="description">Correct answers text</note>
+      </trans-unit>
+      <trans-unit id="reviewBackBtnTxt" datatype="html">
+        <source>ආපසු යන්න</source>
+        <target/>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/quiz/review/review.component.ts</context>
+          <context context-type="linenumber">21</context>
+        </context-group>
+        <note priority="1" from="description">Back button text</note>
+      </trans-unit>
+      <trans-unit id="quizMainSubmitTxt" datatype="html">
+        <source>තහවුරු කරන්න</source>
+        <target/>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/quiz/quiz.component.ts</context>
+          <context context-type="linenumber">17</context>
+        </context-group>
+        <note priority="1" from="description">Submit button text</note>
+      </trans-unit>
+      <trans-unit id="quizMainCancelTxt" datatype="html">
+        <source>ඉවත්වන්න</source>
+        <target/>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/quiz/quiz.component.ts</context>
+          <context context-type="linenumber">19</context>
+        </context-group>
+        <note priority="1" from="description">Cancel button text</note>
+      </trans-unit>
+      <trans-unit id="quizMainHed" datatype="html">
+        <source>
+                                    සුහුරු පෙළ පොත මගින් ඔබට නිර්දේශනය කොට ඇති කොටස වෙත යොමු වී ඔබගේ දැනුම වර්ධනය කර ගැනීමට උනන්දු වන්න
+                                </source>
+        <target/>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/quiz/quiz.component.ts</context>
+          <context context-type="linenumber">27</context>
+        </context-group>
+        <note priority="1" from="description">Result header text</note>
+      </trans-unit>
+      <trans-unit id="quizMainParaRes" datatype="html">
+        <source>ඔබේ ලකුණු : <x id="INTERPOLATION"/>%</source>
+        <target/>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/quiz/quiz.component.ts</context>
+          <context context-type="linenumber">31</context>
+        </context-group>
+        <note priority="1" from="description">Result header text</note>
+      </trans-unit>
+      <trans-unit id="quizMainRvwTxt" datatype="html">
+        <source>සමාලෝචනය</source>
+        <target/>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/quiz/quiz.component.ts</context>
+          <context context-type="linenumber">59</context>
+        </context-group>
+        <note priority="1" from="description">Review button text</note>
+      </trans-unit>
+      <trans-unit id="quizMcqBtn1" datatype="html">
+        <source>Show Answer</source>
+        <target/>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/quiz/mcq/mcq.component.ts</context>
+          <context context-type="linenumber">29</context>
+        </context-group>
+        <note priority="1" from="description">Quiz button text</note>
+      </trans-unit>
+      <trans-unit id="quizMcqBtn2" datatype="html">
+        <source>Explanation</source>
+        <target/>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/quiz/mcq/mcq.component.ts</context>
+          <context context-type="linenumber">30</context>
+        </context-group>
+        <note priority="1" from="description">Quiz button text</note>
+      </trans-unit>
+      <trans-unit id="quizMcqBtn3" datatype="html">
+        <source>Previous Question</source>
+        <target/>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/quiz/mcq/mcq.component.ts</context>
+          <context context-type="linenumber">31</context>
+        </context-group>
+        <note priority="1" from="description">Quiz button text</note>
+      </trans-unit>
+      <trans-unit id="quizMcqBtn4" datatype="html">
+        <source>Next Question</source>
+        <target/>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/quiz/mcq/mcq.component.ts</context>
+          <context context-type="linenumber">32</context>
+        </context-group>
+        <note priority="1" from="description">Quiz button text</note>
+      </trans-unit>
+      <trans-unit id="loginHeaderTxt" datatype="html">
+        <source>ඇතුල් වන්න</source>
+        <target/>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/user/login/login.component.ts</context>
+          <context context-type="linenumber">6</context>
+        </context-group>
+        <note priority="1" from="description">Login text</note>
+      </trans-unit>
+      <trans-unit id="loginSubHedTxt" datatype="html">
+        <source>* පරිශීලක නාමය හරහා ඇතුලත් වීම සදහා අන්තර්ජාලය හා සම්බන්ධ වී තිබීම අනිවාර්ය බව සලකන්න.</source>
+        <target/>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/user/login/login.component.ts</context>
+          <context context-type="linenumber">15</context>
+        </context-group>
+        <note priority="1" from="description">Login sub header text</note>
+      </trans-unit>
+      <trans-unit id="loginBtnEnter" datatype="html">
+        <source>තහවුරු කරන්න</source>
+        <target/>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/user/login/login.component.ts</context>
+          <context context-type="linenumber">17</context>
+        </context-group>
+        <note priority="1" from="description">Login button text</note>
+      </trans-unit>
+      <trans-unit id="loginBtnGuestReg" datatype="html">
+        <source>ආගන්තුක පරිශීලකයා</source>
+        <target/>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/user/login/login.component.ts</context>
+          <context context-type="linenumber">18</context>
+        </context-group>
+        <note priority="1" from="description">Register guest button text</note>
+      </trans-unit>
+      <trans-unit id="loginHedMsg" datatype="html">
+        <source>ඔබට ගිණුමක් නැතිද?</source>
+        <target/>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/user/login/login.component.ts</context>
+          <context context-type="linenumber">19</context>
+        </context-group>
+        <note priority="1" from="description">Login button text</note>
+      </trans-unit>
+      <trans-unit id="loginBtnReg" datatype="html">
+        <source>ලියාපදිංචි වන්න</source>
+        <target/>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/user/login/login.component.ts</context>
+          <context context-type="linenumber">20</context>
+        </context-group>
+        <note priority="1" from="description">Register button text</note>
+      </trans-unit>
+      <trans-unit id="regBtnTxt" datatype="html">
+        <source>ලියාපදිංචි
+      වන්න
+    </source>
+        <target/>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/user/register/register.component.ts</context>
+          <context context-type="linenumber">94</context>
+        </context-group>
+        <note priority="1" from="description">Register button text</note>
+      </trans-unit>
+      <trans-unit id="RegBtnLogin" datatype="html">
+        <source>ඇතුල් වන්න
+    </source>
+        <target/>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/user/register/register.component.ts</context>
+          <context context-type="linenumber">98</context>
+        </context-group>
+        <note priority="1" from="description">Login button text</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

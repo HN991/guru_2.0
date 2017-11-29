@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE messagebundle [
+<!ELEMENT messagebundle (msg)*>
+<!ATTLIST messagebundle class CDATA #IMPLIED>
+
+<!ELEMENT msg (#PCDATA|ph|source)*>
+<!ATTLIST msg id CDATA #IMPLIED>
+<!ATTLIST msg seq CDATA #IMPLIED>
+<!ATTLIST msg name CDATA #IMPLIED>
+<!ATTLIST msg desc CDATA #IMPLIED>
+<!ATTLIST msg meaning CDATA #IMPLIED>
+<!ATTLIST msg obsolete (obsolete) #IMPLIED>
+<!ATTLIST msg xml:space (default|preserve) "default">
+<!ATTLIST msg is_hidden CDATA #IMPLIED>
+
+<!ELEMENT source (#PCDATA)>
+
+<!ELEMENT ph (#PCDATA|ex)*>
+<!ATTLIST ph name CDATA #REQUIRED>
+
+<!ELEMENT ex (#PCDATA)>
+]>
+<messagebundle>
+  <msg id="dialogParaTxt" desc="Dialog text" meaning="ng2.template">bookmark</msg>
+  <msg id="dialogBtnTxt1" desc="Button text" meaning="ng2.template">add</msg>
+  <msg id="dialogBtnTxt2" desc="Button text" meaning="ng2.template">cancel</msg>
+  <msg id="tagParaTxt1" desc="Tags text" meaning="ng2.template">add a tag</msg>
+  <msg id="tagParaTxt2" desc="Color text" meaning="ng2.template">select a color</msg>
+  <msg id="tagBtnTxt1" desc="Tags Button text" meaning="ng2.template">add</msg>
+  <msg id="tagBtnTxt2" desc="Tags button text" meaning="ng2.template">cancel</msg>
+  <msg id="stdntNtbkBtnTxt" desc="Button text" meaning="ng2.template">close</msg>
+  <msg id="hdrSpanTagTxt" desc="Tags text" meaning="ng2.template">tags</msg>
+  <msg id="hdrSpanBkmrkTxt" desc="Bookmark text" meaning="ng2.template">bookmarks</msg>
+  <msg id="hdrSpanNtbkTxt" desc="Notebook text" meaning="ng2.template">notebook</msg>
+  <msg id="tagsParaMytag" desc="Tags text" meaning="ng2.template">my tags</msg>
+  <msg id="introBtn" desc="Intro button text" meaning="ng2.template">lessons</msg>
+  <msg id="introChkBox" desc="Checkbox text" meaning="ng2.template">Do not show me again</msg>
+  <msg id="headerHomeTxt" desc="Header text" meaning="ng2.template">Select the lesson you want to study from the given list</msg>
+  <msg id="extraRsrcParaTxt" desc="Paragraph text" meaning="ng2.template">External Resources</msg>
+  <msg id="crsParaTxt1" desc="Paragraph text" meaning="ng2.template">quiz</msg>
+  <msg id="crsParaTxt2" desc="Paragraph text" meaning="ng2.template">External Resources</msg>
+  <msg id="crsHeaderTxt" desc="Header text" meaning="ng2.template">Sub Units</msg>
+  <msg id="crsParaTxtSubHed" desc="Sub-header text" meaning="ng2.template">Lesson Objectives</msg>
+  <msg id="spanUnitShrtNtTxt" desc="Span text" meaning="ng2.template">Short Notes</msg>
+  <msg id="spanUnitActvtTxt" desc="Span text" meaning="ng2.template">Activity</msg>
+  <msg id="spanUnit1" desc="Span text" meaning="ng2.template">Quiz</msg>
+  <msg id="spanUnit2" desc="Span text" meaning="ng2.template">Lesson Unit</msg>
+  <msg id="spanUnit4" desc="Span text" meaning="ng2.template">Textbook</msg>
+  <msg id="spanUnit5" desc="Span text" meaning="ng2.template">Activity</msg>
+  <msg id="dragChipTxt" desc="Activity text" meaning="ng2.template">Activity Incomplete. Please try again.</msg>
+  <msg id="yesnoDivTxt" desc="Activity header text" meaning="ng2.template">Select the accuracy of the following statement</msg>
+  <msg id="yesno2ChipTxt" desc="Activity text" meaning="ng2.template">Activity Incomplete. Please try again.</msg>
+  <msg id="mcqChipTxt" desc="Activity text" meaning="ng2.template">Activity Incomplete. Please try again.</msg>
+  <msg id="shortChipTxt" desc="Activity text" meaning="ng2.template">Activity Incomplete. Please try again.</msg>
+  <msg id="endParaTxt" desc="Paragraph text" meaning="ng2.template">Recommended Action</msg>
+  <msg id="actvtyendBtn1" desc="Activity Button text" meaning="ng2.template">Return</msg>
+  <msg id="actvtyendBtn2" desc="Activity Button text" meaning="ng2.template">Forward</msg>
+  <msg id="ntbkParaTxt1" desc="Notebook text" meaning="ng2.template">My Lessons</msg>
+  <msg id="ntbkParaTxt2" desc="Notebook text" meaning="ng2.template">Notes</msg>
+  <msg id="ntbkParaTxtViewNt" desc="Notebook paragraph text" meaning="ng2.template">Select the lesson you want to study</msg>
+  <msg id="editPrflHdrTxt" desc="Profile header text" meaning="ng2.template">Edit Profile</msg>
+  <msg id="editProPswrdTxt" desc="Change password text" meaning="ng2.template">Change Password </msg>
+  <msg id="editProSaveBtn" desc="Save button text" meaning="ng2.template">Save</msg>
+  <msg id="editProCancelBtn" desc="Cancel button text" meaning="ng2.template">Cancel</msg>
+  <msg id="profilePointPara" desc="Points text" meaning="ng2.template">Marks</msg>
+  <msg id="profileLogoutTxtBtn" desc="Logout button text" meaning="ng2.template">Quit</msg>
+  <msg id="profileParaProcess" desc="Profile process text" meaning="ng2.template">Overall Progress</msg>
+  <msg id="profileParaLsn" desc="Profile my lesson text" meaning="ng2.template">My Lessons</msg>
+  <msg id="profileParaRprt" desc="Profile report text" meaning="ng2.template">Report</msg>
+  <msg id="profileParaViewRprt" desc="View report text" meaning="ng2.template"/>
+  <msg id="quizResHed" desc="Result header text" meaning="ng2.template"/>
+  <msg id="quizResMarks" desc="Result text" meaning="ng2.template">Your Marks</msg>
+  <msg id="reviewCorrectAnsTxt" desc="Correct answers text" meaning="ng2.template">Correct Answers</msg>
+  <msg id="reviewBackBtnTxt" desc="Back button text" meaning="ng2.template">Back</msg>
+  <msg id="quizMainSubmitTxt" desc="Submit button text" meaning="ng2.template">Confirm</msg>
+  <msg id="quizMainCancelTxt" desc="Cancel button text" meaning="ng2.template">Quit</msg>
+  <msg id="quizMainHed" desc="Result header text" meaning="ng2.template"/>
+  <msg id="quizMainParaRes" desc="Result header text" meaning="ng2.template">Your Marks</msg>
+  <msg id="quizMainRvwTxt" desc="Review button text" meaning="ng2.template">Summery</msg>
+  <msg id="quizMcqBtn1" desc="Quiz button text" meaning="ng2.template">Show Answer</msg>
+  <msg id="quizMcqBtn2" desc="Quiz button text" meaning="ng2.template">Explanation</msg>
+  <msg id="quizMcqBtn3" desc="Quiz button text" meaning="ng2.template">Previous Question</msg>
+  <msg id="quizMcqBtn4" desc="Quiz button text" meaning="ng2.template">Next Question</msg>
+  <msg id="loginHeaderTxt" desc="Login text" meaning="ng2.template">Login</msg>
+  <msg id="loginSubHedTxt" desc="Login sub header text" meaning="ng2.template">Internet connection is required to login with your username.</msg>
+  <msg id="loginBtnEnter" desc="Login button text" meaning="ng2.template">Confirm</msg>
+  <msg id="loginBtnGuestReg" desc="Register guest button text" meaning="ng2.template">Guest</msg>
+  <msg id="loginHedMsg" desc="Login button text" meaning="ng2.template">Don&apos;t you have a account?</msg>
+  <msg id="loginBtnReg" desc="Register button text" meaning="ng2.template">Register</msg>
+  <msg id="regBtnTxt" desc="Register button text" meaning="ng2.template">Register</msg>
+  <msg id="RegBtnLogin" desc="Login button text" meaning="ng2.template">Login</msg>
+</messagebundle>

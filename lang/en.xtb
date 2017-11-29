@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE translationbundle [
+<!ELEMENT translationbundle (translation)*>
+<!ATTLIST translationbundle lang CDATA #REQUIRED>
+
+<!ELEMENT translation (#PCDATA|ph)*>
+<!ATTLIST translation id CDATA #REQUIRED>
+<!ATTLIST translation desc CDATA #IMPLIED>
+<!ATTLIST translation meaning CDATA #IMPLIED>
+<!ATTLIST translation xml:space (default|preserve) "default">
+
+<!ELEMENT ph (#PCDATA|ex)*>
+<!ATTLIST ph name CDATA #REQUIRED>
+
+<!ELEMENT ex (#PCDATA)>
+]>
+<translationbundle lang="en">
+  <translation id="dialogParaTxt" desc="Dialog text" meaning="ng2.template">bookmark</translation>
+  <translation id="dialogBtnTxt1" desc="Button text" meaning="ng2.template">add</translation>
+  <translation id="dialogBtnTxt2" desc="Button text" meaning="ng2.template">cancel</translation>
+  <translation id="tagParaTxt1" desc="Tags text" meaning="ng2.template">add a tag</translation>
+  <translation id="tagParaTxt2" desc="Color text" meaning="ng2.template">select a color</translation>
+  <translation id="tagBtnTxt1" desc="Tags Button text" meaning="ng2.template">add</translation>
+  <translation id="tagBtnTxt2" desc="Tags button text" meaning="ng2.template">cancel</translation>
+  <translation id="stdntNtbkBtnTxt" desc="Button text" meaning="ng2.template">close</translation>
+  <translation id="hdrSpanTagTxt" desc="Tags text" meaning="ng2.template">tags</translation>
+  <translation id="hdrSpanBkmrkTxt" desc="Bookmark text" meaning="ng2.template">bookmarks</translation>
+  <translation id="hdrSpanNtbkTxt" desc="Notebook text" meaning="ng2.template">notebook</translation>
+  <translation id="tagsParaMytag" desc="Tags text" meaning="ng2.template">my tags</translation>
+  <translation id="introBtn" desc="Intro button text" meaning="ng2.template">lessons</translation>
+  <translation id="introChkBox" desc="Checkbox text" meaning="ng2.template">Do not show me again</translation>
+  <translation id="headerHomeTxt" desc="Header text" meaning="ng2.template">Select the lesson you want to study from the given list</translation>
+  <translation id="extraRsrcParaTxt" desc="Paragraph text" meaning="ng2.template">External Resources</translation>
+  <translation id="crsParaTxt1" desc="Paragraph text" meaning="ng2.template">quiz</translation>
+  <translation id="crsParaTxt2" desc="Paragraph text" meaning="ng2.template">External Resources</translation>
+  <translation id="crsHeaderTxt" desc="Header text" meaning="ng2.template">Sub Units</translation>
+  <translation id="crsParaTxtSubHed" desc="Sub-header text" meaning="ng2.template">Lesson Objectives</translation>
+  <translation id="spanUnitShrtNtTxt" desc="Span text" meaning="ng2.template">Short Notes</translation>
+  <translation id="spanUnitActvtTxt" desc="Span text" meaning="ng2.template">Activity</translation>
+  <translation id="spanUnit1" desc="Span text" meaning="ng2.template">Quiz</translation>
+  <translation id="spanUnit2" desc="Span text" meaning="ng2.template">Lesson Unit</translation>
+  <translation id="spanUnit4" desc="Span text" meaning="ng2.template">Textbook</translation>
+  <translation id="spanUnit5" desc="Span text" meaning="ng2.template">Activity</translation>
+  <translation id="dragChipTxt" desc="Activity text" meaning="ng2.template">Activity Incomplete. Please try again.</translation>
+  <translation id="yesnoDivTxt" desc="Activity header text" meaning="ng2.template">Select the accuracy of the following statement</translation>
+  <translation id="yesno2ChipTxt" desc="Activity text" meaning="ng2.template">Activity Incomplete. Please try again.</translation>
+  <translation id="mcqChipTxt" desc="Activity text" meaning="ng2.template">Activity Incomplete. Please try again.</translation>
+  <translation id="shortChipTxt" desc="Activity text" meaning="ng2.template">Activity Incomplete. Please try again.</translation>
+  <translation id="endParaTxt" desc="Paragraph text" meaning="ng2.template">Recommended Action</translation>
+  <translation id="actvtyendBtn1" desc="Activity Button text" meaning="ng2.template">Return</translation>
+  <translation id="actvtyendBtn2" desc="Activity Button text" meaning="ng2.template">Forward</translation>
+  <translation id="ntbkParaTxt1" desc="Notebook text" meaning="ng2.template">My Lessons</translation>
+  <translation id="ntbkParaTxt2" desc="Notebook text" meaning="ng2.template">Notes</translation>
+  <translation id="ntbkParaTxtViewNt" desc="Notebook paragraph text" meaning="ng2.template">Select the lesson you want to study</translation>
+  <translation id="editPrflHdrTxt" desc="Profile header text" meaning="ng2.template">Edit Profile</translation>
+  <translation id="editProPswrdTxt" desc="Change password text" meaning="ng2.template">Change Password </translation>
+  <translation id="editProSaveBtn" desc="Save button text" meaning="ng2.template">Save</translation>
+  <translation id="editProCancelBtn" desc="Cancel button text" meaning="ng2.template">Cancel</translation>
+  <translation id="profilePointPara" desc="Points text" meaning="ng2.template">Marks</translation>
+  <translation id="profileLogoutTxtBtn" desc="Logout button text" meaning="ng2.template">Quit</translation>
+  <translation id="profileParaProcess" desc="Profile process text" meaning="ng2.template">Overall Progress</translation>
+  <translation id="profileParaLsn" desc="Profile my lesson text" meaning="ng2.template">My Lessons</translation>
+  <translation id="profileParaRprt" desc="Profile report text" meaning="ng2.template">Report</translation>
+  <translation id="profileParaViewRprt" desc="View report text" meaning="ng2.template"/>
+  <translation id="quizResHed" desc="Result header text" meaning="ng2.template"/>
+  <translation id="quizResMarks" desc="Result text" meaning="ng2.template">Your Marks</translation>
+  <translation id="reviewCorrectAnsTxt" desc="Correct answers text" meaning="ng2.template">Correct Answers</translation>
+  <translation id="reviewBackBtnTxt" desc="Back button text" meaning="ng2.template">Back</translation>
+  <translation id="quizMainSubmitTxt" desc="Submit button text" meaning="ng2.template">Confirm</translation>
+  <translation id="quizMainCancelTxt" desc="Cancel button text" meaning="ng2.template">Quit</translation>
+  <translation id="quizMainHed" desc="Result header text" meaning="ng2.template"/>
+  <translation id="quizMainParaRes" desc="Result header text" meaning="ng2.template">Your Marks</translation>
+  <translation id="quizMainRvwTxt" desc="Review button text" meaning="ng2.template">Summery</translation>
+  <translation id="quizMcqBtn1" desc="Quiz button text" meaning="ng2.template">Show Answer</translation>
+  <translation id="quizMcqBtn2" desc="Quiz button text" meaning="ng2.template">Explanation</translation>
+  <translation id="quizMcqBtn3" desc="Quiz button text" meaning="ng2.template">Previous Question</translation>
+  <translation id="quizMcqBtn4" desc="Quiz button text" meaning="ng2.template">Next Question</translation>
+  <translation id="loginHeaderTxt" desc="Login text" meaning="ng2.template">Login</translation>
+  <translation id="loginSubHedTxt" desc="Login sub header text" meaning="ng2.template">Internet connection is required to login with your username.</translation>
+  <translation id="loginBtnEnter" desc="Login button text" meaning="ng2.template">Confirm</translation>
+  <translation id="loginBtnGuestReg" desc="Register guest button text" meaning="ng2.template">Guest</translation>
+  <translation id="loginHedMsg" desc="Login button text" meaning="ng2.template">Don&apos;t you have a account?</translation>
+  <translation id="loginBtnReg" desc="Register button text" meaning="ng2.template">Register</translation>
+  <translation id="regBtnTxt" desc="Register button text" meaning="ng2.template">Register</translation>
+  <translation id="RegBtnLogin" desc="Login button text" meaning="ng2.template">Login</translation>
+</translationbundle>
