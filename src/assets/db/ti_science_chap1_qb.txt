@@ -1,0 +1,2 @@
+{"version":"1.2.9","db_type":"http","start_time":"2017-11-29T08:00:12.441Z","db_info":{"db_name":"ti_science_chap1_qb","doc_count":0,"doc_del_count":0,"update_seq":0,"purge_seq":0,"compact_running":false,"disk_size":4176,"data_size":222,"instance_start_time":"1511939264240620","disk_format_version":6,"committed_update_seq":0,"host":"http://52.187.174.120:5984/ti_science_chap1_qb/","auto_compaction":false,"adapter":"http"}}
+{"seq":0}
