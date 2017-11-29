@@ -4,5 +4,7 @@
 // The list of which env maps to which file can be found in `.angular-cli.json`.
 
 export const environment = {
-  production: false
+  production: false,
+  land: 'si',
+  dbUrl: 'http://52.187.174.120:5984/'
 };
