@@ -5,6 +5,7 @@ import * as PouchDB from 'pouchdb';
 import * as PouchFind from 'pouchdb-find';
 PouchDB.plugin(PouchFind);
 import 'rxjs/add/operator/toPromise'
+import { environment } from '../../environments/environment.ti';
 
 
 @Injectable()
@@ -15,8 +16,8 @@ export class InteractiveDBService extends PouchDBService {
 
   public constructor() {
     super();
-    this.databaseName = "si_science_interactive";
-    this.local = 'assets/db/si_science_interactive.txt';
+    this.databaseName = environment.lang + "_science_interactive";
+    this.local = 'assets/db/' + this.databaseName;
     this.dbReadOnly = true;
     this.init();
   }

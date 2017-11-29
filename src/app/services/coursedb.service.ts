@@ -14,6 +14,7 @@ import { Lesson } from '../models/lesson.model';
 
 import { AppDefaultsService } from './app-defaults.service';
 import { Common } from './common';
+import { environment } from '../../environments/environment.si';
 
 /* export class Chapter {
   id: number;
@@ -89,8 +90,8 @@ export class mainDB extends PouchDBService {
 
   constructor() {
     super();
-    this.databaseName = "si_science";
-    this.local = 'assets/db/si_science.txt';
+    this.databaseName = environment.lang + "_science";
+    this.local = 'assets/db/' + this.databaseName;
     this.dbReadOnly = true;
     this.init();
   }

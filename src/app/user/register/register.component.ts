@@ -8,6 +8,8 @@ import { PouchDBService } from '../../services/pouchdbservice.service';
 import { AlertService } from '../../services/alert/alert.service';
 import { MessageService } from '../../services/message.service';
 
+import { environment } from '../../../environments/environment';
+
 @Component({
   selector: 'app-register',
   templateUrl: './register.component.html',
@@ -15,8 +17,6 @@ import { MessageService } from '../../services/message.service';
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class RegisterComponent implements OnInit {
-
-  protected serverURL = 'http://52.187.174.120:5984/';
 
   constructor(
         private router: Router,
@@ -62,7 +62,7 @@ export class RegisterComponent implements OnInit {
       this.unameerr = MessageService.get('username_error');
       if (this.loader) this.loader.close();
     } else {
-      const url =this.serverURL + 'userdb-' + this.hexencode(uname);
+      const url = environment.dbUrl + 'userdb-' + this.hexencode(uname);
       const db = new PouchDB(url, { skip_setup: true });
       db.info()
       .then(() => {

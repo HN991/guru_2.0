@@ -15,7 +15,6 @@ import 'rxjs/add/operator/timeout';
 export class LogginService {
   private static _isLogged = false;
   public static _isLoggedGuest = false;
-  private static serverURL = 'http://52.187.174.120:5984/';
   private static databaseName = 'dbusers';
   public static userData:User;
   private static instance: LogginService;
@@ -31,7 +30,7 @@ export class LogginService {
   constructor() {
     LogginService._isLogged = false;
     LogginService._isLoggedGuest = false;
-    this.authDB = new PouchDB(LogginService.serverURL + '_users') as any;
+    this.authDB = new PouchDB(environment.dbUrl + '_users') as any;
   }
 
   // tslint:disable-next-line:member-ordering
@@ -55,27 +54,6 @@ export class LogginService {
     });
     LogginService.loginEvent.emit({action:LogginService.EVENT_LOGOUT, value: true});
   }
-
-  // tslint:disable-next-line:member-ordering
-  // public testConnection(http:Http){
-  //   let progress = AlertService.showProgress();
-  //   return new Promise<any>((resolve, reject) => {
-  //     http.get(LogginService.serverURL)
-  //     .timeout(5000)
-  //     .subscribe(
-  //       data => {
-  //         progress.close();
-  //         resolve(true);
-  //       },
-  //       error =>{
-  //         console.debug('ERROR', error);
-  //         progress.close();
-  //         reject(false);
-  //       },
-  //       () => console.log('END')
-  //     );
-  //   });
-  // }
 
   public checkExistingCredentials(){
     return new Promise<any>((resolve, reject) => {
@@ -139,7 +117,7 @@ export class LogginService {
         password: credentials[1]
       }
     }
-    let _authDB:any = new PouchDB(LogginService.serverURL + '_users');
+    let _authDB:any = new PouchDB(environment.dbUrl + '_users');
     return new Promise<any>((resolve, reject) => {
       _authDB.login(credentials.username, credentials.password)
       .then(response => {
@@ -196,53 +174,6 @@ export class LogginService {
         reject(false);
       });
     });
-    
-    // , function (err, response) {
-    //   if (err) {
-    //     if (err.name === 'unauthorized') {
-    //       // name or password incorrect
-    //     } else {
-    //       // cosmic rays, a meteor, etc.
-    //     }
-    //   }
-    // });
-
-    // let dbname = new PouchDB(AppDefaultsService.serverURL + 'dbusers');
-    // return new Promise<any>((resolve, reject) => {
-    //   dbname.get(credentials.username)
-    //   .then((udata:any) => {
-    //     LogginService._isLogged = false;
-    //     if(udata === undefined){
-    //       resolve(404);
-    //     } else if (
-    //       (
-    //         udata.password === LogginService.makePasswordHash(credentials.username, credentials.password) ||
-    //         udata.password === LogginService.oldPasswordHash(credentials.username, credentials.password)
-    //       )
-    //     ){
-    //       LogginService._isLogged = true;
-    //       LogginService.userData = new User();
-    //       LogginService.userData.userName = udata._id;
-    //       LogginService.userData.fullName = udata.fullName;
-    //       LogginService.userData.email = udata.email;
-    //       LogginService.userData.school = udata.school;
-    //       LogginService.userData.birthday = udata.birthday;
-    //       LogginService.userData.grade = udata.grade;
-    //       LogginService.userData.image = udata.image;
-    //       sessionStorage.setItem('_12', credentials.username);
-    //       sessionStorage.setItem('_21', credentials.password);
-    //       LogginService.loginEvent.emit({action:'login', value: true});
-    //       resolve(200);
-    //     }else{
-    //       resolve(500);
-    //     }
-    //   })
-    //   .catch(function (err) {
-    //     console.log('Incorrect');
-    //     LogginService._isLogged = false;
-    //     resolve(404);
-    //   });
-    // });
   }
 
   // tslint:disable-next-line:member-ordering
@@ -366,7 +297,7 @@ export class LogginService {
   }
 
   public validateUsername(uname){
-    let dbname = new PouchDB(LogginService.serverURL + LogginService.databaseName, {skip_setup: true});
+    let dbname = new PouchDB(environment.dbUrl + LogginService.databaseName, {skip_setup: true});
       return new Promise<any>((resolve, reject) => {
         dbname.allDocs().then(data => {
         console.log(data);
@@ -398,7 +329,7 @@ export class LogginService {
 
   private pushGuestToNewUser(username){
     const guestdb = new PouchDB('user_guest', {skip_setup: true});
-    const newUserdb = new PouchDB(LogginService.serverURL + 'user_'+username);
+    const newUserdb = new PouchDB(environment.dbUrl + 'user_'+username);
     guestdb.allDocs({include_docs: true})
     .then( ret => {
       newUserdb.put(ret.rows).then( r=>{

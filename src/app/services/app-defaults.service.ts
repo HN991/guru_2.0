@@ -2,16 +2,14 @@ import { Injectable, EventEmitter } from '@angular/core';
 import { Headers, Http } from '@angular/http';
 import * as PouchDB from 'pouchdb';
 
+import { environment } from '../../environments/environment';
+
 @Injectable()
 export class AppDefaultsService {
   public static LocalSettings:any;
   public static RemoteSettings:any;
-  public static serverURL = 'http://52.187.174.120:5984/';
   private static http: Http;
   public static knowledge_colors;
-
-
-
 
   constructor(private http: Http) { 
   }

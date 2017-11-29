@@ -1,6 +1,7 @@
 import { NgZone, Injectable, Input } from '@angular/core';
 import { PouchDBService } from './pouchdbservice.service';
 import { Headers, Http } from '@angular/http';
+import { environment } from '../../environments/environment.ti';
 
 export class Question{
   _id         : string;
@@ -40,9 +41,9 @@ export class ChapterQuestionBankService extends PouchDBService {
   }
 
   public initialize(dbname:string) {
-    this.databaseName = dbname;
+    this.databaseName = environment.lang + "_" + dbname;
     this.dbReadOnly = true;
-    this.local = 'assets/db/' + dbname + '.txt';
+    this.local = 'assets/db/' + this.databaseName;
     this.init();
   }
 

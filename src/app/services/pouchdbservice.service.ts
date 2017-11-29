@@ -5,6 +5,8 @@ import * as upsert from 'pouchdb-upsert';
 import * as PouchDBLoad from 'pouchdb-load';
 import 'rxjs/add/operator/toPromise';
 
+import { environment } from '../../environments/environment';
+
 @Injectable()
 export class PouchDBService {
     public static _offline = false;
@@ -15,7 +17,6 @@ export class PouchDBService {
     private _local = '';
     protected isInstantiated: boolean;
     protected database: any;
-    protected serverURL = 'http://52.187.174.120:5984/';
     public listener: EventEmitter<any> = new EventEmitter();
     private __readonly = true;
     private _localonly = false;
@@ -77,7 +78,6 @@ export class PouchDBService {
     }
 
     public init() {
-        //console.log('initializing : ' + this.databaseName);
         return new Promise((resolve, reject) => {
             if (PouchDBService.dbOpened[this.databaseName]){
                 this.database = PouchDBService.dbOpened[this.databaseName];
@@ -85,11 +85,9 @@ export class PouchDBService {
             }else if(this.local !== ''){
                 this.database = new PouchDB(this.databaseName);
                 this.database.load(this.local, {
-                    proxy: this.serverURL + this.databaseName,
+                    proxy: environment.dbUrl + this.databaseName,
                 }).then(response => {
-                    // done loading! handoff to regular replication
-                    //console.log('Load local success: ' + this.databaseName, response);
-                    this.database.replicate.from(this.serverURL + this.databaseName, {});
+                    this.database.replicate.from(environment.dbUrl + this.databaseName, {});
                     resolve(true);
                 }).catch(error => {
                     console.log('Load local fail: ' + this.databaseName, error);
@@ -105,12 +103,7 @@ export class PouchDBService {
                 if(this.dbLocalOnly === false){
                     PouchDBService.isOffline().then(r => {
                         if (r == false){
-                            this.sync(this.serverURL + this.databaseName);
-                            this.getChangeListener().subscribe(data => {
-                                for (let i = 0; i < data.change.docs.length; i++) {
-                                    //console.log('reflect changers for ---> ' + this.databaseName);
-                                }
-                            });
+                            this.sync(environment.dbUrl + this.databaseName);
                         }
                         resolve(true);
                     });
@@ -222,7 +215,7 @@ export class PouchDBService {
     }
 
     public guestUserSync(){
-        const userdbguest = PouchDB.replicate('userdb-guest', this.serverURL + this.databaseName, {
+        const userdbguest = PouchDB.replicate('userdb-guest', environment.dbUrl + this.databaseName, {
             live: true
            }).on('complete',function(info){
                //console.log('Userdb replication finish',info);

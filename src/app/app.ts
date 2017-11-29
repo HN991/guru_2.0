@@ -218,7 +218,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
       this.finishedLogin();
       progress.close();
     } else 
-      db.replicate.from('http://52.187.174.120:5984/' + databaseName, {live: false})
+      db.replicate.from(environment.dbUrl + databaseName, {live: false})
       .on('complete', (info) => {
         console.log('Login Complete');      
         db.close();
