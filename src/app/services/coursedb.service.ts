@@ -14,7 +14,7 @@ import { Lesson } from '../models/lesson.model';
 
 import { AppDefaultsService } from './app-defaults.service';
 import { Common } from './common';
-import { environment } from '../../environments/environment.si';
+import { environment } from '../../environments/environment';
 
 /* export class Chapter {
   id: number;

@@ -1,4 +1,4 @@
-<div *ngIf="error" class="not-found" style="text-align: center;">{{messageService.get('no_video')}}</div>
+<div *ngIf="error" class="not-found" style="text-align: center;">There is no video</div>
 <vg-player *ngIf="!error" #player class="videogular-container" (onPlayerReady)="onPlayerReady($event)" >
 <!--    <vg-overlay-play></vg-overlay-play>
     <vg-buffering></vg-buffering>

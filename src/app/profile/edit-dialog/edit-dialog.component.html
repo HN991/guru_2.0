@@ -1,4 +1,4 @@
-<h3 i18n="Profile header text@@editPrflHdrTxt">{{messageService.get('edit_profile')}}</h3>
+<h3 i18n="Profile header text@@editPrflHdrTxt">Edit the Profile</h3>
 
 <div class="container">    
 <div class="left-box">
@@ -60,7 +60,7 @@
 
 
 <h5 *ngIf="!isLoggedGuest">
-    <md-checkbox [checked]="changePasswd" (change)="changePasswd = !changePasswd" i18n="Change password text@@editProPswrdTxt">{{messageService.get('change_password')}}</md-checkbox>
+    <md-checkbox [checked]="changePasswd" (change)="changePasswd = !changePasswd" i18n="Change password text@@editProPswrdTxt">Change the Password</md-checkbox>
 </h5>
 
 
@@ -112,7 +112,7 @@
 
 
 <h5 *ngIf="isLoggedGuest">
-    <md-checkbox [checked]="syncuseronline" (change)="syncuseronline = !syncuseronline">{{messageService.get('register_profile')}}</md-checkbox>
+    <md-checkbox [checked]="syncuseronline" (change)="syncuseronline = !syncuseronline">Register</md-checkbox>
 </h5>
 
 <div class="container" *ngIf="syncuseronline && isLoggedGuest"> 
@@ -145,10 +145,10 @@
 
 <div class="container">
   <button md-button class="bgc-blue-500 tc-blue-50" (click)="save()" tapSound="button" i18n="Save button text@@editProSaveBtn">
-    {{messageService.get('save')}}
+    Save
   </button>
   <button md-button class="bgc-grey-400" (click)="dialogRef.close(false)" tapSound="button" i18n="Cancel button text@@editProCancelBtn">
-    {{messageService.get('cancel')}}
+    Cancel
   </button>
 </div>
 

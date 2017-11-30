@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE translationbundle [
+<!ELEMENT translationbundle (translation)*>
+<!ATTLIST translationbundle lang CDATA #REQUIRED>
+
+<!ELEMENT translation (#PCDATA|ph)*>
+<!ATTLIST translation id CDATA #REQUIRED>
+<!ATTLIST translation desc CDATA #IMPLIED>
+<!ATTLIST translation meaning CDATA #IMPLIED>
+<!ATTLIST translation xml:space (default|preserve) "default">
+
+<!ELEMENT ph (#PCDATA|ex)*>
+<!ATTLIST ph name CDATA #REQUIRED>
+
+<!ELEMENT ex (#PCDATA)>
+]>
+<translationbundle lang="si">
+  <translation id="dialogParaTxt" desc="Dialog text" meaning="ng2.template">පොත් සළකුණ</translation>
+  <translation id="dialogBtnTxt1" desc="Button text" meaning="ng2.template">එක් කරන්න</translation>
+  <translation id="dialogBtnTxt2" desc="Button text" meaning="ng2.template">අවලංගු කරන්න</translation>
+  <translation id="tagParaTxt1" desc="Tags text" meaning="ng2.template">ටැගයක් එකතු කරන්න</translation>
+  <translation id="tagParaTxt2" desc="Color text" meaning="ng2.template">වර්ණයක් තෝරන්න</translation>
+  <translation id="tagBtnTxt1" desc="Tags Button text" meaning="ng2.template">එක් කරන්න</translation>
+  <translation id="tagBtnTxt2" desc="Tags button text" meaning="ng2.template">අවලංගු කරන්න</translation>
+  <translation id="stdntNtbkBtnTxt" desc="Button text" meaning="ng2.template">closeවසන්න</translation>
+  <translation id="hdrSpanTagTxt" desc="Tags text" meaning="ng2.template">ටැග්ස්</translation>
+  <translation id="hdrSpanBkmrkTxt" desc="Bookmark text" meaning="ng2.template">පොත් සළකුණු</translation>
+  <translation id="hdrSpanNtbkTxt" desc="Notebook text" meaning="ng2.template">සටහන් පොත</translation>
+  <translation id="tagsParaMytag" desc="Tags text" meaning="ng2.template">මගේ ටැග්ස්</translation>
+  <translation id="introBtn" desc="Intro button text" meaning="ng2.template">පාඩම් මාලාව</translation>
+  <translation id="introChkBox" desc="Checkbox text" meaning="ng2.template">මට නැවත පෙන්නන්න එපා</translation>
+  <translation id="headerHomeTxt" desc="Header text" meaning="ng2.template">ඔබට පරිශීලනය කිරීමට අවශ්‍ය පාඩම, දී ඇති පාඩම් මාලාව අතුරින් තෝරන්න.</translation>
+  <translation id="extraRsrcParaTxt" desc="Paragraph text" meaning="ng2.template">අතිරේක ඉගෙනුම් ආධාර</translation>
+  <translation id="crsParaTxt1" desc="Paragraph text" meaning="ng2.template">පාඩම් පරීක්ෂණය</translation>
+  <translation id="crsParaTxt2" desc="Paragraph text" meaning="ng2.template">අතිරේක ඉගෙනුම් ආධාරක</translation>
+  <translation id="crsHeaderTxt" desc="Header text" meaning="ng2.template">පාඩමේ අනු කොටස්</translation>
+  <translation id="crsParaTxtSubHed" desc="Sub-header text" meaning="ng2.template">ඉගෙනුම් පල</translation>
+  <translation id="spanUnitShrtNtTxt" desc="Span text" meaning="ng2.template">කෙටි සටහන්</translation>
+  <translation id="spanUnitActvtTxt" desc="Span text" meaning="ng2.template">ක්‍රියාකාරකම</translation>
+  <translation id="spanUnit1" desc="Span text" meaning="ng2.template">දැනුම පරීක්ෂණය</translation>
+  <translation id="spanUnit2" desc="Span text" meaning="ng2.template">පාඩම් කොටස</translation>
+  <translation id="spanUnit4" desc="Span text" meaning="ng2.template">පෙළ පොත</translation>
+  <translation id="spanUnit5" desc="Span text" meaning="ng2.template">ක්‍රියාකාරකම</translation>
+  <translation id="dragChipTxt" desc="Activity text" meaning="ng2.template">ක්‍රියකාරකම අසම්පූර්ණයි. නැවත උත්සාහ කරන්න</translation>
+  <translation id="yesnoDivTxt" desc="Activity header text" meaning="ng2.template">පහත දැක්වෙන ප්‍රකාශයේ නිරවද්‍යතාව තෝරන්න</translation>
+  <translation id="yesno2ChipTxt" desc="Activity text" meaning="ng2.template">ක්‍රියකාරකම අසම්පූර්ණයි. නැවත උත්සාහ කරන්න</translation>
+  <translation id="mcqChipTxt" desc="Activity text" meaning="ng2.template">ක්‍රියකාරකම අසම්පූර්ණයි. නැවත උත්සාහ කරන්න</translation>
+  <translation id="shortChipTxt" desc="Activity text" meaning="ng2.template">ක්‍රියකාරකම අසම්පූර්ණයි. නැවත උත්සාහ කරන්න</translation>
+  <translation id="endParaTxt" desc="Paragraph text" meaning="ng2.template">නිර්දේශිත පියවර</translation>
+  <translation id="actvtyendBtn1" desc="Activity Button text" meaning="ng2.template">ආපසු</translation>
+  <translation id="actvtyendBtn2" desc="Activity Button text" meaning="ng2.template">ඉදිරියට</translation>
+  <translation id="ntbkParaTxt1" desc="Notebook text" meaning="ng2.template">මගේ පාඩම්</translation>
+  <translation id="ntbkParaTxt2" desc="Notebook text" meaning="ng2.template">සටහන්</translation>
+  <translation id="ntbkParaTxtViewNt" desc="Notebook paragraph text" meaning="ng2.template">සටහන බැලීමට අවශ්‍ය පාඩම තෝරන්න</translation>
+  <translation id="editPrflHdrTxt" desc="Profile header text" meaning="ng2.template">ප්‍රොෆයිලය සංස්කරණය කරන්න</translation>
+  <translation id="editProPswrdTxt" desc="Change password text" meaning="ng2.template">මුරපදය වෙනස් කරන්න</translation>
+  <translation id="editProSaveBtn" desc="Save button text" meaning="ng2.template">සුරකින්න</translation>
+  <translation id="editProCancelBtn" desc="Cancel button text" meaning="ng2.template">අවලංගු කරන්න</translation>
+  <translation id="profilePointPara" desc="Points text" meaning="ng2.template">ලකුණු</translation>
+  <translation id="profileLogoutTxtBtn" desc="Logout button text" meaning="ng2.template">ඉවත් වන්න</translation>
+  <translation id="profileParaProcess" desc="Profile process text" meaning="ng2.template">සමස්ථ ප්‍රගතිය</translation>
+  <translation id="profileParaLsn" desc="Profile my lesson text" meaning="ng2.template">මගේ පාඩම්</translation>
+  <translation id="profileParaRprt" desc="Profile report text" meaning="ng2.template">වාර්තාව</translation>
+  <translation id="profileParaViewRprt" desc="View report text" meaning="ng2.template">වාර්තාව බැලීමට අවශ්‍ය පාඩම තෝරන්න</translation>
+  <translation id="quizResHed" desc="Result header text" meaning="ng2.template">සුහුරු පෙළ පොත මගින් ඔබට නිර්දේශනය කොට ඇති කොටස වෙත යොමු වී ඔබගේ දැනුම වර්ධනය කර ගැනීමට උනන්දු වන්න</translation>
+  <translation id="quizResMarks" desc="Result text" meaning="ng2.template">ඔබේ ලකුණු :</translation>
+  <translation id="reviewCorrectAnsTxt" desc="Correct answers text" meaning="ng2.template">නිවැරැදී පිළිතුරු</translation>
+  <translation id="reviewBackBtnTxt" desc="Back button text" meaning="ng2.template">ආපසු යන්න</translation>
+  <translation id="quizMainSubmitTxt" desc="Submit button text" meaning="ng2.template">තහවුරු කරන්න</translation>
+  <translation id="quizMainCancelTxt" desc="Cancel button text" meaning="ng2.template">ඉවත්වන්න</translation>
+  <translation id="quizMainHed" desc="Result header text" meaning="ng2.template">සුහුරු පෙළ පොත මගින් ඔබට නිර්දේශනය කොට ඇති කොටස වෙත යොමු වී ඔබගේ දැනුම වර්ධනය කර ගැනීමට උනන්දු වන්න</translation>
+  <translation id="quizMainParaRes" desc="Result header text" meaning="ng2.template">ඔබේ ලකුණු</translation>
+  <translation id="quizMainRvwTxt" desc="Review button text" meaning="ng2.template">සමාලෝචනය</translation>
+  <translation id="quizMcqBtn1" desc="Quiz button text" meaning="ng2.template">පිලිතුර පෙන්වන්න</translation>
+  <translation id="quizMcqBtn2" desc="Quiz button text" meaning="ng2.template">පැහැදිලි කිරීම</translation>
+  <translation id="quizMcqBtn3" desc="Quiz button text" meaning="ng2.template">කලින් ප්‍රශ්ණය</translation>
+  <translation id="quizMcqBtn4" desc="Quiz button text" meaning="ng2.template">ඊලඟ ප්‍රශ්ණය</translation>
+  <translation id="loginHeaderTxt" desc="Login text" meaning="ng2.template">ඇතුල් වන්න</translation>
+  <translation id="loginSubHedTxt" desc="Login sub header text" meaning="ng2.template">* පරිශීලක නාමය හරහා ඇතුලත් වීම සදහා අන්තර්ජාලය හා සම්බන්ධ වී තිබීම අනිවාර්ය බව සලකන්න.</translation>
+  <translation id="loginBtnEnter" desc="Login button text" meaning="ng2.template">තහවුරු කරන්න</translation>
+  <translation id="loginBtnGuestReg" desc="Register guest button text" meaning="ng2.template">ආගන්තුක පරිශීලකයා</translation>
+  <translation id="loginHedMsg" desc="Login button text" meaning="ng2.template">ඔබට ගිණුමක් නැතිද?</translation>
+  <translation id="loginBtnReg" desc="Register button text" meaning="ng2.template">ලියාපදිංචි වන්න</translation>
+  <translation id="regBtnTxt" desc="Register button text" meaning="ng2.template">ලියාපදිංචි වන්න</translation>
+  <translation id="RegBtnLogin" desc="Login button text" meaning="ng2.template">ඇතුල් වන්න</translation>
+  <translation id="loginUnameTxt" meaning="User Name text">පරිශීලක නම</translation>
+  <translation id="loginPwdTxt" meaning="Password text">මුරපදය</translation>
+  <translation id="dialogBkmarkNameTxt" meaning="Dialog bookmark name text">නම</translation>
+  <translation id="finalExam" meaning="Final Exam">අවසන් පරීක්ෂණය</translation>
+</translationbundle>

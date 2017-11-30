@@ -25,7 +25,7 @@
 
             <div class="user-details">
               <span>{{user ? user.fullName : ''}}</span><br>
-              <span i18n="Points text@@profilePointPara">{{messageService.get('marks')}} {{points}}</span>
+              <span i18n="Points text@@profilePointPara">Marks {{points}}</span>
             </div>
 
           </div>
@@ -35,7 +35,7 @@
             <button class="btn" id="logout"
               md-raised-button tapSound="button"
               color="warn"
-              (click)="logout()" i18n="Logout button text@@profileLogoutTxtBtn">{{messageService.get('logout')}}</button>
+              (click)="logout()" i18n="Logout button text@@profileLogoutTxtBtn">Log out</button>
             </div>
           </div>
         </div>
@@ -69,7 +69,7 @@
             
             <span class="overall-progress">
                 <span class="progress-value">{{progress}}%</span>
-              <p class="process-title" i18n="Profile process text@@profileParaProcess">{{messageService.get('overall_progress')}}</p>
+              <p class="process-title" i18n="Profile process text@@profileParaProcess">Overall progress</p>
             </span>
           </div>
         </div>
@@ -124,12 +124,12 @@
     <md-card id="profile-card">
       <div layout="row" id="profile-bottom">
         <div flex="30" class="my-lesson-menu" >
-          <p class="menu-topic" i18n="Profile my lesson text@@profileParaLsn">{{messageService.get('my_lessons')}}</p>
+          <p class="menu-topic" i18n="Profile my lesson text@@profileParaLsn">My Lessons</p>
           <md-list tapSound="button">
             <md-list-item 
               [ngClass]="{'active':selectedChapter == 0}" 
               (click)="updateChart(0)"
-              [ngClass]="{'clicked': chapter.id == lineChartData.length }" i18n="Final Exam@@finalExam">{{messageService.get('final_exam')}}</md-list-item>
+              [ngClass]="{'clicked': chapter.id == lineChartData.length }" i18n="Final Exam@@finalExam">Final Examination</md-list-item>
 
             <span *ngFor="let chapter of chapters">
             <md-list-item *ngIf="chapter" 
@@ -139,7 +139,7 @@
           </md-list>
         </div>
         <div flex="70" id="report">
-          <p i18n="Profile report text@@profileParaRprt">{{messageService.get('report')}}</p>
+          <p i18n="Profile report text@@profileParaRprt">Report</p>
           <md-card class="components-margin">
             <div [style.display]="lineChartData.length > 0 && chart_loded ? 'block' : 'none'">
                 <canvas baseChart
@@ -156,7 +156,7 @@
 
           <div class="text-editor-blank" id="empty-notes" *ngIf="!chart_loded && selectedChapter == undefined">
             <img src="assets/images/notbook_blank.png">
-            <p i18n="View report text@@profileParaViewRprt">{{messageService.get('select_a_lesson_for_report')}}</p>
+            <p i18n="View report text@@profileParaViewRprt">Select the lesson to view the report</p>
 
           </div>
 

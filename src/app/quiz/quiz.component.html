@@ -14,7 +14,7 @@
                         <br/>
                         <div id="actions" style="text-align: center; width: 80%; margin-left: 10%">
                             <button flex="70" *ngIf="reviewMode == false" md-raised-button primary id="submit"
-                            class="btn bgc-blue-600 tc-grey-50" (click)="submitAnswer()" tapSound="button" i18n="Submit button text@@quizMainSubmitTxt">{{messageService.get('confirm')}}</button>
+                            class="btn bgc-blue-600 tc-grey-50" (click)="submitAnswer()" tapSound="button" i18n="Submit button text@@quizMainSubmitTxt">Confirm</button>
                         </div>
                     </div>
 
@@ -23,10 +23,10 @@
                             <div class="feedback-container">
                                 <div id="header">{{resultsData.feedback}}</div>
                                 <div id="feedback" i18n="Result header text@@quizMainHed">
-                                        {{messageService.get('improve_your_knowledge')}}
+                                    Refer the section, you have been recommended by the Smart Textbook and improve your knowledge
                                 </div>
                             </div>
-                            <p id="marks"><span i18n="Result header text@@quizMainParaRes">{{messageService.get('your_marks')}}</span> : {{resultsData.percentage}}%</p>
+                            <p id="marks"><span i18n="Result header text@@quizMainParaRes">Your Marks</span> : {{resultsData.percentage}}%</p>
                             <div *ngIf="unitFeedBack.length > 0" flex>
                                 <!-- Unit buttons -->
                                 <button md-raised-button flex 
@@ -76,7 +76,7 @@
                                 [heading]="">
                             </app-lesson-end>
                             <button *ngIf="reviewMode == true" md-raised-button id="reviewButton"
-                            (click)="startReview()" i18n="Review button text@@quizMainRvwTxt">{{messageService.get('summery')}}</button>
+                            (click)="startReview()" i18n="Review button text@@quizMainRvwTxt">Summary</button>
                         </div>
 
                     </div>

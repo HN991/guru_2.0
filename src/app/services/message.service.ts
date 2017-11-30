@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Map } from 'immutable';
-import { environment } from '../../environments/environment.si';
+import { environment } from '../../environments/environment';
 
 @Injectable()
 export class MessageService {

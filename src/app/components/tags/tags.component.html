@@ -1,6 +1,6 @@
 <div class="my-tags">
 
-  <p class="tags-tittle" i18n="Tags text@@tagsParaMytag">{{messageService.get('my_tags')}}</p>
+  <p class="tags-tittle" i18n="Tags text@@tagsParaMytag">My Tags</p>
 
   <div class="tags-div" *ngIf="alltags">
     <button md-button *ngFor="let tag of alltags ; let i =index" class="tag-btn" tapSound="button"(click)="selectTag(i)" value="{{tag._id}}">{{tag._id}}

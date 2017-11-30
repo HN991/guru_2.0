@@ -1,7 +1,7 @@
 <div *ngIf="questions !== undefined && questions.length > 0" style="margin-top: 20px;">
     
   <button md-raised-button 
-  (click)="showAnswers = !showAnswers" i18n="Correct answers text@@reviewCorrectAnsTxt">{{messageService.get('correct_answers')}} {{showAnswers === false ? messageService.get('show') : messageService.get('hide')}}</button>
+  (click)="showAnswers = !showAnswers" i18n="Correct answers text@@reviewCorrectAnsTxt">Correct Answers {{showAnswers === false ? messageService.get('show') : messageService.get('hide')}}</button>
   <br>
   <br>
   <div *ngFor="let question of questions;">
@@ -21,7 +21,7 @@
   </div>
 <br>
 <br>
-  <button md-raised-button (click)="goBack()" i18n="Back button text@@reviewBackBtnTxt">{{messageService.get('go_back')}}</button>
+  <button md-raised-button (click)="goBack()" i18n="Back button text@@reviewBackBtnTxt">Go Back</button>
 <br />
 <br />
 </div>

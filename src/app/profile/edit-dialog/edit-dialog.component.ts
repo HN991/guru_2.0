@@ -79,7 +79,7 @@ unameerr:any;
     this.email = (<HTMLInputElement>document.getElementById('email')).value; 
     this.school = (<HTMLInputElement>document.getElementById('school')).value; 
     this.birthday = (<HTMLInputElement>document.getElementById('bday')).value; 
-    let oldpassword = (<HTMLInputElement>document.getElementById('oldpassword')).value;
+    
     if(this.gradeerr ==false || this.gradeerr== ""){
       this.grade = (<HTMLInputElement>document.getElementById('grade')).value; 
     }
@@ -91,6 +91,7 @@ unameerr:any;
     this.pwderr =  '';
     this.password = false;
     if(this.changePasswd){
+      let oldpassword = (<HTMLInputElement>document.getElementById('oldpassword')).value;
       let newpass2 = (<HTMLInputElement>document.getElementById('newpass2')).value;
       let newpass = (<HTMLInputElement>document.getElementById('newpass')).value; 
       if (newpass2 !== '' && newpass !== '' && (newpass.length < 4 || newpass.length > 8)){

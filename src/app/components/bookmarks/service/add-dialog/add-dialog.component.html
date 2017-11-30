@@ -1,12 +1,12 @@
 <p i18n="Dialog text@@dialogParaTxt">
-  {{messageService.get('bookmark')}}
+  Bookmark
 </p>
 
   <md-input-container>
-    <input mdInput placeholder="{{messageService.get('name')}}" value="{{defaultValue}}" #bookmarkName>
+    <input mdInput i18n-placeholer="Dialog bookmark name text@@dialogBkmarkNameTxt" placeholder="{{messageService.get('name')}}" value="{{defaultValue}}" #bookmarkName> 
   </md-input-container>
 
 <p>
-  <button md-button (click)="dialogRef.close(bookmarkName.value)" ><md-icon>add</md-icon> <span i18n="Button text@@dialogBtnTxt1">{{messageService.get('add')}}</span></button>
-  <button md-button (click)="dialogRef.close(false)" i18n="Button text@@dialogBtnTxt2">{{messageService.get('cancel')}} </button>
+  <button md-button (click)="dialogRef.close(bookmarkName.value)" ><md-icon>add</md-icon> <span i18n="Button text@@dialogBtnTxt1">Add</span></button>
+  <button md-button (click)="dialogRef.close(false)" i18n="Button text@@dialogBtnTxt2">Cancel </button>
 </p>

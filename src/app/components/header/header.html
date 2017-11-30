@@ -47,9 +47,9 @@
       <!--</form>form-->
 
         <span class="other_buttons">
-          <button md-button (click)="showTags()" tapSound="lesson"><md-icon class="tc-blue-500">local_offer</md-icon> <span class="mobile-hide" i18n="Tags text@@hdrSpanTagTxt">{{messageService.get('tags')}}</span></button>
-          <button md-button (click)="showBookmarks()" tapSound="lesson"><md-icon class="tc-blue-500">folder_special</md-icon> <span class="mobile-hide" i18n="Bookmark text@@hdrSpanBkmrkTxt"> {{messageService.get('bookmarks')}} </span> </button>
-          <button md-button (click)="notebook()" tapSound="lesson"> <md-icon class="tc-blue-500 notebook-icon" svgIcon="tb_notebookfill"></md-icon> <span class="mobile-hide" i18n="Notebook text@@hdrSpanNtbkTxt"> {{messageService.get('notebook')}} </span></button>
+          <button md-button (click)="showTags()" tapSound="lesson"><md-icon class="tc-blue-500">local_offer</md-icon> <span class="mobile-hide" i18n="Tags text@@hdrSpanTagTxt">Tags</span></button>
+          <button md-button (click)="showBookmarks()" tapSound="lesson"><md-icon class="tc-blue-500">folder_special</md-icon> <span class="mobile-hide" i18n="Bookmark text@@hdrSpanBkmrkTxt"> Bookmarks </span> </button>
+          <button md-button (click)="notebook()" tapSound="lesson"> <md-icon class="tc-blue-500 notebook-icon" svgIcon="tb_notebookfill"></md-icon> <span class="mobile-hide" i18n="Notebook text@@hdrSpanNtbkTxt"> Notebook </span></button>
           <button md-button (click)="userprofile()" tapSound="lesson" id="user-icon" mdTooltip="{{messageService.get('show_profile')}}" mdTooltipPosition="left" >
             &nbsp;<img id="profilePicture" *ngIf="user !== undefined && user.image !== undefined" [src]="sanitizer.bypassSecurityTrustUrl(user.image)" />
             <!-- <div id="profilepic-wrapper"> -->
@@ -84,7 +84,7 @@
               </md-option>
             </md-select>
             <md-button-toggle-group #mdgroup="mdButtonToggleGroup">
-                  <md-button-toggle #pencil id="pencil" value="pencil" tapSound="lesson" (change)="optbtn_activate('pencil')" mdTooltip="{{messageService.get('pencil')}}">
+                  <md-button-toggle *ngIf="false" #pencil id="pencil" value="pencil" tapSound="lesson" (change)="optbtn_activate('pencil')" mdTooltip="{{messageService.get('pencil')}}">
                       <md-icon class="tc-light-blue-300" tapSound>edit</md-icon>
                   </md-button-toggle>
                   <md-button-toggle #brush id="brush" value="brush" tapSound="lesson" (change)="optbtn_activate('brush')" mdTooltip="{{messageService.get('pen')}}">

@@ -69,7 +69,7 @@
   <translation id="quizMainSubmitTxt" desc="Submit button text" meaning="ng2.template">உறுதி செய்யுங்கள்</translation>
   <translation id="quizMainCancelTxt" desc="Cancel button text" meaning="ng2.template">வௌியேறுங்கள்</translation>
   <translation id="quizMainHed" desc="Result header text" meaning="ng2.template">சூட்டிகை பாடப் புத்தகத்தால் பரிந்துரைத்த பகுதிகளுடன் ஈடுபட்டு உங்கள் அறிவை முன்னேற்றிக் கொள்ளுங்கள்</translation>
-  <translation id="quizMainParaRes" desc="Result header text" meaning="ng2.template">உங்கள் புள்ளிகள் : %</translation>
+  <translation id="quizMainParaRes" desc="Result header text" meaning="ng2.template">உங்கள் புள்ளிகள்</translation>
   <translation id="quizMainRvwTxt" desc="Review button text" meaning="ng2.template">மீளாய்வு</translation>
   <translation id="quizMcqBtn1" desc="Quiz button text" meaning="ng2.template">விடைகளை காட்டுங்கள்</translation>
   <translation id="quizMcqBtn2" desc="Quiz button text" meaning="ng2.template">தௌிவாக்கல்</translation>
@@ -83,4 +83,8 @@
   <translation id="loginBtnReg" desc="Register button text" meaning="ng2.template">பதிவு செய்யுங்கள்</translation>
   <translation id="regBtnTxt" desc="Register button text" meaning="ng2.template">பதிவு செய்யுங்கள்</translation>
   <translation id="RegBtnLogin" desc="Login button text" meaning="ng2.template">உட்செல்லுங்கள்</translation>
+  <translation id="loginUnameTxt" meaning="User Name text">கணக்குப் பெயர்</translation>
+  <translation id="loginPwdTxt" meaning="Password text">இரகசியச் சொல்</translation>
+  <translation id="dialogBkmarkNameTxt" meaning="Dialog bookmark name text">பெயர்</translation>
+  <translation id="finalExam" meaning="Final Exam">இறுதி பரீட்சை</translation>
 </translationbundle>

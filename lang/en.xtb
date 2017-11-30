@@ -15,23 +15,23 @@
 <!ELEMENT ex (#PCDATA)>
 ]>
 <translationbundle lang="en">
-  <translation id="dialogParaTxt" desc="Dialog text" meaning="ng2.template">bookmark</translation>
-  <translation id="dialogBtnTxt1" desc="Button text" meaning="ng2.template">add</translation>
-  <translation id="dialogBtnTxt2" desc="Button text" meaning="ng2.template">cancel</translation>
-  <translation id="tagParaTxt1" desc="Tags text" meaning="ng2.template">add a tag</translation>
-  <translation id="tagParaTxt2" desc="Color text" meaning="ng2.template">select a color</translation>
-  <translation id="tagBtnTxt1" desc="Tags Button text" meaning="ng2.template">add</translation>
-  <translation id="tagBtnTxt2" desc="Tags button text" meaning="ng2.template">cancel</translation>
-  <translation id="stdntNtbkBtnTxt" desc="Button text" meaning="ng2.template">close</translation>
-  <translation id="hdrSpanTagTxt" desc="Tags text" meaning="ng2.template">tags</translation>
-  <translation id="hdrSpanBkmrkTxt" desc="Bookmark text" meaning="ng2.template">bookmarks</translation>
-  <translation id="hdrSpanNtbkTxt" desc="Notebook text" meaning="ng2.template">notebook</translation>
-  <translation id="tagsParaMytag" desc="Tags text" meaning="ng2.template">my tags</translation>
-  <translation id="introBtn" desc="Intro button text" meaning="ng2.template">lessons</translation>
+  <translation id="dialogParaTxt" desc="Dialog text" meaning="ng2.template">Tookmark</translation>
+  <translation id="dialogBtnTxt1" desc="Button text" meaning="ng2.template">Add</translation>
+  <translation id="dialogBtnTxt2" desc="Button text" meaning="ng2.template">Cancel</translation>
+  <translation id="tagParaTxt1" desc="Tags text" meaning="ng2.template">Add a tag</translation>
+  <translation id="tagParaTxt2" desc="Color text" meaning="ng2.template">Select a color</translation>
+  <translation id="tagBtnTxt1" desc="Tags Button text" meaning="ng2.template">Add</translation>
+  <translation id="tagBtnTxt2" desc="Tags button text" meaning="ng2.template">Cancel</translation>
+  <translation id="stdntNtbkBtnTxt" desc="Button text" meaning="ng2.template">Close</translation>
+  <translation id="hdrSpanTagTxt" desc="Tags text" meaning="ng2.template">Tags</translation>
+  <translation id="hdrSpanBkmrkTxt" desc="Bookmark text" meaning="ng2.template">Bookmarks</translation>
+  <translation id="hdrSpanNtbkTxt" desc="Notebook text" meaning="ng2.template">Notebook</translation>
+  <translation id="tagsParaMytag" desc="Tags text" meaning="ng2.template">My Tags</translation>
+  <translation id="introBtn" desc="Intro button text" meaning="ng2.template">Lessons</translation>
   <translation id="introChkBox" desc="Checkbox text" meaning="ng2.template">Do not show me again</translation>
   <translation id="headerHomeTxt" desc="Header text" meaning="ng2.template">Select the lesson you want to study from the given list</translation>
   <translation id="extraRsrcParaTxt" desc="Paragraph text" meaning="ng2.template">External Resources</translation>
-  <translation id="crsParaTxt1" desc="Paragraph text" meaning="ng2.template">quiz</translation>
+  <translation id="crsParaTxt1" desc="Paragraph text" meaning="ng2.template">Quiz</translation>
   <translation id="crsParaTxt2" desc="Paragraph text" meaning="ng2.template">External Resources</translation>
   <translation id="crsHeaderTxt" desc="Header text" meaning="ng2.template">Sub Units</translation>
   <translation id="crsParaTxtSubHed" desc="Sub-header text" meaning="ng2.template">Lesson Objectives</translation>
@@ -61,14 +61,14 @@
   <translation id="profileParaProcess" desc="Profile process text" meaning="ng2.template">Overall Progress</translation>
   <translation id="profileParaLsn" desc="Profile my lesson text" meaning="ng2.template">My Lessons</translation>
   <translation id="profileParaRprt" desc="Profile report text" meaning="ng2.template">Report</translation>
-  <translation id="profileParaViewRprt" desc="View report text" meaning="ng2.template"/>
-  <translation id="quizResHed" desc="Result header text" meaning="ng2.template"/>
+  <translation id="profileParaViewRprt" desc="View report text" meaning="ng2.template">Select the lesson to view the report</translation>
+  <translation id="quizResHed" desc="Result header text" meaning="ng2.template">Refer the section, you have been recommended by the Smart Textbook and improve your knowledge</translation>
   <translation id="quizResMarks" desc="Result text" meaning="ng2.template">Your Marks</translation>
   <translation id="reviewCorrectAnsTxt" desc="Correct answers text" meaning="ng2.template">Correct Answers</translation>
   <translation id="reviewBackBtnTxt" desc="Back button text" meaning="ng2.template">Back</translation>
   <translation id="quizMainSubmitTxt" desc="Submit button text" meaning="ng2.template">Confirm</translation>
   <translation id="quizMainCancelTxt" desc="Cancel button text" meaning="ng2.template">Quit</translation>
-  <translation id="quizMainHed" desc="Result header text" meaning="ng2.template"/>
+  <translation id="quizMainHed" desc="Result header text" meaning="ng2.template">Refer the section, you have been recommended by the Smart Textbook and improve your knowledge</translation>
   <translation id="quizMainParaRes" desc="Result header text" meaning="ng2.template">Your Marks</translation>
   <translation id="quizMainRvwTxt" desc="Review button text" meaning="ng2.template">Summery</translation>
   <translation id="quizMcqBtn1" desc="Quiz button text" meaning="ng2.template">Show Answer</translation>
@@ -83,4 +83,8 @@
   <translation id="loginBtnReg" desc="Register button text" meaning="ng2.template">Register</translation>
   <translation id="regBtnTxt" desc="Register button text" meaning="ng2.template">Register</translation>
   <translation id="RegBtnLogin" desc="Login button text" meaning="ng2.template">Login</translation>
+  <translation id="loginUnameTxt" meaning="User Name text">Username</translation>
+  <translation id="loginPwdTxt" meaning="Password text">Password</translation>
+  <translation id="dialogBkmarkNameTxt" meaning="Dialog bookmark name text">Name</translation>
+  <translation id="finalExam" meaning="Final Exam">අවසන් පරීක්ෂණය</translation>
 </translationbundle>

@@ -5,7 +5,7 @@ import * as PouchDB from 'pouchdb';
 import * as PouchFind from 'pouchdb-find';
 PouchDB.plugin(PouchFind);
 import 'rxjs/add/operator/toPromise'
-import { environment } from '../../environments/environment.ti';
+import { environment } from '../../environments/environment';
 
 
 @Injectable()
