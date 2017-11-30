@@ -1,49 +1,134 @@
-#login-form {
-  text-align: center;
+#login {
+  //text-align: center;
   //padding-top: 8%;
-  padding-top: 20px;
+  //padding-top: 20px;
+  background-color: #64B5F6;
+  background-image: url("../../../assets/images/login-bg.png");
+  height: 100%;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+
+  .content {
+    padding: 20px 10% 0px 5%;
+
+    .main-title {
+      font-size: 42px;
+      color: #ffffff;
+      font-family: 'Teko', sans-serif;
+      font-weight: 500;
+    }
+
+    .login-para {
+      font-size: 16px;
+      font-weight: 300;
+      color: #ffffff;
+      margin-top: -20px;
+      margin-bottom: 35px;
+    }
+
+    .login-sub-box {
+      background-color: rgba(255, 255, 255, 0.25);
+      padding: 18px;
+      border-radius: 4px;
+      margin-bottom: 20px;
+      p {
+        margin: 0px;
+        font-size: 16px;
+      }
+    }
+  }
 
   #form {
-    background-color: rgba(255, 255, 255, 0.5);
-    width: 490px;
-    padding: 15px;
-    margin: 0 auto;
-    border-radius: 10px;
+    background-color: rgba(33, 33, 33, 0.25);
+    padding: 0px 60px;
     text-align: center;
-    margin-top: 9px;
-    color: #555;
+    color: #fff;
+    height: 100%;
 
-    .login-tittle{
+    #title {
+      margin-top: 36px;
+    }
+
+    .login-tittle {
       margin: 0 0 15px;
+      font-size: 20px;
+    }
+
+    .login-options {
+      margin: 25px;
+      font-size: 20px;
+      font-weight: 300
+    }
+
+    .welcome-topic {
+      font-size: 24px;
+      font-weight: 300;
+      margin-bottom: 60px;
+    }
+
+    h4 {
+      font-weight: 300;
     }
 
     .input-filed {
       display: block;
-      width: 80%;
-      padding: 0px 0px;
-      margin: 0px auto;
-      font-size: 1rem;
-      line-height: 1.25;
-      color: #495057;
+      width: 100%;
+      height: 50px;
+      padding: 6px 0px;
+      margin: 20px 0px;
+      font-size: 18px;
+      line-height: 1.42857143;
+      color: #555;
+      background-color: #fff;
       background-image: none;
-      background-clip: padding-box;
-      border: 0px solid rgba(0, 0, 0, .15);
-      border-radius: .25rem;
+      border: none;
+      border-radius: 4px;
+      -webkit-box-shadow: inset 0 1px 1px rgba(0, 0, 0, .075);
+      box-shadow: inset 0 1px 1px rgba(0, 0, 0, .075);
+      -webkit-transition: border-color ease-in-out .15s, -webkit-box-shadow ease-in-out .15s;
+      -o-transition: border-color ease-in-out .15s, box-shadow ease-in-out .15s;
+      transition: border-color ease-in-out .15s, box-shadow ease-in-out .15s;
+    }
+
+    ::-webkit-input-placeholder {
+      text-align: center;
+      font-size: 18px;
+    }
+    ::-moz-placeholder {
+      text-align: center;
+      font-size: 18px;
+    }
+    :-ms-input-placeholder {
+      text-align: center;
+      font-size: 18px;
+    }
+    :-moz-placeholder {
+      text-align: center;
+      font-size: 18px;
     }
 
     .btn {
-      width: 80%;
-      font-size: 14px;
+      width: 100%;
+      font-size: 20px;
       color: #fff;
       height: 50px;
     }
 
-    .login-intro{
-      font-size: 12px;
+    .login-intro {
+      font-size: 16px;
       margin: 0px auto 15px;
-      width: 80%;
+      width: 100%;
       font-weight: 400;
     }
+  }
+
+  .bgc-grey-500 {
+    background-color: #6C848F !important;
+  }
+
+  .bgc-blue-500 {
+    background-color: #2962FF !important;
   }
 
   .form-container {
@@ -57,8 +142,40 @@
 
 }
 
+@media only screen and (max-width: 1024px) {
+  #login {
+    #form {
+      .welcome-topic {
+        font-size: 18px;
+        font-weight: 300;
+        margin-bottom: 30px;
+      }
+      .input-filed{
+        height: 40px;
+        font-size: 14px;
+      }
+      ::-webkit-input-placeholder {
+        text-align: center;
+        font-size: 14px;
+      }
+      ::-moz-placeholder {
+        text-align: center;
+        font-size: 14px;
+      }
+      :-ms-input-placeholder {
+        text-align: center;
+        font-size: 14px;
+      }
+      :-moz-placeholder {
+        text-align: center;
+        font-size: 14px;
+      }
+    }
+  }
+}
+
 @media only screen and (max-width: 490px) {
-  .loginform{
+  .loginform {
     width: 80% !important;
   }
 }
