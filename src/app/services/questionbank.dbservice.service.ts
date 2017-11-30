@@ -5,15 +5,16 @@ import * as PouchDB from 'pouchdb';
 import * as PouchFind from 'pouchdb-find';
 PouchDB.plugin(PouchFind);
 import 'rxjs/add/operator/toPromise'
+import { environment } from '../../environments/environment';
 
 @Injectable()
 export class QuestionBankDBService extends PouchDBService {
   public constructor(private zone: NgZone) {
     super();
     if (!this.isInstantiated) {
-        this.databaseName = "si_science_adaptive";
+        this.databaseName = environment.lang + "_science_adaptive";
         this.dbReadOnly = true;
-        this.local = 'assets/db/si_science_adaptive.txt';
+        this.local = 'assets/db/' + this.databaseName;
         this.init();
         this.createIndex();
         this.isInstantiated = true;

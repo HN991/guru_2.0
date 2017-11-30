@@ -1,6 +1,6 @@
 export const environment = {
   production: true,
-  land: 'si',
+  lang: 'si',
   envName: 'si',
   dbUrl: 'http://52.187.174.120:5984/',
   strings: {
