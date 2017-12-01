@@ -1,5 +1,5 @@
 export const environment = {
-  production: true,
+  production: false,
   lang: 'en',
   envName: 'en',
   dbUrl: 'http://52.187.24.214:5984/',

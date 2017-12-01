@@ -1,24 +1,75 @@
-<div id="login-form">
-  <img id="title" src="assets/images/app-title.png" style="width: 35%;"/>
 
-  <div id="form" class="loginform">
-        
-    <h4 class="login-tittle" i18n="Login text@@loginHeaderTxt">Log in</h4>
-    <md-input-container class="full-width input-filed">
-      <input mdInput placeholder="{{messageService.get('user_name')}}" type="text" name="username" value="" id="uname" i18n="User Name text@@loginUnameTxt">
-    </md-input-container>
+<div id="login">
 
-    <md-input-container class="full-width input-filed">
-      <input mdInput placeholder="{{messageService.get('password')}}" type="Password" name="password" value="" id="password" i18n="Password text@@loginPwdTxt">
-    </md-input-container>
+  <div layout="row" style="height: 100%">
 
-    <P class="login-intro" i18n="Login sub header text@@loginSubHedTxt">Please note that it is compulsory for the Internet to be accessed through the user name.</P>
-    <div *ngIf="errormsg" style="color:red; padding-bottom: 10px;">{{errormsg}}</div>
-    <button id="btnLogin" class="bgc-blue-500 tc-blue-50 btn" md-raised-button (click)="login()" tapSound="button" i18n="Login button text@@loginBtnEnter">Login</button>
-    <button id="btnLoginGuest" class="bgc-blue-500 tc-blue-50 btn" md-raised-button (click)="loginasGuest()" tapSound="button" style="margin-top: 20px;" i18n="Register guest button text@@loginBtnGuestReg">Guest User</button>
-    <h5 style="margin: 15px; " i18n="Login button text@@loginHedMsg">Don't have an account?</h5>
-    <button class="bgc-blue-500 tc-blue-50 btn" md-raised-button (click)="register()" tapSound="button" i18n="Register button text@@loginBtnReg">Register</button>
+    <div flex="50" class="content">
 
-    <img style="margin: 25px 0px 10px ; width: 32%;" src="assets/images/MOE.png"/>
+      <h1 class="main-title">SMART TEXTBOOK</h1>
+
+      <p class="login-para">Languages</p>
+
+    <div class="login-sub-box">
+      <p>Sinhala Language.
+      </p>
+    </div>
+
+      <div class="login-sub-box">
+        <p>English Language.
+        </p>
+      </div>
+
+
+      <div class="login-sub-box">
+        <p>Tamil Language.
+        </p>
+      </div>
+
+    </div>
+
+    <div flex="50">
+
+      <div id="form" class="loginform">
+
+        <img id="title" src="assets/images/MOE.png"/>
+
+        <h3 class="welcome-topic">පළමු සුහුරු පෙලපොත වෙත සාදරයෙන් පිලිගනිමු! </h3>
+
+        <h4 class="login-tittle" i18n="Login text@@loginHeaderTxt">Log in</h4>
+
+          <input class="input-filed" placeholder="{{messageService.get('user_name')}}" type="text" name="username" value=""
+                 id="uname" i18n="User Name text@@loginUnameTxt">
+
+          <input class="input-filed" placeholder="{{messageService.get('password')}}*" type="Password" name="password" value=""
+                 id="password" i18n="Password text@@loginPwdTxt">
+
+
+        <P class="login-intro" i18n="Login sub header text@@loginSubHedTxt">
+          Please note that it is compulsory for the Internet to be accessed through the user name.</P>
+
+        <br/>
+
+        <div *ngIf="errormsg" style="color:red; padding-bottom: 10px;">{{errormsg}}</div>
+        <button id="btnLogin" class="bgc-blue-500 tc-blue-50 btn" md-raised-button (click)="login()" tapSound="button"
+                i18n="Login button text@@loginBtnEnter">Login
+        </button>
+
+        <h5 class="login-options" i18n="Login button text@@loginHedMsg">Don't have an account?</h5>
+
+        <button id="btnLoginGuest" class="bgc-grey-500 tc-grey-50 btn" md-raised-button (click)="loginasGuest()"
+                tapSound="button" i18n="Register guest button text@@loginBtnGuestReg">
+                Guest User
+        </button>
+
+        <br/>
+        <br/>
+
+        <button class="bgc-grey-500 tc-grey-50 btn" md-raised-button (click)="register()" tapSound="button"
+                i18n="Register button text@@loginBtnReg">Register
+        </button>
+
+      </div>
+    </div>
   </div>
+
 </div>
