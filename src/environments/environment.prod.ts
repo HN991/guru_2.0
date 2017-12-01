@@ -2,7 +2,7 @@ export const environment = {
   production: true,
   lang: 'si',
   envName: 'si',
-  dbUrl: 'http://52.187.174.120:5984/',
+  dbUrl: 'http://52.187.24.214:5984/',
   strings: {
     'error': 'දෝෂයකි',
     'success': 'සාර්ථකයි',
