@@ -22,7 +22,7 @@
   <translation id="tagParaTxt2" desc="Color text" meaning="ng2.template">වර්ණයක් තෝරන්න</translation>
   <translation id="tagBtnTxt1" desc="Tags Button text" meaning="ng2.template">එක් කරන්න</translation>
   <translation id="tagBtnTxt2" desc="Tags button text" meaning="ng2.template">අවලංගු කරන්න</translation>
-  <translation id="stdntNtbkBtnTxt" desc="Button text" meaning="ng2.template">closeවසන්න</translation>
+  <translation id="stdntNtbkBtnTxt" desc="Button text" meaning="ng2.template">වසන්න</translation>
   <translation id="hdrSpanTagTxt" desc="Tags text" meaning="ng2.template">ටැග්ස්</translation>
   <translation id="hdrSpanBkmrkTxt" desc="Bookmark text" meaning="ng2.template">පොත් සළකුණු</translation>
   <translation id="hdrSpanNtbkTxt" desc="Notebook text" meaning="ng2.template">සටහන් පොත</translation>
