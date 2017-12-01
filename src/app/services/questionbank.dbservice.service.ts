@@ -12,7 +12,7 @@ export class QuestionBankDBService extends PouchDBService {
   public constructor(private zone: NgZone) {
     super();
     if (!this.isInstantiated) {
-        this.databaseName = environment.lang + "science_adaptive";
+        this.databaseName = environment.lang + "_science_adaptive";
         this.dbReadOnly = true;
         this.local = 'assets/db/' + this.databaseName;
         this.init();
