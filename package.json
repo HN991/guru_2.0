@@ -10,6 +10,8 @@
     "prod": "ng build --target=production --environment=prod --base-href=./ && rm -rf dist/assets/data",
 
     "start-si": "ng serve --i18n-file=lang/si.xtb --i18n-format=xtb --locale si --env=si --aot=true",
+    "start-en": "ng serve --i18n-file=lang/en.xtb --i18n-format=xtb --locale en --env=en --aot=true",
+    "start-ti": "ng serve --i18n-file=lang/ti.xtb --i18n-format=xtb --locale ti --env=ti --aot=true",
     
     "build-si": "ng build --i18n-file=lang/si.xtb --i18n-format=xtb --locale si --env=si --aot=true --target=production --base-href=./ --output-path=dist_si",
     "build-en": "ng build --i18n-file=lang/en.xtb --i18n-format=xtb --locale en --env=en --aot=true --target=production --base-href=./ --output-path=dist_en",
