@@ -9,21 +9,18 @@
   background-size: cover;
   background-position: center;
 
+  .logo {
+    margin-top: 36px;
+  }
+
   .content {
     padding: 20px 10% 0px 5%;
 
-    .main-title {
-      font-size: 42px;
-      color: #ffffff;
-      font-family: 'Teko', sans-serif;
-      font-weight: 500;
-    }
 
     .login-para {
       font-size: 16px;
       font-weight: 300;
       color: #ffffff;
-      margin-top: -20px;
       margin-bottom: 35px;
     }
 
@@ -41,14 +38,23 @@
 
   #form {
     background-color: rgba(33, 33, 33, 0.25);
-    padding: 0px 60px;
+    padding: 0px 80px;
     text-align: center;
     color: #fff;
     height: 100%;
 
-    #title {
-      margin-top: 36px;
+
+    .main-title {
+      font-size: 42px;
+      color: #ffffff;
+      font-family: 'Teko', sans-serif;
+      font-weight: 500;
+      margin: 0px;
+      padding: 35px 0px;
     }
+
+    #title{display: none}
+
 
     .login-tittle {
       margin: 0 0 15px;
@@ -64,7 +70,8 @@
     .welcome-topic {
       font-size: 24px;
       font-weight: 300;
-      margin-bottom: 60px;
+      margin-bottom: 35px;
+      margin-top: -15px;
     }
 
     h4 {
@@ -74,8 +81,7 @@
     .input-filed {
       display: block;
       width: 100%;
-      height: 50px;
-      padding: 6px 0px;
+      padding: 10px 0px;
       margin: 20px 0px;
       font-size: 18px;
       line-height: 1.42857143;
@@ -112,7 +118,7 @@
       width: 100%;
       font-size: 20px;
       color: #fff;
-      height: 50px;
+      height: 45px;
     }
 
     .login-intro {
@@ -173,6 +179,45 @@
     }
   }
 }
+
+@media only screen and (max-width: 768px) {
+
+  #login{
+    background-size: cover;
+    background-position: left;
+
+    .content{
+      display: none;
+    }
+
+    .login-area{
+      max-width: 100%;
+    }
+
+    #form{
+      #title{
+        display: inline-block;
+        margin-top: -25px;
+        margin-bottom: 35px;
+      }
+      .main-title{
+        font-size: 60px;
+      }
+      .welcome-topic{
+        font-size: 22px;
+      }
+      .btn{
+        height: 60px;
+      }
+      .login-intro{
+        font-size: 20px;
+      }
+    }
+
+  }
+
+}
+
 
 @media only screen and (max-width: 490px) {
   .loginform {
