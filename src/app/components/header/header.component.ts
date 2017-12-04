@@ -174,9 +174,10 @@ export class HeaderComponent {
   updateColorBox() {
     setTimeout(() => {
       //default select
-      if (this.pencil.checked)
+      /* if (this.pencil.checked)
         this.optbtn_activate('pencil');
-      else if (this.brush.checked)
+      else */ 
+      if (this.brush.checked)
         this.optbtn_activate('brush');
       else if (this.erase.checked)
         this.optbtn_activate('eraser');
@@ -191,24 +192,21 @@ export class HeaderComponent {
       this.color = this.colorPalette[0];
       if (o) {
         o.style.backgroundColor = `rgb(${this.color})`;
-        this
-          .subscriptions
-          .push(this.colorSelect.change.subscribe((e) => {
-            console.log(e);
-            if (o)
-              o.style.backgroundColor = `rgb(${e.value})`;
-            this
-              .textbookService
-              .setColor(e.value);
-          }));
+        this.subscriptions.push(this.colorSelect.change.subscribe((e) => {
+          console.log(e);
+          if (o) o.style.backgroundColor = `rgb(${e.value})`;
+          this.textbookService.setColor(e.value);
+          this.changeRef.markForCheck();    
+        }));
       }
 
-      this.changeRef.markForCheck();      
+      this.changeRef.markForCheck();    
     });
   }
 
   optbtn_activate(type) {
     this.textbookService.trigger(type);
+    this.changeRef.markForCheck();        
   }
 
   updateSettings(key, value) {
