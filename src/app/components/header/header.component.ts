@@ -22,6 +22,8 @@ import {OverlayNotpadService} from '../../services/overlay-notpad.service';
 
 import {DomSanitizer} from '@angular/platform-browser';
 
+import { environment } from '../../../environments/environment';
+
 @Component({
   selector: 'app-header-comp', 
   templateUrl: './header.html', 
@@ -158,12 +160,15 @@ export class HeaderComponent {
   }
 
   ngAfterViewInit() {
-    //setTimeout(()=>{
-      let _breadcrumb = <HTMLDivElement>document.getElementsByClassName('breadcrumb')[0];
-      let _left_btnset = <HTMLDivElement>document.getElementsByClassName('left-btnset')[0];
-      let _other_buttons = <HTMLDivElement>document.getElementsByClassName('other_buttons')[0];
-      _breadcrumb.style.width = (window.innerWidth - (_left_btnset.clientWidth + _other_buttons.clientWidth) + "px");
-    //}, 100);
+    let _breadcrumb = <HTMLDivElement>document.getElementsByClassName('breadcrumb')[0];
+    let _left_btnset = <HTMLDivElement>document.getElementsByClassName('left-btnset')[0];
+    let _other_buttons = <HTMLDivElement>document.getElementsByClassName('other_buttons')[0];
+
+    if (environment.lang == 'ti'){
+      _other_buttons.classList.add('ti'); 
+    }
+
+    _breadcrumb.style.width = (window.innerWidth - (_left_btnset.clientWidth + _other_buttons.clientWidth) + "px");
   }
 
   updateColorBox() {

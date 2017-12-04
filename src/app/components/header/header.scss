@@ -70,9 +70,11 @@
       width: 490px;
       text-align: right;
       display: block;
-      &,
-      & /deep/ span {
+      &, & /deep/ span {
         color: #424242;
+      }
+      &.ti{
+        width: 595px;
       }
       .notebook-icon {}
     }
