@@ -15,7 +15,7 @@
 <!ELEMENT ex (#PCDATA)>
 ]>
 <translationbundle lang="en">
-  <translation id="dialogParaTxt" desc="Dialog text" meaning="ng2.template">Bookmark</translation>
+  <translation id="dialogParaTxt" desc="Dialog text" meaning="ng2.template">bookmark</translation>
   <translation id="dialogBtnTxt1" desc="Button text" meaning="ng2.template">Add</translation>
   <translation id="dialogBtnTxt2" desc="Button text" meaning="ng2.template">Cancel</translation>
   <translation id="tagParaTxt1" desc="Tags text" meaning="ng2.template">Add a tag</translation>
