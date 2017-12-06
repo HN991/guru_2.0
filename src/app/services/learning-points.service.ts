@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, EventEmitter } from '@angular/core';
 import { UserdbService } from './userdb.service';
 import { LogginService } from './loggin.service';
 
@@ -15,6 +15,8 @@ export class LearningPointsService {
   static EVENT_ADAPTIVE_QUESTION_ATTEMPT = 'adaptive-attempt';
   static TOTAL_POINTS = 0;
 
+  public static events: EventEmitter <any> = new EventEmitter();  
+
   constructor(private userdbService: UserdbService) { 
     console.log("LearningPointsService");
     userdbService.loaded.subscribe(r=>{
@@ -26,9 +28,11 @@ export class LearningPointsService {
     this.userdbService.get('points')
     .then((doc: any) => {
       LearningPointsService.TOTAL_POINTS = doc.points;
+      LearningPointsService.events.emit(LearningPointsService.TOTAL_POINTS);
     })
     .catch(error => {
       LearningPointsService.TOTAL_POINTS = 0;
+      LearningPointsService.events.emit(0);  
     });
   }
 

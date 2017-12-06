@@ -5,10 +5,23 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
-    "build": "ng build",
     "build-local": "ng build --base-href=./ --output-path=/var/www/html/smart",
+    "build": "ng build",
     "prod": "ng build --target=production --environment=prod --base-href=./ && rm -rf dist/assets/data",
-    "prod-data": "ng build --target=production --environment=prod --base-href=./",
+
+    "start-si": "ng serve --i18n-file=lang/si.xtb --i18n-format=xtb --locale si --env=si --aot=true",
+    "start-en": "ng serve --i18n-file=lang/en.xtb --i18n-format=xtb --locale en --env=en --aot=true",
+    "start-ti": "ng serve --i18n-file=lang/ti.xtb --i18n-format=xtb --locale ti --env=ti --aot=true",
+    
+    "build-si": "ng build --i18n-file=lang/si.xtb --i18n-format=xtb --locale si --env=si --aot=true --target=production --base-href=./ --output-path=dist_si",
+    "build-en": "ng build --i18n-file=lang/en.xtb --i18n-format=xtb --locale en --env=en --aot=true --target=production --base-href=./ --output-path=dist_en",
+    "build-ti": "ng build --i18n-file=lang/ti.xtb --i18n-format=xtb --locale ti --env=ti --aot=true --target=production --base-href=./ --output-path=dist_ti",
+    "build-all": "npm run build-si && npm run build-en && npm run build-ti",
+    
+    "prod-si": "npm run build-si && rm -rf dist/assets/data",
+    "prod-en": "npm run build-en && rm -rf dist/assets/data",
+    "prod-ti": "npm run build-ti && rm -rf dist/assets/data",
+    
     "upload-test": "cd dist && rsync -rave \"ssh -i /home/dananjaya/serverkeys/headstart_lms.pem\" ./* ubuntu@52.74.20.17:/data/test.headstart/smarttextbook/",
     "upload-stb": "cd dist && rsync -rave \"ssh -i /home/dananjaya/serverkeys/headstart_lms.pem\" ./* ubuntu@52.74.20.17:/data/test.headstart/stb.headstart",
     "prod-test": "npm run prod && npm run upload-test",

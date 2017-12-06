@@ -16,6 +16,8 @@
   button {
     height: 50px;
     border-radius: 4px;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   #chapters {
     &.unit {
@@ -88,8 +90,15 @@
     }
   }
   #finalExam{
-    border-top: 1px solid #cdced2;    
+    border-top: 1px solid #cdced2;
     padding: 36px 0 30px 0;
   }
 }
 
+@media only screen and (max-width: 767px) {
+  #side-bar{
+    #finalExam {
+      padding: 10px 0 0px 0;
+    }
+  }
+}

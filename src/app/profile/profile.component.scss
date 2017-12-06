@@ -255,6 +255,14 @@
   }
 }
 
+@media only screen and (max-width: 768px) {
+  #profile-card{
+    #profile-bottom{
+      position: relative !important;
+    }
+  }
+}
+
 @media only screen and (max-width: 476px) {
   #profile {
     .profile-pic {

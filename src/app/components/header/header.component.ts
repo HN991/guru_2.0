@@ -22,6 +22,8 @@ import {OverlayNotpadService} from '../../services/overlay-notpad.service';
 
 import {DomSanitizer} from '@angular/platform-browser';
 
+import { environment } from '../../../environments/environment';
+
 @Component({
   selector: 'app-header-comp', 
   templateUrl: './header.html', 
@@ -158,20 +160,24 @@ export class HeaderComponent {
   }
 
   ngAfterViewInit() {
-    //setTimeout(()=>{
-      let _breadcrumb = <HTMLDivElement>document.getElementsByClassName('breadcrumb')[0];
-      let _left_btnset = <HTMLDivElement>document.getElementsByClassName('left-btnset')[0];
-      let _other_buttons = <HTMLDivElement>document.getElementsByClassName('other_buttons')[0];
-      _breadcrumb.style.width = (window.innerWidth - (_left_btnset.clientWidth + _other_buttons.clientWidth) + "px");
-    //}, 100);
+    let _breadcrumb = <HTMLDivElement>document.getElementsByClassName('breadcrumb')[0];
+    let _left_btnset = <HTMLDivElement>document.getElementsByClassName('left-btnset')[0];
+    let _other_buttons = <HTMLDivElement>document.getElementsByClassName('other_buttons')[0];
+
+    if (environment.lang == 'ti'){
+      _other_buttons.classList.add('ti'); 
+    }
+
+    _breadcrumb.style.width = (window.innerWidth - (_left_btnset.clientWidth + _other_buttons.clientWidth) + "px");
   }
 
   updateColorBox() {
     setTimeout(() => {
       //default select
-      if (this.pencil.checked)
+      /* if (this.pencil.checked)
         this.optbtn_activate('pencil');
-      else if (this.brush.checked)
+      else */ 
+      if (this.brush.checked)
         this.optbtn_activate('brush');
       else if (this.erase.checked)
         this.optbtn_activate('eraser');
@@ -186,24 +192,21 @@ export class HeaderComponent {
       this.color = this.colorPalette[0];
       if (o) {
         o.style.backgroundColor = `rgb(${this.color})`;
-        this
-          .subscriptions
-          .push(this.colorSelect.change.subscribe((e) => {
-            console.log(e);
-            if (o)
-              o.style.backgroundColor = `rgb(${e.value})`;
-            this
-              .textbookService
-              .setColor(e.value);
-          }));
+        this.subscriptions.push(this.colorSelect.change.subscribe((e) => {
+          console.log(e);
+          if (o) o.style.backgroundColor = `rgb(${e.value})`;
+          this.textbookService.setColor(e.value);
+          this.changeRef.markForCheck();    
+        }));
       }
 
-      this.changeRef.markForCheck();      
+      this.changeRef.markForCheck();    
     });
   }
 
   optbtn_activate(type) {
     this.textbookService.trigger(type);
+    this.changeRef.markForCheck();        
   }
 
   updateSettings(key, value) {

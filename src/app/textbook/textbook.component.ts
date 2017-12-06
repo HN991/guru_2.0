@@ -179,6 +179,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
 
     this.subscriptions.push (this.textbookService.onColorChange.subscribe(c=>{
       this.color=c;
+      this.changeRef.markForCheck();
     }));
     this.subscriptions.push (this.textbookService.event.subscribe(type=>{
       this.iconClass = type;
@@ -205,6 +206,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
           this.clear();
         break;
       }
+      this.changeRef.markForCheck();      
     }));
 
     if (this.type == TextbookComponent.TEXTBOOK){

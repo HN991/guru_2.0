@@ -189,6 +189,7 @@ export class ProfileComponent implements OnInit {
   ngOnInit() {
     this.pageService.updatePageTitle(this.messageService.get('my_profile'));
     this.points = LearningPointsService.TOTAL_POINTS;
+    LearningPointsService.events.subscribe(r=> this.points = r );
 
     ChapterListService.getChapterExamKnowledge().then((r:any)=>{
       this.progress = r.avarage;
