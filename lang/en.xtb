@@ -15,7 +15,7 @@
 <!ELEMENT ex (#PCDATA)>
 ]>
 <translationbundle lang="en">
-  <translation id="dialogParaTxt" desc="Dialog text" meaning="ng2.template">Tookmark</translation>
+  <translation id="dialogParaTxt" desc="Dialog text" meaning="ng2.template">bookmark</translation>
   <translation id="dialogBtnTxt1" desc="Button text" meaning="ng2.template">Add</translation>
   <translation id="dialogBtnTxt2" desc="Button text" meaning="ng2.template">Cancel</translation>
   <translation id="tagParaTxt1" desc="Tags text" meaning="ng2.template">Add a tag</translation>
@@ -77,7 +77,7 @@
   <translation id="quizMcqBtn4" desc="Quiz button text" meaning="ng2.template">Next Question</translation>
   <translation id="loginHeaderTxt" desc="Login text" meaning="ng2.template">Login</translation>
   <translation id="loginSubHedTxt" desc="Login sub header text" meaning="ng2.template">Internet connection is required to login with your username.</translation>
-  <translation id="loginBtnEnter" desc="Login button text" meaning="ng2.template">Confirm</translation>
+  <translation id="loginBtnEnter" desc="Login button text" meaning="ng2.template">Login</translation>
   <translation id="loginBtnGuestReg" desc="Register guest button text" meaning="ng2.template">Guest</translation>
   <translation id="loginHedMsg" desc="Login button text" meaning="ng2.template">Don&apos;t you have a account?</translation>
   <translation id="loginBtnReg" desc="Register button text" meaning="ng2.template">Register</translation>

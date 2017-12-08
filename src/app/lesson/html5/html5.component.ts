@@ -228,7 +228,7 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
       element.unsubscribe();
     });
     window['playSound'] = undefined;
-    window.removeEventListener('resize');
+    //window.removeEventListener('resize');
     try { createjs.Sound.removeAllEventListeners(); } catch (error) {}
     try { createjs.Sound.removeAllSounds(); } catch (error) {}
     this.script.removeScript('html5' + this.data.id);
