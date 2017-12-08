@@ -5,7 +5,8 @@
             [items]="chapters"
             [selected]="selectedChapter"
             (itemClicked)="chapterClick($event)"
-            ></sidebar-item-list>
+            >
+        </sidebar-item-list>
     </td-expansion-panel>
     <td-expansion-panel
         *ngIf="selectedUnit !== undefined"
@@ -23,7 +24,7 @@
 
     <md-list id="finalExam" *ngIf="selectedUnit === undefined">
         <md-list-item>
-            <button md-raised-button flex mdTooltip="{{messageService.get('final_exam')}}" 
+            <button md-raised-button flex mdTooltip="{{messageService.get('final_exam')}}"
             mdTooltipPosition="above" i18n="Final Exam@@finalExam"
             (click)="finalExam()" class="btn-item" tapSound="button" style="text-align: left; padding: 0px 15px">
             <md-icon class="svg md-15">

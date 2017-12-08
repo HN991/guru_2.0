@@ -1,4 +1,4 @@
-import { ViewChild, Renderer, ElementRef, Component, OnInit, EventEmitter, 
+import { ViewChild, Renderer, ElementRef, Component, OnInit, EventEmitter,
   Input, Output, OnDestroy, HostListener, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import { PageService } from '../services/page.service';
 import { UserdbService } from '../services/userdb.service';
@@ -195,7 +195,7 @@ export class ProfileComponent implements OnInit {
       this.progress = r.avarage;
       this.changeRef.markForCheck();
     })
-    
+
   }
 
   ngOnDestroy(){
@@ -209,7 +209,7 @@ export class ProfileComponent implements OnInit {
       let color = svg.getAttribute('ng-reflect-color');
       if(color === null) color = '#cecece';
       this.addNewStyle(`#${id} path {color:${color} !important; stroke:${color} !important; fill:${color} !important; }`)
-      this.changeRef.markForCheck();      
+      this.changeRef.markForCheck();
     }
   }
 
@@ -226,7 +226,7 @@ export class ProfileComponent implements OnInit {
 
     if (c_id !== 0){
       this.userDB.getChapterGrades().then((kmap:any)=>{
-        if (kmap !== undefined && kmap.chapterknowledgeMap !== undefined 
+        if (kmap !== undefined && kmap.chapterknowledgeMap !== undefined
           && kmap.chapterknowledgeMap[c_id] !== undefined){
           let map = kmap.chapterknowledgeMap;
           let labels:any = [""];
@@ -284,7 +284,7 @@ export class ProfileComponent implements OnInit {
         console.log(r);
         this.chart_msg = this.messageService.get('no_data');
         this.changeRef.markForCheck();
-      });        
+      });
     }
   }
 
@@ -292,9 +292,12 @@ export class ProfileComponent implements OnInit {
   chartClicked(e){ }
 
 
-  editProfile(){
+  // document.querySelector(".cdk-overlay-pane")[0].style.maxHeight =
+
+
+    editProfile(){
     this.logginService.getUser().then((user:User)=>{
-      const dialogRef = this.dialog.open(EditDialogComponent, { width: '60%'});
+      const dialogRef = this.dialog.open(EditDialogComponent, );
       dialogRef.componentInstance.userName = user.userName;
       dialogRef.componentInstance.fullname = user.fullName;
       dialogRef.componentInstance.email = user.email;
