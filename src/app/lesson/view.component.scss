@@ -29,7 +29,7 @@
       }
     }
   }
-  
+
 }
 
 md-spinner {
@@ -89,7 +89,7 @@ md-spinner {
       bottom: 0;
       top: 50%;
     }
-    
+
     #title {
       font-size: 1em;
       margin: 5px 0px 12px;
@@ -215,6 +215,19 @@ md-spinner {
     }
     &.full {
       max-width: 100%;
+    }
+  }
+}
+
+@media only screen and (max-width: 768px) {
+  #thumbs-wrapper{
+    .thumbnail{
+      #img{
+        display: none;
+      }
+      #name{
+        max-width: 100%;
+      }
     }
   }
 }
