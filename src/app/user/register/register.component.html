@@ -1,6 +1,37 @@
 <div id="register-form">
+
+  <div layout="row">
+
+
+    <div flex="40" fxFlex-xs="100" class="content">
+
+      <img class="logo" src="assets/images/MOE.png"/>
+
+      <p class="login-para">Languages</p>
+
+      <div class="login-sub-box">
+        <p>Sinhala Language
+        </p>
+      </div>
+
+      <div class="login-sub-box">
+        <p>English Language
+        </p>
+      </div>
+
+
+      <div class="login-sub-box">
+        <p>Tamil Language
+        </p>
+      </div>
+    </div>
+
+
+    <div flex="60" fxFlex-xs="100" class="register-box" >
+
   <img id="title" src="assets/images/app-title.png"/>
   <div id="form" style="background-color: #fff">
+
 <form autocomplete="off">
     <table class="form-container" cellspacing="0">
       <tr>
@@ -11,7 +42,7 @@
           </md-input-container>
         </td>
       </tr>
-      
+
       <tr>
         <td>
           <md-input-container class="full-width" [ngClass]="{'mat-input-invalid':schoolerr}">
@@ -82,21 +113,18 @@
           <small style="top:-20px;" *ngIf="pwderr">{{pwderr}}</small>
         </td>
       </tr>
-    </table> 
-   
-
-   
-
-   
-
+    </table>
 </form>
+
     <button class="bgc-blue-500 tc-blue-50" style="margin-top: 30px; width: 30%;"
             md-raised-button (click)="register()" tapSound="button" i18n="Register button text@@regBtnTxt">Register
-      
+
     </button>
     <button class="bgc-grey-400" md-raised-button (click)="login()" style="width: 30%;" tapSound="button"
             i18n="Login button text@@RegBtnLogin">Log in
     </button>
 
   </div>
+  </div>
+</div>
 </div>

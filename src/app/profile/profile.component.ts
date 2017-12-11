@@ -297,7 +297,7 @@ export class ProfileComponent implements OnInit {
 
     editProfile(){
     this.logginService.getUser().then((user:User)=>{
-      const dialogRef = this.dialog.open(EditDialogComponent, );
+      const dialogRef = this.dialog.open(EditDialogComponent, { width: '60%'});
       dialogRef.componentInstance.userName = user.userName;
       dialogRef.componentInstance.fullname = user.fullName;
       dialogRef.componentInstance.email = user.email;

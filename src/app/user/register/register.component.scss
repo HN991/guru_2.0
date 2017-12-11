@@ -1,44 +1,99 @@
-#register-form{
-    text-align: center;
-    padding-top: 20px;
+#register-form {
+  background-color: #64B5F6;
+  background-image: url("../../../assets/images/login-bg.png");
+  min-height: 100%;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  display: grid;
+  text-align: center;
+  padding-top: 20px;
 
-    #title{
-        width: 25%;
-        height: auto;
-    }
+  #title {
+    width: 40%;
+    height: auto;
+  }
 
-    #form{
-        margin-top: 20px;
-        width: 650px;
-        padding-bottom: 40px;
-        border-radius: 20px;
-        margin: 0 auto;
-        background-repeat: no-repeat;
-        background-position: top;
-        background-size: contain;
-        margin-top: 20px;
-        padding-top: 100px;
-      .bd-input{
-       /deep/ .mat-input-placeholder{
-         font-size: 20px;
-         margin-top: -3px;
-        }
+  #form {
+    margin-top: 20px;
+    width: 80%;
+    padding-bottom: 40px;
+    border-radius: 20px;
+    margin: 0 auto;
+    background-repeat: no-repeat;
+    background-position: top;
+    background-size: contain;
+    margin-top: 20px;
+    padding-top: 100px;
+    padding-left: 15px;
+    padding-right: 15px;
+    .bd-input {
+      /deep/ .mat-input-placeholder {
+        font-size: 20px;
+        margin-top: -3px;
       }
     }
+  }
 
-    .form-container{
-        margin: 0 auto;
-        width: 450px;
+  .form-container {
+    margin: 0 auto;
+    width: 450px;
+  }
+
+  .full-width {
+    width: 100%;
+  }
+
+  small {
+    color: red;
+    position: relative;
+    top: 25px;
+    font-size: 0.8em;
+  }
+
+  .content {
+    padding: 20px 10% 0px 5%;
+    text-align: left;
+
+    .login-para {
+      font-size: 16px;
+      font-weight: 300;
+      color: #ffffff;
+      margin-bottom: 35px;
     }
 
-    .full-width{
-        width: 100%;
+    .login-sub-box {
+      background-color: rgba(255, 255, 255, 0.25);
+      padding: 18px;
+      border-radius: 4px;
+      margin-bottom: 20px;
+      p {
+        margin: 0px;
+        font-size: 16px;
+      }
     }
+  }
+}
 
-    small{
-        color: red;
-        position: relative;
-        top: 25px;
-        font-size: 0.8em;
+@media only screen and (max-width: 991px) {
+  #register-form {
+    #form {
+      width: 70%;
+      padding-left: 30px;
+      padding-right: 30px;
     }
+    .form-container {
+      width: 100%;
+    }
+  }
+}
+
+@media only screen and (max-width: 768px) {
+  .content {
+    display: none;
+  }
+
+  .register-box{
+    max-width: 100%;
+  }
 }
