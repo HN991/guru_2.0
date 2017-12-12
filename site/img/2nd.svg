@@ -1,0 +1,131 @@
+<svg id="Group_317" data-name="Group 317" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="5917 1393 88.2 93.7">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #90a4ae;
+      }
+
+      .cls-2 {
+        fill: #b0bec5;
+      }
+
+      .cls-3 {
+        fill: none;
+        stroke: #e0e0e0;
+        stroke-miterlimit: 10;
+        stroke-width: 2px;
+      }
+
+      .cls-4 {
+        fill: #fff;
+        stroke: rgba(0,0,0,0);
+      }
+
+      .cls-5 {
+        filter: url(#Path_434);
+      }
+
+      .cls-6 {
+        filter: url(#XMLID_17_2);
+      }
+
+      .cls-7 {
+        filter: url(#XMLID_20_2);
+      }
+
+      .cls-8 {
+        filter: url(#XMLID_21_2);
+      }
+
+      .cls-9 {
+        filter: url(#XMLID_17_);
+      }
+
+      .cls-10 {
+        filter: url(#XMLID_20_);
+      }
+
+      .cls-11 {
+        filter: url(#XMLID_21_);
+      }
+    </style>
+    <filter id="XMLID_21_" x="5917" y="1414.5" width="53.1" height="72.2" filterUnits="userSpaceOnUse">
+      <feOffset dy="3" input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feFlood flood-opacity="0.161"/>
+      <feComposite operator="in" in2="blur"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+    <filter id="XMLID_20_" x="5952.1" y="1414.5" width="53.1" height="72.2" filterUnits="userSpaceOnUse">
+      <feOffset dy="3" input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="3" result="blur-2"/>
+      <feFlood flood-opacity="0.161"/>
+      <feComposite operator="in" in2="blur-2"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+    <filter id="XMLID_17_" x="5925" y="1393" width="73" height="73" filterUnits="userSpaceOnUse">
+      <feOffset dy="3" input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="3" result="blur-3"/>
+      <feFlood flood-opacity="0.161"/>
+      <feComposite operator="in" in2="blur-3"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+    <filter id="XMLID_21_2" x="5917" y="1414.5" width="53.1" height="72.2" filterUnits="userSpaceOnUse">
+      <feOffset dy="3" input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="3" result="blur-4"/>
+      <feFlood flood-opacity="0.161"/>
+      <feComposite operator="in" in2="blur-4"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+    <filter id="XMLID_20_2" x="5952.1" y="1414.5" width="53.1" height="72.2" filterUnits="userSpaceOnUse">
+      <feOffset dy="3" input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="3" result="blur-5"/>
+      <feFlood flood-opacity="0.161"/>
+      <feComposite operator="in" in2="blur-5"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+    <filter id="XMLID_17_2" x="5925" y="1393" width="73" height="73" filterUnits="userSpaceOnUse">
+      <feOffset dy="3" input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="3" result="blur-6"/>
+      <feFlood flood-opacity="0.161"/>
+      <feComposite operator="in" in2="blur-6"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+    <filter id="Path_434" x="5943.5" y="1414.5" width="36.797" height="30.531" filterUnits="userSpaceOnUse">
+      <feOffset dy="3" input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="3" result="blur-7"/>
+      <feFlood flood-opacity="0.161"/>
+      <feComposite operator="in" in2="blur-7"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+  </defs>
+  <g id="XMLID_18_" transform="translate(5926 1399)">
+    <g class="cls-11" transform="matrix(1, 0, 0, 1, -5926, -1399)">
+      <path id="XMLID_21_3" data-name="XMLID_21_" class="cls-1" d="M23.5,75.7l-7.9-14L0,65,35.1,21.5Z" transform="translate(5926 1399)"/>
+    </g>
+    <g class="cls-10" transform="matrix(1, 0, 0, 1, -5926, -1399)">
+      <path id="XMLID_20_3" data-name="XMLID_20_" class="cls-1" d="M46.8,75.7l7.8-14L70.2,65,35.1,21.5Z" transform="translate(5926 1399)"/>
+    </g>
+  </g>
+  <g class="cls-9" transform="matrix(1, 0, 0, 1, 0, 0)">
+    <circle id="XMLID_17_3" data-name="XMLID_17_" class="cls-2" cx="27.5" cy="27.5" r="27.5" transform="translate(5934 1399)"/>
+  </g>
+  <path id="XMLID_15_" class="cls-3" d="M35.1,51.3A23.8,23.8,0,1,1,58.9,27.5,23.857,23.857,0,0,1,35.1,51.3Z" transform="translate(5926.2 1399)"/>
+  <g id="XMLID_18_2" data-name="XMLID_18_" transform="translate(5926 1399)">
+    <g class="cls-8" transform="matrix(1, 0, 0, 1, -5926, -1399)">
+      <path id="XMLID_21_4" data-name="XMLID_21_" class="cls-1" d="M23.5,75.7l-7.9-14L0,65,35.1,21.5Z" transform="translate(5926 1399)"/>
+    </g>
+    <g class="cls-7" transform="matrix(1, 0, 0, 1, -5926, -1399)">
+      <path id="XMLID_20_4" data-name="XMLID_20_" class="cls-1" d="M46.8,75.7l7.8-14L70.2,65,35.1,21.5Z" transform="translate(5926 1399)"/>
+    </g>
+  </g>
+  <g id="Group_316" data-name="Group 316">
+    <g class="cls-6" transform="matrix(1, 0, 0, 1, 0, 0)">
+      <circle id="XMLID_17_4" data-name="XMLID_17_" class="cls-2" cx="27.5" cy="27.5" r="27.5" transform="translate(5934 1399)"/>
+    </g>
+    <path id="XMLID_15_2" data-name="XMLID_15_" class="cls-3" d="M35.1,51.3A23.8,23.8,0,1,1,58.9,27.5,23.857,23.857,0,0,1,35.1,51.3Z" transform="translate(5926.2 1398.8)"/>
+    <g class="cls-5" transform="matrix(1, 0, 0, 1, 0, 0)">
+      <path id="Path_434-2" data-name="Path 434" class="cls-4" d="M-4.094-3.2H-5.852L-6.445,0h-1.3l.594-3.2h-1.8V-4.437h2.039l.453-2.445h-1.9V-8.125h2.133l.609-3.25h1.3l-.609,3.25h1.75l.609-3.25h1.313l-.609,3.25H-.242v1.242H-2.1l-.453,2.445H-.828V-3.2H-2.789L-3.383,0h-1.3ZM-5.617-4.437h1.758l.453-2.445H-5.164ZM8.836,0H1.188V-1.3l3.7-4.039q.469-.516.777-.918A6.017,6.017,0,0,0,6.16-7a2.675,2.675,0,0,0,.258-.621A2.317,2.317,0,0,0,6.492-8.2a2.225,2.225,0,0,0-.113-.723,1.663,1.663,0,0,0-.328-.574,1.5,1.5,0,0,0-.527-.379,1.778,1.778,0,0,0-.719-.137,2.153,2.153,0,0,0-.855.156,1.626,1.626,0,0,0-.6.434,1.856,1.856,0,0,0-.359.664,2.825,2.825,0,0,0-.121.848H.969a3.894,3.894,0,0,1,.254-1.41,3.271,3.271,0,0,1,.746-1.152,3.525,3.525,0,0,1,1.211-.777,4.422,4.422,0,0,1,1.641-.285,4.759,4.759,0,0,1,1.516.223,3.189,3.189,0,0,1,1.121.629,2.642,2.642,0,0,1,.7.988A3.383,3.383,0,0,1,8.391-8.4a3.326,3.326,0,0,1-.172,1.051,5.323,5.323,0,0,1-.477,1.035,8.542,8.542,0,0,1-.727,1.035q-.422.52-.922,1.043L3.555-1.516H8.836Z" transform="translate(5961.96 1432.53)"/>
+    </g>
+  </g>
+</svg>
