@@ -233,4 +233,19 @@ md-spinner {
       }
     }
   }
+
+  .slide-view {
+    &.normal {
+      margin: 4px;
+      max-width: calc(77% + 4px);
+    }
+    &.full {
+      max-width: 100%;
+    }
+  }
+  .content-list{
+    width: 30%;
+    margin: 4px;
+    height: 97%;
+  }
 }

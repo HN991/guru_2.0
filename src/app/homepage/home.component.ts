@@ -67,7 +67,7 @@ export class HomeComponent implements AfterViewInit {
       this.changeDetectorRef.markForCheck();
       
       this.video.nativeElement.addEventListener('loadeddata', () => {
-        this.video.nativeElement.style.display = 'block'; 
+        if (!window['mobilecheck']()) this.video.nativeElement.style.display = 'block'; 
       }, false);
       
       this.pageService.updatePageTitle('');
