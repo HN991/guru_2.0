@@ -9,12 +9,21 @@
   background-size: cover;
   background-position: center;
   display: grid;
+
   .logo {
-    margin-top: 36px;
+    margin-top: -50px !important;
+  }
+
+  .main-title {
+    font-size: 68px;
+    color: #ffffff;
+    font-family: 'Teko', sans-serif;
+    font-weight: 500;
+    margin-top: 72px;
   }
 
   .content {
-    padding: 20px 10% 0px 5%;
+    padding: 20px 0% 0px 3%;
 
     .login-para {
       font-size: 16px;
@@ -33,6 +42,9 @@
         font-size: 16px;
       }
     }
+    .logo {
+      margin-top: -50px !important;
+    }
   }
 
   #form {
@@ -42,22 +54,17 @@
     color: #fff;
     height: 100%;
 
-    .main-title {
-      font-size: 42px;
-      color: #ffffff;
-      font-family: 'Teko', sans-serif;
-      font-weight: 500;
-      margin: 0px;
-      padding: 40px 0px 40px;
-    }
-
     #title {
       display: none
     }
 
+    .main-title{
+      display: none
+    }
+
     .login-tittle {
-      margin: 0 0 20px;
       font-size: 20px;
+      font-weight: 500;
     }
 
     .login-options {
@@ -70,8 +77,8 @@
     .welcome-topic {
       font-size: 24px;
       font-weight: 300;
-      margin-bottom: 20px;
-      margin-top: -15px;
+      margin: 0px;
+      padding-top: 100px;
     }
 
     h4 {
@@ -98,15 +105,17 @@
     }
 
     input#uname {
-      background-image: url(../../../assets/icon/ic_person_black_24px.svg);
+      background-image: url(../../../assets/icon/path-1.svg);
       background-repeat: no-repeat;
-      background-position: 7px 7px;
+      background-position: 10px 7px;
+      background-size: 20px;
     }
 
     input#password {
-      background-image: url(../../../assets/icon/ic_lock_black_24px.svg);
+      background-image: url(../../../assets/icon/path.svg);
       background-repeat: no-repeat;
-      background-position: 7px 7px;
+      background-position: 10px 7px;
+      background-size: 20px;
     }
 
     ::-webkit-input-placeholder {
@@ -127,7 +136,7 @@
     }
 
     .btn {
-     min-width: 150px;
+      min-width: 150px;
       font-size: 18px;
       color: #fff;
       height: 45px;
@@ -162,7 +171,7 @@
     max-width: 150px;
   }
 
-  .login-link{
+  .login-link {
     color: #ffffff;
     cursor: pointer;
   }
@@ -223,9 +232,13 @@
       }
       .main-title {
         font-size: 60px;
+        display: block;
+        margin: 0px;
+        padding: 50px 0px;
       }
       .welcome-topic {
         font-size: 22px;
+        padding-top: 0px;
       }
       //.btn {
       //  height: 60px;
