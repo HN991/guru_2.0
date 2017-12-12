@@ -372,6 +372,12 @@ md-icon.md-48 {
   }
 }
 
+.cdk-overlay-pane{
+  max-height: 90%;
+  overflow: hidden;
+  overflow-y: scroll;
+}
+
 /* .color-box {
   //border: 2px solid #fff;
   border-radius: 20px;
