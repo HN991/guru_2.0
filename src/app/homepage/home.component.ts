@@ -54,6 +54,7 @@ export class HomeComponent implements AfterViewInit {
     // }).catch(r=>console.log(r));
     ChapterListService.AllChapters().then((chaps:Chapter[])=>{
       this.chapters = chaps;
+      this.changeDetectorRef.markForCheck();
     });
     this.learningPointsService.init();
     
@@ -62,6 +63,9 @@ export class HomeComponent implements AfterViewInit {
 
   ngAfterViewInit(){
     setTimeout(()=>{
+      this.view = window['mobilecheck']();
+      this.changeDetectorRef.markForCheck();
+      
       this.video.nativeElement.addEventListener('loadeddata', () => {
         this.video.nativeElement.style.display = 'block'; 
       }, false);
