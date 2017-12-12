@@ -78,7 +78,7 @@
       font-size: 24px;
       font-weight: 300;
       margin: 0px;
-      padding-top: 100px;
+      padding-top: 50px;
     }
 
     h4 {
@@ -205,6 +205,12 @@
         font-size: 14px;
       }
     }
+  }
+}
+
+@media only screen and (max-width: 1024px) {
+  .main-title {
+    font-size: 60px !important;
   }
 }
 
