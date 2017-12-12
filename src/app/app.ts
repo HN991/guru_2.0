@@ -244,6 +244,12 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     })
     this.router.navigate(['home']).then(r=>{
       this.userLoggerd = true;
+
+      /* if ( window['mobilecheck']() ){
+        setTimeout(() => {
+          this.headerCallBack('switchView');          
+        }, 500); 
+      } */
     })
   }
 
@@ -308,12 +314,11 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
       (val: any) => {
         setTimeout(()=> {
           this.current_page = val;
-          if (this.sidenav)
-            if (val == '' ||
-              val == 'home' ||
-              val == 'chapter' ||
-              val == 'unit'
-              ) this.sidenav.open(); else this.sidenav.close();
+          if (this.sidenav && !window['mobilecheck']())
+            if (val == '' || val == 'home' || val == 'chapter' || val == 'unit' ) 
+              this.sidenav.open(); else this.sidenav.close();
+          else if (this.sidenav && window['mobilecheck']()) this.sidenav.close();
+
           this.ngOnChanges();
           if (val != 'lesson') this.pageService.setFullscreen(false);
         });
