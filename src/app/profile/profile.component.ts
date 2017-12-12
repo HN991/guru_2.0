@@ -204,9 +204,9 @@ export class ProfileComponent implements OnInit {
   }
 
   updateColor(id){
-    let svg = document.getElementById(id);
+    let svg = document.getElementById("circle_"+id);
     if (svg){
-      let color = svg.getAttribute('ng-reflect-color');
+      let color = svg.getAttribute('stroke');
       if(color === null) color = '#cecece';
       this.addNewStyle(`#${id} path {color:${color} !important; stroke:${color} !important; fill:${color} !important; }`)
       this.changeRef.markForCheck();

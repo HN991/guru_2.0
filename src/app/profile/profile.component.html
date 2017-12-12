@@ -83,6 +83,7 @@
             <span *ngIf="chapter !== undefined">
               <svg class="progressDummy" height="46" width="46">
                 <circle
+                  [id]="'circle_profile_chapter_'+chapter.id"
                   cx="23" cy="23" r="22"
                   fill="#ced7dc"
                   stroke-width="2"
@@ -90,9 +91,9 @@
                 />
               </svg>
               <md-icon class="svg md-45"
-                       [id]="'profile_chapter_'+chapter.id"
-                       [svgIcon]="'chapter_'+chapter.id"
-                       [color]="chapter.knowledgeColor"></md-icon>
+                  [id]="'profile_chapter_'+chapter.id"
+                  [svgIcon]="'chapter_'+chapter.id"
+                  [color]="chapter.knowledgeColor"></md-icon>
             </span>
           </span>
         </div>
