@@ -1,31 +1,20 @@
 <div class="search-page">
 
-    <div class="search">
-      <input type="text" class="searchTerm" placeholder="What are you looking for?">
-      <button type="submit" class="searchButton">
-        <md-icon>search</md-icon>
-      </button>
+  <div class="search">
+    <input id="txtsearch" type="text" placeholder="Search">
+    <button type="submit" class="search-btn" (click)="search()" tapSound="lesson">  <span >  <md-icon class="tc-blue-500 search-icon">search</md-icon> </span>  </button>
+  </div>
+    <!-- <button id="close" md-button (click)="dialogRef.close(false)" tapSound="lesson">Close</button> -->
+</div>
+
+<div id="results">
+  <!--<ul>-->
+    <div *ngFor="let item of search_list">
+      <md-card class="search" (click)="open(item.link)" tapSound="button">
+        {{item.name}}
+      </md-card>
     </div>
+  <!--</ul>-->
+</div>
 
 
-  <div class="search_box">
-    <input id="txtsearch" type="text" class="form-control search-input" placeholder="Search you">
-    <button type="submit" class="search_btn" (click)="search()" tapSound="lesson">
-        <md-icon>search</md-icon>
-    </button>
-
-    <!--<input type="text"  placeholder="Search">-->
-    <!--<button md-button>-->
-    <!--<md-icon>search</md-icon>-->
-    <!--</button>-->
-  </div>
-  <div id="results">
-    <ul>
-      <li *ngFor="let item of search_list">
-        <md-card class="search" (click)="open(item.link)" tapSound="button">
-          {{item.name}}
-        </md-card>
-      </li>
-    </ul>
-  </div>
-  <!-- <button id="close" md-button (click)="dialogRef.close(false)" tapSound="lesson">Close</button> -->
