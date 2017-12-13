@@ -112,7 +112,7 @@
 
 
 <h5 *ngIf="isLoggedGuest">
-    <md-checkbox [checked]="syncuseronline" (change)="syncuseronline = !syncuseronline">Register</md-checkbox>
+    <md-checkbox [checked]="syncuseronline" (change)="syncuseronline = !syncuseronline" i18n="Register checkbox text@@regBtnTxt">Register</md-checkbox>
 </h5>
 
 <div class="container" *ngIf="syncuseronline && isLoggedGuest"> 

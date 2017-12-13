@@ -136,6 +136,14 @@ export class RegisterComponent implements OnInit {
       this.pwderr = MessageService.get('password_missmatch');
       if (this.loader) this.loader.close();
     }
+    else if(password == ''){
+      this.pwderr = MessageService.get('password_required');
+      if (this.loader) this.loader.close();
+    }
+    else if(confirmpassword == ''){
+      this.pwderr = MessageService.get('retype_password');
+      if (this.loader) this.loader.close();
+    }
     return this.pwderr;
   }
   setGrade(grade){

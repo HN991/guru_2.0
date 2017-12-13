@@ -261,7 +261,7 @@ export class LogginService {
               if(err.status==404){
 
               }else{
-                AlertService.error('දෝෂයකි',err.toString());
+                AlertService.error(MessageService.get('error'),err.toString());
                 progress.close();
                 resolve(false);
               }
@@ -288,7 +288,7 @@ export class LogginService {
             progress.close();
           resolve(false);
         }else{
-          AlertService.error('දෝෂයකි', err.toString());
+          AlertService.error(MessageService.get('error'), err.toString());
           progress.close();
           resolve(false);
         }

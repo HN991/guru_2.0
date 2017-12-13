@@ -1,5 +1,6 @@
 import { Injectable, Component, OnInit, ViewChild } from '@angular/core';
 import { MdDialog, MdDialogRef, MdInputModule } from '@angular/material';
+import { MessageService } from '../../services/message.service';
 
 @Injectable()
 export class AlertService {
@@ -9,15 +10,15 @@ export class AlertService {
   public static ICON_ERROR = "error";
   public static ICON_WARNING = "warning";
 
-  public static BTN_OK      = "හරි";
-  public static BTN_CONFIRM = "එකඟයි";
-  public static BTN_YES     = "ඔව්";
-  public static BTN_NOTCONFIRM     = "එකඟ නොවේ";
-  public static BTN_NO      = "නැත";
-  public static BTN_CANCEL  = "අවලංගු කරන්න";
-  public static BTN_RETRY   = "නැවත උත්සාහ කරන්න";
+  public static BTN_OK      = MessageService.get('ok');
+  public static BTN_CONFIRM = MessageService.get('confirm_2');
+  public static BTN_YES     = MessageService.get('yes');
+  public static BTN_NOTCONFIRM     = MessageService.get('not_confirm');
+  public static BTN_NO      = MessageService.get('no');
+  public static BTN_CANCEL  = MessageService.get('cancel');
+  public static BTN_RETRY   = MessageService.get('retry');
   
-  constructor(private _dialog: MdDialog) {
+  constructor(private _dialog: MdDialog , public messageService: MessageService) {
     AlertService.dialog = this._dialog;
   }
 

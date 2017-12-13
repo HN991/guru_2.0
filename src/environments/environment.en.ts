@@ -160,7 +160,18 @@ export const environment = {
     'loading' : 'Loading ...',
     'remove_all' : 'Do you want to delete this completely?',
     'congratulations' : 'Well done, You knowledge on this lesson is high.',
-    'not_congratulations' : 'Your knowledge is average for this lesson.'
+    'not_congratulations' : 'Your knowledge is average for this lesson.',
+
+    'ok' : 'Ok',
+    'yes' : 'Yes',
+    'confirm_2' : 'Confirm',
+    'not_confirm' : 'Not confirm',
+    'no' : 'No',
+    'retry' : 'Retry',
+
+    'password_required' : 'The password is required',
+    'retype_password' : 'The confirm password is required',
+    'search' : 'Search'
 
   }
 };
