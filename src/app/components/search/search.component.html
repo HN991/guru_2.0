@@ -1,0 +1,14 @@
+<div>
+  <input type="text" id="txtsearch">
+  <button md-button (click)="search()" tapSound="lesson"><md-icon class="tc-blue-500">search</md-icon></button>
+</div>
+<div id="results">
+  <ul>
+    <li *ngFor="let item of search_list">
+      <button class="search" md-raised-button (click)="open(item.link)" tapSound="button">
+        {{item.name}}
+      </button>
+    </li>
+  </ul>
+</div>
+<button id="close" md-button (click)="dialogRef.close(false)" tapSound="lesson">Close</button>

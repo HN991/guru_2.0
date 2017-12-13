@@ -22,6 +22,8 @@ import {OverlayNotpadService} from '../../services/overlay-notpad.service';
 
 import {DomSanitizer} from '@angular/platform-browser';
 
+import { SearchComponent } from '../search/search.component';
+
 import { environment } from '../../../environments/environment';
 
 @Component({
@@ -321,6 +323,18 @@ export class HeaderComponent {
       this.overlayNotpadst = false;
       this.overlayNotpadService.trigger(this.overlayNotpadst);
     }
+  }
+
+  showSearch(){
+    const dialogRef = this.dialog.open(SearchComponent, {width:'100%', height:'100%'});
+    //dialogRef.componentInstance.defaultValue = this.tmpName;
+
+    let ds = dialogRef.afterClosed().subscribe(val => {
+      if (val) {
+      
+      }
+      ds.unsubscribe();
+    });
   }
 }
 

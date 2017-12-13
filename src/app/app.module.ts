@@ -50,6 +50,7 @@ import { OverlayNotpadService } from './services/overlay-notpad.service';
 import { LearningPointsService } from './services/learning-points.service';
 import { MessageService } from './services/message.service';
 import { ItemListComponent } from './components/sidebar/item-list/item-list.component';
+import { SearchComponent } from './components/search/search.component';
 
 @NgModule(
   {
@@ -106,13 +107,15 @@ import { ItemListComponent } from './components/sidebar/item-list/item-list.comp
       AlertDialogComponent,
       AlertProgressComponent,
       ItemListComponent,
+      SearchComponent,
     ],
     entryComponents: [
       AddDialogComponent,
       TagsAddComponent,
       StudenttextbookComponent,
       AlertDialogComponent,
-      AlertProgressComponent
+      AlertProgressComponent,
+      SearchComponent
     ],
     bootstrap: [
       AppComponent,

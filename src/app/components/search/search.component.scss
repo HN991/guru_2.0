@@ -1,0 +1,53 @@
+/deep/.mat-dialog-container{
+    max-width: 100% !important;
+    position: relative;
+}
+
+:host{
+    background-color: #868686;
+
+    a {
+        text-decoration: none;
+        color: black;
+        span.search {
+            font-weight: bold; 
+            color: #0288d1;
+        }
+    } 
+
+    ul{
+        list-style: none;
+        li{
+            padding: 10px;
+        }
+    }
+
+    #close{
+        position: absolute;
+        right: 20px;
+        top: 20px;
+    }
+
+    button.search {
+        text-align: left;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 80%;
+        padding: 0px;
+        padding-left: 15px;
+        padding-right: 35px;
+        p {
+            padding: 0;
+            margin: 0;
+        }
+        &.flat {
+          height: 45px;
+          background-color: #cfd8dd;
+        }
+        &:hover {
+          background-color: #5d128a !important;
+          font-weight: 600;
+          color: #ffffff
+        }
+    } 
+}

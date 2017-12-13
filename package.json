@@ -75,7 +75,7 @@
     "pouchdb-find": "^6.2.0",
     "pouchdb-load": "^1.4.6",
     "pouchdb-upsert": "^2.2.0",
-    "rxjs": "^5.4.1",
+    "rxjs": "^5.5.5",
     "tinymce": "^4.6.7",
     "ts-md5": "^1.2.2",
     "videogular2": "^4.2.0",
@@ -84,6 +84,7 @@
     "zone.js": "0.8.12"
   },
   "devDependencies": {
+    "@angular-devkit/schematics": "0.0.41",
     "@angular/cli": "^1.6.0",
     "@angular/compiler-cli": "^4.1.0",
     "@types/core-js": "^0.9.41",
@@ -115,6 +116,6 @@
     "ts-node": "~2.0.0",
     "tslint": "^4.5.1",
     "typescript": "^2.3.4",
-    "webpack": "^3.8.1"
+    "webpack": "^3.10.0"
   }
 }

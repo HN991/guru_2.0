@@ -52,10 +52,9 @@
           <button md-button (click)="notebook()" tapSound="lesson"> <md-icon class="tc-blue-500 notebook-icon" svgIcon="tb_notebookfill"></md-icon> <span class="mobile-hide" i18n="Notebook text@@hdrSpanNtbkTxt"> Notebook </span></button>
           <button md-button (click)="userprofile()" tapSound="lesson" id="user-icon" mdTooltip="{{messageService.get('show_profile')}}" mdTooltipPosition="left" >
             &nbsp;<img id="profilePicture" *ngIf="user !== undefined && user.image !== undefined" [src]="sanitizer.bypassSecurityTrustUrl(user.image)" />
-            <!-- <div id="profilepic-wrapper"> -->
-              <!-- <div id="profilePicture" *ngIf="user !== undefined && user.image !== undefined" [style.background-image]="'url('+user.image+')'"></div> -->
-            <!-- </div> -->
-            <!--<md-icon class="tc-blue-500">arrow_drop_down</md-icon>-->
+          </button>
+          <button md-button (click)="showSearch()" id="search-icon" tapSound="lesson" mdTooltip="{{messageService.get('search')}}" mdTooltipPosition="left">
+            <md-icon class="tc-blue-500">search</md-icon>
           </button>
         </span>
 

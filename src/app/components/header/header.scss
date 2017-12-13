@@ -67,7 +67,7 @@
       }
     }
     .other_buttons {
-      width: 490px;
+      width: 540px;
       text-align: right;
       display: block;
       &, & /deep/ span {
@@ -78,7 +78,7 @@
       }
       .notebook-icon {}
     }
-    #user-icon {
+    #user-icon, #search-icon {
       width: 50px;
       min-width: 50px;
       padding: 0;
@@ -271,7 +271,7 @@ input[type=search]:focus {
   :host{
     .toolbar1{
       .other_buttons {
-        width: 245px;
+        width: 295px;
         .mobile-hide {
           display: none;
         }
