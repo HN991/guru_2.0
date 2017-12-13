@@ -133,9 +133,13 @@ ngx-charts-line-chart {
   font-family: 'Malithi Web';
   src: url('assets/fonts/MalithiWeb.ttf');
 }
+@font-face {
+  font-family: 'Sundaram';
+  src: url('assets/fonts/sundaram.ttf');
+}
 
 * {
-  font-family: 'Malithi Web', RobotoDraft, Roboto, "Helvetica Neue", sans-serif;
+  font-family: 'Malithi Web', 'Sundaram', RobotoDraft, Roboto, "Helvetica Neue", sans-serif;
   transition: all .4s;
 }
 button{
