@@ -3,7 +3,7 @@
   <div>
     <div class="extra-buttons" layout-margin>
       <h3 class="md-headline tc-grey-50 data-name" *ngIf="data">{{data.name}}</h3>
-      <button md-raised-button class="bgc-gray-300" *ngIf="data" 
+      <button md-raised-button class="bgc-gray-300" *ngIf="data"
           (click)="lessonExam(data.id)" tapSound="button" style="width: 180px; min-width: 180px">
         <img src="assets/icons/main_exam.svg" style="width: 72px; float: left">
         <p class="mobile-hide" i18n="Paragraph text@@crsParaTxt1">Quiz</p>
@@ -11,7 +11,7 @@
       <button md-raised-button (click)="openDialog()" class="bgc-gray-300" tapSound="button"
       *ngIf="data && data.links && data.links.length > 0">
         <img src="assets/icons/helpers.svg" style="width: 72px; float: left">
-        <p class="mobile-hide" i18n="Paragraph text@@crsParaTxt2">Additional Learning Aid</p>
+        <p class="mobile-hide extra-button-font" i18n="Paragraph text@@crsParaTxt2">Additional Learning Aid</p>
       </button>
     </div>
   </div>
@@ -26,7 +26,7 @@
           [units]="data.units"
           (unitClicked)="showUnit($event)"
           ></home-units-item>
-        
+
       </div>
     </div>
   </div>
