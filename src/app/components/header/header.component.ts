@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, ChangeDetectorRef, 
+import { ChangeDetectionStrategy, ChangeDetectorRef,
   Injectable, Component, Input, Output, EventEmitter,
          NgZone, ViewChild, AfterViewInit } from '@angular/core';
 import {Router, ActivatedRoute, Params} from '@angular/router';
@@ -27,8 +27,8 @@ import { SearchComponent } from '../search/search.component';
 import { environment } from '../../../environments/environment';
 
 @Component({
-  selector: 'app-header-comp', 
-  templateUrl: './header.html', 
+  selector: 'app-header-comp',
+  templateUrl: './header.html',
   styleUrls: ['./header.scss'],
   changeDetection:ChangeDetectionStrategy.OnPush
 })
@@ -105,7 +105,7 @@ export class HeaderComponent {
         this.c_lesson = Number(pdata[3]);
       } else this.c_lesson = undefined;
 
-      this.changeRef.markForCheck();      
+      this.changeRef.markForCheck();
 
     }));
 
@@ -113,7 +113,7 @@ export class HeaderComponent {
       setTimeout(() => {
         this.pageTitle = val;
         this.breadCrumb = [];
-        this.changeRef.markForCheck();    
+        this.changeRef.markForCheck();
       });
     }));
 
@@ -121,7 +121,7 @@ export class HeaderComponent {
       this.pageTitle = '';
       setTimeout(() => {
         this.breadCrumb = JSON.parse(val);
-        this.changeRef.markForCheck();    
+        this.changeRef.markForCheck();
       });
     }));
 
@@ -167,7 +167,7 @@ export class HeaderComponent {
     let _other_buttons = <HTMLDivElement>document.getElementsByClassName('other_buttons')[0];
 
     if (environment.lang == 'ti'){
-      _other_buttons.classList.add('ti'); 
+      _other_buttons.classList.add('ti');
     }
 
     _breadcrumb.style.width = (window.innerWidth - (_left_btnset.clientWidth + _other_buttons.clientWidth) + "px");
@@ -178,7 +178,7 @@ export class HeaderComponent {
       //default select
       /* if (this.pencil.checked)
         this.optbtn_activate('pencil');
-      else */ 
+      else */
       if (this.brush.checked)
         this.optbtn_activate('brush');
       else if (this.erase.checked)
@@ -198,17 +198,17 @@ export class HeaderComponent {
           console.log(e);
           if (o) o.style.backgroundColor = `rgb(${e.value})`;
           this.textbookService.setColor(e.value);
-          this.changeRef.markForCheck();    
+          this.changeRef.markForCheck();
         }));
       }
 
-      this.changeRef.markForCheck();    
+      this.changeRef.markForCheck();
     });
   }
 
   optbtn_activate(type) {
     this.textbookService.trigger(type);
-    this.changeRef.markForCheck();        
+    this.changeRef.markForCheck();
   }
 
   updateSettings(key, value) {
@@ -331,7 +331,7 @@ export class HeaderComponent {
 
     let ds = dialogRef.afterClosed().subscribe(val => {
       if (val) {
-      
+
       }
       ds.unsubscribe();
     });

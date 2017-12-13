@@ -1,6 +1,8 @@
-<div>
-  <input type="text" id="txtsearch">
-  <button md-button (click)="search()" tapSound="lesson"><md-icon class="tc-blue-500">search</md-icon></button>
+<div class="search-page">
+
+<div class="search_box">
+  <input type="text" id="txtsearch" placeholder="Search">
+  <button md-button class="search_btn" (click)="search()" tapSound="lesson"><md-icon >search</md-icon></button>
 </div>
 <div id="results">
   <ul>
@@ -12,3 +14,5 @@
   </ul>
 </div>
 <button id="close" md-button (click)="dialogRef.close(false)" tapSound="lesson">Close</button>
+
+</div>
