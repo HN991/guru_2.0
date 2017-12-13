@@ -7,12 +7,16 @@
 <div id="results">
   <ul>
     <li *ngFor="let item of search_list">
-      <button class="search" md-raised-button (click)="open(item.link)" tapSound="button">
+      <md-card class="search" (click)="open(item.link)" tapSound="button">
         {{item.name}}
-      </button>
+      </md-card>
     </li>
   </ul>
 </div>
+<<<<<<< HEAD
 <button id="close" md-button (click)="dialogRef.close(false)" tapSound="lesson">Close</button>
 
 </div>
+=======
+<!-- <button id="close" md-button (click)="dialogRef.close(false)" tapSound="lesson">Close</button> -->
+>>>>>>> 0ad099579f24c8a224997569e7562b95ffa28533

@@ -325,7 +325,7 @@ export class HeaderComponent {
     }
   }
 
-  showSearch(){
+  /* showSearch(){
     const dialogRef = this.dialog.open(SearchComponent, {width:'100%', height:'100%'});
     //dialogRef.componentInstance.defaultValue = this.tmpName;
 
@@ -335,6 +335,10 @@ export class HeaderComponent {
       }
       ds.unsubscribe();
     });
+  } */
+
+  showSearch(){
+    this.callBack.emit('show_search');
   }
 }
 

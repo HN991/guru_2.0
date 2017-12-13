@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit } from '@angular/core';
-import { MdDialog, MdDialogRef, MdInputModule } from '@angular/material';
+//import { MdDialog, MdDialogRef, MdInputModule } from '@angular/material';
 import { MessageService }  from '../../services/message.service';
 import { DomSanitizer } from '@angular/platform-browser';
 import { Router, ActivatedRoute, Params } from '@angular/router';
@@ -19,7 +19,7 @@ export class SearchComponent implements OnInit {
   search_list = [];
 
   constructor(
-    public dialogRef: MdDialogRef<SearchComponent>,
+    //public dialogRef: MdDialogRef<SearchComponent>,
     public messageService: MessageService,
     public changeRef:ChangeDetectorRef,
     public sanitizer : DomSanitizer,  
@@ -79,7 +79,7 @@ export class SearchComponent implements OnInit {
 
   open(link:string){
     this.router.navigate([link]);
-    this.dialogRef.close(true);
+    //this.dialogRef.close(true);
   }
 
   boldSearchString(str:string, search:string):string{

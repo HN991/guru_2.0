@@ -333,7 +333,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
   ngAfterViewChecked() {
   }
 
-  bookmark:boolean =false;
+  rightSideNavItem:string;
   view:boolean;
   headerCallBack(ev){
     console.log(ev);
@@ -344,7 +344,13 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     } else if (ev == 'menu'){
       this.sidenav.toggle();
     } else if (ev == 'show_bookmarks'){
-      this.bookmark =true;
+      this.rightSideNavItem = 'bookmark';
+      this.sidenavRight.open();
+    } else if (ev == 'show_search'){
+      this.rightSideNavItem = 'search';
+      this.sidenavRight.open();
+    } else if (ev == 'show_tags') {
+      this.rightSideNavItem = 'tag';
       this.sidenavRight.open();
     } else if (ev == 'hide_bookmarks'){
       this.sidenavRight.close();
@@ -352,14 +358,10 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     } else if (ev == 'switchView'){
       this.view = !this.view;
       this.sidenav.toggle();
-    }else if (ev == 'tags') {
+    } else if (ev == 'tags') {
       const tags_data = this.currentPage.getTags();
-    } else if (ev == 'show_tags') {
-      this.bookmark =true;
-      this.bookmark =false;
-      this.sidenavRight.open();
     } else if(ev == 'hide_tags'){
-      this.bookmark =true;
+      this.rightSideNavItem = 'bookmark';
       this.sidenavRight.close();
     }
   }
