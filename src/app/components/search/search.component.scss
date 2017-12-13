@@ -6,6 +6,10 @@
 :host{
     background-color: #868686;
 
+    input, .mat-card{
+        font-family: 'Malithi Web', RobotoDraft, Roboto, "Helvetica Neue", sans-serif;
+    }
+
     a {
         text-decoration: none;
         color: black;
@@ -17,8 +21,10 @@
 
     ul{
         list-style: none;
+        padding: 0;
+        margin: 0;
         li{
-            padding: 10px;
+            padding: 5px;
         }
     }
 
@@ -28,11 +34,25 @@
         top: 20px;
     }
 
-    button.search {
+    .search {
         text-align: left;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        max-width: 80%;
+        padding: 15px;
+        max-width: 100%;
+        height: auto;
+        cursor: pointer;
+
+        &:hover {
+          background-color: #5d128a !important;
+          font-weight: 600;
+          color: #ffffff;
+        }
+    }
+
+    /* button.search {
+        text-align: left;
+        //overflow: hidden;
+        //text-overflow: ellipsis;
+        //max-width: 80%;
         padding: 0px;
         padding-left: 15px;
         padding-right: 35px;
@@ -41,7 +61,7 @@
             margin: 0;
         }
         &.flat {
-          height: 45px;
+          //height: 45px;
           background-color: #cfd8dd;
         }
         &:hover {
@@ -49,5 +69,5 @@
           font-weight: 600;
           color: #ffffff
         }
-    } 
+    } */ 
 }

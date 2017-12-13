@@ -17,8 +17,9 @@
             </div>
             <md-sidenav #sidenavRight *ngIf="userLoggerd === true" 
                 mode="over" align="end" opened="false" flex="25" class="right-side-nav">
-                <app-bookmarks *ngIf="bookmark" (callBack)="headerCallBack($event)"></app-bookmarks>
-                <app-tags *ngIf="!bookmark" (callBack)="headerCallBack($event)"></app-tags>
+                <app-bookmarks *ngIf="rightSideNavItem == 'bookmark'" (callBack)="headerCallBack($event)"></app-bookmarks>
+                <app-tags *ngIf="rightSideNavItem == 'tag'" (callBack)="headerCallBack($event)"></app-tags>
+                <app-search *ngIf="rightSideNavItem == 'search'" (callBack)="headerCallBack($event)"></app-search>
             </md-sidenav>
         </md-sidenav-container>
     </div>
