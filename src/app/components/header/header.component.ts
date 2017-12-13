@@ -22,7 +22,7 @@ import {OverlayNotpadService} from '../../services/overlay-notpad.service';
 
 import {DomSanitizer} from '@angular/platform-browser';
 
-import { SearchComponent } from '../search/search.component';
+import { HelpComponent } from '../help/help.component';
 
 import { environment } from '../../../environments/environment';
 
@@ -336,6 +336,16 @@ export class HeaderComponent {
       ds.unsubscribe();
     });
   } */
+
+  showHelp(){
+    const dialogRef = this.dialog.open(HelpComponent, {width:'50%', height:'50%'});
+    let ds = dialogRef.afterClosed().subscribe(val => {
+      if (val) {
+
+      }
+      ds.unsubscribe();
+    });
+  }
 
   showSearch(){
     this.callBack.emit('show_search');

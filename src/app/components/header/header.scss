@@ -67,18 +67,18 @@
       }
     }
     .other_buttons {
-      width: 540px;
+      width: 610px;
       text-align: right;
       display: block;
       &, & /deep/ span {
         color: #424242;
       }
       &.ti{
-        width: 630px;
+        width: 740px;
       }
       .notebook-icon {}
     }
-    #user-icon, #search-icon {
+    #user-icon, #search-icon, #help-icon {
       width: 50px;
       min-width: 50px;
       padding: 0;
@@ -271,7 +271,7 @@ input[type=search]:focus {
   :host{
     .toolbar1{
       .other_buttons {
-        width: 295px;
+        width: 365px;
         .mobile-hide {
           display: none;
         }

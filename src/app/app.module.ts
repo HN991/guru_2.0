@@ -51,6 +51,7 @@ import { LearningPointsService } from './services/learning-points.service';
 import { MessageService } from './services/message.service';
 import { ItemListComponent } from './components/sidebar/item-list/item-list.component';
 import { SearchComponent } from './components/search/search.component';
+import { HelpComponent } from './components/help/help.component';
 
 @NgModule(
   {
@@ -108,6 +109,7 @@ import { SearchComponent } from './components/search/search.component';
       AlertProgressComponent,
       ItemListComponent,
       SearchComponent,
+      HelpComponent,
     ],
     entryComponents: [
       AddDialogComponent,
@@ -115,7 +117,7 @@ import { SearchComponent } from './components/search/search.component';
       StudenttextbookComponent,
       AlertDialogComponent,
       AlertProgressComponent,
-      SearchComponent
+      HelpComponent
     ],
     bootstrap: [
       AppComponent,
