@@ -509,6 +509,16 @@ a:hover {
     }
 }
 
+@media only screen and (max-width: 1048px) {
+    .panel-body .info .div-box-name {
+        font-size: 14px;
+        width: 125px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+}
+
 @media only screen and (max-width: 1136px) {
     .leaderboard .div-box {
         margin: 20px;
