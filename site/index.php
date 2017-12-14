@@ -26,10 +26,14 @@
 </head>
 <body>
 
-<nav class="navbar navbar-stb navbar-default">
+<nav class="navbar navbar-default navbar-stb navbar-fixed-top">
     <div class="container-fluid">
 
         <div class="navbar-header">
+            <a class="navbar-brand" href="#" style="padding-top: 8px;">
+                <img alt="Brand" src="logo.png">
+                <span style="color: #000">SMART TEXTBOOK</span>
+            </a>
             <button type="button" class="navbar-toggle collapsed" data-toggle="collapse"
                     data-target="#bs-example-navbar-collapse-1" aria-expanded="false">
                 <span class="sr-only">Toggle navigation</span>
@@ -37,7 +41,6 @@
                 <span class="icon-bar"></span>
                 <span class="icon-bar"></span>
             </button>
-            <a class="navbar-brand" href="#" style="color: #000">SMART TEXTBOOK</a>
         </div>
 
         <!-- Collect the nav links, forms, and other content for toggling -->
@@ -45,14 +48,14 @@
             <ul class="nav navbar-nav">
                 <li><a style="color: #000" href="#messages">Messeges</a></li>
                 <li><a style="color: #000" href="#leaderboard">Leaderboard</a></li>
-                <li><a style="color: #000" href="http://test.headstart.lk/stb/forum/">Forum</a></li>
+                <li><a style="color: #000" href="http://test.headstart.lk/stb/forum/" target="_blank">Forum</a></li>
             </ul>
         </div><!-- /.navbar-collapse -->
     </div>
 </nav>
 
 
-<div class="header-div">
+<div class="header-div" style="margin-top: 50px;">
 
     <div class="row">
         <div class="col-md-6 col-sm-6 col-xs-12">
@@ -88,9 +91,9 @@
                     <div class="modal-body">
 
                         <div class="btn-group" style="    padding-bottom: 20px;">
-                            <button type="button" class="btn sinhala-btn">සිංහල</button>
-                            <button type="button" class="btn tamil-btn">தமிழ்</button>
-                            <button type="button" class="btn english-btn">English</button>
+                            <button type="button" class="btn sinhala-btn" onclick="document.location = 'http://si.stb.headstart.lk/';">සිංහල</button>
+                            <button type="button" class="btn tamil-btn" onclick="document.location = 'http://ti.stb.headstart.lk/';">தமிழ்</button>
+                            <button type="button" class="btn english-btn" onclick="document.location = 'http://en.stb.headstart.lk/';">English</button>
                         </div>
 
                     </div>
@@ -110,9 +113,9 @@
                     <div class="modal-body">
 
                         <div class="btn-group" style="    padding-bottom: 20px;">
-                            <button type="button" class="btn sinhala-btn">සිංහල</button>
-                            <button type="button" class="btn tamil-btn">தமிழ்</button>
-                            <button type="button" class="btn english-btn">English</button>
+                            <button type="button" class="btn sinhala-btn" onclick="document.location = 'https://headstartltd-my.sharepoint.com/personal/dananjayap_headstart_lk/Documents/Smart%20textbook/stb-win-si.zip?csf=1&e=918cad0117a4400e82eb49c485535b83'">සිංහල</button>
+                            <button type="button" class="btn tamil-btn" onclick="document.location = ''">தமிழ்</button>
+                            <button type="button" class="btn english-btn" onclick="document.location = 'https://headstartltd-my.sharepoint.com/personal/dananjayap_headstart_lk/Documents/Smart%20textbook/stb-win-en.zip?csf=1&e=0213b9144a4f4567bc044ae4b7ecebea'">English</button>
                         </div>
 
                     </div>
@@ -132,9 +135,9 @@
                     <div class="modal-body">
 
                         <div class="btn-group" style="    padding-bottom: 20px;">
-                            <button type="button" class="btn sinhala-btn">සිංහල</button>
-                            <button type="button" class="btn tamil-btn">தமிழ்</button>
-                            <button type="button" class="btn english-btn">English</button>
+                            <button type="button" class="btn sinhala-btn" onclick="document.location = 'https://headstartltd-my.sharepoint.com/personal/dananjayap_headstart_lk/Documents/Smart%20textbook/android-si.apk?csf=1&e=e01a594329e84cb38e14ab7060b7cc55'">සිංහල</button>
+                            <button type="button" class="btn tamil-btn" onclick="document.location = ''">தமிழ்</button>
+                            <button type="button" class="btn english-btn" onclick="document.location = 'https://headstartltd-my.sharepoint.com/personal/dananjayap_headstart_lk/Documents/Smart%20textbook/android-en.apk?csf=1&e=5bed237a78964a368533fbc390a4ab79'">English</button>
                         </div>
 
                     </div>
@@ -306,45 +309,50 @@ $ranked_users = $DB->fetchAll("SELECT * FROM student ORDER BY rank ASC limit 6")
 </script>
 
 <script>
+
+    var searchRequest = null;
+
     $(document).ready(function() {
-
-    $('#search').keyup(function(e) {
-        var key_word = document.getElementById("search").value;
-        console.log(key_word);
-        searchRequest = $.ajax({
-                type: "POST",
-                url: "search.php",
-                data: {
-                    'search_keyword' : key_word
-                },
-                dataType: "text",
-                success: function(msg){
-                    document.getElementById("leading_users").innerHTML = '';
-                    //we need to check if the value is the same
-                    console.log(msg);
-                    var obj = JSON.parse(msg);
-                    console.log(obj.length);
-                    for(i=0 ; i<obj.length ; i++){
-                        console.log("Users : " + obj[i]['_id']);
-                        var user_rank_logo = '';
-                        if(obj[i]['rank'] == 1){
-                            user_rank_logo = '<img class="rank-icon" src="img/1st.svg">';
+        $('#search').keyup(function(e) {
+            var key_word = document.getElementById("search").value;
+            if(searchRequest != null){
+                searchRequest.abort();
+                searchRequest = null;
+            }
+            searchRequest = $.ajax({
+                    type: "POST",
+                    url: "search.php",
+                    data: {
+                        'search_keyword' : key_word
+                    },
+                    dataType: "text",
+                    success: function(msg){
+                        document.getElementById("leading_users").innerHTML = '';
+                        //we need to check if the value is the same
+                        console.log(msg);
+                        var obj = JSON.parse(msg);
+                        console.log(obj.length);
+                        for(i=0 ; i<obj.length ; i++){
+                            console.log("Users : " + obj[i]['_id']);
+                            var user_rank_logo = '';
+                            if(obj[i]['rank'] == 1){
+                                user_rank_logo = '<img class="rank-icon" src="img/1st.svg">';
+                            }
+                            else if(obj[i]['rank'] == 2){
+                                user_rank_logo = '<img class="rank-icon" src="img/2nd.svg">';
+                            }
+                            else if(obj[i]['rank'] == 3){
+                                user_rank_logo = '<img class="rank-icon" src="img/3rd.svg">';
+                            }else{
+                                user_rank_logo = '<div class="rank-lable">#' + obj[i]['rank'] + '</div>'
+                            }
+                            document.getElementById("leading_users").innerHTML += '<div class="col-xs-4 div-box panel panel-default">' + user_rank_logo + '<div class="panel-body"><img class="user-img" src="' + obj[i]['image'] + '"><div class="info"><p class="div-box-name">' + obj[i]['name'] + '</p><p class="div-box-point">Points : ' + obj[i]['points'] + '</p></div></div><div class="panel-footer"><small class="school-name">' + obj[i]['school'] + '</small></div></div>';
                         }
-                        else if(obj[i]['rank'] == 2){
-                            user_rank_logo = '<img class="rank-icon" src="img/2nd.svg">';
-                        }
-                        else if(obj[i]['rank'] == 3){
-                            user_rank_logo = '<img class="rank-icon" src="img/3rd.svg">';
-                        }else{
-                            user_rank_logo = '<div class="rank-lable">#' + obj[i]['rank'] + '</div>'
-                        }
-                        document.getElementById("leading_users").innerHTML += '<div class="col-xs-4 div-box panel panel-default">' + user_rank_logo + '<div class="panel-body"><img class="user-img" src="' + obj[i]['image'] + '"><div class="info"><p class="div-box-name">' + obj[i]['name'] + '</p><p class="div-box-point">Points : ' + obj[i]['points'] + '</p></div></div><div class="panel-footer"><small class="school-name">' + obj[i]['school'] + '</small></div></div>';
                     }
-                }
-            });
-    });
+                });
+        });
 
-  });
+    });
 </script>
 
 </body>
