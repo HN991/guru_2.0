@@ -59,19 +59,87 @@
             <h1 class="header-topic">SMART TEXT BOOK</h1>
 
             <div class="btn-div">
-                <button type="button" class="btn btn-stb">
+                <button type="button" class="btn btn-stb" data-toggle="modal" data-target="#onlineapp" style="margin-top: 0px;">
                     <img class="icon" src="img/app.svg"> Launch Online App
                 </button>
 
-                <button type="button" class="btn btn-stb">
+                <button type="button" class="btn btn-stb" data-toggle="modal" data-target="#windapp">
                     <img class="icon" src="img/windows.svg"> Download for Windows
                 </button>
 
-                <button type="button" class="btn btn-stb">
+                <button type="button" class="btn btn-stb" data-toggle="modal" data-target="#androidapp">
                     <img class="icon" src="img/android.svg"> Download for Android
                 </button>
             </div>
 
+        </div>
+
+
+        <!-- Modal -->
+        <div class="modal fade" id="onlineapp" role="dialog">
+            <div class="modal-dialog modal-sm" style="top: 20%; width: 40%; text-align: center;">
+                <div class="modal-content" style="border-radius: 0px">
+                    <div class="modal-header">
+<!--                        <button type="button" class="close" data-dismiss="modal">&times;</button>-->
+                        <h4 class="modal-title" style="    font-size: 14px;     margin-bottom: 10px;">ඉදිරියට යාමට භාෂාව තෝරන්න</h4>
+                        <h4 class="modal-title" style="    margin-bottom: 10px;">தொடர்வதற்கு மொழியைத் தேர்ந்தெடுங்கள்</h4>
+                        <h4 class="modal-title" style="font-weight: 300">Select Language to continue</h4>
+                    </div>
+                    <div class="modal-body">
+
+                        <div class="btn-group" style="    padding-bottom: 20px;">
+                            <button type="button" class="btn sinhala-btn">සිංහල</button>
+                            <button type="button" class="btn tamil-btn">தமிழ்</button>
+                            <button type="button" class="btn english-btn">English</button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade" id="windapp" role="dialog">
+            <div class="modal-dialog modal-sm" style="top: 20%; width: 40%; text-align: center;">
+                <div class="modal-content" style="border-radius: 0px">
+                    <div class="modal-header">
+                        <!--                        <button type="button" class="close" data-dismiss="modal">&times;</button>-->
+                        <h4 class="modal-title" style="    font-size: 14px;     margin-bottom: 10px;">ඉදිරියට යාමට භාෂාව තෝරන්න</h4>
+                        <h4 class="modal-title" style="    margin-bottom: 10px;">தொடர்வதற்கு மொழியைத் தேர்ந்தெடுங்கள்</h4>
+                        <h4 class="modal-title" style="font-weight: 300">Select Language to continue</h4>
+                    </div>
+                    <div class="modal-body">
+
+                        <div class="btn-group" style="    padding-bottom: 20px;">
+                            <button type="button" class="btn sinhala-btn">සිංහල</button>
+                            <button type="button" class="btn tamil-btn">தமிழ்</button>
+                            <button type="button" class="btn english-btn">English</button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade" id="androidapp" role="dialog">
+            <div class="modal-dialog modal-sm" style="top: 20%; width: 40%; text-align: center;">
+                <div class="modal-content" style="border-radius: 0px">
+                    <div class="modal-header">
+                        <!--                        <button type="button" class="close" data-dismiss="modal">&times;</button>-->
+                        <h4 class="modal-title" style="    font-size: 14px;     margin-bottom: 10px;">ඉදිරියට යාමට භාෂාව තෝරන්න</h4>
+                        <h4 class="modal-title" style="    margin-bottom: 10px;">தொடர்வதற்கு மொழியைத் தேர்ந்தெடுங்கள்</h4>
+                        <h4 class="modal-title" style="font-weight: 300">Select Language to continue</h4>
+                    </div>
+                    <div class="modal-body">
+
+                        <div class="btn-group" style="    padding-bottom: 20px;">
+                            <button type="button" class="btn sinhala-btn">සිංහල</button>
+                            <button type="button" class="btn tamil-btn">தமிழ்</button>
+                            <button type="button" class="btn english-btn">English</button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
         </div>
 
         <div class="col-xs-6 hidden-xs">
@@ -215,8 +283,8 @@ $ranked_users = $DB->fetchAll("SELECT * FROM student ORDER BY rank ASC limit 6")
         <a href="#" style="text-decoration: none; display: none"><p class="link">Load more</p></a>
     </div>
 
-
 </div>
+
 
 <script src="js/vendor/modernizr-3.5.0.min.js"></script>
 <!--<script src="https://code.jquery.com/jquery-3.2.1.min.js"-->

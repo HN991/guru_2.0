@@ -308,10 +308,14 @@ textarea {
     border-color: transparent !important;
 }
 
+a:hover{
+    text-decoration: none !important;
+}
 .header-topic {
     margin: 0px;
-    font-size: 42px;
+    font-size: 50px;
     color: #ffffff;
+    font-family: 'Teko', sans-serif !important;
 }
 
 .header-div .device-img {
@@ -519,11 +523,10 @@ textarea {
 }
 
 @media only screen and (max-width: 918px) {
-    .header-topic{
+    .header-topic {
         font-size: 36px;
     }
 }
-
 
 @media only screen and (max-width: 767px) {
     .header-div {
@@ -767,4 +770,86 @@ textarea {
         height: 20px;
     }
 
+}
+
+.sinhala-btn {
+    width: 100px;
+    height: 39px;
+    display: block;
+    text-align: center;
+    /* text-align: left; */
+    margin: 20px 18px;
+    /* padding-bottom: 24px !important; */
+    border-radius: 4px !important;
+    box-shadow: 0px 1px 5px #676464;
+    background-color: #ffffff;
+    color: #fbbe36;
+}
+
+.sinhala-btn a{
+    color: #fbbe36;
+}
+
+.sinhala-btn a:hover{
+    color: #ffffff;
+}
+
+.sinhala-btn:hover {
+    background-color: #fbbe36;
+    color: #ffffff !important;
+}
+
+.tamil-btn {
+    width: 100px;
+    height: 39px;
+    display: block;
+    text-align: center;
+    /* text-align: left; */
+    font-size: 18px !important;
+    margin: 20px 18px;
+    border-radius: 4px !important;
+    box-shadow: 0px 1px 5px #676464;
+    background-color: #ffffff;
+    color: #49bb77;
+}
+
+.tamil-btn a{
+    color: #49bb77;
+}
+
+.tamil-btn a:hover{
+    background-color: #49bb77;
+    color: #ffffff !important;
+}
+
+.tamil-btn:hover {
+    background-color: #49bb77;
+    color: #ffffff !important;
+}
+
+.english-btn {
+    width: 100px;
+    height: 39px;
+    display: block;
+    text-align: center;
+    /* text-align: left; */
+    color: #5d9cf9;
+    font-size: 16px !important;
+    margin: 20px 0px;
+    border-radius: 4px !important;
+    box-shadow: 0px 1px 5px #676464;
+    background-color: #ffffff;
+}
+
+.english-btn a{
+    color: #5d9cf9;
+}
+
+.english-btn a {
+    color: #5d9cf9;
+}
+
+.english-btn:hover {
+    background-color: #5d9cf9;
+    color: #ffffff !important;
 }
