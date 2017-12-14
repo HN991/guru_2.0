@@ -1,28 +1,18 @@
 <?php
 
-use Doctrine\CouchDB\CouchDBClient;
+
 
 require('vendor/autoload.php');
 
-
-$config = new \Doctrine\DBAL\Configuration();
-//..
-$connectionParams = array(
-    'dbname' => 'stb',
-    'user' => 'root',
-    'password' => 'learn123',
-    'host' => '127.0.0.1',
-    'driver' => 'pdo_mysql',
-);
-$reportDB = \Doctrine\DBAL\DriverManager::getConnection($connectionParams, $config);
-$reportDB->connect();
+require_once('config.db.php');
 
 $key = $_POST['search_keyword'];
 
-$search_users = $reportDB->fetchAll("SELECT * FROM users WHERE name like '%$key%' OR points like '%$key%' OR rank like '%$key%' ORDER BY rank ASC");
 if($key == ''){
+    $ranked_users = $DB->fetchAll("SELECT * FROM student ORDER BY rank ASC limit 6");
     echo json_encode($ranked_users);
 }else{
+    $search_users = $DB->fetchAll("SELECT * FROM student WHERE name like '%$key%' OR points like '%$key%' OR rank like '%$key%' ORDER BY rank ASC");
     echo json_encode($search_users);
 }
 

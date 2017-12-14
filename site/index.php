@@ -24,7 +24,6 @@
     <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
 
 </head>
-
 <body>
 
 <nav class="navbar navbar-stb navbar-default">
@@ -38,17 +37,15 @@
                 <span class="icon-bar"></span>
                 <span class="icon-bar"></span>
             </button>
-            <a class="navbar-brand" href="#" style="margin-top: -5px; font-size: 22px;"> <img class="logo-img"
-                                                                                              src="img/logo.png"> SMART
-                TEXT BOOK</a>
+            <a class="navbar-brand" href="#" style="color: #000">SMART TEXTBOOK</a>
         </div>
 
         <!-- Collect the nav links, forms, and other content for toggling -->
         <div class="collapse navbar-collapse " id="bs-example-navbar-collapse-1">
             <ul class="nav navbar-nav">
-                <li><a href="#">Launch online app</a></li>
-                <li><a href="#">Messeages</a></li>
-                <li><a href="#">Leaderboard</a></li>
+                <li><a style="color: #000" href="#messages">Messeges</a></li>
+                <li><a style="color: #000" href="#leaderboard">Leaderboard</a></li>
+                <li><a style="color: #000" href="http://test.headstart.lk/stb/forum/">Forum</a></li>
             </ul>
         </div><!-- /.navbar-collapse -->
     </div>
@@ -87,7 +84,7 @@
 
 <div class="testimonial ">
 
-    <div class='row' style="padding: 50px 0px; margin-right: 0px;  margin-left: 0px; min-height: 363px;">
+    <div class='row' style="padding: 50px 0px; margin-right: 0px;  margin-left: 0px; min-height: 363px;" id="messages">
 
         <div class='col-md-offset-2 col-md-8'>
 
@@ -154,7 +151,7 @@
                 <a data-slide="prev" href="#quote-carousel" class="left carousel-control"> <img src="img/navleft.svg">
                 </a>
                 <a data-slide="next" href="#quote-carousel" class="right carousel-control"> <img
-                            src="img/naveright.svg"> </a>
+                    src="img/naveright.svg"> </a>
             </div>
         </div>
     </div>
@@ -163,7 +160,7 @@
 
 <div class="leaderboard">
 
-    <div class="container">
+    <div class="container" id="leaderboard">
         <div class="row">
             <div class="leaderboard-input-box col-sm-8 col-sm-offset-2 col-xs-10 col-xs-offset-1">
                 <h2>LEADERBOARD</h2>
@@ -185,56 +182,37 @@
         <div id="leading_users" class="row">
             <?php
 
-            require('vendor/autoload.php');
+require('config.db.php');
 
+$ranked_users = $DB->fetchAll("SELECT * FROM student ORDER BY rank ASC limit 6");
 
-            $config = new \Doctrine\DBAL\Configuration();
-            //..
-            $connectionParams = array(
-                'dbname' => 'stb',
-                'user' => 'root',
-                'password' => 'learn123',
-                'host' => '127.0.0.1',
-                'driver' => 'pdo_mysql',
-            );
-            $reportDB = \Doctrine\DBAL\DriverManager::getConnection($connectionParams, $config);
-            $reportDB->connect();
-
-            $ranked_users = $reportDB->fetchAll("SELECT * FROM users ORDER BY rank ASC limit 6");
-
-            foreach ($ranked_users as $rank_user) {
-                ?>
-                <div class="col-xs-4 div-box panel panel-default">
-                    <?php if ($rank_user['rank'] <= 3) { ?>
-                        <img class="rank-icon" src="<?php if ($rank_user['rank'] == 1) {
-                            echo 'img/1st.svg';
-                        } else if ($rank_user['rank'] == 2) {
-                            echo 'img/2nd.svg';
-                        } else if ($rank_user['rank'] == 3) {
-                            echo 'img/3rd.svg';
-                        } ?>">
-                    <?php } else { ?>
-                        <div class="rank-lable">#<?php echo $rank_user['rank'] ?></div>
-                    <?php } ?>
-                    <div class="panel-body">
-                        <img class="user-img" src="<?php echo $rank_user['image']; ?>">
-                        <div class="info">
-                            <p class="div-box-name"><?php echo $rank_user['name']; ?></p>
-                            <p class="div-box-point">Points : <?php echo $rank_user['points']; ?></p>
-                        </div>
-                    </div>
-                    <div class="panel-footer">
-                        <small class="school-name"><?php echo $rank_user['school']; ?></small>
+                foreach($ranked_users as $rank_user){
+            ?>      
+            <div class="col-xs-4 div-box panel panel-default">
+                <?php if($rank_user['rank'] <=3 ){ ?>
+                    <img class="rank-icon" src="<?php if($rank_user['rank'] == 1){ echo 'img/1st.svg'; }else if($rank_user['rank'] == 2){ echo 'img/2nd.svg'; }else if($rank_user['rank'] == 3){ echo 'img/3rd.svg'; } ?>">
+                <?php }else{ ?>
+                    <div class="rank-lable">#<?php echo $rank_user['rank'] ?></div>
+                <?php } ?>
+                <div class="panel-body">
+                    <img class="user-img" src="<?php echo $rank_user['image']; ?>">
+                    <div class="info">
+                        <p class="div-box-name"><?php echo $rank_user['name']; ?></p>
+                        <p class="div-box-point">Points : <?php echo $rank_user['points'];  ?></p>
                     </div>
                 </div>
-                <?php
-            }
+                <div class="panel-footer">
+                    <small class="school-name"><?php echo $rank_user['school']; ?></small>
+                </div>
+            </div>
+            <?php
+                }
             ?>
-
+            
 
         </div>
 
-        <a href="#" style="text-decoration: none"><p class="link">Load more</p></a>
+        <a href="#" style="text-decoration: none; display: none"><p class="link">Load more</p></a>
     </div>
 
 
@@ -260,45 +238,45 @@
 </script>
 
 <script>
-    $(document).ready(function () {
+    $(document).ready(function() {
 
-        $('#search').keyup(function (e) {
-            var key_word = document.getElementById("search").value;
-            console.log(key_word);
-            searchRequest = $.ajax({
+    $('#search').keyup(function(e) {
+        var key_word = document.getElementById("search").value;
+        console.log(key_word);
+        searchRequest = $.ajax({
                 type: "POST",
                 url: "search.php",
                 data: {
-                    'search_keyword': key_word
+                    'search_keyword' : key_word
                 },
                 dataType: "text",
-                success: function (msg) {
+                success: function(msg){
                     document.getElementById("leading_users").innerHTML = '';
                     //we need to check if the value is the same
                     console.log(msg);
                     var obj = JSON.parse(msg);
                     console.log(obj.length);
-                    for (i = 0; i < obj.length; i++) {
+                    for(i=0 ; i<obj.length ; i++){
                         console.log("Users : " + obj[i]['_id']);
                         var user_rank_logo = '';
-                        if (obj[i]['rank'] == 1) {
+                        if(obj[i]['rank'] == 1){
                             user_rank_logo = '<img class="rank-icon" src="img/1st.svg">';
                         }
-                        else if (obj[i]['rank'] == 2) {
+                        else if(obj[i]['rank'] == 2){
                             user_rank_logo = '<img class="rank-icon" src="img/2nd.svg">';
                         }
-                        else if (obj[i]['rank'] == 3) {
+                        else if(obj[i]['rank'] == 3){
                             user_rank_logo = '<img class="rank-icon" src="img/3rd.svg">';
-                        } else {
+                        }else{
                             user_rank_logo = '<div class="rank-lable">#' + obj[i]['rank'] + '</div>'
                         }
                         document.getElementById("leading_users").innerHTML += '<div class="col-xs-4 div-box panel panel-default">' + user_rank_logo + '<div class="panel-body"><img class="user-img" src="' + obj[i]['image'] + '"><div class="info"><p class="div-box-name">' + obj[i]['name'] + '</p><p class="div-box-point">Points : ' + obj[i]['points'] + '</p></div></div><div class="panel-footer"><small class="school-name">' + obj[i]['school'] + '</small></div></div>';
                     }
                 }
             });
-        });
-
     });
+
+  });
 </script>
 
 </body>
