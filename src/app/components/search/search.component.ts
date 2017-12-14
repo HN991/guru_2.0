@@ -66,15 +66,21 @@ export class SearchComponent implements OnInit {
   }
 
   multiSearch(search:string, search_in:string){
-    let st = search.trim().split(" ");
-    let found = 0;
-    st.forEach(s => {
-      if (search_in.indexOf(s) > -1) found++;
-    });
+    // let st = search.trim().split(" ");
+    // let found = 0;
+    // st.forEach(s => {
+    //   if (search_in.indexOf(s) > -1) found++;
+    // });
 
-    if (found === st.length){
+    // if (found === st.length){
+    //   return true;
+    // }
+
+    let st = search.toLowerCase().trim();
+    if (search_in.toLowerCase().indexOf(st) > -1){
       return true;
     }
+    return false;
   }
 
   open(link:string){
