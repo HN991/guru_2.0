@@ -15,7 +15,7 @@
 <!ELEMENT ex (#PCDATA)>
 ]>
 <translationbundle lang="en">
-  <translation id="dialogParaTxt" desc="Dialog text" meaning="ng2.template">bookmark</translation>
+  <translation id="dialogParaTxt" desc="Dialog text" meaning="ng2.template">Bookmark</translation>
   <translation id="dialogBtnTxt1" desc="Button text" meaning="ng2.template">Add</translation>
   <translation id="dialogBtnTxt2" desc="Button text" meaning="ng2.template">Cancel</translation>
   <translation id="tagParaTxt1" desc="Tags text" meaning="ng2.template">Add a tag</translation>
@@ -57,7 +57,7 @@
   <translation id="editProSaveBtn" desc="Save button text" meaning="ng2.template">Save</translation>
   <translation id="editProCancelBtn" desc="Cancel button text" meaning="ng2.template">Cancel</translation>
   <translation id="profilePointPara" desc="Points text" meaning="ng2.template">Marks</translation>
-  <translation id="profileLogoutTxtBtn" desc="Logout button text" meaning="ng2.template">Quit</translation>
+  <translation id="profileLogoutTxtBtn" desc="Logout button text" meaning="ng2.template">Logout</translation>
   <translation id="profileParaProcess" desc="Profile process text" meaning="ng2.template">Overall Progress</translation>
   <translation id="profileParaLsn" desc="Profile my lesson text" meaning="ng2.template">My Lessons</translation>
   <translation id="profileParaRprt" desc="Profile report text" meaning="ng2.template">Report</translation>
@@ -86,5 +86,6 @@
   <translation id="loginUnameTxt" meaning="User Name text">Username</translation>
   <translation id="loginPwdTxt" meaning="Password text">Password</translation>
   <translation id="dialogBkmarkNameTxt" meaning="Dialog bookmark name text">Name</translation>
-  <translation id="finalExam" meaning="Final Exam">අවසන් පරීක්ෂණය</translation>
+  <translation id="finalExam" meaning="Final Exam">Final Examination</translation>
+  <translation id="mainHeaderTxt" meaning="Main header text">Welcome to the first Smart Textbook</translation>
 </translationbundle>
