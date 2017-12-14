@@ -30,10 +30,15 @@ export class SearchComponent implements OnInit {
   }
 
   search(){
+    this.search_list = [];
     let inputsearch = <HTMLInputElement>document.getElementById('txtsearch');
     let search_txt = inputsearch.value.trim();
 
-    this.search_list = [];
+    if(search_txt == ''){
+      return false;
+    }
+
+    // this.search_list = [];
 
     ChapterListService.AllChapters().then((chaps:any)=>{
       
