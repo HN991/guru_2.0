@@ -30,7 +30,7 @@
     <div class="container-fluid">
 
         <div class="navbar-header">
-            <a class="navbar-brand" href="#" style="padding-top: 8px;">
+            <a class="navbar-brand" href="#" style="padding-top: 18px;">
                 <img alt="Brand" src="logo.png">
                 <span style="color: #000">SMART TEXTBOOK</span>
             </a>
@@ -239,7 +239,7 @@
                     <div class="input-group stylish-input-group">
                         <input id="search" type="text" class="form-control search-input" placeholder="Search you">
                         <span class="input-group-addon">
-                        <button type="submit">
+                        <button type="submit" class="submit-btn">
                             <span class="glyphicon glyphicon-search" style="color: #78909C"></span>
                         </button>
                     </span>
