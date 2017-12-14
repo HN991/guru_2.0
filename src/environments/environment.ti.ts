@@ -17,7 +17,7 @@ export const environment = {
 
     'unkown_error': 'இனங்காண முடியாத வழு.',
     'invaid_username_password': 'உங்கள் கணக்குப்பெயர் அல்லது இரகசியச் சொல் தவறானது.',
-    'required_username_password': 'கணக்குப்பெயர் மற்றும் இரகசியச் சொல் தேவைப்படுகின்றன..',
+    'required_username_password': 'கணக்குப்பெயர் மற்றும் இரகசியச் சொல் தேவைப்படுகின்றன.',
     
     'no_activity': 'செயற்பாடுகள் இல்லை.',
     'no_video': 'காணொலிகள் இல்லை.',
