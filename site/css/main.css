@@ -293,7 +293,7 @@ textarea {
     font-weight: 500;
 }
 
-.navbar-brand img{
+.navbar-brand img {
     display: inline !important;
     margin-right: 5px;
 }
@@ -432,7 +432,7 @@ a:hover {
     text-decoration: none;
 }
 
- :focus{
+:focus {
     outline: none !important;
 }
 
@@ -490,6 +490,13 @@ a:hover {
     color: #6739B7;
     margin-top: -5px;
     margin-bottom: 0px
+}
+
+.panel-footer {
+    width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .panel-footer .school-name {
