@@ -547,6 +547,12 @@ a:hover{
         font-size: 30px !important;
         text-align: center;
         width: 100%;
+        padding-top: 18px !important;
+    }
+
+    .navbar-brand img{
+        display: inline !important;
+        margin-right: 10px;
     }
 
     .navbar-default .navbar-toggle {
@@ -615,7 +621,7 @@ a:hover{
         padding-left: 6%;
     }
     .modal-dialog{
-        width: 100% !important;
+        width: auto !important;
     }
 }
 

@@ -32,6 +32,7 @@
         <div class="navbar-header">
             <a class="navbar-brand" href="#" style="padding-top: 8px;">
                 <img alt="Brand" src="logo.png">
+                <span style="color: #000">SMART TEXTBOOK</span>
             </a>
             <button type="button" class="navbar-toggle collapsed" data-toggle="collapse"
                     data-target="#bs-example-navbar-collapse-1" aria-expanded="false">
@@ -40,7 +41,6 @@
                 <span class="icon-bar"></span>
                 <span class="icon-bar"></span>
             </button>
-            <a class="navbar-brand" href="#" style="color: #000">SMART TEXTBOOK</a>
         </div>
 
         <!-- Collect the nav links, forms, and other content for toggling -->
