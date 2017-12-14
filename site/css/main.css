@@ -293,6 +293,11 @@ textarea {
     font-weight: 500;
 }
 
+.navbar-brand img{
+    display: inline !important;
+    margin-right: 5px;
+}
+
 .navbar-stb .navbar-nav {
     float: right;
 }
@@ -308,9 +313,10 @@ textarea {
     border-color: transparent !important;
 }
 
-a:hover{
+a:hover {
     text-decoration: none !important;
 }
+
 .header-topic {
     margin: 0px;
     font-size: 50px;
@@ -424,6 +430,10 @@ a:hover{
     color: #ffffff;
     text-align: center;
     text-decoration: none;
+}
+
+ :focus{
+    outline: none !important;
 }
 
 .div-box .panel-footer {
@@ -550,7 +560,7 @@ a:hover{
         padding-top: 18px !important;
     }
 
-    .navbar-brand img{
+    .navbar-brand img {
         display: inline !important;
         margin-right: 10px;
     }
@@ -620,7 +630,8 @@ a:hover{
         padding-right: 6%;
         padding-left: 6%;
     }
-    .modal-dialog{
+
+    .modal-dialog {
         width: auto !important;
     }
 }
@@ -795,11 +806,11 @@ a:hover{
     color: #fbbe36;
 }
 
-.sinhala-btn a{
+.sinhala-btn a {
     color: #fbbe36;
 }
 
-.sinhala-btn a:hover{
+.sinhala-btn a:hover {
     color: #ffffff;
 }
 
@@ -822,11 +833,11 @@ a:hover{
     color: #49bb77;
 }
 
-.tamil-btn a{
+.tamil-btn a {
     color: #49bb77;
 }
 
-.tamil-btn a:hover{
+.tamil-btn a:hover {
     background-color: #49bb77;
     color: #ffffff !important;
 }
@@ -850,7 +861,7 @@ a:hover{
     background-color: #ffffff;
 }
 
-.english-btn a{
+.english-btn a {
     color: #5d9cf9;
 }
 
