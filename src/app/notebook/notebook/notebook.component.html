@@ -1,5 +1,5 @@
 <div id="notebook" layout="column">
-  <md-card style="height: 97%;">
+  <md-card>
     <div layout="row" style="display: flex; height: 100%;">
 
       <div flex="50" class="mylessons">
@@ -14,7 +14,7 @@
             <md-list tapSound="button">
               <span *ngFor="let chapter of chapters; let i=index">
                 <md-list-item *ngIf="chapter !== undefined" (click)="chapterClick(chapter.id)"
-                              [ngClass]="{'clicked': chapter.id == chapterid}"> 
+                              [ngClass]="{'clicked': chapter.id == chapterid}">
                   <P style="vertical-align: middle; display: inline-table;">{{chapter.id}}. &nbsp;</P> <P>{{chapter.name}}</P></md-list-item>
               </span>
             </md-list>

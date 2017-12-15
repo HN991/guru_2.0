@@ -29,16 +29,16 @@
                             <p id="marks"><span i18n="Result header text@@quizMainParaRes">Your Marks</span> : {{resultsData.percentage}}%</p>
                             <div *ngIf="unitFeedBack.length > 0" flex>
                                 <!-- Unit buttons -->
-                                <button md-raised-button flex 
+                                <button md-raised-button flex
                                 *ngFor="let unit of unitFeedBack"
                                 (click)="showUnit(unit.id)" class="btn-unit" tapSound="button">
                                 <md-icon class="svg md-45 gray" svgIcon="uniticon"></md-icon>
                                 <p>{{unit.name}}</p>
-                                <span class="item-progress" 
+                                <span class="item-progress"
                                     mdTooltip="{{unit.knowledge}}"
                                 >
                                     <svg class="progressDummy" height="20" width="20">
-                                    <circle [attr.cx]="10" [attr.cy]="10" [attr.r]="10" 
+                                    <circle [attr.cx]="10" [attr.cy]="10" [attr.r]="10"
                                     [attr.fill]="unit.knowledgeColor" />
                                     </svg>
                                 </span>
@@ -46,18 +46,18 @@
                             </div>
                             <div *ngIf="chapterFeedBack.length > 0" flex>
                                 <!-- Unit buttons -->
-                                <div *ngFor="let chap of chapterFeedBack; let i = index" 
+                                <div *ngFor="let chap of chapterFeedBack; let i = index"
                                     style="float: left; padding: 0 0 0 2%;" [style.width]="chapflexwidth" >
                                     <div *ngIf="chap !== undefined">
-                                        <button md-raised-button (click)="showChapter(chap.id)" 
+                                        <button md-raised-button (click)="showChapter(chap.id)"
                                             class="btn-chap" tapSound="button">
-                                        <img src="assets/icons/{{chap.icon}}" /> 
+                                        <img src="assets/icons/{{chap.icon}}" />
                                         {{chap.name}}
                                         <span class="item-progress"
                                             mdTooltip="{{chap.knowledge}}"
                                         >
                                             <svg class="progressDummy" height="20" width="20">
-                                            <circle [attr.cx]="10" [attr.cy]="10" [attr.r]="10" 
+                                            <circle [attr.cx]="10" [attr.cy]="10" [attr.r]="10"
                                             [attr.fill]="chap.knowledgeColor" />
                                             </svg>
                                         </span>
@@ -68,14 +68,14 @@
                         </div>
 
                         <div id="result_endslide">
-                            <app-lesson-end #slideEnd 
+                            <app-lesson-end #slideEnd
                                 [ngClass]="{'hidden':reviewMode}"
                                 [chapter]="chapterid"
                                 [unit]="unitid"
                                 [lesson]="lessonid"
                                 [heading]="">
                             </app-lesson-end>
-                            <button *ngIf="reviewMode == true" md-raised-button id="reviewButton"
+                            <button *ngIf="reviewMode == true" class="bgc-blue-600" md-raised-button id="reviewButton"
                             (click)="startReview()" i18n="Review button text@@quizMainRvwTxt">Summary</button>
                         </div>
 
@@ -91,7 +91,7 @@
             <span *ngIf="reviewMode == true" [ngClass]="{'hidden':reviewStarted == false}">
                 <quiz-review #quizreview></quiz-review>
             </span>
-        
+
         </div>
         <span flex="10"></span>
 

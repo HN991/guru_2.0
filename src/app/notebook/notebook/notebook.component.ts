@@ -1,4 +1,4 @@
-import { Component, OnInit , AfterViewInit, 
+import { Component, OnInit , AfterViewInit,
   ChangeDetectionStrategy, ChangeDetectorRef, Output,EventEmitter ,ViewChild} from '@angular/core';
 import { StudenttextbookDBService }  from '../../services/studenttextbook.dbservice.service';
 import { ChapterListService } from '../../services/coursedb.service';
@@ -68,7 +68,7 @@ getdataTextbook:any={
 
   ngOnInit() {
     console.log(this.notbookarea.nativeElement.clientHeight);
-    this.lessonsHeight=this.notbookarea.nativeElement.clientHeight-69;
+    this.lessonsHeight=this.notbookarea.nativeElement.clientHeight;
   }
 
    ngAfterViewInit() {
