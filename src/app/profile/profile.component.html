@@ -1,141 +1,84 @@
 <div id="profile" layout="column" layout="column" layout="column">
   <div>
     <md-card>
-      <div  id="profile-top">
-          <input #fileInput type="file" hidden id="profImage" visbility="hidden"
-           (change)="onProfileImageChange($event)" />
+      <div id="profile-top">
+        <input #fileInput type="file" hidden id="profImage" visbility="hidden" (change)="onProfileImageChange($event)" />
 
-
-      <div  class="profile-pic div-border">
-        <div layout="row" style="display: table;">
-          <div style="display: table-cell; position: relative">
+        <div class="profile-pic div-border">
+          <div layout="row" style="display: table;">
+            <div style="display: table-cell; position: relative">
               <img id="profilePicture" [src]="sanitizer.bypassSecurityTrustUrl(user.image)" />
               <button md-mini-fab tapSound="button" class="browse-image" (click)="openFileDialog()">
-                  <md-icon>camera_alt</md-icon>
+                <md-icon>camera_alt</md-icon>
               </button>
-
-            <!--<button tapSound="button" class="edit-profile" routerLink="leaderboard">-->
-              <!--leaderboard-->
-              <!--</button>-->
-                <button md-mini-fab tapSound="button" color="primary" class="edit-profile" (click)="editProfile()">
-                    <md-icon>mode_edit</md-icon>
-                </button>
-
+              <button md-mini-fab tapSound="button" color="primary" class="edit-profile" (click)="editProfile()">
+                <md-icon>mode_edit</md-icon>
+              </button>
             </div>
 
             <div class="user-details">
-              <span>{{user ? user.fullName : ''}}</span><br>
-              <span><span i18n="Points text@@profilePointPara">Marks</span> {{points}}</span>
+              <span>{{user ? user.fullName : ''}}</span>
+              <br>
+              <span>
+                <span i18n="Points text@@profilePointPara">Marks</span> {{points}}</span>
             </div>
 
           </div>
 
           <div style="display: table;">
-              <div style="display: table-cell;">
-            <button class="btn" id="logout"
-              md-raised-button tapSound="button"
-              color="warn"
-              (click)="logout()" i18n="Logout button text@@profileLogoutTxtBtn">Log out</button>
+            <div style="display: table-cell;">
+              <button class="btn" id="logout" md-raised-button tapSound="button" color="warn" (click)="logout()" i18n="Logout button text@@profileLogoutTxtBtn">Log out</button>
             </div>
           </div>
         </div>
-
-        <!-- <div layout="row" style="display: table;">
-            <div style="display: table-cell;">
-          <button class="btn" md-raised-button tapSound="button" (click)="logout()" >Logout</button>
-          </div>
-        </div> -->
-
-        <div class="process div-border" >
+        <div class="process div-border">
           <div class="process-wrapper">
-            <md-progress-spinner
-                width="150"
-                height="150"
-                [strokeWidth]="4"
-                color="#cecece"
-                mode="determinate"
-                [value]="100" style="width: auto; height: 130px"
-                style="position: absolute" class="shadow-progress">
+            <md-progress-spinner width="150" height="150" [strokeWidth]="4" color="#cecece" mode="determinate" [value]="100" style="width: auto; height: 130px"
+              style="position: absolute" class="shadow-progress">
             </md-progress-spinner>
-            <md-progress-spinner
-              width="150"
-              height="150"
-              [strokeWidth]="4"
-              mode="determinate"
-              color="black"
-              [value]="progress" style="width: auto; height: 130px"
+            <md-progress-spinner width="150" height="150" [strokeWidth]="4" mode="determinate" color="black" [value]="progress" style="width: auto; height: 130px"
               style="position: absolute">
             </md-progress-spinner>
-            
+
             <span class="overall-progress">
-                <span class="progress-value">{{progress}}%</span>
+              <span class="progress-value">{{progress}}%</span>
               <p class="process-title" i18n="Profile process text@@profileParaProcess">Overall progress</p>
             </span>
           </div>
         </div>
 
-       
-            
-       
-
-        <div  class="badges div-border">
+        <div class="badges div-border">
           <span class="badge" *ngFor="let chapter of chapters">
             <span *ngIf="chapter !== undefined">
               <svg class="progressDummy" height="46" width="46">
-                <circle
-                  [id]="'circle_profile_chapter_'+chapter.id"
-                  cx="23" cy="23" r="22"
-                  fill="#ced7dc"
-                  stroke-width="2"
-                  [attr.stroke]="chapter.knowledgeColor"
+                <circle [id]="'circle_profile_chapter_'+chapter.id" cx="23" cy="23" r="22" fill="#ced7dc" stroke-width="2" [attr.stroke]="chapter.knowledgeColor"
                 />
               </svg>
-              <md-icon class="svg md-45"
-                  [id]="'profile_chapter_'+chapter.id"
-                  [svgIcon]="'chapter_'+chapter.id"
-                  [color]="chapter.knowledgeColor"></md-icon>
+              <md-icon class="svg md-45" [id]="'profile_chapter_'+chapter.id" [svgIcon]="'chapter_'+chapter.id" [color]="chapter.knowledgeColor"></md-icon>
             </span>
           </span>
         </div>
       </div>
-
-
     </md-card>
-      <!--<div flex="20" class="btn-div" style="padding: 35px 10px;">-->
-        <!--<button class="profile-btn" tapSound="button">Change Password</button>-->
-      <!--</div>-->
-    </div>
-        <!--<div flex="20" class="btn-div" style="padding: 35px 10px;">-->
-          <!--<button class="profile-btn" tapSound="button">Change Password</button>-->
-        <!--</div>-->
-
-
-
-<!--   <div flex><md-card class="heatmap">
-    <calendar-heatmap
-      [data]="data"
-      [color]="color"
-      [overview]="overview"
-      (handler)="print($event)">
-    </calendar-heatmap>
-  </md-card></div> -->
-
+  </div>
 
   <div flex>
     <md-card id="profile-card">
-      <div layout="row" id="profile-bottom">
-        <div flex="30" class="my-lesson-menu" >
+
+      <button id="tab-1" class="tab-btn" [ngClass]="{'selected':item=='overall'}" 
+        md-button tapSound="button" (click)="changeReport('overall')">Progress</button>
+      <button id="tab-2" class="tab-btn" [ngClass]="{'selected':item=='reportcard'}" 
+        md-button tapSound="button" (click)="changeReport('reportcard')">Report</button>
+
+      <div *ngIf="item=='overall'" layout="row" id="profile-bottom">
+        <div flex="30" class="my-lesson-menu">
           <p class="menu-topic" i18n="Profile my lesson text@@profileParaLsn">My Lessons</p>
           <md-list tapSound="button">
-            <md-list-item 
-              [ngClass]="{'active':selectedChapter == 0}" 
-              (click)="updateChart(0)"
-              [ngClass]="{'clicked': chapter.id == lineChartData.length }" i18n="Final Exam@@finalExam">Final Examination</md-list-item>
+            <md-list-item [ngClass]="{'active':selectedChapter == 0}" (click)="updateChart(0)" [ngClass]="{'clicked': chapter.id == lineChartData.length }"
+              i18n="Final Exam@@finalExam">Final Examination</md-list-item>
 
             <span *ngFor="let chapter of chapters">
-            <md-list-item *ngIf="chapter" 
-              [ngClass]="{'active':selectedChapter == chapter.id}" 
-              (click)="updateChart(chapter.id)">{{chapter.name}}</md-list-item>
+              <md-list-item *ngIf="chapter" [ngClass]="{'active':selectedChapter == chapter.id}" (click)="updateChart(chapter.id)">{{chapter.name}}</md-list-item>
             </span>
           </md-list>
         </div>
@@ -143,15 +86,8 @@
           <p i18n="Profile report text@@profileParaRprt">Report</p>
           <md-card class="components-margin">
             <div [style.display]="lineChartData.length > 0 && chart_loded ? 'block' : 'none'">
-                <canvas baseChart
-                  [datasets]="lineChartData"
-                  [labels]="lineChartLabels"
-                  [options]="lineChartOptions"
-                  [colors]="lineChartColors"
-                  [legend]="lineChartLegend"
-                  [chartType]="lineChartType"
-                  (chartHover)="chartHovered($event)"
-                  (chartClick)="chartClicked($event)"></canvas>
+              <canvas baseChart [datasets]="lineChartData" [labels]="lineChartLabels" [options]="lineChartOptions" [colors]="lineChartColors"
+                [legend]="lineChartLegend" [chartType]="lineChartType" (chartHover)="chartHovered($event)" (chartClick)="chartClicked($event)"></canvas>
             </div>
           </md-card>
 
@@ -164,6 +100,16 @@
           <p>{{chart_msg}}</p>
 
         </div>
+      </div>
+
+      <div *ngIf="item=='reportcard'" id="profile-reportcard">
+          <ul>
+            <li *ngFor="let chapter of chapters">
+              <md-icon class="svg md-45" [id]="'profile_chapter_'+chapter.id" 
+                [svgIcon]="'chapter_'+chapter.id" [color]="chapter.knowledgeColor"></md-icon>
+              {{chapter.name}}<span> {{chapter.grade}}</span>
+            </li>
+          </ul>
       </div>
     </md-card>
   </div>

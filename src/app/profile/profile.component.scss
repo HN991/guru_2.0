@@ -146,16 +146,26 @@
   #profile-card{
     position: relative;
     height: calc(100% - 16px);
+    
+    .tab-btn{
+      border-radius: 0;
+      width: 48%;
+      background-color: #ddd;
+      &.selected {
+        background-color: #fff;
+      }
+    }
 
-    #profile-bottom {
+    #profile-bottom, #profile-reportcard {
       position: absolute;
       left: 8px;
-      top: 8px;
+      top: 40px;
       width: calc(100% - 16px);
-      height: calc(100% - 16px);
+      height: calc(100% - 40px);
       background-color: #fff;
       border-radius: 5px;
-
+    }
+    #profile-bottom{
       .mat-list-item {
         border-top: 1px solid #DDDDDD;
         cursor: pointer;
@@ -174,7 +184,6 @@
           padding: 10px 16px;
         }
       }
-
       .clicked{
         background-color: #6739b7;
         color: #ffffff;
@@ -194,6 +203,14 @@
         .menu-topic {
           text-align: center;
         }
+      }
+    }
+
+    #profile-reportcard {
+      ul {
+        list-style: none;
+        height: calc(100% - 36px);
+        overflow-y: auto;
       }
     }
   }

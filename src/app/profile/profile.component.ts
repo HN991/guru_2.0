@@ -18,7 +18,8 @@ import { List } from 'immutable';
 import { Chapter } from '../models/chapter.model';
 import { Unit } from '../models/unit.model';
 import { Lesson } from '../models/lesson.model';
-import { MessageService} from '../services/message.service';
+import { MessageService } from '../services/message.service';
+import { ProfileModule } from './profile.module';
 
 @Component({
   selector: 'app-profile',
@@ -32,6 +33,7 @@ export class ProfileComponent implements OnInit {
   @Input() loaded = false;
   chart_loded: boolean = false;
   chart_msg: string = undefined;
+  item: string = 'overall';
 
   public lineChartData:Array<any> = [
     {data: [], label: this.messageService.get('marks')},
@@ -137,13 +139,17 @@ export class ProfileComponent implements OnInit {
   ) {
     ChapterListService.AllChapters().then((chaps:Chapter[])=>{
       this.chapters = chaps;
-      this.chapters.forEach((element:Chapter) => {
+      this.chapters.forEach((element:any) => {
         this.iconService.buildChapterIcon(`chapter_${element.id}`, element.icon);
         setTimeout(()=>{
           this.updateColor(`profile_chapter_${element.id}`);
         });
-        this.changeRef.markForCheck();
+        this.userDB.getChapter_Exam_grade(element.id).then(grade=>{ 
+          element.grade = !grade || grade == 0 ? 'Not available' : grade; 
+          this.changeRef.markForCheck();
+        })
       });
+      this.changeRef.markForCheck();
     });
 
     this.logginService.getUser()
@@ -315,6 +321,10 @@ export class ProfileComponent implements OnInit {
 
   logout(){
     this.logginService.logout();
+  }
+
+  changeReport(i){
+    this.item = i;
   }
 
 }
