@@ -8,6 +8,7 @@ import { ChapterListService } from '../../services/coursedb.service';
 import { Chapter } from '../../models/chapter.model';
 import { Unit } from '../../models/unit.model';
 import { Lesson } from '../../models/lesson.model';
+import { IconService } from '../../services/icon.service';
 
 @Component({
   selector: 'app-search',
@@ -18,13 +19,32 @@ import { Lesson } from '../../models/lesson.model';
 export class SearchComponent implements OnInit {
   search_list = [];
 
+  meta_json:any = {};
+
   constructor(
     //public dialogRef: MdDialogRef<SearchComponent>,
     public messageService: MessageService,
     public changeRef:ChangeDetectorRef,
-    public sanitizer : DomSanitizer,  
-    private router : Router,    
-  ) { }
+    public sanitizer : DomSanitizer,
+    private router : Router,
+    private iconService : IconService,
+  ) { 
+    let i = 0;
+    ChapterListService.AllChapters().then((chaps:any)=>{
+      chaps.forEach((chap:Chapter) => {
+        this.meta_json[i] = {name: chap.name, icon:`assets/icons/course${chap.id}.svg`, svg:true, link:`chapter/${chap.id}`}; i++;
+        chap.units.forEach((unit:Unit) => {
+          this.meta_json[i] = {name: unit.name, is_unit:true, icon:`assets/icons/course${chap.id}.svg`, svg:true, link:`unit/${chap.id}/${unit.id}`}; i++;
+          unit.lessons.forEach((lesson:Lesson) => {
+            this.meta_json[i] = {name: lesson.name, icon:`assets/icons/course${chap.id}.svg`, svg:true, class:'grey', link:`lesson/${chap.id}/${unit.id}/${lesson.id}`}; i++;
+            lesson.content.forEach((content:any) => {
+              this.meta_json[i] = {name: content.name, icon:`assets/icons/s_lesson-section.png`, class:'padding', is_content:true, link:`lesson/${chap.id}/${unit.id}/${lesson.id}/${content.id}`}; i++;
+            });
+          });
+        });
+      });
+    });
+  }
 
   ngOnInit() {
   }
@@ -38,15 +58,40 @@ export class SearchComponent implements OnInit {
       return false;
     }
 
+    for (const key in this.meta_json) {
+      if (this.meta_json.hasOwnProperty(key)) {
+        const element = this.meta_json[key];
+        if (this.multiSearch(search_txt, element.name)) {
+          if (element.hasOwnProperty('is_unit')){
+            this.search_list.push({ name: element.name, link: element.link, icon: element.icon, class:'grey' });
+            this.search_list.push({ name: `${element.name} (${MessageService.get('short_note')})`, link: element.link, icon: 'assets/icons/s_shortnotes.png', class:'padding' });
+          } else if (element.hasOwnProperty('is_content')){
+            this.search_list.push({ name: element.name, link: element.link, icon: 'assets/icons/s_lesson-section.png', class:'padding' });
+            this.search_list.push({ name: `${element.name} (${MessageService.get('text_book')})`, class:'padding', link: element.link, icon: 'assets/icons/s_textbook.png' });
+            this.search_list.push({ name: `${element.name} (${MessageService.get('activity')})`, class:'padding', link: element.link, icon: 'assets/icons/s_acti.png' });
+          } else {
+            let e:any = { name: element.name, svg:false, link: element.link, icon: element.icon };
+            if (element.class) e.class = element.class;
+            if (element.svg) {
+              e.svg = element.svg;
+              e.icon = element.name
+              this.iconService.addSvgIcon(element.name, element.icon);
+            }
+            this.search_list.push(e);
+          }
+        }
+      }
+    }
+
     // this.search_list = [];
 
-    ChapterListService.AllChapters().then((chaps:any)=>{
+    /* ChapterListService.AllChapters().then((chaps:any)=>{
       
       chaps.forEach((chap:Chapter) => {
-        if (this.multiSearch(search_txt, chap.name) || 
-            this.multiSearch(search_txt,chap.objective) || 
-            this.multiSearch(search_txt,chap.summary) 
-          ) this.search_list.push({name: chap.name, link:`chapter/${chap.id}`});
+        //|| this.multiSearch(search_txt,chap.objective) || 
+        //this.multiSearch(search_txt,chap.summary)
+        if (this.multiSearch(search_txt, chap.name))
+          this.search_list.push({name: chap.name, link:`chapter/${chap.id}`});
 
           chap.units.forEach((unit:Unit) => {
             if (this.multiSearch(search_txt, unit.name))
@@ -57,7 +102,7 @@ export class SearchComponent implements OnInit {
                     this.search_list.push({name: this.boldSearchString(`${chap.name} > ${unit.name} > ${lesson.name}`, search_txt), link:`lesson/${chap.id}/${unit.id}/${lesson.id}`});        
                       lesson.content.forEach((content:any) => {
                         if (this.multiSearch(search_txt, content.name))
-                            this.search_list.push({name: this.boldSearchString(`${chap.name} > ${unit.name} > ${lesson.name} > ${content.name}`, search_txt), link:`lesson/${chap.id}/${unit.id}/${lesson.id}/${content.id}`});
+                          this.search_list.push({name: this.boldSearchString(`${chap.name} > ${unit.name} > ${lesson.name} > ${content.name}`, search_txt), link:`lesson/${chap.id}/${unit.id}/${lesson.id}/${content.id}`});
                       });
 
                 });
@@ -67,7 +112,11 @@ export class SearchComponent implements OnInit {
       });
 
       this.changeRef.markForCheck();
-    });
+    }); */
+  }
+
+  searchKeyDown(event:any) {
+    if(event.keyCode == 13) this.search();
   }
 
   multiSearch(search:string, search_in:string){

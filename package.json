@@ -68,6 +68,7 @@
     "moment": "^2.19.1",
     "ng2-charts": "^1.6.0",
     "ng2-dragula": "^1.5.0",
+    "ng2-filter-pipe": "^0.1.10",
     "ng2-img-max": "2.1.5",
     "pouchdb": "^6.2.0",
     "pouchdb-authentication": "^0.5.5",

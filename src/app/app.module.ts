@@ -53,6 +53,8 @@ import { ItemListComponent } from './components/sidebar/item-list/item-list.comp
 import { SearchComponent } from './components/search/search.component';
 import { HelpComponent } from './components/help/help.component';
 
+import { Ng2FilterPipeModule } from 'ng2-filter-pipe';
+
 @NgModule(
   {
     imports: [
@@ -70,6 +72,8 @@ import { HelpComponent } from './components/help/help.component';
       FormsModule,
       HttpModule,
       DirectivesModule,
+
+      Ng2FilterPipeModule
     ],
     providers: [
       Script,
