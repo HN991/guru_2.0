@@ -65,9 +65,9 @@
   <div flex>
     <md-card id="profile-card">
 
-      <button id="tab-1" class="tab-btn" [ngClass]="{'selected':item=='overall'}" 
+      <button id="tab-1" class="tab-btn" [ngClass]="{'selected':item=='overall'}"
         md-button tapSound="button" (click)="changeReport('overall')">Progress</button>
-      <button id="tab-2" class="tab-btn" [ngClass]="{'selected':item=='reportcard'}" 
+      <button id="tab-2" class="tab-btn" [ngClass]="{'selected':item=='reportcard'}"
         md-button tapSound="button" (click)="changeReport('reportcard')">Report</button>
 
       <div *ngIf="item=='overall'" layout="row" id="profile-bottom">
@@ -103,14 +103,13 @@
       </div>
 
       <div *ngIf="item=='reportcard'" id="profile-reportcard">
-          <ul>
-            <li *ngFor="let chapter of chapters">
-              <md-icon class="svg md-45" [id]="'profile_chapter_'+chapter.id" 
-                [svgIcon]="'chapter_'+chapter.id" [color]="chapter.knowledgeColor"></md-icon>
-              {{chapter.name}}<span> {{chapter.grade}}</span>
-            </li>
-          </ul>
+            <md-card *ngFor="let chapter of chapters" class="course_card">
+              <!--<md-icon class="svg md-45" [id]="'profile_chapter_'+chapter.id" -->
+                <!--[svgIcon]="'chapter_'+chapter.id" [color]="chapter.knowledgeColor"></md-icon>-->
+            <p class="course_name"> {{chapter.name}} </p>  <span class="course_progress"> {{chapter.grade}}</span>
+            </md-card>
       </div>
+
     </md-card>
   </div>
 </div>

@@ -10,7 +10,7 @@
     display: inline-block;
     position: relative;
 
-    #logout{
+    #logout {
       position: absolute;
       right: 10px;
       bottom: 5px;
@@ -40,7 +40,7 @@
       }
     }
 
-    .user-details{
+    .user-details {
       display: table-cell;
       vertical-align: top;
       padding-left: 20px;
@@ -54,7 +54,7 @@
     display: inline-block;
     position: relative;
 
-    .process-wrapper{
+    .process-wrapper {
       position: relative;
       width: 100px;
       height: 100px;
@@ -93,14 +93,14 @@
     }
   }
 
-  .browse-image{
+  .browse-image {
     left: 0;
     bottom: 0;
     position: absolute;
     background-color: #fff;
   }
 
-  .edit-profile{
+  .edit-profile {
     right: 0;
     bottom: 0;
     position: absolute;
@@ -143,13 +143,13 @@
     }
   }
 
-  #profile-card{
+  #profile-card {
     position: relative;
     height: calc(100% - 16px);
-    
-    .tab-btn{
+
+    .tab-btn {
       border-radius: 0;
-      width: 48%;
+      width: 49.5%;
       background-color: #ddd;
       &.selected {
         background-color: #fff;
@@ -165,7 +165,7 @@
       background-color: #fff;
       border-radius: 5px;
     }
-    #profile-bottom{
+    #profile-bottom {
       .mat-list-item {
         border-top: 1px solid #DDDDDD;
         cursor: pointer;
@@ -184,7 +184,7 @@
           padding: 10px 16px;
         }
       }
-      .clicked{
+      .clicked {
         background-color: #6739b7;
         color: #ffffff;
       }
@@ -215,12 +215,46 @@
     }
   }
 
-  .heatmap{
+  .heatmap {
     padding: 10px;
+  }
+
+  #profile-reportcard {
+    position: relative !important;
+    width: auto !important;
+    height: auto !important;
+    left: 0px !important;
+    top: 0px !important;
+    padding: 15px;
+    .course_card {
+      padding: 15px;
+      margin: 0px 10px;
+      margin-bottom: 15px;
+      width: 44%;
+      float: left;
+      cursor: pointer;
+      .course_name{
+        float: left;
+        text-align: left;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        overflow: hidden;
+        width: 275px;
+        white-space: nowrap;
+        margin-bottom: 0px;
+      }
+      .course_progress{
+        float: right;
+      }
+      &:hover{
+        background-color: #5d128a !important;
+        color: #ffffff;
+      }
+    }
   }
 }
 
-:host /deep/ .shadow-progress path{
+:host /deep/ .shadow-progress path {
   stroke: #cecece !important;
 }
 
@@ -272,10 +306,31 @@
   }
 }
 
+@media only screen and (max-width: 891px) {
+  #profile-reportcard {
+    .course_card {
+      margin: 10px 5px !important;
+      width: 44% !important;
+      .course_name{
+        width: 200px !important;
+      }
+    }
+  }
+
+}
+
 @media only screen and (max-width: 768px) {
-  #profile-card{
-    #profile-bottom{
+  #profile-card {
+    #profile-bottom {
       position: relative !important;
+    }
+  }
+  #profile-reportcard {
+    .course_card {
+      width: 92% !important;
+      .course_name{
+        width: 100% !important;
+      }
     }
   }
 }
