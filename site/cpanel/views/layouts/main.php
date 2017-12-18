@@ -10,6 +10,12 @@ use yii\bootstrap\NavBar;
 use yii\widgets\Breadcrumbs;
 use app\assets\AppAsset;
 
+use webvimark\modules\UserManagement\components\GhostMenu;
+use webvimark\modules\UserManagement\UserManagementModule;
+use webvimark\modules\UserManagement\components\GhostNav;
+
+use webvimark\modules\UserManagement\models\User;
+
 AppAsset::register($this);
 ?>
 <?php $this->beginPage() ?>
@@ -28,33 +34,103 @@ AppAsset::register($this);
 
 <div class="wrap">
     <?php
+    // NavBar::begin([
+    //     'brandLabel' => Yii::$app->name,
+    //     'brandUrl' => Yii::$app->homeUrl,
+    //     'options' => [
+    //         'class' => 'navbar-inverse navbar-fixed-top',
+    //     ],
+    // ]);
+    // echo Nav::widget([
+    //     'options' => ['class' => 'navbar-nav navbar-right'],
+    //     'items' => [
+    //         ['label' => 'Home', 'url' => ['/site/index']],
+    //         ['label' => 'Report', 'url' => ['/student/index']],
+    //         Yii::$app->user->isGuest ? (
+    //             ['label' => 'Login', 'url' => ['/site/login']]
+    //         ) : (
+    //             '<li>'
+    //             . Html::beginForm(['/site/logout'], 'post')
+    //             . Html::submitButton(
+    //                 'Logout (' . Yii::$app->user->identity->username . ')',
+    //                 ['class' => 'btn btn-link logout']
+    //             )
+    //             . Html::endForm()
+    //             . '</li>'
+    //         )
+    //     ],
+    // ]);
+    // NavBar::end();
+
+    $user = User::getCurrentUser($fromSingleton = true);
+
     NavBar::begin([
-        'brandLabel' => Yii::$app->name,
-        'brandUrl' => Yii::$app->homeUrl,
+        //'brandLabel' => 'My Company',
+        //'brandUrl' => Yii::$app->homeUrl,
         'options' => [
             'class' => 'navbar-inverse navbar-fixed-top',
         ],
     ]);
-    echo Nav::widget([
+
+    if($user["superadmin"] === 1){
+        echo GhostNav::widget([
+            'encodeLabels'=>false,
+            'activateParents'=>true,
+            'items' => [
+                [
+                    'label' => 'Backend routes',
+                    'items'=>UserManagementModule::menuItems()
+                ],
+                [
+                    'label' => 'Frontend routes',
+                    'items'=>[
+                        ['label' => 'Home', 'url' => ['/site/index']],
+                        ['label' => 'Report', 'url' => ['/student/index']],
+                        ['label'=>'Registration', 'url'=>['/user-management/auth/registration']],
+                        ['label'=>'Change own password', 'url'=>['/user-management/auth/change-own-password']],
+                        ['label'=>'Password recovery', 'url'=>['/user-management/auth/password-recovery']],
+                        ['label'=>'E-mail confirmation', 'url'=>['/user-management/auth/confirm-email']],
+                        Yii::$app->user->isGuest ? (
+                            ['label' => 'Login', 'url' => ['/user-management/auth/login']]
+                        ) : (
+                            '<li>'
+                            . Html::beginForm(['/user-management/auth/logout'], 'post')
+                            . Html::submitButton(
+                                'Logout (' . Yii::$app->user->identity->username . ')',
+                                ['class' => 'btn btn-link logout']
+                            )
+                            . Html::endForm()
+                            . '</li>'
+                        ),
+                    ],
+                ],
+            ],
+        ]);
+    }
+    else{
+        echo Nav::widget([
         'options' => ['class' => 'navbar-nav navbar-right'],
         'items' => [
             ['label' => 'Home', 'url' => ['/site/index']],
             ['label' => 'Report', 'url' => ['/student/index']],
             Yii::$app->user->isGuest ? (
-                ['label' => 'Login', 'url' => ['/site/login']]
+                ['label' => 'Login', 'url' => ['/user-management/auth/login']]
             ) : (
                 '<li>'
-                . Html::beginForm(['/site/logout'], 'post')
+                . Html::beginForm(['/user-management/auth/logout'], 'post')
                 . Html::submitButton(
                     'Logout (' . Yii::$app->user->identity->username . ')',
                     ['class' => 'btn btn-link logout']
                 )
                 . Html::endForm()
                 . '</li>'
-            )
+            ),
         ],
-    ]);
+        ]);
+    }
+
     NavBar::end();
+
     ?>
 
     <div class="container">
