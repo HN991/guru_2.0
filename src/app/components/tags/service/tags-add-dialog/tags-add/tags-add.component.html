@@ -1,14 +1,6 @@
 <div>
 
-  <p style="margin-top: 4px; font-size: 14px;" i18n="Tags text@@tagParaTxt1">Add a Tag</p>
-
-  <div class="tags-div">
-    <button md-button *ngFor="let tag of tags" class="tag-btn" tapSound="button" (click)="selectTag(tag._id, tag.color)" value="{{tag._id}}">{{tag._id}}
-      <span class="color-box" [style.backgroundColor]="tag.color"></span>
-    </button>
-  </div>
-
-  <br>
+  <p style="margin-top: 4px; font-size: 14px; text-align: center;" i18n="Tags text@@tagParaTxt1">Add a Tag</p>
 
   <form class="add-newtag-form">
     <md-input-container class="full-width">
@@ -24,6 +16,12 @@
       <span class="color-box" [style.backgroundColor]="color" (click)="setcolor(color,i)" [ngClass]="{'active': colorindex==i}"></span>
     </md-option>
 
+  </div>
+
+  <div class="tags-div">
+    <button md-button *ngFor="let tag of tags" class="tag-btn" tapSound="button" (click)="selectTag(tag._id, tag.color)" value="{{tag._id}}">{{tag._id}}
+      <span class="color-box" [style.backgroundColor]="tag.color"></span>
+    </button>
   </div>
 
   <div class="btn-area">
