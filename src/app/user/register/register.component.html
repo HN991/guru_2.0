@@ -95,6 +95,7 @@
           <!--</md-input-container>-->
 
           <div [ngClass]="{'mat-input-invalid':doberr}">
+            <span>{{messageService.get('birth_day')}}</span>
             <input class="input-filed"  limit-to="4" type="date" placeholder="{{messageService.get('birth_day')}} *" name="birthday" id="bday"
                    (focusout)="dobCheck()" value='2003-06-01' style="height: 17px; color: #6f6f6f; font-size: 15px;">
           </div>
