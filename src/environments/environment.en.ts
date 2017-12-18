@@ -25,7 +25,7 @@ export const environment = {
     'no_quizes': 'There is no quiz.',
     'next_section' : 'Let\'s move to the lesson [[lesson]].',
     'next_section_unit' : 'Let\'s move to the lesson [[lesson]] in unit [[unit]].',
-    'next_section_chapter' : 'Let\'s move to the lesson [[lesson]] in unit [[unit]] of chapter [[chapter]].',
+    'next_section_chapter' : 'Let\'s move to the next chapter.',
     'all_lessons_view_end' : 'Well done, all the lessons are over.',
     'leave_knowledge_test' : 'Do you want to leave the test? You can lose the points you have earned so far.',
     

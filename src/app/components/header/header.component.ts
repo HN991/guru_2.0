@@ -4,7 +4,7 @@ import { ChangeDetectionStrategy, ChangeDetectorRef,
 import {Router, ActivatedRoute, Params} from '@angular/router';
 import {Headers, Http} from '@angular/http';
 import {Location} from '@angular/common';
-import {MdSelect, MdButtonToggle} from '@angular/material';
+import {MdSelect, MdButtonToggle, MdButton} from '@angular/material';
 
 import {PageService} from '../../services/page.service';
 import {IconService} from '../../services/icon.service';
@@ -64,6 +64,8 @@ export class HeaderComponent {
   @ViewChild('hand')hand : MdButtonToggle;
 
   showBack : Boolean = false;
+  showDownload : Boolean = false;
+  showShare : Boolean = false;
   user : User;
   profileImage;
 
@@ -88,16 +90,19 @@ export class HeaderComponent {
     window['header'] = this;
     this.subscriptions.push(this.pageService.route.subscribe(val => {
       this.current_page = val;
+      this.showShare = false;
       this.overlayNotpadst = false;
       this.largeHeader = (val === 'lesson' || val === 'activities' || val === 'textbook' || val === 'shortnote');
       this.realHeight = this.largeHeader ? 100 : 50;
       if (this.current_page === 'textbook' || this.current_page === 'shortnote') {
+        this.showShare = true;
         setTimeout(() => {
           this.hand.checked = true;
           this.optbtn_activate('scroll');
           this.updateColorBox();
         }, 100);
       }
+
       let pdata = this.pageService.getCurrentPageData();
       this.c_chapter = Number(pdata[1]);
       this.c_unit = Number(pdata[2]);
@@ -353,15 +358,9 @@ export class HeaderComponent {
   showSearch(){
     this.callBack.emit('show_search');
   }
-}
 
-/*
- @Injectable()
- export class HeaderComponentSettings {
- constructor(private http:Http) { }
- updateSettings(key, value){
- window['header'].zone.run(() => {
- window['header'].updateSettings(key, value);
- });
- }
- }*/
+  share(){
+    //this.callBack.emit('share');
+    this.pageService.common.emit({type:'share'})
+  }
+}

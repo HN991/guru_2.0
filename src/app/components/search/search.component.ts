@@ -86,6 +86,7 @@ export class SearchComponent implements OnInit {
           
           break;
       }
+      this.changeRef.markForCheck();
       return;
     }
 
@@ -115,6 +116,8 @@ export class SearchComponent implements OnInit {
         }
       }
     }
+    this.changeRef.markForCheck();
+    
 
     // this.search_list = [];
 
@@ -148,8 +151,13 @@ export class SearchComponent implements OnInit {
     }); */
   }
 
+  tmpTime:any;
   searchKeyDown(event:any) {
-    if(event.keyCode == 13) this.search();
+    //if(event.keyCode == 13)
+    clearTimeout(this.tmpTime);
+    this.tmpTime = setTimeout(() => {
+      this.search();      
+    }, 1000);
   }
 
   multiSearch(search:string, search_in:string){

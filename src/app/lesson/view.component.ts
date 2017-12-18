@@ -489,7 +489,9 @@ export class ViewComponent implements AfterViewInit {
     let l_index = this.unit.lessons.findIndex((l: Lesson) => { return (Number(l.id) === Number(this.c_lesson)) });
     
     // If next lesson section available
-    if (l_index < this.unit.lessons.size-1){
+    let lessonSize = this.unit.lessons.filter((l:Lesson)=> (l.hide === undefined || l.hide === false)).size;
+    let hiddenLessons = this.unit.lessons.size - lessonSize;
+    if (l_index < lessonSize-1){
       l_index++;
       let item = this.unit.lessons.get(l_index);
       lessonName = item.name;
@@ -499,7 +501,7 @@ export class ViewComponent implements AfterViewInit {
     }
 
     // else if next unit available
-    else if (l_index+1 == this.unit.lessons.size
+    else if (l_index == lessonSize-1
     && u_index < this.chapter.units.size-1 ) {
       u_index++;
       let item_unit = this.chapter.units.get(u_index);
@@ -513,7 +515,7 @@ export class ViewComponent implements AfterViewInit {
     }
 
     // else if next chapter available
-    else if (u_index < this.chapter.units.size 
+    else if (u_index == this.chapter.units.size-1
     && c_index < this.chapters.size-1) {
       c_index++;
       let item_chap = this.chapters.get(c_index);

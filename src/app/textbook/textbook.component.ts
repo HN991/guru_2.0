@@ -33,6 +33,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
   
   type = 'textbook';
   tmpUrl = '';
+  imgURL = '';
 
   pages = [];
   store = '';
@@ -119,7 +120,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
           this.tmpUrl += `${this.currentPage}`;
         }
 
-        this.startComponent();
+        setTimeout(() => { this.startComponent(); }, 400); 
       }));
   }
 
@@ -158,7 +159,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
 
   ngAfterViewInit() {}
   ngOnInit(){}
-  
+
   compLoaded:boolean = false;
   startComponent(){
     this.slide_view_div = <HTMLDivElement>document.getElementsByClassName('slide-view')[0];
@@ -223,6 +224,12 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
       if (this.type == 'shortnote') this.activate_hand(null);
       setTimeout(()=>this.initBookPage());
     }
+
+    this.pageService.common.subscribe((ev:any)=>{
+      if (ev.type == "share"){
+        window.open(this.imgURL, '_blank');
+      }
+    });
 
     this.compLoaded = true;
   }
@@ -358,8 +365,8 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
 
       this.changeRef.markForCheck();      
     };
-    this.img.src = 'assets/' + url;
-
+    this.img.src = this.imgURL = 'assets/' + url;
+    
     if (this.type == TextbookComponent.TEXTBOOK){
       this.createBreadCrumb(this.messageService.get('text_book'));
     } else {

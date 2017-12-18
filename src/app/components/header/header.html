@@ -120,7 +120,8 @@
                       <md-icon class="tc-light-blue-300" tapSound svgIcon='tb_higligter'></md-icon>
                   </md-button-toggle>
                   <md-button-toggle #erase id="erase" value="erase" tapSound="lesson"
-                                    (change)="optbtn_activate('eraser')" mdTooltip="{{messageService.get('eracer')}}">
+                                    (change)="optbtn_activate('eraser')" 
+                                    mdTooltip="{{messageService.get('eracer')}}">
                       <md-icon class="tc-light-blue-300" tapSound svgIcon='tb_eraser'></md-icon>
                   </md-button-toggle>
                   <md-button-toggle #hand id="hand" value="hand" tapSound="lesson" (change)="optbtn_activate('scroll')"
@@ -141,15 +142,16 @@
                       <md-icon class="tc-light-blue-300">delete</md-icon>
                   </button>
 
-            <button md-icon-button tapSound="lesson"
-                    mdTooltip="">
+            <!-- <button md-icon-button #download tapSound="lesson"
+                    mdTooltip="{{messageService.get('download')}}">
                       <md-icon class="tc-light-blue-300">file_download</md-icon>
-                  </button>
+                  </button> -->
 
             <button md-icon-button tapSound="lesson"
-                    mdTooltip="">
-                      <md-icon class="tc-light-blue-300">share</md-icon>
-                  </button>
+                  (click)="share()"
+                  mdTooltip="{{messageService.get('share')}}">
+                <md-icon class="tc-light-blue-300">share</md-icon>
+            </button>
 
           </div>
         </span>
