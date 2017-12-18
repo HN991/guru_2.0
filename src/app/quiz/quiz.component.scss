@@ -1,6 +1,7 @@
 #view {
   min-height: 100%;
   .slide-view {
+    background: rgba(255, 255, 255, 0.5);
     &.started {
       background-color: #fff;
     }
@@ -87,7 +88,7 @@ md-spinner {
   color: white;
 }
 
-#view-wrapper{
+#view-wrapper {
   height: 100%;
   padding-bottom: 4%;
 }
@@ -102,14 +103,18 @@ md-spinner {
   #results_text {
     //background-color: rgba(255, 255, 255, 0.62);
     //padding: 5% 5% 1%; //width: 100%100
-    color: #ffffff;
+    color: #3A3A3A;
+    .feedback-container {
+      width: 80%;
+      margin: 0 auto;
+    }
   }
   #result_endslide {
     background-color: transparent !important;
     max-width: 990px;
     min-width: 500px;
   }
-  &>* {
+  & > * {
     //width: 80%;
     margin: 0 auto;
   }
@@ -128,7 +133,7 @@ md-spinner {
   }
   .btn-unit {
     text-align: left;
-    width: 80%;
+    width: 70%;
     margin: 8px;
     color: #333;
     min-height: 50px;
@@ -168,7 +173,7 @@ md-spinner {
     padding-right: 35px;
     color: black;
     width: 100%;
-    
+
     img {
       padding: 0 5px;
     }
@@ -186,8 +191,8 @@ md-spinner {
 
 }
 
-#status{
-  height: 100%; 
+#status {
+  height: 100%;
   position: relative;
 }
 
@@ -199,5 +204,7 @@ app-lesson-end {
 }
 
 #reviewButton {
-  margin-top: 10%;
+  margin-top: 5%;
+  color: #ffffff;
+  margin-bottom: 5px;
 }

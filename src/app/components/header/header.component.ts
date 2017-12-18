@@ -144,6 +144,9 @@ export class HeaderComponent {
     this.iconService.addSvgIcon('tb_higligter', 'assets/icons/higligter.svg');
     this.iconService.addSvgIcon('tb_eraser', 'assets/icons/eraser.svg');
 
+    this.iconService.addSvgIcon('download', 'assets/icons/download.svg');
+    this.iconService.addSvgIcon('share', 'assets/icons/share.svg');
+
     this.logginService.getUser().then((u : User) => {
       this.user = u;
       this.profileImage = u.image;
