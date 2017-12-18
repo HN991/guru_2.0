@@ -1,7 +1,7 @@
 <div class="search-page">
 
   <div class="search">
-    <input id="txtsearch" type="text" placeholder="{{messageService.get('search')}}">
+    <input id="txtsearch" type="text" (keydown)="searchKeyDown($event)" placeholder="{{messageService.get('search')}}">
     <button type="submit" class="search-btn" (click)="search()" tapSound="lesson">  <span >  <md-icon class="tc-blue-500 search-icon">search</md-icon> </span>  </button>
   </div>
     <!-- <button id="close" md-button (click)="dialogRef.close(false)" tapSound="lesson">Close</button> -->
@@ -11,7 +11,9 @@
   <!--<ul>-->
     <div *ngFor="let item of search_list">
       <md-card class="search" (click)="open(item.link)" tapSound="button">
-        {{item.name}}
+        <img *ngIf="item.svg === undefined" src="{{item.icon}}" class='{{item.class}}' />{{item.name}}
+        
+        <md-icon *ngIf="item.svg === true" class="svg md-45 gray" svgIcon="{{item.icon}}"></md-icon>        
       </md-card>
     </div>
   <!--</ul>-->
