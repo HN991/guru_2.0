@@ -29,7 +29,7 @@
   <translation id="tagsParaMytag" desc="Tags text" meaning="ng2.template">எனது அடையாள அடையாள ஒட்டுகள்</translation>
   <translation id="introBtn" desc="Intro button text" meaning="ng2.template">பாடங்கள்</translation>
   <translation id="introChkBox" desc="Checkbox text" meaning="ng2.template">இதை மீண்டும் காட்ட வேண்டாம்</translation>
-  <translation id="headerHomeTxt" desc="Header text" meaning="ng2.template">நீங்கள் பார்க்க​ வேண்டிய பாடத்தை, <br/> வழங்கப்பட்டுள்ள பாடங்களிலிருந்து தெரிவு செய்யுங்கள்</translation>
+  <translation id="headerHomeTxt" desc="Header text" meaning="ng2.template">நீங்கள் பார்க்க​ வேண்டிய பாடத்தை, வழங்கப்பட்டுள்ள பாடங்களிலிருந்து தெரிவு செய்யுங்கள்</translation>
   <translation id="extraRsrcParaTxt" desc="Paragraph text" meaning="ng2.template">மேலதிக கற்கை உதவி</translation>
   <translation id="crsParaTxt1" desc="Paragraph text" meaning="ng2.template">பாடப் பரீட்சை</translation>
   <translation id="crsParaTxt2" desc="Paragraph text" meaning="ng2.template">மேலதிக கற்கை உதவிகள்</translation>
