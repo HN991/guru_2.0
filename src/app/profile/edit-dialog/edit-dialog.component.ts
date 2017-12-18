@@ -102,14 +102,14 @@ unameerr:any;
         this.pwderr = MessageService.get('password_missmatch');
       }
 
-      this.oldpwderr = '';
-      LogginService.login_test({username:uname, password:oldpassword}).then(()=>{
+      //this.oldpwderr = '';
+      //LogginService.login_test({username:uname, password:oldpassword}).then(()=>{
         if (this.password) this.finishSave(uname);
         this.changeRef.markForCheck();
-      }).catch(()=>{
+      /* }).catch(()=>{
         this.oldpwderr = MessageService.get('old_password_error');
         this.changeRef.markForCheck();      
-      });
+      }); */
     } else this.finishSave(uname);
   }
 
