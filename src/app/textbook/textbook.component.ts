@@ -119,8 +119,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
           this.tmpUrl += `${this.currentPage}`;
         }
 
-        
-
+        this.startComponent();
       }));
   }
 
@@ -157,8 +156,11 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
     });
   }
 
-  ngOnInit(){
-
+  ngAfterViewInit() {}
+  ngOnInit(){}
+  
+  compLoaded:boolean = false;
+  startComponent(){
     this.slide_view_div = <HTMLDivElement>document.getElementsByClassName('slide-view')[0];
     this.canvas_wrapper = <HTMLDivElement>document.getElementById('canvas-wrapper');
     this.canvas         = <HTMLCanvasElement>document.getElementById('canvas');
@@ -222,15 +224,13 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
       setTimeout(()=>this.initBookPage());
     }
 
+    this.compLoaded = true;
   }
 
   ngOnDestroy() {
     this.subscriptions.forEach(element => {
       element.unsubscribe();
     });
-  }
-
-  ngAfterViewInit() {
   }
 
   buildPageCache(){
@@ -281,7 +281,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
     }
     this.buildPageCache();    
     this.initBookPage();
-}
+  }
 
   initBookPage(){
     if (this.type !== TextbookComponent.TEXTBOOK){
@@ -642,12 +642,14 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
         this.lines[this.lines.length] = false;
         this.save(true);
       }
-    })
+    });
+    this.changeRef.markForCheck();    
   }
   clear_canvas(){
     this.ctx.clearRect(0, 0, this.ctx.canvas.width, this.ctx.canvas.height);
     this.ctxImage.drawImage(this.img,
       this.canvas_rect.x, this.canvas_rect.y, this.canvas_rect.width, this.canvas_rect.height);
+    this.changeRef.markForCheck();
   }
 
   colorBoxClick(event){

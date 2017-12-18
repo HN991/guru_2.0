@@ -32,13 +32,13 @@ export class SearchComponent implements OnInit {
     let i = 0;
     ChapterListService.AllChapters().then((chaps:any)=>{
       chaps.forEach((chap:Chapter) => {
-        this.meta_json[i] = {name: chap.name, icon:`assets/icons/course${chap.id}.svg`, svg:true, link:`chapter/${chap.id}`}; i++;
+        this.meta_json[i] = {name: chap.name, icon:`assets/icons/course${chap.id}.svg`, svg:true, link:`chapter/${chap.id}`, url:`${chap.id}`}; i++;
         chap.units.forEach((unit:Unit) => {
-          this.meta_json[i] = {name: unit.name, is_unit:true, icon:`assets/icons/course${chap.id}.svg`, svg:true, link:`unit/${chap.id}/${unit.id}`}; i++;
+          this.meta_json[i] = {name: unit.name, is_unit:true, icon:`assets/icons/course${chap.id}.svg`, svg:true, link:`unit/${chap.id}/${unit.id}`, url:`${chap.id}/${unit.id}`}; i++;
           unit.lessons.forEach((lesson:Lesson) => {
-            this.meta_json[i] = {name: lesson.name, icon:`assets/icons/course${chap.id}.svg`, svg:true, class:'grey', link:`lesson/${chap.id}/${unit.id}/${lesson.id}`}; i++;
+            this.meta_json[i] = {name: lesson.name, is_lesson:true, icon:`assets/icons/course${chap.id}.svg`, svg:true, class:'grey', link:`lesson/${chap.id}/${unit.id}/${lesson.id}`, url:`${chap.id}/${unit.id}/${lesson.id}`}; i++;
             lesson.content.forEach((content:any) => {
-              this.meta_json[i] = {name: content.name, icon:`assets/icons/s_lesson-section.png`, class:'padding', is_content:true, link:`lesson/${chap.id}/${unit.id}/${lesson.id}/${content.id}`}; i++;
+              this.meta_json[i] = {name: content.name, icon:`assets/icons/s_lesson-section.png`, class:'padding', is_content:true, link:`lesson/${chap.id}/${unit.id}/${lesson.id}/${content.id}`, url:`${chap.id}/${unit.id}/${lesson.id}/${content.id}`}; i++;
             });
           });
         });
@@ -49,13 +49,44 @@ export class SearchComponent implements OnInit {
   ngOnInit() {
   }
 
+  keywords = ['textbook','shortnote'];
   search(){
     this.search_list = [];
     let inputsearch = <HTMLInputElement>document.getElementById('txtsearch');
-    let search_txt = inputsearch.value.trim();
+    let search_txt = inputsearch.value.trim().toLowerCase();
 
     if(search_txt == ''){
       return false;
+    }
+
+    let kw = this.keywords.indexOf(search_txt);
+    if (kw > -1){
+      switch (this.keywords[kw]){
+        case "textbook":
+          for (const key in this.meta_json) {
+            if (this.meta_json.hasOwnProperty(key)) {
+              const element = this.meta_json[key];
+              if (element.hasOwnProperty('is_lesson')){
+                this.search_list.push({ name: `${element.name} (${MessageService.get('text_book')})`, 
+                  link: `textbook/${element.url}`, 
+                  icon: 'assets/icons/s_textbook.png', class:'padding' });
+              }
+            }
+          }
+          break;
+        case "shortnote":
+          for (const key in this.meta_json) {
+            if (this.meta_json.hasOwnProperty(key)) {
+              const element = this.meta_json[key];
+              if (element.hasOwnProperty('is_unit')){
+                this.search_list.push({ name: `${element.name} (${MessageService.get('short_note')})`, link: `shortnote/${element.url}`, icon: 'assets/icons/s_shortnotes.png', class:'padding' });
+              }
+            }
+          }
+          
+          break;
+      }
+      return;
     }
 
     for (const key in this.meta_json) {
@@ -64,11 +95,13 @@ export class SearchComponent implements OnInit {
         if (this.multiSearch(search_txt, element.name)) {
           if (element.hasOwnProperty('is_unit')){
             this.search_list.push({ name: element.name, link: element.link, icon: element.icon, class:'grey' });
-            this.search_list.push({ name: `${element.name} (${MessageService.get('short_note')})`, link: element.link, icon: 'assets/icons/s_shortnotes.png', class:'padding' });
+            this.search_list.push({ name: `${element.name} (${MessageService.get('short_note')})`, link: `shortnote/${element.url}`, icon: 'assets/icons/s_shortnotes.png', class:'padding' });
+          } else if (element.hasOwnProperty('is_lesson')){
+            this.search_list.push({ name: element.name, link: element.link, icon: 'assets/icons/s_lesson-section.png', class:'padding' });
+            this.search_list.push({ name: `${element.name} (${MessageService.get('text_book')})`, class:'padding', link: `textbook/${element.url}`, icon: 'assets/icons/s_textbook.png' });
+            this.search_list.push({ name: `${element.name} (${MessageService.get('activity')})`, class:'padding', link: `activities/${element.url}`, icon: 'assets/icons/s_acti.png' });
           } else if (element.hasOwnProperty('is_content')){
             this.search_list.push({ name: element.name, link: element.link, icon: 'assets/icons/s_lesson-section.png', class:'padding' });
-            this.search_list.push({ name: `${element.name} (${MessageService.get('text_book')})`, class:'padding', link: element.link, icon: 'assets/icons/s_textbook.png' });
-            this.search_list.push({ name: `${element.name} (${MessageService.get('activity')})`, class:'padding', link: element.link, icon: 'assets/icons/s_acti.png' });
           } else {
             let e:any = { name: element.name, svg:false, link: element.link, icon: element.icon };
             if (element.class) e.class = element.class;
@@ -130,11 +163,20 @@ export class SearchComponent implements OnInit {
     //   return true;
     // }
 
+    
     let st = search.toLowerCase().trim();
+    st = this.replaceSpacialChars(st);
+    search_in = this.replaceSpacialChars(search_in);
     if (search_in.toLowerCase().indexOf(st) > -1){
       return true;
     }
     return false;
+  }
+
+  replaceSpacialChars(str){
+    str = str.replace('&zwj;', '');
+    str = str.replace('‍', '');
+    return str;
   }
 
   open(link:string){
