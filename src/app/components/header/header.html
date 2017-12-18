@@ -129,23 +129,26 @@
                       <md-icon class="tc-light-blue-300">pan_tool</md-icon>
                   </md-button-toggle>
               </md-button-toggle-group>
-                  <button md-icon-button (click)="optbtn_activate('undo')" tapSound="lesson"
-                          mdTooltip="{{messageService.get('undo')}}">
-                      <md-icon class="tc-light-blue-300" svgIcon="tb_undo"></md-icon>
-                  </button>
-                  <button md-icon-button (click)="optbtn_activate('redo')" tapSound="lesson"
-                          mdTooltip="{{messageService.get('redo')}}">
-                      <md-icon class="tc-light-blue-300" svgIcon="tb_redo">redo</md-icon>
-                  </button>
-                  <button md-icon-button (click)="optbtn_activate('clear')" tapSound="lesson"
-                          mdTooltip="{{messageService.get('delete')}}">
-                      <md-icon class="tc-light-blue-300">delete</md-icon>
-                  </button>
+        
+            <button md-icon-button (click)="optbtn_activate('undo')" tapSound="lesson"
+                    mdTooltip="{{messageService.get('undo')}}">
+                <md-icon class="tc-light-blue-300" svgIcon="tb_undo"></md-icon>
+            </button>
+            <button md-icon-button (click)="optbtn_activate('redo')" tapSound="lesson"
+                    mdTooltip="{{messageService.get('redo')}}">
+                <md-icon class="tc-light-blue-300" svgIcon="tb_redo">redo</md-icon>
+            </button>
+            <button md-icon-button (click)="optbtn_activate('clear')" tapSound="lesson"
+                    mdTooltip="{{messageService.get('delete')}}">
+                <md-icon class="tc-light-blue-300">delete</md-icon>
+            </button>
 
-            <!-- <button md-icon-button #download tapSound="lesson"
-                    mdTooltip="{{messageService.get('download')}}">
-                      <md-icon class="tc-light-blue-300">file_download</md-icon>
-                  </button> -->
+            <button md-icon-button tapSound="lesson"
+                  (click)="downloadTextBook()"
+                  *ngIf="showDownload"
+                  mdTooltip="{{messageService.get('download')}}">
+                    <md-icon class="tc-light-blue-300">file_download</md-icon>
+            </button>
 
             <button md-icon-button tapSound="lesson"
                   (click)="share()"

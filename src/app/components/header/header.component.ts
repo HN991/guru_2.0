@@ -103,6 +103,10 @@ export class HeaderComponent {
         }, 100);
       }
 
+      if (this.current_page === 'textbook'){
+        this.showDownload = true;
+      }
+
       let pdata = this.pageService.getCurrentPageData();
       this.c_chapter = Number(pdata[1]);
       this.c_unit = Number(pdata[2]);
@@ -363,4 +367,9 @@ export class HeaderComponent {
     //this.callBack.emit('share');
     this.pageService.common.emit({type:'share'})
   }
+
+  downloadTextBook(){
+    window.open("http://www.edupub.gov.lk/BooksDownload.php", "_blank")
+  }
+  
 }
