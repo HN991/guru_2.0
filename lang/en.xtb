@@ -88,4 +88,5 @@
   <translation id="dialogBkmarkNameTxt" meaning="Dialog bookmark name text">Name</translation>
   <translation id="finalExam" meaning="Final Exam">Final Examination</translation>
   <translation id="mainHeaderTxt" meaning="Main header text">Welcome to the first Smart Textbook</translation>
+  <translation id="profilePrgrsTabText" meaning="Progress text">Progress</translation>
 </translationbundle>

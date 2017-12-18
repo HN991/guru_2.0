@@ -66,9 +66,9 @@
     <md-card id="profile-card">
 
       <button id="tab-1" class="tab-btn" [ngClass]="{'selected':item=='overall'}"
-        md-button tapSound="button" (click)="changeReport('overall')">Progress</button>
+        md-button tapSound="button" (click)="changeReport('overall')" i18n="Progress text@@profilePrgrsTabText">Progress</button>
       <button id="tab-2" class="tab-btn" [ngClass]="{'selected':item=='reportcard'}"
-        md-button tapSound="button" (click)="changeReport('reportcard')">Report</button>
+        md-button tapSound="button" (click)="changeReport('reportcard')" i18n="Profile Report text@@profileParaRprt">Report</button>
 
       <div *ngIf="item=='overall'" layout="row" id="profile-bottom">
         <div flex="30" class="my-lesson-menu">
