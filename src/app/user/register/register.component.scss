@@ -207,3 +207,13 @@
   }
 
 }
+
+.birthDate{
+  height: 17px; 
+  color: #6f6f6f; 
+  font-size: 15px;
+}
+
+input[type='date']::before {
+  content: attr(placeholder);
+}

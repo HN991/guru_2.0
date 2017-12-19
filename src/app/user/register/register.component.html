@@ -82,7 +82,10 @@
             <!--<small *ngIf="gradeerr">{{gradeerr}}</small>-->
           <!--</md-input-container>-->
           <div>
-            <input class="input-filed" type="number" placeholder="{{messageService.get('grade')}}" (focusout)="gradeCheck()" id="grade" autocomplete="off">
+            <input class="input-filed" 
+            type="number" 
+            placeholder="{{messageService.get('grade')}}" 
+            (focusout)="gradeCheck()" id="grade" autocomplete="off">
             <small *ngIf="gradeerr">{{gradeerr}}</small>
           </div>
         </td>
@@ -95,9 +98,15 @@
           <!--</md-input-container>-->
 
           <div [ngClass]="{'mat-input-invalid':doberr}">
-            <span>{{messageService.get('birth_day')}}</span>
-            <input class="input-filed"  limit-to="4" type="date" placeholder="{{messageService.get('birth_day')}} *" name="birthday" id="bday"
-                   (focusout)="dobCheck()" value='2003-06-01' style="height: 17px; color: #6f6f6f; font-size: 15px;">
+            <input class="input-filed birthDate placeholder"
+              #birthDate
+              type="text" 
+              placeholder="{{getBirthDatePlaceholder()}}"
+              name="birthday"
+              id="bday"
+              autocomplete="off"
+              (focus)="dobFocus()"
+              (focusout)="dobCheck()" >
           </div>
         </td>
       </tr>
