@@ -103,6 +103,7 @@ export class RegisterComponent implements OnInit {
     return this.schoolerr;
   }
 
+  @ViewChild('birthDate') birthDate;  
   dobCheck(){
     this.doberr = false;
     let test = (<HTMLInputElement>document.getElementById("bday")).value;
@@ -110,7 +111,25 @@ export class RegisterComponent implements OnInit {
       this.doberr = MessageService.get('birthday_required');
       if (this.loader) this.loader.close();
     }
+    
+    if (this.birthDate.nativeElement.value === '') {
+      this.birthDate.nativeElement.type = "text";
+    } else {
+      this.birthDate.nativeElement.type = "date";
+    }
+    this.getBirthDatePlaceholder();
     return this.doberr;
+  }
+  getBirthDatePlaceholder() {
+    if (!this.birthDate) {
+      return '';
+    } else {
+      return this.birthDate.nativeElement.value === '' ? 
+        this.messageService.get('birth_day') + ' * ' : '';
+    }
+  }
+  dobFocus(){
+    this.birthDate.nativeElement.type = "date";
   }
 
   gradeCheck(){
@@ -124,7 +143,19 @@ export class RegisterComponent implements OnInit {
     }
     return this.gradeerr;
   }
-
+/*   @ViewChild('grade') txtGrade;    
+  gradeBlur(){
+    console.log(document.activeElement); 
+    if (this.txtGrade.nativeElement.value === '' && document.activeElement !== this.txtGrade.nativeElement) {
+      this.txtGrade.nativeElement.type = "text";
+    } else {
+      this.txtGrade.nativeElement.type = "number";
+    }
+  }
+  gradeFocus(){
+    this.txtGrade.nativeElement.type = "number";
+  }
+ */
   passCheck(){
     this.pwderr = false;
     let password = (<HTMLInputElement>document.getElementById("password")).value;
@@ -225,14 +256,4 @@ export class RegisterComponent implements OnInit {
     return regex.test(email);
   }
 
-
-  @ViewChild('birthDate') birthDate;
-  getBirthDatePlaceholder() {
-    if (!this.birthDate) {
-      return this.messageService.get('birth_day') + '* - ';
-    } else {
-      return this.birthDate.nativeElement.value === '' ?
-        this.messageService.get('birth_day') + '* - ' : '';
-    }
-  }
 }
