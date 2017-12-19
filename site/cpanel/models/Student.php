@@ -34,6 +34,8 @@ use Yii;
  * @property integer $c13
  * @property integer $c14
  * @property integer $c15
+ * @property string $last_access
+ * @property integer $progress
  */
 class Student extends \yii\db\ActiveRecord
 {
@@ -52,8 +54,8 @@ class Student extends \yii\db\ActiveRecord
     {
         return [
             [['image'], 'string'],
-            [['created'], 'safe'],
-            [['points', 'rank', 'grade', 'c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8', 'c9', 'c10', 'c11', 'c12', 'c13', 'c14', 'c15'], 'integer'],
+            [['created', 'last_access'], 'safe'],
+            [['points', 'rank', 'grade', 'c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8', 'c9', 'c10', 'c11', 'c12', 'c13', 'c14', 'c15', 'progress'], 'integer'],
             [['_id', 'name'], 'string', 'max' => 255],
             [['school'], 'string', 'max' => 500],
             [['email'], 'string', 'max' => 200],
@@ -94,6 +96,8 @@ class Student extends \yii\db\ActiveRecord
             'c13' => 'C13',
             'c14' => 'C14',
             'c15' => 'C15',
+            'last_access' => 'Last Access',
+            'progress' => 'Progress',
         ];
     }
 }

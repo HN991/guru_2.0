@@ -13,42 +13,34 @@ $this->params['breadcrumbs'][] = $this->title;
 <div class="student-index">
 
     <h1><?= Html::encode($this->title) ?></h1>
+    <?php // echo $this->render('_search', ['model' => $searchModel]); ?>
 
     <?= GridView::widget([
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
-//        'rowOptions' => function ($model, $key, $index, $grid) {
-//            return ['id' => $model['id'], 'onclick' => 'alert(this.id);'];
-//        },
         'columns' => [
-
             'id',
-           // '_id',
             'name',
-            //'image:ntext',
-            'points',
-            'rank',
-            'school',
-            'grade',
-            'email:email',
             'created',
-            // 'rev',
-            // 'ref',
-            // 'c1',
-            // 'c2',
-            // 'c3',
-            // 'c4',
-            // 'c5',
-            // 'c6',
-            // 'c7',
-            // 'c8',
-            // 'c9',
-            // 'c10',
-            // 'c11',
-            // 'c12',
-            // 'c13',
-            // 'c14',
-            // 'c15',
+             'school',
+             'grade',
+             'email:email',
+             [
+                 'label'=>'progress',
+                 'format' => 'html',
+                 'value' => function($model){
+                    if($model->progress>0){
+                        return "<div class=\"w3-light-grey\">
+                              <div class=\"w3-container w3-green w3-center\" style=\"width:25%\">{$model->progress}%</div>
+                            </div>";
+                    }else{
+                        return "<span>0%</span>";
+                    }
+                 }
+             ],
+             'points',
+             'rank',
+             'last_access',
 
             ['class' => 'yii\grid\ActionColumn', 'template' => '{view}'],
         ],
