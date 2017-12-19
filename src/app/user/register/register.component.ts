@@ -1,4 +1,5 @@
-import { Component, OnInit, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, 
+  ChangeDetectorRef, ViewChild } from '@angular/core';
 import { Router, ActivatedRoute, Params } from '@angular/router';
 import * as PouchDB from 'pouchdb';
 import { MdSnackBar } from '@angular/material';
@@ -224,4 +225,14 @@ export class RegisterComponent implements OnInit {
     return regex.test(email);
   }
 
+
+  @ViewChild('birthDate') birthDate;
+  getBirthDatePlaceholder() {
+    if (!this.birthDate) {
+      return this.messageService.get('birth_day') + '* - ';
+    } else {
+      return this.birthDate.nativeElement.value === '' ?
+        this.messageService.get('birth_day') + '* - ' : '';
+    }
+  }
 }
