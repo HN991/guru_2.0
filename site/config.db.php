@@ -12,7 +12,7 @@ $config = new \Doctrine\DBAL\Configuration();
 $connectionParams = array(
     'dbname' => 'stb',
     'user' => 'root',
-    'password' => 'adrTHbnm',
+    'password' => 'root',
     'host' => '127.0.0.1',
     'driver' => 'pdo_mysql',
 );

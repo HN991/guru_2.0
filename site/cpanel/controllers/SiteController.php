@@ -21,10 +21,10 @@ class SiteController extends Controller
         return [
             'access' => [
                 'class' => AccessControl::className(),
-                'only' => ['logout'],
+                'only' => ['logout' , 'index'],
                 'rules' => [
                     [
-                        'actions' => ['logout'],
+                        'actions' => ['logout' , 'index'],
                         'allow' => true,
                         'roles' => ['@'],
                     ],
@@ -36,9 +36,10 @@ class SiteController extends Controller
                     'logout' => ['post'],
                 ],
             ],
-            // 'ghost-access'=> [
-            //     'class' => 'webvimark\modules\UserManagement\components\GhostAccessControl',
-            // ],
+            'ghost-access'=> [
+                'class' => 'webvimark\modules\UserManagement\components\GhostAccessControl',
+                'only' => ['site/index'],
+            ],
         ];
     }
 

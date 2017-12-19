@@ -65,34 +65,32 @@ AppAsset::register($this);
     $user = User::getCurrentUser($fromSingleton = true);
 
     NavBar::begin([
-        //'brandLabel' => 'My Company',
+        'brandLabel' => 'Smart Textbook Dashboard',
         //'brandUrl' => Yii::$app->homeUrl,
-        'options' => [
-            'class' => 'navbar-inverse navbar-fixed-top',
-        ],
+        // 'options' => [
+        //     'class' => 'navbar-inverse navbar-fixed-top',
+        // ],
     ]);
-
+    // ['label' => 'Home', 'url' => ['/site/index']],
+    // ['label' => 'Report', 'url' => ['/student/index']],
     if($user["superadmin"] === 1){
         echo GhostNav::widget([
             'encodeLabels'=>false,
             'activateParents'=>true,
+            'options' => ['class' => 'navbar-nav navbar-right'],
             'items' => [
                 [
-                    'label' => 'Backend routes',
+                    'label' => 'Administration',
                     'items'=>UserManagementModule::menuItems()
                 ],
+                ['label' => 'Home', 'url' => ['/site/index']],
+                ['label' => 'Report', 'url' => ['/student/index']],
                 [
-                    'label' => 'Frontend routes',
+                    'label' => Yii::$app->user->identity->username,
                     'items'=>[
-                        ['label' => 'Home', 'url' => ['/site/index']],
-                        ['label' => 'Report', 'url' => ['/student/index']],
-                        ['label'=>'Registration', 'url'=>['/user-management/auth/registration']],
-                        ['label'=>'Change own password', 'url'=>['/user-management/auth/change-own-password']],
-                        ['label'=>'Password recovery', 'url'=>['/user-management/auth/password-recovery']],
-                        ['label'=>'E-mail confirmation', 'url'=>['/user-management/auth/confirm-email']],
-                        Yii::$app->user->isGuest ? (
-                            ['label' => 'Login', 'url' => ['/user-management/auth/login']]
-                        ) : (
+                        
+                         ['label'=>'Change own password', 'url'=>['/user-management/auth/change-own-password']],
+                        (
                             '<li>'
                             . Html::beginForm(['/user-management/auth/logout'], 'post')
                             . Html::submitButton(
