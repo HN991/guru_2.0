@@ -1,4 +1,4 @@
-d=dist_si;
+d=dist_ti;
 ng build --i18n-file=lang/si.xtb --i18n-format=xtb --locale si --env=si --aot=true --target=production --base-href=./ --output-path=$d
 
 echo "Clean-up"
