@@ -401,15 +401,11 @@ export class ChapterListService {
   }
 
   private onInitializing:boolean;
+  private initPromis;
   public init() {
-    if (this.onInitializing) {
-      setTimeout(()=>{ return this.init(); }, 100);
-    } else {
+    if (!this.onInitializing) {
       this.onInitializing = true;
-      return new Promise((resolve, reject) => {
-        /* if (ChapterListService._db) {
-        resolve(ChapterListService._db);
-      } else { */        
+      this.initPromis = new Promise((resolve, reject) => {
         this.chapterDB.getAllChapters().then((chaps: List<Chapter>) => {
           let i = 1;
           let chapterList = List<Chapter>();
@@ -442,6 +438,7 @@ export class ChapterListService {
         });
       });
     }
+    return this.initPromis;    
   }
 
   static getInstance() {
