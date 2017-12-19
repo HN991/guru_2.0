@@ -172,7 +172,10 @@ export class ViewComponent implements AfterViewInit {
               let _les = unit.lessons.get(l);
               for(let c=0; c < _les.content.length; c++){
                 let content = _les.content[c];
+                content.chapter = this.c_chapter;
+                content.unit   = unit.id;
                 content.lesson = _les.id;
+                content.currentSlide = c;
                 if (this.type == 'activities' && 
                     content.activity !== undefined && 
                     content.activity === true)
@@ -302,7 +305,11 @@ export class ViewComponent implements AfterViewInit {
           this.tmpUrl = `${this.c_chapter}/${this.c_unit}/${slide.lesson}/`;
           this.path = `assets/data/${this.tmpUrl}`;
         }
-        this.currentModule = this.loadComponent(new ContentItem(InteractiveComponent, {data:slide.data,c_chapter:this.c_chapter, c_unit:this.c_unit, c_lesson:this.c_lesson, currentSlide:this.currentSlide}));
+        this.currentModule = this.loadComponent(new ContentItem(InteractiveComponent, 
+          { data:slide.data, 
+            c_chapter:this.c_chapter, c_unit:this.c_unit, 
+            c_lesson: slide.lesson ? slide.lesson : this.c_lesson, 
+            currentSlide: slide.currentSlide ? slide.currentSlide : this.currentSlide}));
         break;
     }
 
