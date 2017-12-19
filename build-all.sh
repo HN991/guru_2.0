@@ -3,8 +3,10 @@ echo "Dumping Question DBs.\n"
 #sh dump_qb.sh
 
 echo "Building all started.\n"
-npm run build-all
-
+#npm run build-all
+sh build-si.sh
+sh build-ti.sh
+sh build-en.sh
 
 # Copy data files
 echo "Copy data files\n"
