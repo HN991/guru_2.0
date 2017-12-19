@@ -40,6 +40,7 @@ import { Chapter } from '../models/chapter.model';
 import { Unit } from '../models/unit.model';
 import { Lesson } from '../models/lesson.model';
 
+import { environment } from '../../environments/environment';
 
 @Component({
   selector: 'app-view',
@@ -81,6 +82,8 @@ export class ViewComponent implements AfterViewInit {
   activityCount:number=0;
   activityFound:boolean=false;
 
+  activiti_image = 'assets/images/activity_si.jpg';
+
   constructor(private http: Http,
     private questionBankService: QuestionBankDBService,
     private _componentFactoryResolver: ComponentFactoryResolver,
@@ -107,6 +110,7 @@ export class ViewComponent implements AfterViewInit {
         })
       );
 
+      this.activiti_image = 'assets/images/activity_'+environment.envName+'.jpg'
     }
 
 

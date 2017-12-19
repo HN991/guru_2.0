@@ -236,7 +236,9 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
   }
 
   finishedLogin(){
-    this.userDB.init();
+    this.userDB.init().then(()=>{
+      this.userDB.put('lastaccess', {'time': new Date().getTime});      
+    });
     this.bookmarkService.getAllBookmarks();
     this.tagsService.getAllTags();
     this.chapterListService.init().then(()=>{
