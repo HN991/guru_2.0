@@ -18,6 +18,14 @@
     border-radius: 4px;
     overflow: hidden;
     text-overflow: ellipsis;
+
+    span{
+      font-weight: bold;
+    }
+
+    &:hover{
+      background-color: #017bdc !important;
+    }
   }
   #chapters {
     &.unit {
@@ -27,12 +35,15 @@
       .mat-list-item-content {
         padding: 0 22px;
       }
+
       button {
         text-align: left;
         overflow: hidden;
         text-overflow: ellipsis;
         padding: 0px;
         padding-right: 35px;
+
+
         img {
           padding: 0 5px;
         }

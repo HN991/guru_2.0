@@ -149,19 +149,24 @@
 
     .tab-btn {
       border-radius: 0;
-      width: 49.5%;
-      background-color: #ddd;
+      width: 50%;
+      margin-right: -5px;
+      border: 1px solid #b0bec5;
+      padding: 5px;
+      color: #404040;
+      font-weight: 400;
+      font-size: 14px;
       &.selected {
-        background-color: #fff;
+        background-color: #eceff1;
       }
     }
 
     #profile-bottom, #profile-reportcard {
       position: absolute;
       left: 8px;
-      top: 40px;
+      top: 50px;
       width: calc(100% - 16px);
-      height: calc(100% - 40px);
+      height: calc(100% - 50px);
       background-color: #fff;
       border-radius: 5px;
     }
@@ -234,7 +239,7 @@
       float: left;
       cursor: pointer;
       min-height: 30px;
-      .course_name{
+      .course_name {
         float: left;
         text-align: left;
         overflow: hidden;
@@ -244,10 +249,10 @@
         white-space: nowrap;
         margin-bottom: 0px;
       }
-      .course_progress{
+      .course_progress {
         float: right;
       }
-      &:hover{
+      &:hover {
         background-color: #5d128a !important;
         color: #ffffff;
       }
@@ -312,7 +317,7 @@
     .course_card {
       margin: 10px 5px !important;
       width: 44% !important;
-      .course_name{
+      .course_name {
         width: 200px !important;
       }
     }
@@ -329,7 +334,7 @@
   #profile-reportcard {
     .course_card {
       width: 92% !important;
-      .course_name{
+      .course_name {
         width: 100% !important;
       }
     }
