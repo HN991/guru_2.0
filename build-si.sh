@@ -15,3 +15,6 @@ cp data/Sinhala/json/* $d/assets/
 cp data/Sinhala/question $d/assets/question -r
 cp data/Sinhala/textbook $d/assets/textbook -r
 cp data/Sinhala/shortnotes $d/assets/shortnotes -r
+
+echo "Copy data"
+cp data/Sinhala/data $d/assets/data -r
