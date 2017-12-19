@@ -11,9 +11,11 @@
     "start-si": "ng serve --i18n-file=lang/si.xtb --i18n-format=xtb --locale si --env=si --aot=true",
     "start-en": "ng serve --i18n-file=lang/en.xtb --i18n-format=xtb --locale en --env=en --aot=true",
     "start-ti": "ng serve --i18n-file=lang/ti.xtb --i18n-format=xtb --locale ti --env=ti --aot=true",
-    "build-si": "ng build --i18n-file=lang/si.xtb --i18n-format=xtb --locale si --env=si --aot=true --target=production --base-href=./ --output-path=dist_si",
-    "build-en": "ng build --i18n-file=lang/en.xtb --i18n-format=xtb --locale en --env=en --aot=true --target=production --base-href=./ --output-path=dist_en",
-    "build-ti": "ng build --i18n-file=lang/ti.xtb --i18n-format=xtb --locale ti --env=ti --aot=true --target=production --base-href=./ --output-path=dist_ti",
+    
+    "build-si": "sh build-si.sh",
+    "build-en": "sh build-en.sh",
+    "build-ti": "sh build-ti.sh",
+    
     "build-all": "npm run build-si && npm run build-en && npm run build-ti",
     "prod-si": "npm run build-si && rm -rf dist-si/assets/data",
     "prod-en": "npm run build-en && rm -rf dist-en/assets/data",
