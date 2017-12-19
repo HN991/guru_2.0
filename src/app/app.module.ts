@@ -52,6 +52,7 @@ import { MessageService } from './services/message.service';
 import { ItemListComponent } from './components/sidebar/item-list/item-list.component';
 import { SearchComponent } from './components/search/search.component';
 import { HelpComponent } from './components/help/help.component';
+import { GamificationInfoComponent } from './components/gamification-info/gamification-info.component';
 
 @NgModule(
   {
@@ -110,6 +111,7 @@ import { HelpComponent } from './components/help/help.component';
       ItemListComponent,
       SearchComponent,
       HelpComponent,
+      GamificationInfoComponent,
     ],
     entryComponents: [
       AddDialogComponent,
@@ -117,7 +119,8 @@ import { HelpComponent } from './components/help/help.component';
       StudenttextbookComponent,
       AlertDialogComponent,
       AlertProgressComponent,
-      HelpComponent
+      HelpComponent,
+      GamificationInfoComponent
     ],
     bootstrap: [
       AppComponent,
