@@ -65,11 +65,25 @@ foreach ($allUsers['rows'] as $db){
             $points = $pointsDoc['points'];
         }
 
+        //get last access
+        $lastAccess = $dbclient->findDocument('lastaccess')->body;
+        $access = 0;
+        if($lastAccess && isset($lastAccess['time'])){
+            $access = $lastAccess['time'];
+        }
+
+        $epoch = floor(intval($db['created'])/1000);
+        $dt = new DateTime("@$epoch");  // convert UNIX timestamp to PHP DateTime
+        
+        $at = $dt;
+        if($access > 0){
+            $epoch = floor(intval($access)/1000);
+            $at = new DateTime("@$epoch");
+        }
+
         $user = $DB->fetchAssoc("SELECT * FROM student WHERE _id LIKE :id",['id'=>$_id]);
         if(!$user){
 
-            $epoch = floor(intval($db['created'])/1000);
-            $dt = new DateTime("@$epoch");  // convert UNIX timestamp to PHP DateTime
             $user = [
                 'name'  => $db['fullName'],
                 '_id'       => $_id,
@@ -80,7 +94,9 @@ foreach ($allUsers['rows'] as $db){
                 'email' => $db['email'],
                 'ref'   => $ref,
                 'created' => $dt->format('Y-m-d H:i:s'),
-                'rev'   => ''
+                'rev'   => '',
+                'last_access' => $at->format('Y-m-d H:i:s'),
+                'progress' => 0
             ];
             $DB->insert('student', $user);
             echo "Created {$_id}\n";
@@ -96,17 +112,27 @@ foreach ($allUsers['rows'] as $db){
                     'email' => $db['email'],
                     'uname'  => $db['fullName'],
                     'rev'   => $db['_rev'],
-		    'last_access' => $db['lastaccess']
+                    'last_access' => $at->format('Y-m-d H:i:s'),
+                    'progress' => 0
                 ];
 
-                $chapterGrades = $dbclient->findDocument('chapterGrades')->body;
-                if(!isset($chapterGrades['error'])) {
-                    foreach ($chapterGrades['chapterknowledgeMap'] as $i => $val) {
-                        if (isset($val['grade'])) {
-                            $data["c{$i}"] = intval(end($val['grade']));
-                        }
-                    }
-                }
+
+		$total = 0;
+               $count = 0;
+               $chapterGrades = $dbclient->findDocument('chapterGrades')->body;
+               if(!isset($chapterGrades['error'])) {
+                   foreach ($chapterGrades['chapterknowledgeMap'] as $i => $val) {
+                       if (isset($val['grade'])) {
+                           $data["c{$i}"] = intval(end($val['grade']));
+                           $total += $data["c{$i}"];
+                           $count++;
+                       }
+                   }
+               }
+               if($count>0) {
+                   $data['progress'] = round($total / $count);
+               }
+
                 for ($i=1; $i<16; $i++){
                     if(!isset($data["c{$i}"])) {
                         $data["c{$i}"] = 0;
@@ -119,7 +145,7 @@ foreach ($allUsers['rows'] as $db){
                                               school=:school, grade=:grade, 
                                               email=:email, `name`=:uname,
                                               c1=:c1, c2=:c2,c3=:c3,c4=:c4,c5=:c5,c6=:c6,c7=:c7,c8=:c8,
-                                              c9=:c9,c10=:c10,c11=:c11,c12=:c12,c13=:c13,c14=:c14, c15=:c15, last_access=:last_access
+                                              c9=:c9,c10=:c10,c11=:c11,c12=:c12,c13=:c13,c14=:c14, c15=:c15,last_access=:last_access,progress=:progress
                                       WHERE id=:id", $data);
 
 
