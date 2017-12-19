@@ -46,7 +46,7 @@ feedbackArea: any = {
     height: 227,
    // top: 500,
   };
-
+  correctbtn:any="assets/question/yes-no2/responsfeedback.png";
   no: any = {
     width: 227,
     height: 227,
@@ -128,7 +128,10 @@ buttonGroup :any ={
   buttonScale :number=0;
   subscriptions: Array<Subscription> = []
   backImagesrc:string="";
-
+enebleconfirmbtn=false;
+eneblecorrectans=false;
+rightButtonoverlay="";
+leftButtonoverlay="";
 leftButton;
 rightButton;
 
@@ -168,7 +171,7 @@ rightButton;
   // }
 
 done_btn(side){
-  
+    this.eneblecorrectans=true;
     if(!this.review){
       if(this.correct){
         this.end_goback();
@@ -177,34 +180,39 @@ done_btn(side){
       }
     }else{
       // let a =document.getElementById('feedbackArea');
+      console.log(this.correct);
      if(this.correct){
-       if(side == 0){
-           this.leftButton = "assets/question/yes-no2/correct-left.png";
-       }
-       else{
-           this.rightButton = "assets/question/yes-no2/correct-right.png";
-       }
+           this.correctbtn = "assets/question/yes-no2/correct.png";
         // a.innerHTML="ඔබ නිවැරදියි";
       }else{
-        if(side == 0){
-          this.leftButton = "assets/question/yes-no2/incorrect-left.png";
-       }
-       else{
-          this.rightButton = "assets/question/yes-no2/incorrect-right.png";
-       }
+       this.correctbtn = "assets/question/yes-no2/wrong.png";
         // a.innerHTML="කණගාටුයි  ඔබේ පිළිතුර වැරදියි";
       }
     }
 }
 
 
-  check(i,side) {
+  check(i) {
     this.leftButton = "assets/question/yes-no2/default-left.png";
     this.rightButton = "assets/question/yes-no2/default-right.png";
     console.log(i);
     this.correct = (i == this.data.correct);
-    console.log(this.correct);
-    this.done_btn(side);
+    if(i==0){
+         this.leftButton = "assets/question/yes-no2/click-left.png";
+    }else{
+          this.rightButton = "assets/question/yes-no2/click-right.png";
+    }
+    this.enebleconfirmbtn=true;
+   // console.log(this.correct);
+    //this.done_btn(side);
+  }
+  correct_ans(){
+    this. correctbtn="assets/question/yes-no2/responsfeedback.png";
+    if( this.data.correct==1){
+         this.rightButtonoverlay = "assets/question/yes-no2/right-correct.png";
+    }else{
+          this.leftButtonoverlay = "assets/question/yes-no2/left-correct.png";
+    }
   }
 
   private slideScale(){

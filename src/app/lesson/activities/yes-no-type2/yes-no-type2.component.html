@@ -45,18 +45,33 @@
           </div>-->
           <br><br>
  <div class="ans-button">
-          <div  class="button-feedback left" (click)="check(0,0)" tapSound="lesson"
+          <div  class="button-feedback left" (click)="check(0)" tapSound="lesson"
             [style.width]="(answerButtons.width*buttonScale)+'px'"
             [style.height]="(answerButtons.height*buttonScale)+'px'"
             [style.background-image]="'url('+leftButton+')'" style="float: left" >
+              <p (click)="check(0)" class="answer-no">{{data.no}}</p>
 
-              <p (click)="check(0,0)" class="answer-no">{{data.no}}</p>
+              <div class="button-feedback left" tapSound="lesson"
+            [style.width]="(answerButtons.width*buttonScale)+'px'"
+            [style.height]="(answerButtons.height*buttonScale)+'px'"
+            [style.background-image]="'url('+leftButtonoverlay+')'" style=" position: absolute;
+    top: 0px; left: 0px;"> </div>
           </div>
-          <div  class="button-feedback right"(click)="check(1,1)" tapSound="lesson"
+          <div [style.width]="(100*buttonScale)+'px'"
+             [style.height]="(100*buttonScale)+'px'"
+             [style.background-image]="'url('+correctbtn+')'" style="float: left;    margin: 3%;    background-size: cover;    margin-left: 4%;margin-top: 5%;" >
+          </div>
+          <div  class="button-feedback right"(click)="check(1)" tapSound="lesson"
             [style.width]="(answerButtons.width*buttonScale)+'px'"
             [style.height]="(answerButtons.height*buttonScale)+'px'"
             [style.background-image]="'url('+rightButton+')'" style="float: right">
-            <p class="answer-yes" (click)="check(1,1)">{{data.yes}}</p>
+            <p class="answer-yes" (click)="check(1)">{{data.yes}}</p>
+
+            <div class="button-feedback right" tapSound="lesson"
+            [style.width]="(answerButtons.width*buttonScale)+'px'"
+            [style.height]="(answerButtons.height*buttonScale)+'px'"
+            [style.background-image]="'url('+rightButtonoverlay+')'" style=" position: absolute;
+    top: 0px;"> </div>
           </div>
 </div>
 
@@ -128,23 +143,35 @@
             [style.left]="buttonGroup.next.left*buttonScale+'px'"
             src="assets/question/buttonGroup/theme1/next.png">
 
-      <img  class="button-groups-button"
+      <img  class="button-groups-button" *ngIf="!enebleconfirmbtn"
             [style.width]="(buttonGroup.confirm.width*buttonScale)+'px'"
             [style.height]="(buttonGroup.confirm.height*buttonScale)+'px'"
             [style.top]="buttonGroup.confirm.top*buttonScale+'px'"
             [style.left]="buttonGroup.confirm.left*buttonScale+'px'"
             src="assets/question/buttonGroup/theme1/confirmDisable.png">
+      
+      <img  (click)="done_btn()" *ngIf="enebleconfirmbtn" class="button-groups-button"
+            [style.width]="(buttonGroup.confirm.width*buttonScale)+'px'"
+            [style.height]="(buttonGroup.confirm.height*buttonScale)+'px'"
+            [style.top]="buttonGroup.confirm.top*buttonScale+'px'"
+            [style.left]="buttonGroup.confirm.left*buttonScale+'px'"
+            src="assets/question/buttonGroup/theme1/confirm.png">
 
 
 
-
-      <img  class="button-groups-button"
+      <img  class="button-groups-button" *ngIf="!eneblecorrectans"
             [style.width]="(buttonGroup.correctAnswer.width*buttonScale)+'px'"
             [style.height]="(buttonGroup.correctAnswer.height*buttonScale)+'px'"
             [style.top]="buttonGroup.correctAnswer.top*buttonScale+'px'"
             [style.left]="buttonGroup.correctAnswer.left*buttonScale+'px'"
             src="assets/question/buttonGroup/theme1/correctAnswerDisable.png">
 
+      <img  class="button-groups-button" *ngIf="eneblecorrectans" (click)="correct_ans()"
+            [style.width]="(buttonGroup.correctAnswer.width*buttonScale)+'px'"
+            [style.height]="(buttonGroup.correctAnswer.height*buttonScale)+'px'"
+            [style.top]="buttonGroup.correctAnswer.top*buttonScale+'px'"
+            [style.left]="buttonGroup.correctAnswer.left*buttonScale+'px'"
+            src="assets/question/buttonGroup/theme1/correctAnswer.png">      
     </div>
 
   </div>

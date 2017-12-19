@@ -20,7 +20,7 @@ import { Unit } from '../models/unit.model';
 import { Lesson } from '../models/lesson.model';
 import { MessageService } from '../services/message.service';
 import { ProfileModule } from './profile.module';
-
+import { GamificationInfoComponent } from '../components/gamification-info/gamification-info.component';
 @Component({
   selector: 'app-profile',
   templateUrl: './profile.component.html',
@@ -323,6 +323,15 @@ export class ProfileComponent implements OnInit {
     this.logginService.logout();
   }
 
+gamificationInfo(){
+    const dialogRef = this.dialog.open(GamificationInfoComponent, {width:'50%', height:'50%'});
+    let ds = dialogRef.afterClosed().subscribe(val => {
+      if (val) {
+
+      }
+      ds.unsubscribe();
+    });
+  }
   changeReport(i){
     this.item = i;
   }
