@@ -214,6 +214,7 @@ correct_answer(){
             break;
             
         }
+        b[k].innerHTML="";
    }
    if(!checkEmptyFeedBack){
       for(var k=0;k<a.length;k++){
