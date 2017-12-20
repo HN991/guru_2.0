@@ -1,13 +1,15 @@
 #register-form {
   background-color: #64B5F6;
   background-image: url("../../../assets/images/login-bg.png");
-  min-height: 100%;
+  //min-height: 100%;
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center;
-  display: grid;
+  display: table;
+  display: -moz-inline-grid;
   text-align: center;
   height: 100%;
+  width: 100%;
   //padding-top: 20px;
 
   #title {
@@ -209,8 +211,8 @@
 }
 
 .birthDate{
-  height: 17px; 
-  color: #6f6f6f; 
+  height: 17px;
+  color: #6f6f6f;
   font-size: 15px;
 }
 
