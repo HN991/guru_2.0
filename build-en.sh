@@ -15,3 +15,6 @@ cp data/English/json/* $d/assets/
 cp data/English/question $d/assets/question -r
 cp data/English/textbook $d/assets/textbook -r
 cp data/English/shortnotes $d/assets/shortnotes -r
+
+echo "Copy data"
+cp data/English/data $d/assets/data -r

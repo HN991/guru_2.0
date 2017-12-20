@@ -1,8 +1,8 @@
 <div #contentDiv id="contentDiv" [style.background-image]="'url(assets/question/backgroundImg/'+data.background+'.png)'">
-  <div id="yesnocontent" class='wrapper' [style.width]="(mainImage.width*scale)+'px'" [style.height]="(mainImage.height*scale-100)+'px'">
+  <div id="yesnocontent" class='wrapper' [style.width]="(mainImage.width*scale)+'px'" style="overflow-y: auto; height: 84%;">
     <div id="mainImage" class="question-img"
          [style.width]="(mainImage.width*scale)+'px'"
-         [style.height]="(mainImage.height*scale)+'px'">
+         style="height: 100%;">
 
          <md-card class="question-header">
            <md-card class="question-header-inner">
@@ -44,7 +44,7 @@
             {{data.yes}}
           </div>-->
           <br><br>
- <div class="ans-button">
+ <div class="ans-button" [style.height]="(answerButtons.height*buttonScale)+'px'">
           <div  class="button-feedback left" (click)="check(0)" tapSound="lesson"
             [style.width]="(answerButtons.width*buttonScale)+'px'"
             [style.height]="(answerButtons.height*buttonScale)+'px'"

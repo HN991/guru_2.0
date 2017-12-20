@@ -43,7 +43,7 @@ $this->params['breadcrumbs'][] = $this->title;
     $max = 0;
     if(isset($chapterGrades['chapterknowledgeMap'])){
         $k = 0;
-       // echo json_encode($chapterGrades['chapterknowledgeMap']);
+        // echo json_encode($chapterGrades['chapterknowledgeMap']);
         foreach ($chapterGrades['chapterknowledgeMap'] as $i => $g){
             if($i==0) continue;
             $dataset[] = [
@@ -70,11 +70,13 @@ $this->params['breadcrumbs'][] = $this->title;
         'attributes' => [
             'id',
             'name',
+            'email:email',
             'points',
             'rank',
+            'progress',
             'school',
             'grade',
-            'email:email',
+            'last_access',
             'created',
         ],
     ]) ?>
