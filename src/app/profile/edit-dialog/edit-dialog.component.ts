@@ -91,7 +91,6 @@ unameerr:any;
     this.pwderr =  '';
     this.password = false;
     if(this.changePasswd){
-      let oldpassword = (<HTMLInputElement>document.getElementById('oldpassword')).value;
       let newpass2 = (<HTMLInputElement>document.getElementById('newpass2')).value;
       let newpass = (<HTMLInputElement>document.getElementById('newpass')).value; 
       if (newpass2 !== '' && newpass !== '' && (newpass.length < 4 || newpass.length > 8)){
