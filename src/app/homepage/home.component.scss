@@ -52,11 +52,18 @@
   padding: 0;
   z-index: 2500;
 
+  .chapwrap{
+    width: 20%;
+    display: inline-flex;
+    padding: 0 1%;
+  }
+
   .btn-chapter {
     float: left;
     text-align: left;
     display: table;
-    width: 21%;
+    //width: 21%;
+    width: 100% !important;
     margin: 2% 2% 1%;
     font-size: 15px;
     color: #333;
@@ -93,9 +100,9 @@
 
 @media only screen and (max-width: 1028px) {
   #allCourses {
-    //width: 92%;
+    .chapwrap{
+    }
   }
-
 }
 
 @media only screen and (max-width: 921px) {
@@ -111,22 +118,48 @@
 
 @media only screen and (max-width: 791px) {
   .btn-chapter {
-    width: 29% !important;
+    //width: 29% !important;
+  }
+  #allCourses {
+    .chapwrap{
+      width: 30%;
+    }
   }
 }
 
 
 @media only screen and (max-width: 639px) {
   .btn-chapter {
-    min-height: 40px !important;
-    width: 46% !important;
+    //min-height: 40px !important;
+    //width: 46% !important;
   }
 }
 
-@media only screen and (max-width: 425px) {
+@media only screen and (max-width: 570px) {
   .btn-chapter {
-    height: auto !important;
-    min-height: 20px !important;
-    width: 96% !important;
+    //height: auto !important;
+    //min-height: 20px !important;
+    //width: 96% !important;
+  }
+  #allCourses {
+    .chapwrap{
+      width: 47%;
+    }
   }
 }
+
+
+@media only screen and (max-width: 400px) {
+  .btn-chapter {
+    //height: auto !important;
+    //min-height: 20px !important;
+    //width: 96% !important;
+  }
+  #allCourses { 
+    .chapwrap{
+      width: 90%;
+      padding: 0 1% 0 0;
+    }
+  }
+}
+
