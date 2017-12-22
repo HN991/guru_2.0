@@ -1,6 +1,6 @@
 <div id="register-form">
 
-  <div layout="row">
+  <div layout="row" style="height: 100%">
 
 
     <div flex="40" fxFlex-xs="100" class="content">
@@ -82,9 +82,9 @@
             <!--<small *ngIf="gradeerr">{{gradeerr}}</small>-->
           <!--</md-input-container>-->
           <div>
-            <input class="input-filed" 
-            type="number" 
-            placeholder="{{messageService.get('grade')}}" 
+            <input class="input-filed"
+            type="number"
+            placeholder="{{messageService.get('grade')}}"
             (focusout)="gradeCheck()" id="grade" autocomplete="off">
             <small *ngIf="gradeerr">{{gradeerr}}</small>
           </div>
@@ -100,7 +100,7 @@
           <div [ngClass]="{'mat-input-invalid':doberr}">
             <input class="input-filed birthDate placeholder"
               #birthDate
-              type="text" 
+              type="text"
               placeholder="{{getBirthDatePlaceholder()}}"
               name="birthday"
               id="bday"

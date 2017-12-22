@@ -40,11 +40,11 @@ export class EndComponent implements OnInit {
   p_top = 0;
 
   buttons = [
-    ['දැනුම පරීක්ෂණය', 'test.gif', 'exam'],
-    ['කෙටි සටහන්', 'shortnotes.gif', 'shortnote'],
-    ['ක්‍රියාකාරකම', 'activity.gif', 'activity'],
-    ['අදාළ පාඩම් කොටස', 'lesson-section.gif', 'lesson'],
-    ['පෙළ පොත', 'textbook.gif', 'textbook'],
+    [MessageService.get('quiz'), 'test.gif', 'exam'],
+    [MessageService.get('short_note'), 'shortnotes.gif', 'shortnote'],
+    [MessageService.get('activity'), 'activity.gif', 'activity'],
+    [MessageService.get('lesson_unit'), 'lesson-section.gif', 'lesson'],
+    [MessageService.get('text_book'), 'textbook.gif', 'textbook'],
   ];
   newButtons = [];
 

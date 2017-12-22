@@ -10,10 +10,12 @@
   background-position: center;
   height: 100%;
   display: table;
+  display: -moz-inline-grid;
   width: 100%;
 
   .logo {
     margin-top: -50px !important;
+    width: 30%;
   }
 
   .main-title {
@@ -44,9 +46,6 @@
         font-size: 16px;
       }
     }
-    .logo {
-      margin-top: -50px !important;
-    }
   }
 
   //.login-area{
@@ -63,7 +62,7 @@
     color: #fff;
     height: 100%;
 
-    #title {
+    .title {
       display: none
     }
 
@@ -237,10 +236,11 @@
     }
 
     #form {
-      #title {
+      .title {
         display: inline-block;
         margin-top: -25px;
         margin-bottom: 35px;
+        width: 49%;
       }
       .main-title {
         font-size: 60px;
@@ -263,6 +263,7 @@
   }
 
 }
+
 
 //@media only screen and (max-width: 767px) {
 //  #login {
@@ -288,4 +289,11 @@
   }
 }
 
+@media only screen and (max-width: 358px) {
+  #form {
+    .title {
+      width: 45% !important;
+    }
+  }
+}
 

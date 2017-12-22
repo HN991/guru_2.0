@@ -47,7 +47,7 @@
                             <div *ngIf="chapterFeedBack.length > 0" flex>
                                 <!-- Unit buttons -->
                                 <div *ngFor="let chap of chapterFeedBack; let i = index"
-                                    style="float: left; padding: 0 0 0 2%;" [style.width]="chapflexwidth" >
+                                    style="padding: 0 0 0 2%; display: inline-block;" [style.width]="chapflexwidth" >
                                     <div *ngIf="chap !== undefined">
                                         <button md-raised-button (click)="showChapter(chap.id)"
                                             class="btn-chap" tapSound="button">

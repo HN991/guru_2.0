@@ -134,7 +134,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
         if (this.c_lesson > 0){
           ChapterListService.getLessonById(this.c_chapter, this.c_unit, this.c_lesson).then(l =>{
             this.tmpUrl = `${this.type}/${this.c_chapter}/${this.c_unit}/${this.c_lesson}` + ((this.currentPage) ? `/${this.currentPage}` : '');
-            this.pagename = `${l.name} (${this.type})` + ((this.currentPage !== null) ? ` - page ${this.currentPage + 1}` : '');
+            this.pagename = `${u.name} - ${l.name} (${this.type})` + ((this.currentPage !== null) ? ` - page ${this.currentPage + 1}` : '');
             this.bookmarkService.setData({ url: this.tmpUrl }, `${this.pagename}`);
             this.tagsService.setData({ url: this.tmpUrl }, `${this.pagename}`);
 
