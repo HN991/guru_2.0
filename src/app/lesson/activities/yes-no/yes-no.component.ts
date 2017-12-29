@@ -28,9 +28,9 @@ export class YesNoComponent implements ContentComponentInterface,OnInit {
   subscriptions: Array<Subscription> = [];
   response = {
     "y_top" : 295,
-    "y_left" : 526,
+    "y_left" : 134,
     "n_top" : 295,
-    "n_left" : 134
+    "n_left" : 526
    };
 
    hammer = {
@@ -68,20 +68,20 @@ export class YesNoComponent implements ContentComponentInterface,OnInit {
      "height" : 286,
      "y_class" : "",
      "y_top" : 869.23,
-     "y_left" : 1415.74,
+     "y_left" : 361.54,
      "n_class" : "",
      "n_top" : 869.23,
-     "n_left" : 361.54,
+     "n_left" : 1415.74,
    }
    
    ball = {
-     "width" : 68,
+      "width" : 68,
      "height" : 68,
      "y_top" : 796.79,
-     "y_left" : 1515.38,
+     "y_left" : 461.538,
      "y_image":"ball-black.png",
      "n_top" : 796.79,
-     "n_left" :461.538,
+     "n_left" :1515.38,
      "n_image":"ball-black.png",
    }
 
