@@ -80,7 +80,7 @@
 
         <!-- Modal -->
         <div class="modal fade" id="onlineapp" role="dialog">
-            <div class="modal-dialog modal-sm" style="top: 20%; width: 40%; text-align: center;">
+            <div class="modal-dialog modal-sm" style="top: 20%; width: 50%; text-align: center;">
                 <div class="modal-content" style="border-radius: 0px">
                     <div class="modal-header">
 <!--                        <button type="button" class="close" data-dismiss="modal">&times;</button>-->
@@ -102,7 +102,7 @@
         </div>
 
         <div class="modal fade" id="windapp" role="dialog">
-            <div class="modal-dialog modal-sm" style="top: 20%; width: 40%; text-align: center;">
+            <div class="modal-dialog modal-sm" style="top: 20%; width: 50%; text-align: center;">
                 <div class="modal-content" style="border-radius: 0px">
                     <div class="modal-header">
                         <!--                        <button type="button" class="close" data-dismiss="modal">&times;</button>-->
@@ -124,7 +124,7 @@
         </div>
 
         <div class="modal fade" id="androidapp" role="dialog">
-            <div class="modal-dialog modal-sm" style="top: 20%; width: 40%; text-align: center;">
+            <div class="modal-dialog modal-sm" style="top: 20%; width: 50%; text-align: center;">
                 <div class="modal-content" style="border-radius: 0px">
                     <div class="modal-header">
                         <!--                        <button type="button" class="close" data-dismiss="modal">&times;</button>-->

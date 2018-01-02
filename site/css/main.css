@@ -653,6 +653,18 @@ a:hover {
     }
 }
 
+@media only screen and (max-width: 385px) {
+    .sinhala-btn{
+        width: 80px !important;
+    }
+    .tamil-btn{
+        width: 80px !important;
+    }
+    .english-btn{
+        width: 80px !important;
+    }
+}
+
 @media only screen and (max-width: 320px) {
     .header-div .btn-stb {
         font-size: 14px;
