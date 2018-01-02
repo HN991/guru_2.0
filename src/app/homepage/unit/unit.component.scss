@@ -32,9 +32,11 @@
       border: 1px solid #b7b4b4;
       box-shadow: none;
       &:hover{
-        background-color: #5d128a !important;
-        font-weight: 600;
-        color: #ffffff;
+        &, span{
+          background-color: #5d128a !important;
+          font-weight: 600;
+          color: #ffffff
+        }
       }
     }
   }

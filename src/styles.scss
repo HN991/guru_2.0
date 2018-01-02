@@ -382,6 +382,13 @@ md-icon.md-48 {
   overflow-y: auto;
 }
 
+@media only screen and (max-height: 300px) {
+  .cdk-overlay-pane{
+    max-height: 75%;
+  }
+}
+
+
 /* .color-box {
   //border: 2px solid #fff;
   border-radius: 20px;

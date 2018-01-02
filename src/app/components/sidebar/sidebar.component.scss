@@ -18,6 +18,7 @@
     border-radius: 4px;
     overflow: hidden;
     text-overflow: ellipsis;
+    min-width: 110px;
 
     span{
       font-weight: bold;
@@ -27,11 +28,11 @@
       background-color: #017bdc !important;
     }
   }
-  #chapters {
+  #chapters, #units {
     &.unit {
       max-height: 50%;
     }
-    .mat-list-item {
+    /deep/ .mat-list-item {
       .mat-list-item-content {
         padding: 0 22px;
       }
@@ -44,6 +45,17 @@
         padding-right: 35px;
         min-width: 110px;
 
+        .mat-button-wrapper{
+          width: 100%;
+          text-overflow: ellipsis;
+          display: inline-block;
+          padding-right: 35px;
+        }
+
+        /deep/ md-icon{
+          margin: 0;
+        }
+
         img {
           padding: 0 5px;
         }
@@ -52,11 +64,15 @@
           background-color: #cfd8dd;
         }
         &:hover {
-          background-color: #5d128a !important;
-          font-weight: 600;
-          color: #ffffff
+          &, span{
+            background-color: #5d128a !important;
+            font-weight: 600;
+            color: #ffffff
+          }
         }
-      } //    button:hover {
+      } 
+      
+      //    button:hover {
       //      overflow: visible;
       //      white-space: normal;
       //      height: 60px;
@@ -84,6 +100,7 @@
       overflow: hidden;
       text-overflow: ellipsis;
       padding-right: 50px;
+      min-width: 110px;
     }
     p {
       white-space: nowrap;

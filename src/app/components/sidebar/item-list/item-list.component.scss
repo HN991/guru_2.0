@@ -26,6 +26,9 @@
     .mat-list-item {
       .mat-list-item-content {
         padding: 0 22px;
+        md-icon{
+          margin-right:0;
+        }
       }
       button {
         text-align: left;
@@ -33,6 +36,7 @@
         text-overflow: ellipsis;
         padding: 0px;
         padding-right: 35px;
+        min-width: 110px;
         img {
           padding: 0 5px;
         }
