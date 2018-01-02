@@ -31,7 +31,7 @@ export class LoginComponent implements OnInit {
   login(){
     let progress = AlertService.showProgress();
     this.errormsg = '';
-    let uname = (<HTMLInputElement>document.getElementById("uname")).value;
+    let uname = (<HTMLInputElement>document.getElementById("uname")).value.toLowerCase();
     let password = (<HTMLInputElement>document.getElementById("password")).value;
     if(uname == '' || password == ''){
       this.errormsg = MessageService.get('required_username_password');
