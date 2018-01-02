@@ -79,6 +79,9 @@ export const environment = {
     'select_color' : 'වර්ණයක් තෝරන්න',
     'my_tags' : 'මගේ ටැග්ස්',
 
+    'download' : 'බාගත කරන්න',
+    'share' : 'බෙදා හරින්න',
+    
     'external_resources' : 'අතිරේක ඉගෙනුම් ආධාර',
     'external_resource' : 'අතිරේක ඉගෙනුම් ආධාරක',
     'sub_units' : 'පාඩමේ අනු කොටස්',

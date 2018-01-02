@@ -79,6 +79,9 @@ export const environment = {
     'select_color' : 'Select colour',
     'my_tags' : 'My Tags',
 
+    'download' : 'Download',
+    'share' : 'Share',
+
     'external_resources' : 'Additional Learning Aid',
     'external_resource' : 'Additional Learning Aids',
     'sub_units' : 'Lesson sub sections',
