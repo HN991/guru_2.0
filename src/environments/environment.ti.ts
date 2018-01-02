@@ -79,8 +79,8 @@ export const environment = {
     'select_color' : 'நிறத்தை தெரிவுசெய்யவும்',
     'my_tags' : 'எனது அடையாள அடையாள ஒட்டுகள்',
 
-    'download' : 'බාගත කරන්න',
-    'share' : 'බෙදා හරින්න',
+    'download' : 'பதிவிறக்க',
+    'share' : 'பகிர்',
     
     'external_resources' : 'மேலதிக கற்கை உதவி',
     'external_resource' : 'மேலதிக கற்கை உதவிகள்',
