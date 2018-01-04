@@ -77,9 +77,11 @@
 
   .btn-unit {
     &:hover {
-      background-color: #5d128a !important;
-      font-weight: 600;
-      color: #ffffff !important;
+      &, span{
+        background-color: #5d128a !important;
+        font-weight: 600;
+        color: #ffffff !important;
+      }
     }
   }
 

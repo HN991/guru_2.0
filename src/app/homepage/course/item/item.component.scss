@@ -43,11 +43,15 @@
         vertical-align: middle;
         }
         &:hover {
-        background-color: #5d128a !important;
-        p {
+          &, span{
+            background-color: #5d128a !important;
             font-weight: 600;
-            color: #ffffff
-        }
+            color: #ffffff !important;
+          }
+          p {
+              font-weight: 600;
+              color: #ffffff
+          }
         }
         .item-progress .progressDummy, .item-progress md-progress-spinner {
         //top: 23px;
