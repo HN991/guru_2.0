@@ -174,7 +174,9 @@ export const environment = {
 
     'password_required' : 'The password is required',
     'retype_password' : 'The confirm password is required',
-    'search' : 'Search'
+    'search' : 'Search',
+
+    'textbook_loading_error': 'Error on loading page'
 
   }
 };

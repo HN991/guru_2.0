@@ -37,6 +37,11 @@
         padding: 0px;
         padding-right: 35px;
         min-width: 110px;
+
+        .span{
+          overflow: hidden;
+        }
+
         img {
           padding: 0 5px;
         }
@@ -65,6 +70,9 @@
       overflow: hidden;
       text-overflow: ellipsis;
       padding-right: 50px;
+      .span{
+        overflow: hidden;        
+      }
     }
     p {
       white-space: nowrap;

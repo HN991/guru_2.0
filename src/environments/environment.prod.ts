@@ -79,6 +79,9 @@ export const environment = {
     'select_color' : 'වර්ණයක් තෝරන්න',
     'my_tags' : 'මගේ ටැග්ස්',
 
+    'download' : 'බාගත කරන්න',
+    'share' : 'බෙදා හරින්න',
+    
     'external_resources' : 'අතිරේක ඉගෙනුම් ආධාර',
     'external_resource' : 'අතිරේක ඉගෙනුම් ආධාරක',
     'sub_units' : 'පාඩමේ අනු කොටස්',
@@ -160,7 +163,20 @@ export const environment = {
     'loading' : 'පූරණය වෙමින් ...',
     'remove_all' : 'ඔබට මෙය සම්පූර්ණයෙන්ම මකා දැමීමට අවශ්‍යද ?',
     'congratulations' : 'සුබ පැතුම්. මෙම පාඩම සම්බන්දයෙන් ඔබගේ දැනුම ඉහල මට්ටමක පවතී.',
-    'not_congratulations' : 'මෙම පාඩම සම්බන්දයෙන් ඔබගේ දැනුම සාමාන්‍ය මට්ටමක පවතී.'
+    'not_congratulations' : 'මෙම පාඩම සම්බන්දයෙන් ඔබගේ දැනුම සාමාන්‍ය මට්ටමක පවතී.',
+
+    'ok' : 'හරි',
+    'yes' : 'ඔව්',
+    'confirm_2' : 'එකඟයි',
+    'not_confirm' : 'එකඟ නොවේ',
+    'no' : 'නැත',
+    'retry' : 'නැවත උත්සාහ කරන්න',
+
+    'password_required' : 'මුරපදයක් සපයන්න',
+    'retype_password' : 'මුරපදය යලි ඇතුලත් කරන්න',
+    'search' : 'සෙවීම',
+
+    'textbook_loading_error': 'පිටුව පූරණය කිරීමේ දෝෂයකි'
 
   }
 };

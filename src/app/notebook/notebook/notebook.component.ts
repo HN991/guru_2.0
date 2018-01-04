@@ -150,7 +150,7 @@ getdataTextbook:any={
       selector: '#my-notetextbox',
       skin_url: 'assets/skins/lightgray',
       width:'100%',
-      height: (this.notbookarea.nativeElement.clientHeight -148),
+      height: '100%', //(this.notbookarea.nativeElement.clientHeight -148),
       menubar:false,
       statusbar:false,
       plugins: ['advlist', 'link', 'paste', 'table'],
@@ -165,6 +165,12 @@ getdataTextbook:any={
     tinymce.activeEditor.setContent(this.getdataTextbook.data);
     this.editorLoaded=true;
     this.changeRef.markForCheck();
+
+    setTimeout(() => {
+      let mce_top_part:any = document.querySelector('.mce-top-part');
+      let mce_edit_area:any = document.querySelector('.mce-edit-area');
+      mce_edit_area.style.height = 'calc(100% - '+(mce_top_part.clientHeight+1)+'px)';
+    }, 500);
   }
   private savenotebook(){
     if(this.editor){

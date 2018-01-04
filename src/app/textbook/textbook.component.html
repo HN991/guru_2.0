@@ -51,7 +51,7 @@
 
             <!--<span class="color-box erase" style="background-color: rgba(255,255,255,255)" (click)="colorBoxClick()"></span>-->
             <div id="canvas-wrapper" style="position: relative;" [ngClass]="iconClass">
-                <canvas id="canvas" [ngClass]="{'scroll':scrollable==true}"
+                <canvas id="canvas" [ngClass]="{'scroll':scrollable==true, 'hidden':this.loaderror==true}"
                     style="background-color: transparent; position: absolute; top: 0; left: 0;opacity:0.7"
                     (mousedown)  = "canvasMousedown($event)"
                     (mousemove)  = "canvasMousemove($event)"
@@ -60,7 +60,10 @@
                     (touchmove)  = "canvasTouchmove($event)"
                     (touchend)   = "canvasTouchend($event)"
                 ></canvas>
-                <canvas id="canvasImage" [ngClass]="{'scroll':scrollable==true}"></canvas>
+                <canvas id="canvasImage" [ngClass]="{'scroll':scrollable==true, 'hidden':this.loaderror==true}"></canvas>
+                <div class="loaderror" style="display: none;">
+                    <span>{{messageService.get('textbook_loading_error')}}</span>
+                </div>
             </div>
         </div>
 

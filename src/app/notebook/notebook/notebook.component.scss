@@ -1,6 +1,9 @@
 #notebook {
-  height: 100%;
+  height: calc(100% - 18px);
   //display: grid;
+  .mylessons{
+    position: relative;
+  }
   .mat-card{
     height: 100%;
   }
@@ -10,6 +13,30 @@
   .topic {
     text-align: center;
     padding: 13px;
+    position: relative;
+    height: 100%;
+    .notebook-charts{
+      width: 100%;
+      height: 100%;
+      position: relative;
+      #my-notetextbox-maindiv{
+        width: 100%;
+        position: relative;
+        height: calc(100% - 50px);
+        /deep/ .mce-tinymce.mce-container{
+          border: 1px solid rgba(0,0,0,0.2);
+          height: 100%;
+          position: relative;
+          .mce-container-body{
+            height: 100%;
+            .mce-edit-area{
+              width: calc(100% - 1px);
+              height: calc(100% - 37px);
+            }
+          }
+        }
+      }
+    }
   }
   .mylesson-div {
     border-right: 1px solid #ddd;

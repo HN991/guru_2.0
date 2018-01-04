@@ -15,7 +15,7 @@
     }
 
     #options{
-        width: 42%;
+        width: calc(42% - 2px);
         display: inline-flex;
         margin-bottom: 20px;
         padding: 2%;

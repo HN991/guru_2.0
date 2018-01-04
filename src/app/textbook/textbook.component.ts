@@ -38,6 +38,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
   pages = [];
   store = '';
   img = new Image();
+  loaderror = false;
   colorPalette: any = [];
   color = '255,200,0';
   GCO = 'multiply';
@@ -317,6 +318,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
     this.oldWidth  = this.slide_view_div.clientWidth;
     this.oldHeight = this.slide_view_div.clientHeight;
 
+    this.loaderror  = false;    
     this.img        = new Image();
     this.img.onload = () => {
       //_t.canvas.width  = _t.img.width;
@@ -365,6 +367,13 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
 
       this.changeRef.markForCheck();      
     };
+    this.img.onerror = () => {
+      let loaderror:any = document.querySelector('.loaderror')
+      loaderror.style.display = "block";
+      this.loaderror = true;
+      this.loaded = true;
+      this.changeRef.markForCheck();   
+    }
     this.img.src = this.imgURL = 'assets/' + url;
     
     if (this.type == TextbookComponent.TEXTBOOK){

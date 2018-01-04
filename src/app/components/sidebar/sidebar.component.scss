@@ -16,11 +16,12 @@
   button {
     height: 50px;
     border-radius: 4px;
-    overflow: hidden;
     text-overflow: ellipsis;
     min-width: 110px;
+    overflow: hidden;
 
     span{
+      overflow: hidden;
       font-weight: bold;
     }
 
@@ -44,16 +45,22 @@
         padding: 0px;
         padding-right: 35px;
         min-width: 110px;
+        overflow: hidden;
 
         .mat-button-wrapper{
           width: 100%;
           text-overflow: ellipsis;
           display: inline-block;
           padding-right: 35px;
+          overflow: hidden;
         }
 
         /deep/ md-icon{
           margin: 0;
+        }
+
+        .span{
+          overflow: hidden;    
         }
 
         img {

@@ -1,5 +1,5 @@
 export const environment = {
-  production: false,
+  production: true,
   lang: 'si',
   envName: 'si',
   dbUrl: 'http://52.187.24.214:5984/',
@@ -25,7 +25,7 @@ export const environment = {
     'no_quizes': 'දැනුම පරීක්ෂණයක් නොමැත.',
     'next_section' : 'අපි දැන් [[lesson]] පාඩම වෙත යොමු වෙමු.',
     'next_section_unit' : 'අපි දැන් [[unit]] ඒකකයේ, [[lesson]] පාඩම වෙත යොමු වෙමු.',
-    'next_section_chapter' : 'අපි දැන් මීළඟ ඒකකයේ, [[lesson]] පාඩම වෙත යොමු වෙමු.',
+    'next_section_chapter' : 'අපි දැන් මීළඟ පාඩම වෙත යොමු වෙමු.',
     'all_lessons_view_end' : 'සුභපැතුම්! සියලුම පාඩම අවසානයි.',
     'leave_knowledge_test' : 'ඔබ දැනුම පරීක්ෂණය හැරයාමට කැමැති ද ? ඔබ මෙතෙක් ලබාගත් ලකුණු අහිමි වි යා හැක.',
     
@@ -163,7 +163,20 @@ export const environment = {
     'loading' : 'පූරණය වෙමින් ...',
     'remove_all' : 'ඔබට මෙය සම්පූර්ණයෙන්ම මකා දැමීමට අවශ්‍යද ?',
     'congratulations' : 'සුබ පැතුම්. මෙම පාඩම සම්බන්දයෙන් ඔබගේ දැනුම ඉහල මට්ටමක පවතී.',
-    'not_congratulations' : 'මෙම පාඩම සම්බන්දයෙන් ඔබගේ දැනුම සාමාන්‍ය මට්ටමක පවතී.'
+    'not_congratulations' : 'මෙම පාඩම සම්බන්දයෙන් ඔබගේ දැනුම සාමාන්‍ය මට්ටමක පවතී.',
+
+    'ok' : 'හරි',
+    'yes' : 'ඔව්',
+    'confirm_2' : 'එකඟයි',
+    'not_confirm' : 'එකඟ නොවේ',
+    'no' : 'නැත',
+    'retry' : 'නැවත උත්සාහ කරන්න',
+
+    'password_required' : 'මුරපදයක් සපයන්න',
+    'retype_password' : 'මුරපදය යලි ඇතුලත් කරන්න',
+    'search' : 'සෙවීම',
+
+    'textbook_loading_error': 'පිටුව පූරණය කිරීමේ දෝෂයකි'
 
   }
 };
