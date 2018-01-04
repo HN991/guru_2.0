@@ -167,7 +167,7 @@ getdataTextbook:any={
     this.changeRef.markForCheck();
 
     setTimeout(() => {
-      let mce_top_part:any = document.querySelector('.mce-top-part');
+      let mce_top_part:any = document.querySelector('.mce-toolbar-grp');
       let mce_edit_area:any = document.querySelector('.mce-edit-area');
       mce_edit_area.style.height = 'calc(100% - '+(mce_top_part.clientHeight+1)+'px)';
     }, 500);
