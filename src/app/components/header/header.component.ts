@@ -25,6 +25,7 @@ import {DomSanitizer} from '@angular/platform-browser';
 import { HelpComponent } from '../help/help.component';
 
 import { environment } from '../../../environments/environment';
+import { Common } from '../../services/common';
 
 @Component({
   selector: 'app-header-comp',
@@ -49,6 +50,7 @@ export class HeaderComponent {
   c_unit : number;
   c_lesson : number;
 
+
   private subscriptions = [];
 
   color;
@@ -65,6 +67,7 @@ export class HeaderComponent {
 
   showBack : Boolean = false;
   showDownload : Boolean = false;
+  showAddNote:boolean = true;
   showShare : Boolean = false;
   user : User;
   profileImage;
@@ -105,6 +108,11 @@ export class HeaderComponent {
 
       if (this.current_page === 'textbook'){
         this.showDownload = true;
+      }
+
+      this.showAddNote = true;
+      if (this.current_page === 'shortnote'){
+        this.showAddNote = false;
       }
 
       let pdata = this.pageService.getCurrentPageData();

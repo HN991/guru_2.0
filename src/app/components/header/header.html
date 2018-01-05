@@ -168,7 +168,7 @@
                   mdTooltip="{{messageService.get('add_bookmark')}}"><md-icon class="tc-blue-500"
                                                                               svgIcon="tb_bookmark"></md-icon></button>
 
-          <button md-icon-button (click)="textbook()" tapSound="lesson" mdTooltip="{{messageService.get('add_note')}}"><md-icon
+          <button md-icon-button *ngIf="showAddNote" (click)="textbook()" tapSound="lesson" mdTooltip="{{messageService.get('add_note')}}"><md-icon
             class="tc-blue-500" svgIcon="tb_textbook"></md-icon></button>
         <!--<button md-icon-button (click)="home()"><md-icon class="tc-blue-500">local_offer</md-icon></button>
         <button md-icon-button (click)="home()"><md-icon class="tc-blue-500">subject</md-icon></button>

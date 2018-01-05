@@ -1,4 +1,8 @@
+import { Injectable, EventEmitter } from '@angular/core';
+
 export class Common{
+  static events:EventEmitter<boolean> = new EventEmitter();
+
   public static arrayRealLength(array:Array<any>){
     return array.filter(function(value) { return value !== undefined && value !== null }).length;
   }
