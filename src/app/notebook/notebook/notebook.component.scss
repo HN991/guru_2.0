@@ -84,7 +84,12 @@
     }
   }
   .text-editor-blank {
-    margin-top: 100px;
+    position: absolute;
+    left: 0;
+    top: 80px;
+    margin: 0 auto;
+    width: 100%;
+    overflow: hidden;
   }
   .clicked{
     background-color: #6739b7;

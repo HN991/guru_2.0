@@ -3,11 +3,13 @@
     text-shadow: none;
   }
 
-  #items,
-  #units {
-    overflow-y: auto;
+  #items, #units {
     background-color: transparent;
     box-shadow: none;
+  }
+
+  #units { 
+    overflow-y: auto;    
   }
 
   .mat-list-item {

@@ -1,5 +1,10 @@
 <!doctype html>
-<html>
+<!--[if lt IE 7 ]> <html lang="en" class="ie ie6"> <![endif]-->
+<!--[if IE 7 ]>    <html lang="en" class="ie ie7"> <![endif]-->
+<!--[if IE 8 ]>    <html lang="en" class="ie ie8"> <![endif]-->
+<!--[if IE 9 ]>    <html lang="en" class="ie ie9"> <![endif]-->
+<!--[if IE ]>    <html lang="en" class="ie"> <![endif]-->
+<!--[!(IE)]><!--> <html lang="en"> <!--<![endif]-->
 <head>
   <meta charset="utf-8">
   <title>Smart Textbook</title>
@@ -33,9 +38,9 @@
       return check;
     };
   </script>
-
     
   <style id="styles_js" type="text/css"></style>
+
 </head>
 <body md-no-ink>
   <app-root>
@@ -44,6 +49,26 @@
   </app-root>
   <script>
     var stage;
+
+    /**
+     * detect IE
+     */
+    function detectIE() {
+      var isIE = /*@cc_on!@*/false || !!document.documentMode;
+      if (!isIE) isIE = !isIE && !!window.StyleMedia;
+      return (isIE && true);
+    }
+
+    console.log('Cheking for IE');
+    var stateCheck = setInterval(function() {
+      if (document.readyState === 'complete') {
+        clearInterval(stateCheck);
+        if (detectIE()){
+          document.getElementsByTagName('body')[0].classList.add("ie");
+        }
+      }
+    }, 1000);
+   
   </script>
 
   <scriptloader></scriptloader>
