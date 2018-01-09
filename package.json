@@ -13,6 +13,7 @@
     "start-ti": "ng serve --i18n-file=lang/ti.xtb --i18n-format=xtb --locale ti --env=ti --aot=true",
     
     "build-si": "ng build --i18n-file=lang/si.xtb --i18n-format=xtb --locale si --env=si --aot=true --target=production --base-href=./ --output-path=dist_si",
+    "build-guru": "ng build --i18n-file=lang/si.xtb --i18n-format=xtb --locale guru --env=guru --aot=true --target=production --base-href=./ --output-path=dist_guru",
     "build-en": "ng build --i18n-file=lang/en.xtb --i18n-format=xtb --locale en --env=en --aot=true --target=production --base-href=./ --output-path=dist_en",
     "build-ti": "ng build --i18n-file=lang/ti.xtb --i18n-format=xtb --locale ti --env=ti --aot=true --target=production --base-href=./ --output-path=dist_ti",
     
