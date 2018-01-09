@@ -90,7 +90,8 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     private logginService: LogginService,
     private userDB: UserdbService,
     private learningPointsService: LearningPointsService,
-    private questionBankDBService: QuestionBankDBService
+    private questionBankDBService: QuestionBankDBService,
+    private interactiveDBService: InteractiveDBService
     )
   {
     this._construct();
@@ -132,6 +133,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     }));
 
     this.questionBankDBService.init();
+    this.interactiveDBService.init();
     this.chapterInits();
 
     LogginService.loginEvent.subscribe((ev:any) => {
