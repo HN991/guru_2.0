@@ -103,13 +103,13 @@ export class InteractiveComponent implements ContentComponentInterface, OnDestro
           }
          
           quiz.data.review =true;
-          if (this.data.data.type == "mcq"){
+          if (quiz.qtype == "mcq"){
             this.currentModule = this.loadComponent(new ContentItem(McqComponent, quiz.data));
-          } else if (this.data.data.type == "dnd"){
+          } else if (quiz.qtype == "dnd"){
             this.currentModule = this.loadComponent(new ContentItem(DragAndDropComponent, quiz.data));
-          }else if (this.data.data.type == "yesno"){
+          }else if (quiz.qtype == "yesno"){
             this.currentModule = this.loadComponent(new ContentItem(YesNoType2Component, quiz.data));
-          }else if (this.data.data.type == "shortanswer"){ 
+          }else if (quiz.qtype == "shortanswer"){ 
             this.currentModule = this.loadComponent(new ContentItem(ShortAnswerComponent, quiz.data));
           }
           this.learningPointsService.addPoints(LearningPointsService.EVENT_ADAPTIVE_QUESTION_ATTEMPT);

@@ -236,11 +236,20 @@ confirm:boolean=false;
           for(var x=0;x<getuserFeedback.length;x++){
             getuserFeedbackArray.push(Number(getuserFeedback[x].id));
           }
-          let arrayDiff  = correctAnswers.filter(item => getuserFeedbackArray.indexOf(item) < 0);
-          if(arrayDiff.length>0){
-            this.userFeedback[a[k].id] = false;
+          if(this.dragAndDropQtype=="one-to-one"){
+              let arrayDiff  = correctAnswers.filter(item => getuserFeedbackArray.indexOf(item) < 0);
+              if(arrayDiff.length>=correctAnswers.length){
+                this.userFeedback[a[k].id] = false;
+              }else{
+                this.userFeedback[a[k].id] = true;
+              }
           }else{
-            this.userFeedback[a[k].id] = true;
+            let arrayDiff  = correctAnswers.filter(item => getuserFeedbackArray.indexOf(item) < 0);
+            if(arrayDiff.length>0){
+              this.userFeedback[a[k].id] = false;
+            }else{
+              this.userFeedback[a[k].id] = true;
+            }
           }
         }
       }
@@ -332,15 +341,23 @@ confirm:boolean=false;
      
 
       if(this.dragAndDropQtype=="one-to-one"){
+          let t=b.length;
           for(var k=0;k<a.length;k++){
             let correctAnswers = this.data.dropBoxes[a[k].id].elementsid;
+            let findanswer=false;
             for (var i=0;i<correctAnswers.length;i++){
-              for(var l=0;l<b.length;l++){
+              for(var l=0;l<t;l++){
                 if(b[l].id==correctAnswers[i]){
                   a[k].appendChild(b[l]);
                   a[k].classList.remove("answers-wrong");
                   a[k].classList.remove("answers-correct");
+                  findanswer =true;
+                  t=t-1;
+                  break;
                 }
+              }
+              if(findanswer){
+                  break;
               }
             }  
           }
