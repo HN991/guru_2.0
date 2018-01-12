@@ -30,6 +30,7 @@ import { AppDefaultsService } from './services/app-defaults.service';
 import { QuestionBankDBService } from './services/questionbank.dbservice.service'
 
 import * as PouchDB from 'pouchdb';
+import { AdaptiveLearningService } from './services/adaptive-learning.service';
 
 @Component({
   selector: 'app-root',
@@ -90,7 +91,8 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     private logginService: LogginService,
     private userDB: UserdbService,
     private learningPointsService: LearningPointsService,
-    private questionBankDBService: QuestionBankDBService
+    private questionBankDBService: QuestionBankDBService,
+    private interactiveDBService: InteractiveDBService
     )
   {
     this._construct();
@@ -132,6 +134,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     }));
 
     this.questionBankDBService.init();
+    this.interactiveDBService.init();
     this.chapterInits();
 
     LogginService.loginEvent.subscribe((ev:any) => {
