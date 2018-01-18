@@ -17,6 +17,23 @@
   },
   "exclude": [
     "test.ts",
-    "**/*.spec.ts"
+    "**/*.spec.ts",
+    ".history",
+    ".idea",
+    ".vscode",
+    "dist_*",
+    "dist_en",
+    "dist_guru",
+    "dist_si",
+    "dist_ti",
+    "docs",
+    "e2e",
+    "electron",
+    "lang",
+    "node_modules",
+    "output",
+    "phonegap",
+    "site",
+    "src/assets/*"
   ]
 }

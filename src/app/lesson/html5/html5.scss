@@ -27,5 +27,11 @@
     bottom: 0;
     top: 50%;
   }
+
+  #external_container{
+    width: 100%;
+    height: calc(100% - 30px);
+    border: none;
+  }
 }
 
