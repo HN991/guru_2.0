@@ -316,6 +316,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     this.subscriptions.push(
       this.pageService.route.subscribe(
       (val: any) => {
+        if (this.sidenavRight) this.sidenavRight.close();
         setTimeout(()=> {
           this.current_page = val;
           if (val == "") {
