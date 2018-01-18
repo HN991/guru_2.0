@@ -1,5 +1,11 @@
-<div *ngIf="error === true" class="not-found" style="text-align: center;">{{messageService.get('no_html_activity')}}</div>
-<div [style.display]="error === true ? 'none' : 'block' " id="animation_container">
-    <canvas id="html5-canvas"></canvas>
-    <div id="dom_overlay_container">
+<div *ngIf="error === true" class="not-found" style="text-align: center;">
+    {{messageService.get('no_html_activity')}}
 </div>
+
+<div [style.display]="error === true || isJS === false ? 'none' : 'block' " 
+    id="animation_container">
+    <canvas id="html5-canvas"></canvas>
+    <div id="dom_overlay_container"></div>
+</div>
+<iframe [style.visibility]="error === true || isJS === true ? 'none' : 'block' " 
+        id="external_container"></iframe>

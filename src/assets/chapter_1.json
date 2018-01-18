@@ -29,7 +29,11 @@
                   "type": "video\/mp4"
                 }]
               }
-            }
+            },
+            {"id":"2","name":"Interactive","type":"activity","data":{"url":"html5/interactive_activity_01/index2.html"}},{"id":"3","name":"Interactive","type":"activity","data":{"url":"html5/interactive_activity_02/index.html"}},{"id":"4","name":"Interactive","type":"activity","data":{"url":"html5/interactive_activity_03/index.html"}},{"id":"5","name":"Interactive","type":"activity","data":{"url":"html5/interactive_activity_04/index.html"}},{"id":"6","name":"Interactive","type":"activity","data":{"url":"html5/interactive_activity_05/index.html"}},{"id":"7","name":"Interactive","type":"activity","data":{"url":"html5/interactive_activity_06/index.html"}},{"id":"8","name":"Interactive","type":"activity","data":{"url":"html5/interactive_activity_10/index.html"}},{"id":"9","name":"Interactive","type":"activity","data":{"url":"html5/interactive_activity_11/index.html"}},{"id":"10","name":"Interactive","type":"activity","data":{"url":"html5/interactive_activity_12/index.html"}},{"id":"11","name":"Interactive","type":"activity","data":{"url":"html5/interactive_activity_13/index.html"}}
+
+
+
           ]
         }
 
