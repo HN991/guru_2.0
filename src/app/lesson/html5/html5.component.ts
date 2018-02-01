@@ -333,7 +333,7 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
       let videos: any = document.getElementsByTagName("video");
       Array.from(videos).forEach((element:any) => {
         if (element.id.indexOf("vid_") > -1){
-          element.parentNode.removeChild(element);
+          try { if (element.parentNode) element.parentNode.removeChild(element); } catch (error) {}
         }
       });
     } catch (error) {

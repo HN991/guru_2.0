@@ -13,12 +13,12 @@ export class Script {
         const allsuspects = document.getElementsByTagName(targetelement);
         for (let i = allsuspects.length; i >= 0; i--){ //search backwards within nodelist for matching elements to remove
         if (allsuspects[i] && allsuspects[i].getAttribute(targetattr) != null && allsuspects[i].getAttribute(targetattr).indexOf(filename) != -1)
-            allsuspects[i].parentNode.removeChild(allsuspects[i]); //remove element by calling parentNode.removeChild()
+        if (allsuspects[i].parentNode) allsuspects[i].parentNode.removeChild(allsuspects[i]); //remove element by calling parentNode.removeChild()
         }
     }
     removeScript(name: string) {
         const elem = document.getElementById(name);
-        elem.parentNode.removeChild(elem);
+        if (elem.parentNode) elem.parentNode.removeChild(elem);
     }
     loadScriptInject(src: string, id: string) {
         return new Promise((resolve, reject) => {
