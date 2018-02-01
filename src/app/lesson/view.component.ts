@@ -292,9 +292,10 @@ export class ViewComponent implements AfterViewInit {
         this.currentModule = this.loadComponent(new ContentItem(VideoComponent, {sources: sources}));
         break;
       case 'activity':
+        console.log(slide);
         if (this.type == 'activities') {
           this.activityCount++;
-          this.tmpUrl = `${this.c_chapter}/${this.c_unit}/${slide.lesson}/`;
+          this.tmpUrl = `${this.c_chapter}/${this.c_unit}/${slide.lesson ? slide.lesson : this.c_lesson}/`;
           this.path = `assets/data/${this.tmpUrl}`;
         }
         this.currentModule = this.loadComponent(new ContentItem(html5Component, {path: this.path, url: this.path + slide.data.url, id: slide.data.id, call: slide.data.call}));
@@ -302,7 +303,7 @@ export class ViewComponent implements AfterViewInit {
       case 'interactive':
         if (this.type == 'activities') {
           this.activityCount++;
-          this.tmpUrl = `${this.c_chapter}/${this.c_unit}/${slide.lesson}/`;
+          this.tmpUrl = `${this.c_chapter}/${this.c_unit}/${slide.lesson ? slide.lesson : this.c_lesson}/`;
           this.path = `assets/data/${this.tmpUrl}`;
         }
         this.currentModule = this.loadComponent(new ContentItem(InteractiveComponent, 
