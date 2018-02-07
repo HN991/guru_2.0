@@ -15,7 +15,7 @@ pouchdb-dump "http://52.187.24.214:5984/en_science_interactive" > "src/assets/db
 pouchdb-dump "http://52.187.24.214:5984/ti_science_interactive" > "src/assets/db/ti_science_interactive"
 
 i=0
-while [ "$i" -le "15" ]; do
+while [ "$i" -lt "15" ]; do
     i=$(($i + 1));
     echo ${i};  
     pouchdb-dump "http://52.187.24.214:5984/si_science_chap${i}_qb" > "src/assets/db/si_science_chap${i}_qb"
