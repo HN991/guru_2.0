@@ -287,10 +287,10 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
       let containDiv = this.iWin.document.getElementById('containDiv');
       if (this.ifrm.clientHeight < this.ifrm.clientWidth){
         containDiv.style.width = ( (this.ifrm.clientWidth - 70) ) + "px";
-        containDiv.style.height  = ( (this.ifrm.clientWidth * 0.6) - 20 ) + "px";
+        containDiv.style.height  = ( (this.ifrm.clientWidth * 0.6) - 100 ) + "px";
       } else {
         containDiv.style.height = ( (this.ifrm.clientHeight - 70) ) + "px";
-        containDiv.style.width  = ( (this.ifrm.clientHeight * 1.667) - 20 ) + "px";
+        containDiv.style.width  = ( (this.ifrm.clientHeight * 1.667) - 100 ) + "px";
       }
       this.iWin.load();
     }
