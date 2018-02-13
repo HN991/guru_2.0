@@ -9,7 +9,7 @@
 
 
         <div class="qcontainer" [style.background]="qcontainer.image" [style.width]="qcontainer.width*scale+'px'" [style.height]="qcontainer.height*scale+'px'" style="position: absolute" [style.top] = "qcontainer.top*scale+'px'" [style.left] = "qcontainer.left*scale+'px'">
-        <div class="qtext" [style.margin-top]="qcontainer.height/4*scale+'px'" style="margin-top: 118px; color: white;"><p [innerHTML]="data.title"></p></div>
+        <div class="qtext" [style.margin-top]="qcontainer.height/4*scale+'px'" style="padding:0px 13px 0px 13px;margin-top: 118px; color: white;"><p [innerHTML]="data.title"></p></div>
        </div>
         <div class="qyes" [style.top]="744*scale+'px'" [style.left]="394*scale+'px'" [style.width]="(200*scale)+'px'" [style.height]="(50*scale)+'px'" style="position: absolute;"><p style="margin-top: 0px;color: #787c7d;">{{data.yes}}</p></div>
         <div class="qNo" [style.top]="744*scale+'px'" [style.left]="1452*scale+'px'" [style.width]="(200*scale)+'px'" [style.height]="(50*scale)+'px'" style="position: absolute;"><p style="margin-top: 0px;color: #787c7d;">{{data.no}}</p></div>
