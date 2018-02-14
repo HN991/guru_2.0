@@ -2,6 +2,7 @@ export const environment = {
   production: true,
   lang: 'ti',
   envName: 'ti',
+  subject: 'science',
   dbUrl: 'http://52.187.24.214:5984/',
   strings: {
     'error': 'தவறுள்ளது',

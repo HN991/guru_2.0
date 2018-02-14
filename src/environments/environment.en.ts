@@ -2,6 +2,7 @@ export const environment = {
   production: false,
   lang: 'en',
   envName: 'en',
+  subject: 'science',
   dbUrl: 'http://52.187.24.214:5984/',
   strings: {
     'error': 'Something wrong',

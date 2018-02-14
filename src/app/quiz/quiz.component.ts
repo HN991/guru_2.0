@@ -25,6 +25,7 @@ import { LearningPointsService } from '../services/learning-points.service';
 import { Unit } from '../models/unit.model';
 import { Lesson } from '../models/lesson.model';
 import { Observable } from 'rxjs';
+import { environment } from '../../environments/environment';
 
 @Component({
   selector: 'app-quiz',
@@ -283,7 +284,7 @@ export class QuizComponent implements OnInit, OnDestroy {
   loadQuestionBank(chapter:number, unit:number, lesson:number){
     return new Promise<any>((resolve, reject)=>{
       let CQBService = new ChapterQuestionBankService();
-      CQBService.initialize("science_chap"+chapter+"_qb");
+      CQBService.initialize(environment.subject+"_chap"+chapter+"_qb");
       if (unit)
         CQBService.getQuestions(unit, lesson).then((result:Array<any>)=>{
           result.forEach(element => element.chapter = chapter);
