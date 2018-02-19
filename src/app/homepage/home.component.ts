@@ -58,10 +58,9 @@ export class HomeComponent implements AfterViewInit {
     });
     this.learningPointsService.init();
     
-
-    this.subscriptions.push(LogginService.loginEvent.subscribe(r=>{
+    /* this.subscriptions.push(LogginService.loginEvent.subscribe(r=>{
       
-    }));
+    })); */
   }
 
 
