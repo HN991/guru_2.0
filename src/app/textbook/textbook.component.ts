@@ -281,7 +281,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
     if (typeof bookPage == "string"){
       let path = bookPage.split("_");
       this.currentBook  = Number(path[0]);
-      this.currentPage = Number(path[1]);
+      this.currentPage = Number(path[1]) -1;
     }
 
     if (basePage){
