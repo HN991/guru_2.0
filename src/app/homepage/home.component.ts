@@ -58,6 +58,10 @@ export class HomeComponent implements AfterViewInit {
     });
     this.learningPointsService.init();
     
+
+    this.subscriptions.push(LogginService.loginEvent.subscribe(r=>{
+      
+    }));
   }
 
 
@@ -80,16 +84,14 @@ export class HomeComponent implements AfterViewInit {
 
       //if (!LogginService.isLogged()) return;
 
-      this.subscriptions.push(LogginService.loginEvent.subscribe(r=>{
-        this.userDB.get('firsttime_dialog').then((res:any)=>{
-            if (
-              (res.value == undefined || !res.value) && 
-              (window['firsttime_dialog'] == undefined || window['firsttime_dialog'] !== false)) 
-              this.showDialog(res);
-          }
-          ,error => this.showDialog() 
-        );
-      }));
+      this.userDB.get('firsttime_dialog').then((res:any)=>{
+          if (
+            (res.value == undefined || !res.value) && 
+            (window['firsttime_dialog'] == undefined || window['firsttime_dialog'] !== false)) 
+            this.showDialog(res);
+        }
+        ,error => this.showDialog() 
+      );
     });
   }
 
