@@ -413,6 +413,7 @@ export class ViewComponent implements AfterViewInit {
   }
 
   viewCallBack(_data){
+    console.log(_data);
     if (_data == 'next'){
       this.nextSlide();
     } else if (_data == 'end'){

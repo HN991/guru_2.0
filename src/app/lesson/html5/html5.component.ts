@@ -82,6 +82,9 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
       this.script.loadScriptInject(this.data.url, 'html5' + this.data.id)
       .then(data => {
 
+        this.callBack.emit({loaded: true});
+        console.log("set loaded");
+        
         this.slide_view_div = <HTMLDivElement>document.getElementsByClassName('slide-view')[0];
         this.canvas = <HTMLCanvasElement>document.getElementById('html5-canvas');
         const canvas: HTMLCanvasElement = this.canvas ;
@@ -155,6 +158,7 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
         console.log(e);
         this.error = true;
         this.callBack.emit({loaded: true});
+        console.log("set loaded");
         this.changeRef.markForCheck();
       });
     } else {
@@ -162,6 +166,7 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
       this.ifrm.src = this.data.url;
       this.ifrm.onload = () => {
         this.callBack.emit({loaded: true});
+        console.log("set loaded");
         this.changeRef.markForCheck();
 
         this.iWin = this.ifrm.contentWindow;
@@ -218,7 +223,8 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
     console.log('complete');
 
     this.callBack.emit({loaded: true});
-    this.changeRef.markForCheck();    
+    console.log("set loaded");
+    this.changeRef.markForCheck();
 
     if (evt != null){
       let queue, ssMetadata;
