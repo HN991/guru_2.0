@@ -217,6 +217,9 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
   handleComplete(evt = null) {
     console.log('complete');
 
+    this.callBack.emit({loaded: true});
+    this.changeRef.markForCheck();    
+
     if (evt != null){
       let queue, ssMetadata;
       queue = evt.target;
@@ -231,18 +234,18 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
     stage = new createjs.Stage(this.canvas);
     this.stage = stage;
     stage.addChild(exportRoot);
-    //Registers the "tick" event listener.
-    createjs.Ticker.setFPS(lib.properties.fps);
-    createjs.Ticker.addEventListener('tick', stage);
+
+    this.makeResponsive(true, 'both', false, 1);
 
     window.addEventListener('resize', () => {
       this.resizeCanvas();
     });
 
-    this.makeResponsive(true, 'both', false, 1);
+    this.changeRef.markForCheck();
 
-    this.callBack.emit({loaded: true});
-    this.changeRef.markForCheck();    
+    //Registers the "tick" event listener.
+    createjs.Ticker.setFPS(lib.properties.fps);
+    createjs.Ticker.addEventListener('tick', stage);
   }
 
   makeResponsive(isResp, respDim, isScale, scaleType) {
@@ -254,45 +257,48 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
   }
 
   resizeCanvas() {
-    if (this.isJS){
-      if (typeof(lib) == 'undefined' && !this.slide_view_div) return;
-      const w = lib.properties.width - 16, h = lib.properties.height - 32;
-      const iw = this.slide_view_div.clientWidth - 16, ih = this.slide_view_div.clientHeight - 32;
-      let pRatio = window.devicePixelRatio || 1, xRatio = iw / w, yRatio = ih / h, sRatio = 1;
-      if (this.isResp) {
-        if ((this.respDim == 'width' && this.lastW == iw) || (this.respDim == 'height' && this.lastH == ih)) {
-          sRatio = this.lastS;
-        }
-        else if (!this.isScale) {
-          if (iw < w || ih < h)
+    try {
+      if (this.isJS){
+        if (typeof(lib) == 'undefined' && !this.slide_view_div) return;
+        const w = lib.properties.width - 16, h = lib.properties.height - 32;
+        const iw = this.slide_view_div.clientWidth - 16, ih = this.slide_view_div.clientHeight - 32;
+        let pRatio = window.devicePixelRatio || 1, xRatio = iw / w, yRatio = ih / h, sRatio = 1;
+        if (this.isResp) {
+          if ((this.respDim == 'width' && this.lastW == iw) || (this.respDim == 'height' && this.lastH == ih)) {
+            sRatio = this.lastS;
+          }
+          else if (!this.isScale) {
+            if (iw < w || ih < h)
+              sRatio = Math.min(xRatio, yRatio);
+          }
+          else if (this.scaleType == 1) {
             sRatio = Math.min(xRatio, yRatio);
+          }
+          else if (this.scaleType == 2) {
+            sRatio = Math.max(xRatio, yRatio);
+          }
         }
-        else if (this.scaleType == 1) {
-          sRatio = Math.min(xRatio, yRatio);
+        this.canvas.width = w * pRatio * sRatio;
+        this.canvas.height = (h * pRatio * sRatio) - 4;
+        this.canvas.style.width = this.dom_overlay_container.style.width = w * sRatio + 'px';
+        this.canvas.style.height = this.dom_overlay_container.style.height = h * sRatio + 'px';
+        if (stage) {
+          stage.scaleX = pRatio * sRatio;
+          stage.scaleY = pRatio * sRatio;
         }
-        else if (this.scaleType == 2) {
-          sRatio = Math.max(xRatio, yRatio);
-        }
-      }
-      this.canvas.width = w * pRatio * sRatio;
-      this.canvas.height = (h * pRatio * sRatio) - 4;
-      this.canvas.style.width = this.dom_overlay_container.style.width = w * sRatio + 'px';
-      this.canvas.style.height = this.dom_overlay_container.style.height = h * sRatio + 'px';
-      if (stage) {
-        stage.scaleX = pRatio * sRatio;
-        stage.scaleY = pRatio * sRatio;
-      }
-      this.lastW = iw; this.lastH = ih; this.lastS = sRatio;
-    } else {
-      let containDiv = this.iWin.document.getElementById('containDiv');
-      if (this.ifrm.clientHeight < this.ifrm.clientWidth){
-        containDiv.style.width = ( (this.ifrm.clientWidth - 70) ) + "px";
-        containDiv.style.height  = ( (this.ifrm.clientWidth * 0.6) - 100 ) + "px";
+        this.lastW = iw; this.lastH = ih; this.lastS = sRatio;
       } else {
-        containDiv.style.height = ( (this.ifrm.clientHeight - 70) ) + "px";
-        containDiv.style.width  = ( (this.ifrm.clientHeight * 1.667) - 100 ) + "px";
+        let containDiv = this.iWin.document.getElementById('containDiv');
+        if (this.ifrm.clientHeight < this.ifrm.clientWidth){
+          containDiv.style.width = ( (this.ifrm.clientWidth - 70) ) + "px";
+          containDiv.style.height  = ( (this.ifrm.clientWidth * 0.6) - 100 ) + "px";
+        } else {
+          containDiv.style.height = ( (this.ifrm.clientHeight - 70) ) + "px";
+          containDiv.style.width  = ( (this.ifrm.clientHeight * 1.667) - 100 ) + "px";
+        }
+        this.iWin.load();
       }
-      this.iWin.load();
+    } catch (error) {
     }
   }
 

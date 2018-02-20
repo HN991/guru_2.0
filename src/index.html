@@ -17,6 +17,20 @@
 
   <!-- Preventing Mobile browser pull-down refresh -->
   <script>
+    // disabling logs
+    function disableLog(fnc){
+        if(window['console'][fnc]){
+            window['console'][fnc] = function() {};
+        } 
+    }
+    disableLog('log');
+    disableLog('error');
+    disableLog('info');
+    disableLog('debug');
+    disableLog('warn');
+    disableLog('trace');
+    disableLog('assert');
+
     window.addEventListener('load', function() {
       var touchstartHandler = function(e) {
         if (e.touches.length != 1) return;

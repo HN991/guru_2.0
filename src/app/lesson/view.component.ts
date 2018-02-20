@@ -41,6 +41,7 @@ import { Unit } from '../models/unit.model';
 import { Lesson } from '../models/lesson.model';
 
 import { environment } from '../../environments/environment';
+import { Common } from '../services/common';
 
 @Component({
   selector: 'app-view',
@@ -99,7 +100,8 @@ export class ViewComponent implements AfterViewInit {
     private userdbService: UserdbService,
     public messageService: MessageService,
     private changeRef: ChangeDetectorRef,
-    private learningPointsService: LearningPointsService
+    private learningPointsService: LearningPointsService,
+    private common: Common
     ){
       this.subscriptions.push (
         this.pageService.route.subscribe(xpage => {
@@ -563,4 +565,6 @@ export class ViewComponent implements AfterViewInit {
   getOverlayNotpad(){
     // let pdata = this.pageService.getCurrentPageData();
   }
+
+
 }

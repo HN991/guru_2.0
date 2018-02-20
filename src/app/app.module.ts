@@ -53,6 +53,7 @@ import { ItemListComponent } from './components/sidebar/item-list/item-list.comp
 import { SearchComponent } from './components/search/search.component';
 import { HelpComponent } from './components/help/help.component';
 import { GamificationInfoComponent } from './components/gamification-info/gamification-info.component';
+import { Common } from './services/common';
 
 @NgModule(
   {
@@ -94,7 +95,8 @@ import { GamificationInfoComponent } from './components/gamification-info/gamifi
       PouchDBService,
       AlertService,
       LearningPointsService,
-      MessageService
+      MessageService,
+      Common,
     ],
     declarations: [
       AppComponent,

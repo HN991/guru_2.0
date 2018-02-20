@@ -16,6 +16,9 @@ import { BookmarkService } from '../components/bookmarks/service/bookmark.servic
 import { TagsService } from '../components/tags/service/tags-add-dialog.service';
 import { MessageService} from '../services/message.service';
 
+declare const device;
+declare const cordova;
+
 @Component({
   selector: 'app-textbook',
   templateUrl: './textbook.component.html',
@@ -87,6 +90,8 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
   c_lesson=0;
   pagename:string;
 
+  storageLocation:string = "";  
+
   constructor(
     private changeRef: ChangeDetectorRef,
     private route: ActivatedRoute,
@@ -123,6 +128,18 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
 
         setTimeout(() => { this.startComponent(); }, 400); 
       }));
+
+      if (window['mobilecheck']()){
+        console.log(device.platform);
+        switch (device.platform) {
+            case "Android":
+                this.storageLocation = 'file:///storage/emulated/0/';
+                break;
+            case "iOS":
+                this.storageLocation = cordova.file.documentsDirectory;
+                break;
+        }
+      }
   }
 
   createBreadCrumb(name){
@@ -226,13 +243,34 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
       setTimeout(()=>this.initBookPage());
     }
 
-    this.pageService.common.subscribe((ev:any)=>{
+    this.subscriptions.push(this.pageService.common.subscribe((ev:any)=>{
       if (ev.type == "share"){
-        window.open(this.imgURL, '_blank');
+        if (!window['mobilecheck']()){
+          window.open(this.imgURL, '_blank');
+        } else {
+          this.downloadFileToMobile(this.imgURL);
+        }
       }
-    });
+    }));
 
     this.compLoaded = true;
+  }
+
+  downloadFileToMobile(fileUri) {
+    window['resolveLocalFileSystemURL'](
+    fileUri,
+    (fileEntry) => {
+      let parentEntry = this.storageLocation + "Download";
+      fileEntry.copyTo(parentEntry, "newFile.pdf", ()=>{
+        console.log("File downloaded"); 
+      }, 
+      ()=>{
+        console.log("File downloaded error"); 
+      });
+    },
+    (e:any)=>{
+      console.log("File downloaded error"); 
+    });
   }
 
   ngOnDestroy() {

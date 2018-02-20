@@ -32,7 +32,9 @@
                 (click)="gotoSlide(i)" layout="row" tapSound="lesson">
                 <!--<span class="number" [ngClass]="{'active':currentSlide==i}">{{page.id}}</span>-->
                 <div id="img" flex="40"
-                [style.background-image]="page.type=='activity' || page.type=='interactive' ? 'url('+activiti_image+')' : 'url('+'assets/data/'+c_chapter+'/'+c_unit+'/'+c_lesson+'/'+page.id+'.png)'"
+                [style.background-image] = "page.type=='activity' || page.type=='interactive' ? 
+                'url(' + activiti_image + ')' : 
+                'url(' + common.getThumbnail(c_chapter,c_unit,c_lesson,page) + ')' "
                 ></div>
                 <span id="name" flex="60">
                     {{page.name}}
