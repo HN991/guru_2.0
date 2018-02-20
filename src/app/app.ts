@@ -134,7 +134,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
 
     this.questionBankDBService.init();
     this.interactiveDBService.init();
-    this.chapterInits();
+    //this.chapterInits();
 
     LogginService.loginEvent.subscribe((ev:any) => {
       if (ev.action == LogginService.EVENT_LOGIN){
@@ -191,12 +191,23 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
       });
 
       this.progress = AlertService.showProgress();
-      Promise.all([
+      let allpromises = [
         this.promiseLoadLocal,
         this.promiseLoadRemote,
         this.promiseChapterList,
         this.promiseCredentialTest
-      ]).then(result => {
+      ]
+
+      for (let i = 1; i <= 15; i++) {
+        let CQBService = new ChapterQuestionBankService();
+        CQBService.initialize(environment.subject + "_chap"+i+"_qb");
+        let ccx = CQBService.fetch().then(r=>{
+          //CQBService.close();
+        })
+        allpromises.push(ccx);
+      }
+
+      Promise.all(allpromises).then(result => {
         console.log('Completed : ' + ((new Date()).getTime()- this.start_time));
         this.progress.close();
         this.appLoading = false;

@@ -36,6 +36,7 @@ export class PouchDBService {
     public constructor() {
         PouchDB.plugin(upsert);
         PouchDB.plugin(PouchDBLoad);
+        PouchDB.plugin(PouchDBLoad);
     }
 
     public set databaseName(value:string){
@@ -90,7 +91,7 @@ export class PouchDBService {
                     this.database.replicate.from(environment.dbUrl + this.databaseName, {});
                     resolve(true);
                 }).catch(error => {
-                    console.log('Load local fail: ' + this.databaseName, error);
+                    console.log(`Load local fail: ${this.local} ${this.databaseName}`, error);
                     this.database.load(this.local).then(resp => {
                         resolve(true);
                     }).catch(err => {
