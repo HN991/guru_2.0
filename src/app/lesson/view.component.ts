@@ -47,7 +47,7 @@ import { Common } from '../services/common';
   selector: 'app-view',
   styleUrls: ['./view.component.scss'],
   templateUrl: './view.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
+  changeDetection: ChangeDetectionStrategy.Default,
 })
 export class ViewComponent implements AfterViewInit {
   loaded = false;
@@ -409,7 +409,7 @@ export class ViewComponent implements AfterViewInit {
     ref.data = item.data;
     this.loaded = false;
     this.subscriptions.push (ref.callBack.subscribe((_data) => { this.viewCallBack(_data); }));
-    this.changeRef.markForCheck();    
+    this.changeRef.markForCheck();
   }
 
   viewCallBack(_data){

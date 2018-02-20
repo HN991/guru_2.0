@@ -218,7 +218,7 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
     console.log('complete');
 
     this.callBack.emit({loaded: true});
-    this.changeRef.markForCheck();
+    this.changeRef.markForCheck();    
 
     if (evt != null){
       let queue, ssMetadata;
