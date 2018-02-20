@@ -218,7 +218,7 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
     console.log('complete');
 
     this.callBack.emit({loaded: true});
-    this.changeRef.markForCheck();    
+    this.changeRef.markForCheck();
 
     if (evt != null){
       let queue, ssMetadata;
@@ -287,6 +287,7 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
           stage.scaleY = pRatio * sRatio;
         }
         this.lastW = iw; this.lastH = ih; this.lastS = sRatio;
+        this.changeRef.markForCheck();
       } else {
         let containDiv = this.iWin.document.getElementById('containDiv');
         if (this.ifrm.clientHeight < this.ifrm.clientWidth){
@@ -297,6 +298,7 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
           containDiv.style.width  = ( (this.ifrm.clientHeight * 1.667) - 100 ) + "px";
         }
         this.iWin.load();
+        this.changeRef.markForCheck();
       }
     } catch (error) {
     }
