@@ -132,14 +132,14 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
 
         lib.properties.manifest = manifest;
 
-        const loader = new createjs.LoadQueue(false);
-        loader.installPlugin(createjs.Sound);
+        const xloader = new createjs.LoadQueue(false);
+        xloader.installPlugin(createjs.Sound);
         if (lib.properties.manifest.length > 0){
-          loader.addEventListener('fileload', handleFileLoad);
-          loader.addEventListener('complete', (evt) => this.handleComplete(evt));
+          xloader.addEventListener('fileload', handleFileLoad);
+          xloader.addEventListener('complete', (evt) => this.handleComplete(evt));
           //this.callBack.emit({loaded: true});    
           //this.changeRef.markForCheck();
-          loader.loadManifest(lib.properties.manifest);
+          xloader.loadManifest(lib.properties.manifest);
         } else {
           this.handleComplete();
           //this.callBack.emit({loaded: true});
