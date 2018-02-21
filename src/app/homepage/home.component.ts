@@ -97,7 +97,7 @@ export class HomeComponent implements AfterViewInit {
     setTimeout(()=>{
       let dialogRef = this.dialog.open(IntroComponent, {
         width: '80%',
-        height: '80%',
+        //height: '80%',
       });
       let s = dialogRef.afterClosed().subscribe(val => {
         if (doc !== undefined){
