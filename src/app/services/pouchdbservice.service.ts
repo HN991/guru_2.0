@@ -86,9 +86,9 @@ export class PouchDBService {
             }else if(this.local !== ''){
                 this.database = new PouchDB(this.databaseName);
                 this.database.load(this.local, {
-                    proxy: environment.dbUrl + this.databaseName,
+                    //proxy: environment.dbUrl + this.databaseName,
                 }).then(response => {
-                    this.database.replicate.from(environment.dbUrl + this.databaseName, {});
+                    //this.database.replicate.from(environment.dbUrl + this.databaseName, {});
                     resolve(true);
                 }).catch(error => {
                     console.log(`Load local fail: ${this.local} ${this.databaseName}`, error);
