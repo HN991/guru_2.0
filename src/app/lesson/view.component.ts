@@ -332,7 +332,13 @@ export class ViewComponent implements AfterViewInit {
     //return new Promise((resolve, reject) => {
       if (this.inAdaptiveSession) {
         //reject(false);
-        this._startNextSlide();
+        if(this.finalslideadaptive==true){
+            this.finalslideadaptive=false;
+                this.inAdaptiveSession=true;
+                this.viewCallBack("end");
+          }else{
+              this._startNextSlide();
+          }
         return;
       }
       this.questionBankService.find(this.c_chapter, this.c_unit, this.c_lesson, this.currentSlide + 1)
@@ -360,7 +366,14 @@ export class ViewComponent implements AfterViewInit {
           //this.inAdaptiveSession = false;
           //reject(false);
           //this.nextSlide();
-          this._startNextSlide();
+          if(this.finalslideadaptive==true){
+            this.finalslideadaptive=false;
+                this.inAdaptiveSession=true;
+               this.viewCallBack("end");
+          }else{
+              this._startNextSlide();
+          }
+          
         }
       //}).catch(()=>{
         //this.inAdaptiveSession = false;
@@ -369,11 +382,13 @@ export class ViewComponent implements AfterViewInit {
       });
     //});
   }
-
+finalslideadaptive =false;
   nextSlide(){
     if(this.type == 'lesson'){
       if (!this.inAdaptiveSession) {
         this.testAdaptive();
+      }else if(this.finalslideadaptive ==true){
+           this.viewCallBack("end");
       } else {
         this._startNextSlide();
       }
@@ -436,7 +451,13 @@ export class ViewComponent implements AfterViewInit {
           return doc;
         });
       }
+    
       if (this.currentSlide == this.lesson.content.length - 1){
+         if (this.type == 'lesson' && !this.inAdaptiveSession) {
+        this.finalslideadaptive=true;
+        this.testAdaptive();
+        return;
+      }
         const dialogRef = this.dialog.open(EndComponentDialog, {
           //height: '60%',
           //width: '60%'
