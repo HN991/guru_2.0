@@ -304,10 +304,11 @@ export class ViewComponent implements AfterViewInit {
         this.currentModule = this.loadComponent(new ContentItem(html5Component, {path: this.path, url: this.path + slide.data.url, id: slide.data.id, call: slide.data.call}));
         let s = 0;
         let ss = setInterval(()=>{
-          if  (s == 30){
+          if  (s == 10){
             this.changeRef.markForCheck();
             clearInterval(ss);
           }
+          s++;
         }, 300);
         break;
       case 'interactive':
