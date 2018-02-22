@@ -45,7 +45,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
   colorPalette: any = [];
   color = '255,200,0';
   GCO = 'multiply';
-  opacity = 0.01;
+  opacity = 0.1;
 
   slide_view_div: HTMLDivElement;
   canvas_wrapper: HTMLDivElement;
@@ -470,7 +470,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
   activate_brush(e){
     this.currentTool = '';
     this.currentLineWidth = 30;
-    this.opacity = 0.01;
+    this.opacity = 0.1;
     this.scrollable = false;
     this.GCO = 'multiply';
   }
@@ -638,7 +638,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
       this.drawLine(line.points,
         line.lineWidth,
         line.color,
-        line.opacity || 0.01,
+        line.opacity || 0.1,
         line.gco || 'multiply'
       );
     })
@@ -658,7 +658,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
     */    
   }
 
-  drawLine(points, lineWidth= 30, color = '255,200,0', opacity = 0.01, globalCompositeOperation){
+  drawLine(points, lineWidth= 30, color = '255,200,0', opacity = 0.1, globalCompositeOperation){
     this.ctx.beginPath();
     this.ctx.lineWidth = Math.max(2 , lineWidth * this.scaleX);
     this.ctx.strokeStyle = this.ctx.fillStyle = 'rgba(' + color + ',' + opacity + ')';

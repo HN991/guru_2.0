@@ -132,10 +132,6 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
       }
     }));
 
-    this.questionBankDBService.init();
-    this.interactiveDBService.init();
-    //this.chapterInits();
-
     LogginService.loginEvent.subscribe((ev:any) => {
       if (ev.action == LogginService.EVENT_LOGIN){
         this.afterLogin();
@@ -147,12 +143,44 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
       }
     });
 
+  }
+
+
+  //Message Recever function
+  ngAfterViewInit() {
+    window.addEventListener('resize', () => {
+      this.ngOnChanges();
+    });
+
+    setTimeout(() => {
+      this.ngOnChanges();
+    }, 1);
+
+    this.questionBankDBService.init();
+    this.interactiveDBService.init();
+    //this.chapterInits();
+
     this.prepaireApp().then(r=>{
       if (!this.userLoggerd) this.router.navigate(['login']);
       else this.afterLogin();
     }).catch(r=>{
       this.router.navigate(['login']);
     });
+
+
+    //Registering messageing service
+/*     console.log('Registering messageing service');
+    window['messageHandler'] = {
+      zone: this.zone,
+      componentFn: (value) => this.send(value),
+      component: this
+    };
+    window['comp'] = this;
+
+    //Injecting messageReceverJS
+    const script = document.createElement('script');
+    script.innerHTML = 'function sendToApp(data){window[\'messageHandler\'].zone.run(() => {window[\'messageHandler\'].component.send(data);})}';
+    document.getElementsByTagName('head')[0].appendChild(script); */
   }
 
   prepaireApp(){
@@ -385,30 +413,6 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     }
   }
 
-  //Message Recever function
-  ngAfterViewInit() {
-    window.addEventListener('resize', () => {
-      this.ngOnChanges();
-    });
-
-    setTimeout(() => {
-      this.ngOnChanges();
-    }, 1);
-
-    //Registering messageing service
-    console.log('Registering messageing service');
-    window['messageHandler'] = {
-      zone: this.zone,
-      componentFn: (value) => this.send(value),
-      component: this
-    };
-    window['comp'] = this;
-
-    //Injecting messageReceverJS
-    const script = document.createElement('script');
-    script.innerHTML = 'function sendToApp(data){window[\'messageHandler\'].zone.run(() => {window[\'messageHandler\'].component.send(data);})}';
-    document.getElementsByTagName('head')[0].appendChild(script);
-  }
 
   send(value) {
       console.log('calledFromOutside ' + value);
