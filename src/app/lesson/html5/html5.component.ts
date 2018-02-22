@@ -26,7 +26,7 @@ declare var stage;
   selector: 'html5-comp',
   templateUrl: './html5.html',
   styleUrls: ['./html5.scss'],
-  changeDetection: ChangeDetectionStrategy.Default
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class html5Component implements ContentComponentInterface, AfterViewInit, OnDestroy {
   @Input() data: any;
