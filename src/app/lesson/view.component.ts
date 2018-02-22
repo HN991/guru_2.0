@@ -42,12 +42,13 @@ import { Lesson } from '../models/lesson.model';
 
 import { environment } from '../../environments/environment';
 import { Common } from '../services/common';
+import { setInterval } from 'core-js/library/web/timers';
 
 @Component({
   selector: 'app-view',
   styleUrls: ['./view.component.scss'],
   templateUrl: './view.component.html',
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ViewComponent implements AfterViewInit {
   loaded = false;
@@ -301,6 +302,13 @@ export class ViewComponent implements AfterViewInit {
           this.path = `assets/data/${this.tmpUrl}`;
         }
         this.currentModule = this.loadComponent(new ContentItem(html5Component, {path: this.path, url: this.path + slide.data.url, id: slide.data.id, call: slide.data.call}));
+        let s = 0;
+        let ss = setInterval(()=>{
+          if  (s == 30){
+            this.changeRef.markForCheck();
+            clearInterval(ss);
+          }
+        }, 300);
         break;
       case 'interactive':
         if (this.type == 'activities') {
