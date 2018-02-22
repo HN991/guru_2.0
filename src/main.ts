@@ -17,13 +17,13 @@ if (environment.production) {
   enableProdMode();
 } else {
   // disabling logs  
-  disableLog('log');
+  /* disableLog('log');
   disableLog('error');
   disableLog('info');
   disableLog('debug');
   disableLog('warn');
   disableLog('trace');
-  disableLog('assert');
+  disableLog('assert'); */
 }
 platformBrowserDynamic().bootstrapModule(AppModule).catch(err => console.log(err));
 
