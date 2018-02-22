@@ -149,7 +149,7 @@ export class ViewComponent implements AfterViewInit {
           this.lesson = l;
           for(let i=0; i < l.content.length; i++){
             let e = l.content[i];
-            if (this.type == 'activities' && (e.type == "activity" || (e.activity === true && e.activity !== undefined))){
+            if (this.type == 'activities' && (e.type == "activity" || (e.activity === true && e.activity !== undefined) || e.type == "interactive")){
               this.activityFound = true;
               break;
             }

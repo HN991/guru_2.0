@@ -62,4 +62,4 @@ phonegap/www
 data
 /data
 node_modules.zip
-/question
+/src/assets/question
