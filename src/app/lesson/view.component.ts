@@ -312,7 +312,7 @@ export class ViewComponent implements AfterViewInit {
           { data:slide.data, 
             c_chapter:this.c_chapter, c_unit:this.c_unit, 
             c_lesson: slide.lesson ? slide.lesson : this.c_lesson, 
-            currentSlide: slide.currentSlide !== undefined ? slide.currentSlide + 1 : this.currentSlide }));
+            currentSlide: (slide.currentSlide !== undefined ? slide.currentSlide : this.currentSlide) + 1 }));
         break;
     }
 
