@@ -78,7 +78,9 @@
   <translation id="loginHeaderTxt" desc="Login text" meaning="ng2.template">உட் செல்</translation>
   <translation id="loginSubHedTxt" desc="Login sub header text" meaning="ng2.template">நீங்கள் இணையம் மூலம் உட்செல்ல இணைய வசதி அவசியம் என்பதை கருத்திற் கொள்ளுங்கள்.</translation>
   <translation id="loginBtnEnter" desc="Login button text" meaning="ng2.template">உறுதி செய்</translation>
-  <translation id="loginBtnGuestReg" desc="Register guest button text" meaning="ng2.template">விருந்தினர் கணக்கு</translation>
+  <translation id="guestLoginDescription" desc="Register guest button description" meaning="ng2.template">
+நீங்கள் இணையத்துடன் இணைக்கப்படவில்லை என்றால்,</translation>
+  <translation id="loginBtnGuestReg" desc="Register guest button text" meaning="ng2.template">தயவுசெய்து இங்கே செல்லவும்</translation>
   <translation id="loginHedMsg" desc="Login button text" meaning="ng2.template">உங்களுக்கு கணக்கு இல்லையா?</translation>
   <translation id="loginBtnReg" desc="Register button text" meaning="ng2.template">பதிவு</translation>
   <translation id="regBtnTxt" desc="Register button text" meaning="ng2.template">பதிவு</translation>
@@ -87,7 +89,6 @@
   <translation id="loginPwdTxt" meaning="Password text">இரகசியச் சொல்</translation>
   <translation id="dialogBkmarkNameTxt" meaning="Dialog bookmark name text">பெயர்</translation>
   <translation id="finalExam" meaning="Final Exam">இறுதி பரீட்சை</translation>
-  <translation id="mainHeaderTxt" meaning="Main header text">
-முதல் Smart Textbook இடம் வரவேற்கிறோம்</translation>
+  <translation id="mainHeaderTxt" meaning="Main header text">முதல் Smart Textbook இடம் வரவேற்கிறோம்</translation>
   <translation id="profilePrgrsTabText" meaning="Progress text">செயற்பாடு</translation>
 </translationbundle>

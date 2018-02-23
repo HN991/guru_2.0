@@ -73,6 +73,7 @@
     .login-tittle {
       font-size: 20px;
       font-weight: 500;
+      margin: 15px 0;
     }
 
     .login-options {
@@ -155,6 +156,7 @@
       margin: 25px auto;
       width: 100%;
       font-weight: 400;
+      margin-top: 10px
     }
   }
 
@@ -264,6 +266,18 @@
 
 }
 
+.loginform {
+  position: relative;
+  .guestarea{
+    background-color: rgba(33,33,33,0.5);
+    width: 100%;
+    height: 60px;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    padding-top: 19px;
+  }
+}
 
 //@media only screen and (max-width: 767px) {
 //  #login {

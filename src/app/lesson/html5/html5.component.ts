@@ -266,8 +266,8 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
     try {
       if (this.isJS){
         if (typeof(lib) == 'undefined' && !this.slide_view_div) return;
-        const w = lib.properties.width - 16, h = lib.properties.height - 32;
-        const iw = this.slide_view_div.clientWidth - 16, ih = this.slide_view_div.clientHeight - 32;
+        const w = lib.properties.width, h = lib.properties.height;
+        const iw = this.slide_view_div.clientWidth - 36, ih = this.slide_view_div.clientHeight - 52;
         let pRatio = window.devicePixelRatio || 1, xRatio = iw / w, yRatio = ih / h, sRatio = 1;
         if (this.isResp) {
           if ((this.respDim == 'width' && this.lastW == iw) || (this.respDim == 'height' && this.lastH == ih)) {
@@ -285,7 +285,7 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
           }
         }
         this.canvas.width = w * pRatio * sRatio;
-        this.canvas.height = (h * pRatio * sRatio) - 4;
+        this.canvas.height = (h * pRatio * sRatio);
         this.canvas.style.width = this.dom_overlay_container.style.width = w * sRatio + 'px';
         this.canvas.style.height = this.dom_overlay_container.style.height = h * sRatio + 'px';
         if (stage) {
@@ -298,10 +298,10 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
         let containDiv = this.iWin.document.getElementById('containDiv');
         if (this.ifrm.clientHeight < this.ifrm.clientWidth){
           containDiv.style.width = ( (this.ifrm.clientWidth - 70) ) + "px";
-          containDiv.style.height  = ( (this.ifrm.clientWidth * 0.6) - 100 ) + "px";
+          containDiv.style.height  = ( (this.ifrm.clientWidth * 0.6) - 170 ) + "px";
         } else {
           containDiv.style.height = ( (this.ifrm.clientHeight - 70) ) + "px";
-          containDiv.style.width  = ( (this.ifrm.clientHeight * 1.667) - 100 ) + "px";
+          containDiv.style.width  = ( (this.ifrm.clientHeight * 1.667) - 170 ) + "px";
         }
         this.iWin.load();
         this.changeRef.markForCheck();
