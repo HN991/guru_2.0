@@ -179,6 +179,15 @@ done_btn(){
         }
       }
       
+      if(!this.review){
+        if(this.finalfeedback>0){
+          this.end_goback();
+        }else{
+          this.end();
+        }
+      }else{
+        this.correctImagesrc = "assets/question/buttonGroup/theme1/correctAnswer.png";
+      }
     }else{
 
           let c =document.getElementById("confirm-alert");
@@ -192,15 +201,6 @@ done_btn(){
           
     }
 
-    if(!this.review){
-      if(this.finalfeedback>0){
-        this.end_goback();
-      }else{
-        this.end();
-      }
-    }else{
-       this.correctImagesrc = "assets/question/buttonGroup/theme1/correctAnswer.png";
-    }
 }
 
 correct_answer(){

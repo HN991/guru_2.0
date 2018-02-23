@@ -10,7 +10,7 @@
         <div *ngFor="let feedbackBox of data.feedbackBoxes" id={{feedbackBox.id}} class='container question-feedback-box' [style.left]="feedbackBox.left*scale+'px'" [style.top]="feedbackBox.top*scale+'px'" [style.width]="feedbackBox.width*scale+'px'" [style.height]="feedbackBox.height*scale+'px'"  [style.padding]="feedbackBox.padding*scale+'px'"></div>
       </div>
 
-    <img id="doneImage" *ngIf="!this.review" (click)="done_btn()" class="done-img" [style.width]="(doneImage.width*scale)+'px'" [style.height]="(doneImage.height*scale)+'px'" [style.top]="doneImage.top*scale+'px'" [style.left]="doneImage.left*scale+'px'" src="assets/question/short-answer/{{data.questionid}}/confirm.png">
+    <!--<img id="doneImage" *ngIf="!this.review" (click)="done_btn()" class="done-img" [style.width]="(doneImage.width*scale)+'px'" [style.height]="(doneImage.height*scale)+'px'" [style.top]="doneImage.top*scale+'px'" [style.left]="doneImage.left*scale+'px'" src="assets/question/short-answer/{{data.questionid}}/confirm.png">-->
     </div>
     <md-chip class="button-groups-alert" id ="confirm-alert"
         color="accent"
@@ -19,28 +19,28 @@
         >
         The Activity is incomplete, Try again
       </md-chip>
-  <div *ngIf="this.review" class="button-group"  [style.width]="contentDivWidth+'px'" [style.height]="(buttonGroup.height*buttonScale)+'px'" [style.background-image]="'url(assets/question/buttonGroup/theme1/buttonConnector.png)'">
+  <div  class="button-group"  [style.width]="contentDivWidth+'px'" [style.height]="(buttonGroup.height*buttonScale)+'px'" [style.background-image]="'url(assets/question/buttonGroup/theme1/buttonConnector.png)'">
    <div class="button-groups-button-div"
    [style.width]="(data.mainImage.width*buttonScale)+'px'">
         <img  class="button-mainImg"
          [style.width]="(data.mainImage.width*buttonScale)+'px'"
          src="assets/question/buttonGroup/theme1/buttonImg.png">
 
-    <img  (click)="back()" class="button-groups-button" tapSound="lesson" tapSound="lesson"
+    <img  (click)="back()" *ngIf="this.review" class="button-groups-button" tapSound="lesson"
           [style.width]="(buttonGroup.back.width*buttonScale)+'px'"
           [style.height]="(buttonGroup.back.height*buttonScale)+'px'"
           [style.top]="buttonGroup.back.top*buttonScale+'px'"
           [style.left]="buttonGroup.back.left*buttonScale+'px'"
           [src]="backImagesrc" >
 
-      <img  (click)="next()" class="button-groups-button" [ngClass]="{'btn-disabled':data.next}" tapSound="lesson"
+      <img  (click)="next()" *ngIf="this.review" class="button-groups-button" [ngClass]="{'btn-disabled':data.next}" tapSound="lesson"
             [style.width]="(buttonGroup.next.width*buttonScale)+'px'"
             [style.height]="(buttonGroup.next.height*buttonScale)+'px'"
             [style.top]="buttonGroup.next.top*buttonScale+'px'"
             [style.left]="buttonGroup.next.left*buttonScale+'px'"
             src="assets/question/buttonGroup/theme1/next.png">
 
-       <img   (click)="finished_btn()" *ngIf="data.next" class="button-groups-button" tapSound="lesson"
+       <img   (click)="finished_btn()" *ngIf="data.next && this.review" class="button-groups-button" tapSound="lesson"
             [style.width]="(buttonGroup.next.width*buttonScale)+'px'"
             [style.height]="(buttonGroup.next.height*buttonScale)+'px'"
             [style.top]="buttonGroup.next.top*buttonScale+'px'"
@@ -57,7 +57,7 @@
 
 
 
-      <img  class="button-groups-button" (click)="correct_answer()" tapSound="lesson"
+      <img  class="button-groups-button" (click)="correct_answer()" *ngIf="this.review" tapSound="lesson"
             [style.width]="(buttonGroup.correctAnswer.width*buttonScale)+'px'"
             [style.height]="(buttonGroup.correctAnswer.height*buttonScale)+'px'"
             [style.top]="buttonGroup.correctAnswer.top*buttonScale+'px'"
