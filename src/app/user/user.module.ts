@@ -5,6 +5,7 @@ import { MaterialModule } from '@angular/material';
 import { RegisterComponent } from './register/register.component';
 import { PouchDBService } from '../services/pouchdbservice.service';
 import { LogginService } from '../services/loggin.service';
+import { CommonUserSettingsService } from '../services/common-user-settings.service';
 
 import { UserLoginRoutingModule, UserRegisterRoutingModule } from './user.routing';
 import { DirectivesModule } from '../directives/directives.module';
@@ -23,7 +24,8 @@ import { DirectivesModule } from '../directives/directives.module';
   ],
   providers: [
     PouchDBService,
-    LogginService
+    LogginService,
+    CommonUserSettingsService,
   ]
 })
 export class UserModule { }

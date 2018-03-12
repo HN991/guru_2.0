@@ -5,6 +5,7 @@ import { UserdbService } from '../../services/userdb.service';
 import { MessageService } from '../../services/message.service';
 import { Ng2ImgMaxService } from 'ng2-img-max';
 import { DomSanitizer } from '@angular/platform-browser';
+import { CommonUserSettingsService } from '../../services/common-user-settings.service';
 
 @Component({
   selector: 'app-edit-dialog',
@@ -24,9 +25,11 @@ export class EditDialogComponent implements OnInit {
   grade;
   selectedValue;
   password;
+  passhint;
 
   pwderr;
   oldpwderr;
+  hinterr;
   fnameerr;
   emailerr;
   schoolerr;
@@ -69,7 +72,7 @@ unameerr:any;
     const _this = this;
     reader.onload = (e:any) => {
       _this.image = e.target.result;
-      _this.changeRef.markForCheck();      
+      _this.changeRef.markForCheck();
     };
     reader.readAsDataURL(file);
   }
@@ -79,6 +82,8 @@ unameerr:any;
     this.email = (<HTMLInputElement>document.getElementById('email')).value; 
     this.school = (<HTMLInputElement>document.getElementById('school')).value; 
     this.birthday = (<HTMLInputElement>document.getElementById('bday')).value; 
+
+    this.passhint = (<HTMLInputElement>document.getElementById('hint')).value; 
     
     if(this.gradeerr ==false || this.gradeerr== ""){
       this.grade = (<HTMLInputElement>document.getElementById('grade')).value; 
@@ -124,6 +129,8 @@ unameerr:any;
       password: undefined,
       newPassword:undefined
     }
+
+    CommonUserSettingsService.setPasswordHint(uname, this.passhint);    
 
     if(this.changePasswd && this.password) data.password = data.newPassword = this.password;
 

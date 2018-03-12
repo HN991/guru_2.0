@@ -117,6 +117,7 @@ export const environment = {
     'old_password' : 'පැරණි මුරපදය',
     're_password' : 'මුරපදය යළි ටයිප් කරන්න',
     'new_password' : 'නව මුරපදය',
+    'pass_hint' : 'මුරපද ඉගිය',
     'register_profile' : 'ලියාපදිංචි වන්න',
     'user_name' : 'පරිශීලක නම *',
     'password' : 'මුරපදය',

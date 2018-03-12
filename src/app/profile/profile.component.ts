@@ -21,6 +21,7 @@ import { Lesson } from '../models/lesson.model';
 import { MessageService } from '../services/message.service';
 import { ProfileModule } from './profile.module';
 import { GamificationInfoComponent } from '../components/gamification-info/gamification-info.component';
+import { CommonUserSettingsService } from '../services/common-user-settings.service';
 @Component({
   selector: 'app-profile',
   templateUrl: './profile.component.html',
@@ -311,7 +312,9 @@ export class ProfileComponent implements OnInit {
       dialogRef.componentInstance.birthday = user.birthday;
       dialogRef.componentInstance.grade = user.grade;
       dialogRef.componentInstance.image = user.image;
-
+      CommonUserSettingsService.getPasswordHint(user.userName).then((r:any)=>{
+        dialogRef.componentInstance.passhint = r;
+      });
       let ds = dialogRef.afterClosed().subscribe(val => {
         this.changeRef.markForCheck();
         ds.unsubscribe();

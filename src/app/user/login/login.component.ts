@@ -3,6 +3,7 @@ import { Router, ActivatedRoute, Params } from '@angular/router';
 import { LogginService } from '../../services/loggin.service';
 import { AlertService } from '../../services/alert/alert.service'
 import { MessageService } from '../../services/message.service';
+import { CommonUserSettingsService } from '../../services/common-user-settings.service';
 
 @Component({
   selector: 'app-login',
@@ -14,6 +15,7 @@ export class LoginComponent implements OnInit {
   email = '';
   password = '';
   errormsg = '';
+  hint = '';
   checkConnection =true;
   constructor(
     private router: Router,
@@ -59,6 +61,7 @@ export class LoginComponent implements OnInit {
           } else if (data === 500) {
             this.errormsg = MessageService.get('unkown_error');
           }
+
         }
         this.changeRef.markForCheck();
         progress.close();
@@ -67,6 +70,10 @@ export class LoginComponent implements OnInit {
         this.errormsg = MessageService.get('check_username_or_password');
         this.changeRef.markForCheck();
         progress.close();
+        CommonUserSettingsService.getPasswordHint(uname).then((r:any)=>{
+          this.hint = r;
+          this.changeRef.markForCheck();        
+        });
       });
     }
   }

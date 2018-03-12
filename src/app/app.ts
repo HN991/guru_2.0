@@ -30,6 +30,7 @@ import { AppDefaultsService } from './services/app-defaults.service';
 import { QuestionBankDBService } from './services/questionbank.dbservice.service'
 
 import * as PouchDB from 'pouchdb';
+const Pouch: PouchDB.Static = (PouchDB as any).default;
 
 @Component({
   selector: 'app-root',
@@ -169,18 +170,19 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
 
 
     //Registering messageing service
-/*     console.log('Registering messageing service');
-    window['messageHandler'] = {
-      zone: this.zone,
-      componentFn: (value) => this.send(value),
-      component: this
-    };
-    window['comp'] = this;
+    /*     console.log('Registering messageing service');
+      window['messageHandler'] = {
+        zone: this.zone,
+        componentFn: (value) => this.send(value),
+        component: this
+      };
+      window['comp'] = this;
 
-    //Injecting messageReceverJS
-    const script = document.createElement('script');
-    script.innerHTML = 'function sendToApp(data){window[\'messageHandler\'].zone.run(() => {window[\'messageHandler\'].component.send(data);})}';
-    document.getElementsByTagName('head')[0].appendChild(script); */
+      //Injecting messageReceverJS
+      const script = document.createElement('script');
+      script.innerHTML = 'function sendToApp(data){window[\'messageHandler\'].zone.run(() => {window[\'messageHandler\'].component.send(data);})}';
+      document.getElementsByTagName('head')[0].appendChild(script); 
+    */
   }
 
   prepaireApp(){
@@ -250,10 +252,12 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     });
   }
 
+  loginRetries = 0;
   afterLogin(){
+    this.loginRetries++;
     let progress = AlertService.showProgress();
     const databaseName = 'userdb-' + UserdbService.hexencode(LogginService.userData.userName);
-    const db = new PouchDB(databaseName);
+    const db = new Pouch(databaseName);
     console.log('User Replicating');
     if (LogginService.userData.userName == "guest"){
       this.finishedLogin();
@@ -261,18 +265,28 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     } else 
       db.replicate.from(environment.dbUrl + databaseName, {live: false})
       .on('complete', (info) => {
-        console.log('Login Complete');      
+        console.log('Login Complete');
         db.close();
         this.finishedLogin();
         progress.close();
       })
       .on('denied', (err) => {
         // a document failed to replicate (e.g. due to permissions)
-        console.log(err);        
+        console.log(err);
+        db.close();
+        progress.close();
+        if (this.loginRetries > 3){
+          this.finishedLogin();
+        } else this.afterLogin();  //retry
       })
       .on('error', (err) => {
         // handle error
         console.log(err);
+        db.close();
+        progress.close();
+        if (this.loginRetries > 3){
+          this.finishedLogin();
+        } else this.afterLogin();  //retry
       });
   }
 

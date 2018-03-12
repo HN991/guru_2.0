@@ -117,6 +117,7 @@ export const environment = {
     'old_password' : 'Old Password',
     're_password' : 'Retype the Password',
     'new_password' : 'New Password',
+    'pass_hint' : 'Password hint',
     'register_profile' : 'Register',
     'user_name' : 'Username *',
     'password' : 'Password',

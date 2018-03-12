@@ -117,6 +117,7 @@ export const environment = {
     'old_password' : 'பழைய இரகசியச்  சொல் ',
     're_password' : 'இரகசியச் சொல்லை மீண்டும் இடவும்',
     'new_password' : 'புதிய இரகசியச் சொல்',
+    'pass_hint' : 'கடவுச்சொல் குறிப்பை',
     'register_profile' : 'பதிவு',
     'user_name' : 'கணக்குப் பெயர் *',
     'password' : 'இரகசியச் சொல்',
