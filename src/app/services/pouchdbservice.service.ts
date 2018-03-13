@@ -218,7 +218,7 @@ export class PouchDBService {
     }
 
     public guestUserSync(){
-        const userdbguest = PouchDB.replicate('userdb-guest', environment.dbUrl + this.databaseName, {
+        const userdbguest = Pouch.replicate('userdb-guest', environment.dbUrl + this.databaseName, {
             live: true
            }).on('complete',function(info){
                //console.log('Userdb replication finish',info);

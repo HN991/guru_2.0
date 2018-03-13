@@ -1,6 +1,9 @@
-import { ChangeDetectionStrategy, Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter, 
+  ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import { List } from 'immutable';
 import { MessageService} from '../../../services/message.service';
+import { Lesson } from '../../../models/lesson.model';
+import { Content } from '../../../services/coursedb.service';
 
 @Component({
   selector: 'home-lesson-item',
@@ -12,12 +15,32 @@ export class LessonItemComponent implements OnInit {
 
   @Input() lessons: List<any>;
   @Input() selected:any;
+  
+  disabled:string = "disabled=\"disabled\"";
+  hasActivity = false;
 
   @Output() itemClick = new EventEmitter();
 
-  constructor(public messageService: MessageService) { }
+  constructor(public messageService: MessageService, private changeRef: ChangeDetectorRef  ) { }
 
-  ngOnInit() {}
+  ngOnInit() {
+    let tmp = List<Lesson>();
+
+    this.lessons.forEach((elem:Lesson) => {
+      this.hasActivity = false;
+      elem.content.forEach((cont:any) => {
+        if (!this.hasActivity && (cont.type == "activity" || cont.type == "interactive") ){
+          this.hasActivity = true;
+          return;
+        }
+      });
+
+      elem = elem.setDisabled( !this.hasActivity );
+      tmp = tmp.push(elem);
+    });
+    this.lessons = tmp;
+    this.changeRef.markForCheck();
+  }
 
   startExam(id){
     this.itemClick.emit(['exam',id]);
@@ -34,7 +57,5 @@ export class LessonItemComponent implements OnInit {
   expandedEvent(id){
     this.itemClick.emit(['expand',id]);
   }
-
-
 
 }

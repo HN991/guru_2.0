@@ -60,7 +60,7 @@
           </div>
           <div class="button-wrap" flex>
           <!--Activity-->
-          <button md-raised-button class="text-upper" (click)="startActivities(lesson.id)" tapSound="button">
+          <button md-raised-button class="text-upper" [ngClass]="{'disabled':lesson.disabled}" (click)="lesson.disabled ? return : startActivities(lesson.id)" tapSound="button">
             <img src="assets/icons/activity.gif" />
             <!--<img *ngIf="SVGRect == 'undefined'" src="assets/icons/activity.gif" />
             <div *ngIf="SVGRect != 'undefined'" class="svg img-activity"></div>-->
