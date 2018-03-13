@@ -8,6 +8,8 @@
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center;
+  background-position-x: center;
+  background-position-y: bottom;
   height: 100%;
   display: table;
   display: -moz-inline-grid;
@@ -226,8 +228,10 @@
 
   #login {
     background-size: cover;
-    background-position: left;
     //padding-bottom: 20px;
+    background-position: left;
+    background-position-x: 15%;
+    background-position-y: bottom;
 
     .content {
       display: none;
