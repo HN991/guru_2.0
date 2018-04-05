@@ -33,7 +33,7 @@
       box-shadow: none;
       &:hover{
         &, span{
-          background-color: #5d128a !important;
+          background-color: transparent !important;
           font-weight: 600;
           color: #ffffff
         }
@@ -60,7 +60,7 @@
 
         &:hover{
           &, span{
-            background-color: rgba(0, 0, 0, 0.12) !important;
+            background-color: transparent !important;
             font-weight: normal;
             color: initial;
           }
