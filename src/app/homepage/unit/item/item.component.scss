@@ -108,6 +108,7 @@
             padding: 0;
             &.disabled{
               background-color: rgba(0, 0, 0, 0.12);
+              opacity: 0.3;
               //color: rgba(0, 0, 0, 0.38);
 
               &::before{
@@ -118,6 +119,10 @@
                 top: 0;
                 width: 100%;
                 height: 100%;
+              }
+              img{
+                -webkit-filter: grayscale(100%); /* Safari 6.0 - 9.0 */
+                filter: grayscale(100%);
               }
             }
             md-icon {

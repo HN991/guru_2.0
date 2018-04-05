@@ -1,733 +1,770 @@
 {
-  "_id": "chapter_4",
-  "units": [{
-      "id": 1,
-      "name": " යාන්ත‍්‍රික තරංග",
-      "color": "#ff0000",
-      "lessons": [{
-          "id": 1,
-          "color": "#62ff00",
-          "name": "හැඳින්වීම ",
-          "exam": [],
-          "shortnote": 1,
-          "textbook": 5,
-          "activity": [],
-          "content": [{
-              "id": "1",
-              "name": "",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_01.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "2",
-              "name": " තරංග - හැඳින්වීම ",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_02.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            }
-
-          ]
-        },
-        {
-          "id": 2,
-          "color": "#62ff00",
-          "name": "යාන්ත‍්‍රික තරංග",
-          "exam": [],
-          "shortnote": 1,
-          "textbook": 5,
-          "activity": [],
-          "content": [{
-              "id": "1",
-              "name": "යාන්ත‍්‍රික තරංග - හැඳින්වීම",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_03.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "2",
-              "name": "යාන්ත‍්‍රික තරංග - හැඳින්වීම",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_04.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "3",
-              "name": "යාන්ත‍්‍රික තරංග වර්ගීකරණය",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_05.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "4",
-              "name": "තීර්යක් තරංග",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_06.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "5",
-              "name": "තීර්යක් තරංග",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_07.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "6",
-              "name": "තීර්යක් තරංග",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_8.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "7",
-              "name": "අන්වායාම තරංග",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_9.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "8",
-              "name": "ක්‍රියාකාරකම",
-              "type": "interactive",
-              "data": {
-                "type": "dnd",
-                "count": 5
-              }
-            }
-          ]
-        },
-        {
-          "id": 3,
-          "color": "#62ff00",
-          "name": "තීර්යක් තරංග සහ අන්වායාම තරංග",
-          "exam": [],
-          "shortnote": 1,
-          "textbook": 5,
-          "activity": [],
-          "content": [{
-              "id": "1",
-              "name": "තීර්යක් තරංග සහ අන්වායාම තරංග",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_11.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "2",
-              "name": "තීර්යක් තරංග සහ අන්වායාම තරංග",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_12.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "3",
-              "name": "තීර්යක් තරංග සහ අන්වායාම තරංග",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_13.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "4",
-              "name": "තරංග චලිතය හා සම්බන්ධ භෞතික රාශි",
-              "type": "activity",
-              "data": {
-                "url": [{
-                  "id": "slide_14",
-                  "url": "html5/slide_14/slide_14.js",
-                  "call": "slide_14"
-                }]
-              }
-            },
-            {
-              "id": "5",
-              "name": "යාන්ත‍්‍රික තරංග- සාරාංශය",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_15.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            }
-          ]
-        },
-        {
-          "id": 4,
-          "color": "#62ff00",
-          "name": "ක්‍රියාකාරකම",
-          "exam": [],
-          "hide":true,
-          "shortnote": 1,
-          "textbook": 5,
-          "activity": [],
-          "content": [{
-              "id": "1",
-              "name": "ක්‍රියාකාරකම",
-              "type": "interactive",
-              "activity": true,              
-              "data": {
-                "type": "yesno",
-                "count": 5
-              }
-            },
-            {
-              "id": "2",
-              "activity": true,              
-              "name": "ක්‍රියාකාරකම",
-              "type": "interactive",
-              "data": {
-                "type": "mcq",
-                "count": 5
-              }
-            },
-            {
-              "id": "3",
-              "name": "ක්‍රියාකාරකම",
-              "activity": true,              
-              "type": "interactive",
-              "data": {
-                "type": "yesno",
-                "count": 5
-              }
-            },
-            {
-              "id": "4",
-              "activity": true,              
-              "name": "ක්‍රියාකාරකම",
-              "type": "interactive",
-              "data": {
-                "type": "dnd",
-                "count": 5
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": 2,
-      "name": " විද්‍යුත් චුම්බක තරංග  ",
-      "color": "#ff0000",
-      "lessons": [{
-          "id": 1,
-          "color": "#62ff00",
-          "name": "හැඳින්වීම ",
-          "exam": [],
-          "shortnote": 1,
-          "textbook": 5,
-          "activity": [],
-          "content": [{
-              "id": "1",
-              "name": "",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_01.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "2",
-              "name": "විද්‍යුත් චුම්බක තරංග - හැඳින්වීම ",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_02.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "3",
-              "name": "විද්‍යුත් චුම්බක තරංග - හැඳින්වීම ",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_03.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "4",
-              "name": "විද්‍යුත් චුම්බක තරංග - හැඳින්වීම  ",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_04.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            }
-          ]
-        },
-        {
-          "id": 2,
-          "color": "#62ff00",
-          "name": "විද්‍යුත් චුම්බක තරංග",
-          "exam": [],
-          "shortnote": 1,
-          "textbook": 5,
-          "activity": [],
-          "content": [{
-              "id": "1",
-              "name": "විද්‍යුත් චුම්බක වර්ණාවලිය සහ විද්‍යුත් චුම්බක තරංගවල භාවිතයන් ",
-              "type": "activity",
-              "data": {
-                "url": [{
-                  "id": "slide_05",
-                  "url": "html5/slide_05/slide_05.js",
-                  "call": "slide_05"
-                }]
-              }
-            },
-            {
-              "id": "2",
-              "name": "විද්‍යුත් චුම්බක තරංග- සාරංශය",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_06.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            }
-          ]
-        },
-        {
-          "id": 3,
-          "color": "#62ff00",
-          "name": "ක්‍රියාකාරකම",
-          "hide":true,
-          "exam": [],
-          "shortnote": 1,
-          "textbook": 5,
-          "activity": [],
-          "content": [{
-              "id": "1",
-              "name": "ක්‍රියාකාරකම",
-              "activity": true,              
-              "type": "interactive",
-              "data": {
-                "type": "yesno",
-                "count": 5
-              }
-            },
-            {
-              "id": "2",
-              "name": "ක්‍රියාකාරකම",
-              "activity": true,              
-              "type": "interactive",
-              "data": {
-                "type": "mcq",
-                "count": 5
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": 3,
-      "name": " ධ්වනි තරංග",
-      "color": "#ff0000",
-      "lessons": [{
-          "id": 1,
-          "color": "#62ff00",
-          "name": "හැඳින්වීම ",
-          "exam": [],
-          "shortnote": 1,
-          "textbook": 5,
-          "activity": [],
-          "content": [{
-              "id": "1",
-              "name": "",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_01.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "2",
-              "name": " ධ්වනිය - හැඳින්වීම ",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_02.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            }
-
-          ]
-        },
-        {
-          "id": 2,
-          "color": "#62ff00",
-          "name": "ධ්වනි තරංග ප‍්‍රචාරණය හා ධ්වනියේ වේගය",
-          "exam": [],
-          "shortnote": 1,
-          "textbook": 5,
-          "activity": [],
-          "content": [{
-              "id": "1",
-              "name": "ධ්වනි තරංග ප‍්‍රචාරණය",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_03.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "2",
-              "name": "ධ්වනි තරංග ප‍්‍රචාරණය",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_04.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "3",
-              "name": "ධ්වනිය ප‍්‍රචාරණයට මාධ්‍යයක් අවශ්‍ය බව පෙන්වීම- ක්‍රියාකාරකම ",
-              "type": "activity",
-              "data": {
-                "url": [{
-                  "id": "slide_05",
-                  "url": "html5/slide_05/slide_05.js",
-                  "call": "slide_05"
-                }]
-              }
-            },
-            {
-              "id": "4",
-              "name": "ධ්වනිය ප‍්‍රචාරණයට මාධ්‍යයක් අවශ්‍ය බව පෙන්වීම",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_06.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "5",
-              "name": "ධ්වනියේ වේගය",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_07.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            }
-          ]
-        },
-        {
-          "id": 3,
-          "color": "#62ff00",
-          "name": "ධ්වනි ලාක්ෂණික",
-          "exam": [],
-          "shortnote": 1,
-          "textbook": 5,
-          "activity": [],
-          "content": [{
-              "id": "1",
-              "name": "ධ්වනි ලාක්ෂණික",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_08.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "2",
-              "name": "තාරතාව",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_09.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "3",
-              "name": "තාරතාව- ක්‍රියාකාරකම",
-              "type": "activity",
-              "data": {
-                "url": [{
-                  "id": "slide_10",
-                  "url": "html5/slide_10/slide_10.js",
-                  "call": "slide_10"
-                }]
-              }
-            },
-            {
-              "id": "4",
-              "name": "තාරතාව",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_11.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "5",
-              "name": "හඬේ සැර",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_12.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "6",
-              "name": "හඬේ සැර -ක්‍රියාකාරකම",
-              "type": "activity",
-              "data": {
-                "url": [{
-                  "id": "slide_13",
-                  "url": "html5/slide_13/slide_13.js",
-                  "call": "slide_13"
-                }]
-              }
-            },
-            {
-              "id": "7",
-              "name": "ධ්වනි ගුණය",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_14.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "8",
-              "name": "ධ්වනි ලාක්ෂණික - සාරාංශය",
-              "type": "activity",
-              "data": {
-                "url": [{
-                  "id": "slide_15",
-                  "url": "html5/slide_15/slide_15.js",
-                  "call": "slide_15"
-                }]
-              }
-            }
-          ]
-        },
-        {
-          "id": 4,
-          "color": "#62ff00",
-          "name": "ශ‍්‍රව්‍යතා පරාසය ",
-          "exam": [],
-          "shortnote": 1,
-          "textbook": 5,
-          "activity": [],
-          "content": [{
-            "id": "1",
-            "name": "ශ‍්‍රව්‍යතා පරාසය",
-            "type": "video",
-            "data": {
-              "url": [{
-                "src": "videos/slide_16.mp4",
-                "type": "video/mp4"
-              }]
-            }
-          }]
-        },
-        {
-          "id": 5,
-          "color": "#62ff00",
-          "name": "අතිධ්වනි තරංගවල ප‍්‍රයෝජන",
-          "exam": [],
-          "shortnote": 1,
-          "textbook": 5,
-          "activity": [],
-          "content": [{
-              "id": "1",
-              "name": "අතිධ්වනි තරංගවල ප‍්‍රයෝජන",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_17.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "2",
-              "name": "අතිධ්වනි තරංගවල ප‍්‍රයෝජන",
-              "type": "activity",
-              "data": {
-                "url": [{
-                  "id": "slide_18",
-                  "url": "html5/slide_18/slide_18.js",
-                  "call": "slide_18"
-                }]
-              }
-            }
-          ]
-        },
-        {
-          "id": 6,
-          "color": "#62ff00",
-          "name": "සංගීත භාණ්ඩ",
-          "exam": [],
-          "shortnote": 1,
-          "textbook": 5,
-          "activity": [],
-          "content": [{
-              "id": "1",
-              "name": "සංගීත භාණ්ඩ",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_19.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "2",
-              "name": "සංගීත භාණ්ඩ",
-              "type": "activity",
-              "data": {
-                "url": [{
-                  "id": "slide_20",
-                  "url": "html5/slide_20/slide_20.js",
-                  "call": "slide_20"
-                }]
-              }
-            },
-            {
-              "id": "3",
-              "name": "ධ්වනිය -සාරංශය",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_21.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            }
-          ]
-        },
-        {
-          "id": 7,
-          "color": "#62ff00",
-          "name": "ක්‍රියාකාරකම",
-          "hide":true,
-          "exam": [],
-          "shortnote": 1,
-          "textbook": 5,
-          "activity": [],
-          "content": [{
-              "id": "1",
-              "name": "ක්‍රියාකාරකම",
-              "activity": true,              
-              "type": "activity",
-              "data": {
-                "url": [{
-                  "id": "slide_05",
-                  "url": "html5/slide_05/slide_05.js",
-                  "call": "slide_05"
-                }]
-              }
-            },
-            {
-              "id": "2",
-              "name": "ක්‍රියාකාරකම",
-              "activity": true,
-              "type": "activity",
-              "data": {
-                "url": [{
-                  "id": "slide_10",
-                  "url": "html5/slide_10/slide_10.js",
-                  "call": "slide_10"
-                }]
-              }
-            },
-            {
-              "id": "3",
-              "name": "ක්‍රියාකාරකම",
-              "activity": true,              
-              "type": "activity",
-              "data": {
-                "url": [{
-                  "id": "slide_13",
-                  "url": "html5/slide_13/slide_13.js",
-                  "call": "slide_13"
-                }]
-              }
-            }
-          ]
-        }
-      ]
-    }
-  ]
+   "_id": "chapter_4",
+   "_rev": "3-942bef7253336f5d5d309dfd0d1437a0",
+   "units": [
+       {
+           "id": 1,
+           "name": " යාන්ත‍්‍රික තරංග",
+           "color": "#ff0000",
+           "lessons": [
+               {
+                   "id": 1,
+                   "color": "#62ff00",
+                   "name": "හැඳින්වීම ",
+                   "exam": [
+                   ],
+                   "shortnote": 1,
+                   "textbook": "1_68",
+                   "activity": [
+                   ],
+                   "content": [
+                       {
+                           "id": "1",
+                           "name": "පිවිසුම",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_01.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "2",
+                           "name": " තරංග - හැඳින්වීම ",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_02.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       }
+                   ]
+               },
+               {
+                   "id": 2,
+                   "color": "#62ff00",
+                   "name": "යාන්ත‍්‍රික තරංග",
+                   "exam": [
+                   ],
+                   "shortnote": 1,
+                   "textbook": "1_69",
+                   "activity": [
+                   ],
+                   "content": [
+                       {
+                           "id": "1",
+                           "name": "යාන්ත‍්‍රික තරංග - හැඳින්වීම - 1",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_03.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "2",
+                           "name": "යාන්ත‍්‍රික තරංග - හැඳින්වීම - 2",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_04.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "3",
+                           "name": "යාන්ත‍්‍රික තරංග වර්ගීකරණය",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_05.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "4",
+                           "name": "තීර්යක් තරංග - 1",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_06.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "5",
+                           "name": "තීර්යක් තරංග - 2",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_07.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "6",
+                           "name": "තීර්යක් තරංග - 3",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_08.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "7",
+                           "name": "අන්වායාම තරංග",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_09.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "8",
+                           "name": "ක්‍රියාකාරකම",
+                           "type": "interactive",
+                           "activity": true,
+                           "data": {
+                               "type": "dnd",
+                               "count": 5
+                           }
+                       }
+                   ]
+               },
+               {
+                   "id": 3,
+                   "color": "#62ff00",
+                   "name": "තීර්යක් තරංග සහ අන්වායාම තරංග",
+                   "exam": [
+                   ],
+                   "shortnote": 1,
+                   "textbook": "1_74",
+                   "activity": [
+                   ],
+                   "content": [
+                       {
+                           "id": "1",
+                           "name": "තීර්යක් තරංග සහ අන්වායාම තරංග - 1",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_11.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "2",
+                           "name": "තීර්යක් තරංග සහ අන්වායාම තරංග - 2",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_12.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "3",
+                           "name": "තීර්යක් තරංග සහ අන්වායාම තරංග - 3",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_13.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "4",
+                           "name": "තරංග චලිතය හා සම්බන්ධ භෞතික රාශි",
+                           "type": "activity",
+                           "data": {
+                                       "id": "slide_14",
+                                       "url": "html5/slide_14/slide_14.js",
+                                       "call": "slide_14"
+                           }
+                       },
+                       {
+                           "id": "5",
+                           "name": "යාන්ත‍්‍රික තරංග- සාරාංශය",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_15.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       }
+                   ]
+               },
+               {
+                   "id": 4,
+                   "color": "#62ff00",
+                   "name": "ක්‍රියාකාරකම",
+                   "hide": true,
+                   "exam": [
+                   ],
+                   "shortnote": 1,
+                   "textbook": "1_",
+                   "activity": [
+                   ],
+                   "content": [
+                       {
+                           "id": "1",
+                           "name": "ක්‍රියාකාරකම - 1",
+                           "type": "interactive",
+                           "activity": true,
+                           "data": {
+                               "type": "yesno",
+                               "count": 5
+                           }
+                       },
+                       {
+                           "id": "2",
+                           "name": "ක්‍රියාකාරකම - 2",
+                           "type": "interactive",
+                           "activity": true,
+                           "data": {
+                               "type": "mcq",
+                               "count": 5
+                           }
+                       },
+                       {
+                           "id": "3",
+                           "name": "ක්‍රියාකාරකම - 3",
+                           "type": "interactive",
+                           "activity": true,
+                           "data": {
+                               "type": "yesno",
+                               "count": 5
+                           }
+                       }
+                   ]
+               }
+           ]
+       },
+       {
+           "id": 2,
+           "name": " විද්‍යුත් චුම්බක තරංග  ",
+           "color": "#ff0000",
+           "lessons": [
+               {
+                   "id": 1,
+                   "color": "#62ff00",
+                   "name": "ප්‍රවේශය",
+                   "exam": [
+                   ],
+                   "shortnote": 1,
+                   "textbook": "1_76",
+                   "activity": [
+                   ],
+                   "content": [
+                       {
+                           "id": "1",
+                           "name": "පිවිසුම",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_01.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "2",
+                           "name": "විද්‍යුත් චුම්බක තරංග - හැඳින්වීම - 1",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_02.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "3",
+                           "name": "විද්‍යුත් චුම්බක තරංග - හැඳින්වීම - 2",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_03.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "4",
+                           "name": "විද්‍යුත් චුම්බක තරංග - හැඳින්වීම - 3",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_04.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       }
+                   ]
+               },
+               {
+                   "id": 2,
+                   "color": "#62ff00",
+                   "name": "විද්‍යුත් චුම්බක තරංග - හැඳින්වීම",
+                   "exam": [
+                   ],
+                   "shortnote": 1,
+                   "textbook": "1_77",
+                   "activity": [
+                   ],
+                   "content": [
+                       {
+                           "id": "1",
+                           "name": "විද්‍යුත් චුම්බක වර්ණාවලිය සහ විද්‍යුත් චුම්බක තරංගවල භාවිතයන් ",
+                           "type": "activity",
+                           "data": {
+                                     "id": "slide_05",
+                                       "url": "html5/slide_05/slide_05.js",
+                                       "call": "slide_05"
+                           }
+                       },
+                       {
+                           "id": "2",
+                           "name": "විද්‍යුත් චුම්බක තරංග - සාරංශය",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_06.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       }
+                   ]
+               },
+               {
+                   "id": 3,
+                   "color": "#62ff00",
+                   "name": "ක්‍රියාකාරකම",
+                   "hide": true,
+                   "exam": [
+                   ],
+                   "shortnote": 1,
+                   "textbook": "1_",
+                   "activity": [
+                   ],
+                   "content": [
+                       {
+                           "id": "1",
+                           "name": "ක්‍රියාකාරකම - 1",
+                           "type": "interactive",
+                           "activity": true,
+                           "data": {
+                               "type": "yesno",
+                               "count": 5
+                           }
+                       },
+                       {
+                           "id": "2",
+                           "name": "ක්‍රියාකාරකම - 2",
+                           "type": "interactive",
+                           "activity": true,
+                           "data": {
+                               "type": "mcq",
+                               "count": 5
+                           }
+                       }
+                   ]
+               }
+           ]
+       },
+       {
+           "id": 3,
+           "name": " ධ්වනි තරංග",
+           "color": "#ff0000",
+           "lessons": [
+               {
+                   "id": 1,
+                   "color": "#62ff00",
+                   "name": "හැඳින්වීම ",
+                   "exam": [
+                   ],
+                   "shortnote": 1,
+                   "textbook": "1_83",
+                   "activity": [
+                   ],
+                   "content": [
+                       {
+                           "id": "1",
+                           "name": "පිවිසුම",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_01.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "2",
+                           "name": " ධ්වනිය - හැඳින්වීම ",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_02.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       }
+                   ]
+               },
+               {
+                   "id": 2,
+                   "color": "#62ff00",
+                   "name": "ධ්වනි තරංග ප‍්‍රචාරණය හා ධ්වනියේ වේගය",
+                   "exam": [
+                   ],
+                   "shortnote": 1,
+                   "textbook": "1_84",
+                   "activity": [
+                   ],
+                   "content": [
+                       {
+                           "id": "1",
+                           "name": "ධ්වනි තරංග ප‍්‍රචාරණය - 1",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_03.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "2",
+                           "name": "ධ්වනි තරංග ප‍්‍රචාරණය - 2",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_04.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "3",
+                           "name": "ධ්වනිය ප‍්‍රචාරණයට මාධ්‍යයක් අවශ්‍ය බව පෙන්වීම- ක්‍රියාකාරකම ",
+                           "type": "activity",
+                           "activity": true,
+                           "data": {
+                                "id": "slide_05",
+                                "url": "html5/slide_05/slide_05.js",
+                                "call": "slide_05"
+                            }         
+                       },
+                       {
+                           "id": "4",
+                           "name": "ධ්වනිය ප‍්‍රචාරණයට මාධ්‍යයක් අවශ්‍ය බව පෙන්වීම",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_06.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "5",
+                           "name": "ධ්වනියේ වේගය",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_07.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       }
+                   ]
+               },
+               {
+                   "id": 3,
+                   "color": "#62ff00",
+                   "name": "ධ්වනි ලාක්ෂණික",
+                   "exam": [
+                   ],
+                   "shortnote": 1,
+                   "textbook": "1_88",
+                   "activity": [
+                   ],
+                   "content": [
+                       {
+                           "id": "1",
+                           "name": "ධ්වනි ලාක්ෂණික",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_08.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "2",
+                           "name": "තාරතාව - 1",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_09.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "3",
+                           "name": "තාරතාව - ක්‍රියාකාරකම",
+                           "type": "activity",
+                           "activity": true,
+                           "data": {
+                                       "id": "slide_10",
+                                       "url": "html5/slide_10/slide_10.js",
+                                       "call": "slide_10"
+                                   }
+                       },
+                       {
+                           "id": "4",
+                           "name": "තාරතාව - 2",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_11.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "5",
+                           "name": "හඬේ සැර",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_12.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "6",
+                           "name": "හඬේ සැර - ක්‍රියාකාරකම",
+                           "type": "activity",
+                           "activity": true,
+                           "data": {
+                                        "id": "slide_13",
+                                       "url": "html5/slide_13/slide_13.js",
+                                       "call": "slide_13"
+                                }
+                       },
+                       {
+                           "id": "7",
+                           "name": "ධ්වනි ගුණය",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_14.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "8",
+                           "name": "ධ්වනි ලාක්ෂණික - සාරාංශය",
+                           "type": "activity",
+                           "data": {
+                                        "id": "slide_15",
+                                        "url": "html5/slide_15/slide_15.js",
+                                        "call": "slide_15"
+                           }
+                       }
+                   ]
+               },
+               {
+                   "id": 4,
+                   "color": "#62ff00",
+                   "name": "ශ‍්‍රව්‍යතා පරාසය ",
+                   "exam": [
+                   ],
+                   "shortnote": 1,
+                   "textbook": "1_92",
+                   "activity": [
+                   ],
+                   "content": [
+                       {
+                           "id": "1",
+                           "name": "ශ‍්‍රව්‍යතා පරාසය",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_16.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       }
+                   ]
+               },
+               {
+                   "id": 5,
+                   "color": "#62ff00",
+                   "name": "අතිධ්වනි තරංගවල ප‍්‍රයෝජන",
+                   "exam": [
+                   ],
+                   "shortnote": 1,
+                   "textbook": "1_94",
+                   "activity": [
+                   ],
+                   "content": [
+                       {
+                           "id": "1",
+                           "name": "අතිධ්වනි තරංගවල ප‍්‍රයෝජන - 1",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_17.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "2",
+                           "name": "අතිධ්වනි තරංගවල ප‍්‍රයෝජන - 2",
+                           "type": "activity",
+                           "data": {
+                                       "id": "slide_18",
+                                       "url": "html5/slide_18/slide_18.js",
+                                       "call": "slide_18"
+                           }
+                       }
+                   ]
+               },
+               {
+                   "id": 6,
+                   "color": "#62ff00",
+                   "name": "සංගීත භාණ්ඩ",
+                   "exam": [
+                   ],
+                   "shortnote": 1,
+                   "textbook": "1_96",
+                   "activity": [
+                   ],
+                   "content": [
+                       {
+                           "id": "1",
+                           "name": "සංගීත භාණ්ඩ - 1",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_19.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "2",
+                           "name": "සංගීත භාණ්ඩ - 2",
+                           "type": "activity",
+                           "data": {
+                                       "id": "slide_20",
+                                       "url": "html5/slide_20/slide_20.js",
+                                       "call": "slide_20"
+                           }
+                       },
+                       {
+                           "id": "3",
+                           "name": "ධ්වනිය -සාරංශය",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_21.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       }
+                   ]
+               }
+           ]
+       }
+   ]
 }
