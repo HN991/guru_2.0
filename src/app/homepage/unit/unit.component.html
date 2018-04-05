@@ -11,7 +11,7 @@
     <button md-raised-button class="text-upper" 
         [disabled]="activity_disabled" 
         [ngClass]="{'disabled':activity_disabled}" 
-        (click)="activity_disabled ? return : startActivities()" tapSound="button">
+        (click)="activity_disabled ? dummy() : startActivities()" tapSound="button">
       <img src="assets/icons/lesson-info-header/activites.png" />
       <span class="mobile-hide" i18n="Span text@@spanUnitActvtTxt">Activity</span>
     </button>

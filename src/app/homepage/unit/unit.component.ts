@@ -119,22 +119,21 @@ export class LessoninfoComponent implements OnInit {
     });
     
     if (this.chapter_id == undefined || 
-    (this.data == undefined && this.data.id == undefined) || 
-    this.selectedLessonId == undefined ) {
-    } else {
-      this.userDB.get(`settings`)
-      .then((r:any)=>{
-        r[`selectedLesson_${this.chapter_id}_${this.data.id}`] = this.selectedLessonId;
-        this.userDB.put(`settings`, r)    
-      }).catch(()=>{
-        let r={};
-        r[`selectedLesson_${this.chapter_id}_${this.data.id}`] = this.selectedLessonId;
-        this.userDB.put(`settings`, r)
-      });
+        (this.data == undefined && this.data.id == undefined) || 
+        this.selectedLessonId == undefined ) return;
 
-      /* let backgroundHTML:any = document.getElementsByClassName('background')[0];
-      backgroundHTML.style.backgroundImage = 'none'; */
-    }
+    this.userDB.get(`settings`)
+    .then((r:any)=>{
+      r[`selectedLesson_${this.chapter_id}_${this.data.id}`] = this.selectedLessonId;
+      this.userDB.put(`settings`, r)    
+    }).catch(()=>{
+      let r={};
+      r[`selectedLesson_${this.chapter_id}_${this.data.id}`] = this.selectedLessonId;
+      this.userDB.put(`settings`, r)
+    });
+
+    /* let backgroundHTML:any = document.getElementsByClassName('background')[0];
+    backgroundHTML.style.backgroundImage = 'none'; */
   }
 
   ngAfterViewInit(){
@@ -230,5 +229,9 @@ export class LessoninfoComponent implements OnInit {
   expandedEvent(e){
     console.log(e);
     this.selectedLessonId = e;
+  }
+
+  dummy(){
+    
   }
 }
