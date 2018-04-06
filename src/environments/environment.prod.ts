@@ -177,6 +177,7 @@ export const environment = {
     'password_required' : 'මුරපදයක් සපයන්න',
     'retype_password' : 'මුරපදය යලි ඇතුලත් කරන්න',
     'search' : 'සෙවීම',
+    'help' : 'උදව්',
 
     'textbook_loading_error': 'පිටුව පූරණය කිරීමේ දෝෂයකි'
 

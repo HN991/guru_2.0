@@ -177,6 +177,7 @@ export const environment = {
     'password_required' : 'The password is required',
     'retype_password' : 'The confirm password is required',
     'search' : 'Search',
+    'help' : 'Help',
 
     'textbook_loading_error': 'Error on loading page'
 
