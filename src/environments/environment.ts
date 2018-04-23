@@ -3,7 +3,7 @@ export const environment = {
   lang: 'si',
   envName: 'si',
   subject: 'science',
-  dbUrl: 'http://52.187.24.214:5984/',
+  dbUrl: 'http://localhost:5984/',
   strings: {
     'error': 'දෝෂයකි',
     'success': 'සාර්ථකයි',

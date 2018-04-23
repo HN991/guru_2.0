@@ -17,8 +17,7 @@ $this->params['breadcrumbs'][] = $this->title;
     <h1><?= Html::encode($this->title) ?></h1>
 
     <?php
-
-
+    
     $dbclient = CouchDBClient::create([
         'host' => '52.187.24.214',
         'port' => '5984',

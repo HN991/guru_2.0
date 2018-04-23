@@ -35,6 +35,8 @@ export class LessoninfoComponent implements OnInit {
   activity_disabled:boolean = false;
   @ViewChild('lessonitem') lesson_item:LessonItemComponent;
 
+  isActivated:boolean = false;
+
   constructor(
     private viewContainerRef: ViewContainerRef,
     private elementRef: ElementRef,
@@ -66,6 +68,8 @@ export class LessoninfoComponent implements OnInit {
       ChapterListService.getUnitById(value.chapter, value.id).then(data => {
         this.data = data;
         this.lessons = data.lessons;
+        
+        this.isActivated = true;
 
         this.activity_disabled = true;
         let tmp = List<Lesson>();

@@ -3,19 +3,30 @@
   <div class="lesson-info-header">
   <h3 class="md-headline tc-grey-50" *ngIf="data">{{data.name}}</h3>
 
-    <button md-raised-button class="text-upper" (click)="startShortNote()" tapSound="button">
-    <img src="assets/icons/lesson-info-header/short_notes.png" />
-    <span class="mobile-hide" i18n="Span text@@spanUnitShrtNtTxt">Short Note </span>
-    </button>
+    <span *ngIf="isActivated">
+      <button md-raised-button class="text-upper" (click)="startShortNote()" tapSound="button">
+      <img src="assets/icons/lesson-info-header/short_notes.png" />
+      <span class="mobile-hide" i18n="Span text@@spanUnitShrtNtTxt">Short Note </span>
+      </button>
 
-    <button md-raised-button class="text-upper" 
-        [disabled]="activity_disabled" 
-        [ngClass]="{'disabled':activity_disabled}" 
-        (click)="activity_disabled ? dummy() : startActivities()" tapSound="button">
-      <img src="assets/icons/lesson-info-header/activites.png" />
-      <span class="mobile-hide" i18n="Span text@@spanUnitActvtTxt">Activity</span>
-    </button>
+      <button md-raised-button class="text-upper" 
+          [disabled]="activity_disabled" 
+          [ngClass]="{'disabled':activity_disabled}" 
+          (click)="activity_disabled ? dummy() : startActivities()" tapSound="button">
+        <img src="assets/icons/lesson-info-header/activites.png" />
+        <span class="mobile-hide" i18n="Span text@@spanUnitActvtTxt">Activity</span>
+      </button>
+    </span>
 
+    <span *ngIf="!isActivated">
+      <button md-raised-button class="bgc-gray-300" *ngIf="data"
+          (click)="activate(data.id)" tapSound="button" 
+          style="width: 300px; min-width: 180px">
+          <md-icon>lock_outline</md-icon>
+        {{data.price}}
+      </button>
+    </span>
+    
   </div>
 
   <div layout="column" *ngIf="lessons">
