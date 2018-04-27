@@ -19,7 +19,7 @@ export const environment = {
     'unkown_error': 'හඳුනාගත නොහැකි දෝෂයකි.',
     'invaid_username_password': 'පරිශීලක නාමය හෝ මුරපදය නිවැරදි නොවේ.',
     'required_username_password': 'පරිශීලක නාමය හා මුරපදය ඇතුලත් කිරීම අනිවාර්යයි.',
-    
+
     'no_activity': 'ක්‍රියාකාරකම් නොමැත.',
     'no_video': 'වීඩියෝව නොමැත.',
     'no_html_activity': 'ක්‍රියාකාරකම නොමැත.',
@@ -29,7 +29,7 @@ export const environment = {
     'next_section_chapter' : 'අපි දැන් මීළඟ පාඩම වෙත යොමු වෙමු.',
     'all_lessons_view_end' : 'සුභපැතුම්! සියලුම පාඩම අවසානයි.',
     'leave_knowledge_test' : 'ඔබ දැනුම පරීක්ෂණය හැරයාමට කැමැති ද ? ඔබ මෙතෙක් ලබාගත් ලකුණු අහිමි වි යා හැක.',
-    
+
     'fullname_required': "ශිෂ්‍යයාගේ නම අවශ්‍යයි.",
     'username_required': 'පරිශීලක නම අවශ්‍යයි.',
     'username_error': 'පරිශීලක නම සඳහා විශේෂ අක්ෂර භාවිත කල නොහැක.',
@@ -82,7 +82,7 @@ export const environment = {
 
     'download' : 'බාගත කරන්න',
     'share' : 'බෙදා හරින්න',
-    
+
     'external_resources' : 'අතිරේක ඉගෙනුම් ආධාර',
     'external_resource' : 'අතිරේක ඉගෙනුම් ආධාරක',
     'sub_units' : 'පාඩමේ අනු කොටස්',
@@ -180,8 +180,8 @@ export const environment = {
     'help' : 'උදව්',
 
     'textbook_loading_error': 'පිටුව පූරණය කිරීමේ දෝෂයකි',
-    
-    'activateSerial': 'Serial Number',
+
+    'activateSerial': 'Enter activation code here',
     'activateEnterSerial': 'Enter Serial',
     'activateEnterActivationCode': 'Enter Activation Key'
 

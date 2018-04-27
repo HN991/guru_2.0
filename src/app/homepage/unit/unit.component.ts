@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, Output, EventEmitter, 
+import { Component, OnInit, Input, Output, EventEmitter,
   ViewContainerRef, ElementRef, ChangeDetectionStrategy, ChangeDetectorRef, ViewChild } from '@angular/core';
 import { Router, ActivatedRoute, Params } from '@angular/router';
 import { Http } from '@angular/http';
@@ -47,7 +47,7 @@ export class LessoninfoComponent implements OnInit {
     private elementRef: ElementRef,
     private route: ActivatedRoute,
     private router: Router,
-    private http: Http,    
+    private http: Http,
     private pageService: PageService,
     private userDB: UserdbService,
     private _mainDB: mainDB,
@@ -55,8 +55,8 @@ export class LessoninfoComponent implements OnInit {
     private learningPointsService:LearningPointsService,
     public messageService: MessageService,
     public dialog: MdDialog,
-    public activateService: ActivateService,    
-  ) 
+    public activateService: ActivateService,
+  )
     {
     this.subscriptions.push(
       ChapterListService.events.subscribe(r=>{
@@ -66,7 +66,7 @@ export class LessoninfoComponent implements OnInit {
       })
     )
   }
-  
+
   subscriptions = [];
 
   ngOnInit() {
@@ -77,7 +77,7 @@ export class LessoninfoComponent implements OnInit {
       ChapterListService.getUnitById(value.chapter, value.id).then(data => {
         this.data = data;
         this.lessons = data.lessons;
-        
+
         // Check is free
         this.isActivated = data.free === true;
 
@@ -85,13 +85,13 @@ export class LessoninfoComponent implements OnInit {
         if (!this.isActivated){
 
           this.activatable_chapter = this.data.courseid;
-          
+
           this.activateService.isActivated(this.activatable_chapter)
           .then((r:boolean)=>{
             this.isActivated = r;
             this.initView(data);
           }).catch(e=>{
-            this.initView(data);            
+            this.initView(data);
           });
 
         } else this.initView(data);
@@ -149,15 +149,15 @@ export class LessoninfoComponent implements OnInit {
     this.subscriptions.forEach(element => {
       element.unsubscribe();
     });
-    
-    if (this.chapter_id == undefined || 
-        (this.data == undefined && this.data.id == undefined) || 
+
+    if (this.chapter_id == undefined ||
+        (this.data == undefined && this.data.id == undefined) ||
         this.selectedLessonId == undefined ) return;
 
     this.userDB.get(`settings`)
     .then((r:any)=>{
       r[`selectedLesson_${this.chapter_id}_${this.data.id}`] = this.selectedLessonId;
-      this.userDB.put(`settings`, r)    
+      this.userDB.put(`settings`, r)
     }).catch(()=>{
       let r={};
       r[`selectedLesson_${this.chapter_id}_${this.data.id}`] = this.selectedLessonId;
@@ -235,7 +235,7 @@ export class LessoninfoComponent implements OnInit {
   }
 
   startActivities(id = undefined){
-    this.learningPointsService.addEvent(LearningPointsService.EVENT_ACTIVITY_VIEW);    
+    this.learningPointsService.addEvent(LearningPointsService.EVENT_ACTIVITY_VIEW);
     let a = ['activities', this.chapter_id, this.data.id ];
     if (id !== undefined) a.push(id);
     this.router.navigate(a);
@@ -243,19 +243,19 @@ export class LessoninfoComponent implements OnInit {
   }
 
   startExam(id: any){
-    this.learningPointsService.addEvent(LearningPointsService.EVENT_EXAM_VIEW);    
+    this.learningPointsService.addEvent(LearningPointsService.EVENT_EXAM_VIEW);
     //this.callBack.emit(["exam",this.chapter_id, this.data.id, id]);
     this.router.navigate(['quiz', this.chapter_id, this.data.id, id ]);
   }
 
   startTextBook(id: any){
     //this.callBack.emit(["textbook",this.chapter_id, this.data.id, id]);
-    this.learningPointsService.addEvent(LearningPointsService.EVENT_TEXTBOOK_VIEW);    
+    this.learningPointsService.addEvent(LearningPointsService.EVENT_TEXTBOOK_VIEW);
     this.router.navigate(['textbook', this.chapter_id, this.data.id, id ]);
   }
 
   startShortNote(){
-    this.learningPointsService.addEvent(LearningPointsService.EVENT_SHORTNOTE_VIEW);    
+    this.learningPointsService.addEvent(LearningPointsService.EVENT_SHORTNOTE_VIEW);
     this.router.navigate(['shortnote', this.chapter_id, this.data.id]);
   }
 
@@ -268,7 +268,7 @@ export class LessoninfoComponent implements OnInit {
     const dialogRef = this.dialog.open(ActivateComponent, {width: "60%"});
     dialogRef.componentInstance.chapter = this.activatable_chapter;
     dialogRef.componentInstance.name = this.data.name;
-    dialogRef.componentInstance.description = "Activate " + this.data.name;
+    dialogRef.componentInstance.description = this.data.name;
     dialogRef.componentInstance.price = this.data.price;
 
     let ds = dialogRef.afterClosed().subscribe((ret:any) => {

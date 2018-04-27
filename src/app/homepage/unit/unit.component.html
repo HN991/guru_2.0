@@ -9,9 +9,9 @@
       <span class="mobile-hide" i18n="Span text@@spanUnitShrtNtTxt">Short Note </span>
       </button>
 
-      <button md-raised-button class="text-upper" 
-          [disabled]="activity_disabled" 
-          [ngClass]="{'disabled':activity_disabled}" 
+      <button md-raised-button class="text-upper"
+          [disabled]="activity_disabled"
+          [ngClass]="{'disabled':activity_disabled}"
           (click)="activity_disabled ? dummy() : startActivities()" tapSound="button">
         <img src="assets/icons/lesson-info-header/activites.png" />
         <span class="mobile-hide" i18n="Span text@@spanUnitActvtTxt">Activity</span>
@@ -19,14 +19,15 @@
     </span>
 
     <span *ngIf="!isActivated">
-      <button md-raised-button class="bgc-gray-300" *ngIf="data"
-          (click)="activate(data.id)" tapSound="button" 
-          style="width: 300px; min-width: 180px">
+      <button md-raised-button class="bgc-gray-300 enroll-btn" *ngIf="data"
+          (click)="activate(data.id)" tapSound="button"
+          style="width: 200px;">
           <md-icon>lock_outline</md-icon>
         {{data.price}}
+        <span>Enroll now</span>
       </button>
     </span>
-    
+
   </div>
 
   <div layout="column" *ngIf="lessons">

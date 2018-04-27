@@ -1,3 +1,60 @@
-app-activate{
-    text-align: center;
+app-activate {
+  text-align: center;
+}
+
+.activation-moadl {
+  text-align: center;
+  border-radius: 10px;
+
+  .activate-name {
+    font-size: 24px;
+    color: #373737;
+    font-weight: 500;
+    margin-bottom: 25px;
+  }
+  .subject-name {
+    font-size: 16px;
+  }
+  .price{
+    font-size: 14px;
+    margin-top: 25px;
+  }
+  .code-input{
+    min-width: 225px;
+  }
+  .active-btn{
+    background-color: #1E88E5;
+    color: #FFFFFF;
+    min-width: 140px;
+    margin-left: 15px;
+  }
+  .cancel-btn{
+    background-color: #808080;
+    color: #FFFFFF;
+    min-width: 140px;
+  }
+  ::-webkit-input-placeholder { /* Chrome/Opera/Safari */
+    color: #919191;
+    font-size: 16px;
+  }
+  ::-moz-placeholder { /* Firefox 19+ */
+    color: #919191;
+    font-size: 16px;
+  }
+  :-ms-input-placeholder { /* IE 10+ */
+    color: #919191;
+    font-size: 16px;
+  }
+  :-moz-placeholder { /* Firefox 18- */
+    color: #919191;
+    font-size: 16px;
+  }
+  .description{
+    font-size: 14px;
+  }
+  .sms{
+    font-size: 16px;
+    font-weight: 500;
+    margin: 20px 0;
+  }
 }
