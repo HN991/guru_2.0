@@ -35,12 +35,12 @@ export class LessoninfoComponent implements OnInit {
   private index: Number = 0;
   private chapter_id:number;
   private unit_id:number;
-  private dvd_id:number;
   lessons:any;
   activity_disabled:boolean = false;
   @ViewChild('lessonitem') lesson_item:LessonItemComponent;
 
   isActivated:boolean = false;
+  activatable_chapter:any;
 
   constructor(
     private viewContainerRef: ViewContainerRef,
@@ -73,7 +73,6 @@ export class LessoninfoComponent implements OnInit {
     this.subscriptions.push(this.route.params.subscribe((value: Params) => {
       this.chapter_id = value.chapter;
       this.unit_id = value.id;
-      this.dvd_id = value.courseid;
 
       ChapterListService.getUnitById(value.chapter, value.id).then(data => {
         this.data = data;
@@ -84,8 +83,10 @@ export class LessoninfoComponent implements OnInit {
 
         // Check is really activated
         if (!this.isActivated){
+
+          this.activatable_chapter = this.data.courseid;
           
-          this.activateService.isActivated(this.chapter_id, this.unit_id)
+          this.activateService.isActivated(this.activatable_chapter)
           .then((r:boolean)=>{
             this.isActivated = r;
             this.initView(data);
@@ -264,8 +265,8 @@ export class LessoninfoComponent implements OnInit {
   }
 
   activate(id: any){
-    const dialogRef = this.dialog.open(ActivateComponent);
-    dialogRef.componentInstance.chapter = this.dvd_id;
+    const dialogRef = this.dialog.open(ActivateComponent, {width: "60%"});
+    dialogRef.componentInstance.chapter = this.activatable_chapter;
     dialogRef.componentInstance.name = this.data.name;
     dialogRef.componentInstance.description = "Activate " + this.data.name;
     dialogRef.componentInstance.price = this.data.price;

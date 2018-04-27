@@ -1,14 +1,15 @@
 import { Injectable } from '@angular/core';
 import { Http, Response} from '@angular/http';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { mainDB } from '../../services/coursedb.service';
 import * as forge from 'node-forge';
+import { localDB } from '../../services/localdb.service';
+import { AlertService } from '../../services/alert/alert.service';
 
 @Injectable()
 export class ActivateService {
   server_url = "https://dvd.guru.lk/index.php/activate/";
 
-  constructor(private _mainDB:mainDB, public http: HttpClient) { }
+  constructor(private localDB:localDB, public http: HttpClient) { }
 
   Activate(serial:string){
     return new Promise<any>((resolve, reject) => {
@@ -50,6 +51,9 @@ export class ActivateService {
         let headers = new HttpHeaders();
         headers.append('Content-Type','application/json');
         headers.append('serial', serial);
+
+        AlertService.showProgress();
+
         this.http.get(this.server_url + sms, {headers: headers})
         .subscribe((data:any) => {
             //{"status":1000,"code":"RA68Z"}
@@ -58,16 +62,20 @@ export class ActivateService {
               if (data.code !== undefined){
                 ret.k = data.code;
                 ret.activated = this.checkValidSMS(data.code, rndId, course);
+                AlertService.closeProgress();
                 resolve(ret);
               } else {
+                AlertService.closeProgress();
                 resolve(ret);
               }
             } else {
-              reject(`${data.status}`);
+                AlertService.closeProgress();
+                reject(`${data.status}`);
             }
           }, (err) => {
             console.log(err);
-            reject("Connection error.");            
+            AlertService.closeProgress();
+            reject("Connection error.");
           }
         );
       });
@@ -109,21 +117,21 @@ export class ActivateService {
     return new Promise<any>((resolve, reject) => {
       let r = this.generateRandomInteger(100, 999);
 
-      this._mainDB.get('randoms').then((res:any)=>{
+      this.localDB.get('randoms').then((res:any)=>{
         if (res && res.value !== undefined && res.value[course] !== null){
           resolve(res.value[course]);
         } else {
           let a:Array<any> = [];
           a[course] = r;
           let doc = {value: a};
-          this._mainDB.put('randoms', doc);
+          this.localDB.put('randoms', doc);
           resolve(r);
         }
       }).catch(e=>{
         let a:Array<any> = [];
         a[course] = r;
         let doc = {value: a};
-        this._mainDB.put('randoms', doc);
+        this.localDB.put('randoms', doc);
         resolve(r);
       });
     });
@@ -136,10 +144,10 @@ export class ActivateService {
       return sms.toUpperCase() == x.toUpperCase();
   }
 
-  isActivated(chapter_id, unit_id){
+  isActivated(chapter){
     return new Promise<any>((resolve, reject) => {
-      let param = `activation_${chapter_id}_${unit_id}`;
-      this._mainDB.get(param).then((res:any)=>{
+      let param = `activation_${chapter}`;
+      this.localDB.get(param).then((res:any)=>{
         if (res && res.activated === true){
           resolve(this.checkValidSMS(res.key, res.rand, res.course));
         }          

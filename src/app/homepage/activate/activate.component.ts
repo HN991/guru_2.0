@@ -4,7 +4,7 @@ import { MessageService } from '../../services/message.service';
 import { AddDialogComponent } from '../../components/bookmarks/service/add-dialog/add-dialog.component';
 import { ActivateService } from './activate.service';
 import { AlertService } from '../../services/alert/alert.service';
-import { mainDB } from '../../services/coursedb.service';
+import { localDB } from '../../services/localdb.service';
 
 @Component({
   selector: 'app-activate',
@@ -13,7 +13,7 @@ import { mainDB } from '../../services/coursedb.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ActivateComponent implements OnInit {
-  public chapter:number;
+  public chapter:any;
   public name:string;
   public price:any;
   public description:string;
@@ -34,7 +34,7 @@ export class ActivateComponent implements OnInit {
     public activateService: ActivateService,
     private alertService: AlertService,
     private changeRef: ChangeDetectorRef,
-    private _mainDB:mainDB,
+    private localDB:localDB,
   ) { }
 
   ngOnInit() {
@@ -77,7 +77,7 @@ export class ActivateComponent implements OnInit {
     let course = `activation_${this.chapter}`;
     let xthis:any = this;
     return new Promise<any>((resolve, reject) => {
-      this._mainDB.safePut(course, function(doc){
+      this.localDB.safePut(course, function(doc){
         doc.activated = true;
         doc.serial    = xthis.serial;
         doc.serial_id = xthis.s;
