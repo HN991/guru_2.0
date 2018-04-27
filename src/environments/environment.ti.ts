@@ -2,6 +2,7 @@ export const environment = {
   production: true,
   lang: 'ti',
   envName: 'ti',
+  subject: 'science',
   dbUrl: 'http://52.187.24.214:5984/',
   strings: {
     'error': 'தவறுள்ளது',
@@ -116,6 +117,7 @@ export const environment = {
     'old_password' : 'பழைய இரகசியச்  சொல் ',
     're_password' : 'இரகசியச் சொல்லை மீண்டும் இடவும்',
     'new_password' : 'புதிய இரகசியச் சொல்',
+    'pass_hint' : 'கடவுச்சொல் குறிப்பை',
     'register_profile' : 'பதிவு',
     'user_name' : 'கணக்குப் பெயர் *',
     'password' : 'இரகசியச் சொல்',
@@ -175,6 +177,7 @@ export const environment = {
     'password_required' : 'இரகசியச் சொல்லை உள்ளிடுங்கள்',
     'retype_password' : 'இரகசியச் சொல்லை மீண்டும் உள்ளிடுங்கள்',
     'search' : 'தேடு',
+    'help' : 'உதவி',
 
     'textbook_loading_error': 'பக்கத்தை ஏற்றுவதில் பிழை'
 

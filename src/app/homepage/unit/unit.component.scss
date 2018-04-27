@@ -31,12 +31,44 @@
       margin: 0px 5px;
       border: 1px solid #b7b4b4;
       box-shadow: none;
+      
+      /* span{
+        background-color: transparent;
+      } */
+
       &:hover{
-        &, span{
-          background-color: #5d128a !important;
+        background-color: #6a1b9a;
+        span{
           font-weight: 600;
-          color: #ffffff
+          color: #ffffff;
         }
+      }
+
+      &.disabled{
+        background-color: rgba(0, 0, 0, 0.12);
+        opacity: 0.3;
+        //color: rgba(0, 0, 0, 0.38);
+        img{
+          -webkit-filter: grayscale(100%); /* Safari 6.0 - 9.0 */
+          filter: grayscale(100%);
+        }
+        
+        /* &::before{
+          content: " ";
+          background-color: rgba(255, 255, 255, 0.1);
+          position: absolute;
+          left: 0;
+          top: 0;
+          width: 100%;
+          height: 100%;
+        } */
+        &:hover{
+          span {
+            font-weight: normal;
+            color: rgba(0, 0, 0, 0.38);
+          }
+        }
+        
       }
     }
   }

@@ -8,7 +8,7 @@
 
       <img class="logo" src="assets/images/MOE.png"/>
 
-      <img class="logo"  src="assets/images/EPD.png"/>
+      <!-- <img class="logo"  src="assets/images/EPD.png"/> -->
 
       <!--<p class="login-para">Languages</p>-->
 
@@ -40,9 +40,9 @@
 
         <img class="title" src="assets/images/MOE.png"/>
 
-        <img class="title" src="assets/images/EPD.png"/>
+       <!--  <img class="title" src="assets/images/EPD.png"/> -->
 
-        <h3 class="welcome-topic" i18n="Main header text@@mainHeaderTxt">පළමු සුහුරු පෙලපොත වෙත සාදරයෙන් පිළිගනිමු! </h3>
+        <h3 class="welcome-topic" i18n="Main header text@@mainHeaderTxt">පළමු සුහුරු පෙළපොත වෙත සාදරයෙන් පිළිගනිමු! </h3>
 
         <h4 class="login-tittle" i18n="Login text@@loginHeaderTxt">Log in</h4>
 
@@ -54,11 +54,18 @@
                value=""
                id="password" i18n="Password text@@loginPwdTxt">
 
+        <div *ngIf="errormsg" md-tooltip="{{hint}}" tooltip-position="above">
+          <!-- <button id="btnHint" class="bgc-blue-500 tc-blue-50 btn" md-raised-button (click)="showhint()" tapSound="button"
+                i18n="Hint button text@@hintBtnEnter" > -->
+                <md-icon>help</md-icon> Password Hint
+          <!-- </button> -->
+        </div>
+
+
         <P class="login-intro" i18n="Login sub header text@@loginSubHedTxt">
           Please note that it is compulsory for the Internet to be accessed through the user name.</P>
 
-
-        <div *ngIf="errormsg" style="color:red; padding-bottom: 10px;">{{errormsg}}</div>
+        <!-- <div *ngIf="errormsg" style="color:red; padding-bottom: 10px;">{{errormsg}}</div> -->
         <button id="btnLogin" class="bgc-blue-500 tc-blue-50 btn" md-raised-button (click)="login()" tapSound="button"
                 i18n="Login button text@@loginBtnEnter">Login
         </button>
@@ -74,9 +81,10 @@
         <!--<div class="dnt-account" style="margin-top: 40px;">-->
         <!--<h5 class="login-options" i18n="Login button text@@loginHedMsg">or</h5>-->
 
-        <a (click)="loginasGuest()" class="login-link" tapSound="button" i18n="Register guest button text@@loginBtnGuestReg">
-          Login as <span style="font-weight: 600; text-decoration: underline;">Guest User </span></a>
-
+        <h4 i18n="Register guest button description@@guestLoginDescription" style="margin-bottom: 10px;">අන්තර්ජාලයට සම්බන්ධව නොමැතිනම්</h4>
+        <button  class="bgc-blue-500 tc-blue-50 btn" md-raised-button (click)="loginasGuest()" tapSound="button"
+          i18n="Login button text@@loginBtnGuestReg">මෙතනින් පිවිසෙන්න
+        </button>
         <br/>
         <br/>
 

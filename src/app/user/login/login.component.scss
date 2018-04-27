@@ -8,6 +8,8 @@
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center;
+  background-position-x: center;
+  background-position-y: bottom;
   height: 100%;
   display: table;
   display: -moz-inline-grid;
@@ -73,6 +75,7 @@
     .login-tittle {
       font-size: 20px;
       font-weight: 500;
+      margin: 15px 0;
     }
 
     .login-options {
@@ -155,6 +158,7 @@
       margin: 25px auto;
       width: 100%;
       font-weight: 400;
+      margin-top: 10px
     }
   }
 
@@ -224,8 +228,10 @@
 
   #login {
     background-size: cover;
-    background-position: left;
     //padding-bottom: 20px;
+    background-position: left;
+    background-position-x: 15%;
+    background-position-y: bottom;
 
     .content {
       display: none;
@@ -264,6 +270,18 @@
 
 }
 
+.loginform {
+  position: relative;
+  .guestarea{
+    background-color: rgba(33,33,33,0.5);
+    width: 100%;
+    height: 60px;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    padding-top: 19px;
+  }
+}
 
 //@media only screen and (max-width: 767px) {
 //  #login {

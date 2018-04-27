@@ -82,6 +82,9 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
       this.script.loadScriptInject(this.data.url, 'html5' + this.data.id)
       .then(data => {
 
+        this.callBack.emit({loaded: true});
+        console.log("set loaded");
+        
         this.slide_view_div = <HTMLDivElement>document.getElementsByClassName('slide-view')[0];
         this.canvas = <HTMLCanvasElement>document.getElementById('html5-canvas');
         const canvas: HTMLCanvasElement = this.canvas ;
@@ -132,14 +135,14 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
 
         lib.properties.manifest = manifest;
 
-        const loader = new createjs.LoadQueue(false);
-        loader.installPlugin(createjs.Sound);
+        const xloader = new createjs.LoadQueue(false);
+        xloader.installPlugin(createjs.Sound);
         if (lib.properties.manifest.length > 0){
-          loader.addEventListener('fileload', handleFileLoad);
-          loader.addEventListener('complete', (evt) => this.handleComplete(evt));
+          xloader.addEventListener('fileload', handleFileLoad);
+          xloader.addEventListener('complete', (evt) => this.handleComplete(evt));
           //this.callBack.emit({loaded: true});    
           //this.changeRef.markForCheck();
-          loader.loadManifest(lib.properties.manifest);
+          xloader.loadManifest(lib.properties.manifest);
         } else {
           this.handleComplete();
           //this.callBack.emit({loaded: true});
@@ -155,6 +158,7 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
         console.log(e);
         this.error = true;
         this.callBack.emit({loaded: true});
+        console.log("set loaded");
         this.changeRef.markForCheck();
       });
     } else {
@@ -162,6 +166,7 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
       this.ifrm.src = this.data.url;
       this.ifrm.onload = () => {
         this.callBack.emit({loaded: true});
+        console.log("set loaded");
         this.changeRef.markForCheck();
 
         this.iWin = this.ifrm.contentWindow;
@@ -217,6 +222,10 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
   handleComplete(evt = null) {
     console.log('complete');
 
+    this.callBack.emit({loaded: true});
+    console.log("set loaded");
+    this.changeRef.markForCheck();
+
     if (evt != null){
       let queue, ssMetadata;
       queue = evt.target;
@@ -231,18 +240,18 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
     stage = new createjs.Stage(this.canvas);
     this.stage = stage;
     stage.addChild(exportRoot);
-    //Registers the "tick" event listener.
-    createjs.Ticker.setFPS(lib.properties.fps);
-    createjs.Ticker.addEventListener('tick', stage);
+
+    this.makeResponsive(true, 'both', false, 1);
 
     window.addEventListener('resize', () => {
       this.resizeCanvas();
     });
 
-    this.makeResponsive(true, 'both', false, 1);
+    this.changeRef.markForCheck();
 
-    this.callBack.emit({loaded: true});
-    this.changeRef.markForCheck();    
+    //Registers the "tick" event listener.
+    createjs.Ticker.setFPS(lib.properties.fps);
+    createjs.Ticker.addEventListener('tick', stage);
   }
 
   makeResponsive(isResp, respDim, isScale, scaleType) {
@@ -254,45 +263,50 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
   }
 
   resizeCanvas() {
-    if (this.isJS){
-      if (typeof(lib) == 'undefined' && !this.slide_view_div) return;
-      const w = lib.properties.width - 16, h = lib.properties.height - 32;
-      const iw = this.slide_view_div.clientWidth - 16, ih = this.slide_view_div.clientHeight - 32;
-      let pRatio = window.devicePixelRatio || 1, xRatio = iw / w, yRatio = ih / h, sRatio = 1;
-      if (this.isResp) {
-        if ((this.respDim == 'width' && this.lastW == iw) || (this.respDim == 'height' && this.lastH == ih)) {
-          sRatio = this.lastS;
-        }
-        else if (!this.isScale) {
-          if (iw < w || ih < h)
+    try {
+      if (this.isJS){
+        if (typeof(lib) == 'undefined' && !this.slide_view_div) return;
+        const w = lib.properties.width, h = lib.properties.height;
+        const iw = this.slide_view_div.clientWidth - 36, ih = this.slide_view_div.clientHeight - 52;
+        let pRatio = window.devicePixelRatio || 1, xRatio = iw / w, yRatio = ih / h, sRatio = 1;
+        if (this.isResp) {
+          if ((this.respDim == 'width' && this.lastW == iw) || (this.respDim == 'height' && this.lastH == ih)) {
+            sRatio = this.lastS;
+          }
+          else if (!this.isScale) {
+            if (iw < w || ih < h)
+              sRatio = Math.min(xRatio, yRatio);
+          }
+          else if (this.scaleType == 1) {
             sRatio = Math.min(xRatio, yRatio);
+          }
+          else if (this.scaleType == 2) {
+            sRatio = Math.max(xRatio, yRatio);
+          }
         }
-        else if (this.scaleType == 1) {
-          sRatio = Math.min(xRatio, yRatio);
+        this.canvas.width = w * pRatio * sRatio;
+        this.canvas.height = (h * pRatio * sRatio);
+        this.canvas.style.width = this.dom_overlay_container.style.width = w * sRatio + 'px';
+        this.canvas.style.height = this.dom_overlay_container.style.height = h * sRatio + 'px';
+        if (stage) {
+          stage.scaleX = pRatio * sRatio;
+          stage.scaleY = pRatio * sRatio;
         }
-        else if (this.scaleType == 2) {
-          sRatio = Math.max(xRatio, yRatio);
-        }
-      }
-      this.canvas.width = w * pRatio * sRatio;
-      this.canvas.height = (h * pRatio * sRatio) - 4;
-      this.canvas.style.width = this.dom_overlay_container.style.width = w * sRatio + 'px';
-      this.canvas.style.height = this.dom_overlay_container.style.height = h * sRatio + 'px';
-      if (stage) {
-        stage.scaleX = pRatio * sRatio;
-        stage.scaleY = pRatio * sRatio;
-      }
-      this.lastW = iw; this.lastH = ih; this.lastS = sRatio;
-    } else {
-      let containDiv = this.iWin.document.getElementById('containDiv');
-      if (this.ifrm.clientHeight < this.ifrm.clientWidth){
-        containDiv.style.width = ( (this.ifrm.clientWidth - 70) ) + "px";
-        containDiv.style.height  = ( (this.ifrm.clientWidth * 0.6) - 20 ) + "px";
+        this.lastW = iw; this.lastH = ih; this.lastS = sRatio;
+        this.changeRef.markForCheck();
       } else {
-        containDiv.style.height = ( (this.ifrm.clientHeight - 70) ) + "px";
-        containDiv.style.width  = ( (this.ifrm.clientHeight * 1.667) - 20 ) + "px";
+        let containDiv = this.iWin.document.getElementById('containDiv');
+        if (this.ifrm.clientHeight < this.ifrm.clientWidth){
+          containDiv.style.width = ( (this.ifrm.clientWidth - 70) ) + "px";
+          containDiv.style.height  = ( (this.ifrm.clientWidth * 0.6) - 170 ) + "px";
+        } else {
+          containDiv.style.height = ( (this.ifrm.clientHeight - 70) ) + "px";
+          containDiv.style.width  = ( (this.ifrm.clientHeight * 1.667) - 170 ) + "px";
+        }
+        this.iWin.load();
+        this.changeRef.markForCheck();
       }
-      this.iWin.load();
+    } catch (error) {
     }
   }
 

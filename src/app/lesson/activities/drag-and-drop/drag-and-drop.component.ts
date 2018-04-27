@@ -244,8 +244,9 @@ confirm:boolean=false;
                 this.userFeedback[a[k].id] = true;
               }
           }else{
-            let arrayDiff  = correctAnswers.filter(item => getuserFeedbackArray.indexOf(item) < 0);
-            if(arrayDiff.length>0){
+             let arrayDiff  = correctAnswers.filter(item => getuserFeedbackArray.indexOf(item) < 0);
+            let arrayDiff1  = getuserFeedbackArray.filter(item => correctAnswers.indexOf(item) < 0);
+            if(arrayDiff.length>0 || arrayDiff1.length>0 ){
               this.userFeedback[a[k].id] = false;
             }else{
               this.userFeedback[a[k].id] = true;

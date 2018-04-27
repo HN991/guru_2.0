@@ -1,834 +1,997 @@
 {
-  "_id": "chapter_5",
-  "units": [{
-      "id": 1,
-      "name": "ආලෝක පරාවර්තනය",
-      "color": "#ff0000",
-      "lessons": [{
-          "id": 1,
-          "color": "#62ff00",
-          "name": "හැඳින්වීම",
-          "exam": [],
-          "shortnote": 1,
-
-          "textbook": "",
-          "activity": [],
-          "content": [{
-              "id": "1",
-              "name": " ",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_01.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "2",
-              "name": "ආලෝක පරාවර්තනය - හැඳින්වීම",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_02.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "3",
-              "name": "ආලෝක පරාවර්තනය - හැඳින්වීම",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_03.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            }
-          ]
-        },
-        {
-          "id": 2,
-          "color": "#62ff00",
-          "name": "ආලෝකය ගමන් කරන ආකාරය",
-          "exam": [],
-          "shortnote": 1,
-          "textbook": "",
-          "activity": [],
-          "content": [{
-              "id": "1",
-              "name": "ආලෝක කදම්බ වර්ග",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_04.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "2",
-              "name": "වස්තූන් තුළින් ආලෝකය ගමන් කරන ආකාරය",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_05.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            }
-          ]
-        },
-        {
-          "id": 3,
-          "color": "#62ff00",
-          "name": "ආලෝක පරාවර්තනය",
-          "exam": [],
-          "shortnote": 1,
-          "textbook": "",
-          "activity": [],
-          "content": [{
-              "id": "1",
-              "name": "ආලෝක පරාවර්තනය",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_06.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "2",
-              "name": "ආලෝක පරාවර්තනය",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_07.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "3",
-              "name": "පරාවර්තන නියම ",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_08.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            }
-          ]
-        },
-        {
-          "id": 4,
-          "color": "#62ff00",
-          "name": "තල දර්පණ",
-          "exam": [],
-          "shortnote": 1,
-          "textbook": "1_115",
-          "activity": [],
-          "content": [{
-              "id": "1",
-              "name": "තල දර්පණයකින් සෑදෙන ප‍්‍රතිබිම්බවල ලක්ෂණ",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_09.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "2",
-              "name": "තල දර්පණයකින් සෑදෙන ප‍්‍රතිබිම්බවල ලක්ෂණ",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_10.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "3",
-              "name": "පාර්ශ්වික අපවර්තනය",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_11.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            }
-          ]
-        },
-        {
-          "id": 5,
-          "color": "#62ff00",
-          "name": "ක්‍රියාකාරකම",
-          "exam": [],
-          "hide":true,          
-          "shortnote": 1,
-          "textbook": 5,
-          "activity": [],
-          "content": [{
-              "id": "1",
-              "name": "ක්‍රියාකාරකම",
-              "type": "activity",
-              "activity": true,
-              "data": {
-                "id": "slide_12",
-                "url": "html5/slide_12/slide_12.js",
-                "call": "slide_12"
-              }
-            },
-            {
-              "id": "2",
-              "name": "ක්‍රියාකාරකම",
-              "activity": true,
-              "type": "activity",
-              "data": {
-                "id": "slide_13",
-                "url": "html5/slide_13/slide_13.js",
-                "call": "slide_13"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": 2,
-      "name": "වක‍්‍ර දර්පණ",
-      "color": "#ff0000",
-      "lessons": [{
-          "id": 1,
-          "color": "#62ff00",
-          "name": "ප්‍රවේශය",
-          "exam": [],
-          "shortnote": 14,
-          "textbook": "1_105",
-          "activity": [],
-          "content": [{
-              "id": "1",
-              "name": "",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_01.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "2",
-              "name": "වක‍්‍ර දර්පණ - හැඳින්වීම - 1",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_02.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "3",
-              "name": "වක‍්‍ර දර්පණ - හැඳින්වීම - 2",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_03.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "4",
-              "name": "වක‍්‍ර දර්පණ - හැඳින්වීම - 3",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_04.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            }
-          ]
-        },
-        {
-          "id": 2,
-          "color": "#62ff00",
-          "name": "වක‍්‍ර දර්පණවල ඇති විශේෂ ලක්ෂ්‍ය ",
-          "exam": [],
-          "shortnote": 1,
-          "textbook": "1_106",
-          "activity": [],
-          "content": [{
-              "id": "1",
-              "name": "වක‍්‍ර දර්පණවල ඇති විශේෂ ලක්ෂ්‍ය ",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_05.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "2",
-              "name": "වක‍්‍ර දර්පණවල නාභිය",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_06.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            }
-          ]
-        },
-        {
-          "id": 3,
-          "color": "#62ff00",
-          "name": "අවතල දර්පණ",
-          "exam": [],
-          "shortnote": 1,
-          "textbook": "1_107",
-          "activity": [],
-          "content": [{
-              "id": "1",
-              "name": "අවතල දර්පණවල සෑදෙන ප‍්‍රතිබිම්බයන්හි ලක්ෂණ",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_07.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "2",
-              "name": "අවතල දර්පණවල නාභි දුර",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_08.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            }
-          ]
-        },
-        {
-          "id": 4,
-          "color": "#62ff00",
-          "name": "උත්තල දර්පණ",
-          "exam": [],
-          "shortnote": 1,
-          "textbook": "1_115",
-          "activity": [],
-          "content": [{
-            "id": "1",
-            "name": "උත්තල දර්පණවල පරාවර්තනය ",
-            "type": "video",
-            "data": {
-              "url": [{
-                "src": "videos/slide_09.mp4",
-                "type": "video/mp4"
-              }]
-            }
-          }]
-        },
-        {
-          "id": 5,
-          "color": "#62ff00",
-          "name": "ක්‍රියාකාරකම",
-          "hide":true,          
-          "exam": [],
-          "shortnote": 1,
-          "textbook": 5,
-          "activity": [],
-          "content": [{
-              "id": "1",
-              "name": "ක්‍රියාකාරකම -1",
-              "activity": true,
-              "type": "activity",
-              "data": {
-                "id": "slide_10",
-                "url": "html5/slide_10/slide_10.js",
-                "call": "slide_10"
-              }
-            },
-            {
-              "id": "2",
-              "name": "ක්‍රියාකාරකම -2",
-              "activity": true,
-              "type": "activity",
-              "data": {
-                "id": "slide_11",
-                "url": "html5/slide_11/slide_11.js",
-                "call": "slide_11"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": 3,
-      "name": "ආලෝකයේ වර්තනය ",
-      "color": "#ff0000",
-      "lessons": [{
-          "id": 1,
-          "color": "#62ff00",
-          "name": "හැඳින්වීම",
-          "exam": [],
-          "shortnote": 1,
-          "textbook": 5,
-          "activity": [],
-          "content": [{
-              "id": "1",
-              "name": " ",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_01.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "2",
-              "name": "ආලෝකයේ වර්තනය - හැඳින්වීම ",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_02.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "3",
-              "name": "ආලෝකයේ වර්තනය - හැඳින්වීම ",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_03.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            }
-          ]
-        },
-        {
-          "id": 2,
-          "color": "#62ff00",
-          "name": "ආලෝකයේ වර්තනය",
-          "exam": [],
-          "shortnote": 1,
-          "textbook": 5,
-          "activity": [],
-          "content": [{
-              "id": "1",
-              "name": "ගහනතර මාධ්‍යය හා විරලතර මාධ්‍යය",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_04.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "2",
-              "name": "ආලෝකයේ වර්තනය සිදුවන ආකාරය ",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_05.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            }
-          ]
-        },
-
-        {
-          "id": 3,
-          "color": "#62ff00",
-          "name": "ආලෝකයේ වර්තන නියම ",
-          "exam": [],
-          "shortnote": 1,
-          "textbook": 5,
-          "activity": [],
-          "content": [{
-              "id": "1",
-              "name": "ආලෝකයේ වර්තන නියම",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_06.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "2",
-              "name": "ආලෝකයේ වර්තන නියම - පළමුවන නියමය",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_07.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "3",
-              "name": "ආලෝකයේ වර්තන නියම - දෙවන නියමය",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_08.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "4",
-              "name": "ආලෝකයේ වර්තන නියම - දෙවන නියමය",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_09.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "5",
-              "name": "වර්තනාංකය",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_10.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            }
-          ]
-        },
-        {
-          "id": 4,
-          "color": "#62ff00",
-          "name": "අවධි කෝණය ",
-          "exam": [],
-          "shortnote": 1,
-          "textbook": 5,
-          "activity": [],
-          "content": [{
-            "id": "1",
-            "name": "අවධි කෝණය ",
-            "type": "video",
-            "data": {
-              "url": [{
-                "src": "videos/slide_11.mp4",
-                "type": "video/mp4"
-              }]
-            }
-          }]
-        },
-        {
-          "id": 5,
-          "color": "#62ff00",
-          "name": "පූර්ණ අභ්‍යන්තර පරාවර්තනය",
-          "exam": [],
-          "shortnote": 1,
-          "textbook": 5,
-          "activity": [],
-          "content": [{
-              "id": "1",
-              "name": "පූර්ණ අභ්‍යන්තර පරාවර්තනය",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_12.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "2",
-              "name": "පූර්ණ අභ්‍යන්තර පරාවර්තනයේ යෙදීම්",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_13.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "3",
-              "name": "පූර්ණ අභ්‍යන්තර පරාවර්තනයේ යෙදීම්",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_14.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            }
-          ]
-        },
-        {
-          "id": 6,
-          "color": "#62ff00",
-          "name": "ක්‍රියාකාරකම",
-          "hide":true,          
-          "exam": [],
-          "shortnote": 1,
-          "textbook": 5,
-          "activity": [],
-          "content": [{
-              "id": "1",
-              "name": "ක්‍රියාකාරකම",
-              "activity": true,
-              "type": "activity",
-              "data": {
-                "id": "slide_15",
-                "url": "html5/slide_15/slide_15.js",
-                "call": "slide_15"
-              }
-            },
-            {
-              "id": "2",
-              "name": "ක්‍රියාකාරකම",
-              "activity": true,
-              "type": "activity",
-              "data": {
-                "id": "slide_16",
-                "url": "html5/slide_16/slide_16.js",
-                "call": "slide_16"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": 4,
-      "name": "කාච",
-      "color": "#ff0000",
-      "lessons": [{
-          "id": 1,
-          "color": "#62ff00",
-          "name": "හැඳින්වීම",
-          "exam": [],
-          "shortnote": 1,
-          "textbook": 5,
-          "activity": [],
-          "content": [{
-              "id": "1",
-              "name": "",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_01.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "2",
-              "name": "කාච - හැඳින්වීම ",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_02.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "3",
-              "name": "කාච - හැඳින්වීම ",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_03.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "4",
-              "name": "කාච වර්ග",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_04.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            }
-          ]
-        },
-
-        {
-          "id": 2,
-          "color": "#62ff00",
-          "name": "උත්තල කාච",
-          "exam": [],
-          "shortnote": 1,
-          "textbook": 5,
-          "activity": [],
-          "content": [{
-              "id": "1",
-              "name": "උත්තල කාචයක කොටස් ",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_05.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "2",
-              "name": "උත්තල කාචවලින් සෑදෙන ප‍්‍රතිබිම්බ",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_06.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "3",
-              "name": "උත්තල කාචවලින් සෑදෙන ප‍්‍රතිබිම්බ",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_07.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            }
-          ]
-        },
-        {
-          "id": 3,
-          "color": "#62ff00",
-          "name": "අවතල කාච",
-          "exam": [],
-          "shortnote": 1,
-          "textbook": 5,
-          "activity": [],
-          "content": [{
-              "id": "1",
-              "name": "අවතල කාච",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_08.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "2",
-              "name": "අවතල කාචවලින් සෑදෙන ප‍්‍රතිබිම්බ",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_09.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            }
-          ]
-        },
-        {
-          "id": 4,
-          "color": "#62ff00",
-          "name": "ආලෝකයේ ප‍්‍රතිවර්ත්‍යතා මුලධර්මය",
-          "exam": [],
-          "shortnote": 1,
-          "textbook": 5,
-          "activity": [],
-          "content": [{
-            "id": "1",
-            "name": "ආලෝකයේ ප‍්‍රතිවර්ත්‍යතා මුලධර්මය",
-            "type": "video",
-            "data": {
-              "url": [{
-                "src": "videos/slide_10.mp4",
-                "type": "video/mp4"
-              }]
-            }
-          }]
-        },
-        {
-          "id": 5,
-          "color": "#62ff00",
-          "name": "සරල අන්වීක්ෂය",
-          "exam": [],
-          "shortnote": 1,
-          "textbook": 5,
-          "activity": [],
-          "content": [{
-            "id": "1",
-            "name": "සරල අන්වීක්ෂය",
-            "type": "video",
-            "data": {
-              "url": [{
-                "src": "videos/slide_11.mp4",
-                "type": "video/mp4"
-              }]
-            }
-          }]
-        },
-        {
-          "id": 6,
-          "color": "#62ff00",
-          "name": "ක්‍රියාකාරකම",
-          "hide":true,          
-          "exam": [],
-          "shortnote": 1,
-          "textbook": 5,
-          "activity": [],
-          "content": [{
-              "id": "1",
-              "name": "ක්‍රියාකාරකම",
-              "activity": true,
-              "type": "activity",
-              "data": {
-                "id": "slide_12",
-                "url": "html5/slide_12/slide_12.js",
-                "call": "slide_12"
-              }
-            },
-            {
-              "id": "2",
-              "name": "ක්‍රියාකාරකම",
-              "activity": true,
-              "type": "activity",
-              "data": {
-                "id": "slide_13",
-                "url": "html5/slide_13/slide_13.js",
-                "call": "slide_13"
-              }
-            }
-          ]
-        }
-      ]
-    }
-  ]
+   "_id": "chapter_5",
+   "_rev": "7-4197d54181b1e4a40465bb308d6367a3",
+   "units": [
+       {
+           "id": 1,
+           "name": "ආලෝක පරාවර්තනය",
+           "color": "#ff0000",
+           "lessons": [
+               {
+                   "id": 1,
+                   "color": "#62ff00",
+                   "name": "හැඳින්වීම",
+                   "exam": [
+                   ],
+                   "shortnote": 1,
+                   "textbook": "1_102",
+                   "activity": [
+                   ],
+                   "content": [
+                       {
+                           "id": "1",
+                           "name": "පිවිසුම",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_01.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "2",
+                           "name": "ආලෝක පරාවර්තනය - හැඳින්වීම - 1",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_02.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "3",
+                           "name": "ආලෝක පරාවර්තනය - හැඳින්වීම - 2",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_03.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       }
+                   ]
+               },
+               {
+                   "id": 2,
+                   "color": "#62ff00",
+                   "name": "ආලෝකය ගමන් කරන ආකාරය",
+                   "exam": [
+                   ],
+                   "shortnote": 1,
+                   "textbook": "1_103",
+                   "activity": [
+                   ],
+                   "content": [
+                       {
+                           "id": "1",
+                           "name": "ආලෝක කදම්බ වර්ග",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_04.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "2",
+                           "name": "වස්තූන් තුළින් ආලෝකය ගමන් කරන ආකාරය",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_05.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       }
+                   ]
+               },
+               {
+                   "id": 3,
+                   "color": "#62ff00",
+                   "name": "ආලෝක පරාවර්තනය",
+                   "exam": [
+                   ],
+                   "shortnote": 1,
+                   "textbook": "1_103",
+                   "activity": [
+                   ],
+                   "content": [
+                       {
+                           "id": "1",
+                           "name": "ආලෝක පරාවර්තනය - 1",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_06.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "2",
+                           "name": "ආලෝක පරාවර්තනය - 2",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_07.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "3",
+                           "name": "පරාවර්තන නියම ",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_08.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       }
+                   ]
+               },
+               {
+                   "id": 4,
+                   "color": "#62ff00",
+                   "name": "තල දර්පණ",
+                   "exam": [
+                   ],
+                   "shortnote": 1,
+                   "textbook": "1_103",
+                   "activity": [
+                   ],
+                   "content": [
+                       {
+                           "id": "1",
+                           "name": "තල දර්පණයකින් සෑදෙන ප‍්‍රතිබිම්බවල ලක්ෂණ - 1",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_09.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "2",
+                           "name": "තල දර්පණයකින් සෑදෙන ප‍්‍රතිබිම්බවල ලක්ෂණ - 2",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_10.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "3",
+                           "name": "පාර්ශ්වික අපවර්තනය",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_11.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       }
+                   ]
+               },
+               {
+                   "id": 5,
+                   "color": "#62ff00",
+                   "name": "ක්‍රියාකාරකම",
+                   "hide": true,
+                   "exam": [
+                   ],
+                   "shortnote": 1,
+                   "textbook": "1_",
+                   "activity": [
+                   ],
+                   "content": [
+                       {
+                           "id": "1",
+                           "name": "ක්‍රියාකාරකම - 1",
+                           "activity": true,
+                           "type": "activity",
+                           "data": {
+                               "id": "slide_12",
+                               "url": "html5/slide_12/slide_12.js",
+                               "call": "slide_12"
+                           }
+                       },
+                       {
+                           "id": "2",
+                           "name": "ක්‍රියාකාරකම - 2",
+                           "activity": true,
+                           "type": "activity",
+                           "data": {
+                               "id": "slide_13",
+                               "url": "html5/slide_13/slide_13.js",
+                               "call": "slide_13"
+                           }
+                       }
+                   ]
+               }
+           ]
+       },
+       {
+           "id": 2,
+           "name": "වක‍්‍ර දර්පණ",
+           "color": "#ff0000",
+           "lessons": [
+               {
+                   "id": 1,
+                   "color": "#62ff00",
+                   "name": "හැඳින්වීම",
+                   "exam": [
+                   ],
+                   "shortnote": 14,
+                   "textbook": "1_105",
+                   "activity": [
+                   ],
+                   "content": [
+                       {
+                           "id": "1",
+                           "name": "පිවිසුම",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_01.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "2",
+                           "name": "වක‍්‍ර දර්පණ - හැඳින්වීම - 1",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_02.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "3",
+                           "name": "වක‍්‍ර දර්පණ - හැඳින්වීම - 2",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_03.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "4",
+                           "name": "වක‍්‍ර දර්පණ - හැඳින්වීම - 3",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_04.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       }
+                   ]
+               },
+               {
+                   "id": 2,
+                   "color": "#62ff00",
+                   "name": "වක‍්‍ර දර්පණවල ඇති විශේෂ ලක්ෂ්‍ය ",
+                   "exam": [
+                   ],
+                   "shortnote": 1,
+                   "textbook": "1_106",
+                   "activity": [
+                   ],
+                   "content": [
+                       {
+                           "id": "1",
+                           "name": "වක‍්‍ර දර්පණවල ඇති විශේෂ ලක්ෂ්‍ය ",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_05.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "2",
+                           "name": "වක‍්‍ර දර්පණවල නාභිය",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_06.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       }
+                   ]
+               },
+               {
+                   "id": 3,
+                   "color": "#62ff00",
+                   "name": "අවතල දර්පණ",
+                   "exam": [
+                   ],
+                   "shortnote": 1,
+                   "textbook": "1_107",
+                   "activity": [
+                   ],
+                   "content": [
+                       {
+                           "id": "1",
+                           "name": "අවතල දර්පණවල සෑදෙන ප‍්‍රතිබිම්බයන්හි ලක්ෂණ",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_07.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "2",
+                           "name": "අවතල දර්පණවල නාභි දුර",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_08.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       }
+                   ]
+               },
+               {
+                   "id": 4,
+                   "color": "#62ff00",
+                   "name": "උත්තල දර්පණ",
+                   "exam": [
+                   ],
+                   "shortnote": 1,
+                   "textbook": "1_115",
+                   "activity": [
+                   ],
+                   "content": [
+                       {
+                           "id": "1",
+                           "name": "උත්තල දර්පණවල පරාවර්තනය ",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_09.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       }
+                   ]
+               },
+               {
+                   "id": 5,
+                   "color": "#62ff00",
+                   "name": "ක්‍රියාකාරකම",
+                   "hide": true,
+                   "exam": [
+                   ],
+                   "shortnote": 1,
+                   "textbook": "1_",
+                   "activity": [
+                   ],
+                   "content": [
+                       {
+                           "id": "1",
+                           "name": "ක්‍රියාකාරකම - 1",
+                           "type": "activity",
+                           "activity": true,
+                           "data": {
+                               "id": "slide_10",
+                               "url": "html5/slide_10/slide_10.js",
+                               "call": "slide_10"
+                           }
+                       },
+                       {
+                           "id": "2",
+                           "name": "ක්‍රියාකාරකම - 2",
+                           "type": "activity",
+                           "activity": true,
+                           "data": {
+                               "id": "slide_11",
+                               "url": "html5/slide_11/slide_11.js",
+                               "call": "slide_11"
+                           }
+                       }
+                   ]
+               }
+           ]
+       },
+       {
+           "id": 3,
+           "name": "ආලෝකයේ වර්තනය ",
+           "color": "#ff0000",
+           "lessons": [
+               {
+                   "id": 1,
+                   "color": "#62ff00",
+                   "name": "ප්‍රවේශය",
+                   "exam": [
+                   ],
+                   "shortnote": 1,
+                   "textbook": "1_116",
+                   "activity": [
+                   ],
+                   "content": [
+                       {
+                           "id": "1",
+                           "name": "පිවිසුම",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_01.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "2",
+                           "name": "ආලෝකයේ වර්තනය - හැඳින්වීම - 1",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_02.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "3",
+                           "name": "ආලෝකයේ වර්තනය - හැඳින්වීම - 2",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_03.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       }
+                   ]
+               },
+               {
+                   "id": 2,
+                   "color": "#62ff00",
+                   "name": "ආලෝකයේ වර්තනය - හැඳින්වීම",
+                   "exam": [
+                   ],
+                   "shortnote": 1,
+                   "textbook": "1_116",
+                   "activity": [
+                   ],
+                   "content": [
+                       {
+                           "id": "1",
+                           "name": "ගහනතර මාධ්‍යය හා විරලතර මාධ්‍යය",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_04.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "2",
+                           "name": "ආලෝකයේ වර්තනය සිදුවන ආකාරය ",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_05.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       }
+                   ]
+               },
+               {
+                   "id": 3,
+                   "color": "#62ff00",
+                   "name": "ආලෝකයේ වර්තන නියම ",
+                   "exam": [
+                   ],
+                   "shortnote": 1,
+                   "textbook": "1_118",
+                   "activity": [
+                   ],
+                   "content": [
+                       {
+                           "id": "1",
+                           "name": "ආලෝකයේ වර්තන නියම",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_06.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "2",
+                           "name": "ආලෝකයේ වර්තන නියම - පළමුවන නියමය",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_07.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "3",
+                           "name": "ආලෝකයේ වර්තන නියම - දෙවන නියමය - 1",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_08.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "4",
+                           "name": "ආලෝකයේ වර්තන නියම - දෙවන නියමය - 2",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_09.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "5",
+                           "name": "වර්තනාංකය",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_10.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       }
+                   ]
+               },
+               {
+                   "id": 4,
+                   "color": "#62ff00",
+                   "name": "අවධි කෝණය ",
+                   "exam": [
+                   ],
+                   "shortnote": 1,
+                   "textbook": "1_120",
+                   "activity": [
+                   ],
+                   "content": [
+                       {
+                           "id": "1",
+                           "name": "අවධි කෝණය ",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_11.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       }
+                   ]
+               },
+               {
+                   "id": 5,
+                   "color": "#62ff00",
+                   "name": "පූර්ණ අභ්‍යන්තර පරාවර්තනය",
+                   "exam": [
+                   ],
+                   "shortnote": 1,
+                   "textbook": "1_120",
+                   "activity": [
+                   ],
+                   "content": [
+                       {
+                           "id": "1",
+                           "name": "පූර්ණ අභ්‍යන්තර පරාවර්තනය",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_12.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "2",
+                           "name": "පූර්ණ අභ්‍යන්තර පරාවර්තනයේ යෙදීම් - 1",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_13.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "3",
+                           "name": "පූර්ණ අභ්‍යන්තර පරාවර්තනයේ යෙදීම් - 2",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_14.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       }
+                   ]
+               },
+               {
+                   "id": 6,
+                   "color": "#62ff00",
+                   "name": "ක්‍රියාකාරකම",
+                   "hide": true,
+                   "exam": [
+                   ],
+                   "shortnote": 1,
+                   "textbook": "1_",
+                   "activity": [
+                   ],
+                   "content": [
+                       {
+                           "id": "1",
+                           "name": "ක්‍රියාකාරකම - 1",
+                           "type": "activity",
+                           "activity": true,
+                           "data": {
+                               "id": "slide_15",
+                               "url": "html5/slide_15/slide_15.js",
+                               "call": "slide_15"
+                           }
+                       },
+                       {
+                           "id": "2",
+                           "name": "ක්‍රියාකාරකම - 2",
+                           "type": "activity",
+                           "activity": true,
+                           "data": {
+                               "id": "slide_16",
+                               "url": "html5/slide_16/slide_16.js",
+                               "call": "slide_16"
+                           }
+                       }
+                   ]
+               }
+           ]
+       },
+       {
+           "id": 4,
+           "name": "කාච",
+           "color": "#ff0000",
+           "lessons": [
+               {
+                   "id": 1,
+                   "color": "#62ff00",
+                   "name": "හැඳින්වීම",
+                   "exam": [
+                   ],
+                   "shortnote": 1,
+                   "textbook": "1_123",
+                   "activity": [
+                   ],
+                   "content": [
+                       {
+                           "id": "1",
+                           "name": "පිවිසුම",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_01.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "2",
+                           "name": "කාච - හැඳින්වීම - 1",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_02.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "3",
+                           "name": "කාච - හැඳින්වීම - 2",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_03.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "4",
+                           "name": "කාච වර්ග",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_04.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       }
+                   ]
+               },
+               {
+                   "id": 2,
+                   "color": "#62ff00",
+                   "name": "උත්තල කාච",
+                   "exam": [
+                   ],
+                   "shortnote": 1,
+                   "textbook": "1_124",
+                   "activity": [
+                   ],
+                   "content": [
+                       {
+                           "id": "1",
+                           "name": "උත්තල කාචයක කොටස් ",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_05.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "2",
+                           "name": "උත්තල කාචවලින් සෑදෙන ප‍්‍රතිබිම්බ - 1",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_06.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "3",
+                           "name": "උත්තල කාචවලින් සෑදෙන ප‍්‍රතිබිම්බ - 2",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_07.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       }
+                   ]
+               },
+               {
+                   "id": 3,
+                   "color": "#62ff00",
+                   "name": "අවතල කාච",
+                   "exam": [
+                   ],
+                   "shortnote": 1,
+                   "textbook": "1_130",
+                   "activity": [
+                   ],
+                   "content": [
+                       {
+                           "id": "1",
+                           "name": "අවතල කාච",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_08.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "2",
+                           "name": "අවතල කාචවලින් සෑදෙන ප‍්‍රතිබිම්බ",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_09.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       }
+                   ]
+               },
+               {
+                   "id": 4,
+                   "color": "#62ff00",
+                   "name": "ආලෝකයේ ප‍්‍රතිවර්ත්‍යතා මුලධර්මය",
+                   "exam": [
+                   ],
+                   "shortnote": 1,
+                   "textbook": "1_129",
+                   "activity": [
+                   ],
+                   "content": [
+                       {
+                           "id": "1",
+                           "name": "ආලෝකයේ ප‍්‍රතිවර්ත්‍යතා මුලධර්මය",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_10.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       }
+                   ]
+               },
+               {
+                   "id": 5,
+                   "color": "#62ff00",
+                   "name": "සරල අන්වීක්ෂය",
+                   "exam": [
+                   ],
+                   "shortnote": 1,
+                   "textbook": "1_131",
+                   "activity": [
+                   ],
+                   "content": [
+                       {
+                           "id": "1",
+                           "name": "සරල අන්වීක්ෂය",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_11.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       }
+                   ]
+               },
+               {
+                   "id": 6,
+                   "color": "#62ff00",
+                   "name": "ක්‍රියාකාරකම",
+                   "hide": true,
+                   "exam": [
+                   ],
+                   "shortnote": 1,
+                   "textbook": "1_",
+                   "activity": [
+                   ],
+                   "content": [
+                       {
+                           "id": "1",
+                           "name": "ක්‍රියාකාරකම - 1",
+                           "type": "activity",
+                           "activity": true,
+                           "data": {
+                               "id": "slide_12",
+                               "url": "html5/slide_12/slide_12.js",
+                               "call": "slide_12"
+                           }
+                       },
+                       {
+                           "id": "2",
+                           "name": "ක්‍රියාකාරකම - 2",
+                           "type": "activity",
+                           "activity": true,
+                           "data": {
+                               "id": "slide_13",
+                               "url": "html5/slide_13/slide_13.js",
+                               "call": "slide_13"
+                           }
+                       }
+                   ]
+               }
+           ]
+       }
+   ]
 }

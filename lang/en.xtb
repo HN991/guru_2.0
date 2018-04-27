@@ -78,7 +78,8 @@
   <translation id="loginHeaderTxt" desc="Login text" meaning="ng2.template">Login</translation>
   <translation id="loginSubHedTxt" desc="Login sub header text" meaning="ng2.template">Internet connection is required to login with your username.</translation>
   <translation id="loginBtnEnter" desc="Login button text" meaning="ng2.template">Login</translation>
-  <translation id="loginBtnGuestReg" desc="Register guest button text" meaning="ng2.template">Guest</translation>
+  <translation id="guestLoginDescription" desc="Register guest button description" meaning="ng2.template">If you are not connected to the Internet, </translation>
+  <translation id="loginBtnGuestReg" desc="Register guest button text" meaning="ng2.template">please go here</translation>
   <translation id="loginHedMsg" desc="Login button text" meaning="ng2.template">Don&apos;t you have a account?</translation>
   <translation id="loginBtnReg" desc="Register button text" meaning="ng2.template">Register</translation>
   <translation id="regBtnTxt" desc="Register button text" meaning="ng2.template">Register</translation>

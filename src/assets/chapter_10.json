@@ -1,905 +1,1036 @@
 {
-  "_id": "chapter_10",
-  "units": [{
-      "id": 1,
-      "name": "විද්‍යුත් උපකරණයක ක්ෂමතාව ",
-      "color": "#ff0000",
-      "lessons": [{
-          "id": 1,
-          "color": "#62ff00",
-          "name": "හැඳින්වීම",
-          "exam": [],
-          "shortnote": 1,
-          "textbook": 5,
-          "activity": [],
-          "content": [{
-              "id": "1",
-              "name": " ",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_01.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "2",
-              "name": "විද්‍යුත් උපකරණයක ක්ෂමතාව  - හැඳින්වීම",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_02.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "3",
-              "name": "විද්‍යුත් උපකරණයක ක්ෂමතාව  - හැඳින්වීම",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_03.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "4",
-              "name": "විද්‍යුත් ශක්තිය - ශක්ති පරිවර්තනය",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_04.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            }
-          ]
-        },
-        {
-          "id": 2,
-          "color": "#62ff00",
-          "name": "විද්‍යුත් උපකරණයක ක්ෂමතාව  ",
-          "exam": [],
-          "shortnote": 1,
-          "textbook": 5,
-          "activity": [],
-          "content": [{
-              "id": "1",
-              "name": "විද්‍යුත් උපකරණයක ක්ෂමතාව  ",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_05.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "2",
-              "name": "විද්‍යුත් උපකරණයක ක්ෂමතාව  ",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_06.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "3",
-              "name": "විද්‍යුත් උපකරණයක ක්ෂමතාව - ගැටලූ  ",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_07.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "4",
-              "name": "විද්‍යුත් උපකරණයක ක්ෂමතාව - ගැටලූ  ",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_08.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "5",
-              "name": "විද්‍යුත් උපකරණයක ක්ෂමතාව -සාරාංශය   ",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_09.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            }
-          ]
-        },
-        {
-          "id": 3,
-          "color": "#62ff00",
-          "name": "ක්‍රියාකාරකම ",
-          "exam": [],
-          "hide":true,
-          "shortnote": 1,
-          "textbook": 5,
-          "activity": [],
-          "content": [{
-              "id": "1",
-              "name": "ක්‍රියාකාරකම ",
-              "activity": true,
-              "type": "activity",
-              "data": {
-                "id": "slide_10",
-                "url": "html5/slide_10/slide_10.js",
-                "call": "slide_10"
-              }
-            }
-
-          ]
-        }
-      ]
-    },
-    {
-      "id": 2,
-      "name": "විද්‍යුත් උපකරණවල දී වැයවෙන විද්‍යුත් ශක්තිය",
-      "color": "#ff0000",
-      "lessons": [{
-          "id": 1,
-          "color": "#62ff00",
-          "name": "හැඳින්වීම",
-          "exam": [],
-          "shortnote": 1,
-          "textbook": 5,
-          "activity": [],
-          "content": [{
-              "id": "1",
-              "name": "",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_01.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "2",
-              "name": "විද්‍යුත් උපකරණයක ක්ෂමතාව  - හැඳින්වීම",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_02.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            }
-
-          ]
-        },
-        {
-          "id": 2,
-          "color": "#62ff00",
-          "name": "විද්‍යුත් ශක්තිය සෙවීම ",
-          "exam": [],
-          "shortnote": 1,
-          "textbook": 5,
-          "activity": [],
-          "content": [{
-              "id": "1",
-              "name": "විද්‍යුත් ශක්තිය සෙවීම ",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_03.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "2",
-              "name": "විද්‍යුත් ශක්තිය සෙවීම ",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_04.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "3",
-              "name": "විද්‍යුත් ශක්තිය සෙවීම -ගැටලූ  ",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_05.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "4",
-              "name": "විද්‍යුත් ශක්තිය සෙවීම -ගැටලූ  ",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_06.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "5",
-              "name": "විද්‍යුත් ශක්තිය සෙවීම -ගැටලූ ",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_07.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "6",
-              "name": "විද්‍යුත් ශක්තිය සෙවීම -ගැටලූ ",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_08.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            }
-
-          ]
-        },
-        {
-          "id": 3,
-          "color": "#62ff00",
-          "name": "ක්‍රියාකාරකම",
-          "hide":true,
-          "exam": [],
-          "shortnote": 1,
-          "textbook": 5,
-          "activity": [],
-          "content": [
-
-            {
-              "id": "1",
-              "name": "ක්‍රියාකාරකම",
-              "activity": true,
-              "type": "activity",
-              "data": {
-                "id": "slide_09",
-                "url": "html5/slide_09/slide_09.js",
-                "call": "slide_09"
-              }
-            },
-            {
-              "id": "2",
-              "name": "ක්‍රියාකාරකම",
-              "activity": true,
-              "type": "activity",
-              "data": {
-                "id": "slide_10",
-                "url": "html5/slide_10/slide_10.js",
-                "call": "slide_10"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": 3,
-      "name": "විද්‍යුත් උපකරණවල කාර්යක්ෂමතාව හා බලශක්ති සංරක්ෂණය -හැඳින්වීම",
-      "color": "#ff0000",
-      "lessons": [{
-          "id": 1,
-          "color": "#62ff00",
-          "name": "විද්‍යුත් උපකරණවල කාර්යක්ෂමතාව හා බලශක්ති සංරක්ෂණය -හැඳින්වීම",
-          "exam": [],
-          "shortnote": 1,
-          "textbook": 5,
-          "activity": [],
-          "content": [{
-              "id": "1",
-              "name": "",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_01.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "2",
-              "name": "විද්‍යුත් උපකරණවල කාර්යක්ෂමතාව හා බලශක්ති සංරක්ෂණය -හැඳින්වීම",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_02.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "3",
-              "name": "විද්‍යුත් උපකරණවල කාර්යක්ෂමතාව හා බලශක්ති සංරක්ෂණය -හැඳින්වීම",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_03.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            }
-          ]
-        },
-        {
-          "id": 2,
-          "color": "#62ff00",
-          "name": "උපකරණවල ක්ෂමතා පරිභෝජනය    ",
-          "exam": [],
-          "shortnote": 1,
-          "textbook": 5,
-          "activity": [],
-          "content": [{
-              "id": "1",
-              "name": "උපකරණවල ක්ෂමතා පරිභෝජනය- විදුලි බල්බ   ",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_04.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "2",
-              "name": "උපකරණවල ක්ෂමතා පරිභෝජනය    ",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_05.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "3",
-              "name": "උපකරණවල ක්ෂමතා පරිභෝජනය  ",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_06.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            }
-          ]
-        },
-        {
-          "id": 3,
-          "color": "#62ff00",
-          "name": "බලශක්ති සංරක්ෂණය",
-          "exam": [],
-          "shortnote": 1,
-          "textbook": 5,
-          "activity": [],
-          "content": [{
-              "id": "1",
-              "name": "බලශක්ති සංරක්ෂණය   ",
-              "type": "activity",
-              "data": {
-                "id": "slide_07",
-                "url": "html5/slide_07/slide_08.js",
-                "call": "slide_08"
-              }
-            },
-            {
-              "id": "2",
-              "name": "බලශක්ති සංරක්ෂණය",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_08.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            }
-          ]
-        },
-        {
-          "id": 4,
-          "color": "#62ff00",
-          "name": "ක්‍රියාකාරකම ",
-          "exam": [],
-          "hide":true,
-          "shortnote": 1,
-          "textbook": 5,
-          "activity": [],
-          "content": [{
-            "id": "1",
-            "name": "ක්‍රියාකාරකම ",
-            "activity": true,
-            "type": "activity",
-            "data": {
-              "id": "slide_20",
-              "url": "html5/slide_20/slide_20.js",
-              "call": "slide_20"
-            }
-          }]
-        }
-      ]
-    },
-    {
-      "id": 4,
-      "name": "ගෘහ විද්‍යුත් පරිපථ ",
-      "color": "#ff0000",
-      "lessons": [{
-          "id": 1,
-          "color": "#62ff00",
-          "name": "හැඳින්වීම",
-          "exam": [],
-          "shortnote": 1,
-          "textbook": 5,
-          "activity": [],
-          "content": [{
-              "id": "1",
-              "name": "",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_01.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "2",
-              "name": "ගෘහ විද්‍යුත් පරිපථ - හැඳින්වීම",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_02.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "3",
-              "name": "ගෘහ විද්‍යුත් පරිපථ - හැඳින්වීම",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_03.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "4",
-              "name": "ගෘහ විද්‍යුත් පරිපථ – විදුලි නිපදවීම සහ සම්පේ‍්‍රෂණය",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_04.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            }
-
-
-
-          ]
-        },
-        {
-          "id": 2,
-          "color": "#62ff00",
-          "name": "ගෘහ විද්‍යුත් පරිපථයක උපාංග",
-          "exam": [],
-          "shortnote": 1,
-          "textbook": 5,
-          "activity": [],
-          "content": [{
-              "id": "1",
-              "name": "ගෘහ විද්‍යුත් පරිපථයක උපාංග ",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_05.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-
-              "id": "2",
-              "name": "අධිධාරා පරිපථ බිඳිනය",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_06.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-
-              "id": "3",
-              "name": "විදුලි මීටරය",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_07.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-
-              "id": "4",
-              "name": "වෙන්කරණය/ප‍්‍රධාන සවිච්චය",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_08.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-
-              "id": "5",
-              "name": "ශේෂ ධාරා පරිපථ බිඳිනය",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_09.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-
-              "id": "6",
-              "name": "විබෙදුම් පෙට්ටිය",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_10.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-
-              "id": "7",
-              "name": "සිඟිති පරිපථ බිඳින",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_11.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "8",
-              "name": "ස්විච්ච සහ කෙවෙනි – ස්විච්ච",
-              "type": "activity",
-              "data": {
-                "id": "slide_12",
-                "url": "html5/slide_12/slide_12.js",
-                "call": "slide_12"
-              }
-            },
-            {
-
-              "id": "9",
-              "name": "ස්විච්ච සහ කෙවෙනි – කෙවෙනි",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_13.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-
-              "id": "10",
-              "name": "සම්බන්ධක රැහැන්",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_14.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-
-              "id": "11",
-              "name": "ගෘහ විද්‍යුත් පරිපථයක උපාංග – සාරාංශය",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_15.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-
-              "id": "12",
-              "name": "ක්‍රියාකාරකම",
-              "type": "interactive",
-              "data": {
-                "type": "yesno",
-                "count": 5
-              }
-            }
-          ]
-        },
-        {
-          "id": 3,
-          "color": "#62ff00",
-          "name": "ගෘහ විද්‍යුත් පරිපථ සම්බන්ධය",
-          "exam": [],
-          "shortnote": 1,
-          "textbook": 5,
-          "activity": [],
-          "content": [{
-              "id": "1",
-              "name": "ගෘහ විද්‍යුත් පරිපථ සම්බන්ධය",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_17.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "2",
-              "name": "ගෘහ විද්‍යුත් පරිපථ සම්බන්ධය",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_18.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "3",
-              "name": "ගෘහ විද්‍යුත් පරිපථයේ ඇති ආරක්ෂක පූර්වෝපාය",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_19.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "4",
-              "name": "ගෘහ විද්‍යුත් පරිපථයේ ඇති ආරක්ෂක පූර්වෝපාය",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_20.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "5",
-              "name": "ගෘහ විද්‍යුත් පරිපථ – සාරාංශය ",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_21.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            }
-
-          ]
-        },
-        {
-          "id": 4,
-          "color": "#62ff00",
-          "name": "ක්‍රියාකාරකම",
-          "exam": [],
-          "hide":true,
-          "shortnote": 1,
-          "textbook": 5,
-          "activity": [],
-          "content": [{
-
-              "id": "1",
-              "name": "ක්‍රියාකාරකම",
-              "activity": true,
-              "type": "interactive",
-              "data": {
-                "type": "yesno",
-                "count": 5
-              }
-            },
-            {
-
-              "id": "2",
-              "name": "ක්‍රියාකාරකම",
-              "activity": true,
-              "type": "interactive",
-              "data": {
-                "type": "yesno",
-                "count": 5
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": 5,
-      "name": " කිලෝවොට් පැයවලින් විද්‍යුත් ශක්තිය මැනීම",
-      "color": "#ff0000",
-      "lessons": [{
-          "id": 1,
-          "color": "#62ff00",
-          "name": "කිලෝවොට් පැයවලින් විද්‍යුත් ශක්තිය මැනීම - හැඳින්වීම",
-          "exam": [],
-          "shortnote": 1,
-          "textbook": 5,
-          "activity": [],
-          "content": [{
-              "id": "1",
-              "name": "",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_01.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "2",
-              "name": "කිලෝවොට් පැයවලින් විද්‍යුත් ශක්තිය මැනීම - හැඳින්වීම",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_02.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "3",
-              "name": "කිලෝවොට් පැයවලින් විද්‍යුත් ශක්තිය මැනීම - හැඳින්වීම",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_03.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "4",
-              "name": "කිලෝවොට් පැයවලින් විද්‍යුත් ශක්තිය මැනීම - හැඳින්වීම",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_04.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            }
-          ]
-        },
-        {
-          "id": 2,
-          "color": "#62ff00",
-          "name": " හැඳින්වීම",
-          "exam": [],
-          "shortnote": 1,
-          "textbook": 5,
-          "activity": [],
-          "content": [{
-              "id": "1",
-              "name": "",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_05.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "2",
-              "name": "කිලෝවොට් පැයවලින් විද්‍යුත් ශක්තිය මැනීම - හැඳින්වීම",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_06.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "3",
-              "name": "කිලෝවොට් පැයවලින් විද්‍යුත් ශක්තිය මැනීම - හැඳින්වීම",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_07.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "4",
-              "name": "කිලෝවොට් පැයවලින් විද්‍යුත් ශක්තිය මැනීම - හැඳින්වීම",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_08.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "5",
-              "name": "කිලෝවොට් පැයවලින් විද්‍යුත් ශක්තිය මැනීම - සාරාංශය ",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_09.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            }
-
-          ]
-        },
-        {
-          "id": 3,
-          "color": "#62ff00",
-          "name": "ක්‍රියාකාරකම",
-          "hide":true,
-          "exam": [],
-          "shortnote": 1,
-          "textbook": 5,
-          "activity": [],
-          "content": [{
-            "id": "1",
-            "name": "ක්‍රියාකාරකම",
-            "activity": true,
-            "type": "activity",
-            "data": {
-              "id": "slide_10",
-              "url": "html5/slide_10/slide_10.js",
-              "call": "slide_10"
-            }
-          }]
-        }
-      ]
-    }
-  ]
+   "_id": "chapter_10",
+   "_rev": "8-d50a41937c72870f8dac53ffe81b1b13",
+   "units": [
+       {
+           "id": 1,
+           "name": "විද්‍යුත් උපකරණයක ක්ෂමතාව ",
+           "color": "#ff0000",
+           "lessons": [
+               {
+                   "id": 1,
+                   "color": "#62ff00",
+                   "name": "ප්‍රවේශය",
+                   "exam": [
+                   ],
+                   "shortnote": 1,
+                   "textbook": "2_31",
+                   "activity": [
+                   ],
+                   "content": [
+                       {
+                           "id": "1",
+                           "name": "පිවිසුම",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_01.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "2",
+                           "name": "විද්‍යුත් උපකරණයක ක්ෂමතාව  - හැඳින්වීම - 1",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_02.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "3",
+                           "name": "විද්‍යුත් උපකරණයක ක්ෂමතාව  - හැඳින්වීම - 3",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_03.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "4",
+                           "name": "විද්‍යුත් ශක්තිය - ශක්ති පරිවර්තනය",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_04.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       }
+                   ]
+               },
+               {
+                   "id": 2,
+                   "color": "#62ff00",
+                   "name": "විද්‍යුත් උපකරණයක ක්ෂමතාව - හැඳින්වීම",
+                   "exam": [
+                   ],
+                   "shortnote": 1,
+                   "textbook": "2_31",
+                   "activity": [
+                   ],
+                   "content": [
+                       {
+                           "id": "1",
+                           "name": "විද්‍යුත් උපකරණයක ක්ෂමතාව - 1",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_05.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "2",
+                           "name": "විද්‍යුත් උපකරණයක ක්ෂමතාව - 2",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_06.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "3",
+                           "name": "විද්‍යුත් උපකරණයක ක්ෂමතාව - ගැටලූ - 1",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_07.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "4",
+                           "name": "විද්‍යුත් උපකරණයක ක්ෂමතාව - ගැටලූ - 2",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_08.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "5",
+                           "name": "විද්‍යුත් උපකරණයක ක්ෂමතාව - සාරාංශය",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_09.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       }
+                   ]
+               },
+               {
+                   "id": 3,
+                   "color": "#62ff00",
+                   "name": "ක්‍රියාකාරකම ",
+                   "hide": true,
+                   "exam": [
+                   ],
+                   "shortnote": 1,
+                   "textbook": "2_",
+                   "activity": [
+                   ],
+                   "content": [
+                       {
+                           "id": "1",
+                           "name": "ක්‍රියාකාරකම ",
+                           "type": "activity",
+                           "activity": true,
+                           "data": {
+                               "id": "slide_10",
+                               "url": "html5/slide_10/slide_10.js",
+                               "call": "slide_10"
+                           }
+                       }
+                   ]
+               }
+           ]
+       },
+       {
+           "id": 2,
+           "name": "විද්‍යුත් උපකරණවල දී වැයවෙන විද්‍යුත් ශක්තිය",
+           "color": "#ff0000",
+           "lessons": [
+               {
+                   "id": 1,
+                   "color": "#62ff00",
+                   "name": "හැඳින්වීම",
+                   "exam": [
+                   ],
+                   "shortnote": 1,
+                   "textbook": "2_33",
+                   "activity": [
+                   ],
+                   "content": [
+                       {
+                           "id": "1",
+                           "name": "පිවිසුම",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_01.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "2",
+                           "name": "විද්‍යුත් උපකරණයක ක්ෂමතාව  - හැඳින්වීම",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_02.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       }
+                   ]
+               },
+               {
+                   "id": 2,
+                   "color": "#62ff00",
+                   "name": "විද්‍යුත් ශක්තිය සෙවීම ",
+                   "exam": [
+                   ],
+                   "shortnote": 1,
+                   "textbook": "2_33",
+                   "activity": [
+                   ],
+                   "content": [
+                       {
+                           "id": "1",
+                           "name": "විද්‍යුත් ශක්තිය සෙවීම - 1",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_03.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "2",
+                           "name": "විද්‍යුත් ශක්තිය සෙවීම - 2",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_04.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "3",
+                           "name": "විද්‍යුත් ශක්තිය සෙවීම - ගැටලූ - 1",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_05.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "4",
+                           "name": "විද්‍යුත් ශක්තිය සෙවීම - ගැටලූ - 2",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_06.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "5",
+                           "name": "විද්‍යුත් ශක්තිය සෙවීම - ගැටලූ - 3",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_07.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "6",
+                           "name": "විද්‍යුත් ශක්තිය සෙවීම - ගැටලූ - 4",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_08.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       }
+                   ]
+               },
+               {
+                   "id": 3,
+                   "color": "#62ff00",
+                   "name": "ක්‍රියාකාරකම",
+                   "hide": true,
+                   "exam": [
+                   ],
+                   "shortnote": 1,
+                   "textbook": "2_",
+                   "activity": [
+                   ],
+                   "content": [
+                       {
+                           "id": "1",
+                           "name": "ක්‍රියාකාරකම - 1",
+                           "type": "activity",
+                           "activity": true,
+                           "data": {
+                               "id": "slide_09",
+                               "url": "html5/slide_09/slide_09.js",
+                               "call": "slide_09"
+                           }
+                       },
+                       {
+                           "id": "2",
+                           "name": "ක්‍රියාකාරකම - 2",
+                           "type": "activity",
+                           "activity": true,
+                           "data": {
+                               "id": "slide_10",
+                               "url": "html5/slide_10/slide_10.js",
+                               "call": "slide_10"
+                           }
+                       }
+                   ]
+               }
+           ]
+       },
+       {
+           "id": 3,
+           "name": "විද්‍යුත් උපකරණවල කාර්යක්ෂමතාව හා බලශක්ති සංරක්ෂණය",
+           "color": "#ff0000",
+           "lessons": [
+               {
+                   "id": 1,
+                   "color": "#62ff00",
+                   "name": "හැඳින්වීම",
+                   "exam": [
+                   ],
+                   "shortnote": 1,
+                   "textbook": "2_34",
+                   "activity": [
+                   ],
+                   "content": [
+                       {
+                           "id": "1",
+                           "name": "පිවිසුම",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_01.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "2",
+                           "name": "විද්‍යුත් උපකරණවල කාර්යක්ෂමතාව හා බලශක්ති සංරක්ෂණය - හැඳින්වීම - 1",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_02.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "3",
+                           "name": "විද්‍යුත් උපකරණවල කාර්යක්ෂමතාව හා බලශක්ති සංරක්ෂණය - හැඳින්වීම - 2",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_03.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       }
+                   ]
+               },
+               {
+                   "id": 2,
+                   "color": "#62ff00",
+                   "name": "උපකරණවල ක්ෂමතා පරිභෝජනය",
+                   "exam": [
+                   ],
+                   "shortnote": 1,
+                   "textbook": "2_34",
+                   "activity": [
+                   ],
+                   "content": [
+                       {
+                           "id": "1",
+                           "name": "උපකරණවල ක්ෂමතා පරිභෝජනය - විදුලි බල්බ",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_04.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "2",
+                           "name": "උපකරණවල ක්ෂමතා පරිභෝජනය - 1",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_05.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "3",
+                           "name": "උපකරණවල ක්ෂමතා පරිභෝජනය - 2",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_06.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       }
+                   ]
+               },
+               {
+                   "id": 3,
+                   "color": "#62ff00",
+                   "name": "බලශක්ති සංරක්ෂණය",
+                   "exam": [
+                   ],
+                   "shortnote": 1,
+                   "textbook": "2_35",
+                   "activity": [
+                   ],
+                   "content": [
+                       {
+                           "id": "1",
+                           "name": "බලශක්ති සංරක්ෂණය",
+                           "type": "activity",
+                           "data": {
+                               "id": "slide_07",
+                               "url": "html5/slide_07/slide_08.js",
+                               "call": "slide_08"
+                           }
+                       },
+                       {
+                           "id": "2",
+                           "name": "විද්‍යුත් උපකරණවල කාර්යක්ෂමතාව හා බලශක්ති සංරක්ෂණය - සාරාංශය",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_08.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       }
+                   ]
+               },
+               {
+                   "id": 4,
+                   "color": "#62ff00",
+                   "name": "ක්‍රියාකාරකම",
+                   "hide": true,
+                   "exam": [
+                   ],
+                   "shortnote": 1,
+                   "textbook": "2_",
+                   "activity": [
+                   ],
+                   "content": [
+                       {
+                           "id": "1",
+                           "name": "ක්‍රියාකාරකම",
+                           "type": "activity",
+                           "activity": true,
+                           "data": {
+                               "id": "slide_09",
+                               "url": "html5/slide_09/slide_10.js",
+                               "call": "slide_10"
+                           }
+                       }
+                   ]
+               }
+           ]
+       },
+       {
+           "id": 4,
+           "name": "ගෘහ විද්‍යුත් පරිපථ ",
+           "color": "#ff0000",
+           "lessons": [
+               {
+                   "id": 1,
+                   "color": "#62ff00",
+                   "name": "හැඳින්වීම",
+                   "exam": [
+                   ],
+                   "shortnote": 1,
+                   "textbook": "2_35",
+                   "activity": [
+                   ],
+                   "content": [
+                       {
+                           "id": "1",
+                           "name": "පිවිසුම",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_01.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "2",
+                           "name": "ගෘහ විද්‍යුත් පරිපථ - හැඳින්වීම - 1",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_02.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "3",
+                           "name": "ගෘහ විද්‍යුත් පරිපථ - හැඳින්වීම - 2",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_03.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "4",
+                           "name": "ගෘහ විද්‍යුත් පරිපථ – විදුලි නිපදවීම සහ සම්පේ‍්‍රෂණය",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_04.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       }
+                   ]
+               },
+               {
+                   "id": 2,
+                   "color": "#62ff00",
+                   "name": "ගෘහ විද්‍යුත් පරිපථයක උපාංග",
+                   "exam": [
+                   ],
+                   "shortnote": 1,
+                   "textbook": "2_37",
+                   "activity": [
+                   ],
+                   "content": [
+                       {
+                           "id": "1",
+                           "name": "ගෘහ විද්‍යුත් පරිපථයක උපාංග ",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_05.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "2",
+                           "name": "අධිධාරා පරිපථ බිඳිනය",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_06.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "3",
+                           "name": "විදුලි මීටරය",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_07.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "4",
+                           "name": "වෙන්කරණය/ප‍්‍රධාන සවිච්චය",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_08.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "5",
+                           "name": "ශේෂ ධාරා පරිපථ බිඳිනය",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_09.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "6",
+                           "name": "විබෙදුම් පෙට්ටිය",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_10.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "7",
+                           "name": "සිඟිති පරිපථ බිඳින",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_11.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "8",
+                           "name": "ස්විච්ච සහ කෙවෙනි – ස්විච්ච",
+                           "type": "activity",
+                           "activity": true,
+                           "data": {
+                               "id": "slide_12",
+                               "url": "html5/slide_12/slide_12.js",
+                               "call": "slide_12"
+                           }
+                       },
+                       {
+                           "id": "9",
+                           "name": "ස්විච්ච සහ කෙවෙනි – කෙවෙනි",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_13.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "10",
+                           "name": "සම්බන්ධක රැහැන්",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_14.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "11",
+                           "name": "ගෘහ විද්‍යුත් පරිපථයක උපාංග – සාරාංශය",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_15.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "12",
+                           "name": "ක්‍රියාකාරකම",
+                           "type": "interactive",
+                           "activity": true,
+                           "data": {
+                               "type": "yesno",
+                               "count": 5
+                           }
+                       }
+                   ]
+               },
+               {
+                   "id": 3,
+                   "color": "#62ff00",
+                   "name": "ගෘහ විද්‍යුත් පරිපථ සම්බන්ධය",
+                   "exam": [
+                   ],
+                   "shortnote": 1,
+                   "textbook": "2_43",
+                   "activity": [
+                   ],
+                   "content": [
+                       {
+                           "id": "1",
+                           "name": "ගෘහ විද්‍යුත් පරිපථ සම්බන්ධය - 1",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_17.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "2",
+                           "name": "ගෘහ විද්‍යුත් පරිපථ සම්බන්ධය - 2",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_18.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "3",
+                           "name": "ගෘහ විද්‍යුත් පරිපථයේ ඇති ආරක්ෂක පූර්වෝපාය - 1",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_19.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "4",
+                           "name": "ගෘහ විද්‍යුත් පරිපථයේ ඇති ආරක්ෂක පූර්වෝපාය - 2",
+                           "type": "activity",
+                           "data": {
+                               "id": "slide_20",
+                               "url": "html5/slide_20/slide_20.js",
+                               "call": "slide_20"
+                           }
+                       },
+                       {
+                           "id": "5",
+                           "name": "ගෘහ විද්‍යුත් පරිපථ – සාරාංශය",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_21.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       }
+                   ]
+               },
+               {
+                   "id": 4,
+                   "color": "#62ff00",
+                   "name": "ක්‍රියාකාරකම",
+                   "hide": true,
+                   "exam": [
+                   ],
+                   "shortnote": 1,
+                   "textbook": "2_",
+                   "activity": [
+                   ],
+                   "content": [
+                       {
+                           "id": "1",
+                           "name": "ක්‍රියාකාරකම",
+                           "type": "interactive",
+                           "activity": true,
+                           "data": {
+                               "type": "yesno",
+                               "count": 5
+                           }
+                       }
+                   ]
+               }
+           ]
+       },
+       {
+           "id": 5,
+           "name": " කිලෝවොට් පැයවලින් විද්‍යුත් ශක්තිය මැනීම",
+           "color": "#ff0000",
+           "lessons": [
+               {
+                   "id": 1,
+                   "color": "#62ff00",
+                   "name": "හැඳින්වීම",
+                   "exam": [
+                   ],
+                   "shortnote": 1,
+                   "textbook": "2_45",
+                   "activity": [
+                   ],
+                   "content": [
+                       {
+                           "id": "1",
+                           "name": "පිවිසුම",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_01.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "2",
+                           "name": "කිලෝවොට් පැයවලින් විද්‍යුත් ශක්තිය මැනීම - හැඳින්වීම - 1",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_02.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "3",
+                           "name": "කිලෝවොට් පැයවලින් විද්‍යුත් ශක්තිය මැනීම - හැඳින්වීම - 2",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_03.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "4",
+                           "name": "කිලෝවොට් පැයවලින් විද්‍යුත් ශක්තිය මැනීම - හැඳින්වීම - 3",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_04.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       }
+                   ]
+               },
+               {
+                   "id": 2,
+                   "color": "#62ff00",
+                   "name": "විද්‍යුත් ශක්තිය මැනීම",
+                   "exam": [
+                   ],
+                   "shortnote": 1,
+                   "textbook": "2_45",
+                   "activity": [
+                   ],
+                   "content": [
+                       {
+                           "id": "1",
+                           "name": "විද්‍යුත් ශක්තිය මැනීම",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_05.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "2",
+                           "name": "විද්‍යුත් ශක්තිය මැනීම - ගැටලූ - 1",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_06.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "3",
+                           "name": "විද්‍යුත් ශක්තිය මැනීම - ගැටලූ - 2",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_07.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "4",
+                           "name": "විද්‍යුත් ශක්තිය මැනීම - ගැටලූ - 3",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_08.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       },
+                       {
+                           "id": "5",
+                           "name": "කිලෝවොට් පැයවලින් විද්‍යුත් ශක්තිය මැනීම - සාරාංශය",
+                           "type": "video",
+                           "data": {
+                               "url": [
+                                   {
+                                       "src": "videos/slide_09.mp4",
+                                       "type": "video/mp4"
+                                   }
+                               ]
+                           }
+                       }
+                   ]
+               },
+               {
+                   "id": 3,
+                   "color": "#62ff00",
+                   "name": "ක්‍රියාකාරකම",
+                   "hide": true,
+                   "exam": [
+                   ],
+                   "shortnote": 1,
+                   "textbook": "2_",
+                   "activity": [
+                   ],
+                   "content": [
+                       {
+                           "id": "1",
+                           "name": "ක්‍රියාකාරකම",
+                           "type": "activity",
+                           "activity": true,
+                           "data": {
+                               "id": "slide_10",
+                               "url": "html5/slide_10/slide_10.js",
+                               "call": "slide_10"
+                           }
+                       }
+                   ]
+               }
+           ]
+       }
+   ]
 }

@@ -1,5 +1,5 @@
 import { Component, OnInit, Input, Output, EventEmitter, 
-  ViewContainerRef, ElementRef, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
+  ViewContainerRef, ElementRef, ChangeDetectionStrategy, ChangeDetectorRef, ViewChild } from '@angular/core';
 import { Router, ActivatedRoute, Params } from '@angular/router';
 import { Http } from '@angular/http';
 
@@ -14,6 +14,8 @@ import { LearningPointsService } from '../../services/learning-points.service';
 import { Unit } from '../../models/unit.model';
 import { Lesson } from '../../models/lesson.model';
 import { MessageService} from '../../services/message.service';
+import { LessonItemComponent } from './item/item.component';
+import { List } from 'immutable';
 
 //import bodymovin    from 'bodymovin';
 
@@ -30,6 +32,8 @@ export class LessoninfoComponent implements OnInit {
   private index: Number = 0;
   private chapter_id:number;
   lessons:any;
+  activity_disabled:boolean = false;
+  @ViewChild('lessonitem') lesson_item:LessonItemComponent;
 
   constructor(
     private viewContainerRef: ViewContainerRef,
@@ -62,6 +66,27 @@ export class LessoninfoComponent implements OnInit {
       ChapterListService.getUnitById(value.chapter, value.id).then(data => {
         this.data = data;
         this.lessons = data.lessons;
+
+        this.activity_disabled = true;
+        let tmp = List<Lesson>();
+        let hasActivity:boolean;
+        data.lessons.forEach((elem:Lesson) => {
+          hasActivity = false;
+          elem.content.forEach((cont:any) => {
+            if (cont.type == "activity" || cont.type == "interactive"){
+              this.activity_disabled = false;
+            }
+            if (!hasActivity && (cont.type == "activity" || cont.type == "interactive") ){
+              hasActivity = true;
+            }
+          });
+
+          elem = elem.setDisabled( !hasActivity );
+          tmp = tmp.push(elem);
+        });
+        this.lessons = tmp;
+        this.changeRef.markForCheck();
+
         this.selectedLessonId = 0;
         this.userDB.get(`settings`).then((r:any)=>{
           if (r[`selectedLesson_${value.chapter}_${value.id}`] != undefined)
@@ -79,6 +104,10 @@ export class LessoninfoComponent implements OnInit {
         });
 
         this.createBreadCrumb();
+
+        this.lesson_item.lessons = this.lessons;
+        this.lesson_item.selected = this.selectedLessonId;
+        this.lesson_item.changeRef.markForCheck();
       })
     }));
   }
@@ -91,7 +120,8 @@ export class LessoninfoComponent implements OnInit {
     
     if (this.chapter_id == undefined || 
         (this.data == undefined && this.data.id == undefined) || 
-        this.selectedLessonId == undefined ) return false;
+        this.selectedLessonId == undefined ) return;
+
     this.userDB.get(`settings`)
     .then((r:any)=>{
       r[`selectedLesson_${this.chapter_id}_${this.data.id}`] = this.selectedLessonId;
@@ -199,5 +229,9 @@ export class LessoninfoComponent implements OnInit {
   expandedEvent(e){
     console.log(e);
     this.selectedLessonId = e;
+  }
+
+  dummy(){
+    
   }
 }

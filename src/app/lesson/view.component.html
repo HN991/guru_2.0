@@ -10,8 +10,7 @@
               (click)="toggleFullscreen()" tapSound="button" [mdTooltip]="{'full':isFullscreen, 'normal':!isFullscreen}"><md-icon>{{fsIcon}}</md-icon></button>
 
       <!--  *ngClass="{'full':isFullscreen}"   -->
-        <md-spinner *ngIf="!loaded"></md-spinner>
-        <div class="view-wrapper" [ngClass]="{'hidden':!loaded}">
+        <div class="view-wrapper">
             <div id="title">{{slide.name}}</div>
             <ng-template content-host></ng-template>
 
@@ -20,6 +19,7 @@
                 style="width: 100%; text-align: center; height: 100%;">
                 {{messageService.get('no_activity')}}</div>
         </div>
+        <md-spinner *ngIf="!loaded"></md-spinner>
     </div>
   <!-- =============== lessons sidebar ================ -->
     <div flex="20" layout-padding class="content-list"
@@ -32,7 +32,9 @@
                 (click)="gotoSlide(i)" layout="row" tapSound="lesson">
                 <!--<span class="number" [ngClass]="{'active':currentSlide==i}">{{page.id}}</span>-->
                 <div id="img" flex="40"
-                [style.background-image]="page.type=='activity' || page.type=='interactive' ? 'url('+activiti_image+')' : 'url('+'assets/data/'+c_chapter+'/'+c_unit+'/'+c_lesson+'/'+page.id+'.png)'"
+                [style.background-image] = "page.type=='activity' || page.type=='interactive' ? 
+                'url(' + activiti_image + ')' : 
+                'url(' + common.getThumbnail(c_chapter,c_unit,c_lesson,page) + ')' "
                 ></div>
                 <span id="name" flex="60">
                     {{page.name}}

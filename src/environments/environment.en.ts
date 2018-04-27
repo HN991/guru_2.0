@@ -2,6 +2,7 @@ export const environment = {
   production: false,
   lang: 'en',
   envName: 'en',
+  subject: 'science',
   dbUrl: 'http://52.187.24.214:5984/',
   strings: {
     'error': 'Something wrong',
@@ -116,6 +117,7 @@ export const environment = {
     'old_password' : 'Old Password',
     're_password' : 'Retype the Password',
     'new_password' : 'New Password',
+    'pass_hint' : 'Password hint',
     'register_profile' : 'Register',
     'user_name' : 'Username *',
     'password' : 'Password',
@@ -175,6 +177,7 @@ export const environment = {
     'password_required' : 'The password is required',
     'retype_password' : 'The confirm password is required',
     'search' : 'Search',
+    'help' : 'Help',
 
     'textbook_loading_error': 'Error on loading page'
 

@@ -30,6 +30,7 @@ import { AppDefaultsService } from './services/app-defaults.service';
 import { QuestionBankDBService } from './services/questionbank.dbservice.service'
 
 import * as PouchDB from 'pouchdb';
+const Pouch: PouchDB.Static = (PouchDB as any).default;
 
 @Component({
   selector: 'app-root',
@@ -132,10 +133,6 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
       }
     }));
 
-    this.questionBankDBService.init();
-    this.interactiveDBService.init();
-    this.chapterInits();
-
     LogginService.loginEvent.subscribe((ev:any) => {
       if (ev.action == LogginService.EVENT_LOGIN){
         this.afterLogin();
@@ -147,12 +144,45 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
       }
     });
 
+  }
+
+
+  //Message Recever function
+  ngAfterViewInit() {
+    window.addEventListener('resize', () => {
+      this.ngOnChanges();
+    });
+
+    setTimeout(() => {
+      this.ngOnChanges();
+    }, 1);
+
+    this.questionBankDBService.init();
+    this.interactiveDBService.init();
+    //this.chapterInits();
+
     this.prepaireApp().then(r=>{
       if (!this.userLoggerd) this.router.navigate(['login']);
       else this.afterLogin();
     }).catch(r=>{
       this.router.navigate(['login']);
     });
+
+
+    //Registering messageing service
+    /*     console.log('Registering messageing service');
+      window['messageHandler'] = {
+        zone: this.zone,
+        componentFn: (value) => this.send(value),
+        component: this
+      };
+      window['comp'] = this;
+
+      //Injecting messageReceverJS
+      const script = document.createElement('script');
+      script.innerHTML = 'function sendToApp(data){window[\'messageHandler\'].zone.run(() => {window[\'messageHandler\'].component.send(data);})}';
+      document.getElementsByTagName('head')[0].appendChild(script); 
+    */
   }
 
   prepaireApp(){
@@ -191,12 +221,23 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
       });
 
       this.progress = AlertService.showProgress();
-      Promise.all([
+      let allpromises = [
         this.promiseLoadLocal,
         this.promiseLoadRemote,
         this.promiseChapterList,
         this.promiseCredentialTest
-      ]).then(result => {
+      ]
+
+      for (let i = 1; i <= 15; i++) {
+        let CQBService = new ChapterQuestionBankService();
+        CQBService.initialize(environment.subject + "_chap"+i+"_qb");
+        let ccx = CQBService.fetch().then(r=>{
+          //CQBService.close();
+        })
+        allpromises.push(ccx);
+      }
+
+      Promise.all(allpromises).then(result => {
         console.log('Completed : ' + ((new Date()).getTime()- this.start_time));
         this.progress.close();
         this.appLoading = false;
@@ -211,10 +252,12 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     });
   }
 
+  loginRetries = 0;
   afterLogin(){
+    this.loginRetries++;
     let progress = AlertService.showProgress();
     const databaseName = 'userdb-' + UserdbService.hexencode(LogginService.userData.userName);
-    const db = new PouchDB(databaseName);
+    const db = new Pouch(databaseName);
     console.log('User Replicating');
     if (LogginService.userData.userName == "guest"){
       this.finishedLogin();
@@ -222,18 +265,28 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     } else 
       db.replicate.from(environment.dbUrl + databaseName, {live: false})
       .on('complete', (info) => {
-        console.log('Login Complete');      
+        console.log('Login Complete');
         db.close();
         this.finishedLogin();
         progress.close();
       })
       .on('denied', (err) => {
         // a document failed to replicate (e.g. due to permissions)
-        console.log(err);        
+        console.log(err);
+        db.close();
+        progress.close();
+        if (this.loginRetries > 3){
+          this.finishedLogin();
+        } else this.afterLogin();  //retry
       })
       .on('error', (err) => {
         // handle error
         console.log(err);
+        db.close();
+        progress.close();
+        if (this.loginRetries > 3){
+          this.finishedLogin();
+        } else this.afterLogin();  //retry
       });
   }
 
@@ -262,7 +315,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
   chapterInits(){
     if (this.chaptreCount == this.cChap) return;
     let CQBService = new ChapterQuestionBankService();
-    CQBService.initialize("science_chap"+this.cChap+"_qb");
+    CQBService.initialize(environment.subject + "_chap"+this.cChap+"_qb");
     CQBService.fetch().then(r=>{
       this.cChap++;
       setTimeout(() => {
@@ -374,30 +427,6 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     }
   }
 
-  //Message Recever function
-  ngAfterViewInit() {
-    window.addEventListener('resize', () => {
-      this.ngOnChanges();
-    });
-
-    setTimeout(() => {
-      this.ngOnChanges();
-    }, 1);
-
-    //Registering messageing service
-    console.log('Registering messageing service');
-    window['messageHandler'] = {
-      zone: this.zone,
-      componentFn: (value) => this.send(value),
-      component: this
-    };
-    window['comp'] = this;
-
-    //Injecting messageReceverJS
-    const script = document.createElement('script');
-    script.innerHTML = 'function sendToApp(data){window[\'messageHandler\'].zone.run(() => {window[\'messageHandler\'].component.send(data);})}';
-    document.getElementsByTagName('head')[0].appendChild(script);
-  }
 
   send(value) {
       console.log('calledFromOutside ' + value);

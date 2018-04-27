@@ -18,7 +18,7 @@ export class Script {
     }
     removeScript(name: string) {
         const elem = document.getElementById(name);
-        if (elem.parentNode) elem.parentNode.removeChild(elem);
+        if (elem && elem.parentNode) elem.parentNode.removeChild(elem);
     }
     loadScriptInject(src: string, id: string) {
         return new Promise((resolve, reject) => {

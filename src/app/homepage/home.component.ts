@@ -58,6 +58,9 @@ export class HomeComponent implements AfterViewInit {
     });
     this.learningPointsService.init();
     
+    /* this.subscriptions.push(LogginService.loginEvent.subscribe(r=>{
+      
+    })); */
   }
 
 
@@ -80,16 +83,13 @@ export class HomeComponent implements AfterViewInit {
 
       //if (!LogginService.isLogged()) return;
 
-      this.subscriptions.push(LogginService.loginEvent.subscribe(r=>{
+      if ((window['firsttime_dialog'] == undefined || window['firsttime_dialog'] !== false))
         this.userDB.get('firsttime_dialog').then((res:any)=>{
             if (
-              (res.value == undefined || !res.value) && 
-              (window['firsttime_dialog'] == undefined || window['firsttime_dialog'] !== false)) 
+              (res.value == undefined || !res.value)) 
               this.showDialog(res);
           }
-          ,error => this.showDialog() 
-        );
-      }));
+          ,error => this.showDialog() );
     });
   }
 
@@ -97,6 +97,7 @@ export class HomeComponent implements AfterViewInit {
     setTimeout(()=>{
       let dialogRef = this.dialog.open(IntroComponent, {
         width: '80%',
+        //height: '80%',
       });
       let s = dialogRef.afterClosed().subscribe(val => {
         if (doc !== undefined){
@@ -106,7 +107,7 @@ export class HomeComponent implements AfterViewInit {
         s.unsubscribe();
       });
     }, 3000);
-    window['firsttime_dialog'] = true;    
+    window['firsttime_dialog'] = true;
   }
 
   chapterClick(id: Number){

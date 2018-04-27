@@ -25,6 +25,7 @@ import { LearningPointsService } from '../services/learning-points.service';
 import { Unit } from '../models/unit.model';
 import { Lesson } from '../models/lesson.model';
 import { Observable } from 'rxjs';
+import { environment } from '../../environments/environment';
 
 @Component({
   selector: 'app-quiz',
@@ -203,7 +204,8 @@ export class QuizComponent implements OnInit, OnDestroy {
       // db key for Chapter evaluation
       this.loadQuestionBank(this.chapterid, null, null).then(val =>{
         this.status = '';
-        val = Common.shuffleArray(val);        
+        val = Common.shuffleArray(val);
+
         this.renderQuestions(val).then(r=>{
           this.dataFound = this.loaded = true;          
         }).catch(r=>{
@@ -231,7 +233,7 @@ export class QuizComponent implements OnInit, OnDestroy {
         this.userDB.get(this.userKey+subPath).then((res:any)=>{
           if (res && res.tries) this.questionAttempts = res.tries+1;
         }).catch(r=>{
-          console.log(r)
+          console.log(r);
         });
       }).catch(()=>{
         this.alertProgress.close();
@@ -283,7 +285,7 @@ export class QuizComponent implements OnInit, OnDestroy {
   loadQuestionBank(chapter:number, unit:number, lesson:number){
     return new Promise<any>((resolve, reject)=>{
       let CQBService = new ChapterQuestionBankService();
-      CQBService.initialize("science_chap"+chapter+"_qb");
+      CQBService.initialize(environment.subject+"_chap"+chapter+"_qb");
       if (unit)
         CQBService.getQuestions(unit, lesson).then((result:Array<any>)=>{
           result.forEach(element => element.chapter = chapter);
@@ -291,11 +293,16 @@ export class QuizComponent implements OnInit, OnDestroy {
         });
       else if (chapter)
         ChapterListService.getChapterById(chapter).then(data=>{
-          let filter;
+          let filter = [];
           if (data.exam) {
             if (data.exam.catalog) filter = data.exam.catalog;
             if (data.exam.max) this.question_maxitems_count = data.exam.max;
             if (data.exam.time) this.settings.time = this.parseTime(data.exam.time);
+          }
+          if (filter.length == 0){
+            data.units.forEach(u=>{
+              filter.push(u.id);
+            });
           }
           CQBService.getAllQuestions(filter).then((result:Array<any>) => {
             result.forEach(element => element.chapter = chapter);
@@ -306,6 +313,30 @@ export class QuizComponent implements OnInit, OnDestroy {
   }
 
   renderQuestions(result){
+
+    //Duplicates
+    var l = result.length;
+    var copy = [];
+    var x = 0;
+    for (var i=0; i < l; i++){
+      var r = result
+      var have = false;
+      var havings = "";
+      for (var j=0; j < copy.length; j++){
+        var c = copy[j];
+        if (r.title === c.title) {
+          have = true;
+          havings = i + " - " + j + " | " + JSON.stringify(r[i])
+          x++;
+          break;
+        }
+      }
+      if (have) {
+        console.log(havings);
+      }
+    }
+    console.log("Dups - " + x);
+
     return new Promise<boolean>((resolve, reject)=>{
       let json_q = [];
       let question_bank;

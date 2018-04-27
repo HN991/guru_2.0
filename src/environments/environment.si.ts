@@ -2,6 +2,7 @@ export const environment = {
   production: true,
   lang: 'si',
   envName: 'si',
+  subject: 'science',
   dbUrl: 'http://52.187.24.214:5984/',
   strings: {
     'error': 'දෝෂයකි',
@@ -116,6 +117,7 @@ export const environment = {
     'old_password' : 'පැරණි මුරපදය',
     're_password' : 'මුරපදය යළි ටයිප් කරන්න',
     'new_password' : 'නව මුරපදය',
+    'pass_hint' : 'මුරපද ඉගිය',
     'register_profile' : 'ලියාපදිංචි වන්න',
     'user_name' : 'පරිශීලක නම *',
     'password' : 'මුරපදය',
@@ -175,6 +177,7 @@ export const environment = {
     'password_required' : 'මුරපදයක් සපයන්න',
     'retype_password' : 'මුරපදය යලි ඇතුලත් කරන්න',
     'search' : 'සෙවීම',
+    'help' : 'උදව්',
 
     'textbook_loading_error': 'පිටුව පූරණය කිරීමේ දෝෂයකි'
 

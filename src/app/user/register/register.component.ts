@@ -1,7 +1,10 @@
 import { Component, OnInit, ChangeDetectionStrategy, 
   ChangeDetectorRef, ViewChild } from '@angular/core';
 import { Router, ActivatedRoute, Params } from '@angular/router';
+
 import * as PouchDB from 'pouchdb';
+const Pouch: PouchDB.Static = (PouchDB as any).default;
+
 import { MdSnackBar } from '@angular/material';
 import { LogginService } from '../../services/loggin.service';
 import { PouchDBService } from '../../services/pouchdbservice.service';
@@ -64,7 +67,7 @@ export class RegisterComponent implements OnInit {
       if (this.loader) this.loader.close();
     } else {
       const url = environment.dbUrl + 'userdb-' + this.hexencode(uname);
-      const db = new PouchDB(url, { skip_setup: true });
+      const db = new Pouch(url, { skip_setup: true });
       db.info()
       .then(() => {
         this.unameerr = MessageService.get('username_cannot_use');

@@ -90,7 +90,7 @@ export class mainDB extends PouchDBService {
 
   constructor() {
     super();
-    this.databaseName = environment.lang + "_science";
+    this.databaseName = environment.lang + "_"+environment.subject;
     this.local = 'assets/db/' + this.databaseName;
     this.dbReadOnly = true;
     this.init();
@@ -140,19 +140,6 @@ export class ChaptersDBService {
   static chapters: List<Chapter>;
 
   constructor(private http: Http, private userdbService: UserdbService) {}
-  /* protected map(json: any) {
-    let mapto = [];
-    json.forEach(element => {
-      let o: Chapter = < Chapter > element;
-      o.knowledgeColor = '#cccccc';
-      mapto[element.id] = o;
-      //this.reflectChapterKnowledge(o);
-
-      // Hack for init question dbs
-      //let x = new ChapterQuestionBankService("si_science_chap"+o.id+"_qb")            
-    });
-    return mapto;
-  } */
 
   private reflectChapterKnowledge(chapter) {
     this.userdbService.getChapterKnowledge(chapter.id)

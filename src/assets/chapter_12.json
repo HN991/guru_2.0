@@ -1,959 +1,1099 @@
 {
-  "_id": "chapter_12",
-  "units": [{
-      "id": 1,
-      "name": "විද්‍යුත් රසායනික කෝෂ ",
-      "color": "#ff0000",
-      "lessons": [{
-          "id": 1,
-          "color": "#62ff00",
-          "name": "හැඳින්වීම",
-          "exam": [],
-          "shortnote": 1,
-          "textbook": 5,
-          "activity": [],
-          "content": [{
-              "id": "1",
-              "name": " ",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_01.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "2",
-              "name": "විද්‍යුත් රසායනික කෝෂ - හැඳින්වීම",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_02.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "3",
-              "name": "විද්‍යුත් රසායනික කෝෂ - හැඳින්වීම",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_03.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            }
-          ]
-        },
+    "_id": "chapter_12",
+    "units": [
         {
-          "id": 2,
-          "color": "#62ff00",
-          "name": "විද්‍යුත් රසායනය",
-          "exam": [],
-          "shortnote": 1,
-          "textbook": 5,
-          "activity": [],
-          "content": [{
-              "id": "1",
-              "name": "විද්‍යුත් රසායනය",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_04.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "2",
-              "name": "විද්‍යුත් රසායනය",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_05.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "3",
-              "name": "අර්ධ ප‍්‍රතික‍්‍රියා",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_06.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "4",
-              "name": "අර්ධ ප‍්‍රතික‍්‍රියා",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_07.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            }
-          ]
-        },
-        {
-          "id": 3,
-          "color": "#62ff00",
-          "name": "විද්‍යුත් රසායනික කෝෂයක ක‍්‍රියාව",
-          "exam": [],
-          "shortnote": 1,
-          "textbook": 5,
-          "activity": [],
-          "content": [{
-              "id": "1",
-              "name": "විද්‍යුත් රසායනික කෝෂයක ක‍්‍රියාව පරීක්ෂා කිරීම",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_08.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "2",
-              "name": "විද්‍යුත් රසායනික කෝෂයක ක‍්‍රියාව පරීක්ෂා කිරීම",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_09.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "3",
-              "name": "විද්‍යුත් රසායනික කෝෂයක ක‍්‍රියාව",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_10.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "4",
-              "name": "විද්‍යුත් රසායනික කෝෂයක ක‍්‍රියාව",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_11.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "5",
-              "name": "විද්‍යුත් රසායනික කෝෂයක ක‍්‍රියාව",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_12.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "6",
-              "name": "විද්‍යුත් රසායනික කෝෂ",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_13.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "7",
-              "name": "විද්‍යුත් රසායනික කෝෂ",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_14.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "8",
-              "name": "විද්‍යුත් රසායනික කෝෂයක ඇනෝඩය සහ කැතෝඩය",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_15.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "9",
-              "name": "විද්‍යුත් රසායනික කෝෂයක ධාරාව",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_16.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            }
-          ]
-        },
-        {
-          "id": 4,
-          "color": "#62ff00",
-          "name": "විද්‍යුත් රසායනික කෝෂ සඳහා උදාහරණ",
-          "exam": [],
-          "shortnote": 1,
-          "textbook": 5,
-          "activity": [],
-          "content": [{
-              "id": "1",
-              "name": "යකඩ – කොපර් විද්‍යුත් රසායනික කෝෂය",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_17.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "2",
-              "name": "සින්ක් – යකඩ විද්‍යුත් රසායනික කෝෂය",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_18.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "3",
-              "name": "සින්ක් – යකඩ විද්‍යුත් රසායනික කෝෂය",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_19.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            }
-          ]
-        },
-        {
+            "id": 1,
+            "name": "විද්‍යුත් රසායනික කෝෂ ",
+            "color": "#ff0000",
+            "lessons": [
+                {
+                    "id": 1,
+                    "color": "#62ff00",
+                    "name": "හැඳින්වීම",
+                    "exam": [],
+                    "shortnote": 1,
+                    "textbook": "2_78",
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "පිවිසුම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_01.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "2",
+                            "name": "විද්‍යුත් රසායනික කෝෂ - හැඳින්වීම - 1",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_02.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "3",
+                            "name": "විද්‍යුත් රසායනික කෝෂ - හැඳින්වීම - 2",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_03.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "id": 2,
+                    "color": "#62ff00",
+                    "name": "විද්‍යුත් රසායනය",
+                    "exam": [],
+                    "shortnote": 1,
+                    "textbook": "2_79",
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "විද්‍යුත් රසායනය - 1",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_04.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "2",
+                            "name": "විද්‍යුත් රසායනය - 2",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_05.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "3",
+                            "name": "අර්ධ ප‍්‍රතික‍්‍රියා - 1",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_06.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "4",
+                            "name": "අර්ධ ප‍්‍රතික‍්‍රියා - 2",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_07.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "id": 3,
+                    "color": "#62ff00",
+                    "name": "විද්‍යුත් රසායනික කෝෂයක ක‍්‍රියාව",
+                    "exam": [],
+                    "shortnote": 1,
+                    "textbook": "2_81",
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "විද්‍යුත් රසායනික කෝෂයක ක‍්‍රියාව පරීක්ෂා කිරීම - 1",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_08.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "2",
+                            "name": "විද්‍යුත් රසායනික කෝෂයක ක‍්‍රියාව පරීක්ෂා කිරීම - 2",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_09.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "3",
+                            "name": "විද්‍යුත් රසායනික කෝෂයක ක‍්‍රියාව - 1",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_10.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "4",
+                            "name": "විද්‍යුත් රසායනික කෝෂයක ක‍්‍රියාව - 2",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_11.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "5",
+                            "name": "විද්‍යුත් රසායනික කෝෂයක ක‍්‍රියාව - 3",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_12.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "6",
+                            "name": "විද්‍යුත් රසායනික කෝෂ - 1",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_13.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "7",
+                            "name": "විද්‍යුත් රසායනික කෝෂ - 2",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_14.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "8",
+                            "name": "විද්‍යුත් රසායනික කෝෂයක ඇනෝඩය සහ කැතෝඩය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_15.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "9",
+                            "name": "විද්‍යුත් රසායනික කෝෂයක ධාරාව",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_16.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "id": 4,
+                    "color": "#62ff00",
+                    "name": "විද්‍යුත් රසායනික කෝෂ සඳහා උදාහරණ",
+                    "exam": [],
+                    "shortnote": 1,
+                    "textbook": "2_83",
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "යකඩ – කොපර් විද්‍යුත් රසායනික කෝෂය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_17.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "2",
+                            "name": "සින්ක් – යකඩ විද්‍යුත් රසායනික කෝෂය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_18.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "3",
+                            "name": "විද්‍යුත් රසායනික කෝෂ - සාරාංශය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_19.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                },  
+                {
 
-          "id": 5,
-          "color": "#62ff00",
-          "name": "ක්‍රියාකාරකම",
-          "exam": [],
-          "hide":true,
-          "shortnote": 1,
-          "textbook": 5,
-          "activity": [],
-          "content": [{
+                    "id": 5,
+                    "color": "#62ff00",
+                    "name": "ක්‍රියාකාරකම",
+                    "hide": true,
+                    "exam": [],
+                    "shortnote": 1,
+                    "textbook": "2_",
+                    "activity": [],
+                    "content": [
+                        {
 
-              "id": "1",
-              "name": "ක්‍රියාකාරකම",
-              "type": "activity",
-              "activity": true,
-              "data": {
-                "url": [{
-                  "id": "slide_20",
-                  "url": "html5/slide_20/slide_20js",
-                  "call": "slide_20"
-                }]
-              }
+                            "id": "1",
+                            "name": "ක්‍රියාකාරකම - 1",
+                            "type": "interactive",
+                            "activity": true,
+                            "data": {
+                                "type": "dnd",
+                                "count": 5
+                                 }
+                        },
+                        {
+
+                            "id": "2",
+                            "name": "ක්‍රියාකාරකම - 2",
+                            "type": "interactive",
+                            "activity": true,
+                            "data": {
+                               "type": "yesno",
+                               "count": 5
+                                }
+                        }
+                    ]
+                    }  
+                ]
             },
             {
+            "id": 2,
+            "name": "විද්‍යුත් විච්ඡේදනය",
+            "color": "#ff0000",
+            "lessons": [
+                {
+                    "id": 1,
+                    "color": "#62ff00",
+                    "name": "හැඳින්වීම",
+                    "exam": [],
+                    "shortnote": 1,
+                    "textbook": "2_85",
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "පිවිසුම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_01.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "2",
+                            "name": "විද්‍යුත් විච්ඡේදනය - හැඳින්වීම - 1",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_02.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "3",
+                            "name": "විද්‍යුත් විච්ඡේදනය - හැඳින්වීම - 2",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_03.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "4",
+                            "name": "විද්‍යුත් විච්ඡේද්‍ය ",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_04.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "5",
+                            "name": "විද්‍යුත් අවිච්ඡේද්‍ය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_05.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        }
+                        ]
+                },
+                {
+                    "id": 2,
+                    "color": "#62ff00",
+                    "name": "ජලීය ද්‍රාවණ විද්‍යුත් විච්ඡේදනය",
+                    "exam": [],
+                    "shortnote": 1,
+                    "textbook": "2_87",
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "විද්‍යුත් විච්ඡේදන කෝෂය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_06.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "2",
+                            "name": "විද්‍යුත් විච්ඡේදනයේ දී යෙදෙන සම්මුති",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_07.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "3",
+                            "name": "ජලීය සෝඩියම් ක්ලෝරයිඞ් විද්‍යුත් විච්ඡේදනය කිරීම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_08.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "4",
+                            "name": "ජලීය කොපර් සල්ෆේට් ද්‍රාවණයක් විද්‍යුත් විච්ඡේදනය කිරීම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_09.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "id": 3,
+                    "color": "#62ff00",
+                    "name": "අල්පාම්ලිත ජලයේ විද්‍යුත් විද්‍යුත් විච්ඡේදනය ",
+                    "exam": [],
+                    "shortnote": 1,
+                    "textbook": "2_94",
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "අල්පාම්ලිත ජලයේ විද්‍යුත් විද්‍යුත් විච්ඡේදනය - 1",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_10.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "2",
+                            "name": "අල්පාම්ලිත ජලයේ විද්‍යුත් විද්‍යුත් විච්ඡේදනය - 2",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_11.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "3",
+                            "name": "අල්පාම්ලිත ජලයේ විද්‍යුත් විද්‍යුත් විච්ඡේදනය - 3",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_12.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                },   
+                {
+                    "id": 4,
+                    "color": "#62ff00",
+                    "name": "සෝඩියම් ලෝහය කාර්මිකව නිපදවීම",
+                    "exam": [],
+                    "shortnote": 1,
+                    "textbook": "2_95",
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "විද්‍යුත් විච්ඡේදනයේ කාර්මික භාවිත",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_13.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "2",
+                            "name": "සෝඩියම් ලෝහය කාර්මිකව නිපදවීම - 1",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_14.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "3",
+                            "name": "සෝඩියම් ලෝහය කාර්මිකව නිපදවීම - 2",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_15.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "4",
+                            "name": "සෝඩියම් ලෝහය කාර්මිකව නිපදවීම - 3",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_16.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "id": 5,
+                    "color": "#62ff00",
+                    "name": "විද්‍යුත් ලෝහාලේපනය",
+                    "exam": [],
+                    "shortnote": 1,
+                    "textbook": "2_97",
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "විද්‍යුත් ලෝහාලේපනය - 1",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_17.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "2",
+                            "name": "විද්‍යුත් ලෝහාලේපනය - 2",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_18.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "3",
+                            "name": "විද්‍යුත් ලෝහාලේපනය - 3",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_19.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "4",
+                            "name": "විද්‍යුත් ලෝහාලේපනය - 4",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_20.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "5",
+                            "name": "විද්‍යුත් විච්ඡේදනය - සාරාංශය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_21.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "id": 6,
+                    "color": "#62ff00",
+                    "name": "ක්‍රියාකාරකම",
+                    "hide": true,
+                    "exam": [],
+                    "shortnote": 1,
+                    "textbook": "2_",
+                    "activity": [],
+                    "content": [
+                        {
 
-              "id": "2",
-              "activity": true,
-              "name": "ක්‍රියාකාරකම",
-              "type": "interactive",
-              "data": {
-                "type": "yesno",
-                "count": 5
-              }
-            }
-          ]
+                            "id": "1",
+                            "name": "ක්‍රියාකාරකම - 1",
+                            "type": "interactive",
+                            "activity": true,
+                            "data": {
+                            "type": "yesno",
+                            "count": 5
+                            }
+                        },
+                        {
+                            "id": "2",
+                            "name": "ක්‍රියාකාරකම - 2",
+                            "type": "interactive",
+                            "activity": true,
+                            "data": {
+                                "type": "shortanswer",
+                                "count": 5
+                                }
+                        },
+                        {
+
+                            "id": "3",
+                            "name": "ක්‍රියාකාරකම - 3",
+                            "type": "interactive",
+                            "activity": true,
+                            "data": {
+                                "type": "mcq",
+                                "count": 5
+                                }
+                        }
+                    ]
+                }
+
+            ]
+            },
+
+            {
+            "id": 3,
+            "name": "ලෝහ විඛාදනය",
+            "color": "#ff0000",
+            "lessons": [
+                {
+                    "id": 1,
+                    "color": "#62ff00",
+                    "name": "හැඳින්වීම",
+                    "exam": [],
+                    "shortnote": 1,
+                    "textbook": "2_99",
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "පිවිසුම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_01.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "2",
+                            "name": "ලෝහ විඛාදනය - හැඳින්වීම - 1",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_02.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "3",
+                            "name": "ලෝහ විඛාදනය - හැඳින්වීම - 2",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_03.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                          {
+                            "id": "3",
+                            "name": "ලෝහ විඛාදනය - හැඳින්වීම - 3",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_04.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "id": 2,
+                    "color": "#62ff00",
+                    "name": "යකඩ මල බැඳීම",
+                    "exam": [],
+                    "shortnote": 1,
+                    "textbook": "2_99",
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "යකඩ මල බැඳීම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_05.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "2",
+                            "name": "යකඩ මල බැඳීමට වාතයේ ඇති බලපෑම - 1",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_06.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "3",
+                            "name": "යකඩ මල බැඳීමට වාතයේ ඇති බලපෑම - 2",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_07.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "4",
+                            "name": "මල බැඳීමට වාතයේ ඇති බලපෑම - 1",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_08.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "5",
+                            "name": "මල බැඳීමට වාතයේ ඇති බලපෑම - 2",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_09.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "6",
+                            "name": "මල බැඳීම සඳහා අවශ්‍යවන වාතයේ සංඝටකය - 1",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_10.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "7",
+                            "name": "මල බැඳීම සඳහා අවශ්‍යවන වාතයේ සංඝටකය - 2",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_11.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "8",
+                            "name": "මල බැඳීමට ජලයේ ඇති බලපෑම - 1",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_12.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "9",
+                            "name": "මල බැඳීමට ජලයේ ඇති බලපෑම - 2",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_13.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "10",
+                            "name": "යකඩ මල බැඳීමේ ක‍්‍රියාවලිය - 1",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_14.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "11",
+                            "name": "යකඩ මල බැඳීමේ ක‍්‍රියාවලිය - 2",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_15.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "12",
+                            "name": "මල බැඳීම සඳහා අම්ලවල බලපෑම ",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_16.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "13",
+                            "name": "මල බැඳීම සඳහා භස්මවල බලපෑම - 1",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_17.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "14",
+                            "name": "මල බැඳීම සඳහා භස්මවල බලපෑම - 2",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_18.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "15",
+                            "name": "මල බැඳීම සඳහා ලවණවල බලපෑම ",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_19.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                         {
+                            "id": "16",
+                            "name": "යකඩ මල බැඳීම පාලනය ",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_20.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "id": 3,
+                    "color": "#62ff00",
+                    "name": "යකඩ විඛාදනය කෙරෙහි වෙනත් ලෝහවල බලපෑම",
+                    "exam": [],
+                    "shortnote": 1,
+                    "textbook": "2_107",
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "යකඩ විඛාදනය කෙරෙහි වෙනත් ලෝහවල බලපෑම - 1",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_21.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "2",
+                            "name": "යකඩ විඛාදනය කෙරෙහි වෙනත් ලෝහවල බලපෑම - 2",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_22.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "3",
+                            "name": "යකඩ විඛාදනය කෙරෙහි වෙනත් ලෝහවල බලපෑම - 3",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_23.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "4",
+                            "name": "යකඩ විඛාදනය කෙරෙහි වෙනත් ලෝහවල බලපෑම - 4",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_24.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "5",
+                            "name": "යකඩ විඛාදනය කෙරෙහි වෙනත් ලෝහවල බලපෑම - 5",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_25.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "6",
+                            "name": "ලෝහ විඛාදනය - සාරාංශය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos/slide_26.mp4",
+                                        "type": "video/mp4"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                }     
+             ]
         }
-
-      ]
-    },
-    {
-      "id": 2,
-      "name": "විද්‍යුත් විච්ඡේදනය",
-      "color": "#ff0000",
-      "lessons": [{
-          "id": 1,
-          "color": "#62ff00",
-          "name": "හැඳින්වීම",
-          "exam": [],
-          "shortnote": 1,
-          "textbook": 5,
-          "activity": [],
-          "content": [{
-              "id": "1",
-              "name": " ",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_01.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "2",
-              "name": "විද්‍යුත් විච්ඡේදනය - හැඳින්වීම",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_02.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "3",
-              "name": "විද්‍යුත් විච්ඡේදනය - හැඳින්වීම",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_03.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "4",
-              "name": "විද්‍යුත් විච්ඡේද්‍ය ",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_04.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "5",
-              "name": "විද්‍යුත් අවිච්ඡේද්‍ය",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_05.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            }
-          ]
-        },
-        {
-          "id": 2,
-          "color": "#62ff00",
-          "name": "ජලීය ද්‍රාවණ විද්‍යුත් විච්ඡේදනය",
-          "exam": [],
-          "shortnote": 1,
-          "textbook": 5,
-          "activity": [],
-          "content": [{
-              "id": "1",
-              "name": "විද්‍යුත් විච්ඡේදන කෝෂය",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_06.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "2",
-              "name": "විද්‍යුත් විච්ඡේදනයේ දී යෙදෙන සම්මුති",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_07.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "3",
-              "name": "ජලීය සෝඩියම් ක්ලෝරයිඞ් විද්‍යුත් විච්ඡේදනය කිරීම",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_08.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "4",
-              "name": "ජලීයකොපර් සල්ෆේට් ද්‍රාවණයක් විද්‍යුත් විච්ඡේදනය කිරීම",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_09.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            }
-          ]
-        },
-        {
-          "id": 3,
-          "color": "#62ff00",
-          "name": "අල්පාම්ලිත ජලයේ විද්‍යුත් විද්‍යුත් විච්ඡේදනය ",
-          "exam": [],
-          "shortnote": 1,
-          "textbook": 5,
-          "activity": [],
-          "content": [{
-              "id": "1",
-              "name": "අල්පාම්ලිත ජලයේ විද්‍යුත් විද්‍යුත් විච්ඡේදනය ",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_10.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "2",
-              "name": "අල්පාම්ලිත ජලයේ විද්‍යුත් විද්‍යුත් විච්ඡේදනය ",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_11.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "3",
-              "name": "අල්පාම්ලිත ජලයේ විද්‍යුත් විද්‍යුත් විච්ඡේදනය",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_12.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            }
-          ]
-        },
-        {
-          "id": 4,
-          "color": "#62ff00",
-          "name": "සෝඩියම් ලෝහය කාර්මිකව නිපදවීම",
-          "exam": [],
-          "shortnote": 1,
-          "textbook": 5,
-          "activity": [],
-          "content": [{
-              "id": "1",
-              "name": "සෝඩියම් ලෝහය කාර්මිකව නිපදවීම",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_13.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "2",
-              "name": "සෝඩියම් ලෝහය කාර්මිකව නිපදවීම",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_14.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "3",
-              "name": "සෝඩියම් ලෝහය කාර්මිකව නිපදවීම",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_15.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "4",
-              "name": "සෝඩියම් ලෝහය කාර්මිකව නිපදවීම",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_16.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            }
-          ]
-        },
-        {
-          "id": 5,
-          "color": "#62ff00",
-          "name": "විද්‍යුත් ලෝහාලේපනය",
-          "exam": [],
-          "shortnote": 1,
-          "textbook": 5,
-          "activity": [],
-          "content": [{
-              "id": "1",
-              "name": "විද්‍යුත් ලෝහාලේපනය",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_17.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "2",
-              "name": "විද්‍යුත් ලෝහාලේපනය",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_18.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "3",
-              "name": "විද්‍යුත් ලෝහාලේපනය",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_19.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "4",
-              "name": "විද්‍යුත් ලෝහාලේපනය",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_20.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "5",
-              "name": "විද්‍යුත් විච්ඡේදනය - සාරාංශය",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_21.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            }
-          ]
-        },
-
-        {
-          "id": 6,
-          "color": "#62ff00",
-          "name": "ක්‍රියාකාරකම",
-          "exam": [],
-          "shortnote": 1,
-          "hide":true,
-          "textbook": 5,
-          "activity": [],
-          "content": [{
-
-              "id": "1",
-              "name": "ක්‍රියාකාරකම",
-              "activity": true,
-              "type": "interactive",
-              "data": {
-                "type": "yesno",
-                "count": 5
-              }
-            },
-            {
-
-              "id": "2",
-              "name": "ක්‍රියාකාරකම",
-              "activity": true,
-              "type": "activity",
-              "data": {
-                "url": [{
-                  "id": "slide_23",
-                  "url": "html5/slide_23/slide_23js",
-                  "call": "slide_23"
-                }]
-              }
-            },
-            {
-
-              "id": "3",
-              "name": "ක්‍රියාකාරකම",
-              "activity": true,
-              "type": "activity",
-              "data": {
-                "url": [{
-                  "id": "slide_20",
-                  "url": "html5/slide_24/slide_24js",
-                  "call": "slide_24"
-                }]
-              }
-            }
-          ]
-        }
-
-      ]
-    },
-
-    {
-      "id": 1,
-      "name": "ලෝහ විඛාදනය",
-      "color": "#ff0000",
-      "lessons": [{
-          "id": 1,
-          "color": "#62ff00",
-          "name": "හැඳින්වීම",
-          "exam": [],
-          "shortnote": 1,
-          "textbook": 5,
-          "activity": [],
-          "content": [{
-              "id": "1",
-              "name": " ",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_01.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "2",
-              "name": "ලෝහ විඛාදනය - හැඳින්වීම",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_02.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "3",
-              "name": "ලෝහ විඛාදනය - හැඳින්වීම",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_03.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "3",
-              "name": "ලෝහ විඛාදනය - හැඳින්වීම",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_04.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            }
-          ]
-        },
-        {
-          "id": 2,
-          "color": "#62ff00",
-          "name": "යකඩ මල බැඳීම",
-          "exam": [],
-          "shortnote": 1,
-          "textbook": 5,
-          "activity": [],
-          "content": [{
-              "id": "1",
-              "name": "යකඩ මල බැඳීම",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_05.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "2",
-              "name": "යකඩ මල බැඳීමට වාතයේ ඇති බලපෑම",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_06.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "3",
-              "name": "යකඩ මල බැඳීමට වාතයේ ඇති බලපෑම",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_07.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "4",
-              "name": "මල බැඳීමට ජලයේ ඇති බලපෑම",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_08.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "5",
-              "name": "මල බැඳීමට වාතයේ ඇති බලපෑම",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_09.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "6",
-              "name": "මල බැඳීම සඳහා අවශ්‍යවන වාතයේ සංඝටකය ",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_10.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "7",
-              "name": "මල බැඳීම සඳහා අවශ්‍යවන වාතයේ සංඝටකය ",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_11.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "8",
-              "name": "මල බැඳීමට ජලයේ ඇති බලපෑම",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_12.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "9",
-              "name": "මල බැඳීමට ජලයේ ඇති බලපෑම ",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_13.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "10",
-              "name": "යකඩ මල බැඳීමේ ක‍්‍රියාවලිය",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_14.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "11",
-              "name": "යකඩ මල බැඳීමේ ක‍්‍රියාවලිය ",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_15.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "12",
-              "name": "මල බැඳීම සඳහා අම්ලවල බලපෑම ",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_16.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "13",
-              "name": "මල බැඳීම සඳහා භස්මවල බලපෑම ",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_17.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "14",
-              "name": "මල බැඳීම සඳහා භස්මවල බලපෑම",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_18.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "15",
-              "name": "මල බැඳීම සඳහා ලවණවල බලපෑම ",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_19.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "16",
-              "name": "යකඩ මල බැඳීම පාලනය ",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_20.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            }
-          ]
-        },
-        {
-          "id": 3,
-          "color": "#62ff00",
-          "name": "ලෝහ විඛාදනය",
-          "exam": [],
-          "shortnote": 1,
-          "textbook": 5,
-          "activity": [],
-          "content": [{
-              "id": "1",
-              "name": "යකඩ විඛාදනය කෙරෙහි වෙනත් ලෝහවල බලපෑම",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_21.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "2",
-              "name": "යකඩ විඛාදනය කෙරෙහි වෙනත් ලෝහවල බලපෑම",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_22.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "3",
-              "name": "යකඩ විඛාදනය කෙරෙහි වෙනත් ලෝහවල බලපෑම",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_23.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "4",
-              "name": "යකඩ විඛාදනය කෙරෙහි වෙනත් ලෝහවල බලපෑම",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_24.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "5",
-              "name": "යකඩ විඛාදනය කෙරෙහි වෙනත් ලෝහවල බලපෑම",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_25.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            },
-            {
-              "id": "6",
-              "name": "ලෝහ විඛාදනය - සාරාංශය",
-              "type": "video",
-              "data": {
-                "url": [{
-                  "src": "videos/slide_26.mp4",
-                  "type": "video/mp4"
-                }]
-              }
-            }
-          ]
-        }
-      ]
-    }
-  ]
-}
+    ]
+ }
+        
+    

@@ -23,4 +23,16 @@ export class Common{
     });
   }
 
+  public static getThumbnail(c_chapter,c_unit,c_lesson,page){
+    let src = page.data.url[0].src.replace(".mp4", "");
+    let li = src.lastIndexOf("/");
+    let img = src.substr(li+1, src.length-li) + ".png";
+
+    return 'assets/data/'+c_chapter+'/'+c_unit+'/'+c_lesson+'/'+img;
+  }
+
+  public getThumbnail(c_chapter, c_unit, c_lesson, page){
+    return Common.getThumbnail(c_chapter,c_unit,c_lesson,page);
+  }
+
 }

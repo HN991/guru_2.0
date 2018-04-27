@@ -16,6 +16,9 @@ import { BookmarkService } from '../components/bookmarks/service/bookmark.servic
 import { TagsService } from '../components/tags/service/tags-add-dialog.service';
 import { MessageService} from '../services/message.service';
 
+declare const device;
+declare const cordova;
+
 @Component({
   selector: 'app-textbook',
   templateUrl: './textbook.component.html',
@@ -42,7 +45,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
   colorPalette: any = [];
   color = '255,200,0';
   GCO = 'multiply';
-  opacity = 0.01;
+  opacity = 0.1;
 
   slide_view_div: HTMLDivElement;
   canvas_wrapper: HTMLDivElement;
@@ -87,6 +90,8 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
   c_lesson=0;
   pagename:string;
 
+  storageLocation:string = "";  
+
   constructor(
     private changeRef: ChangeDetectorRef,
     private route: ActivatedRoute,
@@ -123,6 +128,18 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
 
         setTimeout(() => { this.startComponent(); }, 400); 
       }));
+
+      if (window['mobilecheck']()){
+        console.log(device.platform);
+        switch (device.platform) {
+            case "Android":
+                this.storageLocation = 'file:///storage/emulated/0/';
+                break;
+            case "iOS":
+                this.storageLocation = cordova.file.documentsDirectory;
+                break;
+        }
+      }
   }
 
   createBreadCrumb(name){
@@ -226,13 +243,34 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
       setTimeout(()=>this.initBookPage());
     }
 
-    this.pageService.common.subscribe((ev:any)=>{
+    this.subscriptions.push(this.pageService.common.subscribe((ev:any)=>{
       if (ev.type == "share"){
-        window.open(this.imgURL, '_blank');
+        if (!window['mobilecheck']()){
+          window.open(this.imgURL, '_blank');
+        } else {
+          this.downloadFileToMobile(this.imgURL);
+        }
       }
-    });
+    }));
 
     this.compLoaded = true;
+  }
+
+  downloadFileToMobile(fileUri) {
+    window['resolveLocalFileSystemURL'](
+    fileUri,
+    (fileEntry) => {
+      let parentEntry = this.storageLocation + "Download";
+      fileEntry.copyTo(parentEntry, "newFile.pdf", ()=>{
+        console.log("File downloaded"); 
+      }, 
+      ()=>{
+        console.log("File downloaded error"); 
+      });
+    },
+    (e:any)=>{
+      console.log("File downloaded error"); 
+    });
   }
 
   ngOnDestroy() {
@@ -281,7 +319,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
     if (typeof bookPage == "string"){
       let path = bookPage.split("_");
       this.currentBook  = Number(path[0]);
-      this.currentPage = Number(path[1]);
+      this.currentPage = Number(path[1]) -1;
     }
 
     if (basePage){
@@ -432,7 +470,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
   activate_brush(e){
     this.currentTool = '';
     this.currentLineWidth = 30;
-    this.opacity = 0.01;
+    this.opacity = 0.1;
     this.scrollable = false;
     this.GCO = 'multiply';
   }
@@ -600,7 +638,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
       this.drawLine(line.points,
         line.lineWidth,
         line.color,
-        line.opacity || 0.01,
+        line.opacity || 0.1,
         line.gco || 'multiply'
       );
     })
@@ -620,7 +658,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
     */    
   }
 
-  drawLine(points, lineWidth= 30, color = '255,200,0', opacity = 0.01, globalCompositeOperation){
+  drawLine(points, lineWidth= 30, color = '255,200,0', opacity = 0.1, globalCompositeOperation){
     this.ctx.beginPath();
     this.ctx.lineWidth = Math.max(2 , lineWidth * this.scaleX);
     this.ctx.strokeStyle = this.ctx.fillStyle = 'rgba(' + color + ',' + opacity + ')';

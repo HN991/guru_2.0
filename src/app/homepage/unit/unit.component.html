@@ -8,7 +8,10 @@
     <span class="mobile-hide" i18n="Span text@@spanUnitShrtNtTxt">Short Note </span>
     </button>
 
-    <button md-raised-button class="text-upper" (click)="startActivities()" tapSound="button">
+    <button md-raised-button class="text-upper" 
+        [disabled]="activity_disabled" 
+        [ngClass]="{'disabled':activity_disabled}" 
+        (click)="activity_disabled ? dummy() : startActivities()" tapSound="button">
       <img src="assets/icons/lesson-info-header/activites.png" />
       <span class="mobile-hide" i18n="Span text@@spanUnitActvtTxt">Activity</span>
     </button>
@@ -16,7 +19,7 @@
   </div>
 
   <div layout="column" *ngIf="lessons">
-    <home-lesson-item
+    <home-lesson-item #lessonitem
       [lessons]="lessons"
       [selected]="selectedLessonId"
       (itemClick)="LessonItemClicked($event)"

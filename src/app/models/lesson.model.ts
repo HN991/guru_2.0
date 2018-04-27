@@ -107,4 +107,12 @@ export class Lesson {
         return new Lesson(this._data.set('content', value));
     }
 
+    get disabled(){
+        return <boolean> this._data.get('disabled');
+    }
+
+    setDisabled(value:boolean) {
+        return new Lesson(this._data.set('disabled', value));
+    }
+
 }

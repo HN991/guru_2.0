@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
-<widget id="com.headstart.smarttextbook.ti" version="0.1.0" xmlns="http://www.w3.org/ns/widgets" xmlns:gap="http://phonegap.com/ns/1.0">
-    <name>Smart Textbook (ti)</name>
+<widget id="com.headstart.smarttextbook.si" version="0.1.2" xmlns="http://www.w3.org/ns/widgets" xmlns:gap="http://phonegap.com/ns/1.0">
+    <name>Smart Textbook (Si)</name>
     <description>
     </description>
     <author email="support@headstart.lk" href="http://www.headstart.lk">
@@ -10,7 +10,7 @@
     <hook src="prepareAngular2App.js" type="before_prepare" />
     <hook src="afterRunAngular2App.js" type="after_build" />
     <preference name="DisallowOverscroll" value="true" />
-    <preference name="android-minSdkVersion" value="14" />
+    <preference name="android-minSdkVersion" value="19" />
     <preference name="Orientation" value="landscape" />
     <preference name="AutoHideSplashScreen" value="true" />
     <preference name="SplashScreenDelay" value="1000" />
@@ -65,4 +65,14 @@
     <plugin name="cordova-plugin-statusbar" spec="~2.1.2" />
     <plugin name="cordova-plugin-vibration" spec="~2.1.0" />
     <plugin name="cordova-plugin-whitelist" spec="~1.2.1" />
+    <plugin name="cordova-plugin-crosswalk-webview" spec="^2.4.0">
+        <variable name="XWALK_MODE" value="embedded" />
+        <variable name="XWALK_MULTIPLEAPK" value="false" />
+        <variable name="XWALK_VERSION" value="23+" />
+        <variable name="XWALK_LITEVERSION" value="xwalk_core_library_canary:17+" />
+        <variable name="XWALK_COMMANDLINE" value="--disable-pull-to-refresh-effect" />
+    </plugin>
+    <plugin name="cordova-android-support-gradle-release" spec="^1.2.1">
+        <variable name="ANDROID_SUPPORT_VERSION" value="25.2.5" />
+    </plugin>
 </widget>

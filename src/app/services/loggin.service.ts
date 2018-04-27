@@ -1,10 +1,16 @@
 import { Injectable, EventEmitter } from '@angular/core';
 import { environment } from '../../environments/environment';
 import { AlertService } from './alert/alert.service';
-import * as PouchDB from 'pouchdb';
 import { Md5 } from 'ts-md5/dist/md5';
 declare function require(a);
+
+/* import * as PouchDB from 'pouchdb';
 PouchDB.plugin(require('pouchdb-authentication'));
+ */
+import * as PouchDB from 'pouchdb';
+const Pouch: PouchDB.Static = (PouchDB as any).default;
+Pouch.plugin(require('pouchdb-authentication'));
+
 import { Headers, Http } from '@angular/http';
 import { AppDefaultsService } from './app-defaults.service';
 import { MessageService } from './message.service';
@@ -30,7 +36,7 @@ export class LogginService {
   constructor() {
     LogginService._isLogged = false;
     LogginService._isLoggedGuest = false;
-    this.authDB = new PouchDB(environment.dbUrl + '_users') as any;
+    this.authDB = new Pouch(environment.dbUrl + '_users') as any;
   }
 
   // tslint:disable-next-line:member-ordering
@@ -117,7 +123,7 @@ export class LogginService {
         password: credentials[1]
       }
     }
-    let _authDB:any = new PouchDB(environment.dbUrl + '_users');
+    let _authDB:any = new Pouch(environment.dbUrl + '_users');
     return new Promise<any>((resolve, reject) => {
       _authDB.login(credentials.username, credentials.password)
       .then(response => {
@@ -297,7 +303,7 @@ export class LogginService {
   }
 
   public validateUsername(uname){
-    let dbname = new PouchDB(environment.dbUrl + LogginService.databaseName, {skip_setup: true});
+    let dbname = new Pouch(environment.dbUrl + LogginService.databaseName, {skip_setup: true});
       return new Promise<any>((resolve, reject) => {
         dbname.allDocs().then(data => {
         console.log(data);
@@ -328,8 +334,8 @@ export class LogginService {
   }
 
   private pushGuestToNewUser(username){
-    const guestdb = new PouchDB('user_guest', {skip_setup: true});
-    const newUserdb = new PouchDB(environment.dbUrl + 'user_'+username);
+    const guestdb = new Pouch('user_guest', {skip_setup: true});
+    const newUserdb = new Pouch(environment.dbUrl + 'user_'+username);
     guestdb.allDocs({include_docs: true})
     .then( ret => {
       newUserdb.put(ret.rows).then( r=>{

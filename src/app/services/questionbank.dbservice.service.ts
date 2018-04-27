@@ -1,9 +1,13 @@
 import { NgZone, Injectable } from '@angular/core';
 import { PouchDBService } from './pouchdbservice.service';
 import { Headers, Http } from '@angular/http';
+
 import * as PouchDB from 'pouchdb';
 import * as PouchFind from 'pouchdb-find';
-PouchDB.plugin(PouchFind);
+const Pouch: PouchDB.Static = (PouchDB as any).default;
+const find: PouchDB.Plugin = (PouchFind as any).default;
+Pouch.plugin(find);
+
 import 'rxjs/add/operator/toPromise'
 import { environment } from '../../environments/environment'
 
@@ -12,7 +16,7 @@ export class QuestionBankDBService extends PouchDBService {
   public constructor(private zone: NgZone) {
     super();
     if (!this.isInstantiated) {
-        this.databaseName = environment.lang + "_science_adaptive";
+        this.databaseName = environment.lang + "_"+environment.subject+"_adaptive";
         this.dbReadOnly = true;
         this.local = 'assets/db/' + this.databaseName;
         this.init();

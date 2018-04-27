@@ -41,6 +41,8 @@ import { Unit } from '../models/unit.model';
 import { Lesson } from '../models/lesson.model';
 
 import { environment } from '../../environments/environment';
+import { Common } from '../services/common';
+import { setInterval } from 'core-js/library/web/timers';
 
 @Component({
   selector: 'app-view',
@@ -99,7 +101,8 @@ export class ViewComponent implements AfterViewInit {
     private userdbService: UserdbService,
     public messageService: MessageService,
     private changeRef: ChangeDetectorRef,
-    private learningPointsService: LearningPointsService
+    private learningPointsService: LearningPointsService,
+    private common: Common
     ){
       this.subscriptions.push (
         this.pageService.route.subscribe(xpage => {
@@ -146,7 +149,7 @@ export class ViewComponent implements AfterViewInit {
           this.lesson = l;
           for(let i=0; i < l.content.length; i++){
             let e = l.content[i];
-            if (this.type == 'activities' && (e.type == "activity" || (e.activity === true && e.activity !== undefined))){
+            if (this.type == 'activities' && (e.type == "activity" || (e.activity === true && e.activity !== undefined) || e.type == "interactive")){
               this.activityFound = true;
               break;
             }
@@ -299,6 +302,14 @@ export class ViewComponent implements AfterViewInit {
           this.path = `assets/data/${this.tmpUrl}`;
         }
         this.currentModule = this.loadComponent(new ContentItem(html5Component, {path: this.path, url: this.path + slide.data.url, id: slide.data.id, call: slide.data.call}));
+        let s = 0;
+        let ss = setInterval(()=>{
+          if  (s == 15){
+            this.changeRef.markForCheck();
+            clearInterval(ss);
+          }
+          s++;
+        }, 300);
         break;
       case 'interactive':
         if (this.type == 'activities') {
@@ -310,7 +321,7 @@ export class ViewComponent implements AfterViewInit {
           { data:slide.data, 
             c_chapter:this.c_chapter, c_unit:this.c_unit, 
             c_lesson: slide.lesson ? slide.lesson : this.c_lesson, 
-            currentSlide: slide.currentSlide ? slide.currentSlide : this.currentSlide}));
+            currentSlide: (slide.currentSlide !== undefined ? slide.currentSlide : this.currentSlide) + 1 }));
         break;
     }
 
@@ -321,7 +332,13 @@ export class ViewComponent implements AfterViewInit {
     //return new Promise((resolve, reject) => {
       if (this.inAdaptiveSession) {
         //reject(false);
-        this._startNextSlide();
+        if(this.finalslideadaptive==true){
+            this.finalslideadaptive=false;
+                this.inAdaptiveSession=true;
+                this.viewCallBack("end");
+          }else{
+              this._startNextSlide();
+          }
         return;
       }
       this.questionBankService.find(this.c_chapter, this.c_unit, this.c_lesson, this.currentSlide + 1)
@@ -349,7 +366,14 @@ export class ViewComponent implements AfterViewInit {
           //this.inAdaptiveSession = false;
           //reject(false);
           //this.nextSlide();
-          this._startNextSlide();
+          if(this.finalslideadaptive==true){
+            this.finalslideadaptive=false;
+                this.inAdaptiveSession=true;
+               this.viewCallBack("end");
+          }else{
+              this._startNextSlide();
+          }
+          
         }
       //}).catch(()=>{
         //this.inAdaptiveSession = false;
@@ -358,11 +382,13 @@ export class ViewComponent implements AfterViewInit {
       });
     //});
   }
-
+finalslideadaptive =false;
   nextSlide(){
     if(this.type == 'lesson'){
       if (!this.inAdaptiveSession) {
         this.testAdaptive();
+      }else if(this.finalslideadaptive ==true){
+           this.viewCallBack("end");
       } else {
         this._startNextSlide();
       }
@@ -407,10 +433,11 @@ export class ViewComponent implements AfterViewInit {
     ref.data = item.data;
     this.loaded = false;
     this.subscriptions.push (ref.callBack.subscribe((_data) => { this.viewCallBack(_data); }));
-    this.changeRef.markForCheck();    
+    this.changeRef.markForCheck();
   }
 
   viewCallBack(_data){
+    console.log(_data);
     if (_data == 'next'){
       this.nextSlide();
     } else if (_data == 'end'){
@@ -424,7 +451,13 @@ export class ViewComponent implements AfterViewInit {
           return doc;
         });
       }
+    
       if (this.currentSlide == this.lesson.content.length - 1){
+         if (this.type == 'lesson' && !this.inAdaptiveSession) {
+        this.finalslideadaptive=true;
+        this.testAdaptive();
+        return;
+      }
         const dialogRef = this.dialog.open(EndComponentDialog, {
           //height: '60%',
           //width: '60%'
@@ -563,4 +596,6 @@ export class ViewComponent implements AfterViewInit {
   getOverlayNotpad(){
     // let pdata = this.pageService.getCurrentPageData();
   }
+
+
 }
