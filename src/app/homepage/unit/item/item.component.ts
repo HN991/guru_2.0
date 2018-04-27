@@ -14,8 +14,9 @@ import { Params, ActivatedRoute } from '@angular/router';
 })
 export class LessonItemComponent implements OnInit {
 
-  @Input() lessons: List<any>;
+  @Input() lessons: List<Lesson>;
   @Input() selected:any;
+  @Input() isUnitActive:boolean;
   
   disabled:string = "disabled=\"disabled\"";
   hasActivity = false;
@@ -67,6 +68,10 @@ export class LessonItemComponent implements OnInit {
   }
   expandedEvent(id){
     this.itemClick.emit(['expand',id]);
+  }
+
+  popActivation(pop:boolean){
+    if (pop) this.itemClick.emit(['activation']);    
   }
 
 }

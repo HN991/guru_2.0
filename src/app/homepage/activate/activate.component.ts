@@ -1,0 +1,104 @@
+import { Component, OnInit, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
+import { MdDialogRef } from '@angular/material';
+import { MessageService } from '../../services/message.service';
+import { AddDialogComponent } from '../../components/bookmarks/service/add-dialog/add-dialog.component';
+import { ActivateService } from './activate.service';
+import { AlertService } from '../../services/alert/alert.service';
+import { mainDB } from '../../services/coursedb.service';
+
+@Component({
+  selector: 'app-activate',
+  templateUrl: './activate.component.html',
+  styleUrls: ['./activate.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class ActivateComponent implements OnInit {
+  public chapter:number;
+  public name:string;
+  public price:any;
+  public description:string;
+  private server_url:string = "https://dvd.guru.lk/index.php/";
+
+  public validSerial:boolean;
+  public offlineActivation:boolean;
+  public sms:string;
+  public serial:any;
+  public r:any;
+  public c:any;
+  public s:any;
+  public k:any = null;
+
+  constructor(
+    public dialogRef: MdDialogRef<AddDialogComponent>,
+    public messageService: MessageService,
+    public activateService: ActivateService,
+    private alertService: AlertService,
+    private changeRef: ChangeDetectorRef,
+    private _mainDB:mainDB,
+  ) { }
+
+  ngOnInit() {
+  }
+
+  tryActivationSMS(serial:string){
+    this.offlineActivation = false;
+    this.activateService.Activate(serial).then(ret => {
+      this.serial = serial;
+      this.c = ret.c;
+      this.r = ret.r;
+      this.s = ret.s;
+      this.k = null;
+      this.sms = ret.sms;      
+      if (ret.activated == true){
+        this.k = ret.k;
+        this.finisheActivation(ret);
+        this.dialogRef.close(true);
+      } else {
+        // Try offline activation
+        //AlertService.error("Activation Error", `Activation Not success.`);
+        this.offlineActivation = true;
+        this.changeRef.markForCheck();
+      }
+    }).catch(err=> {
+      AlertService.error("Activation Error", `Error : ${err}`);
+      //this.dialogRef.close(false);
+    })
+  }
+
+  tryOfflineActivation(key:string){
+    if (this.activateService.checkValidSMS(key, this.r, this.c)){
+      this.k = key;
+      this.finisheActivation(true);
+      this.dialogRef.close(true);
+    }
+  }
+
+  finisheActivation(activated = false){
+    let course = `activation_${this.chapter}`;
+    let xthis:any = this;
+    return new Promise<any>((resolve, reject) => {
+      this._mainDB.safePut(course, function(doc){
+        doc.activated = true;
+        doc.serial    = xthis.serial;
+        doc.serial_id = xthis.s;
+        doc.sms       = xthis.sms;
+        doc.course    = xthis.c;
+        doc.rand      = xthis.r;
+        doc.key       = xthis.k;
+        doc.offline   = xthis.offlineActivation;
+        return doc;
+      })
+      .then((result:any) => {
+        console.log(result);
+        if (result.updated == true){
+          AlertService.alert("Success", `Activation successful. Now you can enjoy the lesson.`);
+        }
+      })
+      .catch(result => {
+        console.log(result);
+      });
+
+    });
+  }
+
+}

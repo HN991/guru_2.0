@@ -77,4 +77,19 @@ export class Unit {
         return new Unit(this._data.set('lessons', value));
     }
 
+    get free(){
+        return <boolean> this._data.get('free');
+    }
+
+    get price(){
+        return <String> this._data.get('price');
+    }
+
+    get courseid(){
+        return <String> this._data.get('courseid');
+    }
+
+    get period(){
+        return <String> this._data.get('period');
+    }
 }

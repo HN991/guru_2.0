@@ -15,6 +15,10 @@ import { DirectivesModule } from '../directives/directives.module';
 import { ExtraResourcesComponent } from './course/extra-resources/extra-resources.component';
 import { ItemComponent } from './course/item/item.component';
 import { LessonItemComponent } from './unit/item/item.component';
+import { ActivateComponent } from './activate/activate.component';
+import { ActivateService } from './activate/activate.service';
+
+import {HttpClientModule} from '@angular/common/http';
 
 @NgModule({
   imports: [
@@ -23,7 +27,8 @@ import { LessonItemComponent } from './unit/item/item.component';
     CovalentLayoutModule,
     CovalentExpansionPanelModule,
     DirectivesModule,
-    MaterialModule
+    MaterialModule,
+    HttpClientModule,
   ],
   declarations: [
     HomeComponent,
@@ -32,14 +37,17 @@ import { LessonItemComponent } from './unit/item/item.component';
     LessoninfoComponent,
     ExtraResourcesComponent,
     ItemComponent,
-    LessonItemComponent
+    LessonItemComponent,
+    ActivateComponent,
   ],
   providers: [
-    IconService
+    IconService,
+    ActivateService,
   ],
   entryComponents: [
     IntroComponent,
-   ExtraResourcesComponent
+    ExtraResourcesComponent,
+    ActivateComponent,
   ]
 })
 

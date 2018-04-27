@@ -33,6 +33,7 @@
     <home-lesson-item #lessonitem
       [lessons]="lessons"
       [selected]="selectedLessonId"
+      [isUnitActive]="isActivated"
       (itemClick)="LessonItemClicked($event)"
     ></home-lesson-item>
   </div>
