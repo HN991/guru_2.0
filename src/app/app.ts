@@ -30,6 +30,7 @@ import { AppDefaultsService } from './services/app-defaults.service';
 import { QuestionBankDBService } from './services/questionbank.dbservice.service'
 
 import * as PouchDB from 'pouchdb';
+import { localDB } from './services/localdb.service';
 const Pouch: PouchDB.Static = (PouchDB as any).default;
 
 @Component({
@@ -92,7 +93,8 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     private userDB: UserdbService,
     private learningPointsService: LearningPointsService,
     private questionBankDBService: QuestionBankDBService,
-    private interactiveDBService: InteractiveDBService
+    private interactiveDBService: InteractiveDBService,
+    private localDB: localDB,
     )
   {
     this._construct();
@@ -157,6 +159,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
       this.ngOnChanges();
     }, 1);
 
+    this.localDB.init();
     this.questionBankDBService.init();
     this.interactiveDBService.init();
     //this.chapterInits();

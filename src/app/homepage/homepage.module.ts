@@ -18,7 +18,7 @@ import { LessonItemComponent } from './unit/item/item.component';
 import { ActivateComponent } from './activate/activate.component';
 import { ActivateService } from './activate/activate.service';
 
-import {HttpClientModule} from '@angular/common/http';
+import { HttpClientModule } from '@angular/common/http';
 
 @NgModule({
   imports: [

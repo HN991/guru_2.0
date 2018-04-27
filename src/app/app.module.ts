@@ -54,6 +54,7 @@ import { SearchComponent } from './components/search/search.component';
 import { HelpComponent } from './components/help/help.component';
 import { GamificationInfoComponent } from './components/gamification-info/gamification-info.component';
 import { Common } from './services/common';
+import { localDB } from './services/localdb.service';
 
 @NgModule(
   {
@@ -97,6 +98,7 @@ import { Common } from './services/common';
       LearningPointsService,
       MessageService,
       Common,
+      localDB,
     ],
     declarations: [
       AppComponent,
