@@ -1,4 +1,4 @@
-<div id="st-header" [style.height]="_height">
+<div id="st-heade" [style.height]="_height">
 
   <md-toolbar [ngClass]="{'large':largeHeader}">
     <md-toolbar-row class="toolbar1" layout="row" [ngClass]="{'shadow':largeHeader}">
@@ -120,7 +120,7 @@
                       <md-icon class="tc-light-blue-300" tapSound svgIcon='tb_higligter'></md-icon>
                   </md-button-toggle>
                   <md-button-toggle #erase id="erase" value="erase" tapSound="lesson"
-                                    (change)="optbtn_activate('eraser')" 
+                                    (change)="optbtn_activate('eraser')"
                                     mdTooltip="{{messageService.get('eracer')}}">
                       <md-icon class="tc-light-blue-300" tapSound svgIcon='tb_eraser'></md-icon>
                   </md-button-toggle>
@@ -129,7 +129,7 @@
                       <md-icon class="tc-light-blue-300">pan_tool</md-icon>
                   </md-button-toggle>
               </md-button-toggle-group>
-        
+
             <button md-icon-button (click)="optbtn_activate('undo')" tapSound="lesson"
                     mdTooltip="{{messageService.get('undo')}}">
                 <md-icon class="tc-light-blue-300" svgIcon="tb_undo"></md-icon>
