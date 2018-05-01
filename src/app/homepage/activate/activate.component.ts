@@ -51,9 +51,9 @@ export class ActivateComponent implements OnInit {
       this.sms = ret.sms;
       if (ret.activated === true){
         this.k = ret.k;
-      //   this.finisheActivation(ret);
-      //   this.dialogRef.close(true);
-      // } else {
+        this.finisheActivation(ret);
+        this.dialogRef.close(true);
+      } else {
         // Try offline activation
         // AlertService.error("Activation Error", `Activation Not success.`);
         this.offlineActivation = true;
