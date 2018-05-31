@@ -3,7 +3,7 @@ export const environment = {
   lang: 'ti',
   envName: 'ti',
   subject: 'science',
-  dbUrl: 'http://52.187.24.214:5984/',
+  dbUrl: 'http://db.smarttextbook.epd.gov.lk/',
   strings: {
     'error': 'தவறுள்ளது',
     'success': 'வெற்றிகரமான நிறைவு',
