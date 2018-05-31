@@ -4,6 +4,8 @@ export const environment = {
   envName: 'en',
   subject: 'science',
   dbUrl: 'http://db.smarttextbook.epd.gov.lk/',
+  textbook1: 210,
+  textbook2: 214,
   strings: {
     'error': 'Something wrong',
     'success': 'Successfully done',
