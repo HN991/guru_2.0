@@ -5,7 +5,7 @@ export const environment = {
   subject: 'science',
   dbUrl: 'http://db.smarttextbook.epd.gov.lk/',
   textbook1: 211,
-  textbook2: 166,
+  textbook2: 216,
   strings: {
     'error': 'දෝෂයකි',
     'success': 'සාර්ථකයි',
