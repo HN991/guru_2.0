@@ -2,14 +2,17 @@
 
 rm -rf "src/assets/db/*"
 
+echo "dumping science";
 pouchdb-dump "http://admin:admin@db.smarttextbook.epd.gov.lk/si_science" > "src/assets/db/si_science"
 pouchdb-dump "http://admin:admin@db.smarttextbook.epd.gov.lk/en_science" > "src/assets/db/en_science"
 pouchdb-dump "http://admin:admin@db.smarttextbook.epd.gov.lk/ti_science" > "src/assets/db/ti_science"
 
+echo "dumping science_adaptive";
 pouchdb-dump "http://admin:admin@db.smarttextbook.epd.gov.lk/si_science_adaptive" > "src/assets/db/si_science_adaptive"
 pouchdb-dump "http://admin:admin@db.smarttextbook.epd.gov.lk/en_science_adaptive" > "src/assets/db/en_science_adaptive"
 pouchdb-dump "http://admin:admin@db.smarttextbook.epd.gov.lk/ti_science_adaptive" > "src/assets/db/ti_science_adaptive"
 
+echo "dumping science_interactive";
 pouchdb-dump "http://admin:admin@db.smarttextbook.epd.gov.lk/si_science_interactive" > "src/assets/db/si_science_interactive"
 pouchdb-dump "http://admin:admin@db.smarttextbook.epd.gov.lk/en_science_interactive" > "src/assets/db/en_science_interactive"
 pouchdb-dump "http://admin:admin@db.smarttextbook.epd.gov.lk/ti_science_interactive" > "src/assets/db/ti_science_interactive"
@@ -17,7 +20,7 @@ pouchdb-dump "http://admin:admin@db.smarttextbook.epd.gov.lk/ti_science_interact
 i=0
 while [ "$i" -lt "15" ]; do
     i=$(($i + 1));
-    echo ${i};  
+    echo "dumping science_chap${i}";
     pouchdb-dump "http://admin:admin@db.smarttextbook.epd.gov.lk/si_science_chap${i}_qb" > "src/assets/db/si_science_chap${i}_qb"
     pouchdb-dump "http://admin:admin@db.smarttextbook.epd.gov.lk/en_science_chap${i}_qb" > "src/assets/db/en_science_chap${i}_qb"
     pouchdb-dump "http://admin:admin@db.smarttextbook.epd.gov.lk/ti_science_chap${i}_qb" > "src/assets/db/ti_science_chap${i}_qb"
