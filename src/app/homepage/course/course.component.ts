@@ -1,7 +1,7 @@
 import { Component, OnInit, AfterViewInit, Input, Output, EventEmitter,
   ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import { Router, ActivatedRoute, Params } from '@angular/router';
-import { ChapterListService } from '../../services/coursedb.service';
+import { ChapterListService, mainDB } from '../../services/coursedb.service';
 import { AppDefaultsService } from '../../services/app-defaults.service';
 import { IconService } from '../../services/icon.service';
 import { PageService } from '../../services/page.service';
@@ -27,6 +27,7 @@ export class CourseComponent implements OnInit {
   @Output() callBack: EventEmitter<Object> = new EventEmitter();
   poster:any = false;
   background:any;
+  links:any;
 
   constructor(
     private iconService: IconService,
@@ -34,11 +35,15 @@ export class CourseComponent implements OnInit {
     private router: Router,
     private pageService: PageService,
     private userDB: UserdbService,
+    private _mainDB: mainDB,
     private http: Http,
     private changeRef: ChangeDetectorRef,
     public dialog: MdDialog,
     public messageService: MessageService
   ) {
+    _mainDB.get('additional').then((data:any)=>{
+      this.links = data.links || [];
+    });
   }
 
   openDialog(): void {
@@ -46,14 +51,12 @@ export class CourseComponent implements OnInit {
       width: 'auto',
     });
     //dialogRef.componentInstance.links = this.data.links;
-    dialogRef.componentInstance.links = [
-      //{url: '', name: ''}
-    ];
+    dialogRef.componentInstance.links = this.links;
     dialogRef.afterClosed().subscribe(result => {
       console.log('The dialog was closed');
     });
   }
-subscriptions = [];
+  subscriptions = [];
 
   ngOnInit() {
     this.subscriptions.push(this.route.params.subscribe((value: Params) => {

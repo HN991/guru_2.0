@@ -95,10 +95,14 @@ export class HomeComponent implements AfterViewInit {
 
   showDialog(doc = undefined){
     setTimeout(()=>{
-      let dialogRef = this.dialog.open(IntroComponent, {
-        width: '80%',
-        //height: '80%',
-      });
+      let cmpdata = {width:'auto', height:'auto'};
+      if (window['mobilecheck']()){
+        cmpdata.height = "80vh";
+      } else {
+        cmpdata.width = "80vw";
+      }
+      
+      let dialogRef = this.dialog.open(IntroComponent, cmpdata);
       let s = dialogRef.afterClosed().subscribe(val => {
         if (doc !== undefined){
           doc.value = val;

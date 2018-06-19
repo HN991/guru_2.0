@@ -91,4 +91,27 @@
   <translation id="finalExam" meaning="Final Exam">இறுதி பரீட்சை</translation>
   <translation id="mainHeaderTxt" meaning="Main header text">முதல் Smart Textbook இடம் வரவேற்கிறோம்</translation>
   <translation id="profilePrgrsTabText" meaning="Progress text">செயற்பாடு</translation>
+
+
+  <translation id="gamificText1" desc="gamification" meaning="">பாடநெறியை உபயைாகித்தல், யகள்விகளுக்கு வியடைளிக்க முைற்சித்தல்,
+நசைற்பாடுகளில் ஈடுபடல் யபான்ற நசைற்பாடுகளுக்காக தன்னிச்யசைாக
+புள்ளிகள் வழங்கப்படும்.</translation>
+  <translation id="gamificText2" desc="gamification" meaning="">ஒவ்நவாரு அத்திைாைத்திலும் நபற்ற புள்ளிகளுக்கு அயைவாக பதக்கங்கள்
+வழங்கப்படும்.</translation>
+  <translation id="gamificText3" desc="gamification" meaning="">நபற்றுக்நகாண்ட புள்ளிகளுக்கு அயைவாக பதக்கங்களின் ெிறங்களும்
+ைாறுபடும்.</translation>
+  <translation id="gamificText4" desc="gamification" meaning="">ஒவ்நவாரு பதக்கமும் ஒவ்நவாரு அத்திைாைத்திலும் யவத்திருந்த ஈடுபாட்யட
+நவளிக்காட்டும்.</translation>
+  <translation id="gamificText5" desc="gamification" meaning="">நபற்றுக்நகாண்ட நைாத்த புள்ளிகளின் அடிப்பயடைில், தரப்படுத்தப்பட்டு
+ெியலகள் ெிர்ணைிக்கப்படும்.</translation>
+  <translation id="gamificTblHead1" desc="gamification" meaning="">புள்ளிகள்</translation>
+  <translation id="gamificTblHead2" desc="gamification" meaning="">ெிறம்</translation>
+  <translation id="gamificTblbody1_1" desc="gamification" meaning="">25 க்கு குயறவ</translation>
+  <translation id="gamificTblbody1_2" desc="gamification" meaning="">சிவப்பு</translation>
+  <translation id="gamificTblbody2_1" desc="gamification" meaning="">26-50</translation>
+  <translation id="gamificTblbody2_2" desc="gamification" meaning="">ைஞ்சள்</translation>
+  <translation id="gamificTblbody3_1" desc="gamification" meaning="">51-75</translation>
+  <translation id="gamificTblbody3_2" desc="gamification" meaning="">ெீலம்</translation>
+  <translation id="gamificTblbody4_1" desc="gamification" meaning="">76-100</translation>
+  <translation id="gamificTblbody4_2" desc="gamification" meaning="">பச்யச</translation>
 </translationbundle>
