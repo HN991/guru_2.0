@@ -41,9 +41,6 @@ export class CourseComponent implements OnInit {
     public dialog: MdDialog,
     public messageService: MessageService
   ) {
-    _mainDB.get('additional').then((data:any)=>{
-      this.links = data.links || [];
-    });
   }
 
   openDialog(): void {
@@ -51,9 +48,15 @@ export class CourseComponent implements OnInit {
       width: 'auto',
     });
     //dialogRef.componentInstance.links = this.data.links;
-    dialogRef.componentInstance.links = this.links;
-    dialogRef.afterClosed().subscribe(result => {
-      console.log('The dialog was closed');
+
+    this._mainDB.get('additional').then((data:any)=>{
+      this.links = data.links || [];
+      dialogRef.componentInstance.links = this.links;
+      dialogRef.afterClosed().subscribe(result => {
+        console.log('The dialog was closed');
+      });
+    }).catch(()=>{
+      alert("no data");
     });
   }
   subscriptions = [];
