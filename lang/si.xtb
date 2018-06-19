@@ -90,4 +90,20 @@
   <translation id="finalExam" meaning="Final Exam">අවසන් පරීක්ෂණය</translation>
   <translation id="mainHeaderTxt" meaning="Main header text">පළමු සුහුරු පෙළපොත වෙත සාදරයෙන් පිළිගනිමු</translation>
   <translation id="profilePrgrsTabText" meaning="Progress text">ප්‍රගතිය</translation>
+
+  <translation id="gamificText1" desc="gamification" meaning="">පාඩම් පරිශීලනය, ප්‍රශ්න වලට පිළිතුරු සැපයීමට උත්සහ කිරීම, ක්‍රියාකාරකම්වල නිරතවීම වැනි ක්‍රියාවන් සඳහා ස්වයංක්‍රීයව ලකුණු ප්‍රදානය කෙරෙනු ඇත.</translation>
+  <translation id="gamificText2" desc="gamification" meaning="">එක් එක් පරිච්ඡේදවල දී ලබාගත් ලකුණු සංඛ්‍යාව අනුව පදක්කම් ප්‍රදානය කෙරෙනු ඇත.</translation>
+  <translation id="gamificText3" desc="gamification" meaning="">පදක්කම් වල වර්ණය පරිච්ඡේදයේදී ලබාගත් ලකුණු සංඛ්‍යාව අනුව වෙනස් වනු ඇත.</translation>
+  <translation id="gamificText4" desc="gamification" meaning="">එක් එක් පදක්කම එක් එක් පරිච්ඡේදය නිරූපණය කරනු ඇත.</translation>
+  <translation id="gamificText5" desc="gamification" meaning="">ලබාගත් මුළු ලකුණු සංඛ්‍යාව මත ශ්‍රේණිගත කිරීම සිදුකෙරෙනු ඇත.</translation>
+  <translation id="gamificTblHead1" desc="gamification" meaning="">ලකුණු</translation>
+  <translation id="gamificTblHead2" desc="gamification" meaning="">වර්ණය</translation>
+  <translation id="gamificTblbody1_1" desc="gamification" meaning="">25 ට අඩු</translation>
+  <translation id="gamificTblbody1_2" desc="gamification" meaning="">රතු</translation>
+  <translation id="gamificTblbody2_1" desc="gamification" meaning="">26-50</translation>
+  <translation id="gamificTblbody2_2" desc="gamification" meaning="">කහ</translation>
+  <translation id="gamificTblbody3_1" desc="gamification" meaning="">51-75</translation>
+  <translation id="gamificTblbody3_2" desc="gamification" meaning="">නිල්</translation>
+  <translation id="gamificTblbody4_1" desc="gamification" meaning="">76-100</translation>
+  <translation id="gamificTblbody4_2" desc="gamification" meaning="">කොළ</translation>
 </translationbundle>
