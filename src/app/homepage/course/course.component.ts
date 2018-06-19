@@ -47,11 +47,10 @@ export class CourseComponent implements OnInit {
   openDialog(): void {
     //dialogRef.componentInstance.links = this.data.links;
     this._mainDB.get('additional').then((data:any)=>{
+      this.links = data.links || [];
       const dialogRef = this.dialog.open(ExtraResourcesComponent, {
         width: 'auto',
       });
-      
-      this.links = data.links || [];
       dialogRef.componentInstance.links = this.links;
       dialogRef.afterClosed().subscribe(result => {
         console.log('The dialog was closed');
