@@ -12,14 +12,14 @@
           </p>
     </div>
     
-        <div class="form-container">
-            <md-input-container class="full-width">
-                <input mdInput placeholder="{{messageService.get('school')}}" id="school" value="{{school}}">
-              </md-input-container>
-              <p style="color:red">
-                  {{schoolerr}}
-              </p>
-        </div>
+    <div class="form-container">
+        <md-input-container class="full-width">
+        <input mdInput placeholder="{{messageService.get('school')}}" id="school" value="{{school}}">
+        </md-input-container>
+        <p style="color:red">
+            {{schoolerr}}
+        </p>
+    </div>
         
     <div class="form-container">
         <md-input-container class="full-width">
@@ -31,7 +31,6 @@
           </p>
     </div>
 </div>
-
 
 <div class="right-box">
     <div class="form-container">
@@ -51,8 +50,6 @@
               {{gradeerr}}
           </p>
     </div>
-
-   
 </div>
 <div class="clearfix"></div>
 </div>
@@ -140,23 +137,6 @@
             </md-input-container>
         </div>
     </div>
-    <div class="left-box">
-        <div class="form-container">
-           <md-input-container class="full-width" [ngClass]="{'mat-input-invalid':unameerr}">
-           <input mdInput type="text" placeholder="{{messageService.get('user_name')}}" id="uname" (focusout)="usernameCheck()" 
-           name="username">
-           <small *ngIf="unameerr">{{unameerr}}</small>
-         </md-input-container>
-       </div>
-       <div class="form-container">
-           <md-input-container class="full-width">
-               <input mdInput type="password" placeholder="{{messageService.get('password')}}" id="newpass">
-           </md-input-container>
-           <p style="color:red">
-               {{pwderr}}
-           </p>
-       </div>
-   </div>
     <div class="clearfix"></div>
 </div>
 
