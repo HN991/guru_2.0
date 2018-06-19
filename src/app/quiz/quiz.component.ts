@@ -229,7 +229,7 @@ export class QuizComponent implements OnInit, OnDestroy {
         this.settings.time = (r.time) ? r.time : this.parseTime("40m");
         if (r.maxgrade) this.settings.maxgrade = r.maxgrade;
         if (r.passgrade) this.settings.passgrade = r.passgrade;
-        this.question_maxitems_count = (r.maxitems) ? r.maxitems : 40;  // 40 as per the request
+        this.question_maxitems_count = 40;  // 40 as per the request
         this.getAllForFinalQuiz(r.selector, 1);
         this.userDB.get(this.userKey+subPath).then((res:any)=>{
           if (res && res.tries) this.questionAttempts = res.tries+1;
@@ -245,7 +245,7 @@ export class QuizComponent implements OnInit, OnDestroy {
 
   noQuiz(){
     this.status = MessageService.get('no_quizes');
-    this.pageService.setState('QUIZ_NOQUIZ');      
+    this.pageService.setState('QUIZ_NOQUIZ');
     this.changeRef.markForCheck();
   }
 
@@ -295,7 +295,7 @@ export class QuizComponent implements OnInit, OnDestroy {
       else if (chapter)
         ChapterListService.getChapterById(chapter).then(data=>{
           let filter = [];
-          if (data.exam) {
+          if (this.chapterid && data.exam) {
             if (data.exam.catalog) filter = data.exam.catalog;
             if (data.exam.max) this.question_maxitems_count = data.exam.max;
             if (data.exam.time) this.settings.time = this.parseTime(data.exam.time);
