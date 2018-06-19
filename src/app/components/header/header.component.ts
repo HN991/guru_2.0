@@ -358,7 +358,13 @@ export class HeaderComponent {
   } */
 
   showHelp(){
-    const dialogRef = this.dialog.open(HelpComponent, {width:'50%', height:'50%'});
+    let cmpdata = {width:'auto', height:'auto'};
+    if (window['mobilecheck']()){
+      cmpdata.width = "80vw";
+    } else {
+      cmpdata.height = "80vh";
+    }
+    const dialogRef = this.dialog.open(HelpComponent, {});
     let ds = dialogRef.afterClosed().subscribe(val => {
       if (val) {
 
