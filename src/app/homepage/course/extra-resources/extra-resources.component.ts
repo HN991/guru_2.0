@@ -14,6 +14,10 @@ export class ExtraResourcesComponent implements OnInit {
   constructor(public messageService: MessageService) { }
 
   ngOnInit() {
-  }
 
+  }
+  
+  ngAfterViewInit()
+  {
+  }
 }

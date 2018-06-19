@@ -13,6 +13,7 @@ import { MdDialog, MdDialogRef } from '@angular/material';
 import { ExtraResourcesComponent } from './extra-resources/extra-resources.component';
 import { Chapter } from '../../models/chapter.model';
 import { MessageService} from '../../services/message.service';
+import { AlertService } from '../../services/alert/alert.service';
 
 @Component({
   selector: 'app-home-course',
@@ -44,19 +45,20 @@ export class CourseComponent implements OnInit {
   }
 
   openDialog(): void {
-    const dialogRef = this.dialog.open(ExtraResourcesComponent, {
-      width: 'auto',
-    });
     //dialogRef.componentInstance.links = this.data.links;
-
     this._mainDB.get('additional').then((data:any)=>{
+      const dialogRef = this.dialog.open(ExtraResourcesComponent, {
+        width: 'auto',
+      });
+      
       this.links = data.links || [];
       dialogRef.componentInstance.links = this.links;
       dialogRef.afterClosed().subscribe(result => {
         console.log('The dialog was closed');
       });
     }).catch(()=>{
-      alert("no data");
+      //alert("no data");
+      AlertService.alert('Error', 'Additional Learning Aid found');
     });
   }
   subscriptions = [];
