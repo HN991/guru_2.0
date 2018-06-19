@@ -226,7 +226,7 @@ export class QuizComponent implements OnInit, OnDestroy {
       this.status = '_quiz';
       this.userKey = "final_exam";
       this._mainDB.get('final_quiz').then((r:any)=>{
-        this.settings.time = (r.time) ? r.time : this.parseTime("40m");
+        this.settings.time = (r.time) ? r.time : this.parseTime("60m");
         if (r.maxgrade) this.settings.maxgrade = r.maxgrade;
         if (r.passgrade) this.settings.passgrade = r.passgrade;
         this.question_maxitems_count = 40;  // 40 as per the request
