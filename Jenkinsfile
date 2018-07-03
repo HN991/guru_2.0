@@ -27,7 +27,7 @@ pipeline {
         echo 'Install Dependencies...'
         sh 'npm i'
         sh 'npm i @angular/cdk@2.0.0-beta.8 @angular/material@2.0.0-beta.8 @covalent/core@1.0.0-beta.5-1 @covalent/highlight@1.0.0-beta.6 ajv@^5.0.0 ng2-img-max@2.1.5'
-        sh 'npm i --save-dev @angular/cli@latest'
+        sh 'npm i --save-dev @angular/cli@^1.7.4'
         sh 'rm node_modules/@angular/cli/node_modules/webpack/ -rf'
       }
     }
