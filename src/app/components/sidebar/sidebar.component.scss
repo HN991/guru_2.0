@@ -60,7 +60,7 @@
         }
 
         .span{
-          overflow: hidden;    
+          overflow: hidden;
         }
 
         img {
@@ -77,8 +77,8 @@
             color: #ffffff
           }
         }
-      } 
-      
+      }
+
       //    button:hover {
       //      overflow: visible;
       //      white-space: normal;
@@ -137,5 +137,11 @@
     #finalExam {
       padding: 10px 0 0px 0;
     }
+  }
+}
+
+@media only screen and (max-width: 425px) {
+ /deep/ md-sidenav{
+    min-width: 260px !important;
   }
 }

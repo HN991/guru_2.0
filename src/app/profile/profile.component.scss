@@ -339,6 +339,13 @@
       }
     }
   }
+  #profile{
+    .profile-pic{
+      #logout {
+        right: 30px;
+      }
+    }
+  }
 }
 
 @media only screen and (max-width: 476px) {
@@ -365,7 +372,7 @@
 
     }
     .edit-profile {
-      margin-right: 20px;
+      margin-right: 0px;
     }
   }
 }

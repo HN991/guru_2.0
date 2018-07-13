@@ -1,4 +1,4 @@
-<md-grid-list cols="2" rowHeight="65px" class="unit-buttons">
+<md-grid-list cols="2" rowHeight="65" class="unit-buttons">
   <span *ngFor="let unit of units">
     <md-grid-tile *ngIf="unit">
 
@@ -9,15 +9,15 @@
 
           <svg class="progressDummy outer" height="26" width="26"
             mdTooltip="{{unit.knowledge}}">
-            <circle 
-                [attr.cx]="13" 
+            <circle
+                [attr.cx]="13"
                 [attr.cy]="13"
                 [attr.r]="10"
                 stroke-width="3"
-                [attr.stroke]="unit.knowledgeColor" 
+                [attr.stroke]="unit.knowledgeColor"
                 [attr.fill]="unit.completeColor" />
             </svg>
-            
+
         </span>
       </button>
 

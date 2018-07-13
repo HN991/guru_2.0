@@ -4,7 +4,7 @@
     <div class="extra-buttons" layout-margin>
       <h3 class="md-headline tc-grey-50 data-name" *ngIf="data">{{data.name}}</h3>
 
-      <button md-raised-button (click)="openDialog()" class="bgc-gray-300" 
+      <button md-raised-button (click)="openDialog()" class="bgc-gray-300"
         tapSound="button" style="float: right">
         <img src="assets/icons/helpers.svg" style="width: 72px; float: left">
         <p class="mobile-hide extra-button-font" i18n="Paragraph text@@crsParaTxt2">Additional Learning Aid</p>
@@ -24,12 +24,10 @@
     <h3 class="md-headline tc-grey-50" i18n="Header text@@crsHeaderTxt">Lesson sub sections</h3>
     <div layout="row">
       <div flex="100">
-
           <home-units-item *ngIf="data"
           [units]="data.units"
           (unitClicked)="showUnit($event)"
           ></home-units-item>
-
       </div>
     </div>
   </div>

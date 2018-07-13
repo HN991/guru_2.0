@@ -50,3 +50,11 @@
         margin: 0 20px;
     }
 }
+
+@media only screen and (max-width: 767px) {
+  #view{
+    #options{
+      width: 90%;
+    }
+  }
+}

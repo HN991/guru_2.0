@@ -209,3 +209,23 @@ app-lesson-end {
   color: #ffffff;
   margin-bottom: 5px;
 }
+
+@media only screen and (max-width: 767px) {
+
+  #results{
+    #result_endslide{
+      min-width: auto;
+    }
+  }
+
+}
+
+@media only screen and (max-width: 524px) {
+
+  #results{
+    #result_endslide{
+      padding-bottom: 1em !important;
+    }
+  }
+
+}

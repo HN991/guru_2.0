@@ -67,6 +67,11 @@
     //max-height: 175px;
     //overflow-y: auto;
     color: #fff;
+
+    ul{
+      margin-left: -20px;
+    }
+
   }
 
   /deep/ .md-headline {
@@ -104,7 +109,7 @@
   }
   .extra-buttons {
     button {
-      width: 20% !important;
+      width: 30% !important;
       /deep/ .mat-button-wrapper {
         img {
           width: 100% !important;
@@ -113,6 +118,6 @@
     }
   }
   .hr{
-    margin-top: 100px !important;
+    margin-top: 160px !important;
   }
 }

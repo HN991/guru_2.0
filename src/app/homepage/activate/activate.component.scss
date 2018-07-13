@@ -15,20 +15,20 @@ app-activate {
   .subject-name {
     font-size: 16px;
   }
-  .price{
+  .price {
     font-size: 14px;
     margin-top: 25px;
   }
-  .code-input{
+  .code-input {
     min-width: 225px;
   }
-  .active-btn{
+  .active-btn {
     background-color: #1E88E5;
     color: #FFFFFF;
     min-width: 140px;
     margin-left: 15px;
   }
-  .cancel-btn{
+  .cancel-btn {
     background-color: #808080;
     color: #FFFFFF;
     min-width: 140px;
@@ -49,12 +49,21 @@ app-activate {
     color: #919191;
     font-size: 16px;
   }
-  .description{
+  .description {
     font-size: 14px;
   }
-  .sms{
+  .sms {
     font-size: 16px;
     font-weight: 500;
     margin: 20px 0;
+  }
+}
+
+@media only screen and (max-width: 390px) {
+    .code-input {
+      min-width: auto !important;
+    }
+  .active-btn{
+    margin-left: 0 !important;
   }
 }
