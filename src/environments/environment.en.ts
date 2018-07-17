@@ -65,7 +65,7 @@ export const environment = {
     'text_book' : 'Textbook',
     'activity' : 'Activity',
     'pencil' : 'Pencil',
-    'pen' : 'පෑන',
+    'pen' : 'Pen',
     'eracer' : 'Eraser',
     'hand' : 'Hand Tool',
     'undo' : 'Undo',
