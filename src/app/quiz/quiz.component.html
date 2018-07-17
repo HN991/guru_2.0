@@ -1,8 +1,8 @@
 <div id="view"  ng>
     <div flex layout="row">
 
-        <span flex="10"></span>
-        <div flex="80" id="slide-view" class="slide-view" [ngClass]="{'started':!showResult}">
+        <span flex="10" flex-xs="5"></span>
+        <div flex="80" flex-xs="100" id="slide-view" class="slide-view" [ngClass]="{'started':!showResult}">
             <span [ngClass]="{'hidden':reviewStarted == true}">
                 <div [ngClass]="{'hidden':dataFound == false}" style="padding-bottom: 4%;">
                     <md-spinner [ngClass]="{'hidden':loaded}"></md-spinner>
@@ -93,7 +93,7 @@
             </span>
 
         </div>
-        <span flex="10"></span>
+        <span flex="10" flex-xs="5"></span>
 
     </div>
 </div>

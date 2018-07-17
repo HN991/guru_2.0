@@ -5,7 +5,7 @@
         (click)="PreviousSlide()">
         <md-icon>arrow_back</md-icon>
     </div>-->
-    <div flex="80" [ngClass]="{'full':isFullscreen, 'normal':!isFullscreen}" layout-padding class="slide-view">
+    <div flex="80" flex-xs="100" [ngClass]="{'full':isFullscreen, 'normal':!isFullscreen}" layout-padding class="slide-view">
       <button md-mini-fab id="fsiocn" [ngClass]="{'full':isFullscreen, 'normal':!isFullscreen}"
               (click)="toggleFullscreen()" tapSound="button" [mdTooltip]="{'full':isFullscreen, 'normal':!isFullscreen}"><md-icon>{{fsIcon}}</md-icon></button>
 
@@ -15,7 +15,7 @@
             <ng-template content-host></ng-template>
 
             <app-overlay-notepad *ngIf="!isFullscreen"></app-overlay-notepad>
-            <div *ngIf="!activityFound" class="not-found" 
+            <div *ngIf="!activityFound" class="not-found"
                 style="width: 100%; text-align: center; height: 100%;">
                 {{messageService.get('no_activity')}}</div>
         </div>
@@ -27,13 +27,13 @@
         <!--   *ngClass="{'hide':isFullscreen}"  -->
 
         <div id="thumbs-wrapper" *ngIf="lesson">
-            <div *ngFor="let page of lesson.content; let i = index" class="thumbnail" 
+            <div *ngFor="let page of lesson.content; let i = index" class="thumbnail"
             [ngClass]="{'selected' : i == currentSlide, 'hidden':this.type=='activities' && page.type=='video'}"
                 (click)="gotoSlide(i)" layout="row" tapSound="lesson">
                 <!--<span class="number" [ngClass]="{'active':currentSlide==i}">{{page.id}}</span>-->
                 <div id="img" flex="40"
-                [style.background-image] = "page.type=='activity' || page.type=='interactive' ? 
-                'url(' + activiti_image + ')' : 
+                [style.background-image] = "page.type=='activity' || page.type=='interactive' ?
+                'url(' + activiti_image + ')' :
                 'url(' + common.getThumbnail(c_chapter,c_unit,c_lesson,page) + ')' "
                 ></div>
                 <span id="name" flex="60">

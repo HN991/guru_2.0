@@ -71,8 +71,8 @@
       <button id="tab-2" class="tab-btn" [ngClass]="{'selected':item=='reportcard'}"
         md-button tapSound="button" (click)="changeReport('reportcard')" i18n="Profile Report text@@profileParaRprt">Report</button>
 
-      <div *ngIf="item=='overall'" layout="row" id="profile-bottom">
-        <div flex="30" class="my-lesson-menu">
+      <div *ngIf="item=='overall'" layout="row" id="profile-bottom" layout-xs="column">
+        <div flex="30" flex-xs="100" fxFlex="38%" class="my-lesson-menu">
           <p class="menu-topic" i18n="Profile my lesson text@@profileParaLsn">My Lessons</p>
           <md-list tapSound="button">
             <md-list-item [ngClass]="{'active':selectedChapter == 0}" (click)="updateChart(0)" [ngClass]="{'clicked': chapter.id == lineChartData.length }"
@@ -83,7 +83,7 @@
             </span>
           </md-list>
         </div>
-        <div flex="70" id="report">
+        <div flex="70" flex-xs="100" fl="50%" id="report">
           <p i18n="Profile report text@@profileParaRprt">Report</p>
           <md-card class="components-margin">
             <div [style.display]="lineChartData.length > 0 && chart_loded ? 'block' : 'none'">
