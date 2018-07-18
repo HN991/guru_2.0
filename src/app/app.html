@@ -5,9 +5,9 @@
     ></app-header-comp>
     <div id="body" [style.height]="style.body.height"
     [style.padding-top]="style.body.paddingTop"
-    [style.background-image]="appLoading ? 'url(assets/images/main-back.jpg)' : 'url(assets/images/main-background.png)'">
+    [style.background-image]="appLoading ? 'url(assets/images/home_img/main-back.jpg)' : 'url(assets/images/home_img/main-background.png)'">
         <md-sidenav-container>
-            <md-sidenav *ngIf="userLoggerd === true" 
+            <md-sidenav *ngIf="userLoggerd === true"
                 #sidenav mode="side" opened="true" flex="25">
                 <app-home-sidebar #sidebar (callBack)="handleSideBarCallbackEvent($event)"></app-home-sidebar>
             </md-sidenav>
@@ -15,7 +15,7 @@
                 <!--<ng-template app-router-outlet></ng-template>-->
                 <router-outlet></router-outlet>
             </div>
-            <md-sidenav #sidenavRight *ngIf="userLoggerd === true" 
+            <md-sidenav #sidenavRight *ngIf="userLoggerd === true"
                 mode="over" align="end" opened="false" flex="25" class="right-side-nav">
                 <app-bookmarks *ngIf="rightSideNavItem == 'bookmark'" (callBack)="headerCallBack($event)"></app-bookmarks>
                 <app-tags *ngIf="rightSideNavItem == 'tag'" (callBack)="headerCallBack($event)"></app-tags>

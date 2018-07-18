@@ -2,7 +2,7 @@
 
 
     <span id="info" *ngIf="!view">
-        <img src="assets/images/instruction.gif"/>
+        <img src="assets/images/home_img/instruction.gif"/>
       <!--<img *ngIf="SVGRect == 'undefined'" src="assets/instruction.gif" />
       <div *ngIf="SVGRect != 'undefined'" style="width: 250px; height: 250px; margin: 0 auto;" id="img-instruction"></div>-->
         <div>
@@ -25,7 +25,7 @@
     </div>
 
     <div style="display: inline-flex;" class="chapwrap">
-      <div class="btn-chapter bgc-blue-500 tc-blue-50" tapSound="button" (click)="finalExam()">
+      <div class="btn-chapter primary-btn" tapSound="button" (click)="finalExam()">
       <img class="svg md-45" src="assets/icons/test1.svg" style="height: 38px; width: auto; padding: 4px;"/>
         <p i18n="Final Exam@@finalExam" style="color: #ffffff">Final Examination</p>
       </div>

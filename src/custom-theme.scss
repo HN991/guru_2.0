@@ -1,0 +1,90 @@
+@import '~@angular/material/theming';
+@import '~@covalent/core/theming/all-theme';
+
+@include mat-core();
+
+@mixin mat-icon-theme($theme) {
+
+  $primary: mat-palette($mat-blue, DEFULT);
+  $hoverprimary: mat-palette($mat-blue, hover);
+  $accent: mat-palette($mat-grey, 0);
+  $warn: mat-palette($mat-deep-orange, 600);
+  $theme: mat-light-theme($primary, $accent, $warn);
+
+  .primary-btn {
+    background-color: mat-color($primary) !important;
+    color: mat-color($accent) !important;
+    &:hover {
+      background-color: mat-color($hoverprimary);
+    }
+    &.mat-active {
+      background-color: mat-color($hoverprimary);
+    }
+  }
+
+  #chapters, #units {
+    /deep/ .mat-list-item {
+      button {
+        &:hover {
+          &, span {
+            background-color: mat-color($hoverprimary) !important;
+            font-weight: 600;
+            color: #ffffff;
+          }
+        }
+      }
+    }
+  }
+
+  .btn-unit {
+    &:hover {
+      &, span {
+        background-color: mat-color($hoverprimary) !important;
+        font-weight: 600;
+        color: #ffffff !important;
+      }
+      p {
+        font-weight: 600;
+        color: #ffffff !important;
+        background: none;
+      }
+    }
+  }
+
+  .extra-buttons {
+    button {
+
+      &:hover {
+        background-color: mat-color($hoverprimary) !important;
+        color: #ffffff;
+      }
+    }
+  }
+
+  .home-lessoninfo {
+    .lesson-info-header{
+      button{
+        &:hover{
+          background-color: mat-color($hoverprimary) !important;
+          span{
+            font-weight: 600;
+            color: #ffffff;
+          }
+        }
+      }
+    }
+  }
+
+
+  .primary-color {
+    color: mat-color($primary) !important;
+  }
+
+  #head {
+    #profilePicture {
+      border-color: mat-color($primary) !important;
+    }
+  }
+
+}
+

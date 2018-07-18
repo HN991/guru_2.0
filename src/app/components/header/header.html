@@ -24,16 +24,16 @@
           <button md-icon-button *ngIf="current_page=='home'" (click)="switchView()" tapSound="lesson"
                   [mdTooltip]="view?messageService.get('view_list'):messageService.get('view_module')"
                   mdTooltipPosition="right">
-            <md-icon class="tc-blue-500">{{view?'view_list':'view_module'}}</md-icon>
+            <md-icon class="primary-color">{{view?'view_list':'view_module'}}</md-icon>
           </button>
 
           <button md-icon-button *ngIf="current_page!='home'" (click)="home()" tapSound="lesson"
                   mdTooltip="{{messageService.get('home')}}" mdTooltipPosition="right"><md-icon
-            class="tc-blue-500">home</md-icon></button>
+            class="primary-color">home</md-icon></button>
           <button md-icon-button *ngIf="current_page!='home'" (click)="showMenu()" tapSound="lesson"
-                  mdTooltip="{{messageService.get('menu')}}"><md-icon class="tc-blue-500">menu</md-icon></button>
+                  mdTooltip="{{messageService.get('menu')}}"><md-icon class="primary-color">menu</md-icon></button>
           <button md-icon-button *ngIf="current_page!='home'" (click)="back()" tapSound="lesson"
-                  mdTooltip="{{messageService.get('chevron_left')}}"><md-icon class="tc-blue-500">chevron_left</md-icon></button>
+                  mdTooltip="{{messageService.get('chevron_left')}}"><md-icon class="primary-color">chevron_left</md-icon></button>
         </span>
 
       <div class="breadcrumb">
@@ -55,12 +55,12 @@
 
       <span class="other_buttons">
           <button md-button (click)="showTags()" tapSound="lesson"><md-icon
-            class="tc-blue-500">local_offer</md-icon> <span class="mobile-hide"
+            class="primary-color">local_offer</md-icon> <span class="mobile-hide"
                                                             i18n="Tags text@@hdrSpanTagTxt">Tags</span></button>
           <button md-button (click)="showBookmarks()" tapSound="lesson"><md-icon
-            class="tc-blue-500">folder_special</md-icon> <span class="mobile-hide"
+            class="primary-color">folder_special</md-icon> <span class="mobile-hide"
                                                                i18n="Bookmark text@@hdrSpanBkmrkTxt"> Bookmarks </span> </button>
-          <button md-button (click)="notebook()" tapSound="lesson"> <md-icon class="tc-blue-500 notebook-icon"
+          <button md-button (click)="notebook()" tapSound="lesson"> <md-icon class="primary-color notebook-icon"
                                                                              svgIcon="tb_notebookfill"></md-icon> <span
             class="mobile-hide" i18n="Notebook text@@hdrSpanNtbkTxt"> Notebook </span></button>
           <button md-button (click)="userprofile()" tapSound="lesson" id="user-icon"
@@ -70,11 +70,11 @@
           </button>
           <button md-button (click)="showSearch()" id="search-icon" tapSound="lesson"
                   mdTooltip="{{messageService.get('search')}}" mdTooltipPosition="left">
-            <md-icon class="tc-blue-500">search</md-icon>
+            <md-icon class="primary-color">search</md-icon>
           </button>
           <button md-button (click)="showHelp()" id="help-icon" tapSound="lesson"
                   mdTooltip="{{messageService.get('help')}}" mdTooltipPosition="left">
-            <md-icon class="tc-blue-500">help</md-icon>
+            <md-icon class="primary-color">help</md-icon>
           </button>
         </span>
 
@@ -120,7 +120,7 @@
                       <md-icon class="tc-light-blue-300" tapSound svgIcon='tb_higligter'></md-icon>
                   </md-button-toggle>
                   <md-button-toggle #erase id="erase" value="erase" tapSound="lesson"
-                                    (change)="optbtn_activate('eraser')" 
+                                    (change)="optbtn_activate('eraser')"
                                     mdTooltip="{{messageService.get('eracer')}}">
                       <md-icon class="tc-light-blue-300" tapSound svgIcon='tb_eraser'></md-icon>
                   </md-button-toggle>
@@ -129,7 +129,7 @@
                       <md-icon class="tc-light-blue-300">pan_tool</md-icon>
                   </md-button-toggle>
               </md-button-toggle-group>
-        
+
             <button md-icon-button (click)="optbtn_activate('undo')" tapSound="lesson"
                     mdTooltip="{{messageService.get('undo')}}">
                 <md-icon class="tc-light-blue-300" svgIcon="tb_undo"></md-icon>

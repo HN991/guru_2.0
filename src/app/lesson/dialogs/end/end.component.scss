@@ -52,10 +52,12 @@ button {
   .big {
     width: 95%;
     height: 97%;
+    padding: 10px;
     .step-topic {
       font-size: 16px;
       color: #1e4bff;
-      margin-top: -60px;
+      margin-top: 0px;
+      margin-bottom: -25px;
       font-weight: 500;
     }
   }
@@ -69,7 +71,7 @@ button {
   }
 
   .short-note-div {
-    width: 33.33%;
+    width: 100%;
   }
 }
 

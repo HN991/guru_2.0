@@ -1,6 +1,6 @@
 <div flex *ngFor="let lesson of lessons; let i = index">
-    <td-expansion-panel *ngIf="lesson && lesson.hide !== true" id="exp{{i}}" 
-    [expand]="i == selected" 
+    <td-expansion-panel *ngIf="lesson && lesson.hide !== true" id="exp{{i}}"
+    [expand]="i == selected"
     [disabled]="!isUnitActive && (lesson.free === undefined || lesson.free === false)"
     (click)="popActivation(!isUnitActive && !lesson.free);"
     (expanded)="expandedEvent(i)" tapSound="button">
@@ -52,20 +52,21 @@
           <!--</button>-->
           <!--</div>-->
 
-          <div class="button-wrap" flex>
-          <!--Text book-->
-          <button md-raised-button class="text-upper" (click)="startTextBook(lesson.id)" tapSound="button">
-            <img src="assets/icons/textbook.gif" />
-            <!--<img *ngIf="SVGRect == 'undefined'" src="assets/icons/textbook.gif" />
-            <div *ngIf="SVGRect != 'undefined'" class="svg img-textbook"></div>-->
-            <span i18n="Span text@@spanUnit4">Textbook</span>
-          </button>
-          </div>
+          <!--<div class="button-wrap" flex>-->
+          <!--&lt;!&ndash;Text book&ndash;&gt;-->
+          <!--<button md-raised-button class="text-upper" (click)="startTextBook(lesson.id)" tapSound="button">-->
+            <!--<img src="assets/icons/textbook.gif" />-->
+            <!--&lt;!&ndash;<img *ngIf="SVGRect == 'undefined'" src="assets/icons/textbook.gif" />-->
+            <!--<div *ngIf="SVGRect != 'undefined'" class="svg img-textbook"></div>&ndash;&gt;-->
+            <!--<span i18n="Span text@@spanUnit4">Textbook</span>-->
+          <!--</button>-->
+          <!--</div>-->
+
           <div class="button-wrap" flex>
           <!--Activity-->
-          <button md-raised-button class="text-upper" 
-              [ngClass]="{'disabled':lesson.disabled}" 
-              [disabled]="lesson.disabled" 
+          <button md-raised-button class="text-upper"
+              [ngClass]="{'disabled':lesson.disabled}"
+              [disabled]="lesson.disabled"
               (click)="lesson.disabled ? return : startActivities(lesson.id)" tapSound="button">
             <img src="assets/icons/activity.gif" />
             <!--<img *ngIf="SVGRect == 'undefined'" src="assets/icons/activity.gif" />

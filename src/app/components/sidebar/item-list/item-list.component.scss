@@ -8,8 +8,8 @@
     box-shadow: none;
   }
 
-  #units { 
-    overflow-y: auto;    
+  #units {
+    overflow-y: auto;
   }
 
   .mat-list-item {
@@ -51,12 +51,12 @@
           height: 45px;
           background-color: #cfd8dd;
         }
-        &:hover {
-          background-color: #5d128a !important;
-          font-weight: 600;
-          color: #ffffff
-        }
-      } 
+        //&:hover {
+        //  background-color: #5d128a !important;
+        //  font-weight: 600;
+        //  color: #ffffff
+        //}
+      }
     }
     h4 {
       border-bottom: 1px solid #cdced2;
@@ -73,7 +73,7 @@
       text-overflow: ellipsis;
       padding-right: 50px;
       .span{
-        overflow: hidden;        
+        overflow: hidden;
       }
     }
     p {

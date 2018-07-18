@@ -40,10 +40,10 @@
       border: 1px solid #b7b4b4;
       box-shadow: none;
 
-      &:hover {
-        background-color: #5d128a;
-        color: #ffffff;
-      }
+      //&:hover {
+      //  background-color: #5d128a;
+      //  color: #ffffff;
+      //}
 
       .extra-button-font{
         margin-bottom: 0px;
@@ -52,7 +52,7 @@
     }
     .data-name {
       display: table-cell;
-      color: #5d128a !important;
+      //color: #5d128a !important;
       line-height: 25px;
       width: 40%;
       text-align: left;

@@ -25,9 +25,6 @@
       font-weight: bold;
     }
 
-    &:hover{
-      background-color: #017bdc !important;
-    }
   }
   #chapters, #units {
     &.unit {
@@ -70,13 +67,13 @@
           height: 45px;
           background-color: #cfd8dd;
         }
-        &:hover {
-          &, span{
-            background-color: #5d128a !important;
-            font-weight: 600;
-            color: #ffffff
-          }
-        }
+        //&:hover {
+        //  &, span{
+        //    background-color: #5d128a !important;
+        //    font-weight: 600;
+        //    color: #ffffff
+        //  }
+        //}
       }
 
       //    button:hover {

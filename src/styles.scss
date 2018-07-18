@@ -1,5 +1,7 @@
 @import '~@angular/material/theming';
+@import "custom-theme";
 @import '~@covalent/core/theming/all-theme';
+
 
 @include mat-core();
 

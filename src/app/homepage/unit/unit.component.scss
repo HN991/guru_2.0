@@ -13,7 +13,7 @@
 
     h3{
       display: table-cell;
-      color: #5d128a !important;
+      //color: #5d128a !important;
       line-height: 25px;
       width: 40%;
       text-align: left;
@@ -36,13 +36,13 @@
         background-color: transparent;
       } */
 
-      &:hover{
-        background-color: #6a1b9a;
-        span{
-          font-weight: 600;
-          color: #ffffff;
-        }
-      }
+      //&:hover{
+      //  background-color: #6a1b9a;
+      //  span{
+      //    font-weight: 600;
+      //    color: #ffffff;
+      //  }
+      //}
 
       &.disabled{
         background-color: rgba(0, 0, 0, 0.12);

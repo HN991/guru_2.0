@@ -6,21 +6,9 @@
 
   <div class="subheading">{{subheading}}</div>
 
-  <div id="button-container" layout="row">
+  <div id="button-container">
     <!--<div flex>-->
     <!--Exams-->
-    <div class="left-side-button">
-      <button md-raised-button (click)="close(buttons[0][2],lesson)" tapSound="button">
-        <img style="width: 100%;" src="assets/icons/{{buttons[0][1]}}"/>
-        <p class="score">{{buttons[0][0]}}</p>
-        <!--<p class="score">0/100</p>-->
-      </button>
-      <!--Short note-->
-      <button md-raised-button  (click)="close(buttons[1][2],lesson)" tapSound="button">
-        <img style="width: 100%;" src="assets/icons/{{buttons[1][1]}}"/>
-        <p class="score">{{buttons[1][0]}}</p>
-      </button>
-    </div>
 
     <div class="short-note-div">
 
@@ -31,19 +19,44 @@
       </button>
     </div>
 
-    <div class="right-side-button">
-      <!--Activity-->
+    <div>
+
+      <button md-raised-button (click)="close(buttons[0][2],lesson)" tapSound="button">
+        <img style="width: 100%;" src="assets/icons/{{buttons[0][1]}}"/>
+        <p class="score">{{buttons[0][0]}}</p>
+        <!--<p class="score">0/100</p>-->
+      </button>
+
+      <!--Short note-->
+      <button md-raised-button  (click)="close(buttons[1][2],lesson)" tapSound="button">
+        <img style="width: 100%;" src="assets/icons/{{buttons[1][1]}}"/>
+        <p class="score">{{buttons[1][0]}}</p>
+      </button>
+
       <button md-raised-button (click)="close(buttons[2][2],lesson)" tapSound="button">
         <img style="width: 100%;" src="assets/icons/{{buttons[2][1]}}"/>
         <p class="score">{{buttons[2][0]}}</p>
       </button>
-      <!--Text book-->
-      <button md-raised-button (click)="close(buttons[4][2],lesson)" tapSound="button">
-        <img style="width: 100%;" src="assets/icons/{{buttons[4][1]}}"/>
-        <p class="score">{{buttons[4][0]}}</p>
-      </button>
-      <!-- </div>-->
+
     </div>
+
+    <!--<div class="left-side-button">-->
+      <!---->
+      <!---->
+    <!--</div>-->
+
+    <!---->
+
+    <!--<div class="right-side-button">-->
+      <!--Activity-->
+
+      <!--Text book-->
+      <!--<button md-raised-button (click)="close(buttons[4][2],lesson)" tapSound="button">-->
+        <!--<img style="width: 100%;" src="assets/icons/{{buttons[4][1]}}"/>-->
+        <!--<p class="score">{{buttons[4][0]}}</p>-->
+      <!--</button>-->
+      <!-- </div>-->
+    <!--</div>-->
   </div>
 
 
