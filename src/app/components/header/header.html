@@ -55,14 +55,17 @@
 
       <span class="other_buttons">
           <button md-button (click)="showTags()" tapSound="lesson"><md-icon
-            class="tc-blue-500">local_offer</md-icon> <span class="mobile-hide"
-                                                            i18n="Tags text@@hdrSpanTagTxt">Tags</span></button>
-          <button md-button (click)="showBookmarks()" tapSound="lesson"><md-icon
-            class="tc-blue-500">folder_special</md-icon> <span class="mobile-hide"
-                                                               i18n="Bookmark text@@hdrSpanBkmrkTxt"> Bookmarks </span> </button>
-          <button md-button (click)="notebook()" tapSound="lesson"> <md-icon class="tc-blue-500 notebook-icon"
-                                                                             svgIcon="tb_notebookfill"></md-icon> <span
-            class="mobile-hide" i18n="Notebook text@@hdrSpanNtbkTxt"> Notebook </span></button>
+            class="tc-blue-500">local_offer</md-icon> 
+            <span class="mobile-hide" i18n="Tags text@@hdrSpanTagTxt">Tags</span>
+          </button>
+          <button md-button (click)="showBookmarks()" tapSound="lesson">
+            <md-icon class="tc-blue-500">folder_special</md-icon> 
+            <span class="mobile-hide"  i18n="Bookmark text@@hdrSpanBkmrkTxt"> Bookmarks </span>
+          </button>
+          <button md-button (click)="notebook()" tapSound="lesson"> 
+            <md-icon class="tc-blue-500 notebook-icon" svgIcon="tb_notebookfill"></md-icon>
+            <span class="mobile-hide" i18n="Notebook text@@hdrSpanNtbkTxt"> Notebook </span>
+          </button>
           <button md-button (click)="userprofile()" tapSound="lesson" id="user-icon"
                   mdTooltip="{{messageService.get('show_profile')}}" mdTooltipPosition="left">
             &nbsp;<img id="profilePicture" *ngIf="user !== undefined && user.image !== undefined"
@@ -89,7 +92,7 @@
             <button md-icon-button (click)="gotoExam()" tapSound="lesson"
                     mdTooltip="{{messageService.get('quiz')}}" mdTooltipPosition="right"><img src="assets/icons/s_test.png"/></button>
             <button md-icon-button (click)="gotoLesson()" tapSound="lesson"
-                    mdTooltip="{{messageService.get('lesson_unit')}}"><img
+                    mdTooltip="{{messageService.get('lesson_unit')}}" mdTooltipPosition="right"><img
               src="assets/icons/s_lesson-section.png"/></button>
             <button md-icon-button (click)="gotoShortnotes()" tapSound="lesson"
                     mdTooltip="{{messageService.get('short_note')}} "><img
