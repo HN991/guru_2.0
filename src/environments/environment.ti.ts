@@ -9,7 +9,7 @@ export const environment = {
   strings: {
     'error': 'தவறுள்ளது',
     'success': 'வெற்றிகரமான நிறைவு',
-    'quit': 'வௌியேறு',
+    'quit': 'வெளியேறு',
     'internet_error': 'இணைப்பில் தடங்கல்',
 
     'check_internet_connection': 'உங்கள் இணைய இணைப்பை சரி பாருங்கள்.',
@@ -145,7 +145,7 @@ export const environment = {
     'go_back' : 'பின் செல்',
 
     'confirm' : 'உறுதி செய்',
-    'quit_2' : 'வௌியேறு',
+    'quit_2' : 'வெளியேறு',
     'summery' : 'சுருக்கம்',
     'login' : 'உட் செல் ',
     'internet_required' : '* நீங்கள் இணையம் மூலம் உட்செல்ல இணைய வசதி அவசியம் என்பதை கருத்திற் கொள்ளுங்கள்.',
