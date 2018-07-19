@@ -6,36 +6,35 @@
     width: 100% ; 
     height: calc(100% - 25px); 
     position: relative;
-   // text-align: -webkit-center;
 }
 .question-answers-box{
-        .element{
-            position: absolute;
-            
-            img:active{
-                cursor: -webkit-grabbing;
-                box-shadow: 0px 1px 6px #cfd2d4;
-                -ms-transform: scale(1.1) !important; /* IE 9 */
-                -webkit-transform: scale(1.1) !important; /* Safari */
-                transform: scale(1.1) !important; /* Standard syntax */
-            }
-        }   
-    }
+    .element{
+        position: absolute;
+        
+        img:active{
+            cursor: -webkit-grabbing;
+            box-shadow: 0px 1px 6px #cfd2d4;
+            -ms-transform: scale(1.1) !important; /* IE 9 */
+            -webkit-transform: scale(1.1) !important; /* Safari */
+            transform: scale(1.1) !important; /* Standard syntax */
+        }
+    }   
+}
 
 .question-answers-box {
-  
     position: absolute;
     float: left;
-    
+    font-size: 0.7em;
 }
+
 .question-feedback-box{
     position: absolute;
     float: left;
 
-     /deep/ img{
-    width: 20px;
-    float: left;
-        }
+    /deep/ img{
+        width: 20px;
+        float: left;
+    }
 }
 
 input:focus {
@@ -67,15 +66,16 @@ input{
     border-radius: 362px;
     
 }
+
 .back-img,.next-img{
     cursor: pointer;
     position: absolute;
     box-shadow: 1px 6px 8px #5a5d5d;
     border-radius: 362px;
-    
 }
+
 .back-img,.next-img {
-     -ms-transform: scale(1.1) !important; /* IE 9 */
+    -ms-transform: scale(1.1) !important; /* IE 9 */
     -webkit-transform: scale(1.1) !important; /* Safari */
     transform: scale(1.1) !important; /* Standard syntax */
     box-shadow: 1px 6px 8px #5a5d5d;
@@ -83,7 +83,7 @@ input{
     
 }
 .reset-img:active {
-     -ms-transform: scale(1.1) !important; /* IE 9 */
+    -ms-transform: scale(1.1) !important; /* IE 9 */
     -webkit-transform: scale(1.1) !important; /* Safari */
     transform: scale(1.1) !important; /* Standard syntax */
     box-shadow: 1px 6px 8px #5a5d5d;
@@ -136,7 +136,6 @@ input{
 
 .btn-disabled{
     opacity: 0.1;
-
 }
 
 .answers-wrong{
