@@ -1,17 +1,17 @@
 <h3 i18n="Profile header text@@editPrflHdrTxt">Edit the Profile</h3>
 
-<div class="container">    
+<div class="container">
 <div class="left-box">
     <div class="form-container">
         <md-input-container class="full-width">
             <input mdInput placeholder="{{messageService.get('first_name')}}" id="fullname" value="{{fullname}}">
           </md-input-container>
-    
+
           <p style="color:red">
               {{fnameerr}}
           </p>
     </div>
-    
+
         <div class="form-container">
             <md-input-container class="full-width">
                 <input mdInput placeholder="{{messageService.get('school')}}" id="school" value="{{school}}">
@@ -20,12 +20,12 @@
                   {{schoolerr}}
               </p>
         </div>
-        
+
     <div class="form-container">
         <md-input-container class="full-width">
             <input mdInput type="date" placeholder="{{messageService.get('birth_day')}}" id="bday" value="{{birthday}}">
           </md-input-container>
-    
+
           <p style="color:red">
               {{doberr}}
           </p>
@@ -38,7 +38,7 @@
         <md-input-container class="full-width">
             <input mdInput type=email placeholder="{{messageService.get('email')}}" id="email" value="{{email}}">
           </md-input-container>
-    
+
           <p style="color:red">
               {{emailerr}}
           </p>
@@ -52,7 +52,7 @@
           </p>
     </div>
 
-   
+
 </div>
 <div class="clearfix"></div>
 </div>
@@ -63,7 +63,7 @@
     <md-checkbox [checked]="changePasswd" (change)="changePasswd = !changePasswd" i18n="Change password text@@editProPswrdTxt">Change the Password</md-checkbox>
 </div>
 
-<!--<div class="container" *ngIf="changePasswd && !isLoggedGuest"> 
+<!--<div class="container" *ngIf="changePasswd && !isLoggedGuest">
     <div class="right-box">
         <div class="form-container" style="visibility: hidden">
             <md-input-container class="full-width">
@@ -82,7 +82,7 @@
     <div class="clearfix"></div>
 </div> -->
 
-<div class="container" *ngIf="changePasswd && !isLoggedGuest"> 
+<div class="container" *ngIf="changePasswd && !isLoggedGuest">
     <p style="color:red">{{pwderr}}</p>
     <div class="left-box">
         <div class="form-container">
@@ -115,11 +115,11 @@
     <md-checkbox [checked]="syncuseronline" (change)="syncuseronline = !syncuseronline" i18n="Register checkbox text@@regBtnTxt">Register</md-checkbox>
 </h5>
 
-<div class="container" *ngIf="syncuseronline && isLoggedGuest"> 
+<div class="container" *ngIf="syncuseronline && isLoggedGuest">
     <div class="left-box">
          <div class="form-container">
             <md-input-container class="full-width" [ngClass]="{'mat-input-invalid':unameerr}">
-            <input mdInput type="text" placeholder="{{messageService.get('user_name')}}" id="uname" (focusout)="usernameCheck()" 
+            <input mdInput type="text" placeholder="{{messageService.get('user_name')}}" id="uname" (focusout)="usernameCheck()"
             name="username">
             <small *ngIf="unameerr">{{unameerr}}</small>
           </md-input-container>
@@ -143,7 +143,7 @@
     <div class="left-box">
         <div class="form-container">
            <md-input-container class="full-width" [ngClass]="{'mat-input-invalid':unameerr}">
-           <input mdInput type="text" placeholder="{{messageService.get('user_name')}}" id="uname" (focusout)="usernameCheck()" 
+           <input mdInput type="text" placeholder="{{messageService.get('user_name')}}" id="uname" (focusout)="usernameCheck()"
            name="username">
            <small *ngIf="unameerr">{{unameerr}}</small>
          </md-input-container>
@@ -161,7 +161,7 @@
 </div>
 
 <div class="container" style="margin-top: 20px;">
-  <button md-button class="bgc-blue-500 tc-blue-50" (click)="save()" tapSound="button" i18n="Save button text@@editProSaveBtn">
+  <button md-button class="primary-btn" (click)="save()" tapSound="button" i18n="Save button text@@editProSaveBtn">
     Save
   </button>
   <button md-button class="bgc-grey-400" (click)="dialogRef.close(false)" tapSound="button" i18n="Cancel button text@@editProCancelBtn">

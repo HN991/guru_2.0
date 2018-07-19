@@ -1,7 +1,7 @@
 <div *ngIf="questions !== undefined && questions.length > 0" style="margin-top: 20px;">
 
   <button md-raised-button
-  (click)="showAnswers = !showAnswers" class="bgc-blue-600" i18n="Correct answers text@@reviewCorrectAnsTxt" style="color: #ffffff">Correct Answers {{showAnswers === false ? messageService.get('show') : messageService.get('hide')}}</button>
+  (click)="showAnswers = !showAnswers" class="primary-btn" i18n="Correct answers text@@reviewCorrectAnsTxt" style="color: #ffffff">Correct Answers {{showAnswers === false ? messageService.get('show') : messageService.get('hide')}}</button>
   <br>
   <br>
   <div *ngFor="let question of questions;">

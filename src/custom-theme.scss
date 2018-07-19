@@ -8,6 +8,7 @@
   $primary: mat-palette($mat-blue, DEFULT);
   $hoverprimary: mat-palette($mat-blue, hover);
   $accent: mat-palette($mat-grey, 0);
+  $Black: mat-palette($mat-grey, 900);
   $warn: mat-palette($mat-deep-orange, 600);
   $theme: mat-light-theme($primary, $accent, $warn);
 
@@ -20,6 +21,11 @@
     &.mat-active {
       background-color: mat-color($hoverprimary);
     }
+  }
+
+  .accent-btn {
+    background-color: mat-color($accent) !important;
+    color: mat-color($Black) !important;
   }
 
   #chapters, #units {
@@ -62,11 +68,11 @@
   }
 
   .home-lessoninfo {
-    .lesson-info-header{
-      button{
-        &:hover{
+    .lesson-info-header {
+      button {
+        &:hover {
           background-color: mat-color($hoverprimary) !important;
-          span{
+          span {
             font-weight: 600;
             color: #ffffff;
           }
@@ -75,6 +81,57 @@
     }
   }
 
+  .content-list {
+    #thumbs-wrapper {
+      .thumbnail.selected {
+        background-color: mat-color($hoverprimary) !important;
+      }
+    }
+  }
+
+  #notebook {
+    .clicked {
+      background-color: mat-color($hoverprimary) !important;
+      color: mat-color($accent) !important;
+    }
+    .mat-list-item{
+      &:hover{
+        background-color: mat-color($primary) !important;
+      }
+    }
+  }
+
+  #profile {
+    #profile-card {
+      #profile-bottom {
+        .mat-list-item {
+          &:hover, &.active {
+            background-color: mat-color($primary) !important;
+            color: #ffffff;
+          }
+        }
+        .clicked {
+          background-color: mat-color($hoverprimary) !important;
+          color: #ffffff;
+        }
+      }
+    }
+    #profile-reportcard{
+      .course_card{
+        &:hover{
+          background-color: mat-color($primary) !important;
+        }
+      }
+    }
+  }
+
+  #results{
+    .btn-unit{
+      &:hover {
+        background-color: mat-color($hoverprimary) !important;
+      }
+    }
+  }
 
   .primary-color {
     color: mat-color($primary) !important;

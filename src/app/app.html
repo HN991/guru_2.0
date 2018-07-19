@@ -8,7 +8,7 @@
     [style.background-image]="appLoading ? 'url(assets/images/home_img/main-back.jpg)' : 'url(assets/images/home_img/main-background.png)'">
         <md-sidenav-container>
             <md-sidenav *ngIf="userLoggerd === true"
-                #sidenav mode="side" opened="true" flex="25">
+                #sidenav mode="side" opened="true" flex="33">
                 <app-home-sidebar #sidebar (callBack)="handleSideBarCallbackEvent($event)"></app-home-sidebar>
             </md-sidenav>
             <div class="background" flex>

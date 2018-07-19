@@ -1,5 +1,5 @@
 #body{
-    //padding-top: 146px;   
+    //padding-top: 146px;
     height: 100%;
     transition: all .2s;
     background-repeat: no-repeat;
@@ -12,7 +12,7 @@ md-sidenav-container, router-outlet{
     height: 100%;
     md-sidenav{
         background-color: #ebeff2;
-        width: 25%;
+        width: 33%;
     }
 }
 .mat-list-item {
@@ -21,7 +21,7 @@ md-sidenav-container, router-outlet{
     }
 }
 
-.mat-tooltip {  
+.mat-tooltip {
     margin: 4px 14px !important;
 }
 

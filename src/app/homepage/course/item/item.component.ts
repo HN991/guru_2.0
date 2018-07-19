@@ -19,7 +19,7 @@ export class ItemComponent implements OnInit {
   ngOnInit() {
   }
 
-  unitClick(id){
+  unitClick(id) {
     this.unitClicked.emit(id);
   }
 

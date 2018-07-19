@@ -184,12 +184,12 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
       //Injecting messageReceverJS
       const script = document.createElement('script');
       script.innerHTML = 'function sendToApp(data){window[\'messageHandler\'].zone.run(() => {window[\'messageHandler\'].component.send(data);})}';
-      document.getElementsByTagName('head')[0].appendChild(script); 
+      document.getElementsByTagName('head')[0].appendChild(script);
     */
   }
 
   prepaireApp(){
-    return new Promise<any>((resolve, reject) => {      
+    return new Promise<any>((resolve, reject) => {
       this.promiseLoadLocal = this.appDefaultsService.getLocalSettings();
       this.promiseLoadLocal.then(val => {
         console.log('promiseLoadLocal Complete');
@@ -204,7 +204,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
         this.loadedRemoteettings = true;
       })
       .catch(err => {
-        console.log('Loading Error (LoadRemote)', err); 
+        console.log('Loading Error (LoadRemote)', err);
       });
       this.promiseChapterList = this.chapterListService.init();
       this.promiseChapterList.then(val => {
@@ -265,7 +265,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     if (LogginService.userData.userName == "guest"){
       this.finishedLogin();
       progress.close();
-    } else 
+    } else
       db.replicate.from(environment.dbUrl + databaseName, {live: false})
       .on('complete', (info) => {
         console.log('Login Complete');
@@ -295,7 +295,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
 
   finishedLogin(){
     this.userDB.init().then(()=>{
-      this.userDB.put('lastaccess', {'time': new Date().getTime() });      
+      this.userDB.put('lastaccess', {'time': new Date().getTime() });
     });
     this.bookmarkService.getAllBookmarks();
     this.tagsService.getAllTags();
@@ -307,8 +307,8 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
 
       /* if ( window['mobilecheck']() ){
         setTimeout(() => {
-          this.headerCallBack('switchView');          
-        }, 500); 
+          this.headerCallBack('switchView');
+        }, 500);
       } */
     })
   }
@@ -379,7 +379,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
             this.router.navigate([ !LogginService.isLogged() ? 'login' : 'home' ]);
           }
           if (this.sidenav && !window['mobilecheck']())
-            if (val == '' || val == 'home' || val == 'chapter' || val == 'unit' ) 
+            if (val == '' || val == 'home' || val == 'chapter' || val == 'unit' )
               this.sidenav.open(); else this.sidenav.close();
           else if (this.sidenav && window['mobilecheck']()) this.sidenav.close();
 
@@ -436,7 +436,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
       this.messages.push({'text': value});
   }
 
-  errorLoading(){    
+  errorLoading(){
   }
 
 }

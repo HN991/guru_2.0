@@ -53,7 +53,6 @@ md-spinner {
   background-color: transparent;
   box-shadow: none;
   margin: -10px;
-  color: #2196f3;
   z-index: 9999;
   .full {
 
@@ -140,7 +139,7 @@ md-spinner {
       }
 
       &.selected{
-        background-color: #5d128a !important;
+        background-color: #5d128a;
         //border-bottom: 1px solid #37a0f3;
         #name{
           color: #ffffff;

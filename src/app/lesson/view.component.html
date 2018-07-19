@@ -6,7 +6,7 @@
         <md-icon>arrow_back</md-icon>
     </div>-->
     <div flex="80" flex-xs="100" [ngClass]="{'full':isFullscreen, 'normal':!isFullscreen}" layout-padding class="slide-view">
-      <button md-mini-fab id="fsiocn" [ngClass]="{'full':isFullscreen, 'normal':!isFullscreen}"
+      <button md-mini-fab id="fsiocn" class="primary-color" [ngClass]="{'full':isFullscreen, 'normal':!isFullscreen}"
               (click)="toggleFullscreen()" tapSound="button" [mdTooltip]="{'full':isFullscreen, 'normal':!isFullscreen}"><md-icon>{{fsIcon}}</md-icon></button>
 
       <!--  *ngClass="{'full':isFullscreen}"   -->
