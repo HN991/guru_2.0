@@ -33,7 +33,10 @@
           <button md-icon-button *ngIf="current_page!='home'" (click)="showMenu()" tapSound="lesson"
                   mdTooltip="{{messageService.get('menu')}}"><md-icon class="primary-color">menu</md-icon></button>
           <button md-icon-button *ngIf="current_page!='home'" (click)="back()" tapSound="lesson"
-                  mdTooltip="{{messageService.get('chevron_left')}}"><md-icon class="primary-color">chevron_left</md-icon></button>
+                  mdTooltip="{{messageService.get('chevron_left')}}"><md-icon class="primary-color">arrow_back</md-icon></button>
+
+        <span class="vertical-line"></span>
+
         </span>
 
       <div class="breadcrumb">
@@ -53,6 +56,8 @@
       <!--</md-input-container>-->
       <!--</form>form-->
 
+      <span class="vertical-line"></span>
+      
       <span class="other_buttons">
           <button md-button (click)="showTags()" tapSound="lesson"><md-icon
             class="primary-color">local_offer</md-icon> <span class="mobile-hide"
@@ -63,6 +68,9 @@
           <button md-button (click)="notebook()" tapSound="lesson"> <md-icon class="primary-color notebook-icon"
                                                                              svgIcon="tb_notebookfill"></md-icon> <span
             class="mobile-hide" i18n="Notebook text@@hdrSpanNtbkTxt"> Notebook </span></button>
+
+        <span class="vertical-line"></span>
+
           <button md-button (click)="userprofile()" tapSound="lesson" id="user-icon"
                   mdTooltip="{{messageService.get('show_profile')}}" mdTooltipPosition="left">
             &nbsp;<img id="profilePicture" *ngIf="user !== undefined && user.image !== undefined"

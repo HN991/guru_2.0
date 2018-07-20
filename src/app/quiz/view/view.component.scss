@@ -1,59 +1,60 @@
-:host{
-    background-color: #fff;
+:host {
+  background-color: #fff;
 }
-#view{
-    position: relative;
-    background-color: #fff;
-    overflow: auto;
 
-    #q_number{
-        margin-bottom: 20px;
-    }
+#view {
+  position: relative;
+  background-color: #fff;
+  overflow: auto;
 
-    #q_title{
-        margin-bottom: 20px;
-    }
+  #q_number {
+    margin-bottom: 20px;
+  }
 
-    #options{
-        width: calc(42% - 2px);
-        display: inline-flex;
-        margin-bottom: 20px;
-        padding: 2%;
-        margin-left: 2%;
-        margin-right: 2%;
-        text-align: left;
-        cursor: pointer;
+  #q_title {
+    margin-bottom: 20px;
+  }
 
-        md-checkbox{
-            width: 100%;
-            label{
-                width: 100%;
-                .mat-checkbox-inner-container{
-                    margin-left: 0;
-                }
-            }
+  #options {
+    width: calc(42% - 2px);
+    display: inline-flex;
+    margin-bottom: 20px;
+    padding: 2%;
+    margin-left: 2%;
+    margin-right: 2%;
+    text-align: left;
+    cursor: pointer;
+
+    md-checkbox {
+      width: 100%;
+      label {
+        width: 100%;
+        .mat-checkbox-inner-container {
+          margin-left: 0;
         }
+      }
     }
+  }
 
-    #options-wrapper{
-        padding-bottom: 10px;
-        text-align: center;
-    }
+  #options-wrapper {
+    padding-bottom: 10px;
+    text-align: center;
+  }
 
-    #q_title img{
-        max-width: 100%;
-    }
+  #q_title img {
+    max-width: 100%;
+  }
 
-    #options /deep/ img{
-        max-width: 100%;
-        max-height: 160px;
-        margin: 0 20px;
-    }
+  #options /deep/ img {
+    max-width: 100%;
+    max-height: 160px;
+    margin: 0 20px;
+  }
 }
 
 @media only screen and (max-width: 767px) {
-  #view{
-    #options{
+  #view {
+    #options {
       width: 90%;
     }
   }

@@ -1,61 +1,62 @@
 .unit-buttons {
-    button {
-      text-align: left;
-      height: 50px;
+  button {
+    text-align: left;
+    height: 50px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding-right: 50px;
+
+    p {
+      white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      padding-right: 50px;
-
-      p {
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        max-width: 200px;
-        display: inline;
-      }
+      max-width: 200px;
+      display: inline;
     }
-
-    .btn-unit {
-        float: left;
-        text-align: left;
-        width: 100%;
-        margin: 4%;
-        color: #333;
-        min-height: 50px;
-        box-shadow: 0 3px 1px -2px rgba(0, 0, 0, .2), 0 2px 2px 0 rgba(0, 0, 0, .14), 0 1px 5px 0 rgba(0, 0, 0, .12);
-        transform: translate3d(0, 0, 0);
-        transition: background .4s cubic-bezier(.25, .8, .25, 1), box-shadow 280ms cubic-bezier(.4, 0, .2, 1);
-        background-color: white;
-        padding: 0px;
-        border-radius: 5px;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        padding-right: 35px;
-
-        //height: 50px;
-        cursor: pointer;
-        p {
-        display: inline;
-        color: #333;
-        text-align: left;
-        }
-        img {
-        vertical-align: middle;
-        }
-        //&:hover {
-        //  &, span{
-        //    background-color: #5d128a !important;
-        //    font-weight: 600;
-        //    color: #ffffff !important;
-        //  }
-        //  p {
-        //      font-weight: 600;
-        //      color: #ffffff
-        //  }
-        //}
-        .item-progress .progressDummy, .item-progress md-progress-spinner {
-        //top: 23px;
-        }
-    }
-
   }
+
+  .btn-unit {
+    float: left;
+    text-align: left;
+    width: 100%;
+    margin: 4%;
+    color: #333;
+    min-height: 50px;
+    box-shadow: none !important;
+    //box-shadow: 0 3px 1px -2px rgba(0, 0, 0, .2), 0 2px 2px 0 rgba(0, 0, 0, .14), 0 1px 5px 0 rgba(0, 0, 0, .12);
+    transform: translate3d(0, 0, 0);
+    transition: background .4s cubic-bezier(.25, .8, .25, 1), box-shadow 280ms cubic-bezier(.4, 0, .2, 1);
+    background-color: white;
+    padding: 0px;
+    border-radius: 5px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding-right: 35px;
+
+    //height: 50px;
+    cursor: pointer;
+    p {
+      display: inline;
+      color: #333;
+      text-align: left;
+    }
+    img {
+      vertical-align: middle;
+    }
+    //&:hover {
+    //  &, span{
+    //    background-color: #5d128a !important;
+    //    font-weight: 600;
+    //    color: #ffffff !important;
+    //  }
+    //  p {
+    //      font-weight: 600;
+    //      color: #ffffff
+    //  }
+    //}
+    .item-progress .progressDummy, .item-progress md-progress-spinner {
+      //top: 23px;
+    }
+  }
+
+}
