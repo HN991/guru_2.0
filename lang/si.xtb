@@ -30,7 +30,7 @@
   <translation id="introBtn" desc="Intro button text" meaning="ng2.template">පාඩම් මාලාව</translation>
   <translation id="introChkBox" desc="Checkbox text" meaning="ng2.template">මට නැවත පෙන්නන්න එපා</translation>
   <translation id="headerHomeTxt" desc="Header text" meaning="ng2.template">ඔබට පරිශීලනය කිරීමට අවශ්‍ය පාඩම, දී ඇති පාඩම් මාලාව අතුරින් තෝරන්න.</translation>
-  <translation id="extraRsrcParaTxt" desc="Paragraph text" meaning="ng2.template">අතිරේක ඉගෙනුම් ආධාර</translation>
+  <translation id="extraRsrcParaTxt" desc="Paragraph text" meaning="ng2.template">අතිරේක ඉගෙනුම් ආධාරක</translation>
   <translation id="crsParaTxt1" desc="Paragraph text" meaning="ng2.template">පාඩම් පරීක්ෂණය</translation>
   <translation id="crsParaTxt2" desc="Paragraph text" meaning="ng2.template">අතිරේක ඉගෙනුම් ආධාරක</translation>
   <translation id="crsHeaderTxt" desc="Header text" meaning="ng2.template">පාඩමේ අනු කොටස්</translation>
