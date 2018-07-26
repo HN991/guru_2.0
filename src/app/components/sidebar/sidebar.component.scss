@@ -51,7 +51,6 @@
           text-overflow: ellipsis;
           display: inline-block;
           padding-right: 35px;
-          overflow: hidden;
         }
 
         /deep/ md-icon{
@@ -63,7 +62,8 @@
         }
 
         img {
-          padding: 0 5px;
+          padding: 0 0 0 5px;
+          height: 35px;
         }
         &.flat {
           height: 45px;

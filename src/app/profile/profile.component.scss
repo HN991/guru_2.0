@@ -7,23 +7,28 @@
   //background-position: top;
   //height: 100%;
   .profile-pic {
-    width: 30%;
+    width: 32%;
     display: inline-block;
     position: relative;
 
     #logout {
       position: absolute;
-      right: 10px;
-      bottom: 5px;
+      right: 15px;
+      bottom: 11px;
+      background-color: #ECEFF1;
+      color: #FF1744;
+      padding: 0 5px;
+      min-width: 125px;
     }
 
     #profilePicture {
       width: 120px;
       height: 120px;
-      border: 2px solid;
       border-radius: 50%;
       background-position: center;
       background-size: cover;
+      border-color: transparent;
+      margin-top: 7px;
     }
 
     .overall-progress {
@@ -44,32 +49,32 @@
     .user-details {
       display: table-cell;
       vertical-align: top;
-      padding-left: 20px;
-      padding-top: 20px;
+      padding-left: 15px;
+      padding-top: 0;
     }
   }
 
   .process {
     text-align: center;
-    width: 15%;
+    width: 14%;
     display: inline-block;
     position: relative;
 
     .process-wrapper {
       position: relative;
-      width: 100px;
-      height: 100px;
+      width: 100%;
+      height: 100%;
       margin: 0 auto;
 
       .overall-progress {
         text-align: center;
         position: absolute;
-        width: 100px;
-        height: 100px;
+        width: 100%;
+        height: 100%;
         margin: 0 auto;
         left: 0;
         top: 0;
-        padding-top: 22px;
+        padding-top: 33px;
         display: block;
 
         .progress-value {
@@ -98,13 +103,27 @@
     left: 0;
     bottom: 0;
     position: absolute;
-    background-color: #fff;
+    background: url("../../assets/images/img_uploader.png");
+    width: 120px;
+    height: 48px;
+    background-repeat: no-repeat;
+    border-color: transparent;
+
+    &:focus {
+      outline: none;
+    }
   }
 
   .edit-profile {
-    right: 0;
-    bottom: 0;
+    right: -50px;
+    bottom: 2px;
     position: absolute;
+    width: 37px;
+    height: 37px;
+
+    /deep/ .mat-icon {
+      padding: 6px 0;
+    }
   }
   .badges {
     text-align: center;
@@ -132,21 +151,21 @@
 
   #profile-top {
     background-color: #fff;
-    margin: 0px;
+    margin: 0;
     border-radius: 5px;
     display: flex;
     //max-height: 155px;
     overflow: hidden;
-    padding: 10px 0px;
+    padding: 0;
     .div-border {
-      padding: 0px 10px;
+      padding: 10px 10px;
       border-right: 1px solid #DDDDDD;
     }
   }
 
   #profile-card {
     position: relative;
-    height: calc(100% - 16px);
+    height: calc(100% - 1px);
 
     .tab-btn {
       border-radius: 0;
@@ -164,12 +183,12 @@
 
     #profile-bottom, #profile-reportcard {
       position: absolute;
-      left: 8px;
-      top: 50px;
-      width: calc(100% - 16px);
-      height: calc(100% - 50px);
+      left: 0;
+      top: 0;
+      width: calc(100% - 0px);
+      height: calc(100% - 0px);
       background-color: #fff;
-      border-radius: 5px;
+      border-radius: 0;
     }
     #profile-bottom {
       .mat-list-item {
@@ -208,6 +227,7 @@
         height: 100%;
         .menu-topic {
           text-align: center;
+          margin-bottom: 8px;
         }
       }
     }
@@ -229,12 +249,12 @@
     position: relative !important;
     width: auto !important;
     height: auto !important;
-    left: 0px !important;
-    top: 0px !important;
+    left: 0 !important;
+    top: 0 !important;
     padding: 15px;
     .course_card {
       padding: 15px;
-      margin: 0px 10px;
+      margin: 0 10px;
       margin-bottom: 15px;
       width: 44%;
       float: left;
@@ -245,10 +265,9 @@
         text-align: left;
         overflow: hidden;
         text-overflow: ellipsis;
-        overflow: hidden;
         width: 275px;
         white-space: nowrap;
-        margin-bottom: 0px;
+        margin-bottom: 0;
       }
       .course_progress {
         float: right;
@@ -343,8 +362,8 @@
       }
     }
   }
-  #profile{
-    .profile-pic{
+  #profile {
+    .profile-pic {
       #logout {
         right: 30px;
       }
@@ -359,8 +378,8 @@
     }
     .process {
       width: 100%;
-      margin: 10px 0px 0px;
-      padding: 10px 0px !important;
+      margin: 10px 0 0;
+      padding: 10px 0 !important;
       border-top: 1px solid #ddd;
       .progress-value {
         top: 29% !important;
@@ -372,11 +391,11 @@
       }
     }
     .badges {
-      margin: 0px 0px 0px;
+      margin: 0 0 0;
 
     }
     .edit-profile {
-      margin-right: 0px;
+      margin-right: 0;
     }
   }
 }

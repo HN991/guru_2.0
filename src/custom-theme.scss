@@ -137,6 +137,10 @@
     color: mat-color($primary) !important;
   }
 
+  .primary-bg {
+    background-color: mat-color($primary) !important;
+  }
+
   #head {
     #profilePicture {
       border-color: mat-color($primary) !important;

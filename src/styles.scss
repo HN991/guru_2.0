@@ -2,7 +2,6 @@
 @import "custom-theme";
 @import '~@covalent/core/theming/all-theme';
 
-
 @include mat-core();
 
 $primary: mat-palette($mat-light-blue, 700);
@@ -74,12 +73,11 @@ md-nav-list {
 $foreground: map-get($theme, foreground);
 $background: map-get($theme, background);
 
-
-
 /* ----------- IE FIX ------------ */
 /* IE9 and IE10 rule sets go here, although IE9 is dead to angular material because no flexbox */
 // http://www.impressivewebs.com/ie10-css-hacks/
-@media screen and (min-width:0\0) {
+@media screen and (min-width: 0 \0
+) {
   // Seems to fix flexbox type layout issues in IE10
   span[flex], md-card-content, md-dialog-content {
     display: block;
@@ -87,8 +85,6 @@ $background: map-get($theme, background);
 }
 
 /* ----------- IE FIX ------------ */
-
-
 
 // Apply theme for this app
 
@@ -135,6 +131,7 @@ ngx-charts-line-chart {
   font-family: 'Malithi Web';
   src: url('assets/fonts/MalithiWeb.ttf');
 }
+
 @font-face {
   font-family: 'Sundaram';
   src: url('assets/fonts/sundaram.ttf');
@@ -144,16 +141,20 @@ ngx-charts-line-chart {
   font-family: 'Malithi Web', 'Sundaram', RobotoDraft, Roboto, "Helvetica Neue", sans-serif;
   //transition: all .4s;
 }
-button{
-  span{
+
+button {
+  span {
     transition: color 0s !important;
   }
 }
-.mce-container *{
+
+.mce-container * {
   transition: none;
 }
-md-list-item /deep/ .mat-list-item-content *{
+
+md-list-item /deep/ .mat-list-item-content * {
 }
+
 .mat-list-item-content {
   font-family: 'Malithi Web', RobotoDraft, Roboto, "Helvetica Neue", sans-serif !important;
   transition: color 0s !important;
@@ -181,8 +182,15 @@ button {
   display: block;
 }
 
-br{
+br {
   color: transparent;
+}
+
+.no-margin {
+  margin: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  border-top: 1px solid #CFD8DC !important;
 }
 
 .item-progress {
@@ -203,12 +211,12 @@ br{
 
   .progressDummy {
     position: absolute;
-    right: 10px;
+    right: 5px;
     height: 20px;
     width: 20px;
     top: 15px;
 
-    &.outer{
+    &.outer {
       height: 26px;
       width: 26px;
       top: 12px;
@@ -293,7 +301,7 @@ app-home {
 #into-load {
   height: 100%;
   width: 100%;
-  background-color: #4368a6 ;
+  background-color: #4368a6;
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -316,7 +324,7 @@ app-home {
 }
 
 md-icon.svg.gray {
-   * {
+  * {
     color: #c2c2c2 !important;
     stroke: #c2c2c2 !important;
     fill: #c2c2c2 !important;
@@ -378,30 +386,21 @@ md-icon.md-48 {
   }
 }
 
-.cdk-overlay-pane{
+.cdk-overlay-pane {
   max-height: 90%;
   overflow: hidden;
   overflow-y: auto;
 }
 
 @media only screen and (max-height: 300px) {
-  .cdk-overlay-pane{
+  .cdk-overlay-pane {
     max-height: 75%;
   }
 }
 
+body.ie {
 
-
-
-
-
-
-
-
-
-body.ie{
-
-  *{
+  * {
     animation: none !important;
     transition: none !important;
     transition-duration: 0ms !important;
@@ -452,12 +451,12 @@ body.ie{
     animation: none !important;
     -webkit-animation: none !important;
   }
-  md-slider ._md-thumb{
+  md-slider ._md-thumb {
     transition: none !important;
     transition-duration: 0ms !important;
     transition-delay: 0ms !important;
   }
-  md-option{
+  md-option {
 
     transition: none !important;
     transition-duration: 0ms !important;
@@ -498,8 +497,7 @@ body.ie{
     transition-delay: 0ms !important;
   }
 
-  md-tabs-wrapper md-next-button, md-tabs-wrapper md-prev-button
-  {
+  md-tabs-wrapper md-next-button, md-tabs-wrapper md-prev-button {
     transition: none !important;
     transition-duration: 0ms !important;
     transition-delay: 0ms !important;
@@ -652,10 +650,6 @@ body.ie{
     -moz-box-shadow: none !important;
   }
 
-
-
-
-
   mat-tab-content.mat-right:not(.mat-active) {
     animation: none !important;
     -webkit-animation: none !important;
@@ -692,12 +686,12 @@ body.ie{
     animation: none !important;
     -webkit-animation: none !important;
   }
-  mat-slider ._mat-thumb{
+  mat-slider ._mat-thumb {
     transition: none !important;
     transition-duration: 0ms !important;
     transition-delay: 0ms !important;
   }
-  mat-option{
+  mat-option {
 
     transition: none !important;
     transition-duration: 0ms !important;
@@ -738,8 +732,7 @@ body.ie{
     transition-delay: 0ms !important;
   }
 
-  mat-tabs-wrapper mat-next-button, mat-tabs-wrapper mat-prev-button
-  {
+  mat-tabs-wrapper mat-next-button, mat-tabs-wrapper mat-prev-button {
     transition: none !important;
     transition-duration: 0ms !important;
     transition-delay: 0ms !important;
@@ -891,8 +884,7 @@ body.ie{
   }
 }
 
-
-.mat-tooltip{
+.mat-tooltip {
   font-size: 18px;
 }
 

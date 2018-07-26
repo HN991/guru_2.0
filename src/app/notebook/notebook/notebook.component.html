@@ -2,41 +2,110 @@
   <md-card>
     <div layout="row" style="display: flex; height: 100%">
 
-      <div flex="50" class="mylessons">
+      <div flex="38" class="mylessons">
 
         <!-- <div class="topic mylesson-div"><p i18n="Notebook text@@ntbkParaTxt1">My Lessons</p>  <i
           class="material-icons download-icon" tapSound="button" (click)="download()">file_download</i>
 
         </div> -->
 
-        <div layout="row" style="height: 100%;">
-          <div flex="33" class="main-lesson" style="overflow: hidden;overflow-y: auto;">
-            <md-list tapSound="button">
-              <span *ngFor="let chapter of chapters; let i=index">
-                <md-list-item *ngIf="chapter !== undefined" (click)="chapterClick(chapter.id)"
-                              [ngClass]="{'clicked': chapter.id == chapterid}">
-                  <P style="vertical-align: middle; display: inline-table;">{{chapter.id}}. &nbsp;</P> <P>{{chapter.name}}</P></md-list-item>
-              </span>
-            </md-list>
-          </div>
-          <div flex="33" class="main-lesson" style="overflow: hidden;overflow-y: auto;">
-            <md-list tapSound="button">
-            <span *ngFor="let unit of units; ">
-              <md-list-item *ngIf="unit !== undefined" (click)="unitClick(unit.id)"
-                      [ngClass]="{'clicked': unit.id == unitid}">
-                    <p> {{unit.name}}</p></md-list-item>
-            </span>
-            </md-list>
-          </div>
-          <div flex="33" class="sub-lessons" style="overflow: hidden;overflow-y: auto;">
-            <md-list tapSound="button">
-               <span *ngFor="let lesson of lessons;">
-                 <md-list-item *ngIf="lesson !== undefined" (click)="lessonClick(lesson.id)"
-                               [ngClass]="{'clicked': lesson.id == lessonid}"> <p>{{lesson.name}}</p></md-list-item>
+        <!--<div layout="row" style="height: 100%;">-->
+        <!--<div flex="100" class="main-lesson" style="overflow: hidden;overflow-y: auto;">-->
+        <!--<md-list tapSound="button">-->
+        <!--<span *ngFor="let chapter of chapters; let i=index">-->
+        <!--<md-list-item *ngIf="chapter !== undefined" (click)="chapterClick(chapter.id)"-->
+        <!--[ngClass]="{'clicked': chapter.id == chapterid}">-->
+        <!--<P style="vertical-align: middle; display: inline-table;">{{chapter.id}}. &nbsp;</P> <P>{{chapter.name}}</P></md-list-item>-->
+        <!--</span>-->
+        <!--</md-list>-->
+        <!--</div>-->
+        <!--<div flex="100" class="main-lesson" style="overflow: hidden;overflow-y: auto;">-->
+        <!--<md-list tapSound="button">-->
+        <!--<span *ngFor="let unit of units; ">-->
+        <!--<md-list-item *ngIf="unit !== undefined" (click)="unitClick(unit.id)"-->
+        <!--[ngClass]="{'clicked': unit.id == unitid}">-->
+        <!--<p> {{unit.name}}</p></md-list-item>-->
+        <!--</span>-->
+        <!--</md-list>-->
+        <!--</div>-->
+        <!--<div flex="100" class="sub-lessons" style="overflow: hidden;overflow-y: auto;">-->
+        <!--<md-list tapSound="button">-->
+        <!--<span *ngFor="let lesson of lessons;">-->
+        <!--<md-list-item *ngIf="lesson !== undefined" (click)="lessonClick(lesson.id)"-->
+        <!--[ngClass]="{'clicked': lesson.id == lessonid}"> <p>{{lesson.name}}</p></md-list-item>-->
+        <!--</span>-->
+        <!--</md-list>-->
+        <!--</div>-->
+        <!--</div>-->
+
+        <!--<ul class="cd-accordion-menu">-->
+        <!--<li class="has-children">-->
+        <!--<input type="checkbox" name="group-1" id="group-1" checked>-->
+        <!--<label for="group-1" *ngFor="let chapter of chapters; let i=index">-->
+
+        <!--<span *ngIf="chapter !== undefined" (click)="chapterClick(chapter.id)"-->
+        <!--[ngClass]="{'clicked': chapter.id == chapterid}">-->
+        <!--<P style="vertical-align: middle; display: inline-table;">{{chapter.id}}. &nbsp;</P> <P-->
+        <!--style="display: inline-block">{{chapter.name}}</P></span>-->
+
+        <!--</label>-->
+
+        <!--<ul>-->
+
+        <!--<li class="has-children">-->
+        <!--<input type="checkbox" name="sub-group-1" id="sub-group-1" checked>-->
+
+        <!--<label for="group-1" *ngFor="let unit of units; ">-->
+
+        <!--<span *ngIf="unit !== undefined" (click)="unitClick(unit.id)" [ngClass]="{'clicked': unit.id == unitid}">-->
+        <!--<p> {{unit.name}}</p> </span>-->
+        <!--</label>-->
+
+        <!--<ul>-->
+        <!--<li><a href="#0"></a></li>-->
+        <!--<li><a href="#0">Image</a></li>-->
+        <!--<li><a href="#0">Image</a></li>-->
+        <!--</ul>-->
+        <!--</li>-->
+        <!--</ul>-->
+        <!--</li>-->
+
+        <!--</ul> &lt;!&ndash; cd-accordion-menu &ndash;&gt;-->
+
+        <ul class="cd-accordion-menu">
+          <li class="has-children" *ngFor="let chapter of chapters; let i=index">
+            <input type="checkbox" name="group-1" id="group-1" checked>
+            <div tapSound="button">
+              <label for="group-1" for="group-1" *ngIf="chapter !== undefined" (click)="chapterClick(chapter.id)" [ngClass]="{'clicked': chapter.id == chapterid}">
+                  <P style="vertical-align: middle; display: inline-block;">{{chapter.id}}. &nbsp;</P>
+                  <P style="display: inline-block;">{{chapter.name}}</P>
+              </label>
+            </div>
+
+            <ul>
+              <li class="has-children" *ngFor="let unit of chapter.units; ">
+                <input type="checkbox" name="sub-group-1" id="sub-group-1">
+                <div tapSound="button">
+                  <label for="sub-group-1" *ngIf="unit !== undefined" (click)="unitClick(unit.id)" [ngClass]="{'clicked': unit.id == unitid}">
+                      <p> {{unit.name}}</p>
+                  </label>
+                </div>
+
+                <ul>
+                  <li *ngFor="let lesson of unit.lessons;">
+                      <div tapSound="button">
+               <span>
+                 <div *ngIf="lesson !== undefined" (click)="lessonClick(lesson.id)"
+                      [ngClass]="{'clicked': lesson.id == lessonid}"> <p>{{lesson.name}}</p></div>
                </span>
-            </md-list>
-          </div>
-        </div>
+                      </div>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+
+        </ul> <!-- cd-accordion-menu -->
 
       </div>
 
@@ -56,4 +125,6 @@
       </div>
     </div>
   </md-card>
+
+
 </div>

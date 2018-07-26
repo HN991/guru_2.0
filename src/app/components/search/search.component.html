@@ -10,7 +10,7 @@
 <div id="results">
   <!--<ul>-->
     <div *ngFor="let item of search_list">
-      <md-card class="search" (click)="open(item.link)" tapSound="button">
+      <md-card class="search search-box" (click)="open(item.link)" tapSound="button">
         <img *ngIf="item.svg === undefined" src="{{item.icon}}" class='{{item.class}}' />{{item.name}}
 
         <md-icon *ngIf="item.svg === true" class="svg md-45 gray" svgIcon="{{item.icon}}"></md-icon>

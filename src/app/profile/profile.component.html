@@ -1,6 +1,6 @@
 <div id="profile" layout="column" layout="column" layout="column">
   <div>
-    <md-card>
+    <md-card class="no-margin">
       <div id="profile-top">
         <input #fileInput type="file" hidden id="profImage" visbility="hidden" (change)="onProfileImageChange($event)" />
 
@@ -8,8 +8,8 @@
           <div layout="row" style="display: table;">
             <div style="display: table-cell; position: relative">
               <img id="profilePicture" [src]="sanitizer.bypassSecurityTrustUrl(user.image)" />
-              <button md-mini-fab tapSound="button" class="browse-image" (click)="openFileDialog()">
-                <md-icon>camera_alt</md-icon>
+              <button tapSound="button" class="browse-image" (click)="openFileDialog()">
+                <!--<md-icon>camera_alt</md-icon>-->
               </button>
               <button md-mini-fab tapSound="button"  class="edit-profile primary-btn" (click)="editProfile()">
                 <md-icon>mode_edit</md-icon>
@@ -17,27 +17,27 @@
             </div>
 
             <div class="user-details">
-              <span>{{user ? user.fullName : ''}}</span>
-              <br>
-              <span>
-                <span i18n="Points text@@profilePointPara">Marks</span> {{points}}</span>
+              <p style=" margin: 5px 0; font-weight: 500">{{user ? user.fullName : ''}}</p>
+              <span style="font-size: 14px">
+                <span i18n="Points text@@profilePointPara">Marks :</span> {{points}}</span>
             </div>
 
           </div>
 
           <div style="display: table;">
             <div style="display: table-cell;">
-              <button class="btn" id="logout" md-raised-button tapSound="button" color="warn" (click)="logout()" i18n="Logout button text@@profileLogoutTxtBtn">Log out</button>
+              <button class="btn" id="logout" md-raised-button tapSound="button"  (click)="logout()" i18n="Logout button text@@profileLogoutTxtBtn">
+               <md-icon> power_settings_new </md-icon> Log out</button>
             </div>
           </div>
         </div>
         <div class="process div-border">
           <div class="process-wrapper">
             <md-progress-spinner width="150" height="150" [strokeWidth]="4" color="#cecece" mode="determinate" [value]="100" style="width: auto; height: 130px"
-              style="position: absolute" class="shadow-progress">
+              style="position: absolute; width: 100%; height: 100%" class="shadow-progress">
             </md-progress-spinner>
             <md-progress-spinner width="150" height="150" [strokeWidth]="4" mode="determinate" color="black" [value]="progress" style="width: auto; height: 130px"
-              style="position: absolute">
+              style="position: absolute; width: 100%; height: 100%">
             </md-progress-spinner>
 
             <span class="overall-progress">
@@ -51,20 +51,20 @@
           <span class="badge" *ngFor="let chapter of chapters">
             <span *ngIf="chapter !== undefined">
               <svg class="progressDummy" height="46" width="46">
-                <circle [id]="'circle_profile_chapter_'+chapter.id" cx="23" cy="23" r="22" fill="#ced7dc" stroke-width="2" [attr.stroke]="chapter.knowledgeColor"
+                <circle [id]="'circle_profile_chapter_'+chapter.id" cx="23" cy="23" r="22" fill="#fdfdfd" stroke-width="2" [attr.stroke]="chapter.knowledgeColor"
                 />
               </svg>
               <md-icon class="svg md-45" [id]="'profile_chapter_'+chapter.id" [svgIcon]="'chapter_'+chapter.id" [color]="chapter.knowledgeColor"></md-icon>
             </span>
           </span>
         </div>
-          <div><md-icon _ngcontent-c2="" (click)="gamificationInfo()" class="mat-icon material-icons" role="img" aria-hidden="true" style="background-image: url('../../../assets/icon/gamification_info.svg'); position: absolute;bottom: 5px; display: none"></md-icon></div>
+          <div><md-icon _ngcontent-c2="" (click)="gamificationInfo()" class="mat-icon material-icons" role="img" aria-hidden="true" style="background-image: url('../../../assets/icon/gamification_info.svg'); position: absolute;bottom: 5px;"></md-icon></div>
       </div>
     </md-card>
   </div>
 
   <div flex>
-    <md-card id="profile-card">
+    <md-card id="profile-card" class="no-margin">
 
       <button id="tab-1" class="tab-btn" [ngClass]="{'selected':item=='overall'}"
         md-button tapSound="button" (click)="changeReport('overall')" i18n="Progress text@@profilePrgrsTabText">Progress</button>
@@ -72,7 +72,7 @@
         md-button tapSound="button" (click)="changeReport('reportcard')" i18n="Profile Report text@@profileParaRprt">Report</button>
 
       <div *ngIf="item=='overall'" layout="row" id="profile-bottom" layout-xs="column">
-        <div flex="30" flex-xs="100" fxFlex="38%" class="my-lesson-menu">
+        <div flex="40" flex-xs="100" fxFlex="38%" class="my-lesson-menu">
           <p class="menu-topic" i18n="Profile my lesson text@@profileParaLsn">My Lessons</p>
           <md-list tapSound="button">
             <md-list-item [ngClass]="{'active':selectedChapter == 0}" (click)="updateChart(0)" [ngClass]="{'clicked': chapter.id == lineChartData.length }"
@@ -83,7 +83,7 @@
             </span>
           </md-list>
         </div>
-        <div flex="70" flex-xs="100" fl="50%" id="report">
+        <div flex="60" flex-xs="100" fl="50%" id="report">
           <p i18n="Profile report text@@profileParaRprt">Report</p>
           <md-card class="components-margin">
             <div [style.display]="lineChartData.length > 0 && chart_loded ? 'block' : 'none'">
