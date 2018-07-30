@@ -1,0 +1,64 @@
+table {
+  margin: 15px;
+  display: inline-block;
+  width: 60%;
+
+  th {
+    background-color: #ECEFF1;
+    font-size: 16px;
+    font-weight: 300;
+  }
+
+  //border: 1px solid rgba(0, 0, 0, 0.12);
+  th, td {
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    padding: 0;
+    margin: -1px;
+    height: 40px;
+    line-height: 40px;
+    min-width: 178px;
+    float: left;
+    text-align: center;
+    &:first-child {
+      border-right: 1px solid rgba(0, 0, 0, 0.12);
+    }
+  }
+  tr {
+    padding: 0;
+    margin: 0;
+  }
+}
+
+.gamification-ul {
+  li {
+    font-size: 16px;
+    padding: 10px 0;
+  }
+  .table_div {
+    text-align: center;
+  }
+
+  .circleBase {
+    border-radius: 50%;
+    width: 26px;
+    height: 26px;
+    display: inline-block;
+    margin: 8px 0;
+  }
+
+  .red {
+    background: #E74C3C;
+  }
+  .yellow {
+    background: #F1C40F;
+  }
+
+  .blue {
+    background: #3498DB;
+  }
+
+  .green {
+    background: #2ECC71;
+  }
+
+}

@@ -145,8 +145,8 @@ export class ProfileComponent implements OnInit {
         setTimeout(()=>{
           this.updateColor(`profile_chapter_${element.id}`);
         });
-        this.userDB.getChapter_Exam_grade(element.id).then(grade=>{ 
-          element.grade = !grade || grade == 0 ? 'Not available' : grade; 
+        this.userDB.getChapter_Exam_grade(element.id).then(grade=>{
+          element.grade = !grade || grade == 0 ? 'Not available' : grade;
           this.changeRef.markForCheck();
         })
       });
@@ -327,7 +327,7 @@ export class ProfileComponent implements OnInit {
   }
 
 gamificationInfo(){
-    const dialogRef = this.dialog.open(GamificationInfoComponent, {width:'50%', height:'50%'});
+    const dialogRef = this.dialog.open(GamificationInfoComponent, {width:'80%', height:'85%'});
     let ds = dialogRef.afterClosed().subscribe(val => {
       if (val) {
 
