@@ -1,5 +1,6 @@
 #notebook {
-  height: calc(100% - 18px);
+  height: calc(100% - 8px);
+  overflow: hidden;
   //display: grid;
   .mylessons {
     position: relative;
@@ -104,6 +105,28 @@
    /deep/ .mat-list {
       padding-top: 0px;
     }
+
+    li ul p#name{
+        padding-left:30px;
+    }
+    li{
+      & > ul{
+        display: none;
+      }
+    }
+
+    li.active{
+      & > ul{
+        display: block;
+        .cd-accordion-menu label::after{
+          -moz-transform: rotate(45deg);
+          -o-transform: rotate(45deg);
+          -webkit-transform: rotate(45deg);
+          transform: rotate(45deg);
+        }
+      }
+
+    }
   }
 
   .cd-accordion-menu input[type=checkbox] {
@@ -114,7 +137,7 @@
   .cd-accordion-menu label, .cd-accordion-menu a {
     position: relative;
     display: block;
-    padding: 15px;
+    padding: 4px 15px;
     width: 94%;
     background: #FFFFFF;
     border: 1px solid #a6a3a3;
@@ -157,11 +180,6 @@
   .cd-accordion-menu label::before {
     right: 18px;
     background-position: 0 0;
-    -webkit-transform: translateY(-50%) rotate(-90deg);
-    -moz-transform: translateY(-50%) rotate(-90deg);
-    -ms-transform: translateY(-50%) rotate(-90deg);
-    -o-transform: translateY(-50%) rotate(-90deg);
-    transform: translateY(-50%) rotate(-90deg);
   }
 
   .cd-accordion-menu label::before, .cd-accordion-menu label::before {
@@ -175,11 +193,7 @@
     height: 16px;
     position: absolute;
     top: 50%;
-    -webkit-transform: translateY(-50%);
-    -moz-transform: translateY(-50%);
-    -ms-transform: translateY(-50%);
-    -o-transform: translateY(-50%);
-    transform: translateY(-42%);
   }
+
 
 }

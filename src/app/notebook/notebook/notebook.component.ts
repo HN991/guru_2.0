@@ -62,6 +62,8 @@ getdataTextbook:any={
       this.chapters = chaps;
       this.changeRef.markForCheck();
     });
+
+
    }
    editor;
    @Output() onEditorKeyup = new EventEmitter<any>();
@@ -75,7 +77,10 @@ getdataTextbook:any={
 
 
   }
-  chapterClick(chapterid){
+
+  activeChapter:boolean;
+  activeUnit:boolean;
+  chapterClick(chapterid, event){
     if(this.lessonid>0 && this.chapterid>0 && this.unitid>0){
         this.savenotebook();
         tinymce.activeEditor.setContent("");
@@ -83,6 +88,7 @@ getdataTextbook:any={
     this.lessonid=null;
     this.unitid =null;
     this.chapterid=chapterid;
+    this.activeChapter = !this.activeChapter;
     this.lessons=[];
     ChapterListService.getChapterById(chapterid).then(chap=>{
       this.units = chap.units;
@@ -95,6 +101,7 @@ getdataTextbook:any={
     }
     this.lessonid=null;
     this.unitid=unitid;
+    this.activeUnit = !this.activeUnit;
     ChapterListService.getUnitById(this.chapterid,unitid).then(unit=>{
       this.lessons = unit.lessons;
     });
@@ -274,4 +281,6 @@ getdataTextbook:any={
       saveAs(file);
     });
   }
+
+
 }

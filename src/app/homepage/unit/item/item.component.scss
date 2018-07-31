@@ -174,11 +174,7 @@
         display: none;
       }
     }
-    button{
-      width: auto !important;
-      min-width: auto !important;
-      text-align: center !important;
-    }
+
     .button-container{
       .button-wrap{
           button{
@@ -186,7 +182,7 @@
               font-size: 0.9em !important;
             }
             img{
-              width: 100% !important;
+              width: auto !important;
             }
           }
       }
@@ -200,9 +196,9 @@
         span{
           font-size: 0.6em !important;
         }
-        img{
-          width: 100% !important;
-        }
+        //img{
+        //  width: 100% !important;
+        //}
       }
     }
   }

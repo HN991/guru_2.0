@@ -7,6 +7,7 @@
 
   $primary: mat-palette($mat-blue, DEFULT);
   $hoverprimary: mat-palette($mat-blue, hover);
+  $notebookprimary: mat-palette($mat-blue, notebook_hover);
   $accent: mat-palette($mat-grey, 0);
   $Black: mat-palette($mat-grey, 900);
   $warn: mat-palette($mat-deep-orange, 600);
@@ -91,7 +92,7 @@
 
   #notebook {
     .clicked {
-      background-color: mat-color($hoverprimary) !important;
+      background-color: mat-color($notebookprimary) !important;
       color: mat-color($accent) !important;
     }
     .mat-list-item{
