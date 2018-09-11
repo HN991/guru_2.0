@@ -564,7 +564,7 @@ finalslideadaptive =false;
     && c_index < this.chapters.size-1) {
       c_index++;
       let item_chap = this.chapters.get(c_index);
-      let item_unit = item_chap.units.get(1);
+      let item_unit = item_chap.units.get(0);
       let item = item_unit.lessons.get(0);
       lessonName = item.name;
       lessonLink = `lesson/${item_chap.id}/${item_unit.id}/${item.id}`;
