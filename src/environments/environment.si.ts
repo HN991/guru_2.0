@@ -29,7 +29,7 @@ export const environment = {
     'next_section' : 'අපි දැන් [[lesson]] පාඩම වෙත යොමු වෙමු.',
     'next_section_unit' : 'අපි දැන් [[unit]] ඒකකයේ, [[lesson]] පාඩම වෙත යොමු වෙමු.',
     'next_section_chapter' : 'අපි දැන් මීළඟ පාඩම වෙත යොමු වෙමු.',
-    'all_lessons_view_end' : 'සුභපැතුම්! සියලුම පාඩම අවසානයි.',
+    'all_lessons_view_end' : 'සුභපැතුම්! සියලුම පාඩම් අවසානයි.',
     'leave_knowledge_test' : 'ඔබ දැනුම පරීක්ෂණය හැරයාමට කැමැති ද ? ඔබ මෙතෙක් ලබාගත් ලකුණු අහිමි වි යා හැක.',
     
     'fullname_required': "ශිෂ්‍යයාගේ නම අවශ්‍යයි.",
