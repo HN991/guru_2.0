@@ -15,6 +15,7 @@ import { AlertService } from '../services/alert/alert.service';
 import { BookmarkService } from '../components/bookmarks/service/bookmark.service';
 import { TagsService } from '../components/tags/service/tags-add-dialog.service';
 import { MessageService} from '../services/message.service';
+import { environment } from '../../environments/environment';
 
 declare const device;
 declare const cordova;
@@ -284,11 +285,11 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
       this.pages = [];
       this.pages[1]=[];
       this.pages[2]=[];
-      for(let i=1; i<211; i++){
+      for(let i=1; i<= environment.textbook1; i++){
         let x = this.pad(i, 2, 0);
         this.pages[1].push({id: i, url: `textbook/1/${x}.jpg` });
       }
-      for(let j=1; j<216; j++){
+      for(let j=1; j<= environment.textbook2; j++){
         let x = this.pad(j, 3, 0);
         this.pages[2].push({id:j, url: `textbook/2/${x}.jpg` });
       }

@@ -226,9 +226,10 @@ export class QuizComponent implements OnInit, OnDestroy {
       this.status = '_quiz';
       this.userKey = "final_exam";
       this._mainDB.get('final_quiz').then((r:any)=>{
-        if (r.time) this.settings.time = r.time;
+        this.settings.time = (r.time) ? r.time : this.parseTime("60m");
         if (r.maxgrade) this.settings.maxgrade = r.maxgrade;
         if (r.passgrade) this.settings.passgrade = r.passgrade;
+        this.question_maxitems_count = 40;  // 40 as per the request
         this.getAllForFinalQuiz(r.selector, 1);
         this.userDB.get(this.userKey+subPath).then((res:any)=>{
           if (res && res.tries) this.questionAttempts = res.tries+1;
@@ -244,7 +245,7 @@ export class QuizComponent implements OnInit, OnDestroy {
 
   noQuiz(){
     this.status = MessageService.get('no_quizes');
-    this.pageService.setState('QUIZ_NOQUIZ');      
+    this.pageService.setState('QUIZ_NOQUIZ');
     this.changeRef.markForCheck();
   }
 
@@ -252,8 +253,8 @@ export class QuizComponent implements OnInit, OnDestroy {
   sysQuiz = [];
   private getAllForFinalQuiz(selectors, id){
     let limit = selectors[id];
-    this.question_maxitems_count += limit;
-    let length = Array.from(Object.keys(selectors)).length
+    //this.question_maxitems_count += limit;
+    let length = Array.from(Object.keys(selectors)).length;
     this.loadQuestionBank(id, null, null).then(val =>{
       let t:Array<any> = Common.shuffleArray(val);
       this.sysQuiz = this.sysQuiz.concat(t.slice(0, limit));
@@ -294,7 +295,7 @@ export class QuizComponent implements OnInit, OnDestroy {
       else if (chapter)
         ChapterListService.getChapterById(chapter).then(data=>{
           let filter = [];
-          if (data.exam) {
+          if (this.chapterid && data.exam) {
             if (data.exam.catalog) filter = data.exam.catalog;
             if (data.exam.max) this.question_maxitems_count = data.exam.max;
             if (data.exam.time) this.settings.time = this.parseTime(data.exam.time);
@@ -314,12 +315,12 @@ export class QuizComponent implements OnInit, OnDestroy {
 
   renderQuestions(result){
 
-    //Duplicates
+    // Duplicates
     var l = result.length;
     var copy = [];
     var x = 0;
     for (var i=0; i < l; i++){
-      var r = result
+      var r = result;
       var have = false;
       var havings = "";
       for (var j=0; j < copy.length; j++){

@@ -327,7 +327,7 @@ export class ProfileComponent implements OnInit {
   }
 
 gamificationInfo(){
-    const dialogRef = this.dialog.open(GamificationInfoComponent, {width:'80%', height:'85%'});
+    const dialogRef = this.dialog.open(GamificationInfoComponent, {});
     let ds = dialogRef.afterClosed().subscribe(val => {
       if (val) {
 

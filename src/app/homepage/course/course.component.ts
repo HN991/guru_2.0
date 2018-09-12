@@ -1,7 +1,7 @@
 import { Component, OnInit, AfterViewInit, Input, Output, EventEmitter,
   ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import { Router, ActivatedRoute, Params } from '@angular/router';
-import { ChapterListService } from '../../services/coursedb.service';
+import { ChapterListService, mainDB } from '../../services/coursedb.service';
 import { AppDefaultsService } from '../../services/app-defaults.service';
 import { IconService } from '../../services/icon.service';
 import { PageService } from '../../services/page.service';
@@ -13,6 +13,7 @@ import { MdDialog, MdDialogRef } from '@angular/material';
 import { ExtraResourcesComponent } from './extra-resources/extra-resources.component';
 import { Chapter } from '../../models/chapter.model';
 import { MessageService} from '../../services/message.service';
+import { AlertService } from '../../services/alert/alert.service';
 
 @Component({
   selector: 'app-home-course',
@@ -27,6 +28,7 @@ export class CourseComponent implements OnInit {
   @Output() callBack: EventEmitter<Object> = new EventEmitter();
   poster:any = false;
   background:any;
+  links:any;
 
   constructor(
     private iconService: IconService,
@@ -34,6 +36,7 @@ export class CourseComponent implements OnInit {
     private router: Router,
     private pageService: PageService,
     private userDB: UserdbService,
+    private _mainDB: mainDB,
     private http: Http,
     private changeRef: ChangeDetectorRef,
     public dialog: MdDialog,
@@ -42,18 +45,22 @@ export class CourseComponent implements OnInit {
   }
 
   openDialog(): void {
-    const dialogRef = this.dialog.open(ExtraResourcesComponent, {
-      width: 'auto',
-    });
     //dialogRef.componentInstance.links = this.data.links;
-    dialogRef.componentInstance.links = [
-      //{url: '', name: ''}
-    ];
-    dialogRef.afterClosed().subscribe(result => {
-      console.log('The dialog was closed');
+    this._mainDB.get('additional').then((data:any)=>{
+      this.links = data.links || [];
+      const dialogRef = this.dialog.open(ExtraResourcesComponent, {
+        width: 'auto',
+      });
+      dialogRef.componentInstance.links = this.links;
+      dialogRef.afterClosed().subscribe(result => {
+        console.log('The dialog was closed');
+      });
+    }).catch(()=>{
+      //alert("no data");
+      AlertService.alert('Error', 'Additional Learning Aid found');
     });
   }
-subscriptions = [];
+  subscriptions = [];
 
   ngOnInit() {
     this.subscriptions.push(this.route.params.subscribe((value: Params) => {

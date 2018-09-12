@@ -90,4 +90,21 @@
   <translation id="finalExam" meaning="Final Exam">Final Examination</translation>
   <translation id="mainHeaderTxt" meaning="Main header text">Welcome to the first Smart Textbook</translation>
   <translation id="profilePrgrsTabText" meaning="Progress text">Progress</translation>
+
+  <translation id="gamificText1" desc="gamification" meaning="">Points are automatically rewarded for actions such as viewing lessons, attempting quizzes and
+attempting activities.</translation>
+  <translation id="gamificText2" desc="gamification" meaning="">Badges are rewarded based on the Chapter marks.</translation>
+  <translation id="gamificText3" desc="gamification" meaning="">Based on the mark badge color will change.</translation>
+  <translation id="gamificText4" desc="gamification" meaning="">Each badge represents one chapter.</translation>
+  <translation id="gamificText5" desc="gamification" meaning="">Rank will be calculated based on total points.</translation>
+  <translation id="gamificTblHead1" desc="gamification" meaning="">Marks</translation>
+  <translation id="gamificTblHead2" desc="gamification" meaning="">Colour</translation>
+  <translation id="gamificTblbody1_1" desc="gamification" meaning="">Less than 25</translation>
+  <translation id="gamificTblbody1_2" desc="gamification" meaning="">Red</translation>
+  <translation id="gamificTblbody2_1" desc="gamification" meaning="">26-50</translation>
+  <translation id="gamificTblbody2_2" desc="gamification" meaning="">Yellow</translation>
+  <translation id="gamificTblbody3_1" desc="gamification" meaning="">51-75</translation>
+  <translation id="gamificTblbody3_2" desc="gamification" meaning="">Blue</translation>
+  <translation id="gamificTblbody4_1" desc="gamification" meaning="">76-100</translation>
+  <translation id="gamificTblbody4_2" desc="gamification" meaning="">Green</translation>
 </translationbundle>

@@ -3,7 +3,9 @@ export const environment = {
   lang: 'si',
   envName: 'si',
   subject: 'science',
-  dbUrl: 'http://52.187.24.214:5984/',
+  dbUrl: 'http://db.smarttextbook.epd.gov.lk/',
+  textbook1: 211,
+  textbook2: 216,
   strings: {
     'error': 'දෝෂයකි',
     'success': 'සාර්ථකයි',
@@ -27,7 +29,7 @@ export const environment = {
     'next_section' : 'අපි දැන් [[lesson]] පාඩම වෙත යොමු වෙමු.',
     'next_section_unit' : 'අපි දැන් [[unit]] ඒකකයේ, [[lesson]] පාඩම වෙත යොමු වෙමු.',
     'next_section_chapter' : 'අපි දැන් මීළඟ පාඩම වෙත යොමු වෙමු.',
-    'all_lessons_view_end' : 'සුභපැතුම්! සියලුම පාඩම අවසානයි.',
+    'all_lessons_view_end' : 'සුභපැතුම්! සියලුම පාඩම් අවසානයි.',
     'leave_knowledge_test' : 'ඔබ දැනුම පරීක්ෂණය හැරයාමට කැමැති ද ? ඔබ මෙතෙක් ලබාගත් ලකුණු අහිමි වි යා හැක.',
     
     'fullname_required': "ශිෂ්‍යයාගේ නම අවශ්‍යයි.",

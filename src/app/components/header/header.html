@@ -1,4 +1,4 @@
-<div id="st-header" [style.height]="_height">
+<div id="st-heade" [style.height]="_height">
 
   <md-toolbar [ngClass]="{'large':largeHeader}">
     <md-toolbar-row class="toolbar1" layout="row" [ngClass]="{'shadow':largeHeader}">
@@ -95,9 +95,9 @@
       <span flex class="left-button">
           <span *ngIf="c_lesson !== undefined">
             <button md-icon-button (click)="gotoExam()" tapSound="lesson"
-                    mdTooltip="{{messageService.get('quiz')}}"><img src="assets/icons/s_test.png"/></button>
+                    mdTooltip="{{messageService.get('quiz')}}" mdTooltipPosition="right"><img src="assets/icons/s_test.png"/></button>
             <button md-icon-button (click)="gotoLesson()" tapSound="lesson"
-                    mdTooltip="{{messageService.get('lesson_unit')}}"><img
+                    mdTooltip="{{messageService.get('lesson_unit')}}" mdTooltipPosition="right"><img
               src="assets/icons/s_lesson-section.png"/></button>
             <button md-icon-button (click)="gotoShortnotes()" tapSound="lesson"
                     mdTooltip="{{messageService.get('short_note')}} "><img
