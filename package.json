@@ -90,7 +90,7 @@
   },
   "devDependencies": {
     "@angular-devkit/schematics": "0.0.41",
-    "@angular/cli": "^1.6.3",
+    "@angular/cli": "^6.2.1",
     "@angular/compiler-cli": "^4.1.0",
     "@types/core-js": "^0.9.41",
     "@types/hammerjs": "^2.0.34",
