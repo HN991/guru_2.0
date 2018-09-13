@@ -489,7 +489,7 @@ finalslideadaptive =false;
             AlertService.alert(
               this.messageService.get('all_lessons_view_end'),
               this.messageService.get('all_lessons_view_end_message'),
-              [AlertService.BTN_CONFIRM, AlertService.BTN_NOTCONFIRM])
+              [AlertService.BTN_YES, AlertService.BTN_NO])
               .then(ret=>{
                 if (ret == AlertService.BTN_CONFIRM){
                   this.router.navigate([`lesson/1/1/1`]);
