@@ -30,6 +30,8 @@ export const environment = {
     'next_section_unit' : 'Let\'s move to the lesson [[lesson]] in unit [[unit]].',
     'next_section_chapter' : 'Let\'s move to the next chapter.',
     'all_lessons_view_end' : 'Well done, all the lessons are over.',
+    'all_lessons_view_end_message_title' : 'Well done.',
+    'all_lessons_view_end_message' : 'You have successfully completed all the lessons. Would you like to revise from the 1st chapter ?',
     'leave_knowledge_test' : 'Do you want to leave the test? You can lose the points you have earned so far.',
     
     'fullname_required': "The student's name is required.",

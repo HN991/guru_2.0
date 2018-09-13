@@ -15,6 +15,7 @@ export class EndComponent implements OnInit {
   @Input() unit: number;
   @Input() lesson: number;
   @Input() isDialog: boolean = true;
+  @Input() endOfBook: boolean = false;
   @Input() heading: string = '';
   @Input() subheading: string = '';
   @Input() lessonLink:string;
@@ -114,6 +115,11 @@ export class EndComponent implements OnInit {
         link = `activities/${this.chapter}/${this.unit}/${this.lesson}`;
         break;
       case 'lesson':
+      
+        if (this.endOfBook){
+          return "endOfBook";
+        }
+
         if (this.lessonLink == undefined) this.lessonLink = `lesson/${this.chapter}/${this.unit}/${this.lesson}`;
         link = this.lessonLink;
         break;

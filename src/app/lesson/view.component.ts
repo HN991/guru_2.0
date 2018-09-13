@@ -43,6 +43,7 @@ import { Lesson } from '../models/lesson.model';
 import { environment } from '../../environments/environment';
 import { Common } from '../services/common';
 import { setInterval } from 'core-js/library/web/timers';
+import { AlertService } from '../services/alert/alert.service';
 
 @Component({
   selector: 'app-view',
@@ -470,6 +471,7 @@ finalslideadaptive =false;
         
         dialogRef.componentInstance.subheading = nextLessonData[0];
         dialogRef.componentInstance.lessonLink = nextLessonData[1];
+        dialogRef.componentInstance.endOfBook = nextLessonData[3];
         this.learningPointsService.getBestEvent().then(r=>{
           let bigButton = "lesson";
           switch(r){
@@ -482,6 +484,20 @@ finalslideadaptive =false;
           dialogRef.componentInstance.updateButtons(bigButton);
         })
         this.subscriptions.push (dialogRef.afterClosed().subscribe(val => {
+          if (val == "endOfBook"){
+
+            AlertService.alert(
+              this.messageService.get('all_lessons_view_end'),
+              this.messageService.get('all_lessons_view_end_message'),
+              [AlertService.BTN_CONFIRM, AlertService.BTN_NOTCONFIRM])
+              .then(ret=>{
+                if (ret == AlertService.BTN_CONFIRM){
+                  this.router.navigate([`lesson/1/1/1`]);
+                };
+              });
+
+            return;
+          }
           if (val) {
             this.router.navigate([val]);
           }
@@ -528,6 +544,7 @@ finalslideadaptive =false;
     let heading_msg_row = "";
     let lessonName = "";
     let lessonLink;
+    let endOfBook = false;
 
     let c_index = this.chapters.findIndex((c: Chapter) => { return (Number(c.id) === Number(this.c_chapter)) });
     let u_index = this.chapter.units.findIndex((u: Unit) => { return (Number(u.id) === Number(this.c_unit)) });
@@ -578,12 +595,13 @@ finalslideadaptive =false;
     // Else end of all lessons
     else {
       heading_msg_row = MessageService.get('all_lessons_view_end');
+      endOfBook = true;
     }
 
     lessonName = heading_msg_row;    
     this.changeRef.markForCheck(); 
     
-    return [lessonName, lessonLink];
+    return [lessonName, lessonLink, endOfBook];
   }
 
   toggleFullscreen(){

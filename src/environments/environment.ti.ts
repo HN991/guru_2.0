@@ -30,6 +30,8 @@ export const environment = {
     'next_section_unit' : 'பாடத்துக்கு போவோம் [[lesson]] அலகு [[unit]].',
     'next_section_chapter' : 'அடுத்த அத்தியாயத்திற்கு செல்லலாம்.',
     'all_lessons_view_end' : 'நல்லது. அனைத்து பாடங்களும் நிறைவடைந்துள்ளது.',
+    'all_lessons_view_end_message_title' : 'நல்லது',
+    'all_lessons_view_end_message' : 'நீங்கள் அனைத்து பாடங்களையும் நிறைவு செய்துள்ளீர்கள். மீண்டும் முதலாவது பாடத்திற்குச் செல்ல விரும்புகின்றீர்களா?',
     'leave_knowledge_test' : 'பரீட்சையிலிருந்து வௌியேற வேண்டுமா? நீங்கள் இதுவரை பெற்ற புள்ளிகளை இழக்கலாம்.',
     
     'fullname_required': "மாணவரின் பெயர் அவசியமாகும்.",
