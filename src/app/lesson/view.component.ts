@@ -491,7 +491,7 @@ finalslideadaptive =false;
               this.messageService.get('all_lessons_view_end_message'),
               [AlertService.BTN_YES, AlertService.BTN_NO]
             ).then(ret=>{
-              if (ret == AlertService.BTN_CONFIRM){
+              if (ret == AlertService.BTN_YES){
                 this.router.navigate([`lesson/1/1/1`]);
               };
             });
