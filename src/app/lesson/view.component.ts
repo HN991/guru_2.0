@@ -452,13 +452,13 @@ finalslideadaptive =false;
           return doc;
         });
       }
-    
+      
       if (this.currentSlide == this.lesson.content.length - 1){
-         if (this.type == 'lesson' && !this.inAdaptiveSession) {
-        this.finalslideadaptive=true;
-        this.testAdaptive();
-        return;
-      }
+        if (this.type == 'lesson' && !this.inAdaptiveSession) {
+          this.finalslideadaptive=true;
+          this.testAdaptive();
+          return;
+        }
         const dialogRef = this.dialog.open(EndComponentDialog, {
           //height: '60%',
           //width: '60%'
@@ -471,7 +471,7 @@ finalslideadaptive =false;
         
         dialogRef.componentInstance.subheading = nextLessonData[0];
         dialogRef.componentInstance.lessonLink = nextLessonData[1];
-        dialogRef.componentInstance.endOfBook = nextLessonData[3];
+        dialogRef.componentInstance.endOfBook = nextLessonData[2];
         this.learningPointsService.getBestEvent().then(r=>{
           let bigButton = "lesson";
           switch(r){
@@ -491,7 +491,7 @@ finalslideadaptive =false;
               this.messageService.get('all_lessons_view_end_message'),
               [AlertService.BTN_YES, AlertService.BTN_NO]
             ).then(ret=>{
-              if (ret == AlertService.BTN_CONFIRM){
+              if (ret == AlertService.BTN_YES){
                 this.router.navigate([`lesson/1/1/1`]);
               };
             });
@@ -522,8 +522,8 @@ finalslideadaptive =false;
       //this.inAdaptiveSession = false;
       const dialogRef = this.dialog.open(ActivityEndComponent);
       dialogRef.componentInstance.text = this.messageService.get('you_are_wrong');
-     // this.gotoSlide(this.currentSlide);
-     this.subscriptions.push (dialogRef.afterClosed().subscribe(val => {
+      // this.gotoSlide(this.currentSlide);
+      this.subscriptions.push (dialogRef.afterClosed().subscribe(val => {
         if (val) {
             this.nextSlide();
         }else{

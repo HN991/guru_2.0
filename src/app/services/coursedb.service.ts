@@ -152,7 +152,7 @@ export class ChaptersDBService {
   public getAllChapters() {
     return new Promise < any > ((resolve, reject) => {
       if (ChaptersDBService.chapters) {
-        resolve(ChaptersDBService.chapters);
+        resolve(this.order_chapters(ChaptersDBService.chapters));
       } else {
         mainDB.getInstance().then((inst: mainDB) => {
           let tmp = List<Chapter>();
@@ -165,7 +165,7 @@ export class ChaptersDBService {
                 ch = ch.setKnowledgeColor('#cccccc');
                 tmp = tmp.push(ch);
               });
-              ChaptersDBService.chapters = tmp;
+              ChaptersDBService.chapters = this.order_chapters(tmp);
 
               resolve(ChaptersDBService.chapters);
             }, error => {
@@ -178,7 +178,7 @@ export class ChaptersDBService {
                     ch = ch.setKnowledgeColor('#cccccc');
                     tmp = tmp.push(ch);
                   });
-                  ChaptersDBService.chapters = tmp;
+                  ChaptersDBService.chapters = this.order_chapters(tmp);
                   
                   resolve(ChaptersDBService.chapters);
                 }).catch(r => console.log(r));
@@ -187,6 +187,19 @@ export class ChaptersDBService {
       }
     });
   }
+ 
+  private order_chapters(chaps:any){
+    return chaps.sort((a: any, b: any) => {
+      if (a < b) {
+        return -1;
+      } else if (a > b) {
+        return 1;
+      } else {
+        return 0;
+      }
+    });
+  }
+
   public getChapterById(id: number) {
     return new Promise((resolve, reject) => {
       this.getAllChapters().then(res => {

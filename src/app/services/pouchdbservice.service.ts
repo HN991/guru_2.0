@@ -86,7 +86,11 @@ export class PouchDBService {
                 this.database = PouchDBService.dbOpened[this.databaseName];
                 resolve(true);
             }else if(this.local !== ''){
-                this.database = new Pouch(this.databaseName);
+                this.database = new Pouch(this.databaseName,
+                    {
+                        auto_compaction: true,
+                        revs_limit: 1,
+                    });
                 this.database.load(this.local, {
                     //proxy: environment.dbUrl + this.databaseName,
                 }).then(response => {
