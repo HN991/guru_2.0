@@ -1,7 +1,9 @@
+//g8_si_science
 export const environment = {
   production: true,
-  lang: 'si',
   envName: 'si',
+  grade: 'g8', 
+  lang: 'si',
   subject: 'science',
   dbUrl: 'http://52.187.24.214:5984/',
   textbook1: 211,

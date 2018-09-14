@@ -1,9 +1,10 @@
 export const environment = {
   production: false,
-  lang: 'en',
   envName: 'en',
+  lang: 'en',
+  grade: 'g8', 
   subject: 'science',
-  dbUrl: 'http://db.smarttextbook.epd.gov.lk/',
+  dbUrl: 'http://52.187.24.214:5984/',
   textbook1: 210,
   textbook2: 214,
   strings: {
