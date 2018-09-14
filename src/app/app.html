@@ -5,7 +5,7 @@
     ></app-header-comp>
     <div id="body" [style.height]="style.body.height"
     [style.padding-top]="style.body.paddingTop"
-    [style.background-image]="appLoading ? 'url(assets/images/home_img/main-back.jpg)' : 'url(assets/images/home_img/main-background.png)'">
+    [style.background-image]="appLoading ? 'url(assets/images/main-back.jpg)' : 'url(assets/images/main-background.png)'">
         <md-sidenav-container>
             <md-sidenav *ngIf="userLoggerd === true"
                 #sidenav mode="side" opened="true" flex="38">

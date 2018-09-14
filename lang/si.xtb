@@ -15,6 +15,8 @@
 <!ELEMENT ex (#PCDATA)>
 ]>
 <translationbundle lang="si">
+  <translation id="appTitle" meaning="Main title text">8 වසර විද්‍යාව</translation>
+
   <translation id="dialogParaTxt" desc="Dialog text" meaning="ng2.template">පොත් සළකුණ</translation>
   <translation id="dialogBtnTxt1" desc="Button text" meaning="ng2.template">එක් කරන්න</translation>
   <translation id="dialogBtnTxt2" desc="Button text" meaning="ng2.template">අවලංගු කරන්න</translation>

@@ -1,7 +1,7 @@
 {
   "name": "smart-textbook",
   "version": "1.0.0",
-  "description": "Smart Textbook. Headstart (Pvt.) Ltd.",
+  "description": "Headstart (Pvt.) Ltd.",
   "main": "main.js",
   "scripts": {
     "start": "electron ."

@@ -1,14 +1,13 @@
+@import '~@angular/material/theming';
+$primary: mat-palette($mat-blue, 800);
+
 #login {
-  //text-align: center;
-  //padding-top: 8%;
-  //padding-top: 20px;
-  background-color: #64B5F6;
+  background-color: mat-color($primary);
   background-image: url("../../../assets/images/login-bg.png");
-  //min-height: 100%;
   background-repeat: no-repeat;
-  background-size: cover;
-  background-position: center;
-  background-position-x: center;
+  //background-size: cover;
+  //background-position: center;
+  background-position-x: left;
   background-position-y: bottom;
   height: 100%;
   display: table;
