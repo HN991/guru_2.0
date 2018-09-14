@@ -1,0 +1,306 @@
+{
+    "_id": "chapters",
+    "chapters": [
+        {
+            "id": 1,
+            "name": "ක්ෂුද්‍ර ජීවීන්ගේ වැදගත්කම ",
+            "icon": "course11.svg",
+            "objective": "<ul><li> <li><ul>",
+            "summary": "",
+            "exam": {
+                "name": "Chapter Test",
+                "time": "15m",
+                "max": 10,
+                "random": true,
+                "catalog": {
+                    "1": 1,
+                    "2": 2,
+                    "3": 3,
+                    "4": 4,
+                    "5": 5
+                }
+            }
+        },
+        {
+            "id": 2,
+            "name": "සත්ත්ව වර්ගීකරණය",
+            "icon": "course11.svg",
+            "objective": "<ul><li> <li><ul>",
+            "summary": "",
+            "exam": {
+                "name": "Chapter Test",
+                "time": "15m",
+                "max": 10,
+                "random": true,
+                "catalog": {
+                    "1": 1,
+                    "2": 2,
+                    "3": 3,
+                    "4": 4,
+                    "5": 5
+                }
+            }
+        },
+        {
+            "id": 3,
+            "name": "ශාක කොටස්වල විවිධත්වය හා කෘත්‍ය",
+            "icon": "course11.svg",
+            "objective": "<ul><li> <li><ul>",
+            "summary": "",
+            "exam": {
+                "name": "Chapter Test",
+                "time": "15m",
+                "max": 10,
+                "random": true,
+                "catalog": {
+                    "1": 1,
+                    "2": 2,
+                    "3": 3,
+                    "4": 4,
+                    "5": 5
+                }
+            }
+        },
+        {
+            "id": 4,
+            "name": "පදාර්ථයේ ගුණ",
+            "icon": "course11.svg",
+            "objective": "<ul><li> <li><ul>",
+            "summary": "",
+            "exam": {
+                "name": "Chapter Test",
+                "time": "15m",
+                "max": 10,
+                "random": true,
+                "catalog": {
+                    "1": 1,
+                    "2": 2,
+                    "3": 3,
+                    "4": 4,
+                    "5": 5
+                }
+            }
+        },
+        {
+            "id": 5,
+            "name": "ධ්වනිය",
+            "icon": "course11.svg",
+            "objective": "<ul><li> <li><ul>",
+            "summary": "",
+            "exam": {
+                "name": "Chapter Test",
+                "time": "15m",
+                "max": 10,
+                "random": true,
+                "catalog": {
+                    "1": 1,
+                    "2": 2,
+                    "3": 3,
+                    "4": 4,
+                    "5": 5
+                }
+            }
+        },
+        {
+            "id": 6,
+            "name": "චුම්බක",
+            "icon": "course11.svg",
+            "objective": "<ul><li> <li><ul>",
+            "summary": "",
+            "exam": {
+                "name": "Chapter Test",
+                "time": "15m",
+                "max": 10,
+                "random": true,
+                "catalog": {
+                    "1": 1,
+                    "2": 2,
+                    "3": 3,
+                    "4": 4,
+                    "5": 5
+                }
+            }
+        },
+        {
+            "id": 7,
+            "name": "ධාරා විද්‍යුතය පිළිබඳ මිනුම්",
+            "icon": "course11.svg",
+            "objective": "<ul><li> <li><ul>",
+            "summary": "",
+            "exam": {
+                "name": "Chapter Test",
+                "time": "15m",
+                "max": 10,
+                "random": true,
+                "catalog": {
+                    "1": 1,
+                    "2": 2,
+                    "3": 3,
+                    "4": 4,
+                    "5": 5
+                }
+            }
+        },
+        {
+            "id": 8,
+            "name": "පදාර්ථයේ විපර්යාස",
+            "icon": "course11.svg",
+            "objective": "<ul><li> <li><ul>",
+            "summary": "",
+            "exam": {
+                "name": "Chapter Test",
+                "time": "15m",
+                "max": 10,
+                "random": true,
+                "catalog": {
+                    "1": 1,
+                    "2": 2,
+                    "3": 3,
+                    "4": 4,
+                    "5": 5
+                }
+            }
+        },
+        {
+            "id": 9,
+            "name": "මානව ඉන්ද්‍රිය පද්ධති",
+            "icon": "course11.svg",
+            "objective": "<ul><li> <li><ul>",
+            "summary": "",
+            "exam": {
+                "name": "Chapter Test",
+                "time": "15m",
+                "max": 10,
+                "random": true,
+                "catalog": {
+                    "1": 1,
+                    "2": 2,
+                    "3": 3,
+                    "4": 4,
+                    "5": 5
+                }
+            }
+        },
+        {
+            "id": 10,
+            "name": "විද්‍යුතය",
+            "icon": "course11.svg",
+            "objective": "<ul><li> <li><ul>",
+            "summary": "",
+            "exam": {
+                "name": "Chapter Test",
+                "time": "15m",
+                "max": 10,
+                "random": true,
+                "catalog": {
+                    "1": 1,
+                    "2": 2,
+                    "3": 3,
+                    "4": 4,
+                    "5": 5
+                }
+            }
+        },
+        {
+            "id": 11,
+            "name": "ශාකවල ප්‍රධාන ජෛව ක්‍රියාවලි",
+            "icon": "course11.svg",
+            "objective": "<ul><li> <li><ul>",
+            "summary": "",
+            "exam": {
+                "name": "Chapter Test",
+                "time": "15m",
+                "max": 10,
+                "random": true,
+                "catalog": {
+                    "1": 1,
+                    "2": 2,
+                    "3": 3,
+                    "4": 4,
+                    "5": 5
+                }
+            }
+        },
+        {
+            "id": 12,
+            "name": "ජීවීන්ගේ ජීවන චක්‍ර",
+            "icon": "course11.svg",
+            "objective": "<ul><li> <li><ul>",
+            "summary": "",
+            "exam": {
+                "name": "Chapter Test",
+                "time": "15m",
+                "max": 10,
+                "random": true,
+                "catalog": {
+                    "1": 1,
+                    "2": 2,
+                    "3": 3,
+                    "4": 4,
+                    "5": 5
+                }
+            }
+        },
+        {
+            "id": 13,
+            "name": "ආහාර පරිරක්ෂණය",
+            "icon": "course11.svg",
+            "objective": "<ul><li> <li><ul>",
+            "summary": "",
+            "exam": {
+                "name": "Chapter Test",
+                "time": "15m",
+                "max": 10,
+                "random": true,
+                "catalog": {
+                    "1": 1,
+                    "2": 2,
+                    "3": 3,
+                    "4": 4,
+                    "5": 5
+                }
+            }
+        },
+        {
+            "id": 14,
+            "name": "සෞරග්‍රහ මණ්ඩලය ආශ්‍රිත සංසිද්ධි හා ගවේෂණ",
+            "icon": "course11.svg",
+            "objective": "<ul><li> <li><ul>",
+            "summary": "",
+            "exam": {
+                "name": "Chapter Test",
+                "time": "15m",
+                "max": 10,
+                "random": true,
+                "catalog": {
+                    "1": 1,
+                    "2": 2,
+                    "3": 3,
+                    "4": 4,
+                    "5": 5
+                }
+            }
+        },
+        {
+            "id": 15,
+            "name": "ස්වභාවික ආපදා",
+            "icon": "course11.svg",
+            "objective": "<ul><li> <li><ul>",
+            "summary": "",
+            "exam": {
+                "name": "Chapter Test",
+                "time": "15m",
+                "max": 10,
+                "random": true,
+                "catalog": {
+                    "1": 1,
+                    "2": 2,
+                    "3": 3,
+                    "4": 4,
+                    "5": 5
+                }
+            }
+        }
+        
+    ]
+}

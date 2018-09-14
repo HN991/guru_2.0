@@ -1,0 +1,458 @@
+{
+    "_id": "chapter_1",
+    "units": [
+        {
+            "id": 1,
+            "name": " ක්ෂුද්‍ර ජීවීන්ගේ වැදගත්කම ",
+            "color": "#ff0000",
+            "lessons": [
+                {
+                    "id": 1,
+                    "color": "#62ff00",
+                    "name": "හැඳින්වීම",
+                    "exam": [
+                        {
+                            "id": "1",
+                            "name": "Question Paper ",
+                            "data": {
+                                "url": "quiz\/question_bank.xml"
+                            }
+                        }
+                    ],
+                    "shortnote": 1,
+                    "textbook": "1_1",
+                    "activity": [], 
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "ප්‍රවේශය",
+                            "adaptive": true,
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_01.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "2",
+                            "adaptive": true,
+                            "name": "ක්ෂුද්‍ර ජීවීන්ගේ වැදගත්කම - හැඳින්වීම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_02.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "3",
+                            "adaptive": true,
+                            "name": "පාඩම් ප්‍රවේශය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_03.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        }                      
+                        
+                    ]
+                },
+                {
+                    "id": 2,
+                    "color": "#62ff00",
+                    "name": "ක්ෂුද්‍ර ජීවීන්",
+                    "exam": [],
+                    "shortnote": 2,
+                    "textbook": "1_2",
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "හැඳින්වීම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_04.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+
+                        {
+                            "id": "2",
+                            "name": "ක්‍රියාකාරකම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_05.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        
+                        {
+                            "id": "3",
+                            "name": "ලේවන් හුක්ගේ අන්වීක්ෂය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_06.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+
+                        {
+                            "id": "4",
+                            "name": "ක්ෂුද්‍ර ජීවී කාණ්ඩ",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_07.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+
+                        {
+                            "id": "5",
+                            "name": "සුලබ ක්ෂුද්‍ර ජීවීන්",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_08.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        }
+
+
+                                               
+                    ]
+                },
+                {
+                    "id": 3,
+                    "color": "#ff0000",
+                    "name": "ක්ෂුද්‍ර ජීවීන් ආහාර මත ඇති කරන බලපෑම",
+                    "exam": [],
+                    "shortnote": 3,
+                    "textbook": "1_3",
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "ආහාර නරක් වීම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_09.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "2",
+                            "name": "ආහාර නිෂ්පාදනය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_10.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+
+                        {
+                            "id": "3",
+                            "name": "ක්‍රියාකාරකම ",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_11.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+
+                        {
+                            "id": "4",
+                            "name": "ක්ෂුද්‍ර ජීවී වර්ධනයට බලපාන සාධක",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_12.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+
+                        {
+                            "id": "5",
+                            "name": "ක්ෂුද්‍ර ජීවී ක්‍රියාකාරීත්වය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_13.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+
+                       {
+                            "id": "6",
+                            "name": "ක්ෂුද්‍ර ජීවී ක්‍රියාකාරීත්වයට බලපාන සාධක",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_14.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        }                    
+                        
+                    ]
+                },
+                {
+                    "id": 4,
+                    "color": "#62ff00",
+                    "name": "ක්ෂුද්‍ර ජීවීන් මඟින් මිනිසාට හා මිනිස් ක්‍රියාකාරකම්වලට ඇතිවන බලපෑම",
+                    "exam": [],
+                    "shortnote": 4,
+                    "textbook": "1_4",
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "හැඳින්වීම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_15.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+
+                        {
+                            "id": "2",
+                            "name": "ක්ෂුද්‍ර ජීවීන්ගේ හිතකර බලපෑම්",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_16.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+
+                        {
+                            "id": "3",
+                            "name": "ක්ෂුද්‍ර ජීවීන්ගේ අහිතකර බලපෑම්",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_17.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+
+                        {
+                            "id": "4",
+                            "name": "ක්ෂුද්‍ර ජීවීන් නිසා මිනිසාට වැළඳෙන රෝග - හැඳින්වීම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_18.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+
+                        {
+                            "id": "5",
+                            "name": "වෛරස මගින් මිනිසාට වැළඳෙන රෝග",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_19.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+
+                        {
+                            "id": "6",
+                            "name": "බැක්ටීරියා, ප්‍රොටෝසෝවා සහ දිලීර මගින් මිනිසාට වැළඳෙන රෝග",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_20.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        }
+                        
+                    ]
+                },
+                {
+                    "id": 5,
+                    "color": "#62ff00",
+                    "name": "ක්ෂුද්‍ර ජීවීන් මඟින් ශාක හා සතුන්ට වැළඳෙන රෝග",
+                    "exam": [],
+                    "shortnote": 4,
+                    "textbook": "1_8",
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "සතුන්ට වැළඳෙන රෝග",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_21.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+
+                        {
+                            "id": "2",
+                            "name": "ශාකවලට වැළඳෙන රෝග",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_22.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        }                       
+                    ]
+                },
+
+                {
+                    "id": 6,
+                    "color": "#62ff00",
+                    "name": "අජීවී පෘෂ්ඨ මත වර්ධනයවන ක්ෂුද්‍ර ජීවීන් ",
+                    "exam": [],
+                    "shortnote": 4,
+                    "textbook": "1_8",
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "අජීවී පෘෂ්ඨ මත වර්ධනයවන ක්ෂුද්‍ර ජීවීන් ",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_23.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        }                       
+                    ]
+                },
+
+                {
+                    "id": 7,
+                    "color": "#62ff00",
+                    "name": "සාරාංශය",
+                    "exam": [],
+                    "shortnote": 4,
+                    "textbook": "1_8",
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "සාරාංශය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_24.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        }                       
+                    ]
+                },
+
+                {
+                    "id": 8,
+                    "color": "#ff0000",
+                    "name": "ක්‍රියාකාරකම ",
+                    "hide": false,
+                    "exam": [],
+                    "shortnote": 7,
+                    "textbook": "1_",
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "ක්‍රියාකාරකම ",
+                            "type": "activity",
+                            "activity": true,
+                            "data": {
+                                "id": "Slide_25",
+                                "url": "html5\/Slide_25\/Slide_25.js",
+                                "call": "Slide_25"
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
