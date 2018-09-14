@@ -146,13 +146,13 @@ export class HeaderComponent {
     this.iconService.addSvgIcon('s_exam', 'assets/icons/s_test.svg');
     this.iconService.addSvgIcon('s_lesson', 'assets/icons/s_lesson-section.svg');
     this.iconService.addSvgIcon('s_shortnotes', 'assets/icons/s_shortnotes.svg');
-    this.iconService.addSvgIcon('s_textbook', 'assets/icons/s_textbook.svg');
+    //this.iconService.addSvgIcon('s_textbook', 'assets/icons/s_textbook.svg');
     this.iconService.addSvgIcon('s_acti', 'assets/icons/s_acti.svg');
 
     this.iconService.addSvgIcon('tb_bookmark', 'assets/icons/tb_bookmark.svg');
     this.iconService.addSvgIcon('tb_tags', 'assets/icons/tb_tags.svg');
     this.iconService.addSvgIcon('tb_summary', 'assets/icons/tb_summary.svg');
-    this.iconService.addSvgIcon('tb_textbook', 'assets/icons/tb_textbook.svg');
+    this.iconService.addSvgIcon('tb_notebook', 'assets/icons/tb_notebook.svg');
     this.iconService.addSvgIcon('tb_overlay', 'assets/icons/tb_overlay.svg');
     this.iconService.addSvgIcon('tb_notebookfill', 'assets/icons/tb_notebookfill.svg');
 

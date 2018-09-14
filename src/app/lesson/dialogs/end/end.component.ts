@@ -45,7 +45,7 @@ export class EndComponent implements OnInit {
     [MessageService.get('short_note'), 'shortnotes.gif', 'shortnote'],
     [MessageService.get('activity'), 'activity.gif', 'activity'],
     [MessageService.get('lesson_unit'), 'lesson-section.gif', 'lesson'],
-    [MessageService.get('text_book'), 'textbook.gif', 'textbook'],
+    //[MessageService.get('text_book'), 'textbook.gif', 'textbook'],
   ];
   newButtons = [];
 

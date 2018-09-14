@@ -31,7 +31,7 @@ declare var SVGRect;
 })
 export class HomeComponent implements AfterViewInit {
 
-  @ViewChild('video') video;
+  //@ViewChild('video') video;
   @Input() view:boolean;
   chapters;
   subscriptions = [];
@@ -69,9 +69,9 @@ export class HomeComponent implements AfterViewInit {
       this.view = window['mobilecheck']();
       this.changeDetectorRef.markForCheck();
       
-      this.video.nativeElement.addEventListener('loadeddata', () => {
+      /* this.video.nativeElement.addEventListener('loadeddata', () => {
         if (!window['mobilecheck']()) this.video.nativeElement.style.display = 'block'; 
-      }, false);
+      }, false); */
       
       this.pageService.updatePageTitle('');
       this.subscriptions.push(this.pageService.common.subscribe((e)=>{

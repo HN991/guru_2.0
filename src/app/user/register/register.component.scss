@@ -1,13 +1,9 @@
-@import '~@angular/material/theming';
-$primary: mat-palette($mat-blue, 800);
-
 #register-form {
-  background-color: mat-color($primary);
   background-image: url("../../../assets/images/login-bg.png");
   background-repeat: no-repeat;
   //background-size: cover;
-  background-position-x: left;
-  background-position-y: bottom;
+  background-position-x: 10%;
+  background-position-y: 90%;
   display: table;
   display: -moz-inline-grid;
   text-align: center;

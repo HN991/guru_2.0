@@ -141,13 +141,7 @@ ngx-charts-line-chart {
   font-family: 'Malithi Web', 'Sundaram', RobotoDraft, Roboto, "Helvetica Neue", sans-serif;
   //transition: all .4s;
 }
-
-button {
-  span {
-    transition: color 0s !important;
-  }
-}
-
+ 
 .mce-container * {
   transition: none;
 }
@@ -157,9 +151,9 @@ md-list-item /deep/ .mat-list-item-content * {
 
 .mat-list-item-content {
   font-family: 'Malithi Web', RobotoDraft, Roboto, "Helvetica Neue", sans-serif !important;
-  transition: color 0s !important;
+  transition: color 0ms !important;
   /deep/ * {
-    transition: color 0s !important;
+    transition: color 0ms !important;
   }
 }
 

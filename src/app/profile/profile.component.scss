@@ -194,11 +194,7 @@
       .mat-list-item {
         border-top: 1px solid #DDDDDD;
         cursor: pointer;
-
-        /* &, *, /deep/ * {
-          transition: color 0s !important;
-        } */
-
+        
         &:hover, &.active {
           background-color: #6739b7;
           color: #ffffff;

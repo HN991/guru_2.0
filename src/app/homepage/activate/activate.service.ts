@@ -29,8 +29,8 @@ export class ActivateService {
       let serialId:any;
       try {
         decode    = this.Decrypt(serial);
-        course    = parseInt(decode.substring(0, 3));
-        serialId  = parseInt(decode.substring(3));
+        course    = parseInt(decode.substring(0, 2));
+        serialId  = parseInt(decode.substring(2));
       } catch (error) {
         console.log(error);        
         reject(error);

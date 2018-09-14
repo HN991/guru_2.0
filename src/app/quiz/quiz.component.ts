@@ -139,9 +139,11 @@ export class QuizComponent implements OnInit, OnDestroy {
         this.updateResultView();
       });
     });
-    let viewHeight:any =document.getElementById("view").clientHeight;
-    let slideView:any = document.getElementById("slide-view");
-    slideView.style.minHeight =viewHeight+"px";
+    setTimeout(() => {
+      let viewHeight:any =document.getElementById("view").clientHeight;
+      let slideView:any = document.getElementById("slide-view");
+      slideView.style.minHeight =viewHeight+"px";
+    }, 100);
   }
 
   startQuiz(){

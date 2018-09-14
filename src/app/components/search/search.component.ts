@@ -62,7 +62,7 @@ export class SearchComponent implements OnInit {
     let kw = this.keywords.indexOf(search_txt);
     if (kw > -1){
       switch (this.keywords[kw]){
-        case "textbook":
+        /* case "textbook":
           for (const key in this.meta_json) {
             if (this.meta_json.hasOwnProperty(key)) {
               const element = this.meta_json[key];
@@ -73,7 +73,7 @@ export class SearchComponent implements OnInit {
               }
             }
           }
-          break;
+          break; */
         case "shortnote":
           for (const key in this.meta_json) {
             if (this.meta_json.hasOwnProperty(key)) {
@@ -99,7 +99,7 @@ export class SearchComponent implements OnInit {
             this.search_list.push({ name: `${element.name} (${MessageService.get('short_note')})`, link: `shortnote/${element.url}`, icon: 'assets/icons/s_shortnotes.png', class:'padding' });
           } else if (element.hasOwnProperty('is_lesson')){
             this.search_list.push({ name: element.name, link: element.link, icon: 'assets/icons/s_lesson-section.png', class:'padding' });
-            this.search_list.push({ name: `${element.name} (${MessageService.get('text_book')})`, class:'padding', link: `textbook/${element.url}`, icon: 'assets/icons/s_textbook.png' });
+            /* this.search_list.push({ name: `${element.name} (${MessageService.get('text_book')})`, class:'padding', link: `textbook/${element.url}`, icon: 'assets/icons/s_textbook.png' }); */
             this.search_list.push({ name: `${element.name} (${MessageService.get('activity')})`, class:'padding', link: `activities/${element.url}`, icon: 'assets/icons/s_acti.png' });
           } else if (element.hasOwnProperty('is_content')){
             this.search_list.push({ name: element.name, link: element.link, icon: 'assets/icons/s_lesson-section.png', class:'padding' });

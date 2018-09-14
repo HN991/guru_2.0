@@ -37,7 +37,8 @@
 
         <!--<span class="vertical-line"></span>-->
 
-        </span>
+      </span>
+      <span class="vertical-line"></span>
 
       <div class="breadcrumb">
         <div *ngIf="breadCrumb">
@@ -51,9 +52,9 @@
       </div>
 
       <!--<form class="example-form">-->
-      <!--<md-input-container class="example-full-width">-->
-      <!--<input mdInput placeholder="Favorite food" type="search">-->
-      <!--</md-input-container>-->
+        <!--<md-input-container class="example-full-width">-->
+        <!--<input mdInput placeholder="Favorite food" type="search">-->
+        <!--</md-input-container>-->
       <!--</form>form-->
 
       <span class="vertical-line"></span>
@@ -102,8 +103,8 @@
             <button md-icon-button (click)="gotoShortnotes()" tapSound="lesson"
                     mdTooltip="{{messageService.get('short_note')}} "><img
               src="assets/icons/s_shortnotes.png"/></button>
-            <button md-icon-button (click)="gotoTextBook()" tapSound="lesson"
-                    mdTooltip="{{messageService.get('text_book')}}"><img src="assets/icons/s_textbook.png"/></button>
+            <!-- <button md-icon-button (click)="gotoTextBook()" tapSound="lesson"
+                    mdTooltip="{{messageService.get('text_book')}}"><img src="assets/icons/s_textbook.png"/></button> -->
             <button md-icon-button (click)="gotoActivitiy()" tapSound="lesson"
                     mdTooltip="{{messageService.get('activity')}}"><img src="assets/icons/s_acti.png"/></button>
           </span>
@@ -178,7 +179,7 @@
                                                                               svgIcon="tb_bookmark"></md-icon></button>
 
           <button md-icon-button *ngIf="showAddNote" (click)="textbook()" tapSound="lesson" mdTooltip="{{messageService.get('add_note')}}"><md-icon
-            class="primary-color" svgIcon="tb_textbook"></md-icon></button>
+            class="primary-color" svgIcon="tb_notebook"></md-icon></button>
         <!--<button md-icon-button (click)="home()"><md-icon class="tc-blue-500">local_offer</md-icon></button>
         <button md-icon-button (click)="home()"><md-icon class="tc-blue-500">subject</md-icon></button>
         <button md-icon-button (click)="home()"><md-icon class="tc-blue-500">book</md-icon></button>

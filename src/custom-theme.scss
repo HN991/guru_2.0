@@ -44,23 +44,23 @@
   }
 
   .btn-unit {
+    * {
+      background: transparent;
+    }
     &:hover {
-      &, span {
-        background-color: mat-color($hoverprimary) !important;
+      background-color: mat-color($hoverprimary) !important;
+      color: #ffffff !important;
+
+      * {
         font-weight: 600;
+        background: transparent;
         color: #ffffff !important;
-      }
-      p {
-        font-weight: 600;
-        color: #ffffff !important;
-        background: none;
       }
     }
   }
 
   .extra-buttons {
     button {
-
       &:hover {
         background-color: mat-color($hoverprimary) !important;
         color: #ffffff;

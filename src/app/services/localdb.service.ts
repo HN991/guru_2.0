@@ -1,10 +1,7 @@
-import { NgZone, Injectable, EventEmitter } from '@angular/core';
 import { PouchDBService } from './pouchdbservice.service';
-import 'rxjs/add/operator/toPromise'
-
 import { AppDefaultsService } from './app-defaults.service';
-import { Common } from './common';
 import { environment } from '../../environments/environment';
+import 'rxjs/add/operator/toPromise'
 
 export class localDB extends PouchDBService {
   data: any = false;
@@ -12,7 +9,7 @@ export class localDB extends PouchDBService {
 
   constructor() {
     super();
-    this.databaseName = environment.grade + "_" + environment.lang + "_"+environment.subject+"_local_system";
+    this.databaseName = environment.grade + "_" + environment.lang + "_"+environment.subject;
     this.dbReadOnly = false;
     this.init();
   }
