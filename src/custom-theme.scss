@@ -5,9 +5,9 @@
 
 @mixin mat-icon-theme($theme) {
 
-  $primary: mat-palette($mat-blue, DEFULT);
-  $hoverprimary: mat-palette($mat-blue, hover);
-  $notebookprimary: mat-palette($mat-blue, notebook_hover);
+  $primary: mat-palette($mat-blue, 800);
+  $hoverprimary: mat-palette($mat-blue, 800);
+  $notebookprimary: mat-palette($mat-blue, 800);
   $accent: mat-palette($mat-grey, 0);
   $Black: mat-palette($mat-grey, 900);
   $warn: mat-palette($mat-deep-orange, 600);
