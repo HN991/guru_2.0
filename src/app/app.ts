@@ -186,6 +186,10 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
       script.innerHTML = 'function sendToApp(data){window[\'messageHandler\'].zone.run(() => {window[\'messageHandler\'].component.send(data);})}';
       document.getElementsByTagName('head')[0].appendChild(script);
     */
+
+    setTimeout(function() {
+      (<any>navigator).splashscreen.hide();
+    }, 1000);
   }
 
   prepaireApp(){

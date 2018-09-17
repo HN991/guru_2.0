@@ -8,6 +8,7 @@ export const environment = {
   textbook1: 243,
   textbook2: 246,
   strings: {
+    'mainHeaderTxt': '8 වසර විද්‍යාව',
     'error': 'தவறுள்ளது',
     'success': 'வெற்றிகரமான நிறைவு',
     'quit': 'வெளியேறு',

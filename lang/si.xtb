@@ -16,6 +16,7 @@
 ]>
 <translationbundle lang="si">
   <translation id="appTitle" meaning="Main title text">8 වසර විද්‍යාව</translation>
+  <translation id="mainHeaderTxt" meaning="Main header text">8 වසර විද්‍යාව</translation>
 
   <translation id="dialogParaTxt" desc="Dialog text" meaning="ng2.template">පොත් සළකුණ</translation>
   <translation id="dialogBtnTxt1" desc="Button text" meaning="ng2.template">එක් කරන්න</translation>
@@ -90,7 +91,6 @@
   <translation id="loginPwdTxt" meaning="Password text">මුරපදය</translation>
   <translation id="dialogBkmarkNameTxt" meaning="Dialog bookmark name text">නම</translation>
   <translation id="finalExam" meaning="Final Exam">අවසන් පරීක්ෂණය</translation>
-  <translation id="mainHeaderTxt" meaning="Main header text">පළමු සුහුරු පෙළපොත වෙත සාදරයෙන් පිළිගනිමු</translation>
   <translation id="profilePrgrsTabText" meaning="Progress text">ප්‍රගතිය</translation>
 
   <translation id="gamificText1" desc="gamification" meaning="">පාඩම් පරිශීලනය, ප්‍රශ්න වලට පිළිතුරු සැපයීමට උත්සහ කිරීම, ක්‍රියාකාරකම්වල නිරතවීම වැනි ක්‍රියාවන් සඳහා ස්වයංක්‍රීයව ලකුණු ප්‍රදානය කෙරෙනු ඇත.</translation>

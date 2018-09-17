@@ -40,7 +40,9 @@
         "prod": "environments/environment.ts",
         "en": "environments/environment.en.ts",
         "si": "environments/environment.si.ts",
-        "ti": "environments/environment.ti.ts"
+        "ti": "environments/environment.ti.ts",
+        "si-g8": "environments/environment.si-g8-science.ts",
+        "si-g6": "environments/environment.si-g6-maths.ts"
       }
     }
   ],
