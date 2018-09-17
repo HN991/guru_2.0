@@ -3,11 +3,115 @@
 
 @include mat-core();
 
+/* For use in src/lib/core/theming/_palette.scss */
+$md-guruscience: (
+    50 : #eaecf5,
+    100 : #cbcfe6,
+    200 : #a9afd6,
+    300 : #878ec5,
+    400 : #6d76b8,
+    500 : #535eac,
+    600 : #4c56a5,
+    700 : #424c9b,
+    800 : #394292,
+    900 : #293182,
+    A100 : #c6cbff,
+    A200 : #939cff,
+    A400 : #606dff,
+    A700 : #4755ff,
+    contrast: (
+        50 : #000000,
+        100 : #000000,
+        200 : #000000,
+        300 : #000000,
+        400 : #ffffff,
+        500 : #ffffff,
+        600 : #ffffff,
+        700 : #ffffff,
+        800 : #ffffff,
+        900 : #ffffff,
+        A100 : #000000,
+        A200 : #000000,
+        A400 : #ffffff,
+        A700 : #ffffff,
+    )
+);
+
+/* For use in src/lib/core/theming/_palette.scss */
+$md-guruenglish: (
+    50 : #f4e6e6,
+    100 : #e3c1c2,
+    200 : #d09799,
+    300 : #bd6d70,
+    400 : #ae4e51,
+    500 : #a02f32,
+    600 : #982a2d,
+    700 : #8e2326,
+    800 : #841d1f,
+    900 : #731213,
+    A100 : #ffa8a9,
+    A200 : #ff7577,
+    A400 : #ff4244,
+    A700 : #ff292b,
+    contrast: (
+        50 : #000000,
+        100 : #000000,
+        200 : #000000,
+        300 : #000000,
+        400 : #ffffff,
+        500 : #ffffff,
+        600 : #ffffff,
+        700 : #ffffff,
+        800 : #ffffff,
+        900 : #ffffff,
+        A100 : #000000,
+        A200 : #000000,
+        A400 : #ffffff,
+        A700 : #ffffff,
+    )
+);
+
+/* For use in src/lib/core/theming/_palette.scss */
+$md-gurumaths: (
+    50 : #e4f9f7,
+    100 : #bcf0eb,
+    200 : #90e6dd,
+    300 : #63dccf,
+    400 : #41d5c5,
+    500 : #20cdbb,
+    600 : #1cc8b5,
+    700 : #18c1ac,
+    800 : #13baa4,
+    900 : #0bae96,
+    A100 : #dbfff9,
+    A200 : #a8fff0,
+    A400 : #75ffe8,
+    A700 : #5cffe3,
+    contrast: (
+        50 : #000000,
+        100 : #000000,
+        200 : #000000,
+        300 : #000000,
+        400 : #000000,
+        500 : #000000,
+        600 : #000000,
+        700 : #000000,
+        800 : #000000,
+        900 : #ffffff,
+        A100 : #000000,
+        A200 : #000000,
+        A400 : #000000,
+        A700 : #000000,
+    )
+);
+
+$base-color: $md-gurumaths;
+
 @mixin mat-icon-theme($theme) {
 
-  $primary: mat-palette($mat-blue, 800);
-  $hoverprimary: mat-palette($mat-blue, 800);
-  $notebookprimary: mat-palette($mat-blue, 800);
+  $primary: mat-palette($base-color, 900);
+  $hoverprimary: mat-palette($base-color, 500);
+  $notebookprimary: mat-palette($base-color, 500);
   $accent: mat-palette($mat-grey, 0);
   $Black: mat-palette($mat-grey, 900);
   $warn: mat-palette($mat-deep-orange, 600);
