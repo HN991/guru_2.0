@@ -74,8 +74,6 @@ export class HomeComponent implements AfterViewInit {
 
       //if (!LogginService.isLogged()) return;
 
-      this.changeDetectorRef.detectChanges();
-
       if ((window['firsttime_dialog'] == undefined || window['firsttime_dialog'] !== false))
         this.userDB.get('firsttime_dialog').then((res:any)=>{
             if (
