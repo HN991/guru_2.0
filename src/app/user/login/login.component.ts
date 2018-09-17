@@ -27,7 +27,7 @@ export class LoginComponent implements OnInit {
   }
 
   ngOnInit() {
-
+    this.changeRef.detectChanges();
   }
 
   login(){
