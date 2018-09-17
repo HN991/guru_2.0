@@ -396,6 +396,9 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     /*this.http.get('assets/app.json').toPromise().then(response => {
         this.header.data.settings = response.json();
     });*/
+    setTimeout(function() {
+      (<any>navigator).splashscreen.hide();
+    }, 1000);
   }
 
   ngAfterViewChecked() {
