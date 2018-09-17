@@ -1,5 +1,5 @@
 import { Component, NgZone, ComponentFactoryResolver, ViewChild,
-    AfterViewInit, AfterViewChecked, OnChanges, OnInit } from '@angular/core';
+    AfterViewInit, AfterViewChecked, OnChanges, OnInit, ChangeDetectorRef } from '@angular/core';
 import { Router, NavigationEnd } from '@angular/router';
 import { Headers, Http } from '@angular/http';
 import { environment } from '../environments/environment';
@@ -83,6 +83,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     private appDefaultsService: AppDefaultsService,
     private bookmarkService: BookmarkService,
     private tagsService: TagsService,
+    private changeRef: ChangeDetectorRef,
     private router: Router,
     private pageService: PageService,
     private chapterListService: ChapterListService,
@@ -143,7 +144,6 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
         this.router.navigate(['login']);
       }
     });
-
   }
 
 
@@ -168,7 +168,6 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
       this.router.navigate(['login']);
     });
 
-
     //Registering messageing service
     /*     console.log('Registering messageing service');
       window['messageHandler'] = {
@@ -183,6 +182,11 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
       script.innerHTML = 'function sendToApp(data){window[\'messageHandler\'].zone.run(() => {window[\'messageHandler\'].component.send(data);})}';
       document.getElementsByTagName('head')[0].appendChild(script); 
     */
+
+    (<any>navigator).splashscreen.hide();
+
+    this.changeRef.detectChanges();
+
   }
 
   prepaireApp(){
@@ -389,9 +393,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     /*this.http.get('assets/app.json').toPromise().then(response => {
         this.header.data.settings = response.json();
     });*/
-    setTimeout(function() {
-      (<any>navigator).splashscreen.hide();
-    }, 1000);
+
   }
 
   ngAfterViewChecked() {
