@@ -41,8 +41,9 @@
         "en": "environments/environment.en.ts",
         "si": "environments/environment.si.ts",
         "ti": "environments/environment.ti.ts",
-        "si-g8": "environments/environment.si-g8-science.ts",
-        "si-g6": "environments/environment.si-g6-maths.ts"
+        "si-g8-science": "environments/environment.si-g8-science.ts",
+        "si-g6-maths": "environments/environment.si-g6-maths.ts",
+        "en-g7-english": "environments/environment.si-g7-english.ts"
       }
     }
   ],
