@@ -31,7 +31,6 @@ declare var SVGRect;
 })
 export class HomeComponent implements AfterViewInit {
 
-  //@ViewChild('video') video;
   @Input() view:boolean;
   chapters;
   subscriptions = [];
@@ -49,20 +48,12 @@ export class HomeComponent implements AfterViewInit {
     public messageService: MessageService
   ){
 
-    // UserdbService.getInstance().then((inst:UserdbService)=>{
-    //   this.userDB = inst;
-    // }).catch(r=>console.log(r));
     ChapterListService.AllChapters().then((chaps:Chapter[])=>{
       this.chapters = chaps;
       this.changeDetectorRef.markForCheck();
     });
     this.learningPointsService.init();
-    
-    /* this.subscriptions.push(LogginService.loginEvent.subscribe(r=>{
-      
-    })); */
   }
-
 
   ngAfterViewInit(){
     setTimeout(()=>{
@@ -95,11 +86,11 @@ export class HomeComponent implements AfterViewInit {
 
   showDialog(doc = undefined){
     setTimeout(()=>{
-      let cmpdata = {width:'auto', height:'auto'};
+      let cmpdata = {width:'auto', height:'auto', panelClass:"app-intro-dialog"};
       if (window['mobilecheck']()){
         cmpdata.height = "80vh";
       } else {
-        cmpdata.width = "80vw";
+        cmpdata.width = "67vw";
       }
       
       let dialogRef = this.dialog.open(IntroComponent, cmpdata);

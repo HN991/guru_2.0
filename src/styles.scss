@@ -1,26 +1,5 @@
 @import '~@angular/material/theming';
-@import "custom-theme";
-@import '~@covalent/core/theming/all-theme';
-
-@include mat-core();
-
-$primary: mat-palette($base-color, 900);
-$accent: mat-palette($mat-amber, 800, A100, A400);
-$warn: mat-palette($mat-deep-orange, 600);
-$theme: mat-light-theme($primary, $accent, $warn);
-
-// Include theme styles for core and each component used in your app.
-// Alternatively, you can import and @include the theme mixins for each component
-// that you are using.
-@include angular-material-theme($theme);
-@include covalent-theme($theme);
-
-// Define an alternate dark theme.
-/*$amber-primary: mat-palette($mat-light-blue, 700);
-$amber-accent:  mat-palette($mat-amber, A200, A100, A400);
-$amber-warn:    mat-palette($mat-red, 600);
-$amber-theme:   mat-dark-theme($amber-primary, $amber-accent, $amber-warn);
-@include mat-checkbox-theme($amber-theme);*/
+@import "mat";
 
 // Active icon color in list nav
 md-nav-list {
@@ -34,44 +13,6 @@ md-nav-list {
     }
   }
 }
-
-// Custom theme examples
-.white-orange {
-  $primary2: mat-palette($mat-grey, 50);
-  $accent2: mat-palette($mat-orange, 800);
-  $warn2: mat-palette($mat-red, 600);
-
-  $white-orange: mat-light-theme($primary2, $accent2, $warn2);
-
-  @include angular-material-theme($white-orange);
-  @include covalent-theme($white-orange);
-}
-
-.dark-grey-blue {
-  $primary3: mat-palette($mat-blue-grey, 800);
-  $accent3: mat-palette($mat-teal, 500);
-  $warn3: mat-palette($mat-red, 600);
-
-  $dark-grey-blue: mat-dark-theme($primary3, $accent3, $warn3);
-
-  @include angular-material-theme($dark-grey-blue);
-  @include covalent-theme($dark-grey-blue);
-}
-
-.light-blue-red {
-  $primary4: mat-palette($mat-light-blue, 700);
-  $accent4: mat-palette($mat-red, 700);
-  $warn4: mat-palette($mat-deep-orange, 800);
-
-  $light-blue-red: mat-light-theme($primary4, $accent4, $warn4);
-
-  @include angular-material-theme($light-blue-red);
-  @include covalent-theme($light-blue-red);
-}
-
-/* ------------------------------------------------------------------------------- */
-$foreground: map-get($theme, foreground);
-$background: map-get($theme, background);
 
 /* ----------- IE FIX ------------ */
 /* IE9 and IE10 rule sets go here, although IE9 is dead to angular material because no flexbox */
@@ -882,3 +823,9 @@ body.ie {
   font-size: 18px;
 }
 
+.app-intro-dialog{
+  md-dialog-container, .md-dialog-container{
+    background-color: mat-color($primary) !important;
+    padding: 0  !important;
+  }
+}

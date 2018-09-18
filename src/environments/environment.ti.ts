@@ -185,8 +185,10 @@ export const environment = {
     'search' : 'தேடு',
     'help' : 'உதவி',
 
-    'textbook_loading_error': 'பக்கத்தை ஏற்றுவதில் பிழை'
+    'textbook_loading_error': 'பக்கத்தை ஏற்றுவதில் பிழை',
 
+    'activateSerial': 'Enter Serial here',
+    'activateEnterActivationCode': 'Enter Activation Key'
 
   }
 };

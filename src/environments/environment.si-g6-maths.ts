@@ -185,7 +185,10 @@ export const environment = {
     'search' : 'සෙවීම',
     'help' : 'උදව්',
 
-    'textbook_loading_error': 'පිටුව පූරණය කිරීමේ දෝෂයකි'
+    'textbook_loading_error': 'පිටුව පූරණය කිරීමේ දෝෂයකි',
+
+    'activateSerial': 'Serial එක මෙහි ඇතුලත් කරන්න',
+    'activateEnterActivationCode': 'Activation code එක මෙහි ඇතුලත් කරන්න'
 
   }
 };

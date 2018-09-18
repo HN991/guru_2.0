@@ -185,7 +185,10 @@ export const environment = {
     'search' : 'Search',
     'help' : 'Help',
 
-    'textbook_loading_error': 'Error on loading page'
+    'textbook_loading_error': 'Error on loading page',
+
+    'activateSerial': 'Enter Serial here',
+    'activateEnterActivationCode': 'Enter Activation Code'
 
   }
 };

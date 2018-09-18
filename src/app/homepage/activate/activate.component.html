@@ -6,10 +6,8 @@
   <div style="width: 100%;">
     <!-- Serial input -->
     <div *ngIf="!offlineActivation">
-      <!--<p i18n-placeholer="Dialog bookmark name text@@activateSerial">{{messageService.get('activateSerial')}}</p>-->
       <md-input-container class="example-full-width">
-        <input class="code-input" mdInput i18n-placeholer="Dialog bookmark name text@@activateSerial"
-               placeholder="{{messageService.get('activateSerial')}}" #serial/>
+        <input class="code-input" mdInput placeholder="{{messageService.get('activateSerial')}}" #serial/>
       </md-input-container>
       <button class="primary-btn active-btn" md-button (click)="tryActivationSMS(serial.value)" i18n="Button text@@ActivateButtonTitle">Activate
       </button>
@@ -21,8 +19,7 @@
       <p class="description">ඔබේ ජංගම දුරකතන සම්බන්ධතාවය <b>Dialog</b> නම් 445 ටද, <b>Mobitel</b> නම් 477 ටද මෙම කේත අංකය යොදා
         <b>SMS</b> කරන්න, එවිට ඔබේ ජංගම දුරකතනයට ලැබෙන <b>Password</b> එක භාවිතා කර විෂය සක‍්‍රීය කරගන්න.</p>
       <md-input-container class="example-full-width">
-        <input mdInput i18n-placeholer="Dialog activation name text@@activateEnterActivationCode"
-               placeholder="{{messageService.get('activateEnterActivationCode')}}" #actKey/>
+        <input mdInput placeholder="{{messageService.get('activateEnterActivationCode')}}" #actKey/>
       </md-input-container>
       <button  md-raised-button tapSound="button" (click)="tryOfflineActivation(actKey.value)" i18n="Button text@@ActivateButtonTitle">Activate
       </button>

@@ -16,8 +16,7 @@
 ]>
 <translationbundle lang="si">
   <translation id="appTitle" meaning="Main title text">8 වසර විද්‍යාව</translation>
-  <translation id="mainHeaderTxt" meaning="Main header text">8 වසර විද්‍යාව</translation>
-  <translation id="ActivateButtonTitle" meaning="Button text">8 වසර විද්‍යාව</translation>
+  <translation id="ActivateButtonTitle" meaning="Button text">සක්‍රිය කරන්න</translation>
 
   <translation id="dialogParaTxt" desc="Dialog text" meaning="ng2.template">පොත් සළකුණ</translation>
   <translation id="dialogBtnTxt1" desc="Button text" meaning="ng2.template">එක් කරන්න</translation>

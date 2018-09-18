@@ -16,6 +16,7 @@
 ]>
 <translationbundle lang="ta">
   <translation id="appTitle" meaning="Main title text">Textbook</translation>
+  <translation id="mainHeaderTxt" meaning="Main header text">முதல் Smart Textbook இடம் வரவேற்கிறோம்</translation>
 
   <translation id="dialogParaTxt" desc="Dialog text" meaning="ng2.template">நூல் பக்க அடையாளம்</translation>
   <translation id="dialogBtnTxt1" desc="Button text" meaning="ng2.template">சேர்க்கவும்</translation>
@@ -91,7 +92,6 @@
   <translation id="loginPwdTxt" meaning="Password text">இரகசியச் சொல்</translation>
   <translation id="dialogBkmarkNameTxt" meaning="Dialog bookmark name text">பெயர்</translation>
   <translation id="finalExam" meaning="Final Exam">இறுதி பரீட்சை</translation>
-  <translation id="mainHeaderTxt" meaning="Main header text">முதல் Smart Textbook இடம் வரவேற்கிறோம்</translation>
   <translation id="profilePrgrsTabText" meaning="Progress text">செயற்பாடு</translation>
 
 

@@ -188,9 +188,8 @@ export const environment = {
 
     'textbook_loading_error': 'පිටුව පූරණය කිරීමේ දෝෂයකි',
 
-    'activateSerial': 'Enter activation code here',
-    'activateEnterSerial': 'Enter Serial',
-    'activateEnterActivationCode': 'Enter Activation Key'
+    'activateSerial': 'Enter Serial here',
+    'activateEnterActivationCode': 'Enter Activation Code'
 
   }
 };

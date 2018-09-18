@@ -1,0 +1,17 @@
+@import '~@angular/material/theming';
+@import "../../../mat";
+
+app-intro {
+    background-color: mat-color($primary);
+    padding: 10px;
+}
+
+#app-intro{
+    .mobile{
+        flex-direction: column;
+    }
+
+    /deep/ md-checkbox .mat-checkbox-frame{
+      border-color: #fff;
+    }
+}

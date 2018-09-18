@@ -12,35 +12,27 @@ declare var body;
 export class IntroComponent implements OnInit {
 
   @ViewChild('check') check:MdCheckbox;
-
+  isMobile:boolean;
+  image:string = "intro";
+  layout:string = "row";
+  
   constructor(
     public dialogRef: MdDialogRef<IntroComponent>,
     public messageService: MessageService
-  ) { }
+  ) {
+    if (window['mobilecheck']()){
+      this.isMobile = true; 
+      this.layout = "column";
+      this.image = "intro-mobile"
+    }
+  }
 
   ngOnInit() {
+    
   }
 
   ngAfterViewInit(){
-    setTimeout(()=>{
-      const bg: HTMLDivElement = <HTMLDivElement>document.getElementById('app-intro');
-      let appintroparent = bg.parentElement.parentElement;
-      appintroparent.style.backgroundColor = '#62b5f7';
-
-      appintroparent.style.padding = '10px';
-      
-      let tmph;
-
-      /* if (body.offsetHeight > body.offsetWidth){
-        tmph = body.offsetWidth * 0.7;
-        appintro.parentElement.style.width = tmph + "px";
-        appintro.parentElement.style.height = (tmph * 1.1) + "px";
-      } else {
-        tmph = body.offsetHeight * 0.9;
-        appintro.parentElement.style.height = tmph + "px";
-        appintro.parentElement.style.width = (tmph * 1.5) + "px";
-      } */
-    });
+  
   }
 
   close(){
