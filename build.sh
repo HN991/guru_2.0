@@ -4,7 +4,7 @@ grade=$1
 lang=$2
 theme=$3
 
-echo -e "\e[1m\e[92mGrade = $grade; Language = $lang; Theme = $theme\e[0m";
+echo -e "\e[1m\e[93mGrade = $grade; Language = $lang; Theme = $theme\e[0m";
 echo " "
 echo "----------";
 echo " "
