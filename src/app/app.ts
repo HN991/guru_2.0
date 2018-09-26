@@ -146,6 +146,12 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
         this.router.navigate(['login']);
       }
     });
+
+    document.addEventListener("deviceready", onDeviceReady, false);
+    function onDeviceReady() {
+      let nav:any = navigator;
+      nav.splashscreen.hide();
+    }
   }
 
 
@@ -314,7 +320,8 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
           this.headerCallBack('switchView');
         }, 500);
       } */
-    })
+    });
+
   }
 
   cChap = 1;
