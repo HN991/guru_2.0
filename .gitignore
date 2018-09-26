@@ -66,3 +66,5 @@ node_modules.zip
 /src/assets/*.json
 /src/assets/db/*
 admin
+
+cordova
