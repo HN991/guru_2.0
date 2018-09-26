@@ -147,11 +147,6 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
       }
     });
 
-    document.addEventListener("deviceready", onDeviceReady, false);
-    function onDeviceReady() {
-      let nav:any = navigator;
-      nav.splashscreen.hide();
-    }
   }
 
 
@@ -176,6 +171,13 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     }).catch(r=>{
       this.router.navigate(['login']);
     });
+
+
+    document.addEventListener("deviceready", onDeviceReady, false);
+    function onDeviceReady() {
+      let nav:any = navigator;
+      nav.splashscreen.hide();
+    }
 
     //Registering messageing service
     /*     console.log('Registering messageing service');
