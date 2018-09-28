@@ -1,55 +1,11 @@
 <div id="view" layout="row">
-    <div flex="10" [ngClass]="{'tc-blue-A200':canGoPrevious, 'tc-blue-grey-400':!canGoPrevious}"
+    <div class="nav" [ngClass]="{'tc-blue-A200':canGoPrevious, 'tc-blue-grey-400':!canGoPrevious}"
         class="slide-navigation prev" (click)="PreviousPage()" tapSound="button">
-        <md-icon *ngIf="this.type != 'shortnote'">arrow_back</md-icon>
+        <md-icon class="icon" *ngIf="this.type != 'shortnote'">arrow_back</md-icon>
     </div>
-    <div flex="80" class="slide-view">
+    <div class="slide-view">
         <md-spinner [ngClass]="{'hidden':loaded}"></md-spinner>
         <div style="height: 100%;" [ngClass]="{'hidden':!loaded}">
-
-            <!--<md-toolbar id="controlers">
-                <span flex>
-                    <span *ngFor="let color of colorPalette; let i = index"
-                    class="color-box"
-                    [ngClass]="{'active': i == 0}" [style.backgroundColor]="'rgb('+color+')'"
-                    (click)="colorBoxClick($event)">
-                    </span>
-                </span>
-                <span class="vr"></span>
-                <span flex style="max-width: 208px;">
-                    <md-button-toggle-group #mdgroup="mdButtonToggleGroup">
-                        <md-button-toggle id="pencil" value="pencil" [checked]="!scrollable" (change)="activate_pencil($event)">
-                            <md-icon class="tc-light-blue-300">edit</md-icon>
-                        </md-button-toggle>
-
-                        <md-button-toggle id="brush" value="brush" [checked]="!scrollable" (change)="activate_brush($event)">
-                            <md-icon class="tc-light-blue-300" svgIcon='brush'></md-icon>
-                        </md-button-toggle>
-
-                        <md-button-toggle id="erase" value="erase" [checked]="scrollable" (change)="activate_erasor($event)">
-                            <md-icon class="tc-light-blue-300">games</md-icon>
-                        </md-button-toggle>
-
-                        <md-button-toggle id="hand" value="hand" [checked]="scrollable" (change)="toggleScroll($event)">
-                            <md-icon class="tc-light-blue-300">pan_tool</md-icon>
-                        </md-button-toggle>
-                    </md-button-toggle-group>
-                </span>
-                <span class="vr"></span>
-                <span flex style="text-align: left;">
-                    <button md-icon-button (click)="undo()">
-                        <md-icon class="tc-light-blue-300">undo</md-icon>
-                    </button>
-                    <button md-icon-button (click)="redo()">
-                        <md-icon class="tc-light-blue-300">redo</md-icon>
-                    </button>
-                    <button md-icon-button (click)="clear()">
-                        <md-icon class="tc-light-blue-300">clear</md-icon>
-                    </button>
-                </span>
-            </md-toolbar>-->
-
-            <!--<span class="color-box erase" style="background-color: rgba(255,255,255,255)" (click)="colorBoxClick()"></span>-->
             <div id="canvas-wrapper" style="position: relative;" [ngClass]="iconClass">
                 <canvas id="canvas" [ngClass]="{'scroll':scrollable==true, 'hidden':this.loaderror==true}"
                     style="background-color: transparent; position: absolute; top: 0; left: 0;opacity:0.7"
@@ -66,11 +22,10 @@
                 </div>
             </div>
         </div>
-
     </div>
-    <div flex="10" [ngClass]="{'tc-blue-A200':canGoNext, 'tc-blue-grey-400':!canGoNext}"
+    <div class="nav" [ngClass]="{'tc-blue-A200':canGoNext, 'tc-blue-grey-400':!canGoNext}"
         class="slide-navigation next" (click)="nextPage()" tapSound="button">
-        <md-icon *ngIf="this.type != 'shortnote'">arrow_forward</md-icon>
+        <md-icon class="icon" *ngIf="this.type != 'shortnote'">arrow_forward</md-icon>
     </div>
 </div>
 
