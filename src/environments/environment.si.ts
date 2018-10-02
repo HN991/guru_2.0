@@ -15,7 +15,7 @@ export const environment = {
     'internet_error': 'අන්තර්ජාල දෝෂයකි',
 
     'check_internet_connection': 'ඔබගේ අන්තර්ජාල සම්බන්ධතාව පරික්ෂා කරන්න.',
-    'profile_update_succesful': 'ඔබගේ ගිණුම එක සාර්ථකව යාවත්කාලීන කරන ලදි.',
+    'profile_update_succesful': 'ඔබගේ ගිණුම සාර්ථකව යාවත්කාලීන කරන ලදි.',
     'check_username_or_password': 'ඔබගේ පරිශීලක නාමය හෝ මුර පදය වැරදි, නැවත පරික්ෂා කරන්න.',
     'registration_success': 'ඔබ සාර්ථකව ලියාපදිංචි වී ඇත. කරුණාකර පද්ධතිය වෙත පිවිසීමට ඔබේ පරිශීලක නම හා මුරපදය භාවිතා කරන්න.',
     'ask_guest_login': 'අන්තර්ජාලයට සම්බන්ධ විය නොහැක. Guest ලෙස ඔබට ලොග් වීමට අවශ්යද ?.',
