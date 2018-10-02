@@ -95,6 +95,11 @@ export class LessoninfoComponent implements OnInit {
           });
 
         } else this.initView(data);
+        if (this.lesson_item){
+          this.lesson_item.lessons = this.lessons;
+          this.lesson_item.selected = this.selectedLessonId;
+          this.lesson_item.changeRef.markForCheck();
+        }
       })
     }));
   }
