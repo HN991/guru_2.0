@@ -82,8 +82,6 @@ unameerr:any;
     this.email = (<HTMLInputElement>document.getElementById('email')).value; 
     this.school = (<HTMLInputElement>document.getElementById('school')).value; 
     this.birthday = (<HTMLInputElement>document.getElementById('bday')).value; 
-
-    this.passhint = (<HTMLInputElement>document.getElementById('hint')).value; 
     
     if(this.gradeerr ==false || this.gradeerr== ""){
       this.grade = (<HTMLInputElement>document.getElementById('grade')).value; 
@@ -105,6 +103,8 @@ unameerr:any;
       } else {
         this.pwderr = MessageService.get('password_missmatch');
       }
+
+      this.passhint = (<HTMLInputElement>document.getElementById('hint')).value; 
 
       //this.oldpwderr = '';
       //LogginService.login_test({username:uname, password:oldpassword}).then(()=>{
