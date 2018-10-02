@@ -105,9 +105,11 @@ export class LessoninfoComponent implements OnInit {
 
         this.createBreadCrumb();
 
-        this.lesson_item.lessons = this.lessons;
-        this.lesson_item.selected = this.selectedLessonId;
-        this.lesson_item.changeRef.markForCheck();
+        if (this.lesson_item){
+          this.lesson_item.lessons = this.lessons;
+          this.lesson_item.selected = this.selectedLessonId;
+          this.lesson_item.changeRef.markForCheck();
+        }
       })
     }));
   }
