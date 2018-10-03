@@ -125,6 +125,7 @@ export const environment = {
     're_password' : 'මුරපදය යළි ටයිප් කරන්න',
     'new_password' : 'නව මුරපදය',
     'pass_hint' : 'මුරපද ඉගිය',
+    'no_hint' : 'මුරපද ඉගිය හමු නොවීය',
     'register_profile' : 'ලියාපදිංචි වන්න',
     'user_name' : 'පරිශීලක නම *',
     'password' : 'මුරපදය',

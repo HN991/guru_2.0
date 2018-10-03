@@ -82,4 +82,13 @@ export class LoginComponent implements OnInit {
   register(){
     this.router.navigate(['register']);
   }
+
+  showhint(){
+    let password = (<HTMLInputElement>document.getElementById("password")).value;
+    CommonUserSettingsService.getPasswordHint(password).then((r:any)=>{
+      AlertService.info(MessageService.get('pass_hint'), r);
+    }).catch(()=>{
+      AlertService.error(MessageService.get('error'), MessageService.get('no_hint'));
+    })
+  }
 }
