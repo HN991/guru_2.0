@@ -1,24 +1,17 @@
 <div class="center">
 
-
-    <span id="info" *ngIf="!view">
-        <img src="assets/images/instruction.gif"/>
-      <!--<img *ngIf="SVGRect == 'undefined'" src="assets/instruction.gif" />
-      <div *ngIf="SVGRect != 'undefined'" style="width: 250px; height: 250px; margin: 0 auto;" id="img-instruction"></div>-->
-        <div>
-            <h3 i18n="Header text@@headerHomeTxt">The lesson that you want to refer to<br /> Choose from the lessons that are given.</h3>
-        </div>
-    </span>
+  <span id="info" *ngIf="!view">
+      <img src="assets/images/instruction.gif"/>
+      <div>
+          <h3 i18n="Header text@@headerHomeTxt">The lesson that you want to refer to<br /> Choose from the lessons that are given.</h3>
+      </div>
+  </span>
 
   <div id="allCourses" *ngIf="view && chapters !== undefined ">
     <div *ngFor="let chapter of chapters" style="display: inline-flex;" class="chapwrap" >
       <div md-raised-button *ngIf="chapter"
             (click)="chapterClick(chapter.id)"
             class="btn-chapter" tapSound="button">
-        <!--<div layout="row" style="margin-top: 0px">-->
-          <!--<div style="width: 20%; margin-top: 0px"> <img src="assets/icons/{{chapter.icon}}"/></div>-->
-        <!--<div style="width: 80%; margin-top: 0px"><p>{{chapter.name}}</p></div>-->
-          <!--</div>-->
         <img src="assets/icons/{{chapter.icon}}"/>
         <p>{{chapter.name}}</p>
       </div>
@@ -30,7 +23,6 @@
         <p i18n="Final Exam@@finalExam" style="color: #ffffff">Final Examination</p>
       </div>
     </div>
-
   </div>
 
   <!-- <video #video loop autoplay style="display:none"> -->

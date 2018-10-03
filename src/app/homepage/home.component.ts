@@ -1,20 +1,16 @@
-import { ChangeDetectionStrategy, Component, AfterViewInit, ViewChild, ChangeDetectorRef,
-         Input, Output, ComponentFactoryResolver, EventEmitter }      from '@angular/core';
-import { MdDialog, MdDialogRef } from '@angular/material';
-import { Router, ActivatedRoute, Params } from '@angular/router';
+import { ChangeDetectionStrategy, Component, AfterViewInit, ViewChild, ChangeDetectorRef, Input } from '@angular/core';
+import { MdDialog } from '@angular/material';
+import { Router } from '@angular/router';
 
-import { Headers, Http } from '@angular/http';
+import { Http } from '@angular/http';
 
 import { PageService } from '../services/page.service';
-import { LogginService } from '../services/loggin.service';
 import { UserdbService } from '../services/userdb.service';
-import { SoundService } from '../services/sound.service';
 import { ChapterListService } from '../services/coursedb.service';
 import { LearningPointsService} from '../services/learning-points.service';
 
 import { IntroComponent } from './intro/intro.component';
 
-import { List } from 'immutable';
 import { Chapter } from '../models/chapter.model';
 
 import { MessageService} from '../services/message.service';
@@ -36,13 +32,10 @@ export class HomeComponent implements AfterViewInit {
   subscriptions = [];
   
   constructor(public http: Http, 
-    private _componentFactoryResolver: ComponentFactoryResolver,
     private router: Router,
     private pageService: PageService,
     private dialog: MdDialog,
-    private soundService: SoundService,
     private userDB: UserdbService,
-    private chapterListService: ChapterListService,
     private learningPointsService: LearningPointsService,
     private changeDetectorRef: ChangeDetectorRef,
     public messageService: MessageService
@@ -53,6 +46,15 @@ export class HomeComponent implements AfterViewInit {
       this.changeDetectorRef.markForCheck();
     });
     this.learningPointsService.init();
+    ChapterListService.events.subscribe(r=>{
+      if (r === ChapterListService.EVENT_KNOWLEDGE_UPDATED){
+        ChapterListService.AllChapters().then((chaps:Chapter[])=>{
+          this.chapters = chaps;
+          this.changeDetectorRef.markForCheck();
+        });
+      }
+    })
+    
   }
 
   ngAfterViewInit(){
@@ -74,13 +76,12 @@ export class HomeComponent implements AfterViewInit {
 
       //if (!LogginService.isLogged()) return;
 
-      if ((window['firsttime_dialog'] == undefined || window['firsttime_dialog'] !== false))
+      if ((window['firsttime_dialog'] == undefined || window['firsttime_dialog'] !== false)){
         this.userDB.get('firsttime_dialog').then((res:any)=>{
-            if (
-              (res.value == undefined || !res.value)) 
-              this.showDialog(res);
-          }
-          ,error => this.showDialog() );
+          if ( (res.value == undefined || !res.value) ) this.showDialog(res);
+        } ,error => this.showDialog() );
+      }
+
     });
   }
 
