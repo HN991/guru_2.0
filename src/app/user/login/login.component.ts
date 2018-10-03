@@ -84,9 +84,9 @@ export class LoginComponent implements OnInit {
   }
 
   showhint(){
-    let password = (<HTMLInputElement>document.getElementById("password")).value;
+    let password = (<HTMLInputElement>document.getElementById("uname")).value;
     CommonUserSettingsService.getPasswordHint(password).then((r:any)=>{
-      AlertService.info(MessageService.get('pass_hint'), r);
+      AlertService.info(MessageService.get('pass_hint'), r, [MessageService.get('ok')]);
     }).catch(()=>{
       AlertService.error(MessageService.get('error'), MessageService.get('no_hint'));
     })
