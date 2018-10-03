@@ -172,7 +172,9 @@ export class ProfileComponent implements OnInit {
   onProfileImageChange(event){
     console.log("File ", event);
     const image = event.target.files[0];
-    this.ng2ImgMax.resizeImage(image, 125, 125).subscribe(
+    this.getImagePreview(image);
+
+    /* this.ng2ImgMax.resizeImage(image, 125, 125).subscribe(
       result => {
         const uploadedImage = new File([result], result.name);
         this.getImagePreview(uploadedImage);
@@ -180,15 +182,20 @@ export class ProfileComponent implements OnInit {
       error => {
         console.log('😢 Oh no!', error);
       }
-    );
+    ); */
   }
 
   getImagePreview(file: File) {
     const reader: FileReader = new FileReader();
     reader.onload = (e:any) => {
       this.user.image = e.target.result;
+      console.log(JSON.stringify(e));
       this.logginService.updateUserProfile(this.user);
       this.changeRef.markForCheck();
+    };
+    reader.onerror = (e:any) => {
+      console.log('😢 Oh no!');
+      console.log(JSON.stringify(e));
     };
     reader.readAsDataURL(file);
   }
@@ -302,7 +309,7 @@ export class ProfileComponent implements OnInit {
   // document.querySelector(".cdk-overlay-pane")[0].style.maxHeight =
 
 
-    editProfile(){
+  editProfile(){
     this.logginService.getUser().then((user:User)=>{
       const dialogRef = this.dialog.open(EditDialogComponent, { width: '60%'});
       dialogRef.componentInstance.userName = user.userName;
@@ -326,7 +333,7 @@ export class ProfileComponent implements OnInit {
     this.logginService.logout();
   }
 
-gamificationInfo(){
+  gamificationInfo(){
     const dialogRef = this.dialog.open(GamificationInfoComponent, {});
     let ds = dialogRef.afterClosed().subscribe(val => {
       if (val) {

@@ -29,15 +29,12 @@ export class CommonUserSettingsService {
     return new Promise((resolve, reject) => {
       let db = new Pouch(environment.dbUrl + 'users');
       db.get('password_hints').then((doc:any) =>{
-        if (doc[username]) {
-          doc[username] = newhint;
-          db.put(doc).then(()=>{
-            resolve();           
-          }).catch((r)=>{
-            reject(r);
-          });
-        }
-        else reject("Username not found.")
+        doc[username] = newhint;
+        db.put(doc).then(()=>{
+          resolve();           
+        }).catch((r)=>{
+          reject(r);
+        });
       }).catch(r =>{
         reject(r);
       });

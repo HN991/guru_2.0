@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, ChangeDetectorRef, ViewChild } from '@angular/core';
 import { MdDialog, MdDialogRef, MdInputModule ,MdSelectModule } from '@angular/material';
 import { User, LogginService } from '../../services/loggin.service';
 import { UserdbService } from '../../services/userdb.service';
@@ -27,14 +27,16 @@ export class EditDialogComponent implements OnInit {
   password;
   passhint;
 
-  pwderr;
-  oldpwderr;
-  hinterr;
-  fnameerr;
-  emailerr;
-  schoolerr;
-  doberr;
-  gradeerr;
+  pwderr:any = '';
+  oldpwderr:any = '';
+  hinterr:any = '';
+  fnameerr:any = '';
+  emailerr:any = '';
+  schoolerr:any = '';
+  doberr:any = '';
+  gradeerr:any = '';
+
+  @ViewChild('txtEmail') txtEmail;
 
 isLoggedGuest:boolean=false;
 unameerr:any;
@@ -83,7 +85,7 @@ unameerr:any;
     this.school = (<HTMLInputElement>document.getElementById('school')).value; 
     this.birthday = (<HTMLInputElement>document.getElementById('bday')).value; 
     
-    if(this.gradeerr ==false || this.gradeerr== ""){
+    if(this.gradeerr == false || this.gradeerr== ""){
       this.grade = (<HTMLInputElement>document.getElementById('grade')).value; 
     }
     let uname = LogginService.userData.userName;
@@ -93,31 +95,35 @@ unameerr:any;
 
     this.pwderr =  '';
     this.password = false;
+    let newpass2 = '';
+    let newpass = '';
     if(this.changePasswd){
-      let newpass2 = (<HTMLInputElement>document.getElementById('newpass2')).value;
-      let newpass = (<HTMLInputElement>document.getElementById('newpass')).value; 
-      if (newpass2 !== '' && newpass !== '' && (newpass.length < 4 || newpass.length > 8)){
+      newpass2 = (<HTMLInputElement>document.getElementById('newpass2')).value;
+      newpass = (<HTMLInputElement>document.getElementById('newpass')).value;
+      this.passhint = (<HTMLInputElement>document.getElementById('hint')).value;
+    }
+    if(this.syncuseronline){
+      newpass2 = (<HTMLInputElement>document.getElementById('oldpass')).value;
+      newpass = (<HTMLInputElement>document.getElementById('newpass')).value; 
+    }
+    if(this.changePasswd || this.syncuseronline){
+      if (newpass2 == '' || newpass == '' || (newpass.length < 4 && newpass.length > 8)){
         this.pwderr = MessageService.get('password_error');  
-      } else if (newpass2 !== '' && newpass !== '' && newpass2 === newpass){
+      } else if (newpass2 === newpass){
         this.password = newpass;
       } else {
         this.pwderr = MessageService.get('password_missmatch');
       }
 
-      this.passhint = (<HTMLInputElement>document.getElementById('hint')).value; 
-
-      //this.oldpwderr = '';
-      //LogginService.login_test({username:uname, password:oldpassword}).then(()=>{
-        if (this.password) this.finishSave(uname);
-        this.changeRef.markForCheck();
-      /* }).catch(()=>{
-        this.oldpwderr = MessageService.get('old_password_error');
-        this.changeRef.markForCheck();      
-      }); */
+      if (this.pwderr == '') this.finishSave(uname);
+      this.changeRef.markForCheck();
     } else this.finishSave(uname);
   }
 
   finishSave(uname){
+    if (this.fnameerr || this.emailerr || this.gradeerr ) return;
+    if (this.changePasswd && (this.pwderr || this.oldpwderr || this.hinterr) ) return;
+
     let data = {
       userName:this.userName,
       fullName:this.fullname,
@@ -132,7 +138,7 @@ unameerr:any;
 
     CommonUserSettingsService.setPasswordHint(uname, this.passhint);    
 
-    if(this.changePasswd && this.password) data.password = data.newPassword = this.password;
+    if (this.changePasswd && this.password) data.password = data.newPassword = this.password;
 
     if(this.isLoggedGuest && this.syncuseronline){
       let regData = [];
@@ -188,8 +194,8 @@ unameerr:any;
     this.selectedValue=grade;
   }
 
-  gradeCheck(){
-    this.gradeerr= false;
+  gradeCheck(ev){
+    this.gradeerr = false;
     let test = (<HTMLInputElement>document.getElementById('grade')).value; 
    // let test =document.getElementById("grade").querySelector(".mat-select-value-text").innerHTML;
     
@@ -207,4 +213,18 @@ unameerr:any;
     return this.gradeerr;
   }
 
+  changeEmail(ev){
+    this.email = (<HTMLInputElement>document.getElementById('email')).value; 
+    this.emailerr = !this.validateEmail(this.email) ? this.messageService.get('email_error') : '';
+  }
+
+  changeFullname(ev){
+    this.fullname = (<HTMLInputElement>document.getElementById('fullname')).value; 
+    this.fnameerr = this.fullname.trim() == '' ? this.messageService.get('fullname_required') : '';
+  }
+
+  validateEmail(email) {
+    var re = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+    return re.test(String(email).toLowerCase());
+  }
 }
