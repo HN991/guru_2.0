@@ -36,13 +36,17 @@
     margin-left: 10px;
     margin-right: 10px
   }
-  /deep/ .td-expansion-content {
+  /deep/.td-expansion-content{
     background-color: white;
-    margin: 5px;
   }
   /deep/ .td-expansion-label {
     width: 100%;
-  }
+    p{
+      max-width: 220px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }    
   hr {
     margin: 15px -15px;
   }
