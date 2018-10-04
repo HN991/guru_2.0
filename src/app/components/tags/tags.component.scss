@@ -36,10 +36,15 @@
     margin-right: 10px
   }
   /deep/.td-expansion-content{
-        background-color: white;
+    background-color: white;
   }
   /deep/.td-expansion-label{
     width: 100%;
+    p{
+      max-width: 220px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
   }    
   hr {
     margin: 15px -15px;
