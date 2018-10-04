@@ -157,7 +157,9 @@ unameerr:any;
         credentials[1] = this.password;
         this.logginService.login(credentials).then(res=>{
           this.userdbService.guestUserSync();
-          this.dialogRef.close();
+          this.dialogRef.close(()=>{
+            if (this.changePasswd) this.logginService.logout();
+          })
         });
       }).catch(result=>{
         console.log(result);
@@ -165,7 +167,9 @@ unameerr:any;
       });
     } else {
       this.logginService.updateUserProfile(data).then(result => {
-        this.dialogRef.close();
+        this.dialogRef.close(()=>{
+          if (this.changePasswd) this.logginService.logout();
+        })
       }).catch(result => {
         this.dialogRef.close();
       });

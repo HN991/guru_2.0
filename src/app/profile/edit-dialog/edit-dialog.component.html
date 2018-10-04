@@ -80,7 +80,7 @@
 </div> -->
 
 <div class="container" *ngIf="changePasswd && !isLoggedGuest"> 
-    <p *ngIf="pwderr != ''" class="error" style="color:red">{{pwderr}}</p>
+    <p *ngIf="pwderr != ''" class="error" style="color:red; margin-top: 10px; margin-bottom: 10px;">{{pwderr}}</p>
     <div class="left-box">
         <div class="form-container">
             <md-input-container class="full-width">
@@ -106,13 +106,14 @@
 
 
 
-
-
 <h5 *ngIf="isLoggedGuest">
     <md-checkbox [checked]="syncuseronline" (change)="syncuseronline = !syncuseronline" i18n="Register checkbox text@@regBtnTxt">Register</md-checkbox>
 </h5>
 
-<div class="container" *ngIf="syncuseronline && isLoggedGuest">
+<div class="container" *ngIf="syncuseronline && isLoggedGuest"> 
+    <p *ngIf="pwderr != ''" class="error" style="color:red; margin-top: 10px; margin-bottom: 10px;">
+        {{pwderr}}
+    </p>
     <div class="left-box">
         <div class="form-container">
             <md-input-container class="full-width" [ngClass]="{'mat-input-invalid':unameerr}">
@@ -125,9 +126,6 @@
             <md-input-container class="full-width">
                 <input mdInput type="password" placeholder="{{messageService.get('password')}}" id="newpass">
             </md-input-container>
-            <p *ngIf="pwderr != ''" class="error" style="color:red">
-                {{pwderr}}
-            </p>
         </div>
     </div>
     <div class="right-box">
