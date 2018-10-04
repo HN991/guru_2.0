@@ -93,9 +93,9 @@
           <!--<md-input-container class="full-width bd-input" [ngClass]="{'mat-input-invalid':doberr}">-->
             <!--<input mdInput  limit-to="4" type="date" placeholder="{{messageService.get('birth_day')}} *" name="birthday" id="bday"-->
                    <!--(focusout)="dobCheck()" value='2003-06-01' style="color: #aaabaa; font-size: 15px;">-->
-            <!--<small *ngIf="doberr">{{doberr}}</small>-->
-          <!--</md-input-container>-->
-
+                   <!--</md-input-container>-->
+                   
+          <small *ngIf="doberr">{{doberr}}</small>
           <div [ngClass]="{'mat-input-invalid':doberr}">
             <input class="input-filed birthDate placeholder"
               #birthDate

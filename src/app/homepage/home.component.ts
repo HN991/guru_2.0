@@ -78,7 +78,7 @@ export class HomeComponent implements AfterViewInit {
 
       if ((window['firsttime_dialog'] == undefined || window['firsttime_dialog'] !== false)){
         this.userDB.get('firsttime_dialog').then((res:any)=>{
-          if ( (res.value == undefined || !res.value) ) this.showDialog(res);
+          if ( (res.value == undefined || !res.value || res.value !== "checked") ) this.showDialog(res);
         } ,error => this.showDialog() );
       }
 
@@ -97,7 +97,7 @@ export class HomeComponent implements AfterViewInit {
       let dialogRef = this.dialog.open(IntroComponent, cmpdata);
       let s = dialogRef.afterClosed().subscribe(val => {
         if (doc !== undefined){
-          doc.value = val;
+          doc.value = val == "checked";
         } else doc = {value:val};
         this.userDB.put('firsttime_dialog', doc);
         s.unsubscribe();

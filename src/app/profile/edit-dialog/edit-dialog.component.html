@@ -54,9 +54,7 @@
 <div class="clearfix"></div>
 </div>
 
-
-
-<div *ngIf="!isLoggedGuest" style="font-weight: bold; font-size: 14px;">
+<div *ngIf="!isLoggedGuest" style="font-weight: bold; font-size: 14px; margin-bottom: 10px;">
     <md-checkbox [checked]="changePasswd" (change)="changePasswd = !changePasswd" i18n="Change password text@@editProPswrdTxt">Change the Password</md-checkbox>
 </div>
 

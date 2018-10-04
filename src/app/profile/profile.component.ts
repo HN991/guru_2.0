@@ -325,6 +325,9 @@ export class ProfileComponent implements OnInit {
       let ds = dialogRef.afterClosed().subscribe(val => {
         this.changeRef.markForCheck();
         ds.unsubscribe();
+        if (val.passchanged){
+          this.logginService.login([LogginService.userData.userName, val.password]);
+        }
       });
     });
   }
