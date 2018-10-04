@@ -113,6 +113,7 @@ export class LogginService {
        if(localStorage.getItem('school')){
           this.userData.school =localStorage.getItem('school')
       }
+      LogginService._isLoggedGuest = true;
       this.loginEvent.emit({action:LogginService.EVENT_LOGIN, value:true});
   }
 

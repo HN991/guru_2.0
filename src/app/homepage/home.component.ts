@@ -14,6 +14,7 @@ import { IntroComponent } from './intro/intro.component';
 import { Chapter } from '../models/chapter.model';
 
 import { MessageService} from '../services/message.service';
+import { LogginService } from '../services/loggin.service';
 
 //import bodymovin from 'bodymovin';
 
@@ -76,12 +77,15 @@ export class HomeComponent implements AfterViewInit {
         };
       }));
 
-      //if (!LogginService.isLogged()) return;
+     // if (LogginService.isLogged() == false || LogginService._isLoggedGuest == false) return;
 
-      if ((window['firsttime_dialog'] == undefined || window['firsttime_dialog'] !== false)){
+      if (window['firsttime_dialog'] !== true){
         this.userDB.get('firsttime_dialog').then((res:any)=>{
-          if ( (res.value == undefined || !res.value || res.value !== "checked") ) this.showDialog(res);
-        } ,error => this.showDialog() );
+          if ( !res ) this.showDialog();
+          else if ( res && res.value !== true ) this.showDialog(res);
+        }).catch( () => {
+          if (LogginService.isLogged()) this.showDialog()
+        });
       }
 
     });
@@ -98,11 +102,12 @@ export class HomeComponent implements AfterViewInit {
       
       let dialogRef = this.dialog.open(IntroComponent, cmpdata);
       let s = dialogRef.afterClosed().subscribe(val => {
-        if (doc !== undefined){
-          doc.value = val == "checked";
-        } else doc = {value:val};
+
+        if (doc == undefined) doc = {value:(val == true || val == 'checked')}
+        else doc.value = (val == 'checked');
         this.userDB.put('firsttime_dialog', doc);
         s.unsubscribe();
+
       });
     }, 3000);
     window['firsttime_dialog'] = true;
