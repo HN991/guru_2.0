@@ -13,4 +13,3 @@ cp src/colors.scss.template src/colors.scss
 sed -i -e 's/{{theme}}/'$theme'/g' src/colors.scss
 
 ng build --i18n-file=lang/$lang.xtb --i18n-format=xtb --locale $lang --env=${lang}-${grade}-${theme} --aot=true --target=production --base-href=./ --output-path=dist_${grade}_${lang}_${theme}
-

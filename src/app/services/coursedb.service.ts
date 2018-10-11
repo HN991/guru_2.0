@@ -573,14 +573,23 @@ export class ChapterListService {
 
   static AllChapters() {
     return new Promise((resolve, reject) => {
+
 			setTimeout(()=>{
+
 				if(this._db === undefined){
-					this.AllChapters().then(r=> {
-						resolve(r);					
-					})
+          
+          this.AllChapters().then(r=> {
+            resolve(r);					
+            
+          })
+          
 				} else {
-					resolve(this._db);
-				}
+          console.log(this._db)
+
+          resolve(this._db);
+          
+        }
+        
 			}, 100)
 		});
   }
