@@ -288,7 +288,9 @@ export class QuizComponent implements OnInit, OnDestroy {
   loadQuestionBank(chapter:number, unit:number, lesson:number){
     return new Promise<any>((resolve, reject)=>{
       let CQBService = new ChapterQuestionBankService();
-      CQBService.initialize(environment.grade +  "_" + environment.lang + "_" + environment.subject+"_chap"+chapter+"_qb");
+      console.log("qb subject : " + environment.subject);
+      // CQBService.initialize(environment.grade +  "_" + environment.lang + "_" + environment.subject+"_chap"+chapter+"_qb");
+      CQBService.initialize(environment.subject+"_chap"+chapter+"_qb");
       if (unit)
         CQBService.getQuestions(unit, lesson).then((result:Array<any>)=>{
           result.forEach(element => element.chapter = chapter);
