@@ -7,9 +7,10 @@
     <!-- Serial input -->
     <div *ngIf="!offlineActivation">
       <md-input-container class="example-full-width">
-        <input class="code-input" mdInput placeholder="{{messageService.get('activateSerial')}}" #serial/>
+        <input class="code-input" mdInput placeholder="{{messageService.get('activateSerial')}}" #serial value="{{txtSerial}}" 
+        (input)="formatSerial($event)"/>
       </md-input-container>
-      <button class="primary-btn active-btn" md-button (click)="tryActivationSMS(serial.value)" i18n="Button text@@ActivateButtonTitle">Activate
+      <button class="primary-btn active-btn" md-button (click)="tryActivationSMS()" i18n="Button text@@ActivateButtonTitle">Activate
       </button>
     </div>
 

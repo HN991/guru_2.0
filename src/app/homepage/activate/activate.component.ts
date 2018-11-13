@@ -22,7 +22,8 @@ export class ActivateComponent implements OnInit {
   public validSerial:boolean;
   public offlineActivation:boolean;
   public sms:string;
-  public serial:any;
+  public txtSerial:string;
+  //public serial:any;
   public r:any;
   public c:any;
   public s:any;
@@ -40,10 +41,17 @@ export class ActivateComponent implements OnInit {
   ngOnInit() {
   }
 
-  tryActivationSMS(serial:string){
+  formatSerial(ev){
+    const text = ev.target.value.toUpperCase().replace(/-/g, '');
+    const t = text.match(/.{1,4}/g);
+    const x = t.join("-", t);
+    this.txtSerial = x;
+  }
+
+  tryActivationSMS(){
     this.offlineActivation = false;
+    const serial = this.txtSerial.toUpperCase().replace(/-/g, '');
     this.activateService.Activate(serial).then(ret => {
-      this.serial = serial;
       this.c = ret.c;
       this.r = ret.r;
       this.s = ret.s;
@@ -76,10 +84,12 @@ export class ActivateComponent implements OnInit {
   finisheActivation(activated = false){
     let course = `activation_${this.chapter}`;
     let xthis:any = this;
+    //xthis.serial = xthis.serial.toUpperCase().replace(/-/g, '');
+    const serial = this.txtSerial.toUpperCase().replace(/-/g, '');
     return new Promise<any>((resolve, reject) => {
       this.localDB.safePut(course, function(doc){
         doc.activated = true;
-        doc.serial    = xthis.serial;
+        doc.serial    = serial;
         doc.serial_id = xthis.s;
         doc.sms       = xthis.sms;
         doc.course    = xthis.c;
