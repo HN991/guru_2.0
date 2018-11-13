@@ -245,7 +245,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
 
       for (let i = 1; i <= 15; i++) {
         let CQBService = new ChapterQuestionBankService();
-        CQBService.initialize(environment.subject + "_chap"+i+"_qb");
+        CQBService.initialize(window['subject'] + "_chap"+i+"_qb");
         let ccx = CQBService.fetch().then(r=>{
           //CQBService.close();
         })
@@ -331,7 +331,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
   chapterInits(){
     if (this.chaptreCount == this.cChap) return;
     let CQBService = new ChapterQuestionBankService();
-    CQBService.initialize( environment.subject + "_chap"+this.cChap+"_qb");
+    CQBService.initialize( window['subject'] + "_chap"+this.cChap+"_qb");
     CQBService.fetch().then(r=>{
       this.cChap++;
       setTimeout(() => {

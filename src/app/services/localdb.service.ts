@@ -9,7 +9,7 @@ export class localDB extends PouchDBService {
 
   constructor() {
     super();
-    this.databaseName = environment.grade + "_" + environment.lang + "_"+environment.subject;
+    this.databaseName = window['grade'] + "_" + environment.lang + "_"+window['subject'];
     this.dbReadOnly = false;
     this.init();
   }

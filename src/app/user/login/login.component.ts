@@ -17,6 +17,9 @@ export class LoginComponent implements OnInit {
   errormsg = '';
   hint = '';
   checkConnection =true;
+  
+  txtwelcome = window['mainHeaderTxt'];
+
   constructor(
     private router: Router,
     private logginService: LogginService,

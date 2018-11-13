@@ -45,7 +45,7 @@ export class mainDB extends PouchDBService {
 
   constructor() {
     super();
-    this.databaseName = environment.grade + "_" + environment.lang + "_"+environment.subject;
+    this.databaseName = window['grade'] + "_" + environment.lang + "_"+window['subject'];
     this.local = 'assets/db/' + this.databaseName;
     this.dbReadOnly = true;
     this.init();
