@@ -1,22 +1,21 @@
-//g8_si_science
 export const environment = {
   production: true,
   envName: 'si',
-  grade: 'g8', 
   lang: 'si',
-  subject: 'science',
-  dbUrl: 'http://52.187.24.214:5984/',
+  grade: 'g6', 
+  subject: 'maths',
+  dbUrl: 'http://172.16.16.3:5984/',
   textbook1: 211,
   textbook2: 216,
   strings: {
-    'mainHeaderTxt': '8 වසර විද්‍යාව',
+    'mainHeaderTxt': '6 වසර ගණිතය',
     'error': 'දෝෂයකි',
     'success': 'සාර්ථකයි',
     'quit': 'ඉවත්වීම',
     'internet_error': 'අන්තර්ජාල දෝෂයකි',
 
     'check_internet_connection': 'ඔබගේ අන්තර්ජාල සම්බන්ධතාව පරික්ෂා කරන්න.',
-    'profile_update_succesful': 'ඔබගේ ගිණුම සාර්ථකව යාවත්කාලීන කරන ලදි.',
+    'profile_update_succesful': 'ඔබගේ ගිණුම එක සාර්ථකව යාවත්කාලීන කරන ලදි.',
     'check_username_or_password': 'ඔබගේ පරිශීලක නාමය හෝ මුර පදය වැරදි, නැවත පරික්ෂා කරන්න.',
     'registration_success': 'ඔබ සාර්ථකව ලියාපදිංචි වී ඇත. කරුණාකර පද්ධතිය වෙත පිවිසීමට ඔබේ පරිශීලක නම හා මුරපදය භාවිතා කරන්න.',
     'ask_guest_login': 'අන්තර්ජාලයට සම්බන්ධ විය නොහැක. Guest ලෙස ඔබට ලොග් වීමට අවශ්යද ?.',
@@ -24,7 +23,7 @@ export const environment = {
     'unkown_error': 'හඳුනාගත නොහැකි දෝෂයකි.',
     'invaid_username_password': 'පරිශීලක නාමය හෝ මුරපදය නිවැරදි නොවේ.',
     'required_username_password': 'පරිශීලක නාමය හා මුරපදය ඇතුලත් කිරීම අනිවාර්යයි.',
-
+    
     'no_activity': 'ක්‍රියාකාරකම් නොමැත.',
     'no_video': 'වීඩියෝව නොමැත.',
     'no_html_activity': 'ක්‍රියාකාරකම නොමැත.',
@@ -36,7 +35,7 @@ export const environment = {
     'all_lessons_view_end_message_title' : 'සුභපැතුම්!',
     'all_lessons_view_end_message' : 'ඔබ පාඩම් සියල්ල සාර්ථකව අධ්‍යයනය කර අවසාන යි. නැවතත් පළමු පරිච්ඡේදය වෙත යාමට අවශ්‍ය ද?',
     'leave_knowledge_test' : 'ඔබ දැනුම පරීක්ෂණය හැරයාමට කැමැති ද ? ඔබ මෙතෙක් ලබාගත් ලකුණු අහිමි වි යා හැක.',
-
+    
     'fullname_required': "ශිෂ්‍යයාගේ නම අවශ්‍යයි.",
     'username_required': 'පරිශීලක නම අවශ්‍යයි.',
     'username_error': 'පරිශීලක නම සඳහා විශේෂ අක්ෂර භාවිත කල නොහැක.',
@@ -89,7 +88,7 @@ export const environment = {
 
     'download' : 'බාගත කරන්න',
     'share' : 'බෙදා හරින්න',
-
+    
     'external_resources' : 'අතිරේක ඉගෙනුම් ආධාර',
     'external_resource' : 'අතිරේක ඉගෙනුම් ආධාරක',
     'sub_units' : 'පාඩමේ අනු කොටස්',
@@ -125,7 +124,6 @@ export const environment = {
     're_password' : 'මුරපදය යළි ටයිප් කරන්න',
     'new_password' : 'නව මුරපදය',
     'pass_hint' : 'මුරපද ඉගිය',
-    'no_hint' : 'මුරපද ඉගිය හමු නොවීය',
     'register_profile' : 'ලියාපදිංචි වන්න',
     'user_name' : 'පරිශීලක නම *',
     'password' : 'මුරපදය',
@@ -171,9 +169,9 @@ export const environment = {
     'no_data' : 'පරික්ෂණ දත්ත නොමැත',
     'you_failed' : 'ඔබ පරීක්ෂණයෙන් අසමත් වී ඇත',
     'loading' : 'පූරණය වෙමින් ...',
-    'remove_all' : 'ඔබට මෙය සම්පූර්ණයෙන්ම මකා දැමීමට අවශ්‍යද ?',
-    'congratulations' : 'සුබ පැතුම්. මෙම පාඩම සම්බන්දයෙන් ඔබගේ දැනුම ඉහල මට්ටමක පවතී.',
-    'not_congratulations' : 'මෙම පාඩම සම්බන්දයෙන් ඔබගේ දැනුම සාමාන්‍ය මට්ටමක පවතී.',
+    'remove_all' : 'ඔබට මතුපිට සටහන සම්පූර්ණයෙන්ම මකා දැමීමට අවශ්‍යද ?',
+    'congratulations' : 'සුබ පැතුම්. මෙම පාඩම සම්බන්ධයෙන් ඔබගේ දැනුම ඉහල මට්ටමක පවතී.',
+    'not_congratulations' : 'මෙම පාඩම සම්බන්ධයෙන් ඔබගේ දැනුම සාමාන්‍ය මට්ටමක පවතී.',
 
     'ok' : 'හරි',
     'yes' : 'ඔව්',
@@ -189,8 +187,8 @@ export const environment = {
 
     'textbook_loading_error': 'පිටුව පූරණය කිරීමේ දෝෂයකි',
 
-    'activateSerial': 'Enter Serial here',
-    'activateEnterActivationCode': 'Enter Activation Code'
+    'activateSerial': 'Serial එක මෙහි ඇතුලත් කරන්න',
+    'activateEnterActivationCode': 'Activation code එක මෙහි ඇතුලත් කරන්න'
 
   }
 };

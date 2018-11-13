@@ -4,7 +4,7 @@ export const environment = {
   grade: 'g8', 
   lang: 'ti',
   subject: 'science',
-  dbUrl: 'http://52.187.24.214:5984/',
+  dbUrl: 'http://172.16.16.3:5984/',
   textbook1: 243,
   textbook2: 246,
   strings: {
