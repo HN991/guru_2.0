@@ -194,10 +194,10 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
       document.getElementsByTagName('head')[0].appendChild(script);
     */
 
-    setTimeout(function() {
-      (<any>navigator).splashscreen.hide();
-      this.changeRef.detectChanges();
-    }, 1000);
+    //(<any>navigator).splashscreen.hide();
+
+    //this.changeRef.detectChanges();
+
   }
 
   prepaireApp(){
