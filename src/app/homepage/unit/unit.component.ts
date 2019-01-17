@@ -79,7 +79,7 @@ export class LessoninfoComponent implements OnInit {
         this.lessons = data.lessons;
 
         // Check is free
-        this.isActivated = data.free === true;
+        this.isActivated = true;
 
         // Check is really activated
         if (!this.isActivated){

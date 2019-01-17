@@ -143,7 +143,8 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
         this.userLoggerd = false;
         this.userDB.close();
         this.progress.close();
-        this.router.navigate(['login']);
+        //this.router.navigate(['login']);
+        this.tryLogin();
       }
     });
 
@@ -166,10 +167,12 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     //this.chapterInits();
 
     this.prepaireApp().then(r=>{
-      if (!this.userLoggerd) this.router.navigate(['login']);
+      if (!this.userLoggerd) //this.router.navigate(['login']);
+        this.tryLogin();
       else this.afterLogin();
     }).catch(r=>{
-      this.router.navigate(['login']);
+      //this.router.navigate(['login']);
+      this.tryLogin();
     });
 
 
@@ -278,7 +281,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
       this.finishedLogin();
       progress.close();
     } else
-      db.replicate.from(environment.dbUrl + databaseName, {live: false})
+      db.replicate.from(window['dbUrl'] + databaseName, {live: false})
       .on('complete', (info) => {
         console.log('Login Complete');
         db.close();
@@ -451,6 +454,50 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
   }
 
   errorLoading(){
+  }
+
+
+  /* Guru Intergration codes */
+  retryAmount = 0;
+  retryCount = 3;
+  tryLogin(){
+    if (this.retryCount <= this.retryAmount){
+      return;
+    }
+    let progress = AlertService.showProgress();
+    this.logginService.login({username: window['user'].username, password: window['user'].password}).then(data=>{
+      if (data === 404) {
+        this.tryRegister();
+      }
+      this.changeRef.markForCheck();
+      progress.close();
+    }).catch(e=>{
+      progress.close();
+      this.tryRegister();
+    });
+    this.retryAmount++;
+  }
+
+  tryRegister(){
+
+    let progress = AlertService.showProgress();
+    let registerData:Array<any> = [
+        window['user'].username,
+        window['user'].fullname,
+        window['user'].email,
+        window['user'].school,
+        window['user'].dob,
+        window['user'].grade,
+        window['user'].password
+      ];
+    this.logginService.registerUser(registerData).then(data=>{
+      if(data){
+        this.tryLogin();
+      }
+      progress.close();
+    }).catch(e=>{
+      progress.close();
+    });
   }
 
 }

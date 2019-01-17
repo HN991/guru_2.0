@@ -16,9 +16,22 @@
   <!-- Preventing Mobile browser pull-down refresh -->
   <script>
 
-    window['grade'] = 'g8'
+    /* Configs */
+    window['grade'] = 'g8';
     window['subject'] = 'science';
     window['mainHeaderTxt'] = '8 වසර විද්‍යාව';
+
+    /* Defaults */
+    window['user'] = {
+      username:'',
+      fullname:'',
+      email:'',
+      school:'',
+      dob:'',
+      grade:'',
+      password:''
+    };
+    window['dbUrl'] = 'http://localhost:5984/';
 
     window.addEventListener('load', function() {
       var lastTouchY = 0 ;

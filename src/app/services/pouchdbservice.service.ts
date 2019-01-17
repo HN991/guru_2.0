@@ -92,9 +92,9 @@ export class PouchDBService {
                         revs_limit: 1,
                     });
                 this.database.load(this.local, {
-                    //proxy: environment.dbUrl + this.databaseName,
+                    //proxy: window['dbUrl'] + this.databaseName,
                 }).then(response => {
-                    //this.database.replicate.from(environment.dbUrl + this.databaseName, {});
+                    //this.database.replicate.from(window['dbUrl'] + this.databaseName, {});
                     resolve(true);
                 }).catch(error => {
                     console.log(`Load local fail: ${this.local} ${this.databaseName}`, error);
@@ -110,7 +110,7 @@ export class PouchDBService {
                 if(this.dbLocalOnly === false){
                     PouchDBService.isOffline().then(r => {
                         if (r == false){
-                            this.sync(environment.dbUrl + this.databaseName);
+                            this.sync(window['dbUrl'] + this.databaseName);
                         }
                         resolve(true);
                     });
@@ -222,7 +222,7 @@ export class PouchDBService {
     }
 
     public guestUserSync(){
-        const userdbguest = Pouch.replicate('userdb-guest', environment.dbUrl + this.databaseName, {
+        const userdbguest = Pouch.replicate('userdb-guest', window['dbUrl'] + this.databaseName, {
             live: true
            }).on('complete',function(info){
                //console.log('Userdb replication finish',info);
