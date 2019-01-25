@@ -57,15 +57,15 @@ export class ChapterQuestionBankService extends PouchDBService {
     });
   }
 
-  public getAllQuestions(filter:Array<number>){
-    let units:Array<any> = [];
-    for(let f in filter){
-      units.push(f);
-    }
+  public getAllQuestions(){
+    // let units:Array<any> = [];
+    // for(let f in filter){
+    //   units.push(f);
+    // }
     return new Promise((resolve, reject) => {
       this.database.find({
           selector: {
-            unit: {"$in": units}
+            //unit: {"$in": units}
           }
       })
       .then((result:any) => {

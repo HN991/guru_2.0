@@ -280,6 +280,7 @@ export class ViewComponent implements AfterViewInit {
 
     this.canGoNext = this.currentSlide < this.lesson.content.length - 1;
     this.canGoPrevious = this.currentSlide > 0;
+    slide.type="interactive";
     switch (slide.type){
       case 'image':
         if (this.type == 'activities') {this.nextSlide(); return;}

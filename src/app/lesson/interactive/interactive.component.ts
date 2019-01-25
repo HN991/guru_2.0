@@ -32,7 +32,7 @@ export class InteractiveComponent implements ContentComponentInterface, OnDestro
   currentModule;
   loaded = false;
   private currentComponent:any;
-
+  Qid="";
   //private questionBankService: InteractiveDBService;
 
   constructor(public http: Http, 
@@ -68,7 +68,19 @@ export class InteractiveComponent implements ContentComponentInterface, OnDestro
 
   loadInteractive(){
       console.log('Found Interactive');
-      this.interactiveDBService.find(this.data.c_chapter, this.data.c_unit, this.data.c_lesson, this.data.currentSlide)
+            var _qtype="";
+      if(this.data.c_chapter==1 &&  this.data.c_unit==1 && this.data.c_lesson==1 && this.data.currentSlide==1){
+_qtype="dnd";
+      }else if(this.data.c_chapter==1 &&  this.data.c_unit==1 && this.data.c_lesson==1 && this.data.currentSlide==2){
+_qtype="yesno";
+      }else if(this.data.c_chapter==1 &&  this.data.c_unit==1 && this.data.c_lesson==1 && this.data.currentSlide==3){
+_qtype="mcq";
+      }else if(this.data.c_chapter==1 &&  this.data.c_unit==1 && this.data.c_lesson==1 && this.data.currentSlide==4){
+_qtype="shortanswer";
+      }else{
+        return false
+      }
+      this.interactiveDBService.find(_qtype)
       .then((res: any) => {
         console.log(res);
         const quizes = res.docs;
@@ -83,6 +95,7 @@ export class InteractiveComponent implements ContentComponentInterface, OnDestro
                 count=this.data.data.count;
           }else{
                 count=quizes.length;
+                this.data.data.count =count;
           }
 
           if(count==1 ){
@@ -103,12 +116,13 @@ export class InteractiveComponent implements ContentComponentInterface, OnDestro
           }
          
           quiz.data.review =true;
+          this.Qid=quiz._id;
           if (quiz.qtype == "mcq"){
             this.currentModule = this.loadComponent(new ContentItem(McqComponent, quiz.data));
           } else if (quiz.qtype == "dnd"){
             this.currentModule = this.loadComponent(new ContentItem(DragAndDropComponent, quiz.data));
           }else if (quiz.qtype == "yesno"){
-            this.currentModule = this.loadComponent(new ContentItem(YesNoType2Component, quiz.data));
+            this.currentModule = this.loadComponent(new ContentItem(YesNoComponent, quiz.data));
           }else if (quiz.qtype == "shortanswer"){ 
             this.currentModule = this.loadComponent(new ContentItem(ShortAnswerComponent, quiz.data));
           }

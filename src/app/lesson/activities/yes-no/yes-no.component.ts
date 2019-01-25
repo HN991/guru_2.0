@@ -96,6 +96,38 @@ export class YesNoComponent implements ContentComponentInterface,OnInit {
      "top" : 0,
 
    }
+   buttonGroup :any ={
+    width : 2048,
+    height : 292,
+    back :{ width : 132,
+            height : 132,
+            top:120,
+            left:615
+    },
+    next :{ width : 132,
+            height : 132,
+            top:120,
+            left:1301
+    },
+    confirm :{ width : 177,
+            height : 177,
+            top:76 ,
+            left:814
+    },
+    correctAnswer:{ width : 177,
+            height : 177,
+            top:76,
+            left:1058
+    },
+     skip:{ width : 132,
+            height : 132,
+            top:114,
+            left:1857
+    },
+    alert:{
+      left: 700
+    }
+  };
    scale:number =0.39;
    finallAnswer:boolean= false;
 
@@ -247,7 +279,12 @@ export class YesNoComponent implements ContentComponentInterface,OnInit {
    }
     
  }
-
+ next(){
+      this.callBack.emit('next');
+  }
+  back(){
+    this.callBack.emit('back');
+  }
   end(){
     this.callBack.emit({adaptive:true, result:true});    
   }

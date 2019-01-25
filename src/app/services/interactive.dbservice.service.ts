@@ -20,7 +20,7 @@ export class InteractiveDBService extends PouchDBService {
 
   public constructor() {
     super();
-    this.databaseName = window['grade'] + "_" + environment.lang + "_"+window['subject']+"_interactive";
+    this.databaseName = window['grade'] + "_" + environment.lang + "_"+window['subject']+"_adaptive";
     this.local = 'assets/db/' + this.databaseName;
     this.dbReadOnly = true;
     this.init();
@@ -39,7 +39,7 @@ export class InteractiveDBService extends PouchDBService {
     });
   }
 
-  public find(_chapter, _unit, _lesson, _slide){
+  public find(_qtype){
     return new Promise((resolve, reject) => {
         /* this.database.allDocs({include_docs: true, limit: 200 }).then(r=>{
                 console.log(r);
@@ -47,10 +47,7 @@ export class InteractiveDBService extends PouchDBService {
 
             this.database.find({
                 selector: {
-                    "chapter": Number(_chapter),
-                    "unit": Number(_unit),
-                    "lesson": Number(_lesson),
-                    "slide": Number(_slide),
+                    "qtype":_qtype 
                 }
             }).then(function (result) {
                 resolve(result);

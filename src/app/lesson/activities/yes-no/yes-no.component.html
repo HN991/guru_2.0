@@ -1,5 +1,6 @@
 <div #contentDiv style="width: 100%; height:calc(100% - 32px); text-align: -webkit-center;">
     <div class="qtype-yno-main" style="position: relative;background-size:cover !important" [style.background] = "qbg" [style.width]="container.width*scale+'px'" [style.height]="container.height*scale+'px'" >
+        <div style="position: absolute">{{finallAnswer}}</div>
         <div class="qtype-text" i18n="Activity header text@@yesnoDivTxt">Select the accuracy of the following statement</div>
         <img src="assets/question/yes-no/{{ball.y_image}}" [style.width]="ball.width*scale+'px'" style="position: absolute" [style.top] = "ball.y_top*scale+'px'" [style.left] = "ball.y_left*scale+'px'" />
         <img src="assets/question/yes-no/{{ball.n_image}}" [style.width]="ball.width*scale+'px'" style="position: absolute" [style.top] = "ball.n_top*scale+'px'" [style.left] = "ball.n_left*scale+'px'" />
@@ -20,7 +21,17 @@
         <button md-raised-button md-fab [style.top]="donebtn.top*scale+'px'" [style.left]="donebtn.left*scale+'px'" [style.width]="donebtn.width*scale+'px'" [style.height]="donebtn.height*scale+'px'" style="position:absolute;" (click)="done()" tapSound="lesson">
             <img src="assets/question/yes-no/done.png">
         </button>
+<img  (click)="back()" class="button-groups-button" tapSound="lesson"
+          [style.width]="(buttonGroup.back.width*scale)+'px'"
+          [style.height]="(buttonGroup.back.height*scale)+'px'"
+          [style.left]="buttonGroup.back.left*scale+'px'"
+          src="assets/question/buttonGroup/theme1/back.png" style="position: absolute;top:87%">
 
+      <img  (click)="next()" class="button-groups-button" [ngClass]="{'btn-disabled':data.next}" tapSound="lesson"
+            [style.width]="(buttonGroup.next.width*scale)+'px'"
+            [style.height]="(buttonGroup.next.height*scale)+'px'"
+            [style.left]="buttonGroup.next.left*scale+'px'"
+            src="assets/question/buttonGroup/theme1/next.png" style="position: absolute;top:87%">
         <!--<div class="oriantation-status" style="position:absolute;margin-left: 23px;">
             <p>alpha : {{oriantation.alpha}}</p>
             <p>beta : {{oriantation.beta}}</p>

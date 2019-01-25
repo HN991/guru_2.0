@@ -206,7 +206,7 @@ export class QuizComponent implements OnInit, OnDestroy {
       // db key for Chapter evaluation
       this.loadQuestionBank(this.chapterid, null, null).then(val =>{
         this.status = '';
-        val = Common.shuffleArray(val);
+       // val = Common.shuffleArray(val);
 
         this.renderQuestions(val).then(r=>{
           this.dataFound = this.loaded = true;          
@@ -309,7 +309,7 @@ export class QuizComponent implements OnInit, OnDestroy {
               filter.push(u.id);
             });
           }
-          CQBService.getAllQuestions(filter).then((result:Array<any>) => {
+          CQBService.getAllQuestions().then((result:Array<any>) => {
             result.forEach(element => element.chapter = chapter);
             resolve(result);
           });
@@ -354,7 +354,7 @@ export class QuizComponent implements OnInit, OnDestroy {
           this.header.timer = {timerAvailable: true, timerLength: this.settings.time};
         }
         //this.update();
-        this.header.startTimer();
+        //this.header.startTimer();
         this.pageService.setState('QUIZ_INPROGRESS');
       } else {
         question_bank = [];
@@ -363,7 +363,7 @@ export class QuizComponent implements OnInit, OnDestroy {
 
       this.question_bank_pool = question_bank;
       
-      this.quizcount = Math.min(this.question_maxitems_count, this.quizcount);
+      this.quizcount = this.quizcount;//Math.min(this.question_maxitems_count, this.quizcount);
       if (this.quizcount > 0) {
         this.getQuestion();
         resolve(true);
@@ -377,8 +377,8 @@ export class QuizComponent implements OnInit, OnDestroy {
 
   // function to get a new question
   pickARandomQuestion():Question{
-    let r = Math.floor(Math.random() * this.question_bank_pool.length);
-    let q:Question = <Question>this.question_bank_pool.splice(r,1)[0];
+   // let r = Math.floor(Math.random() * this.question_bank_pool.length);
+    let q:Question = <Question>this.question_bank_pool[this.servedQuestionCount];
     this.servedQuestionCount++;
     return q;
   }

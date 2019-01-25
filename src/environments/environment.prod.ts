@@ -2,9 +2,9 @@ export const environment = {
   production: true,
   envName: 'si',
   lang: 'si',
-  grade: 'g8', 
+  grade: 'gx', 
   subject: 'science',
-  dbUrl: 'http://172.16.16.3:5984/',
+  dbUrl: 'http://192.168.1.2:5984/',
   textbook1: 211,
   textbook2: 216,
   strings: {

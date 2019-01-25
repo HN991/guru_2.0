@@ -22,23 +22,25 @@
                         src="assets/question/drag-and-drop/{{data.questionid}}/elements/{{element.id}}.png"
                         [style.height]="element.height*scale+'px'"
                         [style.width]="element.width*scale+'px'">
+                  <span style="position: relative"[style.top]="-element.height*scale+'px'" >{{element.id}}</span>
             </div>
     </div>
 
     <div id="elementDropArea" style="position: absolute;">
+          <span *ngFor="let dropBox of dropBoxes"  [style.left]="(dropBox.left*scale)-10+'px'" [style.top]="dropBox.top*scale+'px'" style="position: absolute">{{dropBox.id}}</span>
             <div *ngFor="let dropBox of dropBoxes" id={{dropBox.id}} class='container question-answers-box'
                   [style.left]="dropBox.left*scale+'px'" [style.top]="dropBox.top*scale+'px'"
                   [style.width]="dropBox.width*scale+'px'" [style.height]="dropBox.height*scale+'px'"
                   [style.padding]="dropBox.padding*scale+'px'" [dragula]='"bag-1"'>
             </div>
       </div>
-    <!--<img *ngIf="!this.review" id="resetImage" (click)="reset_btn()" tapSound="lesson" class="reset-img" [style.width]="(data.resetImage.width*scale)+'px'"
+    <img *ngIf="!this.review" id="resetImage" (click)="reset_btn()" tapSound="lesson" class="reset-img" [style.width]="(data.resetImage.width*scale)+'px'"
          [style.height]="(data.resetImage.height*scale)+'px'" [style.top]="data.resetImage.top*scale+'px'"
          [style.left]="data.resetImage.left*scale+'px'"
          src="assets/question/drag-and-drop/{{data.questionid}}/reset.png">
     <img *ngIf="!this.review" id="doneImage" (click)="done_btn()" tapSound="lesson" class="done-img" [style.width]="(data.doneImage.width*scale)+'px'"
          [style.height]="(data.doneImage.height*scale)+'px'" [style.top]="data.doneImage.top*scale+'px'"
-         [style.left]="data.doneImage.left*scale+'px'" src="assets/question/drag-and-drop/{{data.questionid}}/done.png">-->
+         [style.left]="data.doneImage.left*scale+'px'" src="assets/question/drag-and-drop/{{data.questionid}}/done.png">
     <div class="feedback">{{feedback}}</div>
   </div>
   <md-chip class="button-groups-alert" id ="confirm-alert"

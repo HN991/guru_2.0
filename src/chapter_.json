@@ -1,0 +1,1060 @@
+{
+    "_id": "chapter_3",
+    "units": [
+        {
+            "id": 1,
+            "name": " ක්ෂුද්‍ර ජීවීන් ",
+            "color": "#ff0000",
+            "price":"100.00",
+            "courseid":"29",
+            "free":true,
+            "lessons": [
+                {
+                    "id": 1,
+                    "color": "#62ff00",
+                    "name": "හැඳින්වීම",
+                    "free":true,
+                    "exam": [
+                        {
+                            "id": "1",
+                            "name": "Question Paper ",
+                            "data": {
+                                "url": "quiz\/question_bank.xml"
+                            }
+                        }
+                    ],
+                    "shortnote": 1,
+                    "textbook": "1_1",
+                    "activity": [], 
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "ප්‍රවේශය",
+                            "adaptive": true,
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_01.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "2",
+                            "adaptive": true,
+                            "name": "ක්ෂුද්‍ර ජීවීන් - හැඳින්වීම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_02.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "3",
+                            "adaptive": true,
+                            "name": "පාඩම් ප්‍රවේශය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_03.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "4",
+                            "adaptive": true,
+                            "name": "ප්‍රධාන ක්ෂුද්‍ර ජීවී කාණ්ඩ",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_04.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "id": 2,
+                    "color": "#62ff00",
+                    "name": "බැක්ටීරියා",
+                    "free":true,
+                    "exam": [],
+                    "shortnote": 2,
+                    "textbook": "1_2",
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "හැඳින්වීම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_05.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+
+                        {
+                            "id": "2",
+                            "name": "බැක්ටීරියාවල ප්‍රයෝජන",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_06.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        
+                        {
+                            "id": "3",
+                            "name": "බැක්ටීරියාවල අවාසි",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_07.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        }
+                         
+                    ]
+                },
+                {
+                    "id": 3,
+                    "color": "#ff0000",
+                    "name": "දිලීර",
+                    "free":true,
+                    "exam": [],
+                    "shortnote": 3,
+                    "textbook": "1_3",
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "හැඳින්වීම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_08.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "2",
+                            "name": "දිලීර",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_09.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+
+                        {
+                            "id": "3",
+                            "name": "දිලීරවල ප්‍රයෝජන",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_10.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        }
+
+                    ]
+                },
+
+                {
+                    "id": 4,
+                    "color": "#62ff00",
+                    "name": "ප්‍රොටොසෝවා",
+                    "free":true,
+                    "exam": [],
+                    "shortnote": 4,
+                    "textbook": "1_4",
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "හැඳින්වීම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_11.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+
+                        {
+                            "id": "2",
+                            "name": "පැරමීසියම්",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_12.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+
+                        {
+                            "id": "3",
+                            "name": "එවුග්ලිනා",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_13.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+
+                        {
+                            "id": "4",
+                            "name": "ප්ලස්මෝඩියම්",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_14.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        }
+
+                    ]
+                },
+
+                {
+                    "id": 5,
+                    "color": "#ff0000",
+                    "name": "ඇල්ගී",
+                    "free":true,
+                    "exam": [],
+                    "shortnote": 5,
+                    "textbook": "1_3",
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "හැඳින්වීම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_15.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "2",
+                            "name": "ක්ලැමිඩොමොනාස් සහ ස්පයිරෝගයිරා",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_16.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+
+                        {
+                            "id": "3",
+                            "name": "ඩයටම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_17.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        }
+
+                    ]
+                },
+
+                {
+                    "id": 6,
+                    "color": "#ff0000",
+                    "name": "වෛරස්",
+                    "free":true,
+                    "exam": [],
+                    "shortnote": 6,
+                    "textbook": "1_3",
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "හැඳින්වීම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_18.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "2",
+                            "name": "වෛරසවල ව්‍යුහ හා ක්‍රියාකාරීත්වය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_19.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+
+                        {
+                            "id": "3",
+                            "name": "වෛරස මඟින් ඇතිවන රෝග",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_20.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        }
+
+                    ]
+                },
+
+                {
+                    "id": 7,
+                    "color": "#ff0000",
+                    "name": "ක්ෂුද්‍ර ජීවීන්ගේ සිටින පරිසර",
+                    "free":true,
+                    "exam": [],
+                    "shortnote": 7,
+                    "textbook": "1_3",
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "හැඳින්වීම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_21.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "2",
+                            "name": "ක්ෂුුද්‍ර ජීවීන්ගේ වාසස්ථාන",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_22.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+
+                        {
+                            "id": "3",
+                            "name": "ක්ෂුුද්‍ර ජීවීන්ගේ උපස්තර",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_23.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        }
+
+                    ]
+                },
+
+                {
+                    "id": 8,
+                    "color": "#ff0000",
+                    "name": "සාරාංශය",
+                    "free":true,
+                    "exam": [],
+                    "shortnote": 8,
+                    "textbook": "1_3",
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "සාරාංශය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_24.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        }
+
+                    ]
+                },
+
+                {
+                    "id": 9,
+                    "color": "#ff0000",
+                    "name": "ක්‍රියාකාරකම්",
+                    "free":true,
+                    "hide": false,
+                    "exam": [],
+                    "shortnote": 9,
+                    "textbook": "1_",
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "ක්‍රියාකාරකම - 1",
+                            "type": "activity",
+                            "activity": true,
+                            "data": {
+                                "id": "slide_25",
+                                "url": "html5\/slide_25\/slide_25.js",
+                                "call": "slide_25"
+                            }
+                        },
+
+                        {
+                            "id": "2",
+                            "name": "ක්‍රියාකාරකම - 2",
+                            "type": "activity",
+                            "activity": true,
+                            "data": {
+                                "id": "slide_26",
+                                "url": "html5\/slide_26\/slide_26.js",
+                                "call": "slide_26"
+                            }
+                        },
+
+                        {
+                            "id": "3",
+                            "name": "ක්‍රියාකාරකම - 3",
+                            "type": "activity",
+                            "activity": true,
+                            "data": {
+                                "id": "slide_27",
+                                "url": "html5\/slide_27\/slide_27.js",
+                                "call": "slide_27"
+                            }
+                        }
+                        
+                    ]
+                }
+            ]
+        },
+        
+        {
+            "id": 2,
+            "name": " ක්ෂුද්‍ර ජීවීන්ගේ හිතකර බලපෑම් ",
+            "color": "#ff0000",
+            "price":"100.00",
+            "courseid":"29",
+            "free":true,
+            "lessons": [
+                {
+                    "id": 1,
+                    "color": "#62ff00",
+                    "name": "හැඳින්වීම",
+                    "free":true,
+                    "exam": [
+                        {
+                            "id": "1",
+                            "name": "Question Paper ",
+                            "data": {
+                                "url": "quiz\/question_bank.xml"
+                            }
+                        }
+                    ],
+                    "shortnote": 1,
+                    "textbook": "1_1",
+                    "activity": [], 
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "ප්‍රවේශය",
+                            "adaptive": true,
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_01.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "2",
+                            "adaptive": true,
+                            "name": "ක්ෂුද්‍ර ජීවීන්ගේ හිතකර බලපෑම් - හැඳින්වීම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_02.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "3",
+                            "adaptive": true,
+                            "name": "පාඩම් ප්‍රවේශය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_03.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        }                      
+                        
+                    ]
+                },
+                {
+                    "id": 2,
+                    "color": "#62ff00",
+                    "name": "ජාන ඉන්ජිනේරු විද්‍යාවේ ක්ෂුද්‍ර ජීවී භාවිත",
+                    "free":true,
+                    "exam": [],
+                    "shortnote": 2,
+                    "textbook": "1_2",
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "හැඳින්වීම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_04.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+
+                        {
+                            "id": "2",
+                            "name": "කෘෂිකර්මාන්තය සඳහා ජාන ඉංජිනේරු විද්‍යාව භාවිතය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_05.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+
+                        {
+                            "id": "3",
+                            "name": "රන්වන් සහල් නිෂ්පාදනය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_06.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+
+                        {
+                            "id": "4",
+                            "name": "ජාන ඉන්ජිනේරු විද්‍යාවේ ක්ෂුද්‍ර ජීවී භාවිත",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_07.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        }
+                         
+                    ]
+                },
+                {
+                    "id": 3,
+                    "color": "#ff0000",
+                    "name": "කෘෂිකර්මාන්තය සඳහා ක්ෂුද්‍ර ජීවීන්",
+                    "free":true,
+                    "exam": [],
+                    "shortnote": 3,
+                    "textbook": "1_3",
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "හැඳින්වීම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_08.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+
+                        {
+                            "id": "2",
+                            "name": "රයිබොසෝබියම්",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_09.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+
+                        {
+                            "id": "3",
+                            "name": "ඇසටොබැක්ටර්",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_10.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+
+                        {
+                            "id": "4",
+                            "name": "කොම්පෝස්ට් පොහොර නිපදවීම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_11.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+
+                        {
+                            "id": "5",
+                            "name": "පළිබෝධනාශක නිපදවීම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_12.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        }
+
+                    ]
+                },
+
+                {
+                    "id": 4,
+                    "color": "#62ff00",
+                    "name": "වෛද්‍ය විද්‍යාව සඳහා ක්ෂුද්‍ර ජීවීන්",
+                    "free":true,
+                    "exam": [],
+                    "shortnote": 4,
+                    "textbook": "1_4",
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "හැඳින්වීම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_13.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+
+                        {
+                            "id": "2",
+                            "name": "ප්‍රතිජීවක නිපදවීම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_14.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+
+                        {
+                            "id": "3",
+                            "name": "ප්‍රතිජීවක වර්ග",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_15.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+
+                        {
+                            "id": "4",
+                            "name": "ක්ෂුද්‍ර ජීවීන් හා ධූලක",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_16.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+
+                        {
+                            "id": "5",
+                            "name": "ක්ෂුද්‍ර ජීවීන් හා ධූලකවල භාවිත",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_17.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        }
+
+                    ]
+                },
+
+                {
+                    "id": 5,
+                    "color": "#62ff00",
+                    "name": "කර්මාන්ත සඳහා ක්ෂුද්‍ර ජීවීන්",
+                    "free":true,
+                    "exam": [],
+                    "shortnote": 5,
+                    "textbook": "1_4",
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "හැඳින්වීම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_18.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+
+                        {
+                            "id": "2",
+                            "name": "ජීවවායු නිෂ්පාදනය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_19.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+
+                        {
+                            "id": "3",
+                            "name": "ලෝහ නිස්සාරණය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_20.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+
+                        {
+                            "id": "4",
+                            "name": "කිරි ආශ්‍රිත නිෂ්පාදන",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_21.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+
+                        {
+                            "id": "5",
+                            "name": "කිරි ආශ්‍රිත නිෂ්පාදන - ක්ෂුද්‍ර ජීවී ක්‍රියාකාරීත්වය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_22.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+
+                        {
+                            "id": "6",
+                            "name": "ශාක කෙඳි ආශ්‍රිත නිෂ්පාදන",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_23.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        }
+
+                    ]
+                },
+
+                {
+                    "id": 6,
+                    "color": "#62ff00",
+                    "name": "පරිසර සංරක්ෂණය සඳහා ක්ෂුද්‍ර ජීවීන්",
+                    "free":true,
+                    "exam": [],
+                    "shortnote": 6,
+                    "textbook": "1_2",
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "හැඳින්වීම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_24.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+
+                        {
+                            "id": "2",
+                            "name": "තෙල් ජෛව ප්‍රතිකර්මණයට ලක් කිරීම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_25.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+
+                        {
+                            "id": "3",
+                            "name": "ප්ලාස්ටික් දිරාපත් කිරීම හා බැර ලෝහ අවශෝෂණය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_26.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        }
+                         
+                    ]
+                },
+
+                {
+                    "id": 7,
+                    "color": "#62ff00",
+                    "name": "පරිසර සංරක්ෂණය සඳහා ක්ෂුද්‍ර ජීවීන්",
+                    "free":true,
+                    "exam": [],
+                    "shortnote": 7,
+                    "textbook": "1_2",
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "හැඳින්වීම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_27.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+
+                        {
+                            "id": "2",
+                            "name": "ක්ෂුද්‍ර ජීවීන් භාවිතයට හේතු",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_28.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        }
+                         
+                    ]
+                },
+
+                {
+                    "id": 8,
+                    "color": "#62ff00",
+                    "name": "සාරාංශය",
+                    "free":true,
+                    "exam": [],
+                    "shortnote": 8,
+                    "textbook": "1_4",
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "සාරාංශය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_29.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        }
+
+                    ]
+                },
+
+                {
+                    "id": 9,
+                    "color": "#ff0000",
+                    "name": "ක්‍රියාකාරකම්",
+                    "free":true,
+                    "hide": false,
+                    "exam": [],
+                    "shortnote": 9,
+                    "textbook": "1_",
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "ක්‍රියාකාරකම",
+                            "type": "activity",
+                            "activity": true,
+                            "data": {
+                                "id": "slide_30",
+                                "url": "html5\/slide_30\/slide_30.js",
+                                "call": "slide_30"
+                            }
+                        }
+                        
+                    ]
+                }
+            ]
+        }
+   
+    ]
+}
