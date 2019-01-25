@@ -165,7 +165,9 @@ done_btn(){
         let getuserFeedback:any = a[k];
         let setfeedback:any= b[k];
         if(getuserFeedback.value  !=""){
-          if(this.data.answerBoxes[k].answer[0]==getuserFeedback.value){
+
+          let arrayDiff  = this.data.answerBoxes[k].answer.find(function(element) { return element == getuserFeedback.value});
+          if(arrayDiff !==undefined){
             if(this.review){
               setfeedback.innerHTML='<img src="assets/question/short-answer/correct.png"/><div></div>';
             }
