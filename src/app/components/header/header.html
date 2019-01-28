@@ -74,8 +74,7 @@
 
           <button md-button (click)="userprofile()" tapSound="lesson" id="user-icon"
                   mdTooltip="{{messageService.get('show_profile')}}" mdTooltipPosition="left">
-            &nbsp;<img id="profilePicture" *ngIf="user !== undefined && user.image !== undefined"
-                       [src]="sanitizer.bypassSecurityTrustUrl(user.image)"/>
+            &nbsp;<img id="profilePicture" [src]="sanitizer.bypassSecurityTrustUrl(window['user'].image)"/>
           </button>
           <button md-button (click)="showSearch()" id="search-icon" tapSound="lesson"
                   mdTooltip="{{messageService.get('search')}}" mdTooltipPosition="left">
