@@ -4,12 +4,11 @@
       <div id="profile-top">
         <input #fileInput type="file" hidden id="profImage" visbility="hidden" (change)="onProfileImageChange($event)" />
 
-        <div class="profile-pic div-border">
+        <!-- <div class="profile-pic div-border">
           <div layout="row" style="display: table;">
             <div style="display: table-cell; position: relative">
               <img id="profilePicture" [src]="sanitizer.bypassSecurityTrustUrl(user.image)" />
               <button tapSound="button" class="browse-image" (click)="openFileDialog()">
-                <!--<md-icon>camera_alt</md-icon>-->
               </button>
               <button md-mini-fab tapSound="button"  class="edit-profile primary-btn" (click)="editProfile()">
                 <md-icon>mode_edit</md-icon>
@@ -30,7 +29,7 @@
                <md-icon> power_settings_new </md-icon> Log out</button>
             </div>
           </div>
-        </div>
+        </div> -->
 
         <div class="process div-border">
           <div class="process-wrapper">
@@ -59,7 +58,11 @@
             </span>
           </span>
         </div>
-        <div><md-icon _ngcontent-c2="" (click)="gamificationInfo()" class="mat-icon material-icons" role="img" aria-hidden="true" style="background-image: url('assets/icon/gamification_info.svg'); position: absolute; bottom: 5px;"></md-icon></div>
+        <div class="info div-border">
+          <md-icon _ngcontent-c2="" (click)="gamificationInfo()" 
+          class="mat-icon material-icons" role="img" aria-hidden="true" 
+          style="background-image: url('assets/icon/gamification_info.svg'); position: absolute; bottom: 5px;"></md-icon>
+        </div>
       </div>
     </md-card>
   </div>
