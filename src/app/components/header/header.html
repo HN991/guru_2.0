@@ -21,6 +21,11 @@
       </div>-->
 
       <span flex="25" class="left-btnset">
+          
+          <button md-icon-button *ngIf="current_page=='home'" (click)="goSiteHome()" tapSound="lesson" >
+            &nbsp;<img id="sitelogo" [src]="sanitizer.bypassSecurityTrustUrl(sitelogo)"/>
+          </button>
+
           <button md-icon-button *ngIf="current_page=='home'" (click)="switchView()" tapSound="lesson"
                   [mdTooltip]="view?messageService.get('view_list'):messageService.get('view_module')"
                   mdTooltipPosition="right">
@@ -74,7 +79,7 @@
 
           <button md-button (click)="userprofile()" tapSound="lesson" id="user-icon"
                   mdTooltip="{{messageService.get('show_profile')}}" mdTooltipPosition="left">
-            &nbsp;<img id="profilePicture" [src]="sanitizer.bypassSecurityTrustUrl(window['user'].image)"/>
+            &nbsp;<img id="profilePicture" [src]="sanitizer.bypassSecurityTrustUrl(profileImage)"/>
           </button>
           <button md-button (click)="showSearch()" id="search-icon" tapSound="lesson"
                   mdTooltip="{{messageService.get('search')}}" mdTooltipPosition="left">

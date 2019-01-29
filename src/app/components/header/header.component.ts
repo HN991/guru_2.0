@@ -70,7 +70,8 @@ export class HeaderComponent {
   showAddNote:boolean = true;
   showShare : Boolean = false;
   user : User;
-  profileImage;
+  profileImage = window['user'].image;
+  sitelogo = window['logo'];
 
   constructor(
     private zone : NgZone,
@@ -166,7 +167,7 @@ export class HeaderComponent {
 
     this.logginService.getUser().then((u : User) => {
       this.user = u;
-      this.profileImage = u.image;
+      //this.profileImage = u.image;
       this.changeRef.markForCheck();
     });
 
@@ -246,6 +247,10 @@ export class HeaderComponent {
     this.view = !this.view;
     this.callBack.emit('switchView');
     this.pageService.common.emit('switchView');
+  }
+
+  goSiteHome(){
+    
   }
 
   back() {
