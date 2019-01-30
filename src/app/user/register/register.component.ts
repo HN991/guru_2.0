@@ -66,7 +66,7 @@ export class RegisterComponent implements OnInit {
       this.unameerr = MessageService.get('username_error');
       if (this.loader) this.loader.close();
     } else {
-      const url = environment.dbUrl + 'userdb-' + this.hexencode(uname);
+      const url = window['dbUrl'] + 'userdb-' + this.hexencode(uname);
       const db = new Pouch(url, { skip_setup: true });
       db.info()
       .then(() => {

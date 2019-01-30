@@ -14,7 +14,7 @@ export class CommonUserSettingsService {
 
   public static getPasswordHint(username){
     return new Promise((resolve, reject) => {
-      let db = new Pouch(environment.dbUrl + 'users');
+      let db = new Pouch(window['dbUrl'] + 'users');
       db.get('password_hints').then((doc:any) =>{
         if (doc[username]) 
           resolve(doc[username])
@@ -27,7 +27,7 @@ export class CommonUserSettingsService {
 
   public static setPasswordHint(username, newhint = ''){
     return new Promise((resolve, reject) => {
-      let db = new Pouch(environment.dbUrl + 'users');
+      let db = new Pouch(window['dbUrl'] + 'users');
       db.get('password_hints').then((doc:any) =>{
         doc[username] = newhint;
         db.put(doc).then(()=>{
