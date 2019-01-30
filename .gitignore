@@ -68,3 +68,5 @@ node_modules.zip
 admin
 
 cordova
+
+*-win32-x64/*

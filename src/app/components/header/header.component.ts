@@ -250,7 +250,7 @@ export class HeaderComponent {
   }
 
   goSiteHome(){
-    
+    window.open(window['homeurl'], '_parent');
   }
 
   back() {

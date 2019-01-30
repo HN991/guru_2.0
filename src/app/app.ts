@@ -276,12 +276,21 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     let progress = AlertService.showProgress();
     const databaseName = 'userdb-' + UserdbService.hexencode(LogginService.userData.userName);
     const db = new Pouch(databaseName);
+    const options = {
+      live: false,
+      //retry: true,
+      //continuous:true,
+      auth:{
+        username: window['user'].username,
+        password: window['user'].password
+      }
+    }
     console.log('User Replicating');
     if (LogginService.userData.userName == "guest"){
       this.finishedLogin();
       progress.close();
     } else
-      db.replicate.from(window['dbUrl'] + databaseName, {live: false})
+      db.replicate.from(window['dbUrl'] + databaseName, options)
       .on('complete', (info) => {
         console.log('Login Complete');
         db.close();

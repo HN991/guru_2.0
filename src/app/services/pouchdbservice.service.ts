@@ -58,7 +58,15 @@ export class PouchDBService {
     }
 
     public set databaseOptions(value:any){
-        this._options = value;
+        const v = {
+            live: false,
+            auth:{
+              username: window['user'].username,
+              password: window['user'].password
+            }
+          };
+
+        this._options = Object.assign(v, value);
     }
 
     public get databaseOptions():any{

@@ -44,7 +44,12 @@ export class UserdbService extends PouchDBService {
   public init(){
     console.log('Initialize the user db', LogginService.userData.userName);
     this.databaseOptions = {
-        skip_setup : false
+        skip_setup : false,
+        live: false,
+        auth:{
+          username: window['user'].username,
+          password: window['user'].password
+        }
       }
     if(LogginService.userData.userName !== 'guest'){
       this.databaseName = 'userdb-' + UserdbService.hexencode(LogginService.userData.userName);

@@ -14,16 +14,18 @@
   <link rel="icon" type="image/x-icon" href="favicon.ico">
 
   <!-- Preventing Mobile browser pull-down refresh -->
-  <script>
 
-    /* Configs */
+  <!-- Configs -->
+  <script id="basedata">
     window['grade'] = 'g8';
     window['subject'] = 'science';
     window['mainHeaderTxt'] = '8 වසර විද්‍යාව';
+  </script>
 
-    window['logo'] = 'http://guru.local/pluginfile.php/1/local_appearance/logo/0/guru-logo.png';
-
+  <script>
     /* Defaults */
+    window['homeurl'] = 'http://guru.local/';
+    window['logo'] = 'http://guru.local/pluginfile.php/1/local_appearance/logo/0/guru-logo.png';
     window['user'] = {
       dob: "",
       email: "student@student.lk",
@@ -35,7 +37,10 @@
       username: "student"
     };
     window['dbUrl'] = 'http://localhost:5984/';
+  </script>
 
+  <!-- Preventing Mobile browser pull-down refresh -->
+  <script>
     window.addEventListener('load', function() {
       var lastTouchY = 0 ;
       var maybePreventPullToRefresh = false ;
