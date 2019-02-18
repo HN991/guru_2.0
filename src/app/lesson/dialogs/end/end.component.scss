@@ -10,7 +10,7 @@
 .heading {
   width: 100%;
   font-size: 22px;
-  padding: 15px 15px 0 15px;
+  //padding: 15px 15px 0 15px;
 }
 
 .subheading {
@@ -52,22 +52,27 @@ button {
 #button-container {
   text-align: center;
   .big {
-    width: 94.2%;
-    height: 97%;
     padding: 10px;
-    border-radius: 0px !important;
     border: 1px solid #CFD8DC;
     box-shadow: none;
+    /* width: 94.2%;
+    height: 97%;
+    border-radius: 0px !important;
     border-bottom-right-radius: 4px !important;
-    border-bottom-left-radius: 4px !important;
+    border-bottom-left-radius: 4px !important; */
+    width: 94%;
+    height: 160px;
+    margin: 4% 3%;
+    border-radius: 4px !important;
+    margin-bottom: 10px;
   }
   .step-topic {
     font-size: 16px;
     margin-top: 0px;
     margin-bottom: -5px;
     font-weight: 500;
-    padding: 15PX;
-    width: 90.9%;
+    padding: 15px 0;
+    width: 100%;
     display: inline-block;
     color: #FFFFFF;
     border-top-left-radius: 4px;
@@ -89,6 +94,8 @@ button {
   .sub-button {
     button {
       width: 30%;
+      margin: 0%;
+      height: 130px;
       box-shadow: none;
       border: 1px solid #CFD8DC;
     }
