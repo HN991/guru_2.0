@@ -172,11 +172,11 @@ export class LogginService {
         });
       })
       .catch(error => {
-        AlertService.info(MessageService.get('error'),
+        /* AlertService.info(MessageService.get('error'),
           (error.status==404 || error.status==0 ) ?
             MessageService.get('check_internet_connection') :
             MessageService.get('check_username_or_password')
-        , [AlertService.BTN_OK]);
+        , [AlertService.BTN_OK]); */
         console.log(error);
         reject(false);
       });
@@ -207,7 +207,7 @@ export class LogginService {
       }).then(response => {
         console.log(response);
         console.log('Succesfully created user');
-        AlertService.info(MessageService.get('success'), MessageService.get('registration_success'), [AlertService.BTN_OK]);
+        //AlertService.info(MessageService.get('success'), MessageService.get('registration_success'), [AlertService.BTN_OK]);
 
         // If guest user data is there, pushing those in to new user db
         //this.pushGuestToNewUser(username);
