@@ -74,11 +74,11 @@ export class ActivateComponent implements OnInit {
         this.r = ret.r;
         this.s = ret.s;
         this.k = null;
-        AlertService.error(this.messageService.get('activationError'), `Error : ${ret.error}`);
+        AlertService.error(this.messageService.get('activationError'), `${this.messageService.get('error')} : ${ret.error}`);
         this.offlineActivation = true;
         this.changeRef.markForCheck();
       } else {
-        AlertService.error(this.messageService.get('activationError'), `Error : ${ret.error}`);
+        AlertService.error(this.messageService.get('activationError'), `${this.messageService.get('error')} : ${ret.error}`);
       }
       //this.dialogRef.close(false);
     })
@@ -112,7 +112,7 @@ export class ActivateComponent implements OnInit {
       .then((result:any) => {
         console.log(result);
         if (result.updated == true){
-          AlertService.alert("Success", this.messageService.get('activationSuccess'));
+          AlertService.alert(this.messageService.get('success'), this.messageService.get('activationSuccess'));
         }
       })
       .catch(result => {
