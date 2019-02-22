@@ -1,37 +1,29 @@
 <div class="activation-moadl">
-  <h2 class="activate-name"> Activation </h2>
-  <p class="subject-name"> {{description}}</p>
+  <h2 class="activate-name"><md-icon class="remove">lock</md-icon><span i18n="Button text@@ActivateButtonTitle">Activation</span></h2>
+  <p class="subject-name">{{description}}</p>
   <p class="price">{{price}} LKR</p>
 
   <div style="width: 100%;">
     <!-- Serial input -->
     <div *ngIf="!offlineActivation">
-      <md-input-container class="example-full-width">
+      <md-input-container class="full-width">
         <input class="code-input" mdInput placeholder="{{messageService.get('activateSerial')}}" #serial value="{{txtSerial}}" 
         (input)="formatSerial($event)"/>
       </md-input-container>
       <button class="primary-btn active-btn" md-button (click)="tryActivationSMS()" i18n="Button text@@ActivateButtonTitle">Activate
       </button>
+      <button md-button class="cancel-btn" (click)="dialogRef.close(false)" i18n="Button text@@dialogBtnTxt2">Cancel</button>
     </div>
 
     <!-- Key input -->
     <div *ngIf="offlineActivation">
       <h2 class="sms">DVD &lt;space&gt; {{sms}}</h2>
-      <p class="description">ඔබේ ජංගම දුරකතන සම්බන්ධතාවය <b>Dialog</b> නම් 445 ටද, <b>Mobitel</b> නම් 477 ටද මෙම කේත අංකය යොදා
-        <b>SMS</b> කරන්න, එවිට ඔබේ ජංගම දුරකතනයට ලැබෙන <b>Password</b> එක භාවිතා කර විෂය සක‍්‍රීය කරගන්න.</p>
-      <md-input-container class="example-full-width">
+      <p class="description" [innerHtml]="messageService.get('activateInfo')"></p>
+      <md-input-container class="full-width">
         <input mdInput placeholder="{{messageService.get('activateEnterActivationCode')}}" #actKey/>
       </md-input-container>
-      <button  md-raised-button tapSound="button" (click)="tryOfflineActivation(actKey.value)" i18n="Button text@@ActivateButtonTitle">Activate
-      </button>
+      <button md-raised-button class="primary-btn active-btn" tapSound="button" (click)="tryOfflineActivation(actKey.value)" i18n="Button text@@ActivateButtonTitle">Activate</button>
+      <button md-button class="cancel-btn" (click)="dialogRef.close(false)" i18n="Button text@@dialogBtnTxt2">Cancel</button>
     </div>
   </div>
-
-  <br />
-
-  <p>
-    <button md-button class="cancel-btn" (click)="dialogRef.close(false)"
-            i18n="Button text@@dialogBtnTxt2">Cancel
-    </button>
-  </p>
 </div>

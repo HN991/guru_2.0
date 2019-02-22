@@ -13,20 +13,21 @@ app-activate {
     margin-bottom: 25px;
   }
   .subject-name {
-    font-size: 16px;
+    font-size: 20px;
   }
   .price {
-    font-size: 14px;
+    font-size: 20px;
     margin-top: 25px;
   }
   .code-input {
+    text-align: center;
     min-width: 225px;
   }
   .active-btn {
     background-color: #1E88E5;
     color: #FFFFFF;
     min-width: 140px;
-    margin-left: 15px;
+    //margin-left: 15px;
   }
   .cancel-btn {
     background-color: #808080;
@@ -56,7 +57,27 @@ app-activate {
     font-size: 16px;
     font-weight: 500;
     margin: 20px 0;
+    border: 1px solid #ccc;
+    padding: 12px;
+    width: 40%;
+    margin-left: calc(30% - 12px);
   }
+
+  .full-width{
+    width: 50%;
+    margin-left: 25%;
+    display: block;
+    text-align: center;
+    input{
+      text-align: center;
+    }
+  }
+
+  .mat-input-container{
+    display: block;
+  }
+
+
 }
 
 @media only screen and (max-width: 390px) {

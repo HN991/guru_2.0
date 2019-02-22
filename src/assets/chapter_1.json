@@ -3,13 +3,17 @@
     "units": [
         {
             "id": 1,
-            "name": " ක්ෂුද්‍ර ජීවීන්ගේ වැදගත්කම ",
+            "name": " ජීවීන්ගේ ලක්ෂණ ",
             "color": "#ff0000",
+            "price":"100.00",
+            "courseid":"26",
+            "free":false,
             "lessons": [
                 {
                     "id": 1,
                     "color": "#62ff00",
                     "name": "හැඳින්වීම",
+                    "free":false,
                     "exam": [
                         {
                             "id": "1",
@@ -38,9 +42,9 @@
                             }
                         },
                         {
-                            "id": "2",
+                            "id": "2", 
                             "adaptive": true,
-                            "name": "ක්ෂුද්‍ර ජීවීන්ගේ වැදගත්කම - හැඳින්වීම",
+                            "name": "පරිසරය - හැඳින්වීම",
                             "type": "video",
                             "data": {
                                 "url": [
@@ -71,7 +75,8 @@
                 {
                     "id": 2,
                     "color": "#62ff00",
-                    "name": "ක්ෂුද්‍ර ජීවීන්",
+                    "name": "වර්ධනයවන හා වර්ධනය නොවන දෑ",
+                    "free":false,
                     "exam": [],
                     "shortnote": 2,
                     "textbook": "1_2",
@@ -93,7 +98,7 @@
 
                         {
                             "id": "2",
-                            "name": "ක්‍රියාකාරකම",
+                            "name": "ජීවීන් හා අජීවීන්",
                             "type": "video",
                             "data": {
                                 "url": [
@@ -107,7 +112,7 @@
                         
                         {
                             "id": "3",
-                            "name": "ලේවන් හුක්ගේ අන්වීක්ෂය",
+                            "name": "ශාක හා සතුන්",
                             "type": "video",
                             "data": {
                                 "url": [
@@ -117,11 +122,23 @@
                                     }
                                 ]
                             }
-                        },
-
+                        }
+                         
+                    ]
+                },
+                {
+                    "id": 3,
+                    "color": "#ff0000",
+                    "name": "ජීවීන්ගේ ලක්ෂණ",
+                    "free":false,
+                    "exam": [],
+                    "shortnote": 3,
+                    "textbook": "1_3",
+                    "activity": [],
+                    "content": [
                         {
-                            "id": "4",
-                            "name": "ක්ෂුද්‍ර ජීවී කාණ්ඩ",
+                            "id": "1",
+                            "name": "හැඳින්වීම",
                             "type": "video",
                             "data": {
                                 "url": [
@@ -132,10 +149,9 @@
                                 ]
                             }
                         },
-
                         {
-                            "id": "5",
-                            "name": "සුලබ ක්ෂුද්‍ර ජීවීන්",
+                            "id": "2",
+                            "name": "ජීීවීන්ගේ වර්ධනය",
                             "type": "video",
                             "data": {
                                 "url": [
@@ -145,24 +161,11 @@
                                     }
                                 ]
                             }
-                        }
+                        },
 
-
-                                               
-                    ]
-                },
-                {
-                    "id": 3,
-                    "color": "#ff0000",
-                    "name": "ක්ෂුද්‍ර ජීවීන් ආහාර මත ඇති කරන බලපෑම",
-                    "exam": [],
-                    "shortnote": 3,
-                    "textbook": "1_3",
-                    "activity": [],
-                    "content": [
                         {
-                            "id": "1",
-                            "name": "ආහාර නරක් වීම",
+                            "id": "3",
+                            "name": "ජීීවීන්ගේ වර්ධනය - ක්‍රියාකාරකම",
                             "type": "video",
                             "data": {
                                 "url": [
@@ -173,9 +176,10 @@
                                 ]
                             }
                         },
+
                         {
-                            "id": "2",
-                            "name": "ආහාර නිෂ්පාදනය",
+                            "id": "4",
+                            "name": "ජීවීීන්ගේ පෝෂණය",
                             "type": "video",
                             "data": {
                                 "url": [
@@ -188,8 +192,8 @@
                         },
 
                         {
-                            "id": "3",
-                            "name": "ක්‍රියාකාරකම ",
+                            "id": "5",
+                            "name": "ජීවීීන්ගේ පෝෂණ ක්‍රම",
                             "type": "video",
                             "data": {
                                 "url": [
@@ -201,9 +205,9 @@
                             }
                         },
 
-                        {
-                            "id": "4",
-                            "name": "ක්ෂුද්‍ර ජීවී වර්ධනයට බලපාන සාධක",
+                       {
+                            "id": "6",
+                            "name": "ජීවීීන්ගේ පෝෂණ ක්‍රම - ප්‍රභාසංස්ලේෂණය",
                             "type": "video",
                             "data": {
                                 "url": [
@@ -216,8 +220,8 @@
                         },
 
                         {
-                            "id": "5",
-                            "name": "ක්ෂුද්‍ර ජීවී ක්‍රියාකාරීත්වය",
+                            "id": "7",
+                            "name": "ජීවීන්ගේ චලනය - හැඳින්වීම",
                             "type": "video",
                             "data": {
                                 "url": [
@@ -229,9 +233,9 @@
                             }
                         },
 
-                       {
-                            "id": "6",
-                            "name": "ක්ෂුද්‍ර ජීවී ක්‍රියාකාරීත්වයට බලපාන සාධක",
+                        {
+                            "id": "8",
+                            "name": "ජීවීන්ගේ චලනය - සංචරණය",
                             "type": "video",
                             "data": {
                                 "url": [
@@ -241,22 +245,11 @@
                                     }
                                 ]
                             }
-                        }                    
-                        
-                    ]
-                },
-                {
-                    "id": 4,
-                    "color": "#62ff00",
-                    "name": "ක්ෂුද්‍ර ජීවීන් මඟින් මිනිසාට හා මිනිස් ක්‍රියාකාරකම්වලට ඇතිවන බලපෑම",
-                    "exam": [],
-                    "shortnote": 4,
-                    "textbook": "1_4",
-                    "activity": [],
-                    "content": [
+                        },
+
                         {
-                            "id": "1",
-                            "name": "හැඳින්වීම",
+                            "id": "9",
+                            "name": "ජීවීන්ගේ චලනය - ජලජ ජීවීන් සහ ශාක",
                             "type": "video",
                             "data": {
                                 "url": [
@@ -269,8 +262,8 @@
                         },
 
                         {
-                            "id": "2",
-                            "name": "ක්ෂුද්‍ර ජීවීන්ගේ හිතකර බලපෑම්",
+                            "id": "10",
+                            "name": "ජීවීන්ගේ චලනය - ශාකවල චලන",
                             "type": "video",
                             "data": {
                                 "url": [
@@ -283,8 +276,8 @@
                         },
 
                         {
-                            "id": "3",
-                            "name": "ක්ෂුද්‍ර ජීවීන්ගේ අහිතකර බලපෑම්",
+                            "id": "11",
+                            "name": "ජීවීන්ගේ චලනය - ක්‍රියාකාරකම",
                             "type": "video",
                             "data": {
                                 "url": [
@@ -297,8 +290,8 @@
                         },
 
                         {
-                            "id": "4",
-                            "name": "ක්ෂුද්‍ර ජීවීන් නිසා මිනිසාට වැළඳෙන රෝග - හැඳින්වීම",
+                            "id": "12",
+                            "name": "ජීවීන්ගේ චලනය - ජීවීන්ගේ හා අජීවීන්ගේ චලන සංසන්දනය",
                             "type": "video",
                             "data": {
                                 "url": [
@@ -311,8 +304,8 @@
                         },
 
                         {
-                            "id": "5",
-                            "name": "වෛරස මගින් මිනිසාට වැළඳෙන රෝග",
+                            "id": "13",
+                            "name": "ජීවීන්ගේ ශ්වසනය - හැඳින්වීම",
                             "type": "video",
                             "data": {
                                 "url": [
@@ -325,8 +318,8 @@
                         },
 
                         {
-                            "id": "6",
-                            "name": "බැක්ටීරියා, ප්‍රොටෝසෝවා සහ දිලීර මගින් මිනිසාට වැළඳෙන රෝග",
+                            "id": "14",
+                            "name": "ජීවීන්ගේ ශ්වසනය - ශ්වසන චලන",
                             "type": "video",
                             "data": {
                                 "url": [
@@ -336,22 +329,11 @@
                                     }
                                 ]
                             }
-                        }
-                        
-                    ]
-                },
-                {
-                    "id": 5,
-                    "color": "#62ff00",
-                    "name": "ක්ෂුද්‍ර ජීවීන් මඟින් ශාක හා සතුන්ට වැළඳෙන රෝග",
-                    "exam": [],
-                    "shortnote": 4,
-                    "textbook": "1_8",
-                    "activity": [],
-                    "content": [
+                        },
+
                         {
-                            "id": "1",
-                            "name": "සතුන්ට වැළඳෙන රෝග",
+                            "id": "15",
+                            "name": "ජීවීන්ගේ ශ්වසනය - ප්‍රශ්වාස වාතයේ කාබන් ඩයොක්සයිඩ් වායු පරීක්ෂාව",
                             "type": "video",
                             "data": {
                                 "url": [
@@ -364,8 +346,8 @@
                         },
 
                         {
-                            "id": "2",
-                            "name": "ශාකවලට වැළඳෙන රෝග",
+                            "id": "16",
+                            "name": "ජීවීන්ගේ ශ්වසනය - ක්‍රියාකාරකම",
                             "type": "video",
                             "data": {
                                 "url": [
@@ -375,22 +357,11 @@
                                     }
                                 ]
                             }
-                        }                       
-                    ]
-                },
+                        },
 
-                {
-                    "id": 6,
-                    "color": "#62ff00",
-                    "name": "අජීවී පෘෂ්ඨ මත වර්ධනයවන ක්ෂුද්‍ර ජීවීන් ",
-                    "exam": [],
-                    "shortnote": 4,
-                    "textbook": "1_8",
-                    "activity": [],
-                    "content": [
                         {
-                            "id": "1",
-                            "name": "අජීවී පෘෂ්ඨ මත වර්ධනයවන ක්ෂුද්‍ර ජීවීන් ",
+                            "id": "17",
+                            "name": "ජීවීන්ගේ ප්‍රජනනය - හැඳින්වීම",
                             "type": "video",
                             "data": {
                                 "url": [
@@ -400,22 +371,11 @@
                                     }
                                 ]
                             }
-                        }                       
-                    ]
-                },
+                        },
 
-                {
-                    "id": 7,
-                    "color": "#62ff00",
-                    "name": "සාරාංශය",
-                    "exam": [],
-                    "shortnote": 4,
-                    "textbook": "1_8",
-                    "activity": [],
-                    "content": [
                         {
-                            "id": "1",
-                            "name": "සාරාංශය",
+                            "id": "18",
+                            "name": "ජීවීන්ගේ ප්‍රජනනය",
                             "type": "video",
                             "data": {
                                 "url": [
@@ -425,14 +385,43 @@
                                     }
                                 ]
                             }
-                        }                       
+                        }
+
                     ]
                 },
 
                 {
-                    "id": 8,
+                    "id": 4,
+                    "color": "#62ff00",
+                    "name": "සාරාංශය",
+                    "free":false,
+                    "exam": [],
+                    "shortnote": 4,
+                    "textbook": "1_4",
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "සාරාංශය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_25.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        }
+
+                    ]
+                },
+
+                {
+                    "id": 5,
                     "color": "#ff0000",
-                    "name": "ක්‍රියාකාරකම ",
+                    "name": "ක්‍රියාකාරකම්",
+                    "free":false,
                     "hide": false,
                     "exam": [],
                     "shortnote": 7,
@@ -441,15 +430,440 @@
                     "content": [
                         {
                             "id": "1",
-                            "name": "ක්‍රියාකාරකම ",
+                            "name": "ක්‍රියාකාරකම - 1",
                             "type": "activity",
                             "activity": true,
                             "data": {
-                                "id": "Slide_25",
-                                "url": "html5\/Slide_25\/Slide_25.js",
-                                "call": "Slide_25"
+                                "id": "slide_26",
+                                "url": "html5\/slide_26\/slide_26.js",
+                                "call": "slide_26"
+                            }
+                        },
+
+                        {
+                            "id": "2",
+                            "name": "ක්‍රියාකාරකම - 2",
+                            "type": "activity",
+                            "activity": true,
+                            "data": {
+                                "id": "slide_27",
+                                "url": "html5\/slide_27\/slide_27.js",
+                                "call": "slide_27"
+                            }
+                        },
+
+                        {
+                            "id": "3",
+                            "name": "ක්‍රියාකාරකම - 3",
+                            "type": "activity",
+                            "activity": true,
+                            "data": {
+                                "id": "slide_28",
+                                "url": "html5\/slide_28\/slide_28.js",
+                                "call": "slide_28"
+                            }
+                        },
+
+                        {
+                            "id": "4",
+                            "name": "ක්‍රියාකාරකම - 4",
+                            "type": "activity",
+                            "activity": true,
+                            "data": {
+                                "id": "slide_30",
+                                "url": "html5\/slide_30\/slide_30.js",
+                                "call": "slide_30"
+                            }
+                        },
+
+                        {
+                            "id": "5",
+                            "name": "ක්‍රියාකාරකම - 5",
+                            "type": "activity",
+                            "activity": true,
+                            "data": {
+                                "id": "slide_31",
+                                "url": "html5\/slide_31\/slide_31.js",
+                                "call": "slide_31"
+                            }
+                        },
+                        
+                        {
+                            "id": "6",
+                            "name": "ක්‍රියාකාරකම - 6",
+                            "type": "activity",
+                            "activity": true,
+                            "data": {
+                                "id": "slide_32",
+                                "url": "html5\/slide_32\/slide_32.js",
+                                "call": "slide_32"
                             }
                         }
+                        
+                    ]
+                }
+            ]
+        },
+
+        {
+            "id": 2,
+            "name": " ශාක හා සතුන් අතර වෙනස්කම් ",
+            "color": "#ff0000",
+            "price":"100.00",
+            "courseid":"26",
+            "free":false,
+            "lessons": [
+                {
+                    "id": 1,
+                    "color": "#62ff00",
+                    "name": "හැඳින්වීම",
+                    "free":false,
+                    "exam": [
+                        {
+                            "id": "1",
+                            "name": "Question Paper ",
+                            "data": {
+                                "url": "quiz\/question_bank.xml"
+                            }
+                        }
+                    ],
+                    "shortnote": 1,
+                    "textbook": "1_1",
+                    "activity": [], 
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "ප්‍රවේශය",
+                            "adaptive": true,
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_01.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "2",
+                            "adaptive": true,
+                            "name": "ශාක හා  සතුන් අතර වෙනස්කම් - හැඳින්වීම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_02.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "3",
+                            "adaptive": true,
+                            "name": "පාඩම් ප්‍රවේශය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_03.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        }                      
+                        
+                    ]
+                },
+                {
+                    "id": 2,
+                    "color": "#62ff00",
+                    "name": "ශාක විවිධත්වය",
+                    "free":false,
+                    "exam": [],
+                    "shortnote": 2,
+                    "textbook": "1_2",
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "හැඳින්වීම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_04.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+
+                        {
+                            "id": "2",
+                            "name": "ශාක විවිධත්වය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_05.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        }
+                         
+                    ]
+                },
+                {
+                    "id": 3,
+                    "color": "#ff0000",
+                    "name": "සත්ත්ව විවිධත්වය",
+                    "free":false,
+                    "exam": [],
+                    "shortnote": 3,
+                    "textbook": "1_3",
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "හැඳින්වීම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_06.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "2",
+                            "name": "සත්ත්ව විවිධත්වය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_07.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        }
+
+                    ]
+                },
+
+                {
+                    "id": 4,
+                    "color": "#62ff00",
+                    "name": "ශාක හා සතුන් අතර ඇති වෙනස්කම්",
+                    "free":false,
+                    "exam": [],
+                    "shortnote": 4,
+                    "textbook": "1_4",
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "හැඳින්වීම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_08.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+
+                        {
+                            "id": "2",
+                            "name": "පෝෂණය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_09.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+
+                        {
+                            "id": "3",
+                            "name": "වර්ධනය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_10.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        }
+
+                    ]
+                },
+
+                {
+                    "id": 5,
+                    "color": "#62ff00",
+                    "name": "දෙබෙදුම් සුචිය",
+                    "free":false,
+                    "exam": [],
+                    "shortnote": 5,
+                    "textbook": "1_4",
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "හැඳින්වීම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_11.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+
+                        {
+                            "id": "2",
+                            "name": "ශාක",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_12.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+
+                        {
+                            "id": "3",
+                            "name": "සතුන්",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_13.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        }
+
+                    ]
+                },
+
+                {
+                    "id": 6,
+                    "color": "#62ff00",
+                    "name": "සාරාංශය",
+                    "free":false,
+                    "exam": [],
+                    "shortnote": 6,
+                    "textbook": "1_4",
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "සාරාංශය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_14.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        }
+
+                    ]
+                },
+
+                {
+                    "id": 7,
+                    "color": "#ff0000",
+                    "name": "ක්‍රියාකාරකම්",
+                    "free":false,
+                    "hide": false,
+                    "exam": [],
+                    "shortnote": 7,
+                    "textbook": "1_",
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "ක්‍රියාකාරකම - 1",
+                            "type": "activity",
+                            "activity": true,
+                            "data": {
+                                "id": "slide_15",
+                                "url": "html5\/slide_15\/slide_15.js",
+                                "call": "slide_15"
+                            }
+                        },
+
+                        {
+                            "id": "2",
+                            "name": "ක්‍රියාකාරකම - 2",
+                            "type": "activity",
+                            "activity": true,
+                            "data": {
+                                "id": "slide_16",
+                                "url": "html5\/slide_16\/slide_16.js",
+                                "call": "slide_16"
+                            }
+                        },
+
+                        {
+                            "id": "3",
+                            "name": "ක්‍රියාකාරකම - 3",
+                            "type": "activity",
+                            "activity": true,
+                            "data": {
+                                "id": "slide_17",
+                                "url": "html5\/slide_17\/slide_17.js",
+                                "call": "slide_17"
+                            }
+                        },
+
+                        {
+                            "id": "4",
+                            "name": "ක්‍රියාකාරකම - 4",
+                            "type": "activity",
+                            "activity": true,
+                            "data": {
+                                "id": "slide_18",
+                                "url": "html5\/slide_18\/slide_18.js",
+                                "call": "slide_18"
+                            }
+                        },
+
+                        {
+                            "id": "5",
+                            "name": "ක්‍රියාකාරකම - 5",
+                            "type": "activity",
+                            "activity": true,
+                            "data": {
+                                "id": "slide_19",
+                                "url": "html5\/slide_19\/slide_19.js",
+                                "call": "slide_19"
+                            }
+                        }
+                        
                     ]
                 }
             ]

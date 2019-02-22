@@ -4,12 +4,17 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import * as forge from 'node-forge';
 import { localDB } from '../../services/localdb.service';
 import { AlertService } from '../../services/alert/alert.service';
+import { MessageService } from '../../services/message.service';
 
 @Injectable()
 export class ActivateService {
   server_url = "https://dvd.guru.lk/index.php/activate/";
 
-  constructor(private localDB:localDB, public http: HttpClient) { }
+  constructor(
+    private localDB:localDB, 
+    public messageService: MessageService,
+    public http: HttpClient
+    ) { }
 
   Activate(serial:string){
     return new Promise<any>((resolve, reject) => {
@@ -21,7 +26,7 @@ export class ActivateService {
       if (serial.length < 16)
       {
         retObj.error = true;    
-        retObj.message = "Please enter a valid serial number.";
+        retObj.message = this.messageService.get('invalidSerial');
       }
 
       let decode:any;
@@ -33,15 +38,25 @@ export class ActivateService {
         serialId  = parseInt(decode.substring(2));
       } catch (error) {
         console.log(error);        
-        reject(error);
+        let ret:any = {}
+        ret.error = this.messageService.get('invalidSerial');
+        reject(ret);
         return;
       }
 
       this.getRandomIdForPendingActivations(course).then(rndId=>{
+        let ret:any = {}
+
         sms = this.genSMSCode(rndId, serialId);
         //console.log(sms);
 
-        let ret:any = {}
+        if (!sms){
+          AlertService.closeProgress();
+          ret.error = this.messageService.get('invalidSerial');
+          reject(ret);
+          return;
+        }
+
         ret.sms = sms;
         ret.activated = false;
         ret.r = rndId;
@@ -70,12 +85,14 @@ export class ActivateService {
               }
             } else {
                 AlertService.closeProgress();
-                reject(`${data.status}`);
+                ret.error = `${data.status}`;
+                reject(ret);
             }
           }, (err) => {
             console.log(err);
             AlertService.closeProgress();
-            reject("Connection error.");
+            ret.error = this.messageService.get('internet_error');
+            reject(ret);
           }
         );
       });
@@ -99,17 +116,20 @@ export class ActivateService {
     return decipher.output.data;
   }
 
-  genSMSCode(rand:string, serial:string):string
+  genSMSCode(rand:string, serial:string):any
   {
       while (serial.length < 5)
       {
           serial = "0" + serial;
       }
 
-      let code = rand.toString() + serial.toString();
-      let e0 = this.base_convert(code, 10, 29);
-      let e = this.jumble2(e0);
-      return e;
+      if (rand){
+        let code = rand.toString() + serial.toString();
+        let e0 = this.base_convert(code, 10, 29);
+        let e = this.jumble2(e0);
+        return e;
+      } else 
+        return false;
   }
 
   getRandomIdForPendingActivations(course:string)

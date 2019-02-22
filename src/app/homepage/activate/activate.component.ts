@@ -63,13 +63,24 @@ export class ActivateComponent implements OnInit {
         this.dialogRef.close(true);
       } else {
         // Try offline activation
-        // AlertService.error("Activation Error", `Activation Not success.`);
+        // AlertService.error(this.messageService.get('activationError'), `Activation Not success.`);
         this.offlineActivation = true;
         this.changeRef.markForCheck();
       }
-    }).catch(err => {
-      AlertService.error("Activation Error", `Error : ${err}`);
-      // this.dialogRef.close(false);
+    }).catch(ret => {
+      if (ret.sms){
+        this.sms = ret.sms;
+        this.c = ret.c;
+        this.r = ret.r;
+        this.s = ret.s;
+        this.k = null;
+        AlertService.error(this.messageService.get('activationError'), `Error : ${ret.error}`);
+        this.offlineActivation = true;
+        this.changeRef.markForCheck();
+      } else {
+        AlertService.error(this.messageService.get('activationError'), `Error : ${ret.error}`);
+      }
+      //this.dialogRef.close(false);
     })
   }
 
@@ -101,7 +112,7 @@ export class ActivateComponent implements OnInit {
       .then((result:any) => {
         console.log(result);
         if (result.updated == true){
-          AlertService.alert("Success", `Activation successful. Now you can enjoy the lesson.`);
+          AlertService.alert("Success", this.messageService.get('activationSuccess'));
         }
       })
       .catch(result => {

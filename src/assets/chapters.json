@@ -3,7 +3,7 @@
     "chapters": [
         {
             "id": 1,
-            "name": "ක්ෂුද්‍ර ජීවීන්ගේ වැදගත්කම ",
+            "name": "ජෛව ලෝකයේ අසිරිය",
             "icon": "course11.svg",
             "objective": "<ul><li> <li><ul>",
             "summary": "",
@@ -23,7 +23,7 @@
         },
         {
             "id": 2,
-            "name": "සත්ත්ව වර්ගීකරණය",
+            "name": "අප අවට ඇති දේ",
             "icon": "course11.svg",
             "objective": "<ul><li> <li><ul>",
             "summary": "",
@@ -43,7 +43,7 @@
         },
         {
             "id": 3,
-            "name": "ශාක කොටස්වල විවිධත්වය හා කෘත්‍ය",
+            "name": "ජලය ස්වාභාවික සම්පතක්",
             "icon": "course11.svg",
             "objective": "<ul><li> <li><ul>",
             "summary": "",
@@ -63,7 +63,7 @@
         },
         {
             "id": 4,
-            "name": "පදාර්ථයේ ගුණ",
+            "name": "එදිනෙදා ජීවිතයේදී ශක්තිය",
             "icon": "course11.svg",
             "objective": "<ul><li> <li><ul>",
             "summary": "",
@@ -83,7 +83,7 @@
         },
         {
             "id": 5,
-            "name": "ධ්වනිය",
+            "name": "ආලෝකය හා පෙනීම",
             "icon": "course11.svg",
             "objective": "<ul><li> <li><ul>",
             "summary": "",
@@ -103,7 +103,7 @@
         },
         {
             "id": 6,
-            "name": "චුම්බක",
+            "name": "ශබ්දය හා ඇසීම",
             "icon": "course11.svg",
             "objective": "<ul><li> <li><ul>",
             "summary": "",
@@ -123,7 +123,7 @@
         },
         {
             "id": 7,
-            "name": "ධාරා විද්‍යුතය පිළිබඳ මිනුම්",
+            "name": "චුම්බක",
             "icon": "course11.svg",
             "objective": "<ul><li> <li><ul>",
             "summary": "",
@@ -143,7 +143,7 @@
         },
         {
             "id": 8,
-            "name": "පදාර්ථයේ විපර්යාස",
+            "name": "සුවපහසු දිවියක් සඳහා විදුලිය",
             "icon": "course11.svg",
             "objective": "<ul><li> <li><ul>",
             "summary": "",
@@ -163,7 +163,7 @@
         },
         {
             "id": 9,
-            "name": "මානව ඉන්ද්‍රිය පද්ධති",
+            "name": "තාපය හා එහි බලපෑම",
             "icon": "course11.svg",
             "objective": "<ul><li> <li><ul>",
             "summary": "",
@@ -183,7 +183,7 @@
         },
         {
             "id": 10,
-            "name": "විද්‍යුතය",
+            "name": "ආහාර හා බැඳුණු අන්තර් ක්‍රියා",
             "icon": "course11.svg",
             "objective": "<ul><li> <li><ul>",
             "summary": "",
@@ -203,87 +203,7 @@
         },
         {
             "id": 11,
-            "name": "ශාකවල ප්‍රධාන ජෛව ක්‍රියාවලි",
-            "icon": "course11.svg",
-            "objective": "<ul><li> <li><ul>",
-            "summary": "",
-            "exam": {
-                "name": "Chapter Test",
-                "time": "15m",
-                "max": 10,
-                "random": true,
-                "catalog": {
-                    "1": 1,
-                    "2": 2,
-                    "3": 3,
-                    "4": 4,
-                    "5": 5
-                }
-            }
-        },
-        {
-            "id": 12,
-            "name": "ජීවීන්ගේ ජීවන චක්‍ර",
-            "icon": "course11.svg",
-            "objective": "<ul><li> <li><ul>",
-            "summary": "",
-            "exam": {
-                "name": "Chapter Test",
-                "time": "15m",
-                "max": 10,
-                "random": true,
-                "catalog": {
-                    "1": 1,
-                    "2": 2,
-                    "3": 3,
-                    "4": 4,
-                    "5": 5
-                }
-            }
-        },
-        {
-            "id": 13,
-            "name": "ආහාර පරිරක්ෂණය",
-            "icon": "course11.svg",
-            "objective": "<ul><li> <li><ul>",
-            "summary": "",
-            "exam": {
-                "name": "Chapter Test",
-                "time": "15m",
-                "max": 10,
-                "random": true,
-                "catalog": {
-                    "1": 1,
-                    "2": 2,
-                    "3": 3,
-                    "4": 4,
-                    "5": 5
-                }
-            }
-        },
-        {
-            "id": 14,
-            "name": "සෞරග්‍රහ මණ්ඩලය ආශ්‍රිත සංසිද්ධි හා ගවේෂණ",
-            "icon": "course11.svg",
-            "objective": "<ul><li> <li><ul>",
-            "summary": "",
-            "exam": {
-                "name": "Chapter Test",
-                "time": "15m",
-                "max": 10,
-                "random": true,
-                "catalog": {
-                    "1": 1,
-                    "2": 2,
-                    "3": 3,
-                    "4": 4,
-                    "5": 5
-                }
-            }
-        },
-        {
-            "id": 15,
-            "name": "ස්වභාවික ආපදා",
+            "name": "කාලගුණය හා දේශගුණය",
             "icon": "course11.svg",
             "objective": "<ul><li> <li><ul>",
             "summary": "",

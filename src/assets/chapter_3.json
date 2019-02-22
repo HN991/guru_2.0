@@ -1,4 +1,1088 @@
 {
-    "_id": "chapter_2",
-    "units": [ ]
+    "_id": "chapter_3",
+    "units": [
+        {
+            "id": 1,
+            "name": " භෞතික අවස්ථා අනූව ජලය වර්ග කිරීම  ",
+            "color": "#ff0000",
+            "price":"100.00",
+            "courseid":"26",
+            "free":false,
+            "lessons": [
+                {
+                    "id": 1,
+                    "color": "#62ff00",
+                    "name": "හැඳින්වීම",
+                    "free":false,
+                    "exam": [
+                        {
+                            "id": "1",
+                            "name": "Question Paper ",
+                            "data": {
+                                "url": "quiz\/question_bank.xml"
+                            }
+                        }
+                    ],
+                    "shortnote": 1,
+                    "textbook": "1_1",
+                    "activity": [], 
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "ප්‍රවේශය",
+                            "adaptive": true,
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_01.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "2",
+                            "adaptive": true,
+                            "name": "භෞතික අවස්ථා අනූව ජලය වර්ග කිරීම - හැඳින්වීම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_02.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "3",
+                            "adaptive": true,
+                            "name": "පාඩම් ප්‍රවේශය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_03.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "4",
+                            "adaptive": true,
+                            "name": "ජලයේ වැදගත්කම හැඳින්වීම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_04.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        }                      
+                        
+                    ]
+                },
+                {
+                    "id": 2,
+                    "color": "#62ff00",
+                    "name": "ජලය පවතින අවස්ථා හඳුනාගැනීම",
+                    "free":false,
+                    "exam": [],
+                    "shortnote": 2,
+                    "textbook": "1_2",
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "ජලය පවතින අවස්ථා හඳුනාගැනීම - ක්‍රියාකාරකම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_05.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "2",
+                            "name": "ජලය පවතින අවස්ථා හඳුනාගැනීම - නිගමන",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_06.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "3",
+                            "name": "ජලය පවතින අවස්ථා",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_07.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        }
+                         
+                    ]
+                },
+                {
+                    "id": 3,
+                    "color": "#ff0000",
+                    "name": "ජලය පවතින අවස්ථා",
+                    "free":false,
+                    "exam": [],
+                    "shortnote": 3,
+                    "textbook": "1_3",
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "ඝන අවස්ථාවේ පවතින ජලය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_08.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "2",
+                            "name": "ද්‍රව අවස්ථාවේ පවතින ජලය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_09.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "3",
+                            "name": "වායු අවස්ථාවේ පවතින ජලය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_10.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "4",
+                            "name": "වායුගෝලයේ ජල වාෂ්ප පවතී දැයි පරීක්ෂා කිරීම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_11.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        }
+
+                    ]
+                },
+                {
+                    "id": 4,
+                    "color": "#62ff00",
+                    "name": "ජලය පවතින විවිධ ආකාර",
+                    "free":false,
+                    "exam": [],
+                    "shortnote": 4,
+                    "textbook": "1_4",
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "හැඳින්වීම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_12.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "2",
+                            "name": "ක්‍රියාකාරකම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_13.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "3",
+                            "name": "ජලය පවතින විවිධ ආකාර",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_14.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        }
+
+                    ]
+                },
+                {
+                    "id": 5,
+                    "color": "#62ff00",
+                    "name": "සාරාංශය",
+                    "free":false,
+                    "exam": [],
+                    "shortnote": 5,
+                    "textbook": "1_5",
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "සාරාංශය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_15.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        }
+
+                    ]
+                },
+                {
+                    "id": 6,
+                    "color": "#ff0000",
+                    "name": "ක්‍රියාකාරකම්",
+                    "free":false,
+                    "hide": false,
+                    "exam": [],
+                    "shortnote": 7,
+                    "textbook": "1_",
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "ක්‍රියාකාරකම - 1",
+                            "type": "activity",
+                            "activity": true,
+                            "data": {
+                                "id": "slide_16",
+                                "url": "html5\/slide_16\/slide_16.js",
+                                "call": "slide_16"
+                            }
+                        },
+                        {
+                            "id": "2",
+                            "name": "ක්‍රියාකාරකම - 2",
+                            "type": "activity",
+                            "activity": true,
+                            "data": {
+                                "id": "slide_17",
+                                "url": "html5\/slide_17\/slide_17.js",
+                                "call": "slide_17"
+                            }
+                        }
+                        
+                    ]
+                }
+            ]
+        },
+
+        {
+            "id": 2,
+            "name": " ලවණතාව අනූව ජලය වර්ග කිරීම ",
+            "color": "#ff0000",
+            "price":"100.00",
+            "courseid":"26",
+            "free":false,
+            "lessons": [
+                {
+                    "id": 1,
+                    "color": "#62ff00",
+                    "name": "හැඳින්වීම",
+                    "exam": [
+                        {
+                            "id": "1",
+                            "name": "Question Paper ",
+                            "data": {
+                                "url": "quiz\/question_bank.xml"
+                            }
+                        }
+                    ],
+                    "shortnote": 1,
+                    "textbook": "1_1",
+                    "activity": [], 
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "ප්‍රවේශය",
+                            "adaptive": true,
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_01.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "2",
+                            "adaptive": true,
+                            "name": "ලවණතාව අනූව ජලය වර්ග කිරීම - හැඳින්වීම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_02.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "3",
+                            "adaptive": true,
+                            "name": "පාඩම් ප්‍රවේශය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_03.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "4",
+                            "adaptive": true,
+                            "name": "ලවණතාව හැඳින්වීම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_04.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        }                      
+                        
+                    ]
+                },
+                {
+                    "id": 2,
+                    "color": "#62ff00",
+                    "name": "ලවණතාව අනූව ජලය වර්ග කිරීම",
+                    "free":false,
+                    "exam": [],
+                    "shortnote": 2,
+                    "textbook": "1_2",
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "හැඳින්වීම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_05.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "2",
+                            "name": "මිරිදිය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_06.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "3",
+                            "name": "කරදිය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_07.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "4",
+                            "name": "කිවුල්දිය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_08.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "id": 3,
+                    "color": "#ff0000",
+                    "name": "ලවණතාවය පරීක්ෂා කිරීම",
+                    "free":false,
+                    "exam": [],
+                    "shortnote": 3,
+                    "textbook": "1_3",
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "හැඳින්වීම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_09.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "2",
+                            "name": "ක්‍රියාකාරකම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_10.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                },
+
+                {
+                    "id": 4,
+                    "color": "#62ff00",
+                    "name": "සාරාංශය",
+                    "free":false,
+                    "exam": [],
+                    "shortnote": 4,
+                    "textbook": "1_4",
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "සාරාංශය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_11.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        }
+
+                    ]
+                },
+
+                {
+                    "id": 5,
+                    "color": "#ff0000",
+                    "name": "ක්‍රියාකාරකම්",
+                    "free":false,
+                    "hide": false,
+                    "exam": [],
+                    "shortnote": 5,
+                    "textbook": "1_",
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "ක්‍රියාකාරකම - 1",
+                            "type": "activity",
+                            "activity": true,
+                            "data": {
+                                "id": "slide_12",
+                                "url": "html5\/slide_12\/slide_12.js",
+                                "call": "slide_12"
+                            }
+                        },
+                        {
+                            "id": "2",
+                            "name": "ක්‍රියාකාරකම - 2",
+                            "type": "activity",
+                            "activity": true,
+                            "data": {
+                                "id": "slide_13",
+                                "url": "html5\/slide_13\/slide_13.js",
+                                "call": "slide_13"
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": 3,
+            "name": " ජලය වැදගත්වන ආකාර  ",
+            "color": "#ff0000",
+            "price":"100.00",
+            "courseid":"26",
+            "free":false,
+            "lessons": [
+                {
+                    "id": 1,
+                    "color": "#62ff00",
+                    "name": "හැඳින්වීම",
+                    "free":false,
+                    "exam": [
+                        {
+                            "id": "1",
+                            "name": "Question Paper ",
+                            "data": {
+                                "url": "quiz\/question_bank.xml"
+                            }
+                        }
+                    ],
+                    "shortnote": 1,
+                    "textbook": "1_1",
+                    "activity": [], 
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "ප්‍රවේශය",
+                            "adaptive": true,
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_01.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "2",
+                            "adaptive": true,
+                            "name": "ජලය වැදගත්වන ආකාර - හැඳින්වීම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_02.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "3",
+                            "adaptive": true,
+                            "name": "පාඩම් ප්‍රවේශය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_03.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        }                      
+                        
+                    ]
+                },
+                {
+                    "id": 2,
+                    "color": "#62ff00",
+                    "name": "මානව ක්‍රියාකාරකම් සඳහා ජලයේ වැදගත්කම",
+                    "free":false,
+                    "exam": [],
+                    "shortnote": 2,
+                    "textbook": "1_2",
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "හැඳින්වීම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_04.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "2",
+                            "name": "ජලයේ වැදගත්කම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_05.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "3",
+                            "name": "ජලය වැදගත්වන ආකාර",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_06.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "id": 3,
+                    "color": "#ff0000",
+                    "name": "ජීවයේ පැවැත්ම සඳහා ජලයේ වැදගත්කම",
+                    "free":false,
+                    "exam": [],
+                    "shortnote": 3,
+                    "textbook": "1_3",
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "හැඳින්වීම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_07.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "2",
+                            "name": "ජීවයේ පැවැත්ම සඳහා ජලයේ වැදගත්කම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_08.mp4",
+                                        "type": "video\/mp4" 
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "3",
+                            "name": "ජීවීන්ට ජීවය පවත්වා ගැනීමට ජලය වැදගත්වන ආකාර",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_09.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        }
+
+                    ]
+                },
+                {
+                    "id": 4,
+                    "color": "#62ff00",
+                    "free":false,
+                    "name": "සාරාංශය",
+                    "exam": [],
+                    "shortnote": 4,
+                    "textbook": "1_5",
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "හැඳින්වීම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_10.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "id": 5,
+                    "color": "#ff0000",
+                    "name": "ක්‍රියාකාරකම්",
+                    "free":false,
+                    "hide": false,
+                    "exam": [],
+                    "shortnote": 5,
+                    "textbook": "1_",
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "ක්‍රියාකාරකම - 1",
+                            "type": "activity",
+                            "activity": true,
+                            "data": {
+                                "id": "slide_11",
+                                "url": "html5\/slide_11\/slide_11.js",
+                                "call": "slide_11"
+                            }
+                        },
+                        {
+                            "id": "2",
+                            "name": "ක්‍රියාකාරකම - 2",
+                            "type": "activity",
+                            "activity": true,
+                            "data": {
+                                "id": "slide_12",
+                                "url": "html5\/slide_12\/slide_12.js",
+                                "call": "slide_12"
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": 4,
+            "name": " ජලය සීමිත සම්පතකි ",
+            "color": "#ff0000",
+            "price":"100.00",
+            "courseid":"26",
+            "free":false,
+            "lessons": [
+                {
+                    "id": 1,
+                    "color": "#62ff00",
+                    "name": "හැඳින්වීම",
+                    "free":false,
+                    "exam": [
+                        {
+                            "id": "1",
+                            "name": "Question Paper ",
+                            "data": {
+                                "url": "quiz\/question_bank.xml"
+                            }
+                        }
+                    ],
+                    "shortnote": 1,
+                    "textbook": "1_1",
+                    "activity": [], 
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "ප්‍රවේශය",
+                            "adaptive": true,
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_01.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "2",
+                            "adaptive": true,
+                            "name": "ජලය සීමිත සම්පතකි - හැඳින්වීම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_02.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "3",
+                            "adaptive": true,
+                            "name": "පාඩම් ප්‍රවේශය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_03.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        }                     
+                        
+                    ]
+                },
+                {
+                    "id": 2,
+                    "color": "#62ff00",
+                    "name": "ජලය සීමිත සම්පතක් වීමට හේතු",
+                    "free":false,
+                    "exam": [],
+                    "shortnote": 2,
+                    "textbook": "1_2",
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "හැඳින්වීම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_04.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "2",
+                            "name": "පෘථිවිය තුළ ජලය ව්‍යාප්ත වී ඇති ආකාර",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_05.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "3",
+                            "name": "ජල සම්පත අපතේ යා හැකි ක්‍රම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_06.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "id": 3,
+                    "color": "#ff0000",
+                    "name": "ජල දූෂණය",
+                    "free":false,
+                    "exam": [],
+                    "shortnote": 3,
+                    "textbook": "1_3",
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "හැඳින්වීම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_07.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "2",
+                            "name": "ජල දූෂණය සිදුවන ආකාර",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_08.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "3",
+                            "name": "භූගත ජල දූෂණය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_09.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                },
+
+                {
+                    "id": 4,
+                    "color": "#62ff00",
+                    "name": "ජල දූෂණය අවම කිරීම",
+                    "free":false,
+                    "exam": [],
+                    "shortnote": 4,
+                    "textbook": "1_4",
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "හැඳින්වීම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_10.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "2",
+                            "name": "ජල දූෂණය අවම කිරීම",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_11.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        }
+
+                    ]
+                },
+                {
+                    "id": 5,
+                    "color": "#62ff00",
+                    "name": "සාරාංශය",
+                    "free":false,
+                    "exam": [],
+                    "shortnote": 4,
+                    "textbook": "1_4",
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "සාරාංශය",
+                            "type": "video",
+                            "data": {
+                                "url": [
+                                    {
+                                        "src": "videos\/slide_12.mp4",
+                                        "type": "video\/mp4"
+                                    }
+                                ]
+                            }
+                        }
+
+                    ]
+                },
+
+                {
+                    "id": 6,
+                    "color": "#ff0000",
+                    "name": "ක්‍රියාකාරකම්",
+                    "free":false,
+                    "hide": false,
+                    "exam": [],
+                    "shortnote": 5,
+                    "textbook": "1_",
+                    "activity": [],
+                    "content": [
+                        {
+                            "id": "1",
+                            "name": "ක්‍රියාකාරකම - 1",
+                            "type": "activity",
+                            "activity": true,
+                            "data": {
+                                "id": "slide_13",
+                                "url": "html5\/slide_13\/slide_13.js",
+                                "call": "slide_13"
+                            }
+                        },
+                        {
+                            "id": "2",
+                            "name": "ක්‍රියාකාරකම - 2",
+                            "type": "activity",
+                            "activity": true,
+                            "data": {
+                                "id": "slide_14",
+                                "url": "html5\/slide_14\/slide_14.js",
+                                "call": "slide_14"
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
 }

@@ -149,5 +149,11 @@
     }
   }
 
+  .activation-moadl{
+    .subject-name, .sms {
+      color: mat-color($primary);
+    }
+  }
+
 }
 

@@ -4,7 +4,7 @@ export const environment = {
   grade: 'g8', 
   lang: 'ti',
   subject: 'science',
-  dbUrl: 'http://172.16.16.3:5984/',
+  dbUrl: 'https://couchdb.headstartcloud.com/',
   textbook1: 243,
   textbook2: 246,
   strings: {
@@ -189,7 +189,11 @@ export const environment = {
     'textbook_loading_error': 'பக்கத்தை ஏற்றுவதில் பிழை',
 
     'activateSerial': 'Enter Serial here',
-    'activateEnterActivationCode': 'Enter Activation Key'
+    'invalidSerial': 'Invalid Serial',
+    'activationError': 'Activation Error',
+    'activationSuccess': 'Activation successful. Now you can enjoy the lessons.',
+    'activateEnterActivationCode': 'Enter Activation Key',
+    'activateInfo': '<b>Dialog</b> subscribers, send this activation code to <b>445</b>. <b>Mobitel</b> subscribers, send the activation code to <b>477</b>. Use the <b>Password</b> you have received to your mobile phone to activate the course.'
 
   }
 };

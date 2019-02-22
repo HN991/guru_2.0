@@ -270,7 +270,7 @@ export class LessoninfoComponent implements OnInit {
   }
 
   activate(id: any){
-    const dialogRef = this.dialog.open(ActivateComponent, {width: "60%"});
+    const dialogRef = this.dialog.open(ActivateComponent, {width: "50vw"});
     dialogRef.componentInstance.chapter = this.activatable_chapter;
     dialogRef.componentInstance.name = this.data.name;
     dialogRef.componentInstance.description = this.data.name;
