@@ -34,7 +34,7 @@
 
   <span class="hr" style="margin: 20px 0px;"></span>
 
-  <div id="section1" style="margin-bottom: 15px;">
+  <div id="section1" style="margin-bottom: 15px;" >
 
     <h3 class="md-headline tc-grey-50" i18n="Sub-header text@@crsParaTxtSubHed">Learning Outcomes</h3>
 
@@ -43,7 +43,8 @@
         <div id="poster" [style.background-image]="'url('+poster+')'"></div>
       </div>
       <div flex>
-        <div id="objective" *ngIf="data" [innerHTML]="data.summary + data.objective"></div>
+        <div class="objective" *ngIf="data && data.summary" [innerHTML]="data.summary"></div>
+        <div class="objective" *ngIf="data && data.objective" [innerHTML]="data.objective"></div>
       </div>
     </div>
   </div>
