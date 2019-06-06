@@ -1,5 +1,4 @@
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit } from '@angular/core';
-//import { MdDialog, MdDialogRef, MdInputModule } from '@angular/material';
 import { MessageService }  from '../../services/message.service';
 import { DomSanitizer } from '@angular/platform-browser';
 import { Router, ActivatedRoute, Params } from '@angular/router';

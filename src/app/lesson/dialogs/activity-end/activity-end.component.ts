@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit ,AfterViewInit } from '@angular/core';
-import { MdDialog, MdDialogRef, MdInputModule } from '@angular/material';
+import { MatDialogRef } from '@angular/material';
 import { MessageService} from '../../../services/message.service';
 
 @Component({
@@ -11,7 +11,7 @@ import { MessageService} from '../../../services/message.service';
 export class ActivityEndComponent implements OnInit {
   text :string;
   constructor(
-    public dialogRef: MdDialogRef<ActivityEndComponent>,
+    public dialogRef: MatDialogRef<ActivityEndComponent>,
     private changeRef:ChangeDetectorRef,
     public messageService: MessageService
 ) { }

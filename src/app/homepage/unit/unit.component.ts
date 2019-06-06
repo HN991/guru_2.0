@@ -8,15 +8,13 @@ import { PageService } from '../../services/page.service';
 import { UserdbService } from '../../services/userdb.service';
 import { Common } from '../../services/common';
 
-import { TdExpansionPanelComponent, TdExpansionPanelGroupComponent }    from '@covalent/core';
-
 import { LearningPointsService } from '../../services/learning-points.service';
 import { Unit } from '../../models/unit.model';
 import { Lesson } from '../../models/lesson.model';
 import { MessageService} from '../../services/message.service';
 import { LessonItemComponent } from './item/item.component';
 import { List } from 'immutable';
-import { MdDialog } from '@angular/material';
+import { MatDialog } from '@angular/material';
 import { ActivateComponent } from '../activate/activate.component';
 import { ActivateService } from '../activate/activate.service';
 
@@ -54,7 +52,7 @@ export class LessoninfoComponent implements OnInit {
     private changeRef: ChangeDetectorRef,
     private learningPointsService:LearningPointsService,
     public messageService: MessageService,
-    public dialog: MdDialog,
+    public dialog: MatDialog,
     public activateService: ActivateService,
   )
     {

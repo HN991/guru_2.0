@@ -1,6 +1,6 @@
 import { Component, OnInit, ChangeDetectionStrategy, ChangeDetectorRef, ViewChild } from '@angular/core';
-import { MdDialog, MdDialogRef, MdInputModule ,MdSelectModule } from '@angular/material';
-import { User, LogginService } from '../../services/loggin.service';
+import { MatDialogRef } from '@angular/material';
+import { LogginService } from '../../services/loggin.service';
 import { UserdbService } from '../../services/userdb.service';
 import { MessageService } from '../../services/message.service';
 import { Ng2ImgMaxService } from 'ng2-img-max';
@@ -41,7 +41,7 @@ export class EditDialogComponent implements OnInit {
 isLoggedGuest:boolean=false;
 unameerr:any;
   constructor(
-    public dialogRef: MdDialogRef<EditDialogComponent>,
+    public dialogRef: MatDialogRef<EditDialogComponent>,
     private logginService: LogginService,
     private changeRef: ChangeDetectorRef,
     private ng2ImgMax: Ng2ImgMaxService,

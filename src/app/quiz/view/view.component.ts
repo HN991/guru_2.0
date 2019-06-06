@@ -1,6 +1,6 @@
 import { Component, OnInit, Input, Output, ChangeDetectionStrategy, ChangeDetectorRef,
   EventEmitter, ViewChildren, QueryList } from '@angular/core';
-import { MdCheckboxModule, MdCheckbox } from '@angular/material';
+import { MatCheckboxModule, MatCheckbox } from '@angular/material';
 import { Question } from '../../services/chapter-question-bank.service';
 
 @Component({
@@ -12,7 +12,7 @@ import { Question } from '../../services/chapter-question-bank.service';
 export class QuizViewComponent implements OnInit {
   @Input() question: Question;
   @Output() callBack: EventEmitter<Object> = new EventEmitter();
-  @ViewChildren('options') options: QueryList<MdCheckboxModule>;
+  @ViewChildren('options') options: QueryList<MatCheckboxModule>;
   pattern: Array<Number>;
   qnumber = ""
 
@@ -37,7 +37,7 @@ export class QuizViewComponent implements OnInit {
   }
 
   checkMyChild(i){
-    let o:MdCheckbox = <MdCheckbox>this.options.toArray()[i]
+    let o:MatCheckbox = <MatCheckbox>this.options.toArray()[i]
     o.checked = !o.checked;
     this.doChange({source:o});
   }

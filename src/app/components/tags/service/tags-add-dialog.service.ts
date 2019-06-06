@@ -1,6 +1,6 @@
 import { Injectable, EventEmitter } from '@angular/core';
 import { UserdbService }       from '../../../services/userdb.service';
-import { MdDialog, MdDialogRef } from '@angular/material';
+import { MatDialog } from '@angular/material';
 import { TagsAddComponent } from './tags-add-dialog/tags-add/tags-add.component';
 
 
@@ -25,7 +25,7 @@ export class TagsService {
   onColorChange:EventEmitter<string> = new EventEmitter();
   event:EventEmitter<string> = new EventEmitter();
   
-  constructor(public dialog: MdDialog, private userDB: UserdbService) {
+  constructor(public dialog: MatDialog, private userDB: UserdbService) {
     if(userDB.isLoaded){
       this.getAllTags();
     }else{

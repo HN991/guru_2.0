@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { MdDialog, MdDialogRef, MdInputModule } from '@angular/material';
+import { MatDialogRef } from '@angular/material';
 
 @Component({
   selector: 'app-gamification-info',
@@ -9,7 +9,7 @@ import { MdDialog, MdDialogRef, MdInputModule } from '@angular/material';
 export class GamificationInfoComponent implements OnInit {
 
   constructor(
-    public dialogRef: MdDialogRef<GamificationInfoComponent>,
+    public dialogRef: MatDialogRef<GamificationInfoComponent>,
   ) { }
 
   ngOnInit() {

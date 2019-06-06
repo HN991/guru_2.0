@@ -4,7 +4,7 @@ import { ChangeDetectionStrategy, ChangeDetectorRef,
 import {Router, ActivatedRoute, Params} from '@angular/router';
 import {Headers, Http} from '@angular/http';
 import {Location} from '@angular/common';
-import {MdSelect, MdButtonToggle, MdButton} from '@angular/material';
+import {MatSelect, MatButtonToggle, MatDialog} from '@angular/material';
 
 import {PageService} from '../../services/page.service';
 import {IconService} from '../../services/icon.service';
@@ -16,7 +16,6 @@ import { MessageService } from '../../services/message.service';
 import {BookmarkService} from '../../components/bookmarks/service/bookmark.service';
 import {TagsService} from '../../components/tags/service/tags-add-dialog.service';
 
-import {MdDialog, MdDialogRef} from '@angular/material';
 import {StudenttextbookComponent} from '../../notebook/studenttextbook/studenttextbook.component';
 import {OverlayNotpadService} from '../../services/overlay-notpad.service';
 
@@ -59,11 +58,11 @@ export class HeaderComponent {
   overlayNotpadst : boolean = false;
   @Input()_height = 50;
   @Input()public realHeight = 50;
-  @ViewChild('colorselect', {static: false})colorSelect : MdSelect;
-  @ViewChild('pencil', {static: false})pencil : MdButtonToggle;
-  @ViewChild('brush', {static: false})brush : MdButtonToggle;
-  @ViewChild('erase', {static: false})erase : MdButtonToggle;
-  @ViewChild('hand', {static: false})hand : MdButtonToggle;
+  @ViewChild('colorselect', {static: false})colorSelect : MatSelect;
+  @ViewChild('pencil', {static: false})pencil : MatButtonToggle;
+  @ViewChild('brush', {static: false})brush : MatButtonToggle;
+  @ViewChild('erase', {static: false})erase : MatButtonToggle;
+  @ViewChild('hand', {static: false})hand : MatButtonToggle;
 
   showBack : Boolean = false;
   showDownload : Boolean = false;
@@ -81,7 +80,7 @@ export class HeaderComponent {
     private textbookService : TextbookService,
     private _location : Location,
     private router : Router,
-    private dialog : MdDialog,
+    private dialog : MatDialog,
     private overlayNotpadService : OverlayNotpadService,
     private logginService : LogginService,
     private changeRef : ChangeDetectorRef,

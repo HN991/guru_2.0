@@ -1,25 +1,18 @@
 import { ViewChild, Renderer, ElementRef, Component, OnInit, EventEmitter,
-  Input, Output, OnDestroy, HostListener, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
+  Input, Output, HostListener, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import { PageService } from '../services/page.service';
 import { UserdbService } from '../services/userdb.service';
 import { User, LogginService } from '../services/loggin.service';
 import { ChapterListService} from '../services/coursedb.service';
 import { LearningPointsService } from '../services/learning-points.service';
 import { IconService } from '../services/icon.service';
-import { flush } from "@angular/core/testing";
 import { DomSanitizer } from '@angular/platform-browser';
-import { MdDialog, MdDialogRef } from '@angular/material';
+import { MatDialog } from '@angular/material';
 import { EditDialogComponent } from './edit-dialog/edit-dialog.component';
 import { Ng2ImgMaxService } from 'ng2-img-max';
-import { window } from "rxjs/operator/window";
 import * as moment from 'moment';
-import * as d3 from 'd3';
-import { List } from 'immutable';
 import { Chapter } from '../models/chapter.model';
-import { Unit } from '../models/unit.model';
-import { Lesson } from '../models/lesson.model';
 import { MessageService } from '../services/message.service';
-import { ProfileModule } from './profile.module';
 import { GamificationInfoComponent } from '../components/gamification-info/gamification-info.component';
 import { CommonUserSettingsService } from '../services/common-user-settings.service';
 @Component({
@@ -129,7 +122,7 @@ export class ProfileComponent implements OnInit {
   constructor(
     private pageService: PageService,
     private iconService: IconService,
-    private dialog: MdDialog,
+    private dialog: MatDialog,
     private userDB: UserdbService,
     private logginService: LogginService,
     public sanitizer: DomSanitizer,

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, OnInit, AfterViewInit, ViewChild } from '@angular/core';
-import { MdDialog, MdDialogRef, MdInputModule, MdCheckbox } from '@angular/material';
+import { MatDialogRef, MatCheckbox } from '@angular/material';
 import { MessageService} from '../../services/message.service';
 
 declare var body;
@@ -11,13 +11,13 @@ declare var body;
 })
 export class IntroComponent implements OnInit {
 
-  @ViewChild('check', {static: false}) check:MdCheckbox;
+  @ViewChild('check', {static: false}) check:MatCheckbox;
   isMobile:boolean;
   image:string = "intro";
   layout:string = "row";
   
   constructor(
-    public dialogRef: MdDialogRef<IntroComponent>,
+    public dialogRef: MatDialogRef<IntroComponent>,
     public messageService: MessageService
   ) {
     if (window['mobilecheck']()){

@@ -1,18 +1,15 @@
 import { ViewChild, Renderer, ElementRef, Component, OnInit, EventEmitter,
   ChangeDetectionStrategy, ChangeDetectorRef,
-  Input, Output, OnDestroy, HostListener } from '@angular/core';
+  Input, Output } from '@angular/core';
 import { PageService } from '../../services/page.service';
 import { UserdbService } from '../../services/userdb.service';
 import { User, LogginService } from '../../services/loggin.service';
 import { ChapterListService } from '../../services/coursedb.service';
 import { LearningPointsService } from '../../services/learning-points.service';
 import { IconService } from '../../services/icon.service';
-import { flush } from '@angular/core/testing';
 import { DomSanitizer } from '@angular/platform-browser';
-import { MdDialog, MdDialogRef } from '@angular/material';
-import { EditDialogComponent } from '../edit-dialog/edit-dialog.component';
+import { MatDialog } from '@angular/material';
 import { Ng2ImgMaxService } from 'ng2-img-max';
-import { List } from 'immutable';
 import { Chapter } from '../../models/chapter.model';
 
 @Component({
@@ -70,7 +67,7 @@ export class LeaderboardComponent implements OnInit {
     private changeRef: ChangeDetectorRef,
     private pageService: PageService,
     private iconService: IconService,
-    private dialog: MdDialog,
+    private dialog: MatDialog,
     private userDB: UserdbService,
     private logginService: LogginService,
     public sanitizer: DomSanitizer,

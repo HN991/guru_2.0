@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { MdDialog, MdDialogRef, MdInputModule } from '@angular/material';
+import { MatDialogRef } from '@angular/material';
 
 @Component({
   selector: 'app-help',
@@ -9,7 +9,7 @@ import { MdDialog, MdDialogRef, MdInputModule } from '@angular/material';
 export class HelpComponent implements OnInit {
 
   constructor(
-    public dialogRef: MdDialogRef<HelpComponent>,
+    public dialogRef: MatDialogRef<HelpComponent>,
   ) { }
 
   ngOnInit() {

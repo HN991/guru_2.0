@@ -5,7 +5,7 @@ import { Component, Input, Output, EventEmitter,
 
 import { Router, ActivatedRoute, Params } from '@angular/router';
 import { ChapterListService} from '../services/coursedb.service';
-import { MdButtonToggleGroup } from '@angular/material';
+import { MatButtonToggleGroup } from '@angular/material';
 import { UserdbService } from '../services/userdb.service';
 import { IconService } from '../services/icon.service';
 import { PageService } from '../services/page.service';
@@ -30,7 +30,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
   @Input() data: any;
   @Output() callBack: EventEmitter<Object> = new EventEmitter;
   @Input() loaded = false;
-  @ViewChild('mdgroup', {static: false}) mdgroup: MdButtonToggleGroup;
+  @ViewChild('mdgroup', {static: false}) mdgroup: MatButtonToggleGroup;
 
   static TEXTBOOK = 'textbook';
   static SHORTNOTE = 'shortnote';

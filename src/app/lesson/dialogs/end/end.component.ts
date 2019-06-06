@@ -1,6 +1,6 @@
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit, AfterViewInit ,Input } from '@angular/core';
-import { MdDialog, MdDialogRef, MdInputModule } from '@angular/material';
-import { Router, ActivatedRoute, Params } from '@angular/router';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit ,Input } from '@angular/core';
+import { MatDialogRef } from '@angular/material';
+import { Router } from '@angular/router';
 import { MessageService} from '../../../services/message.service';
 
 @Component({
@@ -143,7 +143,7 @@ export class EndComponent implements OnInit {
   changeDetection:ChangeDetectionStrategy.OnPush,
 })
 export class EndComponentDialog extends EndComponent implements OnInit {
-  constructor(public dialogRef: MdDialogRef<EndComponent>, private _router: Router, private _changeRef:ChangeDetectorRef, private _messageService: MessageService) {
+  constructor(public dialogRef: MatDialogRef<EndComponent>, private _router: Router, private _changeRef:ChangeDetectorRef, private _messageService: MessageService) {
     super(_router, _changeRef, _messageService);
     this.p_top = 100;
   }

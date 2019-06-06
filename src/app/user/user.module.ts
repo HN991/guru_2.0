@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { LoginComponent } from './login/login.component';
-import { MaterialModule } from '@angular/material';
+//import { MaterialModule } from '@angular/material';
 import { RegisterComponent } from './register/register.component';
 import { PouchDBService } from '../services/pouchdbservice.service';
 import { LogginService } from '../services/loggin.service';
@@ -14,7 +14,7 @@ import { DirectivesModule } from '../directives/directives.module';
   imports: [
     CommonModule,
     UserLoginRoutingModule,
-    MaterialModule,
+    //MaterialModule,
     DirectivesModule
   ],
   declarations: [

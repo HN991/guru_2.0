@@ -1,5 +1,5 @@
 import { Component, OnInit, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
-import { MdDialogRef } from '@angular/material';
+import { MatDialogRef } from '@angular/material';
 import { MessageService } from '../../services/message.service';
 import { AddDialogComponent } from '../../components/bookmarks/service/add-dialog/add-dialog.component';
 import { ActivateService } from './activate.service';
@@ -30,7 +30,7 @@ export class ActivateComponent implements OnInit {
   public k:any = null;
 
   constructor(
-    public dialogRef: MdDialogRef<AddDialogComponent>,
+    public dialogRef: MatDialogRef<AddDialogComponent>,
     public messageService: MessageService,
     public activateService: ActivateService,
     private alertService: AlertService,

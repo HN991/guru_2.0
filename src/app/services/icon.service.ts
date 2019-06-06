@@ -1,12 +1,12 @@
 import { Injectable }             from '@angular/core';
-import { MdIconRegistry }         from '@angular/material';
+import { MatIconRegistry }         from '@angular/material';
 import { DomSanitizer }           from '@angular/platform-browser';
 
 @Injectable()
 export class IconService {
 
   constructor(
-    private iconRegistry: MdIconRegistry, private sanitizer: DomSanitizer,
+    private iconRegistry: MatIconRegistry, private sanitizer: DomSanitizer,
   ) { }
 
   buildUnitIcon(icon){

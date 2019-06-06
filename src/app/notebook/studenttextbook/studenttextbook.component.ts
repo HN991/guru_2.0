@@ -1,11 +1,8 @@
-import { Component, OnInit, OnDestroy, AfterViewInit, 
-  ChangeDetectionStrategy, ChangeDetectorRef, EventEmitter, Input, Output } from '@angular/core';
-import { MdDialog, MdDialogRef, MdInputModule } from '@angular/material';
-import { Headers, Http } from '@angular/http';
-import { Observable } from 'rxjs';
+import { Component, OnInit, ChangeDetectionStrategy, ChangeDetectorRef, EventEmitter, Input, Output } from '@angular/core';
+import { MatDialogRef } from '@angular/material';
+import { Http } from '@angular/http';
 import { StudenttextbookDBService }  from '../../services/studenttextbook.dbservice.service';
 
-import { ChapterListService } from '../../services/coursedb.service';
 import { UserdbService } from '../../services/userdb.service';
 
 import 'tinymce';
@@ -50,7 +47,7 @@ export class StudenttextbookComponent implements OnInit {
   parentElementHeight=0;
   parentElementWidth=0;
 
-  constructor(public dialogRef: MdDialogRef<StudenttextbookComponent>,
+  constructor(public dialogRef: MatDialogRef<StudenttextbookComponent>,
     private changeRef:ChangeDetectorRef,
     public http: Http,
     private userDB: UserdbService,

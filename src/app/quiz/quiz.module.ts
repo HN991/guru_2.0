@@ -1,7 +1,8 @@
 import { NgModule, Injectable } from '@angular/core';
 import { RouterModule, CanDeactivate, ActivatedRouteSnapshot, RouterStateSnapshot } from '@angular/router';
 import { CommonModule }         from '@angular/common';
-import { MaterialModule, MdDialogModule }       from '@angular/material';
+//import { MaterialModule }       from '@angular/material';
+import { MatDialogModule }       from '@angular/material';
 
 import { CovalentPagingModule } from '@covalent/core';
 
@@ -26,8 +27,8 @@ import { AlertService } from '../services/alert/alert.service';
 @NgModule({
   imports: [
     CommonModule,
-    MaterialModule,
-    MdDialogModule,
+    //MaterialModule,
+    MatDialogModule,
     QuizRoutingModule,
     CovalentPagingModule,
     DialogsModule,

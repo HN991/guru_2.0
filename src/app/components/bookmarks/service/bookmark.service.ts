@@ -1,7 +1,7 @@
 import { Injectable, EventEmitter } from '@angular/core';
 import { UserdbService } from '../../../services/userdb.service';
 
-import { MdDialog, MdDialogRef } from '@angular/material';
+import { MatDialog } from '@angular/material';
 import { AddDialogComponent } from './add-dialog/add-dialog.component';
 
 export class Bookmark {
@@ -21,7 +21,7 @@ export class BookmarkService {
   tmpData: any = false;
   tmpName: string = null;
 
-  constructor(public dialog: MdDialog, private userDB: UserdbService) {
+  constructor(public dialog: MatDialog, private userDB: UserdbService) {
   }
 
   public getAllBookmarks(){

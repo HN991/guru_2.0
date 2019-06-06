@@ -1,6 +1,5 @@
-import { ChangeDetectionStrategy, ChangeDetectorRef,
-   Component, OnInit, ViewChild } from '@angular/core';
-import { MdDialog, MdDialogRef, MdInputModule } from '@angular/material';
+import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
+import { MatDialogRef } from '@angular/material';
 import { MessageService }  from '../../../../services/message.service';
 
 @Component({
@@ -13,7 +12,7 @@ export class AddDialogComponent implements OnInit {
   public defaultValue = '';
 
   constructor(
-    public dialogRef: MdDialogRef<AddDialogComponent>,
+    public dialogRef: MatDialogRef<AddDialogComponent>,
     public messageService: MessageService
   ) { }
 

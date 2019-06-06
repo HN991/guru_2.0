@@ -1,6 +1,5 @@
-import {ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit, ViewChild} from '@angular/core';
-import {MdDialog, MdDialogRef, MdInputModule, MdSelect} from '@angular/material';
-//import {TagsService} from "../../tags-add-dialog.service";
+import {ChangeDetectionStrategy, Component, OnInit, ViewChild} from '@angular/core';
+import {MatDialogRef, MatSelect} from '@angular/material';
 import {UserdbService} from '../../../../../services/userdb.service';
 import { MessageService } from '../../../../../services/message.service';
 
@@ -25,11 +24,11 @@ export class TagsAddComponent implements OnInit {
     '#FF00FF'
   ];
   colorindex : number;
-  @ViewChild('colorselect', {static: false})colorSelect : MdSelect;
+  @ViewChild('colorselect', {static: false})colorSelect : MatSelect;
   @ViewChild('tagname', {static: false})tagname : any;
 
   constructor(
-    public dialogRef : MdDialogRef < TagsAddComponent >,
+    public dialogRef : MatDialogRef < TagsAddComponent >,
     public messageService: MessageService
   ) {}
 

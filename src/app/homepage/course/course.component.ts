@@ -9,7 +9,7 @@ import { UserdbService } from '../../services/userdb.service';
 import { Common } from '../../services/common';
 
 import { Http } from '@angular/http';
-import { MdDialog, MdDialogRef } from '@angular/material';
+import { MatDialog } from '@angular/material';
 import { ExtraResourcesComponent } from './extra-resources/extra-resources.component';
 import { Chapter } from '../../models/chapter.model';
 import { MessageService} from '../../services/message.service';
@@ -39,7 +39,7 @@ export class CourseComponent implements OnInit {
     private _mainDB: mainDB,
     private http: Http,
     private changeRef: ChangeDetectorRef,
-    public dialog: MdDialog,
+    public dialog: MatDialog,
     public messageService: MessageService
   ) {
   }

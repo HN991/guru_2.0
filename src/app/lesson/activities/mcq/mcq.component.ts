@@ -3,7 +3,7 @@ ChangeDetectionStrategy, ViewChild, ChangeDetectorRef, ViewChildren, QueryList }
 import { ContentComponentInterface, ContentDirective, ContentItem }    from '../../contents';
 import { Subscription} from 'rxjs';
 import { PageService } from './../../../services/page.service';
-import { MdCheckboxModule, MdCheckbox } from '@angular/material';
+import { MatCheckboxModule } from '@angular/material';
 import { MessageService} from '../../../services/message.service';
 
 @Component({
@@ -16,7 +16,7 @@ export class McqComponent implements ContentComponentInterface, OnInit {
   @Input() data: any;
   @Output() callBack: EventEmitter<Object> = new EventEmitter();
   @ViewChild("contentDiv", {static: false}) contentDiv:HTMLDivElement;
-  @ViewChildren('options') options: QueryList<MdCheckboxModule>;
+  @ViewChildren('options') options: QueryList<MatCheckboxModule>;
   answerd:boolean = false;
   correctTick:boolean = false;
   clickedcorrect:Array<boolean> = [];

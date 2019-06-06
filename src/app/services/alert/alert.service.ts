@@ -1,10 +1,10 @@
-import { Injectable, Component, OnInit, ViewChild } from '@angular/core';
-import { MdDialog, MdDialogRef, MdInputModule } from '@angular/material';
+import { Injectable, Component, OnInit } from '@angular/core';
+import { MatDialog, MatDialogRef } from '@angular/material';
 import { MessageService } from '../../services/message.service';
 
 @Injectable()
 export class AlertService {
-  private static dialog: MdDialog
+  private static dialog: MatDialog
 
   public static ICON_INFO = "info";
   public static ICON_ERROR = "error";
@@ -18,7 +18,7 @@ export class AlertService {
   public static BTN_CANCEL  = MessageService.get('cancel');
   public static BTN_RETRY   = MessageService.get('retry');
   
-  constructor(private _dialog: MdDialog , public messageService: MessageService) {
+  constructor(private _dialog: MatDialog , public messageService: MessageService) {
     AlertService.dialog = this._dialog;
   }
 
@@ -49,7 +49,7 @@ export class AlertService {
     });
   }
 
-  private static _progressDialogRef:MdDialogRef<any>;
+  private static _progressDialogRef:MatDialogRef<any>;
   public static showProgress(text = "", mode = "indeterminate"){
     this._progressDialogRef = this.dialog.open(AlertProgressComponent, {disableClose:true});
     this._progressDialogRef.componentInstance.mode = mode;
@@ -85,7 +85,7 @@ export class AlertDialogComponent implements OnInit {
   public buttons:Array<string> = [AlertService.BTN_OK, AlertService.BTN_CANCEL];
   public iconColor = 'tc-blue-600';
   
-  constructor(public dialogRef: MdDialogRef<AlertDialogComponent>) { }
+  constructor(public dialogRef: MatDialogRef<AlertDialogComponent>) { }
 
   ngOnInit() {
   }
@@ -116,7 +116,7 @@ export class AlertProgressComponent implements OnInit {
   public text = '';
   public value = 0;
 
-  constructor(public dialogRef: MdDialogRef<AlertDialogComponent>) { }
+  constructor(public dialogRef: MatDialogRef<AlertDialogComponent>) { }
 
   ngOnInit() {
   }

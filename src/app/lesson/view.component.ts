@@ -20,18 +20,16 @@ import { TagsService } from '../components/tags/service/tags-add-dialog.service'
 import { MessageService } from '../services/message.service';
 import { QuestionBankDBService } from '../services/questionbank.dbservice.service';
 
-import { MdDialog, MdDialogRef } from '@angular/material';
-import { EndComponent, EndComponentDialog } from './dialogs/end/end.component';
+import { MatDialog } from '@angular/material';
+import { EndComponentDialog } from './dialogs/end/end.component';
 import { ActivityEndComponent } from './dialogs/activity-end/activity-end.component';
 
 import { AdaptiveLearningService } from '../services/adaptive-learning.service';
 import { UserdbService } from '../services/userdb.service';
 import { DragAndDropComponent } from './activities/drag-and-drop/drag-and-drop.component';
 import { YesNoComponent } from './activities/yes-no/yes-no.component';
-import { YesNoType2Component } from './activities/yes-no-type2/yes-no-type2.component';
 import { ShortAnswerComponent } from './activities/short-answer/short-answer.component';
 import { OverlayNotpadService } from '../services/overlay-notpad.service';
-import { OverlayNotepadComponent } from './overlay-notepad/overlay-notepad.component';
 import { LearningPointsService } from '../services/learning-points.service';
 
 import { ChapterListService } from '../services/coursedb.service';
@@ -96,7 +94,7 @@ export class ViewComponent implements AfterViewInit {
     private bookmarkService: BookmarkService,
     private tagsService: TagsService,
     private location: Location,
-    private dialog: MdDialog,
+    private dialog: MatDialog,
     private adaptiveService: AdaptiveLearningService,
     private overlayNotpadService: OverlayNotpadService,
     private userdbService: UserdbService,

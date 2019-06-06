@@ -1,15 +1,13 @@
 import { Component, NgZone, ComponentFactoryResolver, ViewChild,
-    AfterViewInit, AfterViewChecked, OnChanges, OnInit, ChangeDetectorRef } from '@angular/core';
+    AfterViewInit, AfterViewChecked, OnInit, ChangeDetectorRef } from '@angular/core';
 import { Router, NavigationEnd } from '@angular/router';
-import { Headers, Http } from '@angular/http';
-import { environment } from '../environments/environment';
 
 import { HeaderComponent } from './components/header/header.component';
 
-import { MdIconRegistry } from '@angular/material';
+import { MatIconRegistry } from '@angular/material';
 import { DomSanitizer } from '@angular/platform-browser';
 
-import { MdSidenav } from '@angular/material';
+import { MatSidenav } from '@angular/material';
 
 import { ChapterListService } from './services/coursedb.service';
 import { ChapterQuestionBankService, Question } from './services/chapter-question-bank.service';
@@ -49,8 +47,8 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
 
   userLoggerd:Boolean;
 
-  @ViewChild('sidenav', {static: false}) sidenav: MdSidenav;
-  @ViewChild('sidenavRight', {static: false}) sidenavRight: MdSidenav;
+  @ViewChild('sidenav', {static: false}) sidenav: MatSidenav;
+  @ViewChild('sidenavRight', {static: false}) sidenavRight: MatSidenav;
   @ViewChild('sidebar', {static: false}) sidebar: SidebarComponent;
 
   @ViewChild('header', {static: false}) header: HeaderComponent;
@@ -79,7 +77,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
   constructor(
     private _componentFactoryResolver: ComponentFactoryResolver,
     private zone: NgZone, private http: Http,
-    iconRegistry: MdIconRegistry,
+    iconRegistry: MatIconRegistry,
     sanitizer: DomSanitizer,
     private appDefaultsService: AppDefaultsService,
     private bookmarkService: BookmarkService,

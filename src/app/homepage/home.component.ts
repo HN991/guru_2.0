@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, AfterViewInit, ViewChild, ChangeDetectorRef, Input } from '@angular/core';
-import { MdDialog } from '@angular/material';
+import { MatDialog } from '@angular/material';
 import { Router } from '@angular/router';
 
 import { Http } from '@angular/http';
@@ -35,7 +35,7 @@ export class HomeComponent implements AfterViewInit {
   constructor(public http: Http, 
     private router: Router,
     private pageService: PageService,
-    private dialog: MdDialog,
+    private dialog: MatDialog,
     private userDB: UserdbService,
     private learningPointsService: LearningPointsService,
     private changeDetectorRef: ChangeDetectorRef,

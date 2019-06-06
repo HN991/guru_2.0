@@ -5,7 +5,7 @@ import { Router, ActivatedRoute, Params } from '@angular/router';
 import * as PouchDB from 'pouchdb';
 const Pouch: PouchDB.Static = (PouchDB as any).default;
 
-import { MdSnackBar } from '@angular/material';
+import { MatSnackBar } from '@angular/material';
 import { LogginService } from '../../services/loggin.service';
 import { PouchDBService } from '../../services/pouchdbservice.service';
 
@@ -25,7 +25,7 @@ export class RegisterComponent implements OnInit {
   constructor(
         private router: Router,
         private changeRef: ChangeDetectorRef,
-        public snackBar: MdSnackBar,
+        public snackBar: MatSnackBar,
         private pdb: PouchDBService,
         private logginService: LogginService,
         public messageService: MessageService
