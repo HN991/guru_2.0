@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { HttpModule } from '@angular/http';
 //import { MaterialModule } from '@angular/material';
 import { BrowserAnimationsModule, NoopAnimationsModule } from '@angular/platform-browser/animations';
+import { EditorModule } from '@tinymce/tinymce-angular';
 
 import { AppComponent } from './app';
 
@@ -73,6 +74,7 @@ import { localDB } from './services/localdb.service';
       FormsModule,
       HttpModule,
       DirectivesModule,
+      EditorModule,
     ],
     providers: [
       Script,

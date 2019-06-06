@@ -10,7 +10,7 @@ import { Unit } from '../../models/unit.model';
 import { Lesson } from '../../models/lesson.model';
 
 import 'tinymce';
-import 'tinymce/themes/modern';
+import 'tinymce/themes/silver';
 import 'tinymce/plugins/link';
 import 'tinymce/plugins/paste';
 import 'tinymce/plugins/table';
