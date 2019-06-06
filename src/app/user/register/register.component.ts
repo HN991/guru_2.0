@@ -106,7 +106,7 @@ export class RegisterComponent implements OnInit {
     return this.schoolerr;
   }
 
-  @ViewChild('birthDate') birthDate;  
+  @ViewChild('birthDate', {static: false}) birthDate;  
   dobCheck(){
     this.doberr = false;
     let test = (<HTMLInputElement>document.getElementById("bday")).value;
@@ -146,7 +146,7 @@ export class RegisterComponent implements OnInit {
     }
     return this.gradeerr;
   }
-/*   @ViewChild('grade') txtGrade;    
+/*   @ViewChild('grade', {static: false}) txtGrade;    
   gradeBlur(){
     console.log(document.activeElement); 
     if (this.txtGrade.nativeElement.value === '' && document.activeElement !== this.txtGrade.nativeElement) {

@@ -15,7 +15,7 @@ export class ShortAnswerComponent implements ContentComponentInterface,OnInit  {
 
 @Input() data: any;
 @Output() callBack:EventEmitter<Object> = new EventEmitter();
-@ViewChild("contentDiv") contentDiv:HTMLDivElement;
+@ViewChild("contentDiv", {static: false}) contentDiv:HTMLDivElement;
 scale:number =0.39;
 subscriptions: Array<Subscription> = [];
 finalfeedback:number=0;

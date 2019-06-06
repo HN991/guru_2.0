@@ -119,7 +119,7 @@ export class ProfileComponent implements OnInit {
     console.log(val);
   }
 
-  @ViewChild('fileInput') fileInput:ElementRef;
+  @ViewChild('fileInput', {static: false}) fileInput:ElementRef;
   chapters;
   user:User;
 

@@ -26,7 +26,7 @@ export class InteractiveComponent implements ContentComponentInterface, OnDestro
   // @Input() c_lesson;
   // @Input() currentSlide;
   @Output() callBack: EventEmitter<Object> = new EventEmitter();
-  @ViewChild(ContentDirective) ContetnHost: ContentDirective;
+  @ViewChild(ContentDirective, {static: false}) ContetnHost: ContentDirective;
 
   subscriptions = [];
   currentModule;

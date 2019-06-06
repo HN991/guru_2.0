@@ -15,7 +15,7 @@ import { MessageService} from '../../../services/message.service';
 export class McqComponent implements ContentComponentInterface, OnInit {
   @Input() data: any;
   @Output() callBack: EventEmitter<Object> = new EventEmitter();
-  @ViewChild("contentDiv") contentDiv:HTMLDivElement;
+  @ViewChild("contentDiv", {static: false}) contentDiv:HTMLDivElement;
   @ViewChildren('options') options: QueryList<MdCheckboxModule>;
   answerd:boolean = false;
   correctTick:boolean = false;

@@ -36,7 +36,7 @@ export class EditDialogComponent implements OnInit {
   doberr:any = '';
   gradeerr:any = '';
 
-  @ViewChild('txtEmail') txtEmail;
+  @ViewChild('txtEmail', {static: false}) txtEmail;
 
 isLoggedGuest:boolean=false;
 unameerr:any;

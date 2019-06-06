@@ -11,7 +11,7 @@ declare var body;
 })
 export class IntroComponent implements OnInit {
 
-  @ViewChild('check') check:MdCheckbox;
+  @ViewChild('check', {static: false}) check:MdCheckbox;
   isMobile:boolean;
   image:string = "intro";
   layout:string = "row";

@@ -27,7 +27,7 @@ declare var tinymce: any;
 })
 
 export class NotebookComponent implements OnInit {
- @ViewChild('notbookarea') notbookarea :any;
+ @ViewChild('notbookarea', {static: false}) notbookarea :any;
 
 data:any;
 chapterid:number;

@@ -59,7 +59,7 @@ export class LeaderboardComponent implements OnInit {
     }
   ];
   public chartLegend: boolean = true;
-  @ViewChild('fileInput') fileInput: ElementRef;
+  @ViewChild('fileInput', {static: false}) fileInput: ElementRef;
   chapters;
   user: User;
 

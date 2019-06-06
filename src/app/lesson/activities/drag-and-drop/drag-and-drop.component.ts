@@ -16,7 +16,7 @@ import { MessageService} from '../../../services/message.service';
 export class DragAndDropComponent implements ContentComponentInterface, OnInit {
   @Input() data: any;
   @Output() callBack:EventEmitter<Object> = new EventEmitter();
-  @ViewChild("contentDiv") contentDiv:HTMLDivElement;
+  @ViewChild("contentDiv", {static: false}) contentDiv:HTMLDivElement;
   userFeedback : any[] = [];
 
   feedback :string="";

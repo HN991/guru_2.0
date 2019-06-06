@@ -25,7 +25,7 @@ export class OverlayNotepadComponent implements OnInit {
   @Input() data: any;
   @Output() callBack: EventEmitter < Object > = new EventEmitter;
   @Input() loaded = false;
-  //@ViewChild('mdgroup') mdgroup: MdButtonToggleGroup;
+  //@ViewChild('mdgroup', {static: false}) mdgroup: MdButtonToggleGroup;
 
   type = 'textbook';
 

@@ -73,11 +73,11 @@ export class QuizComponent implements OnInit, OnDestroy {
   quizExceptions:Array<any> = [];
   AdaptiveLearningService
 
-  @ViewChild('header') header: QuizHeaderComponent;
-  @ViewChild('footer') footer: FooterComponent;
-  @ViewChild('view') view: QuizViewComponent;
-  @ViewChild('slideEnd') slideEnd:EndComponent;
-  @ViewChild('quizreview') quizreview:ReviewComponent;
+  @ViewChild('header', {static: false}) header: QuizHeaderComponent;
+  @ViewChild('footer', {static: false}) footer: FooterComponent;
+  @ViewChild('view', {static: false}) view: QuizViewComponent;
+  @ViewChild('slideEnd', {static: false}) slideEnd:EndComponent;
+  @ViewChild('quizreview', {static: false}) quizreview:ReviewComponent;
   
   userKey="lesson_exam_";
 

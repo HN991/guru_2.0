@@ -49,11 +49,11 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
 
   userLoggerd:Boolean;
 
-  @ViewChild('sidenav') sidenav: MdSidenav;
-  @ViewChild('sidenavRight') sidenavRight: MdSidenav;
-  @ViewChild('sidebar') sidebar: SidebarComponent;
+  @ViewChild('sidenav', {static: false}) sidenav: MdSidenav;
+  @ViewChild('sidenavRight', {static: false}) sidenavRight: MdSidenav;
+  @ViewChild('sidebar', {static: false}) sidebar: SidebarComponent;
 
-  @ViewChild('header') header: HeaderComponent;
+  @ViewChild('header', {static: false}) header: HeaderComponent;
   sources: Array<Object>;
   oldHeaderHeight = 0;
 

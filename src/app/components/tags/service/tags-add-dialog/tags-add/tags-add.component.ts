@@ -25,8 +25,8 @@ export class TagsAddComponent implements OnInit {
     '#FF00FF'
   ];
   colorindex : number;
-  @ViewChild('colorselect')colorSelect : MdSelect;
-  @ViewChild('tagname')tagname : any;
+  @ViewChild('colorselect', {static: false})colorSelect : MdSelect;
+  @ViewChild('tagname', {static: false})tagname : any;
 
   constructor(
     public dialogRef : MdDialogRef < TagsAddComponent >,

@@ -37,7 +37,7 @@ export class LessoninfoComponent implements OnInit {
   private unit_id:number;
   lessons:any;
   activity_disabled:boolean = false;
-  @ViewChild('lessonitem') lesson_item:LessonItemComponent;
+  @ViewChild('lessonitem', {static: false}) lesson_item:LessonItemComponent;
 
   isActivated:boolean = false;
   activatable_chapter:any;

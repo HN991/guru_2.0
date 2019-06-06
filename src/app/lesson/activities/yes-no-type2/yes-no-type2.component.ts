@@ -15,7 +15,7 @@ import { MessageService} from '../../../services/message.service';
 export class YesNoType2Component implements ContentComponentInterface, OnInit {
   @Input() data: any;
   @Output() callBack: EventEmitter<Object> = new EventEmitter();
-  @ViewChild("contentDiv") contentDiv: HTMLDivElement;
+  @ViewChild("contentDiv", {static: false}) contentDiv: HTMLDivElement;
   answerd;
   correct = null;
   customcss: CSS;

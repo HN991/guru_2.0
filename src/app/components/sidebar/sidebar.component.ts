@@ -25,9 +25,9 @@ export class SidebarComponent implements AfterViewInit {
   selectedChapter: any = false;
   selectedUnit: any;
 
-  @ViewChild('courses') courses: TdExpansionPanelComponent;
-  @ViewChild('ChapterList') ChapterList: ItemListComponent;
-  @ViewChild('UnitList') UnitList: ItemListComponent;
+  @ViewChild('courses', {static: false}) courses: TdExpansionPanelComponent;
+  @ViewChild('ChapterList', {static: false}) ChapterList: ItemListComponent;
+  @ViewChild('UnitList', {static: false}) UnitList: ItemListComponent;
 
   params;
 

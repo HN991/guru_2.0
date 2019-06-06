@@ -59,11 +59,11 @@ export class HeaderComponent {
   overlayNotpadst : boolean = false;
   @Input()_height = 50;
   @Input()public realHeight = 50;
-  @ViewChild('colorselect')colorSelect : MdSelect;
-  @ViewChild('pencil')pencil : MdButtonToggle;
-  @ViewChild('brush')brush : MdButtonToggle;
-  @ViewChild('erase')erase : MdButtonToggle;
-  @ViewChild('hand')hand : MdButtonToggle;
+  @ViewChild('colorselect', {static: false})colorSelect : MdSelect;
+  @ViewChild('pencil', {static: false})pencil : MdButtonToggle;
+  @ViewChild('brush', {static: false})brush : MdButtonToggle;
+  @ViewChild('erase', {static: false})erase : MdButtonToggle;
+  @ViewChild('hand', {static: false})hand : MdButtonToggle;
 
   showBack : Boolean = false;
   showDownload : Boolean = false;

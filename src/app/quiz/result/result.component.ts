@@ -17,7 +17,7 @@ export class QuizResultComponent implements OnInit {
   @Output() callBack: EventEmitter<Object> = new EventEmitter();
   result= '';
 
-  @ViewChild('slideEnd') slideEnd:EndComponent;
+  @ViewChild('slideEnd', {static: false}) slideEnd:EndComponent;
 
   constructor(
     private changeRef:ChangeDetectorRef,

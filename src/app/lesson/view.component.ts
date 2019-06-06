@@ -423,7 +423,7 @@ finalslideadaptive =false;
     this.startSlides();
   }
 
-  @ViewChild(ContentDirective) ContetnHost: ContentDirective;
+  @ViewChild(ContentDirective, {static: false}) ContetnHost: ContentDirective;
   loadComponent(item: ContentItem) {
     const componentFactory = this._componentFactoryResolver.resolveComponentFactory(item.component);
     const viewContainerRef = this.ContetnHost.viewContainerRef;

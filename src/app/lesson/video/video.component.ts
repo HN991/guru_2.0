@@ -22,7 +22,7 @@ export class VideoComponent implements ContentComponentInterface, OnDestroy {
   error:boolean;
   @Output() callBack: EventEmitter<Object> = new EventEmitter();
 
-  @ViewChild('player') player: VgPlayer;
+  @ViewChild('player', {static: false}) player: VgPlayer;
 
   subscriptions = [];
 
