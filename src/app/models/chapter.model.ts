@@ -12,7 +12,7 @@ export class Chapter {
         this._data = Map<string, any>(data);
     }
 
-    get id(){
+    get id() {
         return <number> this._data.get('id');
     }
 
@@ -20,8 +20,8 @@ export class Chapter {
         return new Chapter(this._data.set('id', value));
     }
 
-    get name(){
-        //console.log('Get', this._data);
+    get name() {
+        // console.log('Get', this._data);
         return <string> this._data.get('name');
     }
 
@@ -29,7 +29,7 @@ export class Chapter {
         return new Chapter(this._data.set('name', value));
     }
 
-    get color(){
+    get color() {
         return <string> this._data.get('icon');
     }
 
@@ -37,7 +37,7 @@ export class Chapter {
         return new Chapter(this._data.set('icon', value));
     }
 
-    get icon(){
+    get icon() {
         return <string> this._data.get('icon');
     }
 
@@ -45,7 +45,7 @@ export class Chapter {
         return new Chapter(this._data.set('icon', value));
     }
 
-    get poster(){
+    get poster() {
         return <string> this._data.get('poster');
     }
 
@@ -53,7 +53,7 @@ export class Chapter {
         return new Chapter(this._data.set('poster', value));
     }
 
-    get objective(){
+    get objective() {
         return <string> this._data.get('objective');
     }
 
@@ -61,7 +61,7 @@ export class Chapter {
         return new Chapter(this._data.set('objective', value));
     }
 
-    get summary(){
+    get summary() {
         return <string> this._data.get('summary');
     }
 
@@ -69,7 +69,7 @@ export class Chapter {
         return new Chapter(this._data.set('summary', value));
     }
 
-    get knowledge(){
+    get knowledge() {
         return <number> this._data.get('knowledge');
     }
 
@@ -77,7 +77,7 @@ export class Chapter {
         return new Chapter(this._data.set('knowledge', value));
     }
 
-    get knowledgeColor(){
+    get knowledgeColor() {
         return <string> this._data.get('knowledgeColor');
     }
 
@@ -85,7 +85,7 @@ export class Chapter {
         return new Chapter(this._data.set('knowledgeColor', value));
     }
 
-    get complete(){
+    get complete() {
         return <boolean> this._data.get('complete');
     }
 
@@ -93,7 +93,7 @@ export class Chapter {
         return new Chapter(this._data.set('complete', value));
     }
 
-    get completeColor(){
+    get completeColor() {
         return <string> this._data.get('completeColor');
     }
 
@@ -105,7 +105,7 @@ export class Chapter {
         return new Chapter(this._data.set('exam', value));
     }
 
-    get exam(){
+    get exam() {
         return <any> this._data.get('exam');
     }
 
@@ -113,7 +113,7 @@ export class Chapter {
         return new Chapter(this._data.set('links', value));
     }
 
-    get links(){
+    get links() {
         return <any> this._data.get('links');
     }
 
@@ -121,7 +121,7 @@ export class Chapter {
         return new Chapter(this._data.set('units', value));
     }
 
-    get units(){
+    get units() {
         return <List<Unit>> this._data.get('units');
     }
 }

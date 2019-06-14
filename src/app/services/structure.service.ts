@@ -4,17 +4,17 @@ import { Headers, Http } from '@angular/http';
 import { environment } from '../../environments/environment';
 
 
-export class Chapter{
-  id:number;
-  name:string = '';
-  icon:string = '';
-  poster:string = '';
-  objective:string = '';
-  summary:string = '';
-  knowledge:number = 0;
-  knowledgeColor:string = '#cccccc';
-  exam:any = '';
-  units:Array<any>;
+export class Chapter {
+  id: number;
+  name = '';
+  icon = '';
+  poster = '';
+  objective = '';
+  summary = '';
+  knowledge = 0;
+  knowledgeColor = '#cccccc';
+  exam: any = '';
+  units: Array<any>;
 }
 
 @Injectable()
@@ -25,12 +25,12 @@ export class StructureService extends PouchDBService {
 
   constructor(private http: Http) {
     super();
-    this.databaseName = window['grade'] + "_" + environment.lang + '_' + window['subject'];
+    this.databaseName = window['grade'] + '_' + environment.lang + '_' + window['subject'];
     this.local = 'assets/db/' + this.databaseName;
     this.dbReadOnly = true;
   }
 
-  public init(){
+  public init() {
       const initPromise = super.init();
       return new Promise((resolve, reject) => {
         initPromise.then(result => {
@@ -42,7 +42,7 @@ export class StructureService extends PouchDBService {
                 .catch(error => {
                     reject(false);
                 });
-            }else {
+            } else {
                 reject(false);
             }
         })
@@ -59,16 +59,16 @@ export class StructureService extends PouchDBService {
             resolve(this.chapters);
         } else {
             this.get('chapters')
-            .then((result:any) => {
+            .then((result: any) => {
                 this.chapters = result.chapters as Chapter[];
                 this.chapters.array.forEach((chapter: Chapter) => {
-                    
+
                 });
                 resolve(this.chapters);
             }, error => {
                 this.http.get('assets/chapters.json?' + Date.now())
-                .toPromise().then((result:any) => {
-                    this.chapters = result.json().chapters as Chapter[]; 
+                .toPromise().then((result: any) => {
+                    this.chapters = result.json().chapters as Chapter[];
                     resolve(this.chapters);
                 }).catch(r => console.log(r));
             })

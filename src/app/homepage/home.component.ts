@@ -16,7 +16,7 @@ import { Chapter } from '../models/chapter.model';
 import { MessageService} from '../services/message.service';
 import { LogginService } from '../services/loggin.service';
 
-//import bodymovin from 'bodymovin';
+// import bodymovin from 'bodymovin';
 
 declare var SVGRect;
 
@@ -28,11 +28,11 @@ declare var SVGRect;
 })
 export class HomeComponent implements AfterViewInit {
 
-  @Input() view:boolean;
+  @Input() view: boolean;
   chapters;
   subscriptions = [];
-  
-  constructor(public http: Http, 
+
+  constructor(public http: Http,
     private router: Router,
     private pageService: PageService,
     private dialog: MatDialog,
@@ -40,35 +40,35 @@ export class HomeComponent implements AfterViewInit {
     private learningPointsService: LearningPointsService,
     private changeDetectorRef: ChangeDetectorRef,
     public messageService: MessageService
-  ){
+  ) {
 
-    ChapterListService.AllChapters().then((chaps:Chapter[])=>{
+    ChapterListService.AllChapters().then((chaps: Chapter[]) => {
       this.chapters = chaps;
       this.changeDetectorRef.markForCheck();
     });
     this.learningPointsService.init();
-    ChapterListService.events.subscribe(r=>{
-      if (r === ChapterListService.EVENT_KNOWLEDGE_UPDATED){
-        ChapterListService.AllChapters().then((chaps:Chapter[])=>{
+    ChapterListService.events.subscribe(r => {
+      if (r === ChapterListService.EVENT_KNOWLEDGE_UPDATED) {
+        ChapterListService.AllChapters().then((chaps: Chapter[]) => {
           this.chapters = chaps;
           this.changeDetectorRef.markForCheck();
         });
       }
     })
-    
+
   }
 
-  ngAfterViewInit(){
-    setTimeout(()=>{
+  ngAfterViewInit() {
+    setTimeout(() => {
       this.view = window['mobilecheck']();
       this.changeDetectorRef.markForCheck();
-      
+
       /* this.video.nativeElement.addEventListener('loadeddata', () => {
-        if (!window['mobilecheck']()) this.video.nativeElement.style.display = 'block'; 
+        if (!window['mobilecheck']()) this.video.nativeElement.style.display = 'block';
       }, false); */
-      
+
       this.pageService.updatePageTitle('');
-      this.subscriptions.push(this.pageService.common.subscribe((e)=>{
+      this.subscriptions.push(this.pageService.common.subscribe((e) => {
         if (e == 'switchView') {
           this.view = !this.view;
           this.changeDetectorRef.markForCheck();
@@ -77,32 +77,30 @@ export class HomeComponent implements AfterViewInit {
 
      // if (LogginService.isLogged() == false || LogginService._isLoggedGuest == false) return;
 
-      if (window['firsttime_dialog'] !== true){
-        this.userDB.get('firsttime_dialog').then((res:any)=>{
-          if ( !res ) this.showDialog();
-          else if ( res && res.value !== true ) this.showDialog(res);
+      if (window['firsttime_dialog'] !== true) {
+        this.userDB.get('firsttime_dialog').then((res: any) => {
+          if ( !res ) { this.showDialog(); } else if ( res && res.value !== true ) { this.showDialog(res); }
         }).catch( () => {
-          if (LogginService.isLogged()) this.showDialog()
+          if (LogginService.isLogged()) { this.showDialog() }
         });
       }
 
     });
   }
 
-  showDialog(doc = undefined){
-    setTimeout(()=>{
-      let cmpdata = {width:'auto', height:'auto', panelClass:"app-intro-dialog"};
-      if (window['mobilecheck']()){
-        cmpdata.height = "80vh";
+  showDialog(doc = undefined) {
+    setTimeout(() => {
+      const cmpdata = {width: 'auto', height: 'auto', panelClass: 'app-intro-dialog'};
+      if (window['mobilecheck']()) {
+        cmpdata.height = '80vh';
       } else {
-        cmpdata.width = "67vw";
+        cmpdata.width = '67vw';
       }
-      
-      let dialogRef = this.dialog.open(IntroComponent, cmpdata);
-      let s = dialogRef.afterClosed().subscribe(val => {
 
-        if (doc == undefined) doc = {value:(val == true || val == 'checked')}
-        else doc.value = (val == 'checked');
+      const dialogRef = this.dialog.open(IntroComponent, cmpdata);
+      const s = dialogRef.afterClosed().subscribe(val => {
+
+        if (doc == undefined) { doc = {value: (val == true || val == 'checked')} } else { doc.value = (val == 'checked'); }
         this.userDB.put('firsttime_dialog', doc);
         s.unsubscribe();
 
@@ -111,15 +109,15 @@ export class HomeComponent implements AfterViewInit {
     window['firsttime_dialog'] = true;
   }
 
-  chapterClick(id: Number){
+  chapterClick(id: Number) {
     this.router.navigate(['chapter', id]);
   }
 
-  finalExam(){
+  finalExam() {
     this.router.navigate(['quiz']);
   }
 
-  ngOnDestroy(){
+  ngOnDestroy() {
     this.subscriptions.forEach(element => {
       element.unsubscribe();
     });

@@ -9,9 +9,9 @@ import { MessageService} from '../../services/message.service';
 })
 export class ReviewComponent implements OnInit {
 
-  @Input() questions:Question[];
-  showAnswers:boolean = false;
-  emitter:EventEmitter<any> = new EventEmitter();
+  @Input() questions: Question[];
+  showAnswers = false;
+  emitter: EventEmitter<any> = new EventEmitter();
 
   constructor(
     public messageService: MessageService
@@ -20,7 +20,7 @@ export class ReviewComponent implements OnInit {
   ngOnInit() {
   }
 
-  goBack(){
+  goBack() {
     this.emitter.emit(true);
   }
 

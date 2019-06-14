@@ -11,31 +11,31 @@ declare var body;
 })
 export class IntroComponent implements OnInit {
 
-  @ViewChild('check', {static: false}) check:MatCheckbox;
-  isMobile:boolean;
-  image:string = "intro";
-  layout:string = "row";
-  
+  @ViewChild('check', {static: false}) check: MatCheckbox;
+  isMobile: boolean;
+  image = 'intro';
+  layout = 'row';
+
   constructor(
     public dialogRef: MatDialogRef<IntroComponent>,
     public messageService: MessageService
   ) {
-    if (window['mobilecheck']()){
-      this.isMobile = true; 
-      this.layout = "column";
-      this.image = "intro-mobile"
+    if (window['mobilecheck']()) {
+      this.isMobile = true;
+      this.layout = 'column';
+      this.image = 'intro-mobile'
     }
   }
 
   ngOnInit() {
-    
+
   }
 
-  ngAfterViewInit(){
-  
+  ngAfterViewInit() {
+
   }
 
-  close(){
+  close() {
     this.dialogRef.close(this.check.checked)
   }
 

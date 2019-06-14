@@ -39,13 +39,13 @@ const Pouch: PouchDB.Static = (PouchDB as any).default;
 export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
   private messages = [];
   private currentPage: any;
-  private history: Array<any>= [];
+  private history: Array<any> = [];
 
   private subscriptions = [];
 
   private current_page;
 
-  userLoggerd:Boolean;
+  userLoggerd: Boolean;
 
   @ViewChild('sidenav', {static: false}) sidenav: MatSidenav;
   @ViewChild('sidenavRight', {static: false}) sidenavRight: MatSidenav;
@@ -65,14 +65,30 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     }
   };
 
-  //loaded
+  // loaded
   private loadedLocalSettings  = false;
   private loadedRemoteettings  = false;
 
   private progress;
-  private start_time=0;
+  private start_time = 0;
 
   appLoading = true;
+
+  promiseLoadLocal;
+  promiseLoadRemote;
+  promiseChapterList;
+  promiseCredentialTest;
+
+  loginRetries = 0;
+
+  cChap = 1;
+  chaptreCount = 15;
+
+  courseChached = false;
+  appDefaultsLoaded = false;
+
+  rightSideNavItem: string;
+  view: boolean;
 
   constructor(
     private _componentFactoryResolver: ComponentFactoryResolver,
@@ -94,17 +110,11 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     private questionBankDBService: QuestionBankDBService,
     private interactiveDBService: InteractiveDBService,
     private localDB: localDB,
-    )
-  {
+    ) {
     this._construct();
   }
 
-  promiseLoadLocal;
-  promiseLoadRemote;
-  promiseChapterList;
-  promiseCredentialTest;
-
-  _construct(){
+  _construct() {
     this.appLoading = true;
     this.userLoggerd = false;
     // LogginService.softLogout();
@@ -112,32 +122,31 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     console.info('Starting');
 
     this.subscriptions.push(this.router.events.subscribe(data => {
-      if (data instanceof NavigationEnd){
+      if (data instanceof NavigationEnd) {
         const url = data.urlAfterRedirects ? data.urlAfterRedirects : data.url;
         let i = url.indexOf('/', 1);
         i = i > 0 ? i - 1 : url.length;
-        let _currentPage = url.substr(1, i);
+        const _currentPage = url.substr(1, i);
 
         if (!LogginService.isLogged() &&
           _currentPage !== '' &&
-          _currentPage !== "data" &&
-          _currentPage !== "login" &&
-          _currentPage !== "register")
-        {
+          _currentPage !== 'data' &&
+          _currentPage !== 'login' &&
+          _currentPage !== 'register') {
             LogginService.redirectAfterLogin = url;
         }
 
-        if (_currentPage !== "chapter" && _currentPage !== "unit"){
-          let backgroundHTML:any = document.getElementsByClassName('background')[0];
+        if (_currentPage !== 'chapter' && _currentPage !== 'unit') {
+          const backgroundHTML: any = document.getElementsByClassName('background')[0];
           backgroundHTML.style.backgroundImage = 'none';
         }
       }
     }));
 
-    LogginService.loginEvent.subscribe((ev:any) => {
-      if (ev.action == LogginService.EVENT_LOGIN){
+    LogginService.loginEvent.subscribe((ev: any) => {
+      if (ev.action == LogginService.EVENT_LOGIN) {
         this.afterLogin();
-      } else if (ev.action === LogginService.EVENT_LOGOUT){
+      } else if (ev.action === LogginService.EVENT_LOGOUT) {
         this.userLoggerd = false;
         this.userDB.close();
         this.progress.close();
@@ -148,7 +157,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
   }
 
 
-  //Message Recever function
+  // Message Recever function
   ngAfterViewInit() {
     window.addEventListener('resize', () => {
       this.ngOnChanges();
@@ -161,23 +170,22 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     this.localDB.init();
     this.questionBankDBService.init();
     this.interactiveDBService.init();
-    //this.chapterInits();
+    // this.chapterInits();
 
-    this.prepaireApp().then(r=>{
-      if (!this.userLoggerd) this.router.navigate(['login']);
-      else this.afterLogin();
-    }).catch(r=>{
+    this.prepaireApp().then(r => {
+      if (!this.userLoggerd) { this.router.navigate(['login']); } else { this.afterLogin(); }
+    }).catch(r => {
       this.router.navigate(['login']);
     });
 
 
-    document.addEventListener("deviceready", onDeviceReady, false);
+    document.addEventListener('deviceready', onDeviceReady, false);
     function onDeviceReady() {
-      let nav:any = navigator;
+      const nav: any = navigator;
       nav.splashscreen.hide();
     }
 
-    //Registering messageing service
+    // Registering messageing service
     /*     console.log('Registering messageing service');
       window['messageHandler'] = {
         zone: this.zone,
@@ -192,13 +200,13 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
       document.getElementsByTagName('head')[0].appendChild(script);
     */
 
-    //(<any>navigator).splashscreen.hide();
+    // (<any>navigator).splashscreen.hide();
 
-    //this.changeRef.detectChanges();
+    // this.changeRef.detectChanges();
 
   }
 
-  prepaireApp(){
+  prepaireApp() {
     return new Promise<any>((resolve, reject) => {
       this.promiseLoadLocal = this.appDefaultsService.getLocalSettings();
       this.promiseLoadLocal.then(val => {
@@ -234,7 +242,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
       });
 
       this.progress = AlertService.showProgress();
-      let allpromises = [
+      const allpromises = [
         this.promiseLoadLocal,
         this.promiseLoadRemote,
         this.promiseChapterList,
@@ -242,16 +250,16 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
       ]
 
       for (let i = 1; i <= 15; i++) {
-        let CQBService = new ChapterQuestionBankService();
-        CQBService.initialize(window['subject'] + "_chap"+i+"_qb");
-        let ccx = CQBService.fetch().then(r=>{
-          //CQBService.close();
+        const CQBService = new ChapterQuestionBankService();
+        CQBService.initialize(window['subject'] + '_chap' + i + '_qb');
+        const ccx = CQBService.fetch().then(r => {
+          // CQBService.close();
         })
         allpromises.push(ccx);
       }
 
       Promise.all(allpromises).then(result => {
-        console.log('Completed : ' + ((new Date()).getTime()- this.start_time));
+        console.log('Completed : ' + ((new Date()).getTime() - this.start_time));
         this.progress.close();
         this.appLoading = false;
         resolve(true);
@@ -264,18 +272,16 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
       });
     });
   }
-
-  loginRetries = 0;
-  afterLogin(){
+  afterLogin() {
     this.loginRetries++;
-    let progress = AlertService.showProgress();
+    const progress = AlertService.showProgress();
     const databaseName = 'userdb-' + UserdbService.hexencode(LogginService.userData.userName);
     const db = new Pouch(databaseName);
     console.log('User Replicating');
-    if (LogginService.userData.userName == "guest"){
+    if (LogginService.userData.userName == 'guest') {
       this.finishedLogin();
       progress.close();
-    } else
+    } else {
       db.replicate.from(window['dbUrl'] + databaseName, {live: false})
       .on('complete', (info) => {
         console.log('Login Complete');
@@ -288,31 +294,32 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
         console.log(err);
         db.close();
         progress.close();
-        if (this.loginRetries > 3){
+        if (this.loginRetries > 3) {
           this.finishedLogin();
-        } else this.afterLogin();  //retry
+        } else { this.afterLogin(); }  // retry
       })
       .on('error', (err) => {
         // handle error
         console.log(err);
         db.close();
         progress.close();
-        if (this.loginRetries > 3){
+        if (this.loginRetries > 3) {
           this.finishedLogin();
-        } else this.afterLogin();  //retry
+        } else { this.afterLogin(); }  // retry
       });
+    }
   }
 
-  finishedLogin(){
-    this.userDB.init().then(()=>{
+  finishedLogin() {
+    this.userDB.init().then(() => {
       this.userDB.put('lastaccess', {'time': new Date().getTime() });
     });
     this.bookmarkService.getAllBookmarks();
     this.tagsService.getAllTags();
-    this.chapterListService.init().then(()=>{
+    this.chapterListService.init().then(() => {
       this.chapterListService.reBuildKnowledgeMaps();
     })
-    this.router.navigate(['home']).then(r=>{
+    this.router.navigate(['home']).then(r => {
       this.userLoggerd = true;
 
       /* if ( window['mobilecheck']() ){
@@ -323,14 +330,11 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     });
 
   }
-
-  cChap = 1;
-  chaptreCount = 15;
-  chapterInits(){
-    if (this.chaptreCount == this.cChap) return;
-    let CQBService = new ChapterQuestionBankService();
-    CQBService.initialize( window['subject'] + "_chap"+this.cChap+"_qb");
-    CQBService.fetch().then(r=>{
+  chapterInits() {
+    if (this.chaptreCount == this.cChap) { return; }
+    const CQBService = new ChapterQuestionBankService();
+    CQBService.initialize( window['subject'] + '_chap' + this.cChap + '_qb');
+    CQBService.fetch().then(r => {
       this.cChap++;
       setTimeout(() => {
         CQBService.close();
@@ -339,21 +343,18 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     })
   }
 
-  courseChached:boolean = false;
-  appDefaultsLoaded:boolean = false;
-
   ngOnDestroy() {
     this.subscriptions.forEach(element => {
       element.unsubscribe();
     });
   }
 
-  updateHeight(realHeight){
-      let head = document.getElementById('st-header');
-      let body = document.getElementById('body');
+  updateHeight(realHeight) {
+      const head = document.getElementById('st-header');
+      const body = document.getElementById('body');
       this.oldHeaderHeight = realHeight;
 
-      let B = document.body,
+      const B = document.body,
           H = document.documentElement,
           height = Math.max( B.scrollHeight, B.offsetHeight, H.clientHeight, H.scrollHeight, H.offsetHeight );
 
@@ -366,15 +367,15 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
   }
 
   ngOnChanges() {
-    let realHeight = this.header ? this.header.realHeight : 0;
+    const realHeight = this.header ? this.header.realHeight : 0;
     this.updateHeight(this.pageService.isFullscreen() ? 0 : realHeight);
   }
 
   ngOnInit() {
     this.subscriptions.push(
       this.pageService.fullscreen.subscribe((val: boolean) => {
-        setTimeout(()=> {
-          let realHeight = this.header ? this.header.realHeight : 0;
+        setTimeout(() => {
+          const realHeight = this.header ? this.header.realHeight : 0;
           this.updateHeight(val ? 0 : realHeight);
         });
       })
@@ -383,19 +384,20 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     this.subscriptions.push(
       this.pageService.route.subscribe(
       (val: any) => {
-        if (this.sidenavRight) this.sidenavRight.close();
-        setTimeout(()=> {
+        if (this.sidenavRight) { this.sidenavRight.close(); }
+        setTimeout(() => {
           this.current_page = val;
-          if (val == "") {
+          if (val == '') {
             this.router.navigate([ !LogginService.isLogged() ? 'login' : 'home' ]);
           }
-          if (this.sidenav && !window['mobilecheck']())
-            if (val == '' || val == 'home' || val == 'chapter' || val == 'unit' )
-              this.sidenav.open(); else this.sidenav.close();
-          else if (this.sidenav && window['mobilecheck']()) this.sidenav.close();
+          if (this.sidenav && !window['mobilecheck']()) {
+            if (val == '' || val == 'home' || val == 'chapter' || val == 'unit' ) {
+              this.sidenav.open();
+            } else { this.sidenav.close();
+          } } else if (this.sidenav && window['mobilecheck']()) { this.sidenav.close(); }
 
           this.ngOnChanges();
-          if (val != 'lesson') this.pageService.setFullscreen(false);
+          if (val != 'lesson') { this.pageService.setFullscreen(false); }
         });
     })
     );
@@ -408,35 +410,32 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
 
   ngAfterViewChecked() {
   }
-
-  rightSideNavItem:string;
-  view:boolean;
-  headerCallBack(ev){
+  headerCallBack(ev) {
     console.log(ev)
     if (ev == 'home') {
       this.sidebar.openChaptersPanel();
     } else if (ev == 'bookmark') {
       const bookmark_data = this.currentPage.getBookMark();
-    } else if (ev == 'menu'){
+    } else if (ev == 'menu') {
       this.sidenav.toggle();
-    } else if (ev == 'show_bookmarks'){
+    } else if (ev == 'show_bookmarks') {
       this.rightSideNavItem = 'bookmark';
       this.sidenavRight.open();
-    } else if (ev == 'show_search'){
+    } else if (ev == 'show_search') {
       this.rightSideNavItem = 'search';
       this.sidenavRight.open();
     } else if (ev == 'show_tags') {
       this.rightSideNavItem = 'tag';
       this.sidenavRight.open();
-    } else if (ev == 'hide_bookmarks'){
+    } else if (ev == 'hide_bookmarks') {
       this.sidenavRight.close();
-    } else if (ev == 'menu_settings'){
-    } else if (ev == 'switchView'){
+    } else if (ev == 'menu_settings') {
+    } else if (ev == 'switchView') {
       this.view = !this.view;
       this.sidenav.toggle();
     } else if (ev == 'tags') {
       const tags_data = this.currentPage.getTags();
-    } else if(ev == 'hide_tags'){
+    } else if (ev == 'hide_tags') {
       this.rightSideNavItem = 'bookmark';
       this.sidenavRight.close();
     }
@@ -448,7 +447,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
       this.messages.push({'text': value});
   }
 
-  errorLoading(){
+  errorLoading() {
   }
 
 }

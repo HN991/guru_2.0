@@ -15,10 +15,10 @@ export class HelpComponent implements OnInit {
   ngOnInit() {
   }
 
-  ngAfterViewInit(){
-    let cmpdata = {width:'70vw', height:'auto'};
-    document.getElementById("helpvid").style.width = cmpdata.width;
-    document.getElementById("helpvid").style.height = cmpdata.height;
+  ngAfterViewInit() {
+    const cmpdata = {width: '70vw', height: 'auto'};
+    document.getElementById('helpvid').style.width = cmpdata.width;
+    document.getElementById('helpvid').style.height = cmpdata.height;
   }
 
 }

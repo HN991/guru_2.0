@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectionStrategy, 
+import { Component, OnInit, ChangeDetectionStrategy,
   ChangeDetectorRef, ViewChild } from '@angular/core';
 import { Router, ActivatedRoute, Params } from '@angular/router';
 
@@ -21,6 +21,18 @@ import { environment } from '../../../environments/environment';
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class RegisterComponent implements OnInit {
+  selectedValue: string;
+  unameerr: any = false;
+  fnameerr: any = false;
+  emailerr: any = false;
+  schoolerr: any = false;
+  doberr: any = false;
+  gradeerr: any = false;
+  pwderr: any = false;
+
+  @ViewChild('birthDate', {static: false}) birthDate;
+
+  loader = null;
 
   constructor(
         private router: Router,
@@ -33,52 +45,44 @@ export class RegisterComponent implements OnInit {
     // pdb.databaseName = "_users";
     // pdb.init();
   }
-  selectedValue:string;
-  unameerr:any=false;
-  fnameerr:any=false;
-  emailerr:any=false;
-  schoolerr:any=false;
-  doberr:any=false;
-  gradeerr:any=false;
-  pwderr:any=false;
 
   ngOnInit() {
   }
 
-  fullnameCheck(){
+  fullnameCheck() {
     this.fnameerr = false;
-    let test = (<HTMLInputElement>document.getElementById('fname')).value;
-    if(test == "") {
+    const test = (<HTMLInputElement>document.getElementById('fname')).value;
+    if (test == '') {
       this.fnameerr = MessageService.get('fullname_required');
-      if (this.loader) this.loader.close();
+      if (this.loader) { this.loader.close(); }
     }
     return this.fnameerr;
   }
 
   usernameCheck() {
-    this.unameerr=false;
-    let uname = (<HTMLInputElement>document.getElementById("uname")).value.toLowerCase();
-    let rx = /[ !@#$%^&*()+\-=\[\]{};':"\\|,.<>\/?]/g;
-    if (uname == ""){
+    this.unameerr = false;
+    const uname = (<HTMLInputElement>document.getElementById('uname')).value.toLowerCase();
+    const rx = /[ !@#$%^&*()+\-=\[\]{};':"\\|,.<>\/?]/g;
+    if (uname == '') {
       this.unameerr = MessageService.get('username_required');
-      if (this.loader) this.loader.close();
-    } else if (rx.test(uname)){
+      if (this.loader) { this.loader.close(); }
+    } else if (rx.test(uname)) {
       this.unameerr = MessageService.get('username_error');
-      if (this.loader) this.loader.close();
+      if (this.loader) { this.loader.close(); }
     } else {
       const url = window['dbUrl'] + 'userdb-' + this.hexencode(uname);
       const db = new Pouch(url, { skip_setup: true });
       db.info()
       .then(() => {
         this.unameerr = MessageService.get('username_cannot_use');
-        if (this.loader) this.loader.close();
+        if (this.loader) { this.loader.close(); }
       });
     }
   }
-  private hexencode(str){
+  private hexencode(str) {
     let hex, i;
     let result = '';
-    for (i=0; i<str.length; i++) {
+    for (i = 0; i < str.length; i++) {
         hex = str.charCodeAt(i).toString(16);
         result += (hex).slice(-4);
     }
@@ -86,39 +90,37 @@ export class RegisterComponent implements OnInit {
   }
 
 
-  emailCheck(){
+  emailCheck() {
     this.emailerr = false;
-    let email = (<HTMLInputElement>document.getElementById("email")).value;
-    if(!this.validateEmail(email)) {
+    const email = (<HTMLInputElement>document.getElementById('email')).value;
+    if (!this.validateEmail(email)) {
       this.emailerr = MessageService.get('email_error');
-      if (this.loader) this.loader.close();
+      if (this.loader) { this.loader.close(); }
     }
     return this.emailerr;
   }
 
-  schoolCheck(){
+  schoolCheck() {
     this.schoolerr = false;
-    let test = (<HTMLInputElement>document.getElementById('school')).value;
-    if(test == "") {
+    const test = (<HTMLInputElement>document.getElementById('school')).value;
+    if (test == '') {
       this.schoolerr = MessageService.get('school_required');
-      if (this.loader) this.loader.close();
+      if (this.loader) { this.loader.close(); }
     }
     return this.schoolerr;
   }
-
-  @ViewChild('birthDate', {static: false}) birthDate;  
-  dobCheck(){
+  dobCheck() {
     this.doberr = false;
-    let test = (<HTMLInputElement>document.getElementById("bday")).value;
-    if(test == ""){
+    const test = (<HTMLInputElement>document.getElementById('bday')).value;
+    if (test == '') {
       this.doberr = MessageService.get('birthday_required');
-      if (this.loader) this.loader.close();
+      if (this.loader) { this.loader.close(); }
     }
-    
+
     if (this.birthDate.nativeElement.value === '') {
-      this.birthDate.nativeElement.type = "text";
+      this.birthDate.nativeElement.type = 'text';
     } else {
-      this.birthDate.nativeElement.type = "date";
+      this.birthDate.nativeElement.type = 'date';
     }
     this.getBirthDatePlaceholder();
     return this.doberr;
@@ -127,28 +129,28 @@ export class RegisterComponent implements OnInit {
     if (!this.birthDate) {
       return '';
     } else {
-      return this.birthDate.nativeElement.value === '' ? 
+      return this.birthDate.nativeElement.value === '' ?
         this.messageService.get('birth_day') + ' * ' : '';
     }
   }
-  dobFocus(){
-    this.birthDate.nativeElement.type = "date";
+  dobFocus() {
+    this.birthDate.nativeElement.type = 'date';
   }
 
-  gradeCheck(){
-    this.gradeerr= false;
-    let test = (<HTMLInputElement>document.getElementById('grade')).value; 
-    
-    if(Number(test) < 9 || Number(test) > 13 ){
+  gradeCheck() {
+    this.gradeerr = false;
+    const test = (<HTMLInputElement>document.getElementById('grade')).value;
+
+    if (Number(test) < 9 || Number(test) > 13 ) {
        this.gradeerr = MessageService.get('grade_not_matched');
     } else {
       this.selectedValue = test;
     }
     return this.gradeerr;
   }
-/*   @ViewChild('grade', {static: false}) txtGrade;    
+/*   @ViewChild('grade', {static: false}) txtGrade;
   gradeBlur(){
-    console.log(document.activeElement); 
+    console.log(document.activeElement);
     if (this.txtGrade.nativeElement.value === '' && document.activeElement !== this.txtGrade.nativeElement) {
       this.txtGrade.nativeElement.type = "text";
     } else {
@@ -159,47 +161,43 @@ export class RegisterComponent implements OnInit {
     this.txtGrade.nativeElement.type = "number";
   }
  */
-  passCheck(){
+  passCheck() {
     this.pwderr = false;
-    let password = (<HTMLInputElement>document.getElementById("password")).value;
-    let confirmpassword = (<HTMLInputElement>document.getElementById("confirmpwd")).value; 
-    if (password !== "" && confirmpassword !== "" && (password.length < 4 || password.length > 8)){
-      this.pwderr = MessageService.get('password_error');      
-      if (this.loader) this.loader.close();
-    } else if (password !== "" && confirmpassword !== "" && password !== confirmpassword){
-      console.log("password is not correct");
+    const password = (<HTMLInputElement>document.getElementById('password')).value;
+    const confirmpassword = (<HTMLInputElement>document.getElementById('confirmpwd')).value;
+    if (password !== '' && confirmpassword !== '' && (password.length < 4 || password.length > 8)) {
+      this.pwderr = MessageService.get('password_error');
+      if (this.loader) { this.loader.close(); }
+    } else if (password !== '' && confirmpassword !== '' && password !== confirmpassword) {
+      console.log('password is not correct');
       this.pwderr = MessageService.get('password_missmatch');
-      if (this.loader) this.loader.close();
-    }
-    else if(password == ''){
+      if (this.loader) { this.loader.close(); }
+    } else if (password == '') {
       this.pwderr = MessageService.get('password_required');
-      if (this.loader) this.loader.close();
-    }
-    else if(confirmpassword == ''){
+      if (this.loader) { this.loader.close(); }
+    } else if (confirmpassword == '') {
       this.pwderr = MessageService.get('retype_password');
-      if (this.loader) this.loader.close();
+      if (this.loader) { this.loader.close(); }
     }
     return this.pwderr;
   }
-  setGrade(grade){
-    this.selectedValue=grade;
+  setGrade(grade) {
+    this.selectedValue = grade;
 
   }
-
-  loader = null;
   register() {
     this.loader = AlertService.showProgress();
-    let uname = (<HTMLInputElement>document.getElementById("uname")).value.toLowerCase();
-    let fname = (<HTMLInputElement>document.getElementById("fname")).value;
-    let email = (<HTMLInputElement>document.getElementById("email")).value;
-    let school = (<HTMLInputElement>document.getElementById("school")).value;
-    let dob = (<HTMLInputElement>document.getElementById("bday")).value;
+    const uname = (<HTMLInputElement>document.getElementById('uname')).value.toLowerCase();
+    const fname = (<HTMLInputElement>document.getElementById('fname')).value;
+    const email = (<HTMLInputElement>document.getElementById('email')).value;
+    const school = (<HTMLInputElement>document.getElementById('school')).value;
+    const dob = (<HTMLInputElement>document.getElementById('bday')).value;
    // let grade = (<HTMLInputElement>document.getElementById("grade")).value;
-    let grade =(<HTMLInputElement>document.getElementById('grade')).value;
-    let password = (<HTMLInputElement>document.getElementById("password")).value;
-    let confirmpassword = (<HTMLInputElement>document.getElementById("confirmpwd")).value;
+    const grade = (<HTMLInputElement>document.getElementById('grade')).value;
+    const password = (<HTMLInputElement>document.getElementById('password')).value;
+    const confirmpassword = (<HTMLInputElement>document.getElementById('confirmpwd')).value;
 
-    this.unameerr = this.fnameerr= this.emailerr= this.schoolerr= this.doberr= this.gradeerr= this.pwderr = false;
+    this.unameerr = this.fnameerr = this.emailerr = this.schoolerr = this.doberr = this.gradeerr = this.pwderr = false;
     this.fullnameCheck();
     this.usernameCheck();
     this.emailCheck();
@@ -209,20 +207,20 @@ export class RegisterComponent implements OnInit {
     this.passCheck();
     console.log(this.selectedValue);
     if (!this.unameerr && !this.fnameerr && !this.emailerr &&
-        !this.schoolerr && !this.doberr && !this.gradeerr && !this.pwderr){
+        !this.schoolerr && !this.doberr && !this.gradeerr && !this.pwderr) {
 
-      let registerData:Array<any> = [uname,fname,email,school,dob,grade,password];
-      this.logginService.registerUser(registerData).then( data =>{
+      const registerData: Array<any> = [uname, fname, email, school, dob, grade, password];
+      this.logginService.registerUser(registerData).then( data => {
         this.loader.close();
-        if(data){
-          let snackBarRef = this.snackBar.open('Registration Successful', 'ok', {
+        if (data) {
+          const snackBarRef = this.snackBar.open('Registration Successful', 'ok', {
             duration: 3000
           });
-          let ss = snackBarRef.afterDismissed().subscribe(() => {
+          const ss = snackBarRef.afterDismissed().subscribe(() => {
             this.login();
             ss.unsubscribe();
-          }); 
-          /* AlertService.info(MessageService.get('success'), 
+          });
+          /* AlertService.info(MessageService.get('success'),
             MessageService.get('registration_success'), [AlertService.BTN_OK])
             .then((r)=>{
               this.login();
@@ -230,12 +228,12 @@ export class RegisterComponent implements OnInit {
         } else {
           this.unameerr = MessageService.get('username_cannot_use');
         }
-        
+
       }).catch( error => {
         this.loader.close();
-        if(error.status==404 || error.status==0 ){
+        if (error.status == 404 || error.status == 0 ) {
           AlertService.info(MessageService.get('error'), MessageService.get('check_internet_connection'), [AlertService.BTN_OK]);
-        } else if(error.status==409) {
+        } else if (error.status == 409) {
           AlertService.info(MessageService.get('error'), MessageService.get('username_cannot_use'), [AlertService.BTN_OK]);
           this.unameerr = MessageService.get('username_cannot_use');
         } else {
@@ -249,13 +247,13 @@ export class RegisterComponent implements OnInit {
   }
 
   login() {
-    this.router.navigate(["login"])
+    this.router.navigate(['login'])
   }
 
   // name:string = '';
 
   validateEmail(email) {
-    var regex = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+    const regex = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
     return regex.test(email);
   }
 

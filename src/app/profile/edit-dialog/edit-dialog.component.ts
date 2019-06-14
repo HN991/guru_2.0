@@ -15,7 +15,7 @@ import { CommonUserSettingsService } from '../../services/common-user-settings.s
 })
 export class EditDialogComponent implements OnInit {
   changePasswd = false;
-  syncuseronline =false;
+  syncuseronline = false;
   userName;
   fullname;
   email;
@@ -27,35 +27,35 @@ export class EditDialogComponent implements OnInit {
   password;
   passhint;
 
-  pwderr:any = '';
-  oldpwderr:any = '';
-  hinterr:any = '';
-  fnameerr:any = '';
-  emailerr:any = '';
-  schoolerr:any = '';
-  doberr:any = '';
-  gradeerr:any = '';
+  pwderr: any = '';
+  oldpwderr: any = '';
+  hinterr: any = '';
+  fnameerr: any = '';
+  emailerr: any = '';
+  schoolerr: any = '';
+  doberr: any = '';
+  gradeerr: any = '';
 
   @ViewChild('txtEmail', {static: false}) txtEmail;
 
-isLoggedGuest:boolean=false;
-unameerr:any;
+isLoggedGuest = false;
+unameerr: any;
   constructor(
     public dialogRef: MatDialogRef<EditDialogComponent>,
     private logginService: LogginService,
     private changeRef: ChangeDetectorRef,
     private ng2ImgMax: Ng2ImgMaxService,
     public sanitizer: DomSanitizer,
-    private userdbService :UserdbService,
+    private userdbService: UserdbService,
     public messageService: MessageService
-  ) { 
-    this.isLoggedGuest=LogginService._isLoggedGuest;
+  ) {
+    this.isLoggedGuest = LogginService._isLoggedGuest;
   }
 
   ngOnInit() {
   }
 
-  onProfileImageChange(event){
+  onProfileImageChange(event) {
     const image = event.target.files[0];
       this.ng2ImgMax.resizeImage(image, 125, 125).subscribe(
         result => {
@@ -72,76 +72,76 @@ unameerr:any;
   getImagePreview(file: File) {
     const reader: FileReader = new FileReader();
     const _this = this;
-    reader.onload = (e:any) => {
+    reader.onload = (e: any) => {
       _this.image = e.target.result;
       _this.changeRef.markForCheck();
     };
     reader.readAsDataURL(file);
   }
 
-  save(){
-    this.fullname = (<HTMLInputElement>document.getElementById('fullname')).value; 
-    this.email = (<HTMLInputElement>document.getElementById('email')).value; 
-    this.school = (<HTMLInputElement>document.getElementById('school')).value; 
-    this.birthday = (<HTMLInputElement>document.getElementById('bday')).value; 
-    
-    if(this.gradeerr == false || this.gradeerr== ""){
-      this.grade = (<HTMLInputElement>document.getElementById('grade')).value; 
+  save() {
+    this.fullname = (<HTMLInputElement>document.getElementById('fullname')).value;
+    this.email = (<HTMLInputElement>document.getElementById('email')).value;
+    this.school = (<HTMLInputElement>document.getElementById('school')).value;
+    this.birthday = (<HTMLInputElement>document.getElementById('bday')).value;
+
+    if (this.gradeerr == false || this.gradeerr == '') {
+      this.grade = (<HTMLInputElement>document.getElementById('grade')).value;
     }
     let uname = LogginService.userData.userName;
-    if (this.isLoggedGuest && this.syncuseronline){
-      uname = (<HTMLInputElement>document.getElementById('uname')).value; 
+    if (this.isLoggedGuest && this.syncuseronline) {
+      uname = (<HTMLInputElement>document.getElementById('uname')).value;
     }
 
     this.pwderr =  '';
     this.password = false;
     let newpass2 = '';
     let newpass = '';
-    if(this.changePasswd){
+    if (this.changePasswd) {
       newpass2 = (<HTMLInputElement>document.getElementById('newpass2')).value;
       newpass = (<HTMLInputElement>document.getElementById('newpass')).value;
       this.passhint = (<HTMLInputElement>document.getElementById('hint')).value;
     }
-    if(this.syncuseronline){
+    if (this.syncuseronline) {
       newpass2 = (<HTMLInputElement>document.getElementById('oldpass')).value;
-      newpass = (<HTMLInputElement>document.getElementById('newpass')).value; 
+      newpass = (<HTMLInputElement>document.getElementById('newpass')).value;
     }
-    if(this.changePasswd || this.syncuseronline){
-      if (newpass2 == '' || newpass == '' || (newpass.length < 4 && newpass.length > 8)){
-        this.pwderr = MessageService.get('password_error');  
-      } else if (newpass2 === newpass){
+    if (this.changePasswd || this.syncuseronline) {
+      if (newpass2 == '' || newpass == '' || (newpass.length < 4 && newpass.length > 8)) {
+        this.pwderr = MessageService.get('password_error');
+      } else if (newpass2 === newpass) {
         this.password = newpass;
       } else {
         this.pwderr = MessageService.get('password_missmatch');
       }
 
-      if (this.pwderr == '') this.finishSave(uname);
+      if (this.pwderr == '') { this.finishSave(uname); }
       this.changeRef.markForCheck();
-    } else this.finishSave(uname);
+    } else { this.finishSave(uname); }
   }
 
-  finishSave(uname){
-    if (this.fnameerr || this.emailerr || this.gradeerr ) return;
-    if (this.changePasswd && (this.pwderr || this.oldpwderr || this.hinterr) ) return;
+  finishSave(uname) {
+    if (this.fnameerr || this.emailerr || this.gradeerr ) { return; }
+    if (this.changePasswd && (this.pwderr || this.oldpwderr || this.hinterr) ) { return; }
 
-    let data = {
-      userName:this.userName,
-      fullName:this.fullname,
-      email:this.email,
-      image:this.image,
-      school:this.school,
-      birthday:this.birthday,
-      grade:this.grade,
+    const data = {
+      userName: this.userName,
+      fullName: this.fullname,
+      email: this.email,
+      image: this.image,
+      school: this.school,
+      birthday: this.birthday,
+      grade: this.grade,
       password: undefined,
-      newPassword:undefined
+      newPassword: undefined
     }
 
-    CommonUserSettingsService.setPasswordHint(uname, this.passhint);    
+    CommonUserSettingsService.setPasswordHint(uname, this.passhint);
 
-    if (this.changePasswd && this.password) data.password = data.newPassword = this.password;
+    if (this.changePasswd && this.password) { data.password = data.newPassword = this.password; }
 
-    if(this.isLoggedGuest && this.syncuseronline){
-      let regData = [];
+    if (this.isLoggedGuest && this.syncuseronline) {
+      const regData = [];
       regData[0] = uname;
       regData[1] = this.fullname;
       regData[2] = this.email;
@@ -150,81 +150,81 @@ unameerr:any;
       regData[5] = this.grade;
       regData[6] = this.password;
       regData[7] = this.image;
-      this.logginService.registerUser(regData).then(result=>{
-        //console.log(result);
-        let credentials = [];
+      this.logginService.registerUser(regData).then(result => {
+        // console.log(result);
+        const credentials = [];
         credentials[0] = uname;
         credentials[1] = this.password;
-        this.logginService.login(credentials).then(res=>{
+        this.logginService.login(credentials).then(res => {
           this.userdbService.guestUserSync();
-          this.dialogRef.close({success:true, passchanged:this.changePasswd, password:this.password});
+          this.dialogRef.close({success: true, passchanged: this.changePasswd, password: this.password});
         });
-      }).catch(result=>{
+      }).catch(result => {
         console.log(result);
-        this.dialogRef.close({success:false});
+        this.dialogRef.close({success: false});
       });
     } else {
       this.logginService.updateUserProfile(data).then(result => {
-        this.dialogRef.close({success:true, passchanged:this.changePasswd, password:this.password});
+        this.dialogRef.close({success: true, passchanged: this.changePasswd, password: this.password});
       }).catch(result => {
-        this.dialogRef.close({success:false});
+        this.dialogRef.close({success: false});
       });
     }
   }
 
   usernameCheck() {
-    this.unameerr=false;
-    let uname = (<HTMLInputElement>document.getElementById("uname")).value.toLowerCase();
-    if (uname == "") 
+    this.unameerr = false;
+    const uname = (<HTMLInputElement>document.getElementById('uname')).value.toLowerCase();
+    if (uname == '') {
       this.unameerr = MessageService.get('username_required');
-    else {
+    } else {
       console.log(uname);
-      this.logginService.validateUsername(uname).then(data=>{
-        if(data){
-          console.log("True : " + data);
+      this.logginService.validateUsername(uname).then(data => {
+        if (data) {
+          console.log('True : ' + data);
         } else {
-          console.log("False : " + data);
+          console.log('False : ' + data);
           this.unameerr = MessageService.get('username_cannot_use');
         }
-      }).catch(r=>console.log(r));
+      }).catch(r => console.log(r));
     }
   }
 
-  setGrade(grade){
-    this.selectedValue=grade;
+  setGrade(grade) {
+    this.selectedValue = grade;
   }
 
-  gradeCheck(ev){
+  gradeCheck(ev) {
     this.gradeerr = false;
-    let test = (<HTMLInputElement>document.getElementById('grade')).value; 
+    const test = (<HTMLInputElement>document.getElementById('grade')).value;
    // let test =document.getElementById("grade").querySelector(".mat-select-value-text").innerHTML;
-    
-    if(Number(test) < 9 || Number(test) > 13 ){
+
+    if (Number(test) < 9 || Number(test) > 13 ) {
        this.gradeerr = MessageService.get('grade_not_matched');
         this.selectedValue = this.grade;
-    }else{
-      this.gradeerr ="";
+    } else {
+      this.gradeerr = '';
       this.selectedValue = test;
     }
-    if(test == ""){
+    if (test == '') {
      this.gradeerr = MessageService.get('grade_required');
       this.selectedValue = this.grade;
     }
     return this.gradeerr;
   }
 
-  changeEmail(ev){
-    this.email = (<HTMLInputElement>document.getElementById('email')).value; 
+  changeEmail(ev) {
+    this.email = (<HTMLInputElement>document.getElementById('email')).value;
     this.emailerr = !this.validateEmail(this.email) ? this.messageService.get('email_error') : '';
   }
 
-  changeFullname(ev){
-    this.fullname = (<HTMLInputElement>document.getElementById('fullname')).value; 
+  changeFullname(ev) {
+    this.fullname = (<HTMLInputElement>document.getElementById('fullname')).value;
     this.fnameerr = this.fullname.trim() == '' ? this.messageService.get('fullname_required') : '';
   }
 
   validateEmail(email) {
-    var re = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+    const re = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
     return re.test(String(email).toLowerCase());
   }
 }

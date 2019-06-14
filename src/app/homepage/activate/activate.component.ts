@@ -13,21 +13,21 @@ import { localDB } from '../../services/localdb.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ActivateComponent implements OnInit {
-  public chapter:any;
-  public name:string;
-  public price:any;
-  public description:string;
-  private server_url:string = "https://dvd.guru.lk/index.php/";
+  public chapter: any;
+  public name: string;
+  public price: any;
+  public description: string;
+  private server_url = 'https://dvd.guru.lk/index.php/';
 
-  public validSerial:boolean;
-  public offlineActivation:boolean;
-  public sms:string;
-  public txtSerial:string;
-  //public serial:any;
-  public r:any;
-  public c:any;
-  public s:any;
-  public k:any = null;
+  public validSerial: boolean;
+  public offlineActivation: boolean;
+  public sms: string;
+  public txtSerial: string;
+  // public serial:any;
+  public r: any;
+  public c: any;
+  public s: any;
+  public k: any = null;
 
   constructor(
     public dialogRef: MatDialogRef<AddDialogComponent>,
@@ -35,20 +35,20 @@ export class ActivateComponent implements OnInit {
     public activateService: ActivateService,
     private alertService: AlertService,
     private changeRef: ChangeDetectorRef,
-    private localDB:localDB,
+    private localDB: localDB,
   ) { }
 
   ngOnInit() {
   }
 
-  formatSerial(ev){
+  formatSerial(ev) {
     const text = ev.target.value.toUpperCase().replace(/-/g, '');
     const t = text.match(/.{1,4}/g);
-    const x = t.join("-", t);
+    const x = t.join('-', t);
     this.txtSerial = x;
   }
 
-  tryActivationSMS(){
+  tryActivationSMS() {
     this.offlineActivation = false;
     const serial = this.txtSerial.toUpperCase().replace(/-/g, '');
     this.activateService.Activate(serial).then(ret => {
@@ -57,7 +57,7 @@ export class ActivateComponent implements OnInit {
       this.s = ret.s;
       this.k = null;
       this.sms = ret.sms;
-      if (ret.activated === true){
+      if (ret.activated === true) {
         this.k = ret.k;
         this.finisheActivation(ret);
         this.dialogRef.close(true);
@@ -68,7 +68,7 @@ export class ActivateComponent implements OnInit {
         this.changeRef.markForCheck();
       }
     }).catch(ret => {
-      if (ret.sms){
+      if (ret.sms) {
         this.sms = ret.sms;
         this.c = ret.c;
         this.r = ret.r;
@@ -80,25 +80,25 @@ export class ActivateComponent implements OnInit {
       } else {
         AlertService.error(this.messageService.get('activationError'), `${this.messageService.get('error')} : ${ret.error}`);
       }
-      //this.dialogRef.close(false);
+      // this.dialogRef.close(false);
     })
   }
 
-  tryOfflineActivation(key:string){
-    if (this.activateService.checkValidSMS(key, this.r, this.c)){
+  tryOfflineActivation(key: string) {
+    if (this.activateService.checkValidSMS(key, this.r, this.c)) {
       this.k = key;
       this.finisheActivation(true);
       this.dialogRef.close(true);
     }
   }
 
-  finisheActivation(activated = false){
-    let course = `activation_${this.chapter}`;
-    let xthis:any = this;
-    //xthis.serial = xthis.serial.toUpperCase().replace(/-/g, '');
+  finisheActivation(activated = false) {
+    const course = `activation_${this.chapter}`;
+    const xthis: any = this;
+    // xthis.serial = xthis.serial.toUpperCase().replace(/-/g, '');
     const serial = this.txtSerial.toUpperCase().replace(/-/g, '');
     return new Promise<any>((resolve, reject) => {
-      this.localDB.safePut(course, function(doc){
+      this.localDB.safePut(course, function(doc) {
         doc.activated = true;
         doc.serial    = serial;
         doc.serial_id = xthis.s;
@@ -109,9 +109,9 @@ export class ActivateComponent implements OnInit {
         doc.offline   = xthis.offlineActivation;
         return doc;
       })
-      .then((result:any) => {
+      .then((result: any) => {
         console.log(result);
-        if (result.updated == true){
+        if (result.updated == true) {
           AlertService.alert(this.messageService.get('success'), this.messageService.get('activationSuccess'));
         }
       })

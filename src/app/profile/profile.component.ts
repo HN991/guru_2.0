@@ -25,16 +25,16 @@ export class ProfileComponent implements OnInit {
   // @Input() data: any;
   @Output() callBack: EventEmitter<Object> = new EventEmitter;
   @Input() loaded = false;
-  chart_loded: boolean = false;
+  chart_loded = false;
   chart_msg: string = undefined;
-  item: string = 'overall';
+  item = 'overall';
 
-  public lineChartData:Array<any> = [
+  public lineChartData: Array<any> = [
     {data: [], label: this.messageService.get('marks')},
-    //{data: [], label: 'knowledge'},
+    // {data: [], label: 'knowledge'},
   ];
-  public lineChartLabels:Array<any> = [];
-  public lineChartOptions:any = {
+  public lineChartLabels: Array<any> = [];
+  public lineChartOptions: any = {
     responsive: true,
       scales: {
         xAxes: [{
@@ -45,7 +45,7 @@ export class ProfileComponent implements OnInit {
         }]
       }
   };
-  public lineChartColors:Array<any> = [
+  public lineChartColors: Array<any> = [
     { // Goal 1
         backgroundColor: 'rgba(128,173,246, .5)',
         borderColor: 'rgba(24,106,238, .5)',
@@ -71,8 +71,8 @@ export class ProfileComponent implements OnInit {
         pointHoverBorderColor: 'rgba(148,159,177,0.8)'
     }
   ];
-  public lineChartLegend:boolean = true;
-  public lineChartType:string = 'line';
+  public lineChartLegend = true;
+  public lineChartType = 'line';
 
   // Initialize random data for the demo
   private now = moment().endOf('day').toDate();
@@ -107,17 +107,19 @@ export class ProfileComponent implements OnInit {
   // Set overview type (choices are year, month and day)
   overview = 'year';
 
-  // Handler function
-  print(val: object):void {
-    console.log(val);
-  }
-
-  @ViewChild('fileInput', {static: false}) fileInput:ElementRef;
+  @ViewChild('fileInput', {static: false}) fileInput: ElementRef;
   chapters;
-  user:User;
+  user: User;
 
   points = 0;
   progress = 0;
+
+  selectedChapter: number;
+
+  // Handler function
+  print(val: object): void {
+    console.log(val);
+  }
 
   constructor(
     private pageService: PageService,
@@ -128,17 +130,17 @@ export class ProfileComponent implements OnInit {
     public sanitizer: DomSanitizer,
     private ng2ImgMax: Ng2ImgMaxService,
     private changeRef: ChangeDetectorRef,
-    private renderer:Renderer,
+    private renderer: Renderer,
     public messageService: MessageService
   ) {
-    ChapterListService.AllChapters().then((chaps:Chapter[])=>{
+    ChapterListService.AllChapters().then((chaps: Chapter[]) => {
       this.chapters = chaps;
-      this.chapters.forEach((element:any) => {
+      this.chapters.forEach((element: any) => {
         this.iconService.buildChapterIcon(`chapter_${element.id}`, element.icon);
-        setTimeout(()=>{
+        setTimeout(() => {
           this.updateColor(`profile_chapter_${element.id}`);
         });
-        this.userDB.getChapter_Exam_grade(element.id).then(grade=>{
+        this.userDB.getChapter_Exam_grade(element.id).then(grade => {
           element.grade = !grade || grade == 0 ? 'Not available' : grade;
           this.changeRef.markForCheck();
         })
@@ -147,23 +149,23 @@ export class ProfileComponent implements OnInit {
     });
 
     this.logginService.getUser()
-    .then((u:User)=> this.user = u )
-    .catch(r=>console.log(r));
+    .then((u: User) => this.user = u )
+    .catch(r => console.log(r));
   }
 
   @HostListener('window:resize')
   height() {
-    //console.log('height', document.documentElement.clientHeight);
+    // console.log('height', document.documentElement.clientHeight);
     return document.documentElement.clientHeight;
   }
 
-  openFileDialog(){
-    let event = new MouseEvent('click', {bubbles: true});
+  openFileDialog() {
+    const event = new MouseEvent('click', {bubbles: true});
     this.renderer.invokeElementMethod(this.fileInput.nativeElement, 'dispatchEvent', [event]);
   }
 
-  onProfileImageChange(event){
-    console.log("File ", event);
+  onProfileImageChange(event) {
+    console.log('File ', event);
     const image = event.target.files[0];
     this.getImagePreview(image);
 
@@ -180,13 +182,13 @@ export class ProfileComponent implements OnInit {
 
   getImagePreview(file: File) {
     const reader: FileReader = new FileReader();
-    reader.onload = (e:any) => {
+    reader.onload = (e: any) => {
       this.user.image = e.target.result;
       console.log(JSON.stringify(e));
       this.logginService.updateUserProfile(this.user);
       this.changeRef.markForCheck();
     };
-    reader.onerror = (e:any) => {
+    reader.onerror = (e: any) => {
       console.log('😢 Oh no!');
       console.log(JSON.stringify(e));
     };
@@ -196,58 +198,55 @@ export class ProfileComponent implements OnInit {
   ngOnInit() {
     this.pageService.updatePageTitle(this.messageService.get('my_profile'));
     this.points = LearningPointsService.TOTAL_POINTS;
-    LearningPointsService.events.subscribe(r=> this.points = r );
+    LearningPointsService.events.subscribe(r => this.points = r );
 
-    ChapterListService.getChapterExamKnowledge().then((r:any)=>{
+    ChapterListService.getChapterExamKnowledge().then((r: any) => {
       this.progress = r.avarage;
       this.changeRef.markForCheck();
     })
 
   }
 
-  ngOnDestroy(){
-    let styleElement = document.getElementById('styles_js');
-    styleElement.innerHTML = "";
+  ngOnDestroy() {
+    const styleElement = document.getElementById('styles_js');
+    styleElement.innerHTML = '';
   }
 
-  updateColor(id){
-    let svg = document.getElementById("circle_"+id);
-    if (svg){
+  updateColor(id) {
+    const svg = document.getElementById('circle_' + id);
+    if (svg) {
       let color = svg.getAttribute('stroke');
-      if(color === null) color = '#cecece';
+      if (color === null) { color = '#cecece'; }
       this.addNewStyle(`#${id} path {color:${color} !important; stroke:${color} !important; fill:${color} !important; }`)
       this.changeRef.markForCheck();
     }
   }
 
   addNewStyle(newStyle) {
-    let styleElement = document.getElementById('styles_js');
+    const styleElement = document.getElementById('styles_js');
     styleElement.appendChild(document.createTextNode(newStyle));
   }
-
-  selectedChapter:number;
-  updateChart(c_id:number){
+  updateChart(c_id: number) {
     this.selectedChapter = c_id;
     this.chart_loded = false;
     this.chart_msg = '';
 
-    if (c_id !== 0){
-      this.userDB.getChapterGrades().then((kmap:any)=>{
+    if (c_id !== 0) {
+      this.userDB.getChapterGrades().then((kmap: any) => {
         if (kmap !== undefined && kmap.chapterknowledgeMap !== undefined
-          && kmap.chapterknowledgeMap[c_id] !== undefined){
-          let map = kmap.chapterknowledgeMap;
-          let labels:any = [""];
-          let xGrade = [0];
+          && kmap.chapterknowledgeMap[c_id] !== undefined) {
+          const map = kmap.chapterknowledgeMap;
+          const labels: any = [''];
+          const xGrade = [0];
 
-          let grd:Array<any> = map[c_id].grade;
-          grd = grd.slice(grd.length-100, grd.length);
-          for (let index:number = 0; index < grd.length; index++) {
-            labels.push((index+1).toString());
+          let grd: Array<any> = map[c_id].grade;
+          grd = grd.slice(grd.length - 100, grd.length);
+          for (let index = 0; index < grd.length; index++) {
+            labels.push((index + 1).toString());
             xGrade.push(isNaN(grd[index]) || grd[index] == Infinity ? 0 : grd[index]);
           }
 
-          setTimeout(()=>
-          {
+          setTimeout(() => {
             this.lineChartLabels = labels;
             this.changeRef.markForCheck();
           }, 50);
@@ -261,24 +260,23 @@ export class ProfileComponent implements OnInit {
         }
 
         this.changeRef.markForCheck();
-      }).catch(r=>{
+      }).catch(r => {
         console.log(r);
         this.chart_msg = this.messageService.get('no_data');
         this.changeRef.markForCheck();
       });
     } else {
-      this.userDB.getFinal_Exam_grade().then((grd:Array<any>)=>{
-        let labels:any = [""];
-        let xGrade = [0];
+      this.userDB.getFinal_Exam_grade().then((grd: Array<any>) => {
+        const labels: any = [''];
+        const xGrade = [0];
 
-        grd = grd.slice(grd.length-100, grd.length);
-        for (let index:number = 0; index < grd.length; index++) {
-          labels.push((index+1).toString());
+        grd = grd.slice(grd.length - 100, grd.length);
+        for (let index = 0; index < grd.length; index++) {
+          labels.push((index + 1).toString());
           xGrade.push(isNaN(grd[index]) || grd[index] == Infinity ? 0 : grd[index]);
         }
 
-        setTimeout(()=>
-        {
+        setTimeout(() => {
           this.lineChartLabels = labels;
           this.changeRef.markForCheck();
         }, 50);
@@ -287,7 +285,7 @@ export class ProfileComponent implements OnInit {
           ];
           this.changeRef.markForCheck();
         this.chart_loded = true;
-      }).catch(r=>{
+      }).catch(r => {
         console.log(r);
         this.chart_msg = this.messageService.get('no_data');
         this.changeRef.markForCheck();
@@ -295,15 +293,15 @@ export class ProfileComponent implements OnInit {
     }
   }
 
-  chartHovered(e){ }
-  chartClicked(e){ }
+  chartHovered(e) { }
+  chartClicked(e) { }
 
 
   // document.querySelector(".cdk-overlay-pane")[0].style.maxHeight =
 
 
-  editProfile(){
-    this.logginService.getUser().then((user:User)=>{
+  editProfile() {
+    this.logginService.getUser().then((user: User) => {
       const dialogRef = this.dialog.open(EditDialogComponent, { width: '60%'});
       dialogRef.componentInstance.userName = user.userName;
       dialogRef.componentInstance.fullname = user.fullName;
@@ -312,33 +310,33 @@ export class ProfileComponent implements OnInit {
       dialogRef.componentInstance.birthday = user.birthday;
       dialogRef.componentInstance.grade = user.grade;
       dialogRef.componentInstance.image = user.image;
-      CommonUserSettingsService.getPasswordHint(user.userName).then((r:any)=>{
+      CommonUserSettingsService.getPasswordHint(user.userName).then((r: any) => {
         dialogRef.componentInstance.passhint = r;
       });
-      let ds = dialogRef.afterClosed().subscribe(val => {
+      const ds = dialogRef.afterClosed().subscribe(val => {
         this.changeRef.markForCheck();
         ds.unsubscribe();
-        if (val.passchanged){
+        if (val.passchanged) {
           this.logginService.login([LogginService.userData.userName, val.password]);
         }
       });
     });
   }
 
-  logout(){
+  logout() {
     this.logginService.logout();
   }
 
-  gamificationInfo(){
+  gamificationInfo() {
     const dialogRef = this.dialog.open(GamificationInfoComponent, {});
-    let ds = dialogRef.afterClosed().subscribe(val => {
+    const ds = dialogRef.afterClosed().subscribe(val => {
       if (val) {
 
       }
       ds.unsubscribe();
     });
   }
-  changeReport(i){
+  changeReport(i) {
     this.item = i;
   }
 

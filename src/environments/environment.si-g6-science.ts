@@ -2,7 +2,7 @@ export const environment = {
   production: true,
   envName: 'si',
   lang: 'si',
-  grade: 'g6', 
+  grade: 'g6',
   subject: 'science',
   dbUrl: 'https://couchdb.headstartcloud.com/',
   textbook1: 211,
@@ -23,7 +23,7 @@ export const environment = {
     'unkown_error': 'හඳුනාගත නොහැකි දෝෂයකි.',
     'invaid_username_password': 'පරිශීලක නාමය හෝ මුරපදය නිවැරදි නොවේ.',
     'required_username_password': 'පරිශීලක නාමය හා මුරපදය ඇතුලත් කිරීම අනිවාර්යයි.',
-    
+
     'no_activity': 'ක්‍රියාකාරකම් නොමැත.',
     'no_video': 'වීඩියෝව නොමැත.',
     'no_html_activity': 'ක්‍රියාකාරකම නොමැත.',
@@ -35,19 +35,19 @@ export const environment = {
     'all_lessons_view_end_message_title' : 'සුභපැතුම්!',
     'all_lessons_view_end_message' : 'ඔබ පාඩම් සියල්ල සාර්ථකව අධ්‍යයනය කර අවසාන යි. නැවතත් පළමු පරිච්ඡේදය වෙත යාමට අවශ්‍ය ද?',
     'leave_knowledge_test' : 'ඔබ දැනුම පරීක්ෂණය හැරයාමට කැමැති ද ? ඔබ මෙතෙක් ලබාගත් ලකුණු අහිමි වි යා හැක.',
-    
-    'fullname_required': "ශිෂ්‍යයාගේ නම අවශ්‍යයි.",
+
+    'fullname_required': 'ශිෂ්‍යයාගේ නම අවශ්‍යයි.',
     'username_required': 'පරිශීලක නම අවශ්‍යයි.',
     'username_error': 'පරිශීලක නම සඳහා විශේෂ අක්ෂර භාවිත කල නොහැක.',
     'username_cannot_use': 'වෙනත් පරිශීලකයෙකු, ඔබ භාවිතා කල පරිශීලක නාමයෙන් දැනටමත් ලියාපදිංචි වී ඇත.',
-    'grade_not_matched': "ශ්‍රේණිය 9 ත් 13 ත් අතර විය යුතුයි.",
-    'grade_required': "ශ්‍රේණිය අවශ්‍යයි.",
-    'old_password_error': "පැරණි මුරපද නිවැරදි නොවේ.",
-    'password_missmatch': "මුරපද සමාන නොවේ.",
-    'password_error': "මුරපදය අක්ෂර 4 කට අඩු හා 8 කට වැඩි නොවිය යුතුය.",
-    'email_error': "විද්‍යුත් තැපෑල නිවැරදි නොවේ.",
-    'school_required': "පාසල අවශ්‍යයි.",
-    'birthday_required': "උපන්දිනය අවශ්‍යයි.",
+    'grade_not_matched': 'ශ්‍රේණිය 9 ත් 13 ත් අතර විය යුතුයි.',
+    'grade_required': 'ශ්‍රේණිය අවශ්‍යයි.',
+    'old_password_error': 'පැරණි මුරපද නිවැරදි නොවේ.',
+    'password_missmatch': 'මුරපද සමාන නොවේ.',
+    'password_error': 'මුරපදය අක්ෂර 4 කට අඩු හා 8 කට වැඩි නොවිය යුතුය.',
+    'email_error': 'විද්‍යුත් තැපෑල නිවැරදි නොවේ.',
+    'school_required': 'පාසල අවශ්‍යයි.',
+    'birthday_required': 'උපන්දිනය අවශ්‍යයි.',
 
     'bookmark' : 'පොත් සළකුණ',
     'name' : 'නම',
@@ -88,7 +88,7 @@ export const environment = {
 
     'download' : 'බාගත කරන්න',
     'share' : 'බෙදා හරින්න',
-    
+
     'external_resources' : 'අතිරේක ඉගෙනුම් ආධාර',
     'external_resource' : 'අතිරේක ඉගෙනුම් ආධාරක',
     'sub_units' : 'පාඩමේ අනු කොටස්',

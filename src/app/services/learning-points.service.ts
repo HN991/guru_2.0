@@ -15,16 +15,16 @@ export class LearningPointsService {
   static EVENT_ADAPTIVE_QUESTION_ATTEMPT = 'adaptive-attempt';
   static TOTAL_POINTS = 0;
 
-  public static events: EventEmitter <any> = new EventEmitter();  
+  public static events: EventEmitter <any> = new EventEmitter();
 
-  constructor(private userdbService: UserdbService) { 
-    console.log("LearningPointsService");
-    userdbService.loaded.subscribe(r=>{
-      this.updatePoint();  
+  constructor(private userdbService: UserdbService) {
+    console.log('LearningPointsService');
+    userdbService.loaded.subscribe(r => {
+      this.updatePoint();
     });
   }
 
-  updatePoint(){
+  updatePoint() {
     this.userdbService.get('points')
     .then((doc: any) => {
       LearningPointsService.TOTAL_POINTS = doc.points;
@@ -32,21 +32,21 @@ export class LearningPointsService {
     })
     .catch(error => {
       LearningPointsService.TOTAL_POINTS = 0;
-      LearningPointsService.events.emit(0);  
+      LearningPointsService.events.emit(0);
     });
   }
 
-  public init(){
+  public init() {
 
   }
 
-  public addEvent(event, extra = false){
-    this.userdbService.safePut('points', function(doc){
-      if(!(doc.history instanceof Array)){
+  public addEvent(event, extra = false) {
+    this.userdbService.safePut('points', function(doc) {
+      if (!(doc.history instanceof Array)) {
         doc.history = Array<Object>();
       }
       doc.history.push(event);
-      if(doc.history.length>10){
+      if (doc.history.length > 10) {
         doc.history.shift();
       }
       return doc;
@@ -58,8 +58,8 @@ export class LearningPointsService {
       console.log(result);
     });
   }
-  
-  public addPoints(event, extra = false){
+
+  public addPoints(event, extra = false) {
     let points = 0;
     switch (event) {
       case LearningPointsService.EVENT_LESSON_VIEW: points += 10;
@@ -78,8 +78,8 @@ export class LearningPointsService {
         break;
     }
 
-    this.userdbService.safePut('points', function(doc){
-      if(doc.points == undefined){
+    this.userdbService.safePut('points', function(doc) {
+      if (doc.points == undefined) {
         doc.points = 0;
       }
       doc.points += points;
@@ -105,25 +105,25 @@ export class LearningPointsService {
     });
   }
 
-  public getBestEvent(eventLock:Array<any> = []){
-    if (eventLock.length == 0){
+  public getBestEvent(eventLock: Array<any> = []) {
+    if (eventLock.length == 0) {
       eventLock = [
-        LearningPointsService.EVENT_ACTIVITY_VIEW, 
-        LearningPointsService.EVENT_EXAM_VIEW, 
+        LearningPointsService.EVENT_ACTIVITY_VIEW,
+        LearningPointsService.EVENT_EXAM_VIEW,
         LearningPointsService.EVENT_LESSON_VIEW,
-        LearningPointsService.EVENT_SHORTNOTE_VIEW, 
-        LearningPointsService.EVENT_TEXTBOOK_VIEW, 
+        LearningPointsService.EVENT_SHORTNOTE_VIEW,
+        LearningPointsService.EVENT_TEXTBOOK_VIEW,
       ]
     }
-    
-    let events:any;
-    return new Promise((resolve, reject)=>{
+
+    let events: any;
+    return new Promise((resolve, reject) => {
       this.userdbService.get('points')
       .then((doc: any) => {
-        if (doc != undefined && doc.history != undefined){
+        if (doc != undefined && doc.history != undefined) {
           resolve(this.arrayMode(doc.history, eventLock));
         } else {
-          resolve(LearningPointsService.EVENT_LESSON_VIEW);      
+          resolve(LearningPointsService.EVENT_LESSON_VIEW);
         }
       })
       .catch(error => {
@@ -132,28 +132,26 @@ export class LearningPointsService {
     });
   }
 
-  private arrayMode(array:Array<any>, filter:Array<any>)
-  {
-    if (array.length == 0) return filter[0];
-    
-    let modeMap = {};
-    let maxEl; 
+  private arrayMode(array: Array<any>, filter: Array<any>) {
+    if (array.length == 0) { return filter[0]; }
+
+    const modeMap = {};
+    let maxEl;
     let maxCount = 1;
-    for(let i = 0; i < array.length; i++)
-    {
-      let el = array[i];
-      if (filter.indexOf(el) == -1) continue;
-      if(modeMap[el] == undefined || modeMap[el] == null)
+    for (let i = 0; i < array.length; i++) {
+      const el = array[i];
+      if (filter.indexOf(el) == -1) { continue; }
+      if (modeMap[el] == undefined || modeMap[el] == null) {
           modeMap[el] = 1;
-      else
+      } else {
           modeMap[el]++;
-      if (modeMap[el] > maxCount)
-      {
+      }
+      if (modeMap[el] > maxCount) {
           maxEl = el;
           maxCount = modeMap[el];
       }
     }
-    if (maxEl == undefined) return filter[0];
+    if (maxEl == undefined) { return filter[0]; }
     return maxEl;
   }
 

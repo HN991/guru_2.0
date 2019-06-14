@@ -1,7 +1,7 @@
 export const environment = {
   production: true,
   envName: 'ti',
-  grade: 'g8', 
+  grade: 'g8',
   lang: 'ti',
   subject: 'science',
   dbUrl: 'https://couchdb.headstartcloud.com/',
@@ -23,7 +23,7 @@ export const environment = {
     'unkown_error': 'இனங்காண முடியாத வழு.',
     'invaid_username_password': 'உங்கள் கணக்குப்பெயர் அல்லது இரகசியச் சொல் தவறானது.',
     'required_username_password': 'கணக்குப்பெயர் மற்றும் இரகசியச் சொல் தேவைப்படுகின்றன.',
-    
+
     'no_activity': 'செயற்பாடுகள் இல்லை.',
     'no_video': 'காணொலிகள் இல்லை.',
     'no_html_activity': 'செயற்பாடுகள் இல்லை.',
@@ -35,19 +35,19 @@ export const environment = {
     'all_lessons_view_end_message_title' : 'நல்லது',
     'all_lessons_view_end_message' : 'நீங்கள் வெற்றிகரமாக அனைத்து அலகுகளையும் பூர்த்திசெய்துள்ளீரகள். முதலாம் தலைப்பிலிருந்து மீண்டும் மீட்டுப்பார்க்க விரும்புகின்றீர்களா? ',
     'leave_knowledge_test' : 'பரீட்சையிலிருந்து வௌியேற வேண்டுமா? நீங்கள் இதுவரை பெற்ற புள்ளிகளை இழக்கலாம்.',
-    
-    'fullname_required': "மாணவரின் பெயர் அவசியமாகும்.",
+
+    'fullname_required': 'மாணவரின் பெயர் அவசியமாகும்.',
     'username_required': 'கணக்குப்பெயர் அவசியமாகும்.',
     'username_error': 'கணக்குப்பெயரில் குறியீடுகள் இடம்பெற இயலாது.',
     'username_cannot_use': 'உங்கள் கணக்குப்பெயரில் வேறொருவர் தன்னை பதிவு செய்துள்ளார்.',
-    'grade_not_matched': "9 ஆம் ஆண்டு முதல் 13 ஆண்டு வரையோருக்கானது.",
-    'grade_required': "கல்வித் தரம் அவசியமானது.",
-    'old_password_error': "உங்கள் பழைய இரகசியச் சொல் தவறானது.",
-    'password_missmatch': "நீங்கள் உள்ளிட்ட இரகசியச் சொற்கள் ஒத்ததாக இல்லை.",
-    'password_error': "உங்கள் இரகசியச் சொல் 4 எழுத்துகளுக்கு குறையாமல் 8 எழுத்துகளுக்கு அதிகமாகாமல் இருத்தல் வேண்டும்.",
-    'email_error': "மின்னஞ்சல் முகவரி தவறானது.",
-    'school_required': "பாடசாலை பெயர் அவசியம்.",
-    'birthday_required': "பிறந்தத் திகதி அவசியம்.",
+    'grade_not_matched': '9 ஆம் ஆண்டு முதல் 13 ஆண்டு வரையோருக்கானது.',
+    'grade_required': 'கல்வித் தரம் அவசியமானது.',
+    'old_password_error': 'உங்கள் பழைய இரகசியச் சொல் தவறானது.',
+    'password_missmatch': 'நீங்கள் உள்ளிட்ட இரகசியச் சொற்கள் ஒத்ததாக இல்லை.',
+    'password_error': 'உங்கள் இரகசியச் சொல் 4 எழுத்துகளுக்கு குறையாமல் 8 எழுத்துகளுக்கு அதிகமாகாமல் இருத்தல் வேண்டும்.',
+    'email_error': 'மின்னஞ்சல் முகவரி தவறானது.',
+    'school_required': 'பாடசாலை பெயர் அவசியம்.',
+    'birthday_required': 'பிறந்தத் திகதி அவசியம்.',
 
     'bookmark' : 'நூல் பக்க அடையாளம்',
     'name' : 'பெயர்',
@@ -88,7 +88,7 @@ export const environment = {
 
     'download' : 'பதிவிறக்க',
     'share' : 'பகிர்',
-    
+
     'external_resources' : 'மேலதிக கற்கை உதவி',
     'external_resource' : 'மேலதிக கற்கை உதவிகள்',
     'sub_units' : 'பாடங்களின் உப பிரிவுகள்',

@@ -14,23 +14,23 @@ export class ImageComponent implements ContentComponentInterface, AfterViewInit,
   imageObj = new Image();
   @Output() callBack: EventEmitter<Object> = new EventEmitter();
 
-  constructor(public http: Http){
+  constructor(public http: Http) {
   }
 
   ngOnInit() {
-    //this.drawImage();
+    // this.drawImage();
   }
 
   ngAfterViewInit() {
     this.drawImage();
   }
 
-  drawImage(){
+  drawImage() {
     const slide_view_div: HTMLDivElement = <HTMLDivElement>document.getElementsByClassName('slide-view')[0];
     const canvas: HTMLCanvasElement = <HTMLCanvasElement>document.getElementById('image-canvas');
     canvas.width = slide_view_div.clientWidth;
     canvas.height = slide_view_div.clientHeight;
-    slide_view_div.addEventListener('resize', function(){
+    slide_view_div.addEventListener('resize', function() {
       console.log('resized');
     });
 
@@ -61,7 +61,7 @@ export class ImageComponent implements ContentComponentInterface, AfterViewInit,
   }
 
 
-  @Output() getBookMark(){
+  @Output() getBookMark() {
     return {
       'data'    : this.data,
     };

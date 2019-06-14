@@ -4,14 +4,14 @@ import {UserdbService} from '../../../../../services/userdb.service';
 import { MessageService } from '../../../../../services/message.service';
 
 @Component({
-  selector: 'app-tags-add', 
-  templateUrl: './tags-add.component.html', 
+  selector: 'app-tags-add',
+  templateUrl: './tags-add.component.html',
   styleUrls: ['./tags-add.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TagsAddComponent implements OnInit {
-  private userDB : UserdbService;
-  //private tagsService: TagsService;
+  private userDB: UserdbService;
+  // private tagsService: TagsService;
   public defaultValue = '';
   color = '#FE0405';
   tags;
@@ -23,12 +23,12 @@ export class TagsAddComponent implements OnInit {
     '#0AAFFF',
     '#FF00FF'
   ];
-  colorindex : number;
-  @ViewChild('colorselect', {static: false})colorSelect : MatSelect;
-  @ViewChild('tagname', {static: false})tagname : any;
+  colorindex: number;
+  @ViewChild('colorselect', {static: false})colorSelect: MatSelect;
+  @ViewChild('tagname', {static: false})tagname: any;
 
   constructor(
-    public dialogRef : MatDialogRef < TagsAddComponent >,
+    public dialogRef: MatDialogRef < TagsAddComponent >,
     public messageService: MessageService
   ) {}
 
@@ -41,14 +41,14 @@ export class TagsAddComponent implements OnInit {
   remove(e) {}
 
   selectTag(sTag, sColor) {
-    let a : any = this.tagname //document.getElementById('tagname')
+    const a: any = this.tagname // document.getElementById('tagname')
     a.nativeElement.value = sTag;
     this.color = sColor;
     this.addtag();
   }
   addtag() {
     this.dialogRef
-      .close({"value": this.tagname.nativeElement.value, "color": this.color});
+      .close({'value': this.tagname.nativeElement.value, 'color': this.color});
   }
   setcolor(color, i) {
     this.color = color;

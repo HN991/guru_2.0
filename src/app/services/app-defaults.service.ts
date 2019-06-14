@@ -6,17 +6,17 @@ import { environment } from '../../environments/environment';
 
 @Injectable()
 export class AppDefaultsService {
-  public static LocalSettings:any;
-  public static RemoteSettings:any;
+  public static LocalSettings: any;
+  public static RemoteSettings: any;
   private static http: Http;
   public static knowledge_colors;
 
-  constructor(private http: Http) { 
+  constructor(private http: Http) {
   }
 
-  public getLocalSettings(){
+  public getLocalSettings() {
     return new Promise<any>((resolve, reject) => {
-      if (AppDefaultsService.LocalSettings){
+      if (AppDefaultsService.LocalSettings) {
         resolve(AppDefaultsService.LocalSettings);
       } else {
         this.http.get('assets/app.json').toPromise().then(response => {
@@ -30,9 +30,9 @@ export class AppDefaultsService {
     });
   }
 
-  public getRemoteSettings(){
+  public getRemoteSettings() {
     return new Promise<any>((resolve, reject) => {
-      if (AppDefaultsService.RemoteSettings !== undefined){
+      if (AppDefaultsService.RemoteSettings !== undefined) {
         resolve(AppDefaultsService.RemoteSettings);
       } else {
         this.http.get('assets/remort-settings.json').toPromise().then(response => {

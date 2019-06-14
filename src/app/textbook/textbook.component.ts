@@ -27,14 +27,14 @@ declare const cordova;
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TextbookComponent implements AfterContentChecked, AfterViewInit, OnDestroy {
+
+  static TEXTBOOK = 'textbook';
+  static SHORTNOTE = 'shortnote';
   @Input() data: any;
   @Output() callBack: EventEmitter<Object> = new EventEmitter;
   @Input() loaded = false;
   @ViewChild('mdgroup', {static: false}) mdgroup: MatButtonToggleGroup;
 
-  static TEXTBOOK = 'textbook';
-  static SHORTNOTE = 'shortnote';
-  
   type = 'textbook';
   tmpUrl = '';
   imgURL = '';
@@ -65,7 +65,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
   points = [];
   currentLineWidth = 30;
   canvas_rect = {x: 0, y: 0, width: 0, height: 0};
-  
+
   currentBook = 1;
   currentPage = 0;
 
@@ -76,22 +76,30 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
 
   scaleX = 1;
   scaleY = 1;
-  imageWidth= 0;
-  imageHeight= 0;
-  canvasWidth= 0;
-  canvasHeight= 0;
+  imageWidth = 0;
+  imageHeight = 0;
+  canvasWidth = 0;
+  canvasHeight = 0;
 
   subscriptions = [];
 
   iconClass = '';
 
   breadCrumb: any[];
-  c_chapter=0;
-  c_unit=0;
-  c_lesson=0;
-  pagename:string;
+  c_chapter = 0;
+  c_unit = 0;
+  c_lesson = 0;
+  pagename: string;
 
-  storageLocation:string = "";  
+  storageLocation = '';
+
+  compLoaded = false;
+
+  prev;
+  prev_scaled;
+  curXPos = 0;
+  curYPos = 0;
+  curDown = false;
 
   constructor(
     private changeRef: ChangeDetectorRef,
@@ -114,55 +122,57 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
         this.c_chapter = Number(pageData[1]);
         this.c_unit = Number(pageData[2]);
         this.tmpUrl = `${this.type}/${this.c_chapter}/${this.c_unit}/`;
-        
+
         if (pageData[3] !== undefined && Number(pageData[3]) > 0 && Number(pageData[3]) < 1000 ) {
           this.c_lesson = Number(pageData[3]);
           this.tmpUrl += `${this.c_lesson}/`;
-        } else
+        } else {
           this.c_lesson = 0;
-          
+        }
+
         this.currentPage = null;
         if (pageData[4] != undefined && Number(pageData[4]) > 0 && Number(pageData[4]) < 1000 ) {
           this.currentPage = Number(pageData[4]);
           this.tmpUrl += `${this.currentPage}`;
         }
 
-        setTimeout(() => { this.startComponent(); }, 400); 
+        setTimeout(() => { this.startComponent(); }, 400);
       }));
 
-      if (window['mobilecheck']()){
+      if (window['mobilecheck']()) {
         console.log(device.platform);
         switch (device.platform) {
-            case "Android":
+            case 'Android':
                 this.storageLocation = 'file:///storage/emulated/0/';
                 break;
-            case "iOS":
+            case 'iOS':
                 this.storageLocation = cordova.file.documentsDirectory;
                 break;
         }
       }
   }
 
-  createBreadCrumb(name){
+  createBreadCrumb(name) {
     const bc = [];
-    ChapterListService.getChapterById(this.c_chapter).then(c=>{
+    ChapterListService.getChapterById(this.c_chapter).then(c => {
       bc.push ( {name: c.name, url: `/chapter/${c.id}`} );
 
-      ChapterListService.getUnitById(this.c_chapter, this.c_unit).then(u =>{
+      ChapterListService.getUnitById(this.c_chapter, this.c_unit).then(u => {
         bc.push ({name: u.name, url: `/unit/${c.id}/${u.id}`});
-        if (this.c_lesson > 0){
-          ChapterListService.getLessonById(this.c_chapter, this.c_unit, this.c_lesson).then(l =>{
+        if (this.c_lesson > 0) {
+          ChapterListService.getLessonById(this.c_chapter, this.c_unit, this.c_lesson).then(l => {
             this.tmpUrl = `${this.type}/${this.c_chapter}/${this.c_unit}/${this.c_lesson}` + ((this.currentPage) ? `/${this.currentPage}` : '');
             this.pagename = `${u.name} - ${l.name} (${this.type})` + ((this.currentPage !== null) ? ` - page ${this.currentPage + 1}` : '');
             this.bookmarkService.setData({ url: this.tmpUrl }, `${this.pagename}`);
             this.tagsService.setData({ url: this.tmpUrl }, `${this.pagename}`);
 
             bc.push ({name: l.name, url: `${c.id}/${u.id}/${l.id}`});
-            if (l !== undefined)
+            if (l !== undefined) {
               bc.push ({name: name, url: `${c.id}/${u.id}/${l.id}`});
-            else
+            } else {
               bc.push ({name: name, url: `${this.type}/${c.id}/${u.id}`});
-          
+            }
+
             this.pageService.updatePageBreadCrumb(bc);
             this.changeRef.markForCheck();
           });
@@ -177,10 +187,8 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
   }
 
   ngAfterViewInit() {}
-  ngOnInit(){}
-
-  compLoaded:boolean = false;
-  startComponent(){
+  ngOnInit() {}
+  startComponent() {
     this.slide_view_div = <HTMLDivElement>document.getElementsByClassName('slide-view')[0];
     this.canvas_wrapper = <HTMLDivElement>document.getElementById('canvas-wrapper');
     this.canvas         = <HTMLCanvasElement>document.getElementById('canvas');
@@ -199,13 +207,13 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
     ];
     this.color = this.colorPalette[0];
 
-    this.subscriptions.push (this.textbookService.onColorChange.subscribe(c=>{
-      this.color=c;
+    this.subscriptions.push (this.textbookService.onColorChange.subscribe(c => {
+      this.color = c;
       this.changeRef.markForCheck();
     }));
-    this.subscriptions.push (this.textbookService.event.subscribe(type=>{
+    this.subscriptions.push (this.textbookService.event.subscribe(type => {
       this.iconClass = type;
-      switch (type){
+      switch (type) {
         case 'pencil':
           this.activate_pencil(null);
         break;
@@ -228,25 +236,25 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
           this.clear();
         break;
       }
-      this.changeRef.markForCheck();      
+      this.changeRef.markForCheck();
     }));
 
-    if (this.type == TextbookComponent.TEXTBOOK){
+    if (this.type == TextbookComponent.TEXTBOOK) {
       this.activate_hand(null);
         ChapterListService.getLessonById(Number(this.c_chapter), Number(this.c_unit), Number(this.c_lesson))
-        .then(lesson=>{
-          //if (typeof lesson.textbook == "string"){
+        .then(lesson => {
+          // if (typeof lesson.textbook == "string"){
             this.loadPage(lesson.textbook, this.currentPage);
-          //}
+          // }
       })
     } else {
-      if (this.type == 'shortnote') this.activate_hand(null);
-      setTimeout(()=>this.initBookPage());
+      if (this.type == 'shortnote') { this.activate_hand(null); }
+      setTimeout(() => this.initBookPage());
     }
 
-    this.subscriptions.push(this.pageService.common.subscribe((ev:any)=>{
-      if (ev.type == "share"){
-        if (!window['mobilecheck']()){
+    this.subscriptions.push(this.pageService.common.subscribe((ev: any) => {
+      if (ev.type == 'share') {
+        if (!window['mobilecheck']()) {
           window.open(this.imgURL, '_blank');
         } else {
           this.downloadFileToMobile(this.imgURL);
@@ -261,16 +269,16 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
     window['resolveLocalFileSystemURL'](
     fileUri,
     (fileEntry) => {
-      let parentEntry = this.storageLocation + "Download";
-      fileEntry.copyTo(parentEntry, "newFile.pdf", ()=>{
-        console.log("File downloaded"); 
-      }, 
-      ()=>{
-        console.log("File downloaded error"); 
+      const parentEntry = this.storageLocation + 'Download';
+      fileEntry.copyTo(parentEntry, 'newFile.pdf', () => {
+        console.log('File downloaded');
+      },
+      () => {
+        console.log('File downloaded error');
       });
     },
-    (e:any)=>{
-      console.log("File downloaded error"); 
+    (e: any) => {
+      console.log('File downloaded error');
     });
   }
 
@@ -280,58 +288,58 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
     });
   }
 
-  buildPageCache(){
-    if (this.pages !== undefined){
+  buildPageCache() {
+    if (this.pages !== undefined) {
       this.pages = [];
-      this.pages[1]=[];
-      this.pages[2]=[];
-      for(let i=1; i<= environment.textbook1; i++){
-        let x = this.pad(i, 2, 0);
+      this.pages[1] = [];
+      this.pages[2] = [];
+      for (let i = 1; i <= environment.textbook1; i++) {
+        const x = this.pad(i, 2, 0);
         this.pages[1].push({id: i, url: `textbook/1/${x}.jpg` });
       }
-      for(let j=1; j<= environment.textbook2; j++){
-        let x = this.pad(j, 3, 0);
-        this.pages[2].push({id:j, url: `textbook/2/${x}.jpg` });
+      for (let j = 1; j <= environment.textbook2; j++) {
+        const x = this.pad(j, 3, 0);
+        this.pages[2].push({id: j, url: `textbook/2/${x}.jpg` });
       }
     }
   }
 
-  pad(number, length, padchar){
+  pad(number, length, padchar) {
     let ret = '';
-    let l = number.toString().length;
-    for(let i=0; i < length-l; i++){
+    const l = number.toString().length;
+    for (let i = 0; i < length - l; i++) {
       ret += padchar.toString();
     }
     ret += number.toString();
     return ret;
   }
 
-  ngAfterContentChecked(){
+  ngAfterContentChecked() {
     if (this.loaded && this.pages.length > 0 &&
       (this.slide_view_div.clientWidth != this.oldWidth ||
-        this.slide_view_div.clientHeight != this.oldHeight)){
+        this.slide_view_div.clientHeight != this.oldHeight)) {
       this.calcScale();
       this.initBookPage();
     }
   }
 
-  loadPage(bookPage, basePage = null){
-  
-    if (typeof bookPage == "string"){
-      let path = bookPage.split("_");
+  loadPage(bookPage, basePage = null) {
+
+    if (typeof bookPage == 'string') {
+      const path = bookPage.split('_');
       this.currentBook  = Number(path[0]);
-      this.currentPage = Number(path[1]) -1;
+      this.currentPage = Number(path[1]) - 1;
     }
 
-    if (basePage){
+    if (basePage) {
       this.currentPage = basePage - 1;
     }
-    this.buildPageCache();    
+    this.buildPageCache();
     this.initBookPage();
   }
 
-  initBookPage(){
-    if (this.type !== TextbookComponent.TEXTBOOK){
+  initBookPage() {
+    if (this.type !== TextbookComponent.TEXTBOOK) {
       this.canGoPrevious = false;
       this.canGoNext = false;
     } else {
@@ -344,7 +352,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
       }
     }
     let url = this.pages.length > 0 ? this.pages[this.currentBook][this.currentPage].url : '';
-    if (this.type !== TextbookComponent.TEXTBOOK){
+    if (this.type !== TextbookComponent.TEXTBOOK) {
       url = `shortnotes/${this.c_chapter}_${this.c_unit}.jpg`;
       this.store = `${this.type}_${this.c_chapter}_${this.c_unit}`;
     } else {
@@ -357,11 +365,11 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
     this.oldWidth  = this.slide_view_div.clientWidth;
     this.oldHeight = this.slide_view_div.clientHeight;
 
-    this.loaderror  = false;    
+    this.loaderror  = false;
     this.img        = new Image();
     this.img.onload = () => {
-      //_t.canvas.width  = _t.img.width;
-      //_t.canvas.height = _t.img.height;
+      // _t.canvas.width  = _t.img.width;
+      // _t.canvas.height = _t.img.height;
 
       const cw = this.slide_view_div.clientWidth;
       const ch = this.slide_view_div.clientHeight;
@@ -377,7 +385,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
           newWidth = newHeight*wrh;
       }*/
       const _x = (cw - newWidth) / 2;
-      //let _y = (ch-newHeight)/2;
+      // let _y = (ch-newHeight)/2;
 
       this.canvas.width = newWidth;
       this.canvas.height = newHeight;
@@ -389,12 +397,13 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
 
       let lines;
       this.lines = [];
-      this.userDB.get(this.store).then((result:any) => {
-        if (result.value) lines = JSON.parse(result.value);
-        if (result.width && result.height)
-        //this.scaleX = Math.min(this.canvas.width,result.width)/Math.max(this.canvas.width,result.width);
-        //this.scaleY = Math.min(this.canvas.height,result.height)/Math.max(this.canvas.height,result.height);
-        if (lines != '') this.lines = lines;
+      this.userDB.get(this.store).then((result: any) => {
+        if (result.value) { lines = JSON.parse(result.value); }
+        if (result.width && result.height) {
+        // this.scaleX = Math.min(this.canvas.width,result.width)/Math.max(this.canvas.width,result.width);
+        // this.scaleY = Math.min(this.canvas.height,result.height)/Math.max(this.canvas.height,result.height);
+        if (lines != '') { this.lines = lines; }
+        }
         this.redrawLines();
       }, error => {
         console.log(error);
@@ -404,18 +413,18 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
 
       this.loaded = true;
 
-      this.changeRef.markForCheck();      
+      this.changeRef.markForCheck();
     };
     this.img.onerror = () => {
-      let loaderror:any = document.querySelector('.loaderror')
-      loaderror.style.display = "block";
+      const loaderror: any = document.querySelector('.loaderror')
+      loaderror.style.display = 'block';
       this.loaderror = true;
       this.loaded = true;
-      this.changeRef.markForCheck();   
+      this.changeRef.markForCheck();
     }
     this.img.src = this.imgURL = 'assets/' + url;
-    
-    if (this.type == TextbookComponent.TEXTBOOK){
+
+    if (this.type == TextbookComponent.TEXTBOOK) {
       this.createBreadCrumb(this.messageService.get('text_book'));
     } else {
       this.createBreadCrumb(this.messageService.get('short_note'));
@@ -424,23 +433,23 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
     this.changeRef.markForCheck();
   }
 
-  calcScale(){
+  calcScale() {
     this.scaleX = Math.min(this.canvasWidth, this.imageWidth) / Math.max(this.canvas.width, this.imageWidth);
     this.scaleY = Math.min(this.canvasHeight, this.imageHeight) / Math.max(this.canvas.height, this.imageHeight);
-    //this.scaleX = Math.min(this.canvasWidth)/Math.max(this.canvas.width);
-    //this.scaleY = Math.min(this.canvasHeight)/Math.max(this.canvas.height);
+    // this.scaleX = Math.min(this.canvasWidth)/Math.max(this.canvas.width);
+    // this.scaleY = Math.min(this.canvasHeight)/Math.max(this.canvas.height);
     console.log(this.scaleX, this.scaleY);
   }
 
-  nextPage(){
-    if (this.currentPage < this.pages[this.currentBook].length - 1){
+  nextPage() {
+    if (this.currentPage < this.pages[this.currentBook].length - 1) {
       this.currentPage++;
       this.initBookPage();
     }
   }
 
-  PreviousPage(){
-    if (this.currentPage > 0){
+  PreviousPage() {
+    if (this.currentPage > 0) {
       this.currentPage--;
       this.initBookPage();
     }
@@ -452,7 +461,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
 
 
 
-  activate_pencil(e){
+  activate_pencil(e) {
     this.currentTool = 'pencil';
     this.currentLineWidth = 2;
     this.opacity = 1;
@@ -460,7 +469,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
     this.GCO = 'multiply';
   }
 
-  activate_erasor(e){
+  activate_erasor(e) {
     this.currentTool = 'erasor';
     this.currentLineWidth = 30;
     this.opacity = 1;
@@ -468,7 +477,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
     this.GCO = 'destination-out';
   }
 
-  activate_brush(e){
+  activate_brush(e) {
     this.currentTool = '';
     this.currentLineWidth = 30;
     this.opacity = 0.1;
@@ -476,33 +485,27 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
     this.GCO = 'multiply';
   }
 
-  activate_hand(e){
+  activate_hand(e) {
     this.currentTool = 'hand';
     this.scrollable = true;
   }
 
-  toggleScroll(e){
+  toggleScroll(e) {
     this.scrollable = !this.scrollable;
   }
 
-  increaseBrush(){
-    if (this.currentLineWidth < 70) this.currentLineWidth += 5;
+  increaseBrush() {
+    if (this.currentLineWidth < 70) { this.currentLineWidth += 5; }
   }
 
-  decreaseBrush(){
-    if (this.currentLineWidth > 20) this.currentLineWidth -= 5;
+  decreaseBrush() {
+    if (this.currentLineWidth > 20) { this.currentLineWidth -= 5; }
   }
-
-  prev;
-  prev_scaled;
-  curXPos = 0;
-  curYPos = 0;
-  curDown = false;
   canvasMousedown(e) {
     const mousePos = this.getMousePos(this.canvas, e);
     if (this.scrollable) {
-      this.curDown = true; 
-      this.curYPos = mousePos.y; 
+      this.curDown = true;
+      this.curYPos = mousePos.y;
       this.curXPos = mousePos.x;
       console.log(mousePos.y);
       return;
@@ -536,23 +539,23 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
   canvasMousemove(e) {
     const mousePos = this.getMousePos(this.canvas, e);
     if (this.scrollable) {
-      if(this.curDown === true){
-        //this.canvas_wrapper.scrollTop = document.body.scrollLeft + (this.curXPos - e.pageX);
+      if (this.curDown === true) {
+        // this.canvas_wrapper.scrollTop = document.body.scrollLeft + (this.curXPos - e.pageX);
         this.canvas_wrapper.scrollTop = this.canvas_wrapper.scrollTop + (this.curYPos - mousePos.y);
       }
       return;
     }
-    if (!this.isDrawing) return;
+    if (!this.isDrawing) { return; }
 
     this.lines[this.lines.length - 1].points = this.points;
 
-    //this.redrawLines();
+    // this.redrawLines();
 
     const rawDist = this.lineDistance(mousePos.x, mousePos.y, this.prev.x, this.prev.y);
     const smoothingFactor = Math.min(0.87, 0.85 + (rawDist - 60) / 3000);
     const x = mousePos.x - (mousePos.x - this.prev.x) * smoothingFactor;
     const y = mousePos.y - (mousePos.y - this.prev.y) * smoothingFactor;
-    
+
     const scaled = {
       x: Math.round(x * this.scaleX),
       y: Math.round(y * this.scaleY)
@@ -573,7 +576,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
 
   }
   canvasMouseup(e) {
-    if (this.scrollable){
+    if (this.scrollable) {
       this.curDown = false;
       return;
     }
@@ -590,8 +593,8 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
     };
   }
 
-  canvasTouchstart(e){
-    if (this.scrollable || e.touches.length >= 2){
+  canvasTouchstart(e) {
+    if (this.scrollable || e.touches.length >= 2) {
       return;
     }
     e.preventDefault();
@@ -603,8 +606,8 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
     this.canvas.dispatchEvent(mouseEvent);
   }
 
-  canvasTouchmove(e){
-    if (this.scrollable || e.touches.length >= 2){
+  canvasTouchmove(e) {
+    if (this.scrollable || e.touches.length >= 2) {
       return;
     }
     e.preventDefault();
@@ -616,8 +619,8 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
     this.canvas.dispatchEvent(mouseEvent);
   }
 
-  canvasTouchend(e){
-    if (this.scrollable || e.touches.length >= 2){
+  canvasTouchend(e) {
+    if (this.scrollable || e.touches.length >= 2) {
       return;
     }
     e.preventDefault();
@@ -633,7 +636,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
     };
   }
 
-  redrawLines(){
+  redrawLines() {
     this.clear_canvas();
     this.lines.forEach(async (line) => {
       this.drawLine(line.points,
@@ -656,10 +659,10 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
                       );
       }
     }
-    */    
+    */
   }
 
-  drawLine(points, lineWidth= 30, color = '255,200,0', opacity = 0.1, globalCompositeOperation){
+  drawLine(points, lineWidth= 30, color = '255,200,0', opacity = 0.1, globalCompositeOperation) {
     this.ctx.beginPath();
     this.ctx.lineWidth = Math.max(2 , lineWidth * this.scaleX);
     this.ctx.strokeStyle = this.ctx.fillStyle = 'rgba(' + color + ',' + opacity + ')';
@@ -672,14 +675,14 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
 
     for (let i = 1; i < points.length; i++) {
       this.ctx.quadraticCurveTo(
-        Math.round(points[i-1].x * this.scaleX), Math.round(points[i-1].y * this.scaleY),
+        Math.round(points[i - 1].x * this.scaleX), Math.round(points[i - 1].y * this.scaleY),
           Math.round(points[i].x * this.scaleX), Math.round(points[i].y * this.scaleY)
       );
       this.ctx.stroke();
     }
 
     this.ctx.closePath();
-    this.changeRef.markForCheck();    
+    this.changeRef.markForCheck();
   }
 
   lineDistance(x1, y1, x2, y2) {
@@ -689,25 +692,25 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
     return Math.sqrt(xs + ys);
   }
 
-  clear(){
-    AlertService.alert("",this.messageService.get('remove_all'),[AlertService.BTN_YES, AlertService.BTN_NO])
-    .then(ret=>{
-      if (ret == AlertService.BTN_YES){
+  clear() {
+    AlertService.alert('', this.messageService.get('remove_all'), [AlertService.BTN_YES, AlertService.BTN_NO])
+    .then(ret => {
+      if (ret == AlertService.BTN_YES) {
         this.clear_canvas();
         this.lines[this.lines.length] = false;
         this.save(true);
       }
     });
-    this.changeRef.markForCheck();    
+    this.changeRef.markForCheck();
   }
-  clear_canvas(){
+  clear_canvas() {
     this.ctx.clearRect(0, 0, this.ctx.canvas.width, this.ctx.canvas.height);
     this.ctxImage.drawImage(this.img,
       this.canvas_rect.x, this.canvas_rect.y, this.canvas_rect.width, this.canvas_rect.height);
     this.changeRef.markForCheck();
   }
 
-  colorBoxClick(event){
+  colorBoxClick(event) {
     const _t = event.target || event.srcElement || event.currentTarget;
 
     const cbxs: Array<any> = Array.from(document.getElementsByClassName('color-box'));
@@ -722,22 +725,22 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
 
     this.textbookService.setColor(c);
 
-    //_t.classList.contains("erase") ? this.GCO = "xor" : this.GCO = "multiply";
+    // _t.classList.contains("erase") ? this.GCO = "xor" : this.GCO = "multiply";
   }
 
-  redo(){
-    if (this.undos.length > 0) this.lines[this.lines.length] = this.undos.pop();
+  redo() {
+    if (this.undos.length > 0) { this.lines[this.lines.length] = this.undos.pop(); }
     this.redrawLines();
     this.save();
   }
 
-  undo(){
-    if (this.lines.length > 0) this.undos[this.undos.length] = this.lines.pop();
+  undo() {
+    if (this.lines.length > 0) { this.undos[this.undos.length] = this.lines.pop(); }
     this.redrawLines();
     this.save();
   }
 
-  save(clear = false){
+  save(clear = false) {
     this.userDB.put(this.store, {height: this.canvas.height, width: this.canvas.width, value: JSON.stringify(clear ? [] : this.lines)});
   }
 }

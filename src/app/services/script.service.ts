@@ -7,27 +7,28 @@ declare var document: any;
 export class Script {
     constructor(private http: Http) {}
 
-    removeReference(filename, filetype= 'js'){
-        const targetelement = (filetype == 'js') ? 'script' : (filetype == 'css') ? 'link' : 'none'; //determine element type to create nodelist from
-        const targetattr = (filetype == 'js') ? 'src' : (filetype == 'css') ? 'href' : 'none'; //determine corresponding attribute to test for
+    removeReference(filename, filetype= 'js') {
+        const targetelement = (filetype == 'js') ? 'script' : (filetype == 'css') ? 'link' : 'none'; // determine element type to create nodelist from
+        const targetattr = (filetype == 'js') ? 'src' : (filetype == 'css') ? 'href' : 'none'; // determine corresponding attribute to test for
         const allsuspects = document.getElementsByTagName(targetelement);
-        for (let i = allsuspects.length; i >= 0; i--){ //search backwards within nodelist for matching elements to remove
-        if (allsuspects[i] && allsuspects[i].getAttribute(targetattr) != null && allsuspects[i].getAttribute(targetattr).indexOf(filename) != -1)
-        if (allsuspects[i].parentNode) allsuspects[i].parentNode.removeChild(allsuspects[i]); //remove element by calling parentNode.removeChild()
+        for (let i = allsuspects.length; i >= 0; i--) { // search backwards within nodelist for matching elements to remove
+        if (allsuspects[i] && allsuspects[i].getAttribute(targetattr) != null && allsuspects[i].getAttribute(targetattr).indexOf(filename) != -1) {
+        if (allsuspects[i].parentNode) { allsuspects[i].parentNode.removeChild(allsuspects[i]); }
+        } // remove element by calling parentNode.removeChild()
         }
     }
     removeScript(name: string) {
         const elem = document.getElementById(name);
-        if (elem && elem.parentNode) elem.parentNode.removeChild(elem);
+        if (elem && elem.parentNode) { elem.parentNode.removeChild(elem); }
     }
     loadScriptInject(src: string, id: string) {
         return new Promise((resolve, reject) => {
-            //load script
+            // load script
             const script = document.createElement('script');
             script.type = 'text/javascript';
             script.id  = id;
             script.src = src;
-            if (script.readyState) {  //IE
+            if (script.readyState) {  // IE
                 script.onreadystatechange = () => {
                     if (script.readyState === 'loaded' || script.readyState === 'complete') {
                         script.onreadystatechange = null;
@@ -36,7 +37,7 @@ export class Script {
                         reject({script: name, loaded: false, status: 'Loaded'});
                     }
                 };
-            } else {  //Others
+            } else {  // Others
                 script.onload = () => {
                     resolve({script: name, loaded: true, status: 'Loaded'});
                 };

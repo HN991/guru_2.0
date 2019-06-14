@@ -32,7 +32,7 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
   @Input() data: any;
   @Output() callBack: EventEmitter<Object> = new EventEmitter();
   stage: any;
-  error:boolean;
+  error: boolean;
 
   slide_view_div: HTMLDivElement
   canvas: HTMLCanvasElement
@@ -41,15 +41,15 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
   lastW = 1
   lastH = 1;
   lastS = 1;
-  isResp:boolean = false;
-  isScale:boolean = false;
-  respDim:string = "both";
-  scaleType:number = 1;
-  isJS:boolean = true;
+  isResp = false;
+  isScale = false;
+  respDim = 'both';
+  scaleType = 1;
+  isJS = true;
 
   subscriptions = [];
-  ifrm:any;
-  iWin:any;
+  ifrm: any;
+  iWin: any;
 
   constructor(
     private pageService: PageService,
@@ -59,10 +59,10 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
     public http: Http,
     public script: Script,
   ) {
-    var images = images || {};
-    var ss = ss || {};
+    const images = images || {};
+    const ss = ss || {};
     this.subscriptions.push(this.pageService.fullscreen.subscribe((val: boolean) => {
-      setTimeout(()=> {
+      setTimeout(() => {
         this.resizeCanvas();
       }, 400);
     }));
@@ -70,21 +70,21 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
       return createjs.Sound.play(id, createjs.Sound.INTERRUPT_EARLY, 0, 0, loop);
     };
   }
-  
+
   ngAfterViewInit() {
     let exportRoot, anim_container, fnStartAnimation;
     this.error = false;
 
-    this.isJS = (this.data.url.substr(-3) == ".js");
-    
+    this.isJS = (this.data.url.substr(-3) == '.js');
+
     // Reading Animator JS files
-    if (this.isJS){
+    if (this.isJS) {
       this.script.loadScriptInject(this.data.url, 'html5' + this.data.id)
       .then(data => {
 
         this.callBack.emit({loaded: true});
-        console.log("set loaded");
-        
+        console.log('set loaded');
+
         this.slide_view_div = <HTMLDivElement>document.getElementsByClassName('slide-view')[0];
         this.canvas = <HTMLCanvasElement>document.getElementById('html5-canvas');
         const canvas: HTMLCanvasElement = this.canvas ;
@@ -94,7 +94,7 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
 
         this.canvas.width = this.slide_view_div.clientWidth - 16;
         this.canvas.height = this.slide_view_div.clientHeight - 32;
-        
+
         const _data = this.data;
         const manifest = lib.properties.manifest;
 
@@ -109,24 +109,25 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
           const e = x.indexOf('?');
           const elemFile = x.substr(s, e > -1 ? e - s : x.length - s);
 
-          if (element.src.indexOf('http') == -1){
-            if (elemFile == 'anwidget.js')
+          if (element.src.indexOf('http') == -1) {
+            if (elemFile == 'anwidget.js') {
               element.src = 'assets/sdk/anwidget.js';
-            else if (elemFile == 'css.js')
+            } else if (elemFile == 'css.js') {
               element.src = 'assets/sdk/ui/css.js';
-            else if (elemFile == 'button.js')
+ } else if (elemFile == 'button.js') {
               element.src = 'assets/sdk/ui/button.js';
-            else if (elemFile == 'checkbox.js')
+ } else if (elemFile == 'checkbox.js') {
               element.src = 'assets/sdk/ui/checkbox.js';
-            else if (elemFile == 'combobox.js')
+ } else if (elemFile == 'combobox.js') {
               element.src = 'assets/sdk/ui/combobox.js';
-            else if (elemFile == 'textinput.js')
+ } else if (elemFile == 'textinput.js') {
               element.src = 'assets/sdk/ui/textinput.js';
-            else if (elemFile == 'video.js')
+ } else if (elemFile == 'video.js') {
               element.src = 'assets/sdk/ui/video.js';
-            else
+ } else {
               element.src = _data.url.substr(0, _data.url.lastIndexOf('/') + 1) + element.src;
-          } else if (element.src.indexOf('jquery') > -1){
+ }
+          } else if (element.src.indexOf('jquery') > -1) {
             manifest.splice(i, 1);
             i--;
             len--;
@@ -137,16 +138,16 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
 
         const xloader = new createjs.LoadQueue(false);
         xloader.installPlugin(createjs.Sound);
-        if (lib.properties.manifest.length > 0){
+        if (lib.properties.manifest.length > 0) {
           xloader.addEventListener('fileload', handleFileLoad);
           xloader.addEventListener('complete', (evt) => this.handleComplete(evt));
-          //this.callBack.emit({loaded: true});    
-          //this.changeRef.markForCheck();
+          // this.callBack.emit({loaded: true});
+          // this.changeRef.markForCheck();
           xloader.loadManifest(lib.properties.manifest);
         } else {
           this.handleComplete();
-          //this.callBack.emit({loaded: true});
-          //this.changeRef.markForCheck(); 
+          // this.callBack.emit({loaded: true});
+          // this.changeRef.markForCheck();
         }
 
         function handleFileLoad(evt) {
@@ -154,11 +155,11 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
         }
         this.learningPointsService.addPoints(LearningPointsService.EVENT_ACTIVITY_VIEW);
       })
-      .catch((e)=>{
+      .catch((e) => {
         console.log(e);
         this.error = true;
         this.callBack.emit({loaded: true});
-        console.log("set loaded");
+        console.log('set loaded');
         this.changeRef.markForCheck();
       });
     } else {
@@ -166,16 +167,16 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
       this.ifrm.src = this.data.url;
       this.ifrm.onload = () => {
         this.callBack.emit({loaded: true});
-        console.log("set loaded");
+        console.log('set loaded');
         this.changeRef.markForCheck();
 
         this.iWin = this.ifrm.contentWindow;
-        //let iDom = this.getIframeWindow(ifrm);
+        // let iDom = this.getIframeWindow(ifrm);
         setTimeout(() => {
           this.iWin.load();
-          let containDiv = this.iWin.document.getElementById('containDiv');
-          //containDiv.style.height = ( (this.ifrm.clientHeight - 70) ) + "px"; 
-          //containDiv.style.width  = ( (this.ifrm.clientHeight * 1.667) - 20 ) + "px"; 
+          const containDiv = this.iWin.document.getElementById('containDiv');
+          // containDiv.style.height = ( (this.ifrm.clientHeight - 70) ) + "px";
+          // containDiv.style.width  = ( (this.ifrm.clientHeight * 1.667) - 20 ) + "px";
           containDiv.style.position = 'absolute';
           containDiv.style.margin = 'auto';
           containDiv.style.left = '0';
@@ -190,32 +191,32 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
   }
 
    getIframeWindow(iframe_object) {
-    var doc;
-  
+    let doc;
+
     if (iframe_object.contentWindow) {
       return iframe_object.contentWindow;
     }
-  
+
     if (iframe_object.window) {
       return iframe_object.window;
-    } 
-  
+    }
+
     if (!doc && iframe_object.contentDocument) {
       doc = iframe_object.contentDocument;
-    } 
-  
+    }
+
     if (!doc && iframe_object.document) {
       doc = iframe_object.document;
     }
-  
+
     if (doc && doc.defaultView) {
      return doc.defaultView;
     }
-  
+
     if (doc && doc.parentWindow) {
       return doc.parentWindow;
     }
-  
+
     return undefined;
   }
 
@@ -223,10 +224,10 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
     console.log('complete');
 
     this.callBack.emit({loaded: true});
-    console.log("set loaded");
+    console.log('set loaded');
     this.changeRef.markForCheck();
 
-    if (evt != null){
+    if (evt != null) {
       let queue, ssMetadata;
       queue = evt.target;
       ssMetadata = lib.ssMetadata;
@@ -236,7 +237,7 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
     }
 
     const func = eval('lib.' + this.data.call);
-    let exportRoot = new func();
+    const exportRoot = new func();
     stage = new createjs.Stage(this.canvas);
     this.stage = stage;
     stage.addChild(exportRoot);
@@ -249,7 +250,7 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
 
     this.changeRef.markForCheck();
 
-    //Registers the "tick" event listener.
+    // Registers the "tick" event listener.
     createjs.Ticker.setFPS(lib.properties.fps);
     createjs.Ticker.addEventListener('tick', stage);
   }
@@ -264,23 +265,21 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
 
   resizeCanvas() {
     try {
-      if (this.isJS){
-        if (typeof(lib) == 'undefined' && !this.slide_view_div) return;
+      if (this.isJS) {
+        if (typeof(lib) == 'undefined' && !this.slide_view_div) { return; }
         const w = lib.properties.width, h = lib.properties.height;
         const iw = this.slide_view_div.clientWidth - 36, ih = this.slide_view_div.clientHeight - 52;
         let pRatio = window.devicePixelRatio || 1, xRatio = iw / w, yRatio = ih / h, sRatio = 1;
         if (this.isResp) {
           if ((this.respDim == 'width' && this.lastW == iw) || (this.respDim == 'height' && this.lastH == ih)) {
             sRatio = this.lastS;
-          }
-          else if (!this.isScale) {
-            if (iw < w || ih < h)
+          } else if (!this.isScale) {
+            if (iw < w || ih < h) {
               sRatio = Math.min(xRatio, yRatio);
-          }
-          else if (this.scaleType == 1) {
+            }
+          } else if (this.scaleType == 1) {
             sRatio = Math.min(xRatio, yRatio);
-          }
-          else if (this.scaleType == 2) {
+          } else if (this.scaleType == 2) {
             sRatio = Math.max(xRatio, yRatio);
           }
         }
@@ -295,13 +294,13 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
         this.lastW = iw; this.lastH = ih; this.lastS = sRatio;
         this.changeRef.markForCheck();
       } else {
-        let containDiv = this.iWin.document.getElementById('containDiv');
-        if (this.ifrm.clientHeight < this.ifrm.clientWidth){
-          containDiv.style.width = ( (this.ifrm.clientWidth - 70) ) + "px";
-          containDiv.style.height  = ( (this.ifrm.clientWidth * 0.6) - 170 ) + "px";
+        const containDiv = this.iWin.document.getElementById('containDiv');
+        if (this.ifrm.clientHeight < this.ifrm.clientWidth) {
+          containDiv.style.width = ( (this.ifrm.clientWidth - 70) ) + 'px';
+          containDiv.style.height  = ( (this.ifrm.clientWidth * 0.6) - 170 ) + 'px';
         } else {
-          containDiv.style.height = ( (this.ifrm.clientHeight - 70) ) + "px";
-          containDiv.style.width  = ( (this.ifrm.clientHeight * 1.667) - 170 ) + "px";
+          containDiv.style.height = ( (this.ifrm.clientHeight - 70) ) + 'px';
+          containDiv.style.width  = ( (this.ifrm.clientHeight * 1.667) - 170 ) + 'px';
         }
         this.iWin.load();
         this.changeRef.markForCheck();
@@ -316,8 +315,8 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
     });
     window['playSound'] = undefined;
 
-    if (this.isJS){
-      //window.removeEventListener('resize');
+    if (this.isJS) {
+      // window.removeEventListener('resize');
       try { createjs.Sound.removeAllEventListeners(); } catch (error) {}
       try { createjs.Sound.removeAllSounds(); } catch (error) {}
       this.script.removeScript('html5' + this.data.id);
@@ -339,15 +338,15 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
     try {
       const context: CanvasRenderingContext2D = this.canvas.getContext('2d');
       context.clearRect(0, 0, this.canvas.width, this.canvas.height);
-      this.dom_overlay_container.innerHTML = "";
+      this.dom_overlay_container.innerHTML = '';
     } catch (error) {
     }
 
     try {
-      let videos: any = document.getElementsByTagName("video");
-      Array.from(videos).forEach((element:any) => {
-        if (element.id.indexOf("vid_") > -1){
-          try { if (element.parentNode) element.parentNode.removeChild(element); } catch (error) {}
+      const videos: any = document.getElementsByTagName('video');
+      Array.from(videos).forEach((element: any) => {
+        if (element.id.indexOf('vid_') > -1) {
+          try { if (element.parentNode) { element.parentNode.removeChild(element); } } catch (error) {}
         }
       });
     } catch (error) {
@@ -362,7 +361,7 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
     this.lastS = 1;
     this.isResp = false;
     this.isScale = false;
-    this.respDim = "both";
+    this.respDim = 'both';
     this.scaleType = 1;
   }
 }

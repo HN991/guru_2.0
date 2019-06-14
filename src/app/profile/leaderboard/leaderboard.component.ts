@@ -22,10 +22,10 @@ export class LeaderboardComponent implements OnInit {
 // @Input() data: any;
   @Output() callBack: EventEmitter<Object> = new EventEmitter;
   @Input() loaded = false;
-  chart_loded: boolean =false;
+  chart_loded = false;
   public chartData: Array<any> = [];
   public chartLabels: Array<any> = [];
-  public chartType: string = 'line';
+  public chartType = 'line';
   public chartOptions: any = {
     responsive: true
   };
@@ -55,7 +55,7 @@ export class LeaderboardComponent implements OnInit {
       pointHoverBorderColor: 'rgba(148,159,177,0.8)'
     }
   ];
-  public chartLegend: boolean = true;
+  public chartLegend = true;
   @ViewChild('fileInput', {static: false}) fileInput: ElementRef;
   chapters;
   user: User;
@@ -87,9 +87,9 @@ export class LeaderboardComponent implements OnInit {
     });
 
     this.logginService.getUser()
-      .then((u: User) =>{
+      .then((u: User) => {
         this.user = u;
-        this.changeRef.markForCheck();        
+        this.changeRef.markForCheck();
       })
       .catch(r => console.log(r));
 
@@ -107,31 +107,31 @@ export class LeaderboardComponent implements OnInit {
     .then(result => {
       const cnt = result.docs.length;
       this.progress = Math.ceil(cnt * 100 / 500);
-      this.changeRef.markForCheck();      
+      this.changeRef.markForCheck();
     });
   }
   getImagePreview(file: File) {
     const reader: FileReader = new FileReader();
-    reader.onload = (e:any) => {
+    reader.onload = (e: any) => {
       this.user.image = e.target.result;
       this.logginService.updateUserProfile(this.user);
-      this.changeRef.markForCheck();      
+      this.changeRef.markForCheck();
     };
     reader.readAsDataURL(file);
   }
 
   addNewStyle(newStyle) {
-    let styleElement = document.getElementById('styles_js');
+    const styleElement = document.getElementById('styles_js');
     styleElement.appendChild(document.createTextNode(newStyle));
-    this.changeRef.markForCheck();    
+    this.changeRef.markForCheck();
   }
 
-  updateColor(id){
-    let svg = document.getElementById(id);
-    if (svg){
-      let color = svg.getAttribute('ng-reflect-color');
+  updateColor(id) {
+    const svg = document.getElementById(id);
+    if (svg) {
+      const color = svg.getAttribute('ng-reflect-color');
       this.addNewStyle(`#${id} /deep/ path {color:${color} !important; stroke:${color} !important; fill:${color} !important; }`)
-      this.changeRef.markForCheck();    
+      this.changeRef.markForCheck();
     }
   }
 }

@@ -9,7 +9,7 @@ import { ImageComponent }       from './image/image.component';
 import { VideoComponent }       from './video/video.component';
 
 
-//import { MaterialModule }       from '@angular/material';
+// import { MaterialModule }       from '@angular/material';
 import { ContentDirective }     from './contents';
 
 import { VgCoreModule }         from 'videogular2/core';
@@ -37,7 +37,7 @@ import { OverlayNotepadComponent } from './overlay-notepad/overlay-notepad.compo
   imports: [
     LessonRoutingModule,
     CommonModule,
-    //MaterialModule,
+    // MaterialModule,
 
     VgCoreModule,
     VgControlsModule,

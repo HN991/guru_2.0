@@ -10,7 +10,7 @@ import { List } from 'immutable';
 export class ItemComponent implements OnInit {
 
   @Input() units: List<any>;
-  @Input() selected:any;
+  @Input() selected: any;
 
   @Output() unitClicked = new EventEmitter();
 

@@ -15,17 +15,17 @@ import { environment } from '../../environments/environment';
 
 export class Exam {
   id: number;
-  name: string = '';
+  name = '';
   data: any;
   lessonId: number;
-  time: number = 10; //in seconds
-  maxgrade: number = 100; //in percentage 100%
-  passgrade: number = 80; //in percentage 80%
+  time = 10; // in seconds
+  maxgrade = 100; // in percentage 100%
+  passgrade = 80; // in percentage 80%
 }
 export class Activity {
   id: number;
-  name: string = '';
-  type: string = '';
+  name = '';
+  type = '';
   data: any;
   lessonId: number;
 }
@@ -45,7 +45,7 @@ export class mainDB extends PouchDBService {
 
   constructor() {
     super();
-    this.databaseName = window['grade'] + "_" + environment.lang + "_"+window['subject'];
+    this.databaseName = window['grade'] + '_' + environment.lang + '_' + window['subject'];
     this.local = 'assets/db/' + this.databaseName;
     this.dbReadOnly = true;
     this.init();
@@ -53,7 +53,7 @@ export class mainDB extends PouchDBService {
 
   public getData() {
     return new Promise < any > ((resolve, reject) => {
-      this.database.get("chapters").then((result) => {
+      this.database.get('chapters').then((result) => {
         resolve(result);
       }, error => {
         reject(false);
@@ -67,11 +67,11 @@ export class mainDB extends PouchDBService {
     return new Promise((resolve, reject) => {
       if (mainDB.instance === undefined && this.callOnce == false) {
         mainDB.instance = new mainDB();
-        mainDB.instance.get('settings').then((response:any) => {
+        mainDB.instance.get('settings').then((response: any) => {
           AppDefaultsService.RemoteSettings = response;
           AppDefaultsService.knowledge_colors = response.knowledge_colors;
-        }).catch(r=>{
-          //console.log('data load failed');
+        }).catch(r => {
+          // console.log('data load failed');
         });
 
         resolve(mainDB.instance);
@@ -88,11 +88,11 @@ export class mainDB extends PouchDBService {
     });
   }
 }
- 
+
 @Injectable()
 export class ChaptersDBService {
-  data: any = false;
   static chapters: List<Chapter>;
+  data: any = false;
 
   constructor(private http: Http, private userdbService: UserdbService) {}
 
@@ -111,7 +111,7 @@ export class ChaptersDBService {
       } else {
         mainDB.getInstance().then((inst: mainDB) => {
           let tmp = List<Chapter>();
-          inst.get("chapters")
+          inst.get('chapters')
             .then((result: any) => {
 
               result.chapters.forEach(elem => {
@@ -134,7 +134,7 @@ export class ChaptersDBService {
                     tmp = tmp.push(ch);
                   });
                   ChaptersDBService.chapters = this.order_chapters(tmp);
-                  
+
                   resolve(ChaptersDBService.chapters);
                 }).catch(r => console.log(r));
             })
@@ -142,8 +142,8 @@ export class ChaptersDBService {
       }
     });
   }
- 
-  private order_chapters(chaps:any){
+
+  private order_chapters(chaps: any) {
     return chaps.sort((a: any, b: any) => {
       if (a < b) {
         return -1;
@@ -167,7 +167,7 @@ export class ChaptersDBService {
 @Injectable()
 export class UnitsDBService {
   data: any = false;
-  units: Array < Unit[] > = new Array(); //[Unit[]];
+  units: Array < Unit[] > = new Array(); // [Unit[]];
   chapter: number;
   constructor(private http: Http, private userdbService: UserdbService) {}
 
@@ -177,7 +177,7 @@ export class UnitsDBService {
       if (this.chapter == chapter_Id && this.units[chapter_Id]) {
         resolve(this.units[chapter_Id]);
       } else {
-        let dbName = `chapter_${chapter_Id}`;
+        const dbName = `chapter_${chapter_Id}`;
         mainDB.getInstance().then((inst: mainDB) => {
           let tmp = List<Unit>();
           inst.get(dbName)
@@ -188,13 +188,13 @@ export class UnitsDBService {
                 un = un.setCompleteColor('#cccccc');
                 un = un.setKnowledgeColor('#cccccc');
                 let les = List<Lesson>();
-                let lessons: any = un.lessons;
-                for (let i = 0; i < lessons.length; i++){
-                  let ls:Lesson = new Lesson(lessons[i]);
+                const lessons: any = un.lessons;
+                for (let i = 0; i < lessons.length; i++) {
+                  let ls: Lesson = new Lesson(lessons[i]);
                   ls = ls.setKnowledgeColor('#cccccc');
                   les = les.push(ls);
                 };
-                //console.log(les);
+                // console.log(les);
                 un = un.setLessons(les);
                 tmp = tmp.push(un);
               });
@@ -207,12 +207,12 @@ export class UnitsDBService {
                   result.json().units.forEach(elem => {
                     let un = new Unit(elem);
                     un = un.setKnowledgeColor('#cccccc');
-                    un = un.setCompleteColor('#cccccc');              
-                    
+                    un = un.setCompleteColor('#cccccc');
+
                     let les = List<Lesson>();
-                    let lessons: any = un.lessons;
-                    for (let i = 0; i < lessons.length; i++){
-                      let ls:Lesson = new Lesson(lessons[i]);
+                    const lessons: any = un.lessons;
+                    for (let i = 0; i < lessons.length; i++) {
+                      let ls: Lesson = new Lesson(lessons[i]);
                       ls = ls.setKnowledgeColor('#cccccc');
                       les = les.push(ls);
                     };
@@ -220,7 +220,7 @@ export class UnitsDBService {
 
                     tmp = tmp.push(un);
                   });
-    
+
                   resolve(tmp);
 
                 }).catch(r => console.log(r));
@@ -231,7 +231,7 @@ export class UnitsDBService {
   }
 
   private reflectUnitKnowledge(chapter_Id, unit) {
-    let unit_Id = unit.id;
+    const unit_Id = unit.id;
     this.userdbService.getUnitKnowledge(chapter_Id, unit_Id)
       .then((k: number) => {
         unit.knowledge = k;
@@ -253,9 +253,9 @@ export class UnitsDBService {
 export class ChapterListService {
   private static _db;
   private static userDbService;
-  private static inReBuilding:boolean;
+  private static inReBuilding: boolean;
 
-  private static _chapterExamKnowledge:any;
+  private static _chapterExamKnowledge: any;
 
   public static EVENT_KNOWLEDGE_UPDATED = 'KNOWLEDGE_UPDATED';
   public static EVENT_CHAPTER_EXAM_KNOWLEDGE_UPDATED = 'EVENT_CHAPTER_EXAM_KNOWLEDGE_UPDATED';
@@ -266,6 +266,93 @@ export class ChapterListService {
   public static chapterDB;
   public static unitDB;
 
+  private onInitializing: boolean;
+  private initPromis;
+
+  static getInstance() {
+		return ChapterListService.instance;
+  }
+
+  static AllChapters() {
+    return new Promise((resolve, reject) => {
+
+			setTimeout(() => {
+
+				if (this._db === undefined) {
+
+          this.AllChapters().then(r => {
+            resolve(r);
+
+          })
+
+				} else {
+          console.log(this._db)
+
+          resolve(this._db);
+
+        }
+
+			}, 100)
+		});
+  }
+
+  static getChapterById(cid) {
+    return new Promise<Chapter>((resolve, reject) => {
+      const index = this._db.findIndex((c: Chapter) => { return (Number(c.id) === Number(cid)) });
+      if (index !== -1) {
+        const item: Chapter = this._db.get(index);
+        resolve(item);
+      } else {
+        reject(false);
+      }
+    });
+  }
+
+  static getUnitById(cid, uid) {
+    return new Promise<Unit>((resolve, reject) => {
+      this.getChapterById(cid).then(chap => {
+        const index = chap.units.findIndex((u: Unit) => { return (Number(u.id) === Number(uid)) });
+        const item = chap.units.get(index);
+        resolve(item);
+      }).catch(() => reject(false));
+    })
+  }
+
+  static getLessonById(cid: number, uid: number, lid: number) {
+    return new Promise<Lesson>((resolve, reject) => {
+      this.getUnitById(cid, uid).then(un => {
+        const index = un.lessons.findIndex((l: Lesson) => { return (Number(l.id) === Number(lid)) });
+        const item = un.lessons.get(index);
+        resolve (item);
+      }).catch(() => reject(false));
+    });
+  }
+
+  static getChapterExamKnowledge() {
+    return new Promise<Lesson>((resolve, reject) => {
+
+      ChapterListService._chapterExamKnowledge = {avarage: 0, map: {}};
+      ChapterListService.AllChapters().then((all: List<Chapter>) => {
+        let chapExKnowAvg = 0;
+        all.forEach(chap => {
+
+          this.userDbService.getChapter_Exam_grade(chap.id).then((r: number) => {
+            chapExKnowAvg += r;
+            ChapterListService._chapterExamKnowledge.map[chap.id] = r;
+            const obj = ChapterListService._chapterExamKnowledge.map;
+            if (Object.keys(obj).length == all.size) {
+              const cek = Math.round(chapExKnowAvg / all.size);
+              ChapterListService._chapterExamKnowledge.avarage = cek;
+              resolve(ChapterListService._chapterExamKnowledge);
+            }
+          });
+
+        });
+      });
+    });
+
+  }
+
   constructor(
     private chapterDB: ChaptersDBService,
     private unitDB: UnitsDBService,
@@ -275,12 +362,12 @@ export class ChapterListService {
     ChapterListService.chapterDB = chapterDB;
     ChapterListService.unitDB = unitDB;
     ChapterListService.userDbService = userDbService;
-    
+
     LogginService.loginEvent.subscribe((data: any) => {
       if (data.action == LogginService.EVENT_LOGIN) {
         this.reBuildKnowledgeMaps();
       } else if (data.action == LogginService.EVENT_LOGOUT) {
-        delete ChapterListService._db; 
+        delete ChapterListService._db;
       }
     });
 
@@ -288,9 +375,6 @@ export class ChapterListService {
       this.reBuildKnowledgeMaps();
     });
   }
-
-  private onInitializing:boolean;
-  private initPromis;
   public init() {
     if (!this.onInitializing) {
       this.onInitializing = true;
@@ -309,7 +393,7 @@ export class ChapterListService {
                 resolve(ChapterListService._db);
               }
               i++;
-            }).catch(e => { 
+            }).catch(e => {
               if (i === chaps.size) {
                 ChapterListService._db = chapterList;
                 console.log(ChapterListService._db);
@@ -321,67 +405,63 @@ export class ChapterListService {
           });
 
         }).catch(r => {
-          //console.log(r);
+          // console.log(r);
           this.onInitializing = false;
           reject(false);
         });
       });
     }
-    return this.initPromis;    
-  }
-
-  static getInstance() {
-		return ChapterListService.instance;
+    return this.initPromis;
   }
 
   public reBuildKnowledgeMaps() {
 
-    ChapterListService.AllChapters().then((all:List<Chapter>)=>{
-      if (ChapterListService.inReBuilding) return;
+    ChapterListService.AllChapters().then((all: List<Chapter>) => {
+      if (ChapterListService.inReBuilding) { return; }
 
       ChapterListService.inReBuilding = true;
 
-      let chapterList:List<Chapter> = List<Chapter>();
-      this.userDbService.getKnowledge().then((kmap:any)=>{
-      
-        let map = kmap.knowledgeMap;
+      let chapterList: List<Chapter> = List<Chapter>();
+      this.userDbService.getKnowledge().then((kmap: any) => {
+
+        const map = kmap.knowledgeMap;
         ChapterListService._db.forEach((chap: Chapter) => {
-          let k:any = -1;
+          let k: any = -1;
           // Chapter knowledge
-          if (map[chap.id]){
+          if (map[chap.id]) {
             k = map[chap.id].knowledge;
-            k = k[k.length-1];
-            if (k !== undefined && k !== null && !isNaN(k)){
+            k = k[k.length - 1];
+            if (k !== undefined && k !== null && !isNaN(k)) {
               chap = chap.setKnowledge(k);
               chap = chap.setKnowledgeColor(this.userDbService.getKnowledgeColor(k));
 
-              let allUnitsCompleted:boolean = true;
-              // unit knowledge              
-              let unitList:List<Unit> = List<Unit>();
-              chap.units.forEach( (unit:Unit) => {
-                let k:any = -1;
-                if (map[chap.id].units && map[chap.id].units[unit.id] && map[chap.id].units[unit.id].knowledge){
+              let allUnitsCompleted = true;
+              // unit knowledge
+              let unitList: List<Unit> = List<Unit>();
+              chap.units.forEach( (unit: Unit) => {
+                let k: any = -1;
+                if (map[chap.id].units && map[chap.id].units[unit.id] && map[chap.id].units[unit.id].knowledge) {
                   k = map[chap.id].units[unit.id].knowledge;
-                  k = k[k.length-1];
-                  if (k !== undefined && k !== null && !isNaN(k)){
+                  k = k[k.length - 1];
+                  if (k !== undefined && k !== null && !isNaN(k)) {
                     unit = unit.setKnowledge(k);
                     unit = unit.setKnowledgeColor(this.userDbService.getKnowledgeColor(k));
-                    let aus = unit.lessons.filter((l:Lesson)=> (l.hide === undefined || l.hide === false)).size;
-                    let rus = Common.arrayRealLength(map[chap.id].units[unit.id].lessons);
-                    let complete = aus === rus;
-                    if (!complete) allUnitsCompleted = false;
+                    const aus = unit.lessons.filter((l: Lesson) => (l.hide === undefined || l.hide === false)).size;
+                    const rus = Common.arrayRealLength(map[chap.id].units[unit.id].lessons);
+                    const complete = aus === rus;
+                    if (!complete) { allUnitsCompleted = false; }
                     unit = unit.setComplete(complete);
-                    unit = unit.setCompleteColor(complete ? unit.knowledgeColor : "#ccc");
-                    
+                    unit = unit.setCompleteColor(complete ? unit.knowledgeColor : '#ccc');
+
                     // Lesson knowledge
-                    let lessonList:List<Lesson> = List<Lesson>();
-                    unit.lessons.forEach( (lesson:Lesson) => {
-                      let k:any = -1;
-                      let l = map[chap.id].units[unit.id].lessons;
-                      if (l && l[lesson.id] && l[lesson.id].knowledge){
+                    let lessonList: List<Lesson> = List<Lesson>();
+                    unit.lessons.forEach( (lesson: Lesson) => {
+                      let k: any = -1;
+                      const l = map[chap.id].units[unit.id].lessons;
+                      if (l && l[lesson.id] && l[lesson.id].knowledge) {
                         k = map[chap.id].units[unit.id].lessons[lesson.id].knowledge;
-                        k = k[k.length-1];
-                      if (k !== undefined && k !== null && !isNaN(k)){                
+                        k = k[k.length - 1];
+                      if (k !== undefined && k !== null && !isNaN(k)) {
                           lesson = lesson.setKnowledge(k);
                           lesson = lesson.setKnowledgeColor(this.userDbService.getKnowledgeColor(k));
                         }
@@ -395,105 +475,26 @@ export class ChapterListService {
                 unitList = unitList.push(unit);
               });
 
-              let ul = Common.arrayRealLength(map[chap.id].units);
-              let chapComplete = allUnitsCompleted && chap.units.size === ul;
+              const ul = Common.arrayRealLength(map[chap.id].units);
+              const chapComplete = allUnitsCompleted && chap.units.size === ul;
               chap = chap.setComplete(chapComplete);
-              chap = chap.setCompleteColor(chapComplete ? chap.knowledgeColor : "#ccc");
+              chap = chap.setCompleteColor(chapComplete ? chap.knowledgeColor : '#ccc');
 
               chap = chap.setUnits(unitList);
             }
           }
-          chapterList = chapterList.push(chap);       
-       
+          chapterList = chapterList.push(chap);
+
         });
 
         ChapterListService._db = chapterList;
         ChapterListService.inReBuilding = false;
 
         ChapterListService.events.emit(ChapterListService.EVENT_KNOWLEDGE_UPDATED);
-      
+
       });
 
     });
-    
-  }
 
-  static AllChapters() {
-    return new Promise((resolve, reject) => {
-
-			setTimeout(()=>{
-
-				if(this._db === undefined){
-          
-          this.AllChapters().then(r=> {
-            resolve(r);					
-            
-          })
-          
-				} else {
-          console.log(this._db)
-
-          resolve(this._db);
-          
-        }
-        
-			}, 100)
-		});
-  }
-
-  static getChapterById(cid) {
-    return new Promise<Chapter>((resolve, reject) => {
-      const index = this._db.findIndex((c: Chapter) => { return (Number(c.id) === Number(cid)) });
-      if (index !== -1) {
-        let item:Chapter = this._db.get(index);
-        resolve(item);
-      } else 
-        reject(false);
-    });
-  }
-
-  static getUnitById(cid, uid) {
-    return new Promise<Unit>((resolve, reject) => {
-      this.getChapterById(cid).then(chap => {
-        let index = chap.units.findIndex((u: Unit) => { return (Number(u.id) === Number(uid)) });
-        let item = chap.units.get(index);
-        resolve(item);
-      }).catch(()=>reject(false));
-    })
-  }
-
-  static getLessonById(cid: number, uid: number, lid: number) {
-    return new Promise<Lesson>((resolve, reject) => {
-      this.getUnitById(cid, uid).then(un => {
-        let index = un.lessons.findIndex((l: Lesson) => { return (Number(l.id) === Number(lid)) });
-        let item = un.lessons.get(index);
-        resolve (item);
-      }).catch(()=>reject(false));
-    });
-  }
-
-  static getChapterExamKnowledge(){
-    return new Promise<Lesson>((resolve, reject) => {
-
-      ChapterListService._chapterExamKnowledge = {avarage:0, map:{}};
-      ChapterListService.AllChapters().then((all:List<Chapter>)=>{
-        let chapExKnowAvg = 0;
-        all.forEach(chap => {
-
-          this.userDbService.getChapter_Exam_grade(chap.id).then((r:number)=>{
-            chapExKnowAvg += r;
-            ChapterListService._chapterExamKnowledge.map[chap.id] = r;
-            let obj = ChapterListService._chapterExamKnowledge.map;
-            if (Object.keys(obj).length == all.size){
-              let cek = Math.round(chapExKnowAvg/all.size);
-              ChapterListService._chapterExamKnowledge.avarage = cek;
-              resolve(ChapterListService._chapterExamKnowledge);
-            }
-          });
-
-        });
-      });
-    });
-    
   }
 }

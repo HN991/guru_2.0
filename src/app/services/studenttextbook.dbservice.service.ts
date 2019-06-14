@@ -1,15 +1,15 @@
-import { Injectable ,EventEmitter} from '@angular/core';
+import { Injectable , EventEmitter} from '@angular/core';
 
 @Injectable()
 export class StudenttextbookDBService {
-  //private isInstantiated: boolean;
-  //private databaseName: any;
-  //private database: any;
-  //private listener: EventEmitter<any> = new EventEmitter();
-  public static studentTextBook$ : EventEmitter<any>=new EventEmitter();
+  // private isInstantiated: boolean;
+  // private databaseName: any;
+  // private database: any;
+  // private listener: EventEmitter<any> = new EventEmitter();
+  public static studentTextBook$: EventEmitter<any> = new EventEmitter();
 
   public constructor() {
-    //UserdbService.getInstance().then((inst:UserdbService)=> StudenttextbookDBService.userDB = inst );
+    // UserdbService.getInstance().then((inst:UserdbService)=> StudenttextbookDBService.userDB = inst );
   }
 
   /*private createIndex(){

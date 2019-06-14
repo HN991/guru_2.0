@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit ,AfterViewInit } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit , AfterViewInit } from '@angular/core';
 import { MatDialogRef } from '@angular/material';
 import { MessageService} from '../../../services/message.service';
 
@@ -9,10 +9,10 @@ import { MessageService} from '../../../services/message.service';
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class ActivityEndComponent implements OnInit {
-  text :string;
+  text: string;
   constructor(
     public dialogRef: MatDialogRef<ActivityEndComponent>,
-    private changeRef:ChangeDetectorRef,
+    private changeRef: ChangeDetectorRef,
     public messageService: MessageService
 ) { }
 
@@ -20,16 +20,16 @@ export class ActivityEndComponent implements OnInit {
   }
   ngAfterViewInit() {
     const bg: HTMLDivElement = <HTMLDivElement>document.getElementById('activity-end-comp');
-    bg.parentElement.parentElement.style.position= 'relative';
-    bg.parentElement.parentElement.style.overflow='hidden';
-    bg.parentElement.parentElement.style.borderRadius= '6px';
-    bg.parentElement.parentElement.style.padding='0px';
-    bg.parentElement.parentElement.style.maxHeight='580px';
-    bg.parentElement.parentElement.style.background='none';
-    bg.parentElement.parentElement.style.boxShadow='none';
+    bg.parentElement.parentElement.style.position = 'relative';
+    bg.parentElement.parentElement.style.overflow = 'hidden';
+    bg.parentElement.parentElement.style.borderRadius = '6px';
+    bg.parentElement.parentElement.style.padding = '0px';
+    bg.parentElement.parentElement.style.maxHeight = '580px';
+    bg.parentElement.parentElement.style.background = 'none';
+    bg.parentElement.parentElement.style.boxShadow = 'none';
     this.changeRef.markForCheck();
   }
-  response(response){
+  response(response) {
     this.dialogRef.close(response);
   }
 }

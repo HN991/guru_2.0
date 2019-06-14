@@ -16,8 +16,8 @@ export class LoginComponent implements OnInit {
   password = '';
   errormsg = '';
   hint = '';
-  checkConnection =true;
-  
+  checkConnection = true;
+
   txtwelcome = window['mainHeaderTxt'];
 
   constructor(
@@ -32,30 +32,29 @@ export class LoginComponent implements OnInit {
   ngOnInit() {
   }
 
-  login(){
-    let progress = AlertService.showProgress();
+  login() {
+    const progress = AlertService.showProgress();
     this.errormsg = '';
-    let uname = (<HTMLInputElement>document.getElementById("uname")).value.toLowerCase();
-    let password = (<HTMLInputElement>document.getElementById("password")).value;
-    if(uname == '' || password == ''){
+    const uname = (<HTMLInputElement>document.getElementById('uname')).value.toLowerCase();
+    const password = (<HTMLInputElement>document.getElementById('password')).value;
+    if (uname == '' || password == '') {
       this.errormsg = MessageService.get('required_username_password');
       progress.close();
-    }
-    else{
+    } else {
       this.logginService.login({username: uname, password: password}).then(data => {
         console.log(data);
         if (data === 200) {
-          //this.userDB.init();
-          //this.router.navigate(['home']);
-          this.errormsg = '';          
+          // this.userDB.init();
+          // this.router.navigate(['home']);
+          this.errormsg = '';
         } else {
           if (data === 404) {
             this.errormsg = MessageService.get('invaid_username_password');
-            AlertService.info(MessageService.get('internet_error'), MessageService.get('ask_guest_login'), 
+            AlertService.info(MessageService.get('internet_error'), MessageService.get('ask_guest_login'),
               [AlertService.BTN_YES, AlertService.BTN_CANCEL]
             )
-            .then(r=>{
-              if (r == AlertService.BTN_YES){
+            .then(r => {
+              if (r == AlertService.BTN_YES) {
                 LogginService.loginAsGuest();
               }
             });
@@ -72,25 +71,25 @@ export class LoginComponent implements OnInit {
         this.errormsg = MessageService.get('check_username_or_password');
         this.changeRef.markForCheck();
         progress.close();
-        CommonUserSettingsService.getPasswordHint(uname).then((r:any)=>{
+        CommonUserSettingsService.getPasswordHint(uname).then((r: any) => {
           this.hint = r;
-          this.changeRef.markForCheck();        
+          this.changeRef.markForCheck();
         });
       });
     }
   }
-  loginasGuest(){
+  loginasGuest() {
     LogginService.loginAsGuest();
   }
-  register(){
+  register() {
     this.router.navigate(['register']);
   }
 
-  showhint(){
-    let password = (<HTMLInputElement>document.getElementById("uname")).value;
-    CommonUserSettingsService.getPasswordHint(password).then((r:any)=>{
+  showhint() {
+    const password = (<HTMLInputElement>document.getElementById('uname')).value;
+    CommonUserSettingsService.getPasswordHint(password).then((r: any) => {
       AlertService.info(MessageService.get('pass_hint'), r, [MessageService.get('ok')]);
-    }).catch(()=>{
+    }).catch(() => {
       AlertService.error(MessageService.get('error'), MessageService.get('no_hint'));
     })
   }

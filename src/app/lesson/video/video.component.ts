@@ -13,13 +13,13 @@ import 'rxjs/Rx';
 @Component({
   templateUrl: 'video.component.html',
   styleUrls: ['./video.component.scss'],
-  //changeDetection: ChangeDetectionStrategy.OnPush
+  // changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class VideoComponent implements ContentComponentInterface, OnDestroy {
   @Input() data: any;
-  sources:Array<any> = [];
+  sources: Array<any> = [];
   api: VgAPI;
-  error:boolean;
+  error: boolean;
   @Output() callBack: EventEmitter<Object> = new EventEmitter();
 
   @ViewChild('player', {static: false}) player: VgPlayer;
@@ -31,27 +31,27 @@ export class VideoComponent implements ContentComponentInterface, OnDestroy {
     public messageService: MessageService,
     private changeRef: ChangeDetectorRef,
     private learningPointsService: LearningPointsService
-    ){
+    ) {
   }
 
-  onChangeFullscreen(){
+  onChangeFullscreen() {
   }
 
   ngOnInit() {
     this.error = false;
-  
-    Common.isFileExist(this.http, this.data.sources[0].src).then(()=>{
+
+    Common.isFileExist(this.http, this.data.sources[0].src).then(() => {
       this.sources = this.data.sources;
       this.startVideo();
-    }).catch(()=>{
+    }).catch(() => {
       this.error = true;
       this.callBack.emit({loaded: true});
       this.changeRef.markForCheck();
     });
-    
+
     this.subscriptions.push(
-      StudenttextbookDBService.studentTextBook$.subscribe(data=>{
-        if(data){
+      StudenttextbookDBService.studentTextBook$.subscribe(data => {
+        if (data) {
           console.log(data);
           this.api.pause();
         } else {
@@ -62,11 +62,11 @@ export class VideoComponent implements ContentComponentInterface, OnDestroy {
     );
   }
 
-  startVideo(){
+  startVideo() {
     const slide_view_div: HTMLDivElement = <HTMLDivElement>document.getElementsByClassName('slide-view')[0];
     const video: HTMLVideoElement = <HTMLVideoElement>document.getElementsByTagName('video')[0];
-  
-    video.addEventListener('loadeddata', ()=>{
+
+    video.addEventListener('loadeddata', () => {
       video.width = slide_view_div.clientWidth;
       video.height = slide_view_div.clientHeight;
       this.callBack.emit({loaded: true});
@@ -80,14 +80,14 @@ export class VideoComponent implements ContentComponentInterface, OnDestroy {
     });
   }
 
-  @Output() getBookMark(){
+  @Output() getBookMark() {
     return {
       'duration'    : this.player.api.duration,
       'currentTime' : this.player.api.currentTime,
       'volume'      : this.player.api.volume,
     };
   }
-    
+
   onPlayerReady(api: VgAPI) {
     this.api = api;
     this.api.fsAPI.nativeFullscreen = false;
@@ -95,7 +95,7 @@ export class VideoComponent implements ContentComponentInterface, OnDestroy {
     this.subscriptions.push(this.api.getDefaultMedia().subscriptions.ended.subscribe(
       () => {
         this.callBack.emit('end');
-        if (this.api.fsAPI.isFullscreen){
+        if (this.api.fsAPI.isFullscreen) {
           this.api.fsAPI.toggleFullscreen();
         }
         this.markCompleted();
@@ -103,13 +103,13 @@ export class VideoComponent implements ContentComponentInterface, OnDestroy {
     ));
 
     this.subscriptions.push(this.api.getDefaultMedia().subscriptions.play.subscribe(() => {
-      //if (!this.api.fsAPI.isFullscreen) this.api.fsAPI.toggleFullscreen();
+      // if (!this.api.fsAPI.isFullscreen) this.api.fsAPI.toggleFullscreen();
     }));
 
 
     this.learningPointsService.addPoints(LearningPointsService.EVENT_ACTIVITY_VIEW);
   }
 
-  private markCompleted(){
+  private markCompleted() {
   }
 }

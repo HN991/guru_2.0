@@ -2,7 +2,7 @@ import { BrowserModule } from '@angular/platform-browser';
 import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { HttpModule } from '@angular/http';
-//import { MaterialModule } from '@angular/material';
+// import { MaterialModule } from '@angular/material';
 import { BrowserAnimationsModule, NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { EditorModule } from '@tinymce/tinymce-angular';
 
@@ -62,7 +62,7 @@ import { localDB } from './services/localdb.service';
     imports: [
       RouterModule.forRoot(routes),
       SharedservicesModule.forRoot(),
-      //MaterialModule,
+      // MaterialModule,
       BrowserAnimationsModule,
       NoopAnimationsModule,
 
@@ -90,7 +90,7 @@ import { localDB } from './services/localdb.service';
       ChaptersDBService,
       ChapterListService,
       UnitsDBService,
-      //LessonsDBService,
+      // LessonsDBService,
       InteractiveDBService,
       AppDefaultsService,
       StudenttextbookDBService,

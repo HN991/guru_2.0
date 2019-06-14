@@ -12,14 +12,14 @@ export class PageService {
   @Output() pageTitleBreadCrumb: EventEmitter<string> = new EventEmitter();
   @Output() common: EventEmitter<any> = new EventEmitter();
 
-  private _isFullscreen:boolean;
+  private _isFullscreen: boolean;
   @Output() fullscreen: EventEmitter<boolean> = new EventEmitter();
 
   private _state: string;
 
   constructor(private router: Router) {
     router.events.subscribe(data => {
-      if (data instanceof NavigationEnd){
+      if (data instanceof NavigationEnd) {
         console.log(data);
         const url = data.urlAfterRedirects ? data.urlAfterRedirects : data.url;
         this._currentPageURL = url;
@@ -32,40 +32,40 @@ export class PageService {
     });
   }
 
-  setState(val){
+  setState(val) {
     this._state = val;
   }
 
-  getState(){
+  getState() {
     return this._state;
   }
 
-  getURL(){
+  getURL() {
     return this._currentPageURL;
   }
 
-  setFullscreen(val){
+  setFullscreen(val) {
     this._isFullscreen = val;
     this.fullscreen.next(val);
   }
 
-  isFullscreen(){
+  isFullscreen() {
     return this._isFullscreen;
   }
 
-  getCurrentPage(){
+  getCurrentPage() {
     return this._currentPage;
   }
 
-  getCurrentPageData(){
+  getCurrentPageData() {
     return this._pagedata;
   }
 
-  updatePageTitle(title: string){
+  updatePageTitle(title: string) {
     this.pageTitle.emit(title);
   }
 
-  updatePageBreadCrumb(items: any[]){
+  updatePageBreadCrumb(items: any[]) {
     this.pageTitleBreadCrumb.emit(JSON.stringify(items));
   }
 

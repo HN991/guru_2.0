@@ -24,11 +24,12 @@ import { AlertService } from '../../services/alert/alert.service';
 
 export class CourseComponent implements OnInit {
   @Input() data: Chapter;
-  @Input() units:any;
+  @Input() units: any;
   @Output() callBack: EventEmitter<Object> = new EventEmitter();
-  poster:any = false;
-  background:any;
-  links:any;
+  poster: any = false;
+  background: any;
+  links: any;
+  subscriptions = [];
 
   constructor(
     private iconService: IconService,
@@ -45,8 +46,8 @@ export class CourseComponent implements OnInit {
   }
 
   openDialog(): void {
-    //dialogRef.componentInstance.links = this.data.links;
-    this._mainDB.get('additional').then((data:any)=>{
+    // dialogRef.componentInstance.links = this.data.links;
+    this._mainDB.get('additional').then((data: any) => {
       this.links = data.links || [];
       const dialogRef = this.dialog.open(ExtraResourcesComponent, {
         width: 'auto',
@@ -55,12 +56,11 @@ export class CourseComponent implements OnInit {
       dialogRef.afterClosed().subscribe(result => {
         console.log('The dialog was closed');
       });
-    }).catch(()=>{
-      //alert("no data");
+    }).catch(() => {
+      // alert("no data");
       AlertService.alert('Error', 'Additional Learning Aid found');
     });
   }
-  subscriptions = [];
 
   ngOnInit() {
     this.subscriptions.push(this.route.params.subscribe((value: Params) => {
@@ -70,40 +70,40 @@ export class CourseComponent implements OnInit {
         this.iconService.buildUnitIcon(this.data.icon);
 
         this.poster = false;
-        let poster_url = 'assets/data/' + this.data.id + '/poster.png';
-        Common.isFileExist(this.http, poster_url).then(()=>{
+        const poster_url = 'assets/data/' + this.data.id + '/poster.png';
+        Common.isFileExist(this.http, poster_url).then(() => {
           this.poster = poster_url;
           this.changeRef.markForCheck();
         });
-        
-        let backgroundHTML:any = document.getElementsByClassName('background')[0];
+
+        const backgroundHTML: any = document.getElementsByClassName('background')[0];
         backgroundHTML.style.backgroundImage = 'none';
-        let background_url = 'assets/data/' + this.data.id + '/background.jpg';
+        const background_url = 'assets/data/' + this.data.id + '/background.jpg';
         this.background = background_url;
-        //backgroundHTML.style.backgroundImage = 'url()';
-        Common.isFileExist(this.http, background_url).then(()=> {
-          backgroundHTML.style.backgroundImage = 'url('+ background_url +')';
+        // backgroundHTML.style.backgroundImage = 'url()';
+        Common.isFileExist(this.http, background_url).then(() => {
+          backgroundHTML.style.backgroundImage = 'url(' + background_url + ')';
           this.changeRef.markForCheck();
         });
-        
+
         this.changeRef.markForCheck();
       });
     }));
   }
 
-  showUnit(id: any){
+  showUnit(id: any) {
     this.router.navigate(['unit', this.data.id,  id ]);
   }
 
-  lessonExam(id: any){
+  lessonExam(id: any) {
     this.router.navigate(['quiz', this.data.id ]);
   }
 
-  ngOnDestroy(){
+  ngOnDestroy() {
     this.subscriptions.forEach(element => {
       element.unsubscribe();
     });
-    
+
     /* let backgroundHTML:any = document.getElementsByClassName('background')[0];
     backgroundHTML.style.backgroundImage = 'none'; */
   }

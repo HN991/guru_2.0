@@ -9,8 +9,8 @@ export class LoginTestingPage {
         return browser.get('/');
     }
 
-    getUserImage(){
-        let until = protractor.ExpectedConditions;
+    getUserImage() {
+        const until = protractor.ExpectedConditions;
         browser.wait(until.presenceOf(element(by.css('button.btn-chapter'))), 5000, 'Element taking too long to appear in the DOM');
         return element(by.id('user-icon'));
     }

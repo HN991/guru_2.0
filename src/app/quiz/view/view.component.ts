@@ -14,45 +14,46 @@ export class QuizViewComponent implements OnInit {
   @Output() callBack: EventEmitter<Object> = new EventEmitter();
   @ViewChildren('options') options: QueryList<MatCheckboxModule>;
   pattern: Array<Number>;
-  qnumber = ""
+  qnumber = ''
 
-  constructor(public changeRef:ChangeDetectorRef){}
+  constructor(public changeRef: ChangeDetectorRef) {}
 
   ngOnInit() {
-    setTimeout(()=>{
+    setTimeout(() => {
       this.pattern = [];
       this.options.toArray().forEach((elem: any) => {
           elem.checked = false;
       });
-      
-      if (this.question && this.question.isAnswered) 
+
+      if (this.question && this.question.isAnswered) {
         this.question.userAnswer.forEach((element) => {
-          this.options.toArray().forEach((elem:any) => {
+          this.options.toArray().forEach((elem: any) => {
             if (element == elem.value) {
               elem.checked = true;
             }
           });
         });
+      }
     });
   }
 
-  checkMyChild(i){
-    let o:MatCheckbox = <MatCheckbox>this.options.toArray()[i]
+  checkMyChild(i) {
+    const o: MatCheckbox = <MatCheckbox>this.options.toArray()[i]
     o.checked = !o.checked;
-    this.doChange({source:o});
+    this.doChange({source: o});
   }
 
-  doChange(event){
-    if (this.question.reviewMode) return;    
-    let target = event.source;
-    let checkedIndex = parseInt(target.value);
-    if (this.question.type == 'checkbox'){
-      if (target.checked){
+  doChange(event) {
+    if (this.question.reviewMode) { return; }
+    const target = event.source;
+    const checkedIndex = parseInt(target.value);
+    if (this.question.type == 'checkbox') {
+      if (target.checked) {
         this.question.userAnswer.push(checkedIndex);
         this.pattern.push(checkedIndex);
-      }else{
-        let index = this.question.userAnswer.indexOf(checkedIndex);
-        if (index > -1){
+      } else {
+        const index = this.question.userAnswer.indexOf(checkedIndex);
+        if (index > -1) {
           this.question.userAnswer.splice(index, 1);
         }
       }
@@ -66,19 +67,19 @@ export class QuizViewComponent implements OnInit {
     this.question.isAnswered = true;
   }
 
-  submitAnswer(){
+  submitAnswer() {
     this.question.lock = true;
     this.question.pattern = this.pattern;
     this.callBack.emit('submit');
   }
 
-  goPrev(){
+  goPrev() {
     this.callBack.emit('prev');
   }
-  goNext(){
+  goNext() {
     this.callBack.emit('next');
   }
-  goQuest(id){
+  goQuest(id) {
     this.callBack.emit(id);
   }
 

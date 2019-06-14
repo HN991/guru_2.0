@@ -43,7 +43,7 @@ export class SidebarComponent implements AfterViewInit {
     ) {
   }
 
-  ngOnInit(){
+  ngOnInit() {
     this.subscriptions.push(this.pageService.route.subscribe(val => {
       this.updateChapterList();
     }));
@@ -51,7 +51,7 @@ export class SidebarComponent implements AfterViewInit {
 
   ngAfterViewInit() {
     this.updateChapterList();
-    this.subscriptions.push( ChapterListService.events.subscribe(event =>{
+    this.subscriptions.push( ChapterListService.events.subscribe(event => {
       if (event == ChapterListService.EVENT_KNOWLEDGE_UPDATED) {
         this.updateChapterList();
       };
@@ -60,7 +60,7 @@ export class SidebarComponent implements AfterViewInit {
 
   updateChapterList() {
     console.log('updateChapterList');
-    ChapterListService.AllChapters().then((chaps: List<Chapter>)=> {
+    ChapterListService.AllChapters().then((chaps: List<Chapter>) => {
       this.chapters = chaps;
       this.ChapterList.update();
       const pageData: string[] = this.pageService.getCurrentPageData();
@@ -71,19 +71,19 @@ export class SidebarComponent implements AfterViewInit {
         this.selectedChapter = undefined;
       }
 
-      if (pageData[0] == 'chapter' || pageData[0] == 'unit'){
-        ChapterListService.getChapterById(Number(pageData[1])).then(chapter=>{
-          //this.iconService.buildUnitIcon(chapter.icon);
+      if (pageData[0] == 'chapter' || pageData[0] == 'unit') {
+        ChapterListService.getChapterById(Number(pageData[1])).then(chapter => {
+          // this.iconService.buildUnitIcon(chapter.icon);
           this.selectedChapter = chapter;
           this.units = chapter.units;
-          //this.UnitList.update();
+          // this.UnitList.update();
           if (pageData[0] == 'unit') {
-            ChapterListService.getUnitById(chapter.id, Number(pageData[2])).then(u=>{
+            ChapterListService.getUnitById(chapter.id, Number(pageData[2])).then(u => {
                 this.selectedUnit = u
                 this.changeRef.markForCheck();
               }
             )
-          } else this.changeRef.markForCheck();
+          } else { this.changeRef.markForCheck(); }
         });
       }
 
@@ -97,19 +97,19 @@ export class SidebarComponent implements AfterViewInit {
     });
   }
 
-  unitClick(id: Number){
+  unitClick(id: Number) {
     this.router.navigate(['unit', this.selectedChapter.id, id]);
   }
 
-  chapterClick(id: Number){
+  chapterClick(id: Number) {
     this.router.navigate(['chapter', id]);
   }
 
-  openChaptersPanel(){
+  openChaptersPanel() {
     this.courses.open();
   }
 
-  finalExam(){
+  finalExam() {
     this.router.navigate(['quiz']);
   }
 }

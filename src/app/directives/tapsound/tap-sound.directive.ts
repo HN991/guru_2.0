@@ -11,17 +11,17 @@ export class TapSoundDirective {
 
   constructor(private soundService: SoundService) {
     this.sound = new Audio();
-    if(this.tapSound == undefined){
-      this.tapSound = "click1";
+    if (this.tapSound == undefined) {
+      this.tapSound = 'click1';
     }
-    this.sound.src = 'assets/sounds/' + this.tapSound + ".mp3";
+    this.sound.src = 'assets/sounds/' + this.tapSound + '.mp3';
     this.sound.load();
   }
 
   @HostListener('click') onMouseClick() {
-    console.log("tapSound: " + this.tapSound);
-    if(this.tapSound == ""){
-      this.tapSound = "click1";
+    console.log('tapSound: ' + this.tapSound);
+    if (this.tapSound == '') {
+      this.tapSound = 'click1';
     }
     this.soundService.play(this.tapSound);
   }

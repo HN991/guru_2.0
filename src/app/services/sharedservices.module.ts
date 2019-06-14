@@ -8,7 +8,7 @@ import { TextbookService } from './textbook.service';
   ],
   declarations: []
 })
-export class SharedservicesModule { 
+export class SharedservicesModule {
    static forRoot() {
     return {
       ngModule: SharedservicesModule,

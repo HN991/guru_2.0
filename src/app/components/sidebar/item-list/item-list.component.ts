@@ -11,26 +11,26 @@ import { UserdbService } from '../../../services/userdb.service';
 export class ItemListComponent implements OnInit {
 
   @Input() items: List<any>;
-  @Input() selected:any;
-  @Input() icon:boolean;
-  @Input() elementID:string;
+  @Input() selected: any;
+  @Input() icon: boolean;
+  @Input() elementID: string;
 
   @Output() itemClicked = new EventEmitter();
 
-  constructor(private changeRef:ChangeDetectorRef, private userDB:UserdbService) { 
-    userDB.knowledgeEvents.subscribe(r=>{
-      this.changeRef.markForCheck();      
+  constructor(private changeRef: ChangeDetectorRef, private userDB: UserdbService) {
+    userDB.knowledgeEvents.subscribe(r => {
+      this.changeRef.markForCheck();
     });
   }
 
   ngOnInit() {
   }
 
-  update(){
+  update() {
     this.changeRef.markForCheck();
   }
 
-  itemClick(id){
+  itemClick(id) {
     this.itemClicked.emit(id);
   }
 }

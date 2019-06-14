@@ -20,12 +20,12 @@ export class OverlayNotepadComponent implements OnInit {
   units: string;
   lesson: string;
   slide: string;
-  text: string = "";
+  text = '';
   subscriptions = [];
   @Input() data: any;
   @Output() callBack: EventEmitter < Object > = new EventEmitter;
   @Input() loaded = false;
-  //@ViewChild('mdgroup', {static: false}) mdgroup: MdButtonToggleGroup;
+  // @ViewChild('mdgroup', {static: false}) mdgroup: MdButtonToggleGroup;
 
   type = 'textbook';
 
@@ -79,6 +79,11 @@ export class OverlayNotepadComponent implements OnInit {
   c_unit = 0;
   c_lesson = 0;
 
+  prev;
+  curXPos = 0;
+  curYPos = 0;
+  curDown = false;
+
   constructor(
     private changeRef: ChangeDetectorRef,
     private textbookService: TextbookService,
@@ -91,7 +96,7 @@ export class OverlayNotepadComponent implements OnInit {
 
     this.subscriptions.push(this.textbookService.onColorChange.subscribe(c => {
       this.color = c;
-      this.changeRef.markForCheck();      
+      this.changeRef.markForCheck();
     }));
 
     this.subscriptions.push(this.textbookService.event.subscribe(type => {
@@ -122,16 +127,17 @@ export class OverlayNotepadComponent implements OnInit {
           this.activate_brush(null);
           break;
       }
-      this.changeRef.markForCheck();      
+      this.changeRef.markForCheck();
     }));
 
     const pageData = this.pageService.getCurrentPageData();
     this.c_chapter = Number(pageData[1]);
     this.c_unit = Number(pageData[2]);
-    if (pageData[3] !== undefined && Number(pageData[3]) > 0 && Number(pageData[3]) < 1000 ) 
+    if (pageData[3] !== undefined && Number(pageData[3]) > 0 && Number(pageData[3]) < 1000 ) {
       this.c_lesson = Number(pageData[3]);
-    else
+    } else {
       this.c_lesson = 0;
+    }
   }
 
   ngOnDestroy() {
@@ -199,12 +205,13 @@ export class OverlayNotepadComponent implements OnInit {
     this.loaded = true;
       let lines;
       this.lines = [];
-    this.userDB.get(this.store).then((result:any) => {
-        if (result.value) lines = JSON.parse(result.value);
-        if (result.width && result.height)
-          //this.scaleX = Math.min(this.canvas.width,result.width)/Math.max(this.canvas.width,result.width);
-          //this.scaleY = Math.min(this.canvas.height,result.height)/Math.max(this.canvas.height,result.height);
-        if (lines != '') this.lines = lines;
+    this.userDB.get(this.store).then((result: any) => {
+        if (result.value) { lines = JSON.parse(result.value); }
+        if (result.width && result.height) {
+          // this.scaleX = Math.min(this.canvas.width,result.width)/Math.max(this.canvas.width,result.width);
+          // this.scaleY = Math.min(this.canvas.height,result.height)/Math.max(this.canvas.height,result.height);
+        if (lines != '') { this.lines = lines;
+        } }
         this.redrawLines();
       }, error => {
         console.log(error);
@@ -253,17 +260,12 @@ export class OverlayNotepadComponent implements OnInit {
   }
 
   increaseBrush() {
-    if (this.currentLineWidth < 70) this.currentLineWidth += 5;
+    if (this.currentLineWidth < 70) { this.currentLineWidth += 5; }
   }
 
   decreaseBrush() {
-    if (this.currentLineWidth > 20) this.currentLineWidth -= 5;
+    if (this.currentLineWidth > 20) { this.currentLineWidth -= 5; }
   }
-
-  prev;
-  curXPos = 0;
-  curYPos = 0;
-  curDown = false;
   canvasMousedown(e) {
     const mousePos = this.getMousePos(this.canvas, e);
     if (this.scrollable) {
@@ -306,16 +308,16 @@ export class OverlayNotepadComponent implements OnInit {
     const mousePos = this.getMousePos(this.canvas, e);
     if (this.scrollable) {
       if (this.curDown === true) {
-        //this.canvas_wrapper.scrollTop = document.body.scrollLeft + (this.curXPos - e.pageX);
+        // this.canvas_wrapper.scrollTop = document.body.scrollLeft + (this.curXPos - e.pageX);
         this.canvas_wrapper.scrollTop = this.canvas_wrapper.scrollTop + (this.curYPos - mousePos.y);
       }
       return;
     }
-    if (!this.isDrawing) return;
+    if (!this.isDrawing) { return; }
 
     this.lines[this.lines.length - 1].points = this.points;
 
-    //this.redrawLines();
+    // this.redrawLines();
 
     const rawDist = this.lineDistance(mousePos.x, mousePos.y, this.prev.x, this.prev.y);
     const smoothingFactor = Math.min(0.87, 0.85 + (rawDist - 60) / 3000);
@@ -446,7 +448,7 @@ export class OverlayNotepadComponent implements OnInit {
 
     this.ctx.closePath();
 
-    this.changeRef.markForCheck();    
+    this.changeRef.markForCheck();
   }
 
   lineDistance(x1, y1, x2, y2) {
@@ -465,7 +467,7 @@ export class OverlayNotepadComponent implements OnInit {
     this.ctx.clearRect(0, 0, this.ctx.canvas.width, this.ctx.canvas.height);
     this.ctxImage.drawImage(this.img,
       this.canvas_rect.x, this.canvas_rect.y, this.canvas_rect.width, this.canvas_rect.height);
-    this.changeRef.markForCheck();      
+    this.changeRef.markForCheck();
   }
 
   colorBoxClick(event) {
@@ -483,17 +485,17 @@ export class OverlayNotepadComponent implements OnInit {
 
     this.textbookService.setColor(c);
 
-    //_t.classList.contains("erase") ? this.GCO = "xor" : this.GCO = "multiply";
+    // _t.classList.contains("erase") ? this.GCO = "xor" : this.GCO = "multiply";
   }
 
   redo() {
-    if (this.undos.length > 0) this.lines[this.lines.length] = this.undos.pop();
+    if (this.undos.length > 0) { this.lines[this.lines.length] = this.undos.pop(); }
     this.redrawLines();
     this.save();
   }
 
   undo() {
-    if (this.lines.length > 0) this.undos[this.undos.length] = this.lines.pop();
+    if (this.lines.length > 0) { this.undos[this.undos.length] = this.lines.pop(); }
     this.redrawLines();
     this.save();
   }

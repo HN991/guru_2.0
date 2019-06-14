@@ -12,13 +12,13 @@ export class FooterComponent implements OnInit {
   @Output() callBack: EventEmitter<Object> = new EventEmitter();
   @Input() call: EventEmitter<Object> = new EventEmitter();
   numbers = [];
-  start= 0;
-  count= 10;
+  start = 0;
+  count = 10;
 
   constructor() {
     this.call.subscribe(val => {
       const v: any = JSON.parse(val);
-      if (v.key == 'update'){
+      if (v.key == 'update') {
         this.start = v.value;
         this.updateNumbers();
       }
@@ -29,29 +29,29 @@ export class FooterComponent implements OnInit {
 
   }
 
-  updateNumbers(){
+  updateNumbers() {
     this.numbers = [];
     const max = this.quizCount;
-    //let max = Math.min(this.count, this.start+this.quizCount);
-    //max = Math.min(max, this.quizCount);
-    for (let i = 1; i < max; i++){
+    // let max = Math.min(this.count, this.start+this.quizCount);
+    // max = Math.min(max, this.quizCount);
+    for (let i = 1; i < max; i++) {
       this.numbers.push(i);
     }
   }
 
-  showQuestion(number){
+  showQuestion(number) {
     this.currentQuiz = number;
     this.callBack.emit(number);
   }
 
-  goPrev(){
-    if (this.currentQuiz == 1) return;
+  goPrev() {
+    if (this.currentQuiz == 1) { return; }
     this.currentQuiz--;
     this.callBack.emit(this.currentQuiz);
   }
 
-  goNext(){
-    if (this.currentQuiz == this.quizCount - 1) return;
+  goNext() {
+    if (this.currentQuiz == this.quizCount - 1) { return; }
     this.currentQuiz++;
     this.callBack.emit(this.currentQuiz);
   }

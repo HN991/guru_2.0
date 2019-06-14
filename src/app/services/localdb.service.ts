@@ -9,7 +9,7 @@ export class localDB extends PouchDBService {
 
   constructor() {
     super();
-    this.databaseName = window['grade'] + "_" + environment.lang + "_"+window['subject'];
+    this.databaseName = window['grade'] + '_' + environment.lang + '_' + window['subject'];
     this.dbReadOnly = false;
     this.init();
   }
@@ -20,11 +20,11 @@ export class localDB extends PouchDBService {
     return new Promise((resolve, reject) => {
       if (localDB.instance === undefined && this.callOnce == false) {
         localDB.instance = new localDB();
-        localDB.instance.get('settings').then((response:any) => {
+        localDB.instance.get('settings').then((response: any) => {
           AppDefaultsService.RemoteSettings = response;
           AppDefaultsService.knowledge_colors = response.knowledge_colors;
-        }).catch(r=>{
-          //console.log('data load failed');
+        }).catch(r => {
+          // console.log('data load failed');
         });
 
         resolve(localDB.instance);
@@ -50,5 +50,5 @@ export class localDB extends PouchDBService {
       });
     }); */
   }
-   
+
 }

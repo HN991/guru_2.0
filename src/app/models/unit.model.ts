@@ -12,7 +12,7 @@ export class Unit {
         this._data = Map<string, any>(data);
     }
 
-    get id(){
+    get id() {
         return <number> this._data.get('id');
     }
 
@@ -20,8 +20,8 @@ export class Unit {
         return new Unit(this._data.set('id', value));
     }
 
-    get name(){
-        //console.log('Get', this._data);
+    get name() {
+        // console.log('Get', this._data);
         return <string> this._data.get('name');
     }
 
@@ -29,7 +29,7 @@ export class Unit {
         return new Unit(this._data.set('name', value));
     }
 
-    get color(){
+    get color() {
         return <string> this._data.get('color');
     }
 
@@ -37,7 +37,7 @@ export class Unit {
         return new Unit(this._data.set('color', value));
     }
 
-    get knowledge(){
+    get knowledge() {
         return <number> this._data.get('knowledge');
     }
 
@@ -45,7 +45,7 @@ export class Unit {
         return new Unit(this._data.set('knowledge', value));
     }
 
-    get knowledgeColor(){
+    get knowledgeColor() {
         return <string> this._data.get('knowledgeColor');
     }
 
@@ -53,7 +53,7 @@ export class Unit {
         return new Unit(this._data.set('knowledgeColor', value));
     }
 
-    get complete(){
+    get complete() {
         return <boolean> this._data.get('complete');
     }
 
@@ -61,7 +61,7 @@ export class Unit {
         return new Unit(this._data.set('complete', value));
     }
 
-    get completeColor(){
+    get completeColor() {
         return <string> this._data.get('completeColor');
     }
 
@@ -69,27 +69,27 @@ export class Unit {
         return new Unit(this._data.set('completeColor', value));
     }
 
-    get lessons(){
+    get lessons() {
         return <List<Lesson>> this._data.get('lessons');
     }
-    
+
     setLessons(value: List<Lesson>) {
         return new Unit(this._data.set('lessons', value));
     }
 
-    get free(){
+    get free() {
         return <boolean> this._data.get('free');
     }
 
-    get price(){
+    get price() {
         return <String> this._data.get('price');
     }
 
-    get courseid(){
+    get courseid() {
         return <String> this._data.get('courseid');
     }
 
-    get period(){
+    get period() {
         return <String> this._data.get('period');
     }
 }

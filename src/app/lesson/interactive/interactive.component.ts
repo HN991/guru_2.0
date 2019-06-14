@@ -1,5 +1,5 @@
 import { Component, Input, Output, EventEmitter, ChangeDetectionStrategy, ChangeDetectorRef,
-  OnInit, AfterViewInit, OnDestroy, ViewChild, ElementRef ,ComponentFactoryResolver} from '@angular/core';
+  OnInit, AfterViewInit, OnDestroy, ViewChild, ElementRef , ComponentFactoryResolver} from '@angular/core';
 import { Headers, Http }                from '@angular/http';
 
 import { InteractiveDBService }  from '../../services/interactive.dbservice.service';
@@ -16,11 +16,11 @@ import { LearningPointsService }                 from './../../services/learning
   selector: 'app-interactive',
   templateUrl: './interactive.component.html',
   styleUrls: ['./interactive.component.scss'],
-  //changeDetection: ChangeDetectionStrategy.OnPush
+  // changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class InteractiveComponent implements ContentComponentInterface, OnDestroy {
   @Input() data: any;
-  questionnumber :number=0;
+  questionnumber = 0;
   // @Input() c_chapter;
   // @Input() c_unit;
   // @Input() c_lesson;
@@ -31,19 +31,19 @@ export class InteractiveComponent implements ContentComponentInterface, OnDestro
   subscriptions = [];
   currentModule;
   loaded = false;
-  private currentComponent:any;
+  private currentComponent: any;
 
-  //private questionBankService: InteractiveDBService;
+  // private questionBankService: InteractiveDBService;
 
-  constructor(public http: Http, 
-    private changeRef:ChangeDetectorRef,
+  constructor(public http: Http,
+    private changeRef: ChangeDetectorRef,
     private _componentFactoryResolver: ComponentFactoryResolver,
     private interactiveDBService: InteractiveDBService,
     private learningPointsService: LearningPointsService) { }
 
   ngOnInit() {
     console.log(this.data);
-    setTimeout(()=>{this.callBack.emit({loaded:true});});
+    setTimeout(() => {this.callBack.emit({loaded: true}); });
     this.loadInteractive();
   }
 
@@ -66,50 +66,50 @@ export class InteractiveComponent implements ContentComponentInterface, OnDestro
     this.changeRef.markForCheck();
   }
 
-  loadInteractive(){
+  loadInteractive() {
       console.log('Found Interactive');
       this.interactiveDBService.find(this.data.c_chapter, this.data.c_unit, this.data.c_lesson, this.data.currentSlide)
       .then((res: any) => {
         console.log(res);
         const quizes = res.docs;
 
-        if (quizes && quizes.length > 0){
+        if (quizes && quizes.length > 0) {
 
-          //pick a random one
-        
-          let quiz:any= quizes[this.questionnumber];
-          let count=0;
-          if(this.data.data.count <quizes.length){
-                count=this.data.data.count;
-          }else{
-                count=quizes.length;
+          // pick a random one
+
+          const quiz: any = quizes[this.questionnumber];
+          let count = 0;
+          if (this.data.data.count < quizes.length) {
+                count = this.data.data.count;
+          } else {
+                count = quizes.length;
           }
 
-          if(count==1 ){
-                    quiz.data.next=true;
-                    quiz.data.back=true;
-          }else{
-                    if((count-1)==this.questionnumber){
-                      quiz.data.next=true;
-                    }else{
-                      quiz.data.next=false;
+          if (count == 1 ) {
+                    quiz.data.next = true;
+                    quiz.data.back = true;
+          } else {
+                    if ((count - 1) == this.questionnumber) {
+                      quiz.data.next = true;
+                    } else {
+                      quiz.data.next = false;
                     }
-                    if(0==this.questionnumber){
-                      quiz.data.back=true;
-                    }else{
-                      quiz.data.back=false;
+                    if (0 == this.questionnumber) {
+                      quiz.data.back = true;
+                    } else {
+                      quiz.data.back = false;
                     }
-                  
+
           }
-         
-          quiz.data.review =true;
-          if (quiz.qtype == "mcq"){
+
+          quiz.data.review = true;
+          if (quiz.qtype == 'mcq') {
             this.currentModule = this.loadComponent(new ContentItem(McqComponent, quiz.data));
-          } else if (quiz.qtype == "dnd"){
+          } else if (quiz.qtype == 'dnd') {
             this.currentModule = this.loadComponent(new ContentItem(DragAndDropComponent, quiz.data));
-          }else if (quiz.qtype == "yesno"){
+          } else if (quiz.qtype == 'yesno') {
             this.currentModule = this.loadComponent(new ContentItem(YesNoType2Component, quiz.data));
-          }else if (quiz.qtype == "shortanswer"){ 
+          } else if (quiz.qtype == 'shortanswer') {
             this.currentModule = this.loadComponent(new ContentItem(ShortAnswerComponent, quiz.data));
           }
           this.learningPointsService.addPoints(LearningPointsService.EVENT_ADAPTIVE_QUESTION_ATTEMPT);
@@ -117,36 +117,36 @@ export class InteractiveComponent implements ContentComponentInterface, OnDestro
 
         }
         this.changeRef.markForCheck();
-    
-      }).catch(r=>console.log(r));
+
+      }).catch(r => console.log(r));
   }
 
-  viewCallBack(_data){
+  viewCallBack(_data) {
 
     if (_data.result == true) {
-         if(this.data.data.count-1>this.questionnumber){
+         if (this.data.data.count - 1 > this.questionnumber) {
           this.questionnumber++;
            this.loadInteractive()
       }
     } else if (_data.result == false) {
-         if(this.data.data.count-1>this.questionnumber){
+         if (this.data.data.count - 1 > this.questionnumber) {
           this.questionnumber++;
            this.loadInteractive()
         }
-    }else if (_data == 'next') {
-         if(this.data.data.count-1>this.questionnumber){
+    } else if (_data == 'next') {
+         if (this.data.data.count - 1 > this.questionnumber) {
           this.questionnumber++;
            this.loadInteractive()
         }
-    }else if (_data == 'back') {
-      
-         if(0<this.questionnumber){
+    } else if (_data == 'back') {
+
+         if (0 < this.questionnumber) {
            this.questionnumber--;
            this.loadInteractive()
         }
     } else if (_data == 'end') {
         this.callBack.emit('end');
-    }else {
+    } else {
       this.loaded = (_data && _data.loaded);
     }
     this.changeRef.markForCheck();

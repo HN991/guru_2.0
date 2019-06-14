@@ -10,7 +10,7 @@ export class Lesson {
         this._data = Map<string, any>(data);
     }
 
-    get id(){
+    get id() {
         return <number> this._data.get('id');
     }
 
@@ -18,8 +18,8 @@ export class Lesson {
         return new Lesson(this._data.set('id', value));
     }
 
-    get name(){
-        //console.log('Get', this._data);
+    get name() {
+        // console.log('Get', this._data);
         return <string> this._data.get('name');
     }
 
@@ -27,7 +27,7 @@ export class Lesson {
         return new Lesson(this._data.set('name', value));
     }
 
-    get color(){
+    get color() {
         return <string> this._data.get('icon');
     }
 
@@ -35,7 +35,7 @@ export class Lesson {
         return new Lesson(this._data.set('icon', value));
     }
 
-    get exam(){
+    get exam() {
         return <any> this._data.get('exam');
     }
 
@@ -43,7 +43,7 @@ export class Lesson {
         return new Lesson(this._data.set('exam', value));
     }
 
-    get shortnote(){
+    get shortnote() {
         return <number> this._data.get('shortnote');
     }
 
@@ -51,7 +51,7 @@ export class Lesson {
         return new Lesson(this._data.set('shortnote', value));
     }
 
-    get textbook(){
+    get textbook() {
         return <number> this._data.get('textbook');
     }
 
@@ -59,7 +59,7 @@ export class Lesson {
         return new Lesson(this._data.set('textbook', value));
     }
 
-    get marks(){
+    get marks() {
         return <number> this._data.get('marks');
     }
 
@@ -67,7 +67,7 @@ export class Lesson {
         return new Lesson(this._data.set('marks', value));
     }
 
-    get knowledge(){
+    get knowledge() {
         return <number> this._data.get('knowledge');
     }
 
@@ -75,7 +75,7 @@ export class Lesson {
         return new Lesson(this._data.set('knowledge', value));
     }
 
-    get knowledgeColor(){
+    get knowledgeColor() {
         return <string> this._data.get('knowledgeColor');
     }
 
@@ -83,7 +83,7 @@ export class Lesson {
         return new Lesson(this._data.set('knowledgeColor', value));
     }
 
-    get activity(){
+    get activity() {
         return <boolean> this._data.get('activity');
     }
 
@@ -91,7 +91,7 @@ export class Lesson {
         return new Lesson(this._data.set('activity', value));
     }
 
-    get hide(){
+    get hide() {
         return <boolean> this._data.get('hide');
     }
 
@@ -99,7 +99,7 @@ export class Lesson {
         return new Lesson(this._data.set('hide', value));
     }
 
-    get content(){
+    get content() {
         return <Array<any>> this._data.get('content');
     }
 
@@ -107,15 +107,15 @@ export class Lesson {
         return new Lesson(this._data.set('content', value));
     }
 
-    get disabled(){
+    get disabled() {
         return <boolean> this._data.get('disabled');
     }
 
-    setDisabled(value:boolean) {
+    setDisabled(value: boolean) {
         return new Lesson(this._data.set('disabled', value));
     }
 
-    get free(){
+    get free() {
         return <boolean> this._data.get('free');
     }
 

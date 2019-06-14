@@ -30,61 +30,63 @@ import { Common } from '../../services/common';
   selector: 'app-header-comp',
   templateUrl: './header.html',
   styleUrls: ['./header.scss'],
-  changeDetection:ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class HeaderComponent {
-  @Input()data : any = {
+  @Input()data: any = {
     settings: {
       name: '',
       subname: ''
     }
   };
-  @Output()callBack : EventEmitter < any > = new EventEmitter();
+  @Output()callBack: EventEmitter < any > = new EventEmitter();
   current_page = 'home';
   pageData;
   pageTitle = '';
-  breadCrumb : any[] = [];
+  breadCrumb: any[] = [];
 
-  c_chapter : number;
-  c_unit : number;
-  c_lesson : number;
+  c_chapter: number;
+  c_unit: number;
+  c_lesson: number;
 
 
   private subscriptions = [];
 
   color;
   colorPalette = ['255,000,000', '190,000,255', '255,255,000', '000,090,255', '020,255,000'];
-  largeHeader : boolean;
-  overlayNotpadst : boolean = false;
+  largeHeader: boolean;
+  overlayNotpadst = false;
   @Input()_height = 50;
   @Input()public realHeight = 50;
-  @ViewChild('colorselect', {static: false})colorSelect : MatSelect;
-  @ViewChild('pencil', {static: false})pencil : MatButtonToggle;
-  @ViewChild('brush', {static: false})brush : MatButtonToggle;
-  @ViewChild('erase', {static: false})erase : MatButtonToggle;
-  @ViewChild('hand', {static: false})hand : MatButtonToggle;
+  @ViewChild('colorselect', {static: false})colorSelect: MatSelect;
+  @ViewChild('pencil', {static: false})pencil: MatButtonToggle;
+  @ViewChild('brush', {static: false})brush: MatButtonToggle;
+  @ViewChild('erase', {static: false})erase: MatButtonToggle;
+  @ViewChild('hand', {static: false})hand: MatButtonToggle;
 
-  showBack : Boolean = false;
-  showDownload : Boolean = false;
-  showAddNote:boolean = true;
-  showShare : Boolean = false;
-  user : User;
+  showBack: Boolean = false;
+  showDownload: Boolean = false;
+  showAddNote = true;
+  showShare: Boolean = false;
+  user: User;
   profileImage;
 
+  view: boolean;
+
   constructor(
-    private zone : NgZone,
-    private bookmarkService : BookmarkService,
-    private tagsService : TagsService,
-    private pageService : PageService,
-    private iconService : IconService,
-    private textbookService : TextbookService,
-    private _location : Location,
-    private router : Router,
-    private dialog : MatDialog,
-    private overlayNotpadService : OverlayNotpadService,
-    private logginService : LogginService,
-    private changeRef : ChangeDetectorRef,
-    public sanitizer : DomSanitizer,
+    private zone: NgZone,
+    private bookmarkService: BookmarkService,
+    private tagsService: TagsService,
+    private pageService: PageService,
+    private iconService: IconService,
+    private textbookService: TextbookService,
+    private _location: Location,
+    private router: Router,
+    private dialog: MatDialog,
+    private overlayNotpadService: OverlayNotpadService,
+    private logginService: LogginService,
+    private changeRef: ChangeDetectorRef,
+    public sanitizer: DomSanitizer,
     public messageService: MessageService) {
 
     this.color = this.colorPalette[0];
@@ -105,21 +107,21 @@ export class HeaderComponent {
         }, 100);
       }
 
-      if (this.current_page === 'textbook'){
+      if (this.current_page === 'textbook') {
         this.showDownload = true;
       }
 
       this.showAddNote = true;
-      if (this.current_page === 'shortnote'){
+      if (this.current_page === 'shortnote') {
         this.showAddNote = false;
       }
 
-      let pdata = this.pageService.getCurrentPageData();
+      const pdata = this.pageService.getCurrentPageData();
       this.c_chapter = Number(pdata[1]);
       this.c_unit = Number(pdata[2]);
       if (pdata[3] !== undefined) {
         this.c_lesson = Number(pdata[3]);
-      } else this.c_lesson = undefined;
+      } else { this.c_lesson = undefined; }
 
       this.changeRef.markForCheck();
 
@@ -141,11 +143,11 @@ export class HeaderComponent {
       });
     }));
 
-    //----
+    // ----
     this.iconService.addSvgIcon('s_exam', 'assets/icons/s_test.svg');
     this.iconService.addSvgIcon('s_lesson', 'assets/icons/s_lesson-section.svg');
     this.iconService.addSvgIcon('s_shortnotes', 'assets/icons/s_shortnotes.svg');
-    //this.iconService.addSvgIcon('s_textbook', 'assets/icons/s_textbook.svg');
+    // this.iconService.addSvgIcon('s_textbook', 'assets/icons/s_textbook.svg');
     this.iconService.addSvgIcon('s_acti', 'assets/icons/s_acti.svg');
 
     this.iconService.addSvgIcon('tb_bookmark', 'assets/icons/tb_bookmark.svg');
@@ -163,7 +165,7 @@ export class HeaderComponent {
     this.iconService.addSvgIcon('download', 'assets/icons/download.svg');
     this.iconService.addSvgIcon('share', 'assets/icons/share.svg');
 
-    this.logginService.getUser().then((u : User) => {
+    this.logginService.getUser().then((u: User) => {
       this.user = u;
       this.profileImage = u.image;
       this.changeRef.markForCheck();
@@ -181,33 +183,34 @@ export class HeaderComponent {
   }
 
   ngAfterViewInit() {
-    let _breadcrumb = <HTMLDivElement>document.getElementsByClassName('breadcrumb')[0];
-    let _left_btnset = <HTMLDivElement>document.getElementsByClassName('left-btnset')[0];
-    let _other_buttons = <HTMLDivElement>document.getElementsByClassName('other_buttons')[0];
+    const _breadcrumb = <HTMLDivElement>document.getElementsByClassName('breadcrumb')[0];
+    const _left_btnset = <HTMLDivElement>document.getElementsByClassName('left-btnset')[0];
+    const _other_buttons = <HTMLDivElement>document.getElementsByClassName('other_buttons')[0];
 
-    if (environment.lang == 'ti'){
+    if (environment.lang == 'ti') {
       _other_buttons.classList.add('ti');
     }
 
-    _breadcrumb.style.width = (window.innerWidth - (_left_btnset.clientWidth + _other_buttons.clientWidth) + "px");
+    _breadcrumb.style.width = (window.innerWidth - (_left_btnset.clientWidth + _other_buttons.clientWidth) + 'px');
   }
 
   updateColorBox() {
     setTimeout(() => {
-      //default select
+      // default select
       /* if (this.pencil.checked)
         this.optbtn_activate('pencil');
       else */
-      if (this.brush.checked)
+      if (this.brush.checked) {
         this.optbtn_activate('brush');
-      else if (this.erase.checked)
+      } else if (this.erase.checked) {
         this.optbtn_activate('eraser');
-      else if (this.hand.checked)
+ } else if (this.hand.checked) {
         this.optbtn_activate('scroll');
-      else
+ } else {
         this.brush.checked = true;
+ }
 
-      let o : any = document
+      const o: any = document
         .getElementById('optionButtons')
         .getElementsByClassName('mat-select-value-text')[0];
       this.color = this.colorPalette[0];
@@ -215,7 +218,7 @@ export class HeaderComponent {
         o.style.backgroundColor = `rgb(${this.color})`;
         this.subscriptions.push(this.colorSelect.change.subscribe((e) => {
           console.log(e);
-          if (o) o.style.backgroundColor = `rgb(${e.value})`;
+          if (o) { o.style.backgroundColor = `rgb(${e.value})`; }
           this.textbookService.setColor(e.value);
           this.changeRef.markForCheck();
         }));
@@ -235,11 +238,9 @@ export class HeaderComponent {
   }
 
   home() {
-    //this.callBack.emit("home");
+    // this.callBack.emit("home");
     this.router.navigate(['home']);
   }
-
-  view : boolean;
 
   switchView() {
     this.view = !this.view;
@@ -281,7 +282,7 @@ export class HeaderComponent {
   }
 
   userprofile() {
-    //this.callBack.emit("menu_settings");
+    // this.callBack.emit("menu_settings");
     this.router.navigate(['profile']);
   }
 
@@ -294,18 +295,18 @@ export class HeaderComponent {
   showNotesBookmarks() {}
 
   gotoExam() {
-    let pdata = this.pageService.getCurrentPageData();
+    const pdata = this.pageService.getCurrentPageData();
     this.router.navigate(['quiz', this.c_chapter, this.c_unit, this.c_lesson]);
   }
 
   gotoLesson() {
-    let pdata = this.pageService.getCurrentPageData();
+    const pdata = this.pageService.getCurrentPageData();
     this.router.navigate(['lesson', this.c_chapter, this.c_unit, this.c_lesson]);
   }
 
   gotoShortnotes() {
-    let pdata = this.pageService.getCurrentPageData();
-    let navData = ['shortnote', this.c_chapter, this.c_unit];
+    const pdata = this.pageService.getCurrentPageData();
+    const navData = ['shortnote', this.c_chapter, this.c_unit];
     if (this.c_lesson !== undefined) {
       navData.push(this.c_lesson);
     }
@@ -313,18 +314,18 @@ export class HeaderComponent {
   }
 
   gotoTextBook() {
-    let pdata = this.pageService.getCurrentPageData();
+    const pdata = this.pageService.getCurrentPageData();
     this.router.navigate(['textbook', this.c_chapter, this.c_unit, this.c_lesson]);
   }
 
   gotoActivitiy() {
-    let pdata = this.pageService.getCurrentPageData();
+    const pdata = this.pageService.getCurrentPageData();
     this.router.navigate(['activities', this.c_chapter, this.c_unit, this.c_lesson]);
   }
 
   textbook() {
-    let pdata = this.pageService.getCurrentPageData();
-    //console.log(pdata);
+    const pdata = this.pageService.getCurrentPageData();
+    // console.log(pdata);
     const dialogRef = this.dialog.open(StudenttextbookComponent, {width: '98%'});
     dialogRef.componentInstance.chapter = this.c_chapter;
     dialogRef.componentInstance.units = this.c_unit;
@@ -356,15 +357,15 @@ export class HeaderComponent {
     });
   } */
 
-  showHelp(){
-    let cmpdata = {width:'auto', height:'auto'};
-    if (window['mobilecheck']()){
-      cmpdata.width = "80vw";
+  showHelp() {
+    const cmpdata = {width: 'auto', height: 'auto'};
+    if (window['mobilecheck']()) {
+      cmpdata.width = '80vw';
     } else {
-      cmpdata.height = "80vh";
+      cmpdata.height = '80vh';
     }
     const dialogRef = this.dialog.open(HelpComponent, {});
-    let ds = dialogRef.afterClosed().subscribe(val => {
+    const ds = dialogRef.afterClosed().subscribe(val => {
       if (val) {
 
       }
@@ -372,17 +373,17 @@ export class HeaderComponent {
     });
   }
 
-  showSearch(){
+  showSearch() {
     this.callBack.emit('show_search');
   }
 
-  share(){
-    //this.callBack.emit('share');
-    this.pageService.common.emit({type:'share'})
+  share() {
+    // this.callBack.emit('share');
+    this.pageService.common.emit({type: 'share'})
   }
 
-  downloadTextBook(){
-    window.open("http://www.edupub.gov.lk/BooksDownload.php", "_blank")
+  downloadTextBook() {
+    window.open('http://www.edupub.gov.lk/BooksDownload.php', '_blank')
   }
-  
+
 }

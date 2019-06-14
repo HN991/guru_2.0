@@ -18,7 +18,7 @@ import { MatDialog } from '@angular/material';
 import { ActivateComponent } from '../activate/activate.component';
 import { ActivateService } from '../activate/activate.service';
 
-//import bodymovin    from 'bodymovin';
+// import bodymovin    from 'bodymovin';
 
 @Component({
   selector: 'app-unit',
@@ -31,14 +31,16 @@ export class LessoninfoComponent implements OnInit {
   @Input() selectedLessonId: any;
   @Output() callBack: EventEmitter<any> = new EventEmitter();
   private index: Number = 0;
-  private chapter_id:number;
-  private unit_id:number;
-  lessons:any;
-  activity_disabled:boolean = false;
-  @ViewChild('lessonitem', {static: false}) lesson_item:LessonItemComponent;
+  private chapter_id: number;
+  private unit_id: number;
+  lessons: any;
+  activity_disabled = false;
+  @ViewChild('lessonitem', {static: false}) lesson_item: LessonItemComponent;
 
-  isActivated:boolean = false;
-  activatable_chapter:any;
+  isActivated = false;
+  activatable_chapter: any;
+
+  subscriptions = [];
 
   constructor(
     private viewContainerRef: ViewContainerRef,
@@ -50,22 +52,19 @@ export class LessoninfoComponent implements OnInit {
     private userDB: UserdbService,
     private _mainDB: mainDB,
     private changeRef: ChangeDetectorRef,
-    private learningPointsService:LearningPointsService,
+    private learningPointsService: LearningPointsService,
     public messageService: MessageService,
     public dialog: MatDialog,
     public activateService: ActivateService,
-  )
-    {
+  ) {
     this.subscriptions.push(
-      ChapterListService.events.subscribe(r=>{
-        if (r === ChapterListService.EVENT_KNOWLEDGE_UPDATED){
+      ChapterListService.events.subscribe(r => {
+        if (r === ChapterListService.EVENT_KNOWLEDGE_UPDATED) {
           this.changeRef.markForCheck();
         }
       })
     )
   }
-
-  subscriptions = [];
 
   ngOnInit() {
     this.subscriptions.push(this.route.params.subscribe((value: Params) => {
@@ -80,20 +79,20 @@ export class LessoninfoComponent implements OnInit {
         this.isActivated = data.free === true;
 
         // Check is really activated
-        if (!this.isActivated){
+        if (!this.isActivated) {
 
           this.activatable_chapter = this.data.courseid;
 
           this.activateService.isActivated(this.activatable_chapter)
-          .then((r:boolean)=>{
+          .then((r: boolean) => {
             this.isActivated = r;
             this.initView(data);
-          }).catch(e=>{
+          }).catch(e => {
             this.initView(data);
           });
 
-        } else this.initView(data);
-        if (this.lesson_item){
+        } else { this.initView(data); }
+        if (this.lesson_item) {
           this.lesson_item.lessons = this.lessons;
           this.lesson_item.selected = this.selectedLessonId;
           this.lesson_item.changeRef.markForCheck();
@@ -102,17 +101,17 @@ export class LessoninfoComponent implements OnInit {
     }));
   }
 
-  initView(data){
+  initView(data) {
     this.activity_disabled = true;
     let tmp = List<Lesson>();
-    let hasActivity:boolean;
-    data.lessons.forEach((elem:Lesson) => {
+    let hasActivity: boolean;
+    data.lessons.forEach((elem: Lesson) => {
       hasActivity = false;
-      elem.content.forEach((cont:any) => {
-        if (cont.type == "activity" || cont.type == "interactive"){
+      elem.content.forEach((cont: any) => {
+        if (cont.type == 'activity' || cont.type == 'interactive') {
           this.activity_disabled = false;
         }
-        if (!hasActivity && (cont.type == "activity" || cont.type == "interactive") ){
+        if (!hasActivity && (cont.type == 'activity' || cont.type == 'interactive') ) {
           hasActivity = true;
         }
       });
@@ -124,18 +123,19 @@ export class LessoninfoComponent implements OnInit {
     this.changeRef.markForCheck();
 
     this.selectedLessonId = 0;
-    this.userDB.get(`settings`).then((r:any)=>{
-      if (r[`selectedLesson_${this.chapter_id}_${this.chapter_id}`] != undefined)
+    this.userDB.get(`settings`).then((r: any) => {
+      if (r[`selectedLesson_${this.chapter_id}_${this.chapter_id}`] != undefined) {
         this.selectedLessonId = r[`selectedLesson_${this.chapter_id}_${this.chapter_id}`];
+      }
         this.changeRef.markForCheck();
     });
 
-    let backgroundHTML:any = document.getElementsByClassName('background')[0];
-    //backgroundHTML.style.backgroundImage = 'none';
-    let background_url = 'assets/data/' + this.chapter_id + '/background.jpg';
-    //backgroundHTML.style.backgroundImage = 'url()';
-    Common.isFileExist(this.http, background_url).then(()=> {
-      backgroundHTML.style.backgroundImage = 'url('+ background_url +')';
+    const backgroundHTML: any = document.getElementsByClassName('background')[0];
+    // backgroundHTML.style.backgroundImage = 'none';
+    const background_url = 'assets/data/' + this.chapter_id + '/background.jpg';
+    // backgroundHTML.style.backgroundImage = 'url()';
+    Common.isFileExist(this.http, background_url).then(() => {
+      backgroundHTML.style.backgroundImage = 'url(' + background_url + ')';
       this.changeRef.markForCheck();
     });
 
@@ -147,7 +147,7 @@ export class LessoninfoComponent implements OnInit {
 
   }
 
-  ngOnDestroy(){
+  ngOnDestroy() {
 
     this.subscriptions.forEach(element => {
       element.unsubscribe();
@@ -155,14 +155,14 @@ export class LessoninfoComponent implements OnInit {
 
     if (this.chapter_id == undefined ||
         (this.data == undefined && this.data.id == undefined) ||
-        this.selectedLessonId == undefined ) return;
+        this.selectedLessonId == undefined ) { return; }
 
     this.userDB.get(`settings`)
-    .then((r:any)=>{
+    .then((r: any) => {
       r[`selectedLesson_${this.chapter_id}_${this.data.id}`] = this.selectedLessonId;
       this.userDB.put(`settings`, r)
-    }).catch(()=>{
-      let r={};
+    }).catch(() => {
+      const r = {};
       r[`selectedLesson_${this.chapter_id}_${this.data.id}`] = this.selectedLessonId;
       this.userDB.put(`settings`, r)
     });
@@ -171,19 +171,19 @@ export class LessoninfoComponent implements OnInit {
     backgroundHTML.style.backgroundImage = 'none'; */
   }
 
-  ngAfterViewInit(){
+  ngAfterViewInit() {
     console.log('ngAfterViewInit');
   }
 
-  ngOnChanges(){
+  ngOnChanges() {
     console.log('ngOnChanges');
   }
 
-  ngAfterContentInit(){
+  ngAfterContentInit() {
     console.log('ngAfterContentInit');
   }
 
-  addAnimation(container, path){
+  addAnimation(container, path) {
     const info: any = document.getElementsByClassName('home-lessoninfo')[0];
     const items: any = Array.from(<HTMLCollection>info.getElementsByClassName(container));
     items.forEach(element => {
@@ -198,9 +198,9 @@ export class LessoninfoComponent implements OnInit {
 
   }
 
-  createBreadCrumb(){
+  createBreadCrumb() {
     const bc = [];
-    ChapterListService.getChapterById(this.chapter_id).then(c=>{
+    ChapterListService.getChapterById(this.chapter_id).then(c => {
       bc.push ( {name: c.name, url: `/chapter/${c.id}`} );
       bc.push ({name: this.data.name, url: `/unit/${c.id}/${this.data.id}`});
       this.pageService.updatePageBreadCrumb(bc);
@@ -208,78 +208,78 @@ export class LessoninfoComponent implements OnInit {
     this.changeRef.markForCheck();
   }
 
-  LessonItemClicked(ev){
-    switch (ev[0]){
-      case "exam":
+  LessonItemClicked(ev) {
+    switch (ev[0]) {
+      case 'exam':
         this.startExam(ev[1]);
         break;
-      case "lesson":
+      case 'lesson':
         this.startLesson(ev[1]);
         break;
-      case "textbook":
+      case 'textbook':
         this.startTextBook(ev[1]);
         break;
-      case "activity":
+      case 'activity':
         this.startActivities(ev[1]);
         break;
-      case "expand":
+      case 'expand':
         this.expandedEvent(ev[1]);
         break;
-      case "activation":
+      case 'activation':
         this.activate(this.unit_id);
         break;
     }
   }
 
-  startLesson(id: any){
+  startLesson(id: any) {
     this.learningPointsService.addEvent(LearningPointsService.EVENT_LESSON_VIEW);
     this.router.navigate(['lesson', this.chapter_id, this.data.id, id ]);
-    //this.callBack.emit(["lesson",this.chapter_id, this.data.id, id]);
+    // this.callBack.emit(["lesson",this.chapter_id, this.data.id, id]);
   }
 
-  startActivities(id = undefined){
+  startActivities(id = undefined) {
     this.learningPointsService.addEvent(LearningPointsService.EVENT_ACTIVITY_VIEW);
-    let a = ['activities', this.chapter_id, this.data.id ];
-    if (id !== undefined) a.push(id);
+    const a = ['activities', this.chapter_id, this.data.id ];
+    if (id !== undefined) { a.push(id); }
     this.router.navigate(a);
-    //this.callBack.emit(["lesson",this.chapter_id, this.data.id, id]);
+    // this.callBack.emit(["lesson",this.chapter_id, this.data.id, id]);
   }
 
-  startExam(id: any){
+  startExam(id: any) {
     this.learningPointsService.addEvent(LearningPointsService.EVENT_EXAM_VIEW);
-    //this.callBack.emit(["exam",this.chapter_id, this.data.id, id]);
+    // this.callBack.emit(["exam",this.chapter_id, this.data.id, id]);
     this.router.navigate(['quiz', this.chapter_id, this.data.id, id ]);
   }
 
-  startTextBook(id: any){
-    //this.callBack.emit(["textbook",this.chapter_id, this.data.id, id]);
+  startTextBook(id: any) {
+    // this.callBack.emit(["textbook",this.chapter_id, this.data.id, id]);
     this.learningPointsService.addEvent(LearningPointsService.EVENT_TEXTBOOK_VIEW);
     this.router.navigate(['textbook', this.chapter_id, this.data.id, id ]);
   }
 
-  startShortNote(){
+  startShortNote() {
     this.learningPointsService.addEvent(LearningPointsService.EVENT_SHORTNOTE_VIEW);
     this.router.navigate(['shortnote', this.chapter_id, this.data.id]);
   }
 
-  expandedEvent(e){
+  expandedEvent(e) {
     console.log(e);
     this.selectedLessonId = e;
   }
 
-  activate(id: any){
-    const dialogRef = this.dialog.open(ActivateComponent, {width: "50vw"});
+  activate(id: any) {
+    const dialogRef = this.dialog.open(ActivateComponent, {width: '50vw'});
     dialogRef.componentInstance.chapter = this.activatable_chapter;
     dialogRef.componentInstance.name = this.data.name;
     dialogRef.componentInstance.description = this.data.name;
     dialogRef.componentInstance.price = this.data.price;
 
-    let ds = dialogRef.afterClosed().subscribe((ret:any) => {
+    const ds = dialogRef.afterClosed().subscribe((ret: any) => {
       this.isActivated = ret;
       this.changeRef.markForCheck();
       ds.unsubscribe();
     });
   }
 
-  dummy(){}
+  dummy() {}
 }

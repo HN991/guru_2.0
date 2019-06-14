@@ -11,111 +11,110 @@ import { MessageService} from '../../../services/message.service';
   templateUrl: './short-answer.component.html',
   styleUrls: ['./short-answer.component.scss']
 })
-export class ShortAnswerComponent implements ContentComponentInterface,OnInit  {
+export class ShortAnswerComponent implements ContentComponentInterface, OnInit  {
 
 @Input() data: any;
-@Output() callBack:EventEmitter<Object> = new EventEmitter();
-@ViewChild("contentDiv", {static: false}) contentDiv:HTMLDivElement;
-scale:number =0.39;
+@Output() callBack: EventEmitter<Object> = new EventEmitter();
+@ViewChild('contentDiv', {static: false}) contentDiv: HTMLDivElement;
+scale = 0.39;
 subscriptions: Array<Subscription> = [];
-finalfeedback:number=0;
-review:any =false;
-backImage:any ={
-       "width": 86,
-       "height": 86,
-       "top": 1001,
-       "left": 268
+finalfeedback = 0;
+review: any = false;
+backImage: any = {
+       'width': 86,
+       'height': 86,
+       'top': 1001,
+       'left': 268
       }
-nextImage:any= {
-          "width": 86,
-           "height": 86,
-           "top": 1001,
-           "left": 1788
+nextImage: any = {
+          'width': 86,
+           'height': 86,
+           'top': 1001,
+           'left': 1788
 }
-finished:any= {
-          "width": 206,
-    "height": 207,
-    "top": 992,
-    "left": 1060
+finished: any = {
+          'width': 206,
+    'height': 207,
+    'top': 992,
+    'left': 1060
 }
-doneImage:any ={
-    "width": 206,
-    "height": 207,
-    "top": 992,
-    "left": 846
+doneImage: any = {
+    'width': 206,
+    'height': 207,
+    'top': 992,
+    'left': 846
 }
-resetImage:any ={
-    "width": 206,
-    "height": 207,
-    "top": 992,
-    "left": 579
+resetImage: any = {
+    'width': 206,
+    'height': 207,
+    'top': 992,
+    'left': 579
 }
 
-buttonGroup :any ={
+buttonGroup: any = {
     width : 2048,
     height : 292,
-    back :{ width : 132,
+    back : { width : 132,
             height : 132,
-            top:120,
-            left:615
+            top: 120,
+            left: 615
     },
-    next :{ width : 132,
+    next : { width : 132,
             height : 132,
-            top:120,
-            left:1301
+            top: 120,
+            left: 1301
     },
-    confirm :{ width : 177,
+    confirm : { width : 177,
             height : 177,
-            top:76 ,
-            left:814
+            top: 76 ,
+            left: 814
     },
-    correctAnswer:{ width : 177,
+    correctAnswer: { width : 177,
             height : 177,
-            top:76,
-            left:1058
+            top: 76,
+            left: 1058
     },
-     skip:{ width : 132,
+     skip: { width : 132,
             height : 132,
-            top:114,
-            left:1857
+            top: 114,
+            left: 1857
     },
-    alert:{
+    alert: {
       left: 700
     }
   }
-contentDivWidth:number =0;
-backImagesrc:string="";
-correctImagesrc:string="";
-buttonScale :number=0;
+contentDivWidth = 0;
+backImagesrc = '';
+correctImagesrc = '';
+buttonScale = 0;
 
   constructor(
     private pageService: PageService,
     private changeDetectorRef: ChangeDetectorRef,
     public messageService: MessageService
   ) {
-       this.correctImagesrc = "assets/question/buttonGroup/theme1/correctAnswerDisable.png";
-     
+       this.correctImagesrc = 'assets/question/buttonGroup/theme1/correctAnswerDisable.png';
+
      }
 
 ngOnInit() {
-  if(this.data.back){
-      this.backImagesrc = "assets/question/buttonGroup/theme1/backDisable.png";
+  if (this.data.back) {
+      this.backImagesrc = 'assets/question/buttonGroup/theme1/backDisable.png';
+    } else {
+      this.backImagesrc = 'assets/question/buttonGroup/theme1/back.png';
     }
-    else{
-      this.backImagesrc = "assets/question/buttonGroup/theme1/back.png";
+    this.review = this.data.review;
+   if (!this.data.background) {
+      this.data.background = 'background1';
     }
-    this.review=this.data.review;
-   if(!this.data.background){
-      this.data.background ="background1";
-    }
-    setTimeout(()=>{this.callBack.emit({loaded:true});});
-      setTimeout(()=> {        
+    setTimeout(() => {this.callBack.emit({loaded: true}); });
+      setTimeout(() => {
             this.slideScale();
         });
       this.subscriptions.push(this.pageService.fullscreen.subscribe((val: boolean) => {
-        setTimeout(()=> {        
+        setTimeout(() => {
             this.slideScale();
-        },400);
+        }, 400);
       }));
 }
 
@@ -125,136 +124,136 @@ ngOnDestroy() {
   });
 }
 
-private slideScale(){
-     let div:any = this.contentDiv;
-     let divHeight=div.nativeElement.clientHeight;
-     let imageHeight = this.data.mainImage.height +this.buttonGroup.height;
+private slideScale() {
+     const div: any = this.contentDiv;
+     const divHeight = div.nativeElement.clientHeight;
+     const imageHeight = this.data.mainImage.height + this.buttonGroup.height;
 
-     let scaleHeight =divHeight/imageHeight;
+     const scaleHeight = divHeight / imageHeight;
 
-     let divWidth =div.nativeElement.clientWidth;
-     let imageWidth = this.data.mainImage.width;
-     let scaleWidth =divWidth/imageWidth;
-     this.contentDivWidth=divWidth;
-     if(scaleHeight >scaleWidth){
-       this.scale=scaleWidth;
-       this.buttonScale =scaleWidth;
-     }else{
-       
-       this.buttonScale =scaleHeight ;
-       this.scale=scaleHeight;
-       
+     const divWidth = div.nativeElement.clientWidth;
+     const imageWidth = this.data.mainImage.width;
+     const scaleWidth = divWidth / imageWidth;
+     this.contentDivWidth = divWidth;
+     if (scaleHeight > scaleWidth) {
+       this.scale = scaleWidth;
+       this.buttonScale = scaleWidth;
+     } else {
+
+       this.buttonScale = scaleHeight ;
+       this.scale = scaleHeight;
+
      }
      this.changeDetectorRef.markForCheck();
   }
 
-done_btn(){
-   let a =document.getElementsByClassName("question-answers-box");
-   let b =document.getElementsByClassName("question-feedback-box");
-   let checkEmptyFeedBack=false;
-   for(var k=0;k<a.length;k++){
-        let getuserFeedback:any = a[k];
-        if(getuserFeedback.value  ==""){
-            checkEmptyFeedBack=true;
+done_btn() {
+   const a = document.getElementsByClassName('question-answers-box');
+   const b = document.getElementsByClassName('question-feedback-box');
+   let checkEmptyFeedBack = false;
+   for (let k = 0; k < a.length; k++) {
+        const getuserFeedback: any = a[k];
+        if (getuserFeedback.value  == '') {
+            checkEmptyFeedBack = true;
             break;
-            
+
         }
    }
-   if(!checkEmptyFeedBack){
-      for(var k=0;k<a.length;k++){
-        let getuserFeedback:any = a[k];
-        let setfeedback:any= b[k];
-        if(getuserFeedback.value  !=""){
+   if (!checkEmptyFeedBack) {
+      for (let k = 0; k < a.length; k++) {
+        const getuserFeedback: any = a[k];
+        const setfeedback: any = b[k];
+        if (getuserFeedback.value  != '') {
 
-          let arrayDiff  = this.data.answerBoxes[k].answer.find(function(element) { return element == getuserFeedback.value});
-          if(arrayDiff !==undefined){
-            if(this.review){
-              setfeedback.innerHTML='<img src="assets/question/short-answer/correct.png"/><div></div>';
+          const arrayDiff  = this.data.answerBoxes[k].answer.find(function(element) { return element == getuserFeedback.value});
+          if (arrayDiff !== undefined) {
+            if (this.review) {
+              setfeedback.innerHTML = '<img src="assets/question/short-answer/correct.png"/><div></div>';
             }
-          }else{
+          } else {
             this.finalfeedback++;
-            if(this.review){
-                setfeedback.innerHTML='<img src="assets/question/short-answer/wrong.png"/>';
-          //<div>'+this.data.answerBoxes[k].answer[0]+'</div>  
+            if (this.review) {
+                setfeedback.innerHTML = '<img src="assets/question/short-answer/wrong.png"/>';
+          // <div>'+this.data.answerBoxes[k].answer[0]+'</div>
           }
           }
         }
       }
-      
-      if(!this.review){
-        if(this.finalfeedback>0){
+
+      if (!this.review) {
+        if (this.finalfeedback > 0) {
           this.end_goback();
-        }else{
+        } else {
           this.end();
         }
-      }else{
-        this.correctImagesrc = "assets/question/buttonGroup/theme1/correctAnswer.png";
+      } else {
+        this.correctImagesrc = 'assets/question/buttonGroup/theme1/correctAnswer.png';
       }
-    }else{
+    } else {
 
-          let c =document.getElementById("confirm-alert");
-          c.classList.add ("button-groups-alert-view");
-          c.classList.remove ("button-groups-alert");
-          
-          setTimeout(()=>{
-            c.classList.remove ("button-groups-alert-view");
-            c.classList.add ("button-groups-alert");
-          },1000);
-          
+          const c = document.getElementById('confirm-alert');
+          c.classList.add ('button-groups-alert-view');
+          c.classList.remove ('button-groups-alert');
+
+          setTimeout(() => {
+            c.classList.remove ('button-groups-alert-view');
+            c.classList.add ('button-groups-alert');
+          }, 1000);
+
     }
 
 }
 
-correct_answer(){
-   let a =document.getElementsByClassName("question-answers-box");
-   let b =document.getElementsByClassName("question-feedback-box");
-   let checkEmptyFeedBack=false;
-   for(var k=0;k<a.length;k++){
-        let getuserFeedback:any = a[k];
-        if(getuserFeedback.value  ==""){
-            checkEmptyFeedBack=true;
+correct_answer() {
+   const a = document.getElementsByClassName('question-answers-box');
+   const b = document.getElementsByClassName('question-feedback-box');
+   let checkEmptyFeedBack = false;
+   for (let k = 0; k < a.length; k++) {
+        const getuserFeedback: any = a[k];
+        if (getuserFeedback.value  == '') {
+            checkEmptyFeedBack = true;
             break;
-            
+
         }
-        b[k].innerHTML="";
+        b[k].innerHTML = '';
    }
-   if(!checkEmptyFeedBack){
-      for(var k=0;k<a.length;k++){
-        let getuserFeedback:any = a[k];
-        let setfeedback:any= b[k];
+   if (!checkEmptyFeedBack) {
+      for (let k = 0; k < a.length; k++) {
+        const getuserFeedback: any = a[k];
+        const setfeedback: any = b[k];
         getuserFeedback.value = this.data.answerBoxes[k].answer[0];
-        getuserFeedback.disabled =true;
+        getuserFeedback.disabled = true;
         // if(getuserFeedback.value  !=""){
         //   if(this.data.answerBoxes[k].answer[0]==getuserFeedback.value){
         //     if(this.review){
-              
+
         //     }
         //   }else{
         //     this.finalfeedback++;
         //     if(this.review){
         //         setfeedback.innerHTML='<img src="assets/question/short-answer/wrong.png"/>';
-        //   //<div>'+this.data.answerBoxes[k].answer[0]+'</div>  
+        //   //<div>'+this.data.answerBoxes[k].answer[0]+'</div>
         //   }
         //   }
         // }
       }
     }
 }
-  end(){
-    this.callBack.emit({adaptive:true, result:true});    
+  end() {
+    this.callBack.emit({adaptive: true, result: true});
   }
 
-  end_goback(){
-    this.callBack.emit({adaptive:true, result:false});
+  end_goback() {
+    this.callBack.emit({adaptive: true, result: false});
   }
 
-  next(){
+  next() {
       this.callBack.emit('next');
   }
-  back(){
+  back() {
     this.callBack.emit('back');
   }
-  finished_btn(){
+  finished_btn() {
     this.callBack.emit('end');
   }
 }

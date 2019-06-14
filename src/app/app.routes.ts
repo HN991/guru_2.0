@@ -1,14 +1,14 @@
 import { Routes } from '@angular/router';
 import { DatatestComponent } from './datatest/datatest.component';
 
-//import { HomeComponent }        from './pages/home/home.component';
-//import { ViewComponent }        from './pages/view/view.component';
-//import { IntroComponent }                from './intro/intro.component';
-//import { LessoninfoComponent }    from './pages/home/lessoninfo/lessoninfo.component';
-//import { ProfileComponent }    from './pages/profile/profile.component';
+// import { HomeComponent }        from './pages/home/home.component';
+// import { ViewComponent }        from './pages/view/view.component';
+// import { IntroComponent }                from './intro/intro.component';
+// import { LessoninfoComponent }    from './pages/home/lessoninfo/lessoninfo.component';
+// import { ProfileComponent }    from './pages/profile/profile.component';
 
 export const routes: Routes = [
-  //{ path: ''          , pathMatch: 'full' },
+  // { path: ''          , pathMatch: 'full' },
   { path: 'data'      , component: DatatestComponent },
   { path: 'login'     , loadChildren: () => import('./user/user.module').then(m => m.UserModule)},
   { path: 'register'  , loadChildren: () => import('./user/user.register.module').then(m => m.UserRegisterModule)},

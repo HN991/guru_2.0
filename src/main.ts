@@ -5,16 +5,16 @@ import { AppModule } from './app/app.module';
 import { environment } from './environments/environment';
 
 // disabling logs
-function disableLog(fnc){
-  if(window['console'][fnc]){
+function disableLog(fnc) {
+  if (window['console'][fnc]) {
       window['console'][fnc] = function() {};
-  } 
+  }
 }
 
 if (environment.production) {
   enableProdMode();
 } else {
-  // disabling logs  
+  // disabling logs
   /* disableLog('log');
   disableLog('error');
   disableLog('info');

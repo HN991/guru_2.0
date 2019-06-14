@@ -27,69 +27,69 @@ export class StudenttextbookComponent implements OnInit {
 
   @Input() elementId: String;
   @Output() onEditorKeyup = new EventEmitter<any>();
-  chapter:Number;
-  chaptername:string;
-  units:Number;
-  unitsname:string;
-  lesson:Number;
-  lessonname:string;
-  slide:string;
-  text:string="";
-  getdataTextbook:any={
-    "chapter":"",
-    "chaptername":"",
-    "units":"",
-    "unitsname":"",
-    "lesson":"",
-    "lessonname":"",
-    "data":""
+  chapter: Number;
+  chaptername: string;
+  units: Number;
+  unitsname: string;
+  lesson: Number;
+  lessonname: string;
+  slide: string;
+  text = '';
+  getdataTextbook: any = {
+    'chapter': '',
+    'chaptername': '',
+    'units': '',
+    'unitsname': '',
+    'lesson': '',
+    'lessonname': '',
+    'data': ''
   };
-  parentElementHeight=0;
-  parentElementWidth=0;
+  parentElementHeight = 0;
+  parentElementWidth = 0;
+  editor;
 
   constructor(public dialogRef: MatDialogRef<StudenttextbookComponent>,
-    private changeRef:ChangeDetectorRef,
+    private changeRef: ChangeDetectorRef,
     public http: Http,
     private userDB: UserdbService,
     public messageService: MessageService
-  ) { 
+  ) {
   }
-  editor;
- 
+
   ngOnInit() {
-  
-    console.log ("chapter : "+this.chapter);
-    console.log ("units : " +this.units);
-    console.log ("lesson : "+this.lesson);
-    let id:string ="notebook_"+this.chapter+"_"+this.units+"_"+this.lesson;
+
+    console.log ('chapter : ' + this.chapter);
+    console.log ('units : ' + this.units);
+    console.log ('lesson : ' + this.lesson);
+    const id: string = 'notebook_' + this.chapter + '_' + this.units + '_' + this.lesson;
     console.log(id);
     const bg: HTMLDivElement = <HTMLDivElement>document.getElementById('view');
     this.parentElementHeight = bg.clientHeight;
     this.parentElementWidth = bg.clientWidth;
-     this.userDB.get(id).then(data=>{
-      if(data){
+     this.userDB.get(id).then(data => {
+      if (data) {
         console.log(data);
         this.getdataTextbook = data;
         this.changeRef.markForCheck();
-      }else{
+      } else {
         this.getdataTextbook = {
-          chapter:this.chapter,
-          units:this.units,
-          lesson:this.lesson,
-          data:""
+          chapter: this.chapter,
+          units: this.units,
+          lesson: this.lesson,
+          data: ''
         }
       }
       this.getdataTextbook.id = id;
       this.addeditor();
-      //this.schedule(5000);
-    }).catch((er:any)=>{
+      // this.schedule(5000);
+    }).catch((er: any) => {
       console.log(er);
       this.getdataTextbook = {
         id: id,
-        chapter:this.chapter,
-        units:this.units,
-        lesson:this.lesson,
-        data:""
+        chapter: this.chapter,
+        units: this.units,
+        lesson: this.lesson,
+        data: ''
       }
       this.addeditor();
     });
@@ -99,28 +99,28 @@ export class StudenttextbookComponent implements OnInit {
 
   }
 
-  private addeditor(){
+  private addeditor() {
     console.log(this.getdataTextbook.data);
     StudenttextbookDBService.studentTextBook$.emit(true);
     tinymce.init({
       selector: '#my-notetextbox',
       skin_url: 'assets/skins/lightgray',
-      width:'95vw',
-      menubar:false,
-      statusbar:false,
+      width: '95vw',
+      menubar: false,
+      statusbar: false,
       plugins: ['advlist', 'link', 'paste', 'table'],
-      height:(this.parentElementHeight-174),
+      height: (this.parentElementHeight - 174),
       setup: editor => {
         this.editor = editor;
         editor.on('keyup', () => {
           const content = editor.getContent();
           this.onEditorKeyup.emit(content);
         });
-      
+
       },
     });
     tinymce.activeEditor.setContent(this.getdataTextbook.data);
-    this.changeRef.markForCheck();    
+    this.changeRef.markForCheck();
   }
   ngOnDestroy() {
     this.savenotebook()
@@ -128,12 +128,12 @@ export class StudenttextbookComponent implements OnInit {
     StudenttextbookDBService.studentTextBook$.emit(false);
   }
 
-  private savenotebook(){
+  private savenotebook() {
     this.getdataTextbook.data = this.editor.save();
-    console.log("Saving Notbook", this.getdataTextbook);
+    console.log('Saving Notbook', this.getdataTextbook);
 
-    let textbook = this.getdataTextbook;
-    this.userDB.safePut(this.getdataTextbook.id, function(doc){
+    const textbook = this.getdataTextbook;
+    this.userDB.safePut(this.getdataTextbook.id, function(doc) {
       if (textbook.data == 'undefined') {
         return false;
       }
@@ -147,10 +147,10 @@ export class StudenttextbookComponent implements OnInit {
       }
       return doc;
     });
-    
+
   }
 
-  response(response){
+  response(response) {
     this.dialogRef.close(response);
   }
 }

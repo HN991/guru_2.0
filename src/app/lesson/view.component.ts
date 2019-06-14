@@ -53,8 +53,8 @@ export class ViewComponent implements AfterViewInit {
   loaded = false;
   currentModule;
 
-  private currentComponent:any;
-  private componentRef:any;
+  private currentComponent: any;
+  private componentRef: any;
 
   canGoPrevious = false;
   canGoNext = false;
@@ -63,7 +63,7 @@ export class ViewComponent implements AfterViewInit {
   path = '';
   slide: any = false;
   tmpUrl: string;
-  
+
   chapters: List<Chapter>;
   c_chapter: number;
   chapter: Chapter;
@@ -79,11 +79,16 @@ export class ViewComponent implements AfterViewInit {
   fsIcon = 'zoom_out_map';
 
   subscriptions = [];
-  type;// = 'lesson';
-  activityCount:number=0;
-  activityFound:boolean=false;
+  type; // = 'lesson';
+  activityCount = 0;
+  activityFound = false;
 
   activiti_image = 'assets/images/activity_si.jpg';
+
+  fsToggle = -1;
+finalslideadaptive = false;
+
+  @ViewChild(ContentDirective, {static: false}) ContetnHost: ContentDirective;
 
   constructor(private http: Http,
     private questionBankService: QuestionBankDBService,
@@ -102,17 +107,17 @@ export class ViewComponent implements AfterViewInit {
     private changeRef: ChangeDetectorRef,
     private learningPointsService: LearningPointsService,
     private common: Common
-    ){
+    ) {
       this.subscriptions.push (
         this.pageService.route.subscribe(xpage => {
           this.type = this.pageService.getCurrentPage();
           const pageData = this.pageService.getCurrentPageData();
           const value = {chapter: pageData[1], unit: pageData[2], lesson: pageData[3], page: null};
-          if (pageData[4] != undefined && Number(pageData[4]) < 1000) value.page = Number(pageData[4]) -1;
+          if (pageData[4] != undefined && Number(pageData[4]) < 1000) { value.page = Number(pageData[4]) - 1; }
         })
       );
 
-      this.activiti_image = 'assets/images/activity_'+environment.envName+'.jpg'
+      this.activiti_image = 'assets/images/activity_' + environment.envName + '.jpg'
     }
 
 
@@ -141,47 +146,47 @@ export class ViewComponent implements AfterViewInit {
 
       if (value.id !== undefined) {
         this.c_lesson = Number(value.id);
-        if (value.slide !== undefined && Number(value.slide) < 1000) 
-          this.currentSlide = Number(value.slide)-1;  
-      
-          ChapterListService.getLessonById(value.chapter,value.unit,value.id).then(l => {
+        if (value.slide !== undefined && Number(value.slide) < 1000) {
+          this.currentSlide = Number(value.slide) - 1;
+        }
+
+          ChapterListService.getLessonById(value.chapter, value.unit, value.id).then(l => {
           this.lesson = l;
-          for(let i=0; i < l.content.length; i++){
-            let e = l.content[i];
-            if (this.type == 'activities' && (e.type == "activity" || (e.activity === true && e.activity !== undefined) || e.type == "interactive")){
+          for (let i = 0; i < l.content.length; i++) {
+            const e = l.content[i];
+            if (this.type == 'activities' && (e.type == 'activity' || (e.activity === true && e.activity !== undefined) || e.type == 'interactive')) {
               this.activityFound = true;
               break;
             }
           };
 
           this.startSlides();
-          if(!this.activityFound && this.type == 'activities') this.loaded = true;
-          if(this.type !== 'activities') this.activityFound = true;
+          if (!this.activityFound && this.type == 'activities') { this.loaded = true; }
+          if (this.type !== 'activities') { this.activityFound = true; }
 
           this.startSlides();
         });
       } else {
         this.lesson = [];
-        //let chap = ChapterListService.getChapterById(this.c_chapter);
-        ChapterListService.getUnitById(this.c_chapter, this.c_unit).then(unit=>{
+        // let chap = ChapterListService.getChapterById(this.c_chapter);
+        ChapterListService.getUnitById(this.c_chapter, this.c_unit).then(unit => {
           let lesson = new Lesson();
           lesson = lesson.setName(this.messageService.get('activities'));
 
-          let allContent:Array<any> = [];
-          //for(let u=1; u < chap.units.length; u++){
-            //let unit = chap.units[u];
-            for(let l=0; l < unit.lessons.size; l++){
-              let _les = unit.lessons.get(l);
-              for(let c=0; c < _les.content.length; c++){
-                let content = _les.content[c];
+          const allContent: Array<any> = [];
+          // for(let u=1; u < chap.units.length; u++){
+            // let unit = chap.units[u];
+            for (let l = 0; l < unit.lessons.size; l++) {
+              const _les = unit.lessons.get(l);
+              for (let c = 0; c < _les.content.length; c++) {
+                const content = _les.content[c];
                 content.chapter = this.c_chapter;
                 content.unit   = unit.id;
                 content.lesson = _les.id;
                 content.currentSlide = c;
-                if (this.type == 'activities' && 
-                    content.activity !== undefined && 
-                    content.activity === true)
-                {
+                if (this.type == 'activities' &&
+                    content.activity !== undefined &&
+                    content.activity === true) {
                   allContent.push(content);
                   this.activityFound = true;
                 }
@@ -191,20 +196,18 @@ export class ViewComponent implements AfterViewInit {
           this.lesson = lesson;
           this.startSlides();
         });
-        if(!this.activityFound && this.type == 'activities') this.loaded = true;
-        if(this.type !== 'activities') this.activityFound = true;
-        
-        //}
+        if (!this.activityFound && this.type == 'activities') { this.loaded = true; }
+        if (this.type !== 'activities') { this.activityFound = true; }
+
+        // }
       }
     }));
   }
 
   ngOnChanges() {
   }
-
-  fsToggle = -1;
   ngAfterViewInit() {
-    //this.adaptiveService.test();
+    // this.adaptiveService.test();
     //  this.fsToggle = setTimeout(()=>this.toggleFullscreen(), 3000);
     /* if(this.activityCount == 0 && this.type == 'activities'){
       this.activityFound = false;
@@ -212,7 +215,7 @@ export class ViewComponent implements AfterViewInit {
     } else this.activityFound = true; */
   }
 
-  ngOnDestroy(){
+  ngOnDestroy() {
     clearInterval(this.fsToggle);
     this.pageService.setFullscreen(false);
     this.subscriptions.forEach(element => {
@@ -220,23 +223,23 @@ export class ViewComponent implements AfterViewInit {
     });
   }
 
-  createBreadCrumb(){
+  createBreadCrumb() {
     const bc = [];
-    ChapterListService.getChapterById(this.c_chapter).then(c=>{
+    ChapterListService.getChapterById(this.c_chapter).then(c => {
       bc.push ( {name: c.name, url: `/chapter/${c.id}`} );
-      ChapterListService.getUnitById(this.c_chapter, this.c_unit).then(u=>{
+      ChapterListService.getUnitById(this.c_chapter, this.c_unit).then(u => {
         bc.push ({name: u.name, url: `/unit/${c.id}/${u.id}`});
-        if (this.c_lesson){
-          ChapterListService.getLessonById(this.c_chapter, this.c_unit, this.c_lesson).then(l=>{
+        if (this.c_lesson) {
+          ChapterListService.getLessonById(this.c_chapter, this.c_unit, this.c_lesson).then(l => {
 
           bc.push ({name: l.name, url: `${c.id}/${u.id}/${l.id}`});
-          
-          if (this.c_lesson !== undefined){
+
+          if (this.c_lesson !== undefined) {
             const slide = this.lesson.content[this.currentSlide];
             bc.push ({name: slide.name, url: `${c.id}/${u.id}/${l.id}/${slide.id}`});
           }
           this.pageService.updatePageBreadCrumb(bc);
-          this.changeRef.markForCheck();          
+          this.changeRef.markForCheck();
         });
         } else {
           this.pageService.updatePageBreadCrumb(bc);
@@ -244,47 +247,47 @@ export class ViewComponent implements AfterViewInit {
         }
       });
     });
-    
+
   }
 
-  startSlides(){
-    if (this.currentSlide < 0 || this.currentSlide >= this.lesson.content.length) return;
-    if (this.currentSlide > 0) this.canGoPrevious = true;
-    if (this.currentSlide < this.lesson.content.length) this.canGoNext = true;
+  startSlides() {
+    if (this.currentSlide < 0 || this.currentSlide >= this.lesson.content.length) { return; }
+    if (this.currentSlide > 0) { this.canGoPrevious = true; }
+    if (this.currentSlide < this.lesson.content.length) { this.canGoNext = true; }
 
     this.slide = this.lesson.content[this.currentSlide];
-    let slide = this.slide;
+    const slide = this.slide;
 
-    if (this.type == 'lesson'){
+    if (this.type == 'lesson') {
       this.createBreadCrumb();
       this.adaptive = slide.adaptive || false;
     } else {
       this.pageService.updatePageTitle(this.messageService.get('activities'));
       this.adaptive = false;
     }
-   
+
     this.inAdaptiveSession = false;
 
     this.bookmarkService.setData({
       type: 'lesson',
       url: `lesson/${this.tmpUrl}`,
-      slide: this.currentSlide+1
+      slide: this.currentSlide + 1
     }, slide.name);
 
     this.tagsService.setData({
       type: 'lesson',
-      url: `lesson/${this.tmpUrl}${this.currentSlide+1}`,
+      url: `lesson/${this.tmpUrl}${this.currentSlide + 1}`,
     }, slide.name);
 
     this.canGoNext = this.currentSlide < this.lesson.content.length - 1;
     this.canGoPrevious = this.currentSlide > 0;
-    switch (slide.type){
+    switch (slide.type) {
       case 'image':
-        if (this.type == 'activities') {this.nextSlide(); return;}
+        if (this.type == 'activities') {this.nextSlide(); return; }
         this.currentModule = this.loadComponent(new ContentItem(ImageComponent, {url: this.path + slide.data.url}));
         break;
       case 'video':
-        if (this.type == 'activities') {this.nextSlide(); return;}
+        if (this.type == 'activities') {this.nextSlide(); return; }
         const sources = [];
         slide.data.url.forEach(element => {
           const elem = Object.assign({}, element);
@@ -302,8 +305,8 @@ export class ViewComponent implements AfterViewInit {
         }
         this.currentModule = this.loadComponent(new ContentItem(html5Component, {path: this.path, url: this.path + slide.data.url, id: slide.data.id, call: slide.data.call}));
         let s = 0;
-        let ss = setInterval(()=>{
-          if  (s == 15){
+        const ss = setInterval(() => {
+          if  (s == 15) {
             this.changeRef.markForCheck();
             clearInterval(ss);
           }
@@ -316,10 +319,10 @@ export class ViewComponent implements AfterViewInit {
           this.tmpUrl = `${this.c_chapter}/${this.c_unit}/${slide.lesson ? slide.lesson : this.c_lesson}/`;
           this.path = `assets/data/${this.tmpUrl}`;
         }
-        this.currentModule = this.loadComponent(new ContentItem(InteractiveComponent, 
-          { data:slide.data, 
-            c_chapter:this.c_chapter, c_unit:this.c_unit, 
-            c_lesson: slide.lesson ? slide.lesson : this.c_lesson, 
+        this.currentModule = this.loadComponent(new ContentItem(InteractiveComponent,
+          { data: slide.data,
+            c_chapter: this.c_chapter, c_unit: this.c_unit,
+            c_lesson: slide.lesson ? slide.lesson : this.c_lesson,
             currentSlide: (slide.currentSlide !== undefined ? slide.currentSlide : this.currentSlide) + 1 }));
         break;
     }
@@ -327,15 +330,15 @@ export class ViewComponent implements AfterViewInit {
     this.changeRef.markForCheck();
   }
 
-  testAdaptive(){
-    //return new Promise((resolve, reject) => {
+  testAdaptive() {
+    // return new Promise((resolve, reject) => {
       if (this.inAdaptiveSession) {
-        //reject(false);
-        if(this.finalslideadaptive==true){
-            this.finalslideadaptive=false;
-                this.inAdaptiveSession=true;
-                this.viewCallBack("end");
-          }else{
+        // reject(false);
+        if (this.finalslideadaptive == true) {
+            this.finalslideadaptive = false;
+                this.inAdaptiveSession = true;
+                this.viewCallBack('end');
+          } else {
               this._startNextSlide();
           }
         return;
@@ -344,84 +347,81 @@ export class ViewComponent implements AfterViewInit {
       .then((res: any) => {
         console.log(res);
         const quizes = res.docs;
-        if (quizes.length > 0){
+        if (quizes.length > 0) {
 
-          //pick a random one
-          let quiz:any= quizes[ Math.floor(quizes.length * Math.random()) ];
+          // pick a random one
+          const quiz: any = quizes[ Math.floor(quizes.length * Math.random()) ];
 
-          if (quiz.qtype == "mcq"){
+          if (quiz.qtype == 'mcq') {
             this.currentModule = this.loadComponent(new ContentItem(McqComponent, quiz.data));
-          } else if (quiz.qtype == "dnd"){
+          } else if (quiz.qtype == 'dnd') {
             this.currentModule = this.loadComponent(new ContentItem(DragAndDropComponent, quiz.data));
-          }else if (quiz.qtype == "yesno"){
+          } else if (quiz.qtype == 'yesno') {
             this.currentModule = this.loadComponent(new ContentItem(YesNoComponent, quiz.data));
-          }else if(quiz.qtype=="shortanswer"){
+          } else if (quiz.qtype == 'shortanswer') {
               this.currentModule = this.loadComponent(new ContentItem(ShortAnswerComponent, quiz.data));
           }
 
           this.inAdaptiveSession = true;
-          //resolve(true);
+          // resolve(true);
         } else {
-          //this.inAdaptiveSession = false;
-          //reject(false);
-          //this.nextSlide();
-          if(this.finalslideadaptive==true){
-            this.finalslideadaptive=false;
-                this.inAdaptiveSession=true;
-               this.viewCallBack("end");
-          }else{
+          // this.inAdaptiveSession = false;
+          // reject(false);
+          // this.nextSlide();
+          if (this.finalslideadaptive == true) {
+            this.finalslideadaptive = false;
+                this.inAdaptiveSession = true;
+               this.viewCallBack('end');
+          } else {
               this._startNextSlide();
           }
-          
+
         }
-      //}).catch(()=>{
-        //this.inAdaptiveSession = false;
-        //reject(false);
-        //this.nextSlide();
+      // }).catch(()=>{
+        // this.inAdaptiveSession = false;
+        // reject(false);
+        // this.nextSlide();
       });
-    //});
+    // });
   }
-finalslideadaptive =false;
-  nextSlide(){
-    if(this.type == 'lesson'){
+  nextSlide() {
+    if (this.type == 'lesson') {
       if (!this.inAdaptiveSession) {
         this.testAdaptive();
-      }else if(this.finalslideadaptive ==true){
-           this.viewCallBack("end");
+      } else if (this.finalslideadaptive == true) {
+           this.viewCallBack('end');
       } else {
         this._startNextSlide();
       }
-    }else{
+    } else {
       this._startNextSlide();
     }
-    this.changeRef.markForCheck();    
+    this.changeRef.markForCheck();
   }
 
-  _startNextSlide(){
+  _startNextSlide() {
     this.inAdaptiveSession = false;
-    if (this.currentSlide + 1 >= this.lesson.content.length) return;
+    if (this.currentSlide + 1 >= this.lesson.content.length) { return; }
     this.canGoNext = true;
     this.currentSlide++;
     this.startSlides();
   }
 
-  PreviousSlide(){
-    if (this.currentSlide <= 0) return;
+  PreviousSlide() {
+    if (this.currentSlide <= 0) { return; }
     this.canGoPrevious = true;
     this.currentSlide--;
     this.startSlides();
   }
 
-  gotoSlide(id){
-    //this.router.navigate(['lesson', this.c_chapter,this.c_unit,this.c_lesson,id+1]);
-    if (id < 0 || id > this.lesson.content.length) return;
-    if (this.currentSlide > 0) this.canGoPrevious = true;
-    if (this.currentSlide < this.lesson.content.length) this.canGoNext = true;
+  gotoSlide(id) {
+    // this.router.navigate(['lesson', this.c_chapter,this.c_unit,this.c_lesson,id+1]);
+    if (id < 0 || id > this.lesson.content.length) { return; }
+    if (this.currentSlide > 0) { this.canGoPrevious = true; }
+    if (this.currentSlide < this.lesson.content.length) { this.canGoNext = true; }
     this.currentSlide = id;
     this.startSlides();
   }
-
-  @ViewChild(ContentDirective, {static: false}) ContetnHost: ContentDirective;
   loadComponent(item: ContentItem) {
     const componentFactory = this._componentFactoryResolver.resolveComponentFactory(item.component);
     const viewContainerRef = this.ContetnHost.viewContainerRef;
@@ -435,14 +435,14 @@ finalslideadaptive =false;
     this.changeRef.markForCheck();
   }
 
-  viewCallBack(_data){
+  viewCallBack(_data) {
     console.log(_data);
-    if (_data == 'next'){
+    if (_data == 'next') {
       this.nextSlide();
-    } else if (_data == 'end'){
+    } else if (_data == 'end') {
       if (this.slide.type === 'video') {
         const docid = this.c_chapter + '_' + this.c_unit + '_' + this.c_lesson + '_' + this.currentSlide;
-        this.userdbService.safePut(docid,function(doc){
+        this.userdbService.safePut(docid, function(doc) {
           if (doc.type === undefined) {
             doc.type = 'completion';
           }
@@ -450,29 +450,29 @@ finalslideadaptive =false;
           return doc;
         });
       }
-      
-      if (this.currentSlide == this.lesson.content.length - 1){
+
+      if (this.currentSlide == this.lesson.content.length - 1) {
         if (this.type == 'lesson' && !this.inAdaptiveSession) {
-          this.finalslideadaptive=true;
+          this.finalslideadaptive = true;
           this.testAdaptive();
           return;
         }
         const dialogRef = this.dialog.open(EndComponentDialog, {
-          //height: '60%',
-          //width: '60%'
+          // height: '60%',
+          // width: '60%'
         });
         dialogRef.componentInstance.chapter = this.c_chapter;
         dialogRef.componentInstance.unit = this.c_unit;
         dialogRef.componentInstance.lesson = this.c_lesson;
 
-        let nextLessonData:any = this.getNextLessonData();
-        
+        const nextLessonData: any = this.getNextLessonData();
+
         dialogRef.componentInstance.subheading = nextLessonData[0];
         dialogRef.componentInstance.lessonLink = nextLessonData[1];
         dialogRef.componentInstance.endOfBook = nextLessonData[2];
-        this.learningPointsService.getBestEvent().then(r=>{
-          let bigButton = "lesson";
-          switch(r){
+        this.learningPointsService.getBestEvent().then(r => {
+          let bigButton = 'lesson';
+          switch (r) {
             case LearningPointsService.EVENT_ACTIVITY_VIEW: bigButton = 'activity'; break;
             case LearningPointsService.EVENT_LESSON_VIEW: bigButton = 'lesson'; break;
             case LearningPointsService.EVENT_EXAM_VIEW: bigButton = 'exam'; break;
@@ -482,14 +482,14 @@ finalslideadaptive =false;
           dialogRef.componentInstance.updateButtons(bigButton);
         })
         this.subscriptions.push (dialogRef.afterClosed().subscribe(val => {
-          if (val == "endOfBook"){
+          if (val == 'endOfBook') {
 
             AlertService.alert(
               this.messageService.get('all_lessons_view_end'),
               this.messageService.get('all_lessons_view_end_message'),
               [AlertService.BTN_YES, AlertService.BTN_NO]
-            ).then(ret=>{
-              if (ret == AlertService.BTN_YES){
+            ).then(ret => {
+              if (ret == AlertService.BTN_YES) {
                 this.router.navigate([`lesson/1/1/1`]);
               };
             });
@@ -504,7 +504,7 @@ finalslideadaptive =false;
         this.nextSlide();
       }
     } else if (_data.adaptive && _data.result == true) {
-      //this.inAdaptiveSession = false;
+      // this.inAdaptiveSession = false;
      // this.nextSlide();
 
       const dialogRef = this.dialog.open(ActivityEndComponent);
@@ -512,19 +512,19 @@ finalslideadaptive =false;
       this.subscriptions.push (dialogRef.afterClosed().subscribe(val => {
             if (val) {
                 this.nextSlide();
-            }else{
+            } else {
                 this.gotoSlide(this.currentSlide);
             }
         }));
     } else if (_data.adaptive && _data.result == false) {
-      //this.inAdaptiveSession = false;
+      // this.inAdaptiveSession = false;
       const dialogRef = this.dialog.open(ActivityEndComponent);
       dialogRef.componentInstance.text = this.messageService.get('you_are_wrong');
       // this.gotoSlide(this.currentSlide);
       this.subscriptions.push (dialogRef.afterClosed().subscribe(val => {
         if (val) {
             this.nextSlide();
-        }else{
+        } else {
             this.gotoSlide(this.currentSlide);
         }
       }));
@@ -538,78 +538,69 @@ finalslideadaptive =false;
     this.changeRef.markForCheck();
   }
 
-  getNextLessonData(){
-    let heading_msg_row = "";
-    let lessonName = "";
+  getNextLessonData() {
+    let heading_msg_row = '';
+    let lessonName = '';
     let lessonLink;
     let endOfBook = false;
 
     let c_index = this.chapters.findIndex((c: Chapter) => { return (Number(c.id) === Number(this.c_chapter)) });
     let u_index = this.chapter.units.findIndex((u: Unit) => { return (Number(u.id) === Number(this.c_unit)) });
     let l_index = this.unit.lessons.findIndex((l: Lesson) => { return (Number(l.id) === Number(this.c_lesson)) });
-    
+
     // If next lesson section available
-    let lessonSize = this.unit.lessons.filter((l:Lesson)=> (l.hide === undefined || l.hide === false)).size;
-    let hiddenLessons = this.unit.lessons.size - lessonSize;
-    if (l_index < lessonSize-1){
+    const lessonSize = this.unit.lessons.filter((l: Lesson) => (l.hide === undefined || l.hide === false)).size;
+    const hiddenLessons = this.unit.lessons.size - lessonSize;
+    if (l_index < lessonSize - 1) {
       l_index++;
-      let item = this.unit.lessons.get(l_index);
+      const item = this.unit.lessons.get(l_index);
       lessonName = item.name;
       lessonLink = `lesson/${this.c_chapter}/${this.c_unit}/${item.id}`;
       heading_msg_row = MessageService.get('next_section');
-      heading_msg_row = heading_msg_row.replace("[[lesson]]", lessonName); 
-    }
-
-    // else if next unit available
-    else if (l_index == lessonSize-1
-    && u_index < this.chapter.units.size-1 ) {
+      heading_msg_row = heading_msg_row.replace('[[lesson]]', lessonName);
+    } else if (l_index == lessonSize - 1
+    && u_index < this.chapter.units.size - 1 ) {
       u_index++;
-      let item_unit = this.chapter.units.get(u_index);
-      let item = item_unit.lessons.get(0);
+      const item_unit = this.chapter.units.get(u_index);
+      const item = item_unit.lessons.get(0);
       lessonName = item.name;
       lessonLink = `lesson/${this.c_chapter}/${item_unit.id}/${item.id}`;
 
       heading_msg_row = MessageService.get('next_section_unit');
-      heading_msg_row = heading_msg_row.replace("[[unit]]", item_unit.name);
-      heading_msg_row = heading_msg_row.replace("[[lesson]]", item.name);
-    }
-
-    // else if next chapter available
-    else if (u_index == this.chapter.units.size-1
-    && c_index < this.chapters.size-1) {
+      heading_msg_row = heading_msg_row.replace('[[unit]]', item_unit.name);
+      heading_msg_row = heading_msg_row.replace('[[lesson]]', item.name);
+    } else if (u_index == this.chapter.units.size - 1
+    && c_index < this.chapters.size - 1) {
       c_index++;
-      let item_chap = this.chapters.get(c_index);
-      let item_unit = item_chap.units.get(0);
-      let item = item_unit.lessons.get(0);
+      const item_chap = this.chapters.get(c_index);
+      const item_unit = item_chap.units.get(0);
+      const item = item_unit.lessons.get(0);
       lessonName = item.name;
       lessonLink = `lesson/${item_chap.id}/${item_unit.id}/${item.id}`;
 
       heading_msg_row = MessageService.get('next_section_chapter');
-      heading_msg_row = heading_msg_row.replace("[[chapter]]", item_chap.name);
-      heading_msg_row = heading_msg_row.replace("[[unit]]", item_unit.name);
-      heading_msg_row = heading_msg_row.replace("[[lesson]]", item.name);
-    } 
-    
-    // Else end of all lessons
-    else {
+      heading_msg_row = heading_msg_row.replace('[[chapter]]', item_chap.name);
+      heading_msg_row = heading_msg_row.replace('[[unit]]', item_unit.name);
+      heading_msg_row = heading_msg_row.replace('[[lesson]]', item.name);
+    } else {
       heading_msg_row = MessageService.get('all_lessons_view_end');
       endOfBook = true;
     }
 
-    lessonName = heading_msg_row;    
-    this.changeRef.markForCheck(); 
-    
+    lessonName = heading_msg_row;
+    this.changeRef.markForCheck();
+
     return [lessonName, lessonLink, endOfBook];
   }
 
-  toggleFullscreen(){
+  toggleFullscreen() {
     this.isFullscreen = !this.isFullscreen;
     this.pageService.setFullscreen(this.isFullscreen);
     this.fsIcon = this.isFullscreen ? 'fullscreen_exit' : 'zoom_out_map';
-    this.changeRef.markForCheck(); 
+    this.changeRef.markForCheck();
   }
 
-  getOverlayNotpad(){
+  getOverlayNotpad() {
     // let pdata = this.pageService.getCurrentPageData();
   }
 

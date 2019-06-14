@@ -18,8 +18,8 @@ export class BookmarksComponent implements AfterViewInit {
     private bookmarkService: BookmarkService,
     private router: Router,
     private changeRef: ChangeDetectorRef
-  ) { 
-    this.bookmarkService.events.subscribe(e=>{
+  ) {
+    this.bookmarkService.events.subscribe(e => {
       this.changeRef.markForCheck();
     });
   }
@@ -28,22 +28,22 @@ export class BookmarksComponent implements AfterViewInit {
     this.bookmarkService.getAllBookmarks().then((data: any) => {
       this.allBookmarks = data;
       this.changeRef.markForCheck();
-    }).catch(r=>console.log(r));
+    }).catch(r => console.log(r));
   }
 
-  goto(index: number){
+  goto(index: number) {
     this.bookmarkService.getBookmark(index).then((result: any) => {
       console.log(result);
       this.callBack.emit('hide_bookmarks');
-      if (result.data.type == 'lesson'){
-        this.router.navigate([`${result.data.url}/${result.data.slide}/`+Date.now()]);
+      if (result.data.type == 'lesson') {
+        this.router.navigate([`${result.data.url}/${result.data.slide}/` + Date.now()]);
       } else {
-        this.router.navigate([`${result.data.url}/`+Date.now()]);        
+        this.router.navigate([`${result.data.url}/` + Date.now()]);
       }
-    }).catch(r=>console.log(r));
+    }).catch(r => console.log(r));
   }
 
-  remove(index: number){
+  remove(index: number) {
     this.bookmarkService.remove(index);
   }
 

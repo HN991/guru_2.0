@@ -15,7 +15,7 @@ import { MessageService} from '../../../services/message.service';
 export class YesNoType2Component implements ContentComponentInterface, OnInit {
   @Input() data: any;
   @Output() callBack: EventEmitter<Object> = new EventEmitter();
-  @ViewChild("contentDiv", {static: false}) contentDiv: HTMLDivElement;
+  @ViewChild('contentDiv', {static: false}) contentDiv: HTMLDivElement;
   answerd;
   correct = null;
   customcss: CSS;
@@ -23,8 +23,8 @@ export class YesNoType2Component implements ContentComponentInterface, OnInit {
     left: 50,
     top: 0
   };
-  scale: number = 0.39
-review=false;
+  scale = 0.39
+review = false;
   mainImage: any = {
     width: 2048,
     height: 1288
@@ -46,67 +46,67 @@ feedbackArea: any = {
     height: 227,
    // top: 500,
   };
-  correctbtn:any="assets/question/yes-no2/responsfeedback.png";
+  correctbtn: any = 'assets/question/yes-no2/responsfeedback.png';
   no: any = {
     width: 227,
     height: 227,
   //  top: 500,
   };
 
-backImage:any ={
-       "width": 86,
-       "height": 86,
-       "top": 1001,
-       "left": 268
+backImage: any = {
+       'width': 86,
+       'height': 86,
+       'top': 1001,
+       'left': 268
       };
-nextImage:any= {
-          "width": 86,
-           "height": 86,
-           "top": 1001,
-           "left": 1788
+nextImage: any = {
+          'width': 86,
+           'height': 86,
+           'top': 1001,
+           'left': 1788
 };
-finished:any= {
-          "width": 206,
-    "height": 207,
-    "top": 992,
-    "left": 1060
+finished: any = {
+          'width': 206,
+    'height': 207,
+    'top': 992,
+    'left': 1060
 };
-doneImage:any ={
-    "width": 206,
-    "height": 207,
-    "top": 992,
-    "left": 846
+doneImage: any = {
+    'width': 206,
+    'height': 207,
+    'top': 992,
+    'left': 846
 };
 
-buttonGroup :any ={
+buttonGroup: any = {
     width : 2048,
     height : 292,
-    back :{ width : 132,
+    back : { width : 132,
             height : 132,
-            top:120,
-            left:615
+            top: 120,
+            left: 615
     },
-    next :{ width : 132,
+    next : { width : 132,
             height : 132,
-            top:120,
-            left:1301
+            top: 120,
+            left: 1301
     },
-    confirm :{ width : 177,
+    confirm : { width : 177,
             height : 177,
-            top:76 ,
-            left:814
+            top: 76 ,
+            left: 814
     },
-    correctAnswer:{ width : 177,
+    correctAnswer: { width : 177,
             height : 177,
-            top:76,
-            left:1058
+            top: 76,
+            left: 1058
     },
-     skip:{ width : 132,
+     skip: { width : 132,
             height : 132,
-            top:114,
-            left:1857
+            top: 114,
+            left: 1857
     },
-    alert:{
+    alert: {
       left: 700
     }
   };
@@ -115,43 +115,42 @@ buttonGroup :any ={
     width: 803,
     height: 304,
     left: {
-      top:781,
-      left:186
+      top: 781,
+      left: 186
     },
     right: {
-      top:781,
-      left:1059
+      top: 781,
+      left: 1059
     }
   }
 
-  contentDivWidth:number =0;
-  buttonScale :number=0;
+  contentDivWidth = 0;
+  buttonScale = 0;
   subscriptions: Array<Subscription> = []
-  backImagesrc:string="";
-enebleconfirmbtn=false;
-eneblecorrectans=false;
-rightButtonoverlay="";
-leftButtonoverlay="";
+  backImagesrc = '';
+enebleconfirmbtn = false;
+eneblecorrectans = false;
+rightButtonoverlay = '';
+leftButtonoverlay = '';
 leftButton;
 rightButton;
 
   constructor(private changeDetectorRef: ChangeDetectorRef, private pageService: PageService, public messageService: MessageService) {
-    this.leftButton = "assets/question/yes-no2/default-left.png";
-    this.rightButton = "assets/question/yes-no2/default-right.png";
+    this.leftButton = 'assets/question/yes-no2/default-left.png';
+    this.rightButton = 'assets/question/yes-no2/default-right.png';
   }
 
   ngOnInit() {
-    if(!this.data.background){
-      this.data.background = "background2";
+    if (!this.data.background) {
+      this.data.background = 'background2';
     }
-    if(this.data.back){
-      this.backImagesrc = "assets/question/buttonGroup/theme1/backDisable.png";
-    }
-    else{
-      this.backImagesrc = "assets/question/buttonGroup/theme1/back.png";
+    if (this.data.back) {
+      this.backImagesrc = 'assets/question/buttonGroup/theme1/backDisable.png';
+    } else {
+      this.backImagesrc = 'assets/question/buttonGroup/theme1/back.png';
     }
     console.log(this.answerButtons.left.top);
-    this.review =this.data.review
+    this.review = this.data.review
     this.subscriptions.push(this.pageService.fullscreen.subscribe((val: boolean) => {
       setTimeout(() => {
         this.slideScale();
@@ -170,22 +169,22 @@ rightButton;
   //   this.answerd = i;
   // }
 
-done_btn(side){
-    this.eneblecorrectans=true;
-    if(!this.review){
-      if(this.correct){
+done_btn(side) {
+    this.eneblecorrectans = true;
+    if (!this.review) {
+      if (this.correct) {
         this.end_goback();
-      }else{
+      } else {
         this.end();
       }
-    }else{
+    } else {
       // let a =document.getElementById('feedbackArea');
       console.log(this.correct);
-     if(this.correct){
-           this.correctbtn = "assets/question/yes-no2/correct.png";
+     if (this.correct) {
+           this.correctbtn = 'assets/question/yes-no2/correct.png';
         // a.innerHTML="ඔබ නිවැරදියි";
-      }else{
-       this.correctbtn = "assets/question/yes-no2/wrong.png";
+      } else {
+       this.correctbtn = 'assets/question/yes-no2/wrong.png';
         // a.innerHTML="කණගාටුයි  ඔබේ පිළිතුර වැරදියි";
       }
     }
@@ -193,47 +192,47 @@ done_btn(side){
 
 
   check(i) {
-    this.leftButton = "assets/question/yes-no2/default-left.png";
-    this.rightButton = "assets/question/yes-no2/default-right.png";
+    this.leftButton = 'assets/question/yes-no2/default-left.png';
+    this.rightButton = 'assets/question/yes-no2/default-right.png';
     console.log(i);
     this.correct = (i == this.data.correct);
-    if(i==0){
-         this.leftButton = "assets/question/yes-no2/click-left.png";
-    }else{
-          this.rightButton = "assets/question/yes-no2/click-right.png";
+    if (i == 0) {
+         this.leftButton = 'assets/question/yes-no2/click-left.png';
+    } else {
+          this.rightButton = 'assets/question/yes-no2/click-right.png';
     }
-    this.enebleconfirmbtn=true;
+    this.enebleconfirmbtn = true;
    // console.log(this.correct);
-    //this.done_btn(side);
+    // this.done_btn(side);
   }
-  correct_ans(){
-    this. correctbtn="assets/question/yes-no2/responsfeedback.png";
-    if( this.data.correct==1){
-         this.rightButtonoverlay = "assets/question/yes-no2/right-correct.png";
-    }else{
-          this.leftButtonoverlay = "assets/question/yes-no2/left-correct.png";
+  correct_ans() {
+    this. correctbtn = 'assets/question/yes-no2/responsfeedback.png';
+    if ( this.data.correct == 1) {
+         this.rightButtonoverlay = 'assets/question/yes-no2/right-correct.png';
+    } else {
+          this.leftButtonoverlay = 'assets/question/yes-no2/left-correct.png';
     }
   }
 
-  private slideScale(){
-     let div:any = this.contentDiv;
-     let divHeight=div.nativeElement.clientHeight;
-     let imageHeight = this.mainImage.height +this.buttonGroup.height;
+  private slideScale() {
+     const div: any = this.contentDiv;
+     const divHeight = div.nativeElement.clientHeight;
+     const imageHeight = this.mainImage.height + this.buttonGroup.height;
 
-     let scaleHeight =divHeight/imageHeight;
+     const scaleHeight = divHeight / imageHeight;
 
-     let divWidth =div.nativeElement.clientWidth;
-     let imageWidth = this.mainImage.width;
-     let scaleWidth =divWidth/imageWidth;
-     this.contentDivWidth=divWidth;
-     if(scaleHeight >scaleWidth){
-       this.scale=scaleWidth;
-       this.buttonScale =scaleWidth;
-     }else{
-       
-       this.buttonScale =scaleHeight ;
-       this.scale=scaleHeight;
-       
+     const divWidth = div.nativeElement.clientWidth;
+     const imageWidth = this.mainImage.width;
+     const scaleWidth = divWidth / imageWidth;
+     this.contentDivWidth = divWidth;
+     if (scaleHeight > scaleWidth) {
+       this.scale = scaleWidth;
+       this.buttonScale = scaleWidth;
+     } else {
+
+       this.buttonScale = scaleHeight ;
+       this.scale = scaleHeight;
+
      }
      this.changeDetectorRef.markForCheck();
   }
@@ -244,21 +243,21 @@ done_btn(side){
     });
   }
 
-  end(){
-    this.callBack.emit({adaptive:true, result:true});    
+  end() {
+    this.callBack.emit({adaptive: true, result: true});
   }
 
-  end_goback(){
-    this.callBack.emit({adaptive:true, result:false});
+  end_goback() {
+    this.callBack.emit({adaptive: true, result: false});
   }
 
-  next(){
+  next() {
       this.callBack.emit('next');
   }
-  back(){
+  back() {
     this.callBack.emit('back');
   }
-  finished_btn(){
+  finished_btn() {
     this.callBack.emit('end');
   }
 

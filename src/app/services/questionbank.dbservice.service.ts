@@ -16,16 +16,16 @@ export class QuestionBankDBService extends PouchDBService {
   public constructor(private zone: NgZone) {
     super();
     if (!this.isInstantiated) {
-        this.databaseName = window['grade'] + "_" + environment.lang + "_"+window['subject']+"_adaptive";
+        this.databaseName = window['grade'] + '_' + environment.lang + '_' + window['subject'] + '_adaptive';
         this.dbReadOnly = true;
         this.local = 'assets/db/' + this.databaseName;
         this.init();
         this.createIndex();
         this.isInstantiated = true;
     }
-  } 
+  }
 
-  public createIndex(){
+  public createIndex() {
     this.database.createIndex({
         index: {
             fields: ['chapter', 'unit', 'lesson', 'qtype']
@@ -37,7 +37,7 @@ export class QuestionBankDBService extends PouchDBService {
     });
   }
 
-  public find(_chapter, _unit, _lesson, _slide){
+  public find(_chapter, _unit, _lesson, _slide) {
     return new Promise((resolve, reject) => {
         this.database.find({
             selector: {
@@ -56,5 +56,5 @@ export class QuestionBankDBService extends PouchDBService {
         });
     });
   }
-  
+
 }

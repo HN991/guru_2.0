@@ -4,7 +4,7 @@ import { ProfileComponent } from './profile.component';
 import { LeaderboardComponent } from './leaderboard/leaderboard.component';
 
 const routes: Routes = [
-  //{ path: '', redirectTo: 'profile', pathMatch: 'full'},
+  // { path: '', redirectTo: 'profile', pathMatch: 'full'},
   { path: '', component: ProfileComponent },
   { path: 'leaderboard',    component: LeaderboardComponent }
 ];

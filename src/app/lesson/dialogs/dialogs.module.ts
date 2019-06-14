@@ -14,7 +14,7 @@ import { DirectivesModule } from '../../directives/directives.module';
     EndComponent,
     EndComponentDialog
   ],
-  exports:[
+  exports: [
     EndComponent,
     EndComponentDialog
   ],

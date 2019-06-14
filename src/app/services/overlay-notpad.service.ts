@@ -1,16 +1,16 @@
-import { Injectable,EventEmitter } from '@angular/core';
+import { Injectable, EventEmitter } from '@angular/core';
 
 @Injectable()
 export class OverlayNotpadService {
 
-  
- 
-  event:EventEmitter<boolean> = new EventEmitter();
+
+
+  event: EventEmitter<boolean> = new EventEmitter();
 
   constructor() { }
 
 
-  trigger(val:boolean){
+  trigger(val: boolean) {
     this.event.emit(val);
   }
 }

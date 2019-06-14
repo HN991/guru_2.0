@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-//import { MaterialModule }       from '@angular/material';
+// import { MaterialModule }       from '@angular/material';
 
 import { TextbookRoutingModule } from './textbook.routing.module';
 import { TextbookComponent }   from './textbook.component';
@@ -12,14 +12,14 @@ import { DirectivesModule } from '../directives/directives.module';
   imports: [
     CommonModule,
     SharedservicesModule,
-    //MaterialModule,
+    // MaterialModule,
     TextbookRoutingModule,
     DirectivesModule,
   ],
   declarations: [
     TextbookComponent
   ],
-  providers:[
+  providers: [
   ]
 })
 export class TextbookModule { }

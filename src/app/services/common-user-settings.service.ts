@@ -10,35 +10,35 @@ Pouch.plugin(find);
 @Injectable()
 export class CommonUserSettingsService {
 
-  constructor() { }
-
-  public static getPasswordHint(username){
+  public static getPasswordHint(username) {
     return new Promise((resolve, reject) => {
-      let db = new Pouch(window['dbUrl'] + 'users');
-      db.get('password_hints').then((doc:any) =>{
-        if (doc[username]) 
+      const db = new Pouch(window['dbUrl'] + 'users');
+      db.get('password_hints').then((doc: any) => {
+        if (doc[username]) {
           resolve(doc[username])
-        else reject("Username not found.")
-      }).catch(r =>{
+        } else { reject('Username not found.') }
+      }).catch(r => {
         reject(r);
       });
     });
   }
 
-  public static setPasswordHint(username, newhint = ''){
+  public static setPasswordHint(username, newhint = '') {
     return new Promise((resolve, reject) => {
-      let db = new Pouch(window['dbUrl'] + 'users');
-      db.get('password_hints').then((doc:any) =>{
+      const db = new Pouch(window['dbUrl'] + 'users');
+      db.get('password_hints').then((doc: any) => {
         doc[username] = newhint;
-        db.put(doc).then(()=>{
-          resolve();           
-        }).catch((r)=>{
+        db.put(doc).then(() => {
+          resolve();
+        }).catch((r) => {
           reject(r);
         });
-      }).catch(r =>{
+      }).catch(r => {
         reject(r);
       });
     });
   }
+
+  constructor() { }
 
 }

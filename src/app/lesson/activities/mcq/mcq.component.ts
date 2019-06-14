@@ -15,15 +15,15 @@ import { MessageService} from '../../../services/message.service';
 export class McqComponent implements ContentComponentInterface, OnInit {
   @Input() data: any;
   @Output() callBack: EventEmitter<Object> = new EventEmitter();
-  @ViewChild("contentDiv", {static: false}) contentDiv:HTMLDivElement;
+  @ViewChild('contentDiv', {static: false}) contentDiv: HTMLDivElement;
   @ViewChildren('options') options: QueryList<MatCheckboxModule>;
-  answerd:boolean = false;
-  correctTick:boolean = false;
-  clickedcorrect:Array<boolean> = [];
+  answerd = false;
+  correctTick = false;
+  clickedcorrect: Array<boolean> = [];
   correct = null;
-  scale: number = 1;
+  scale = 1;
   pattern: Array<Number>;
-  review: boolean = false;
+  review = false;
   // data.review = true;
   subscriptions: Array<Subscription> = []
 
@@ -34,93 +34,92 @@ mainImage: any = {
     width: 2048,
     height: 1288
 };
-backImage:any ={
-       "width": 86,
-       "height": 86,
-       "top": 1001,
-       "left": 268
+backImage: any = {
+       'width': 86,
+       'height': 86,
+       'top': 1001,
+       'left': 268
       }
-nextImage:any= {
-          "width": 86,
-           "height": 86,
-           "top": 1001,
-           "left": 1788
+nextImage: any = {
+          'width': 86,
+           'height': 86,
+           'top': 1001,
+           'left': 1788
 }
-finished:any= {
-          "width": 206,
-    "height": 207,
-    "top": 992,
-    "left": 1060
+finished: any = {
+          'width': 206,
+    'height': 207,
+    'top': 992,
+    'left': 1060
 }
-doneImage:any ={
-    "width": 206,
-    "height": 207,
-    "top": 992,
-    "left": 846
+doneImage: any = {
+    'width': 206,
+    'height': 207,
+    'top': 992,
+    'left': 846
 }
-resetImage:any ={
-    "width": 206,
-    "height": 207,
-    "top": 992,
-    "left": 579
+resetImage: any = {
+    'width': 206,
+    'height': 207,
+    'top': 992,
+    'left': 579
 }
 
-buttonGroup :any ={
+buttonGroup: any = {
     width : 2048,
     height : 292,
-    back :{ width : 132,
+    back : { width : 132,
             height : 132,
-            top:120,
-            left:615
+            top: 120,
+            left: 615
     },
-    next :{ width : 132,
+    next : { width : 132,
             height : 132,
-            top:120,
-            left:1301
+            top: 120,
+            left: 1301
     },
-    confirm :{ width : 177,
+    confirm : { width : 177,
             height : 177,
-            top:76 ,
-            left:814
+            top: 76 ,
+            left: 814
     },
-    correctAnswer:{ width : 177,
+    correctAnswer: { width : 177,
             height : 177,
-            top:76,
-            left:1058
+            top: 76,
+            left: 1058
     },
-     skip:{ width : 132,
+     skip: { width : 132,
             height : 132,
-            top:114,
-            left:1857
+            top: 114,
+            left: 1857
     }
   }
-contentDivWidth:number =0;
-buttonScale :number=0;
-userFeedback  =false;
+contentDivWidth = 0;
+buttonScale = 0;
+userFeedback  = false;
 correctImagesrc;
 backImagesrc;
-  constructor(private pageService: PageService,private changeDetectorRef: ChangeDetectorRef, public messageService: MessageService) { 
-    this.correctImagesrc = "assets/question/buttonGroup/theme1/correctAnswerDisable.png";
+  constructor(private pageService: PageService, private changeDetectorRef: ChangeDetectorRef, public messageService: MessageService) {
+    this.correctImagesrc = 'assets/question/buttonGroup/theme1/correctAnswerDisable.png';
   }
 
   ngOnInit() {
-    if(!this.data.background){
-      this.data.background = "background1";
+    if (!this.data.background) {
+      this.data.background = 'background1';
     }
-    if(this.data.back){
-      this.backImagesrc = "assets/question/buttonGroup/theme1/backDisable.png";
+    if (this.data.back) {
+      this.backImagesrc = 'assets/question/buttonGroup/theme1/backDisable.png';
+    } else {
+      this.backImagesrc = 'assets/question/buttonGroup/theme1/back.png';
     }
-    else{
-      this.backImagesrc = "assets/question/buttonGroup/theme1/back.png";
-    }
-    if(this.data.review){
+    if (this.data.review) {
       this.review = this.data.review;
       console.log(this.review);
     }
     this.subscriptions.push(this.pageService.fullscreen.subscribe((val: boolean) => {
-      setTimeout(()=> {        
+      setTimeout(() => {
           this.slideScale();
-      },400);
+      }, 400);
     }));
     // console.log(this.data);
   }
@@ -139,144 +138,142 @@ backImagesrc;
       element.unsubscribe();
     });
   }
-  
-  reset_btn(){
+
+  reset_btn() {
     this.options.toArray().forEach((elem: any) => {elem.checked = false; });
   }
 
-  done(){
+  done() {
     // this.end();
      this.checkAnswer();
-    if(!this.review){
-        if(this.userFeedback){
+    if (!this.review) {
+        if (this.userFeedback) {
           this.end();
-        }else{
+        } else {
           this.end_goback();
         }
     }
-   
+
   }
 
-  end(){
+  end() {
     this.callBack.emit({adaptive: true, result: true});
   }
 
-  end_goback(){
+  end_goback() {
     this.callBack.emit({adaptive: true, result: false});
   }
 
-  next(){
+  next() {
       this.callBack.emit('next');
   }
-  back(){
+  back() {
     this.callBack.emit('back');
   }
-  finished_btn(){
+  finished_btn() {
     this.callBack.emit('end');
   }
 
-  private slideScale(){
-     let div:any = this.contentDiv;
-     let divHeight=div.nativeElement.clientHeight;
-     let imageHeight = 1288 +this.buttonGroup.height;
+  private slideScale() {
+     const div: any = this.contentDiv;
+     const divHeight = div.nativeElement.clientHeight;
+     const imageHeight = 1288 + this.buttonGroup.height;
 
-     let scaleHeight =divHeight/imageHeight;
+     const scaleHeight = divHeight / imageHeight;
 
-     let divWidth =div.nativeElement.clientWidth;
-     let imageWidth = 2048;
-     let scaleWidth =divWidth/imageWidth;
-     this.contentDivWidth=divWidth;
-     if(scaleHeight >scaleWidth){
-       this.scale=scaleWidth;
-       this.buttonScale =scaleWidth;
-     }else{
-       
-       this.buttonScale =scaleHeight ;
-       this.scale=scaleHeight;
-       
+     const divWidth = div.nativeElement.clientWidth;
+     const imageWidth = 2048;
+     const scaleWidth = divWidth / imageWidth;
+     this.contentDivWidth = divWidth;
+     if (scaleHeight > scaleWidth) {
+       this.scale = scaleWidth;
+       this.buttonScale = scaleWidth;
+     } else {
+
+       this.buttonScale = scaleHeight ;
+       this.scale = scaleHeight;
+
      }
      this.changeDetectorRef.markForCheck();
   }
 
 
-  doChange(event){
-    let target = event.source;
-    let checkedIndex = parseInt(target.value);
+  doChange(event) {
+    const target = event.source;
+    const checkedIndex = parseInt(target.value);
     this.correctTick = false;
-    console.log("tick index is : " + checkedIndex + " Correct answer is : " + this.data.correct);
-    if(checkedIndex == this.data.correct){
+    console.log('tick index is : ' + checkedIndex + ' Correct answer is : ' + this.data.correct);
+    if (checkedIndex == this.data.correct) {
       this.correctTick = true;
-      console.log("tick true");
+      console.log('tick true');
     }
-    this.options.toArray().forEach((elem: any) => {elem.checked = false;this.cssClasses[elem.value-1] = ""; this.cssClasses2[elem.value-1] = "";this.clickedcorrect[elem.value-1] = false;});
+    this.options.toArray().forEach((elem: any) => {elem.checked = false; this.cssClasses[elem.value - 1] = ''; this.cssClasses2[elem.value - 1] = ''; this.clickedcorrect[elem.value - 1] = false; });
     target.checked = true;
     this.pattern.push(checkedIndex);
-    
+
   }
 
-  checkAnswer(){
-    this.correctImagesrc = "assets/question/buttonGroup/theme1/correctAnswer.png";
-    var i = 0;
-    let answer = this.options.toArray().forEach((elem: any) => {
-      if(elem.checked && elem.value != this.data.correct){
+  checkAnswer() {
+    this.correctImagesrc = 'assets/question/buttonGroup/theme1/correctAnswer.png';
+    let i = 0;
+    const answer = this.options.toArray().forEach((elem: any) => {
+      if (elem.checked && elem.value != this.data.correct) {
           this.answerd = true;
-          console.log("wrong");
-          if(this.review){
-            this.cssClasses[i] = "wrong-answer";
-            this.cssClasses2[i] = "wrong-answer-card";
-          }else{
+          console.log('wrong');
+          if (this.review) {
+            this.cssClasses[i] = 'wrong-answer';
+            this.cssClasses2[i] = 'wrong-answer-card';
+          } else {
              this.end_goback()
           }
-      }
-      else if(elem.checked && elem.value == this.data.correct){
+      } else if (elem.checked && elem.value == this.data.correct) {
           this.answerd = true;
-          console.log("correct");
-          if(this.review){
-            this.cssClasses[i] = "true-answer";
-            this.cssClasses2[this.data.correct-1] = "true-answer-card";
-          }else{
+          console.log('correct');
+          if (this.review) {
+            this.cssClasses[i] = 'true-answer';
+            this.cssClasses2[this.data.correct - 1] = 'true-answer-card';
+          } else {
             this.end();
           }
-          this.userFeedback  =true;
+          this.userFeedback  = true;
       }
       i++;
     });
-    if(!this.answerd) {
-        let c =document.getElementById("confirm-alert");
-         c.classList.add ("button-groups-alert-view");
-         c.classList.remove ("button-groups-alert");
-        
-        setTimeout(()=>{
-           c.classList.remove ("button-groups-alert-view");
-           c.classList.add ("button-groups-alert");
-        },1000);
+    if (!this.answerd) {
+        const c = document.getElementById('confirm-alert');
+         c.classList.add ('button-groups-alert-view');
+         c.classList.remove ('button-groups-alert');
+
+        setTimeout(() => {
+           c.classList.remove ('button-groups-alert-view');
+           c.classList.add ('button-groups-alert');
+        }, 1000);
     }
   }
-correctAnswer(){
-    var i = 0;
-    let answer = this.options.toArray().forEach((elem: any) => {
-      if(this.review && this.answerd){
-        if(elem.checked && elem.value == this.data.correct){
-          this.cssClasses[i] = "true-answer";
-          this.cssClasses2[this.data.correct-1] = "true-answer-card";
-        }
-        else if(elem.checked && elem.value != this.data.correct){
-          this.cssClasses[i] = "wrong-answer";
-          this.cssClasses2[i] = "wrong-answer-card";
-          this.cssClasses[this.data.correct-1] = "true-answer";
-          this.cssClasses2[this.data.correct-1] = "true-answer-card";
+correctAnswer() {
+    let i = 0;
+    const answer = this.options.toArray().forEach((elem: any) => {
+      if (this.review && this.answerd) {
+        if (elem.checked && elem.value == this.data.correct) {
+          this.cssClasses[i] = 'true-answer';
+          this.cssClasses2[this.data.correct - 1] = 'true-answer-card';
+        } else if (elem.checked && elem.value != this.data.correct) {
+          this.cssClasses[i] = 'wrong-answer';
+          this.cssClasses2[i] = 'wrong-answer-card';
+          this.cssClasses[this.data.correct - 1] = 'true-answer';
+          this.cssClasses2[this.data.correct - 1] = 'true-answer-card';
           elem.checked = false;
           this.clickedcorrect[i] = true;
         }
-        if(elem.value == this.data.correct){
+        if (elem.value == this.data.correct) {
           elem.checked = true;
         }
-          this.userFeedback  =true;
+          this.userFeedback  = true;
       }
       i++;
     });
 }
-  cssClass(answerid,tick){
+  cssClass(answerid, tick) {
     return this.cssClasses[answerid];
     /*
     let cssClasses;
@@ -297,15 +294,15 @@ correctAnswer(){
     */
   }
 
-  cssClass2(answerid){
+  cssClass2(answerid) {
     return this.cssClasses2[answerid];
   }
 
-  clickCard(cardid){
-    this.options.toArray().forEach((elem: any) => {elem.checked = false;this.cssClasses[elem.value-1] = ""; this.cssClasses2[elem.value-1] = "";});
-    console.log("clicked card");
-    let answer = this.options.toArray().forEach((elem: any) => {
-      if(elem.value == cardid){
+  clickCard(cardid) {
+    this.options.toArray().forEach((elem: any) => {elem.checked = false; this.cssClasses[elem.value - 1] = ''; this.cssClasses2[elem.value - 1] = ''; });
+    console.log('clicked card');
+    const answer = this.options.toArray().forEach((elem: any) => {
+      if (elem.value == cardid) {
         elem.checked = true;
       }
     });

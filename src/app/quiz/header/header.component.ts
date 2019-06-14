@@ -15,35 +15,32 @@ export class QuizHeaderComponent implements OnInit, AfterViewInit, OnDestroy {
   _timer: any = 0;
   timerCurrent = 0;
   time = '';
-  //exitbtn = "";
+  // exitbtn = "";
 
-  constructor(private changeRef:ChangeDetectorRef, public messageService:MessageService) 
-  {
-    //this.exitbtn = MessageService.get('quit_2');
+  constructor(private changeRef: ChangeDetectorRef, public messageService: MessageService) {
+    // this.exitbtn = MessageService.get('quit_2');
   }
 
-  ngOnInit()
-  {}
+  ngOnInit() {}
 
-  ngAfterViewInit()
-  {}
+  ngAfterViewInit() {}
 
-  ngOnDestroy(){
+  ngOnDestroy() {
     this.stopTimer();
   }
 
-  @Input() stopTimer(){
+  @Input() stopTimer() {
     clearInterval(this._timer);
   }
-  
-  @Input() startTimer(){
+
+  @Input() startTimer() {
     if (this.timer.timerAvailable) {
       this._timer = setInterval(() => {this.tick(); }, 1000);
     }
     this.tick();
   }
 
-  tick(){
+  tick() {
     const t = this.timer.timerLength - this.timerCurrent;
     const h = Math.floor(t / 3600);
     const m = Math.floor((t - (h * 3600)) / 60);
@@ -56,14 +53,14 @@ export class QuizHeaderComponent implements OnInit, AfterViewInit, OnDestroy {
       clearInterval(this._timer);
     }
     this.timerCurrent++;
-    this.changeRef.markForCheck();    
+    this.changeRef.markForCheck();
   }
 
-  pad(str){
+  pad(str) {
     return '00'.substring(0, 2 - str.toString().length) + str.toString();
   }
 
-  exit(){
+  exit() {
     this.callBack.emit('exit');
   }
 

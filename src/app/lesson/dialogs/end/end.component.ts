@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit ,Input } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit , Input } from '@angular/core';
 import { MatDialogRef } from '@angular/material';
 import { Router } from '@angular/router';
 import { MessageService} from '../../../services/message.service';
@@ -14,28 +14,28 @@ export class EndComponent implements OnInit {
   @Input() chapter: number;
   @Input() unit: number;
   @Input() lesson: number;
-  @Input() isDialog: boolean = true;
-  @Input() endOfBook: boolean = false;
-  @Input() heading: string = '';
-  @Input() subheading: string = '';
-  @Input() lessonLink:string;
+  @Input() isDialog = true;
+  @Input() endOfBook = false;
+  @Input() heading = '';
+  @Input() subheading = '';
+  @Input() lessonLink: string;
 
-  scale:number =1;
-  parentElementHeight :number;
-  parentElementWidth :number;
+  scale = 1;
+  parentElementHeight: number;
+  parentElementWidth: number;
 
   mainImage = {
-                "height": 1000,
-                "width": 1500
+                'height': 1000,
+                'width': 1500
               };
-  smallImage= {
-                "height": 250,
-                "width":360
+  smallImage = {
+                'height': 250,
+                'width': 360
               };
 
-  bigImage= {
-              "height": 518,
-              "width":600
+  bigImage = {
+              'height': 518,
+              'width': 600
             }
 
   p_top = 0;
@@ -45,7 +45,7 @@ export class EndComponent implements OnInit {
     [MessageService.get('short_note'), 'shortnotes.gif', 'shortnote'],
     [MessageService.get('activity'), 'activity.gif', 'activity'],
     [MessageService.get('lesson_unit'), 'lesson-section.gif', 'lesson'],
-    //[MessageService.get('text_book'), 'textbook.gif', 'textbook'],
+    // [MessageService.get('text_book'), 'textbook.gif', 'textbook'],
   ];
   newButtons = [];
 
@@ -64,30 +64,30 @@ export class EndComponent implements OnInit {
     this.changeRef.markForCheck();
   }
 
-  constructor(private router: Router, private changeRef:ChangeDetectorRef, public messageService: MessageService) { }
+  constructor(private router: Router, private changeRef: ChangeDetectorRef, public messageService: MessageService) { }
 
-  
+
 
   ngOnInit() {
   }
   ngAfterViewInit() {
     const bg: HTMLDivElement = <HTMLDivElement>document.getElementById('end-comp');
-    bg.parentElement.parentElement.style.position= 'relative';
-    bg.parentElement.parentElement.style.overflow='hidden';
-    bg.parentElement.parentElement.style.borderRadius= '6px';
-    bg.parentElement.parentElement.style.padding='0px';
-    bg.parentElement.parentElement.style.maxHeight='580px';
-    bg.parentElement.parentElement.style.backgroundColor='#39a8f0';
+    bg.parentElement.parentElement.style.position = 'relative';
+    bg.parentElement.parentElement.style.overflow = 'hidden';
+    bg.parentElement.parentElement.style.borderRadius = '6px';
+    bg.parentElement.parentElement.style.padding = '0px';
+    bg.parentElement.parentElement.style.maxHeight = '580px';
+    bg.parentElement.parentElement.style.backgroundColor = '#39a8f0';
     this.parentElementHeight = bg.parentElement.parentElement.clientHeight;
     this.parentElementWidth = bg.parentElement.parentElement.clientWidth;
 
-    setTimeout(()=> {
+    setTimeout(() => {
       this.slideScale(this.parentElementHeight, this.parentElementWidth);
       this.changeRef.markForCheck();
     });
   }
 
-  slideScale(divHeight, divWidth){
+  slideScale(divHeight, divWidth) {
     //  let imageHeight = this.mainImage.height;
     //  let scaleHeight = divHeight/imageHeight;
 
@@ -102,9 +102,9 @@ export class EndComponent implements OnInit {
      // this.scale=1;
   }
 
-  close(page, id){
+  close(page, id) {
     let link: any = false;
-    switch (page){
+    switch (page) {
       case 'exam':
         link = `quiz/${this.chapter}/${this.unit}/${this.lesson}`;
         break;
@@ -115,12 +115,12 @@ export class EndComponent implements OnInit {
         link = `activities/${this.chapter}/${this.unit}/${this.lesson}`;
         break;
       case 'lesson':
-      
-        if (this.endOfBook){
-          return "endOfBook";
+
+        if (this.endOfBook) {
+          return 'endOfBook';
         }
 
-        if (this.lessonLink == undefined) this.lessonLink = `lesson/${this.chapter}/${this.unit}/${this.lesson}`;
+        if (this.lessonLink == undefined) { this.lessonLink = `lesson/${this.chapter}/${this.unit}/${this.lesson}`; }
         link = this.lessonLink;
         break;
       case 'textbook':
@@ -140,15 +140,15 @@ export class EndComponent implements OnInit {
   selector: 'app-lesson-end-dialog',
   templateUrl: './end.component.html',
   styleUrls: ['./end.component.scss'],
-  changeDetection:ChangeDetectionStrategy.OnPush,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class EndComponentDialog extends EndComponent implements OnInit {
-  constructor(public dialogRef: MatDialogRef<EndComponent>, private _router: Router, private _changeRef:ChangeDetectorRef, private _messageService: MessageService) {
+  constructor(public dialogRef: MatDialogRef<EndComponent>, private _router: Router, private _changeRef: ChangeDetectorRef, private _messageService: MessageService) {
     super(_router, _changeRef, _messageService);
     this.p_top = 100;
   }
 
-  close(page, id){
+  close(page, id) {
     this.dialogRef.close(super.close(page, id));
   }
 }
