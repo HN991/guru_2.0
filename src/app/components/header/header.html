@@ -1,11 +1,11 @@
 <div id="st-heade" [style.height]="_height">
 
-  <md-toolbar [ngClass]="{'large':largeHeader}">
-    <md-toolbar-row class="toolbar1" layout="row" [ngClass]="{'shadow':largeHeader}">
+  <mat-toolbar [ngClass]="{'large':largeHeader}">
+    <mat-toolbar-row class="toolbar1" layout="row" [ngClass]="{'shadow':largeHeader}">
       <!--<div class="toolbar1" layout="row" [style.background-image]="'url(assets/images/top-banner.jpg)'">
         <span flex>
           <button md-button id="btnHome" (click)="home()" layout-padding>
-            <md-icon >home</md-icon>
+            <mat-icon >home</md-icon>
             <b style="padding-left: 5px;">{{data.settings.name}}</b>
           </button>
         </span>
@@ -14,26 +14,26 @@
           <button md-button  (click)="menu_settings()" >
             <img src="assets/propic_tmp.png"
             style="height: auto; width: 24px; border: 2px solid #ffffff; border-radius: 50%;">
-            <span> {{data.user.name}} </span><md-icon >arrow_drop_down</md-icon>
+            <span> {{data.user.name}} </span><mat-icon >arrow_drop_down</md-icon>
           </button>
         </span>
-        <md-divider></md-divider>
+        <mat-divider></md-divider>
       </div>-->
 
       <span flex="25" class="left-btnset">
           <button md-icon-button *ngIf="current_page=='home'" (click)="switchView()" tapSound="lesson"
                   [mdTooltip]="view?messageService.get('view_list'):messageService.get('view_module')"
                   mdTooltipPosition="right">
-            <md-icon class="primary-color">{{view?'view_list':'view_module'}}</md-icon>
+            <mat-icon class="primary-color">{{view?'view_list':'view_module'}}</md-icon>
           </button>
 
           <button md-icon-button *ngIf="current_page!='home'" (click)="home()" tapSound="lesson"
-                  mdTooltip="{{messageService.get('home')}}" mdTooltipPosition="right"><md-icon
+                  mdTooltip="{{messageService.get('home')}}" mdTooltipPosition="right"><mat-icon
             class="primary-color">home</md-icon></button>
           <button md-icon-button *ngIf="current_page!='home'" (click)="showMenu()" tapSound="lesson"
-                  mdTooltip="{{messageService.get('menu')}}"><md-icon class="primary-color">menu</md-icon></button>
+                  mdTooltip="{{messageService.get('menu')}}"><mat-icon class="primary-color">menu</md-icon></button>
           <button md-icon-button *ngIf="current_page!='home'" (click)="back()" tapSound="lesson"
-                  mdTooltip="{{messageService.get('chevron_left')}}"><md-icon class="primary-color">arrow_back</md-icon></button>
+                  mdTooltip="{{messageService.get('chevron_left')}}"><mat-icon class="primary-color">arrow_back</md-icon></button>
 
         <!--<span class="vertical-line"></span>-->
 
@@ -52,7 +52,7 @@
       </div>
 
       <!--<form class="example-form">-->
-        <!--<md-input-container class="example-full-width">-->
+        <!--<mat-input-container class="example-full-width">-->
         <!--<input mdInput placeholder="Favorite food" type="search">-->
         <!--</md-input-container>-->
       <!--</form>form-->
@@ -60,13 +60,13 @@
       <span class="vertical-line"></span>
 
       <span class="other_buttons">
-          <button md-button (click)="showTags()" tapSound="lesson"><md-icon
+          <button md-button (click)="showTags()" tapSound="lesson"><mat-icon
             class="primary-color">local_offer</md-icon> <span class="mobile-hide"
                                                             i18n="Tags text@@hdrSpanTagTxt">Tags</span></button>
-          <button md-button (click)="showBookmarks()" tapSound="lesson"><md-icon
+          <button md-button (click)="showBookmarks()" tapSound="lesson"><mat-icon
             class="primary-color">folder_special</md-icon> <span class="mobile-hide"
                                                                i18n="Bookmark text@@hdrSpanBkmrkTxt"> Bookmarks </span> </button>
-          <button md-button (click)="notebook()" tapSound="lesson"> <md-icon class="primary-color notebook-icon"
+          <button md-button (click)="notebook()" tapSound="lesson"> <mat-icon class="primary-color notebook-icon"
                                                                              svgIcon="tb_notebookfill"></md-icon> <span
             class="mobile-hide" i18n="Notebook text@@hdrSpanNtbkTxt"> Notebook </span></button>
 
@@ -79,19 +79,19 @@
           </button>
           <button md-button (click)="showSearch()" id="search-icon" tapSound="lesson"
                   mdTooltip="{{messageService.get('search')}}" mdTooltipPosition="left">
-            <md-icon class="primary-color">search</md-icon>
+            <mat-icon class="primary-color">search</md-icon>
           </button>
           <button md-button (click)="showHelp()" id="help-icon" tapSound="lesson"
                   mdTooltip="{{messageService.get('help')}}" mdTooltipPosition="left">
-            <md-icon class="primary-color">help</md-icon>
+            <mat-icon class="primary-color">help</md-icon>
           </button>
         </span>
 
     </md-toolbar-row>
 
-    <md-toolbar-row class="toolbar2" [ngClass]="{'in':largeHeader}">
+    <mat-toolbar-row class="toolbar2" [ngClass]="{'in':largeHeader}">
       <!--<button md-icon-button *ngIf="data.view == 'home'" (click)="showAllBookmark()">
-        <md-icon class="tc-blue-500">collections_bookmark</md-icon></button>
+        <mat-icon class="tc-blue-500">collections_bookmark</md-icon></button>
       <span class="verticalLine"></span>-->
       <span flex class="left-button">
           <span *ngIf="c_lesson !== undefined">
@@ -112,78 +112,78 @@
 
       <span flex id="optionButtons">
           <div *ngIf="current_page === 'textbook' || current_page === 'shortnote'|| overlayNotpadst === true">
-            <md-select #colorselect floatPlaceholder="never" [(ngModel)]="color" class="header-select-color"
+            <mat-select #colorselect floatPlaceholder="never" [(ngModel)]="color" class="header-select-color"
                        tapSound="lesson">
-              <md-option *ngFor="let color of colorPalette; let i = index" [value]="color">
+              <mat-option *ngFor="let color of colorPalette; let i = index" [value]="color">
                   <span class="color-box" [style.backgroundColor]="'rgb('+color+')'">
                   </span>
               </md-option>
             </md-select>
-            <md-button-toggle-group #mdgroup="mdButtonToggleGroup">
-                  <md-button-toggle *ngIf="false" #pencil id="pencil" value="pencil" tapSound="lesson"
+            <mat-button-toggle-group #mdgroup="mdButtonToggleGroup">
+                  <mat-button-toggle *ngIf="false" #pencil id="pencil" value="pencil" tapSound="lesson"
                                     (change)="optbtn_activate('pencil')" mdTooltip="{{messageService.get('pencil')}}">
-                      <md-icon class="tc-light-blue-300" tapSound>edit</md-icon>
+                      <mat-icon class="tc-light-blue-300" tapSound>edit</md-icon>
                   </md-button-toggle>
-                  <md-button-toggle #brush id="brush" value="brush" tapSound="lesson"
+                  <mat-button-toggle #brush id="brush" value="brush" tapSound="lesson"
                                     (change)="optbtn_activate('brush')" mdTooltip="{{messageService.get('pen')}}">
-                      <md-icon class="tc-light-blue-300" tapSound svgIcon='tb_higligter'></md-icon>
+                      <mat-icon class="tc-light-blue-300" tapSound svgIcon='tb_higligter'></md-icon>
                   </md-button-toggle>
-                  <md-button-toggle #erase id="erase" value="erase" tapSound="lesson"
+                  <mat-button-toggle #erase id="erase" value="erase" tapSound="lesson"
                                     (change)="optbtn_activate('eraser')"
                                     mdTooltip="{{messageService.get('eracer')}}">
-                      <md-icon class="tc-light-blue-300" tapSound svgIcon='tb_eraser'></md-icon>
+                      <mat-icon class="tc-light-blue-300" tapSound svgIcon='tb_eraser'></md-icon>
                   </md-button-toggle>
-                  <md-button-toggle #hand id="hand" value="hand" tapSound="lesson" (change)="optbtn_activate('scroll')"
+                  <mat-button-toggle #hand id="hand" value="hand" tapSound="lesson" (change)="optbtn_activate('scroll')"
                                     mdTooltip="{{messageService.get('hand')}}">
-                      <md-icon class="tc-light-blue-300">pan_tool</md-icon>
+                      <mat-icon class="tc-light-blue-300">pan_tool</md-icon>
                   </md-button-toggle>
               </md-button-toggle-group>
 
             <button md-icon-button (click)="optbtn_activate('undo')" tapSound="lesson"
                     mdTooltip="{{messageService.get('undo')}}">
-                <md-icon class="tc-light-blue-300" svgIcon="tb_undo"></md-icon>
+                <mat-icon class="tc-light-blue-300" svgIcon="tb_undo"></md-icon>
             </button>
             <button md-icon-button (click)="optbtn_activate('redo')" tapSound="lesson"
                     mdTooltip="{{messageService.get('redo')}}">
-                <md-icon class="tc-light-blue-300" svgIcon="tb_redo">redo</md-icon>
+                <mat-icon class="tc-light-blue-300" svgIcon="tb_redo">redo</md-icon>
             </button>
             <button md-icon-button (click)="optbtn_activate('clear')" tapSound="lesson"
                     mdTooltip="{{messageService.get('delete')}}">
-                <md-icon class="tc-light-blue-300">delete</md-icon>
+                <mat-icon class="tc-light-blue-300">delete</md-icon>
             </button>
 
             <button md-icon-button tapSound="lesson"
                   (click)="downloadTextBook()"
                   *ngIf="showDownload"
                   mdTooltip="{{messageService.get('download')}}">
-                    <md-icon class="tc-light-blue-300">file_download</md-icon>
+                    <mat-icon class="tc-light-blue-300">file_download</md-icon>
             </button>
 
             <button md-icon-button tapSound="lesson"
                   (click)="share()"
                   mdTooltip="{{messageService.get('share')}}">
-                <md-icon class="tc-light-blue-300">share</md-icon>
+                <mat-icon class="tc-light-blue-300">share</md-icon>
             </button>
 
           </div>
         </span>
 
       <span flex *ngIf="largeHeader" id="extra-buttons">
-          <!-- <button md-icon-button *ngIf="this.current_page == 'lesson'" (click)="overlayNotepad()" tapSound="lesson" mdTooltip="Overlay Notepad"><md-icon class="tc-blue-500" svgIcon="tb_overlay"></md-icon></button> -->
+          <!-- <button md-icon-button *ngIf="this.current_page == 'lesson'" (click)="overlayNotepad()" tapSound="lesson" mdTooltip="Overlay Notepad"><mat-icon class="tc-blue-500" svgIcon="tb_overlay"></md-icon></button> -->
 
-          <button md-icon-button (click)="tags()" tapSound="lesson" mdTooltip="{{messageService.get('add_tags')}}"><md-icon
+          <button md-icon-button (click)="tags()" tapSound="lesson" mdTooltip="{{messageService.get('add_tags')}}"><mat-icon
             class="primary-color" svgIcon="tb_tags"></md-icon></button>
 
           <button md-icon-button (click)="bookmark()" tapSound="lesson"
-                  mdTooltip="{{messageService.get('add_bookmark')}}"><md-icon class="primary-color"
+                  mdTooltip="{{messageService.get('add_bookmark')}}"><mat-icon class="primary-color"
                                                                               svgIcon="tb_bookmark"></md-icon></button>
 
-          <button md-icon-button *ngIf="showAddNote" (click)="textbook()" tapSound="lesson" mdTooltip="{{messageService.get('add_note')}}"><md-icon
+          <button md-icon-button *ngIf="showAddNote" (click)="textbook()" tapSound="lesson" mdTooltip="{{messageService.get('add_note')}}"><mat-icon
             class="primary-color" svgIcon="tb_notebook"></md-icon></button>
-        <!--<button md-icon-button (click)="home()"><md-icon class="tc-blue-500">local_offer</md-icon></button>
-        <button md-icon-button (click)="home()"><md-icon class="tc-blue-500">subject</md-icon></button>
-        <button md-icon-button (click)="home()"><md-icon class="tc-blue-500">book</md-icon></button>
-        <button md-icon-button (click)="home()"><md-icon class="tc-blue-500">insert_drive_file</md-icon></button>-->
+        <!--<button md-icon-button (click)="home()"><mat-icon class="tc-blue-500">local_offer</md-icon></button>
+        <button md-icon-button (click)="home()"><mat-icon class="tc-blue-500">subject</md-icon></button>
+        <button md-icon-button (click)="home()"><mat-icon class="tc-blue-500">book</md-icon></button>
+        <button md-icon-button (click)="home()"><mat-icon class="tc-blue-500">insert_drive_file</md-icon></button>-->
         </span>
     </md-toolbar-row>
 

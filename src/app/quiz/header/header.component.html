@@ -1,8 +1,8 @@
 <div id="header">
   <div *ngIf="timer.timerAvailable == true" id="clock">
-    <md-icon class="primary-color">timer</md-icon> {{time}}
+    <mat-icon class="primary-color">timer</md-icon> {{time}}
   </div>
   <button md-raised-button primary id="submit"
   (click)="exit()" tapSound="button"  class="btn" color="warn"
-  i18n="Cancel button text@@quizMainCancelTxt"> <md-icon style="margin-left: -33px; margin-top: -2px;">clear</md-icon> Exit</button>
+  i18n="Cancel button text@@quizMainCancelTxt"> <mat-icon style="margin-left: -33px; margin-top: -2px;">clear</md-icon> Exit</button>
 </div>

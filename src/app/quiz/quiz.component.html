@@ -5,7 +5,7 @@
         <div flex="100" flex-xs="100" id="slide-view" class="slide-view" [ngClass]="{'started':!showResult}">
             <span [ngClass]="{'hidden':reviewStarted == true}">
                 <div [ngClass]="{'hidden':dataFound == false}" style="padding-bottom: 4%;">
-                    <md-spinner [ngClass]="{'hidden':loaded}"></md-spinner>
+                    <mat-spinner [ngClass]="{'hidden':loaded}"></md-spinner>
 
                     <div id="view-wrapper" [ngClass]="{'hidden':!loaded || showResult}">
                         <quiz-header #header (callBack)="headerCallBack($event)"></quiz-header>
@@ -32,7 +32,7 @@
                                 <button md-raised-button flex
                                 *ngFor="let unit of unitFeedBack"
                                 (click)="showUnit(unit.id)" class="btn-unit" tapSound="button">
-                                <md-icon class="svg md-45 gray" svgIcon="uniticon"></md-icon>
+                                <mat-icon class="svg md-45 gray" svgIcon="uniticon"></md-icon>
                                 <p>{{unit.name}}</p>
                                 <span class="item-progress"
                                     mdTooltip="{{unit.knowledge}}"

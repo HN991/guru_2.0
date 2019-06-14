@@ -22,12 +22,12 @@
 
     </td-expansion-panel>
 
-    <md-list id="finalExam" *ngIf="selectedUnit === undefined">
-        <md-list-item>
+    <mat-list id="finalExam" *ngIf="selectedUnit === undefined">
+        <mat-list-item>
             <button md-raised-button flex mdTooltip="{{messageService.get('final_exam')}}"
             mdTooltipPosition="above"
             (click)="finalExam()" class="btn-item primary-btn" tapSound="button" style="text-align: left; padding: 0px 15px">
-            <md-icon class="svg md-15">
+            <mat-icon class="svg md-15">
                 <img src="assets/icons/test1.svg"/></md-icon>
                 <span i18n="Final Exam@@finalExam">{{messageService.get('final_exam')}}</span>
             </button>

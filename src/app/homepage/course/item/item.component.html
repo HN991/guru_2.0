@@ -1,9 +1,9 @@
-<md-grid-list cols="2" rowHeight="65" class="unit-buttons">
+<mat-grid-list cols="2" rowHeight="65" class="unit-buttons">
   <span *ngFor="let unit of units">
-    <md-grid-tile *ngIf="unit">
+    <mat-grid-tile *ngIf="unit">
 
       <button md-raised-button flex (click)="unitClick(unit.id)" class="btn-unit" tapSound="button">
-        <md-icon class="svg md-45 gray" svgIcon="uniticon"></md-icon>
+        <mat-icon class="svg md-45 gray" svgIcon="uniticon"></md-icon>
         <p>{{unit.name}}</p>
         <span class="item-progress">
 

@@ -3,7 +3,7 @@
 <div class="container">
 <div class="left-box">
     <div class="form-container">
-        <md-input-container class="full-width">
+        <mat-input-container class="full-width">
             <input mdInput placeholder="{{messageService.get('first_name')}}" #txtGrade (change)="changeFullname($event)" (input)="changeFullname($event)"  id="fullname" value="{{fullname}}">
           </md-input-container>
     
@@ -13,7 +13,7 @@
     </div>
 
     <div class="form-container">
-        <md-input-container class="full-width">
+        <mat-input-container class="full-width">
         <input mdInput placeholder="{{messageService.get('school')}}" id="school" value="{{school}}">
         </md-input-container>
         <p *ngIf="schoolerr != ''" class="error" style="color:red">
@@ -22,7 +22,7 @@
     </div>
 
     <div class="form-container">
-        <md-input-container class="full-width">
+        <mat-input-container class="full-width">
             <input mdInput type="date" placeholder="{{messageService.get('birth_day')}}" id="bday" value="{{birthday}}">
           </md-input-container>
     
@@ -34,7 +34,7 @@
 
 <div class="right-box">
     <div class="form-container">
-        <md-input-container class="full-width">
+        <mat-input-container class="full-width">
             <input mdInput type=email placeholder="{{messageService.get('email')}}" #txtEmail (change)="changeEmail($event)" (input)="changeEmail($event)" id="email" value="{{email}}">
           </md-input-container>
     
@@ -43,7 +43,7 @@
           </p>
     </div>
     <div class="form-container">
-        <md-input-container class="full-width">
+        <mat-input-container class="full-width">
             <input mdInput type="number" placeholder="{{messageService.get('grade')}}" #txtGrade (change)="gradeCheck($event)" (input)="gradeCheck($event)" id="grade" value="{{grade}}">
           </md-input-container>
           <p *ngIf="gradeerr != ''" class="error" style="color:red">
@@ -55,20 +55,20 @@
 </div>
 
 <div *ngIf="!isLoggedGuest" style="font-weight: bold; font-size: 14px; margin-bottom: 10px;">
-    <md-checkbox [checked]="changePasswd" (change)="changePasswd = !changePasswd" i18n="Change password text@@editProPswrdTxt">Change the Password</md-checkbox>
+    <mat-checkbox [checked]="changePasswd" (change)="changePasswd = !changePasswd" i18n="Change password text@@editProPswrdTxt">Change the Password</md-checkbox>
 </div>
 
 <!--<div class="container" *ngIf="changePasswd && !isLoggedGuest">
     <div class="right-box">
         <div class="form-container" style="visibility: hidden">
-            <md-input-container class="full-width">
+            <mat-input-container class="full-width">
                 <input mdInput type="password">
             </md-input-container>
         </div>
     </div>
      <div class="left-box">
         <div class="form-container">
-            <md-input-container class="full-width">
+            <mat-input-container class="full-width">
                 <input mdInput type="password" placeholder="{{messageService.get('old_password')}}" id="oldpassword">
             </md-input-container>
             <p style="color:red">{{oldpwderr}}</p>
@@ -81,12 +81,12 @@
     <p *ngIf="pwderr != ''" class="error" style="color:red; margin-top: 10px; margin-bottom: 10px;">{{pwderr}}</p>
     <div class="left-box">
         <div class="form-container">
-            <md-input-container class="full-width">
+            <mat-input-container class="full-width">
                 <input mdInput type="password" placeholder="{{messageService.get('new_password')}}" id="newpass" style="font: initial;">
             </md-input-container>
         </div>
         <div class="form-container">
-            <md-input-container class="full-width">
+            <mat-input-container class="full-width">
                 <input mdInput type="text" placeholder="{{messageService.get('pass_hint')}}" id="hint" value="{{passhint}}">
             </md-input-container>
             <p *ngIf="hinterr != ''" class="error" style="color:red">{{hinterr}}</p>
@@ -94,7 +94,7 @@
     </div>
     <div class="right-box">
         <div class="form-container">
-        <md-input-container class="full-width">
+        <mat-input-container class="full-width">
             <input mdInput type="password" placeholder="{{messageService.get('re_password')}}" id="newpass2" style="font: initial;" >
         </md-input-container>
         </div>
@@ -105,7 +105,7 @@
 
 
 <h5 *ngIf="isLoggedGuest">
-    <md-checkbox [checked]="syncuseronline" (change)="syncuseronline = !syncuseronline" i18n="Register checkbox text@@regBtnTxt">Register</md-checkbox>
+    <mat-checkbox [checked]="syncuseronline" (change)="syncuseronline = !syncuseronline" i18n="Register checkbox text@@regBtnTxt">Register</md-checkbox>
 </h5>
 
 <div class="container" *ngIf="syncuseronline && isLoggedGuest"> 
@@ -114,26 +114,26 @@
     </p>
     <div class="left-box">
         <div class="form-container">
-            <md-input-container class="full-width" [ngClass]="{'mat-input-invalid':unameerr}">
+            <mat-input-container class="full-width" [ngClass]="{'mat-input-invalid':unameerr}">
             <input mdInput type="text" placeholder="{{messageService.get('user_name')}}" id="uname" (focusout)="usernameCheck()"
             name="username">
             <small *ngIf="unameerr != ''" class="error">{{unameerr}}</small>
           </md-input-container>
         </div>
         <div class="form-container">
-            <md-input-container class="full-width">
+            <mat-input-container class="full-width">
                 <input mdInput type="password" placeholder="{{messageService.get('password')}}" id="newpass">
             </md-input-container>
         </div>
     </div>
     <div class="right-box">
         <div class="form-container" style="visibility: hidden">
-            <md-input-container class="full-width" >
+            <mat-input-container class="full-width" >
                 <input mdInput >
             </md-input-container>
         </div>
         <div class="form-container">
-            <md-input-container class="full-width">
+            <mat-input-container class="full-width">
                 <input mdInput type="password" placeholder="{{messageService.get('re_password')}}" id="oldpass">
             </md-input-container>
         </div>

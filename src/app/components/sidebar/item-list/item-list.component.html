@@ -1,10 +1,10 @@
-<md-list id="items">
+<mat-list id="items">
   <span *ngFor="let item of items">
-  <md-list-item *ngIf="item !== undefined" (click)="itemClick(item.id)">
+  <mat-list-item *ngIf="item !== undefined" (click)="itemClick(item.id)">
       <button md-raised-button flex mdTooltip="{{item.name}}" mdTooltipPosition="above"
       [ngClass]="{'primary-btn': selected && item.id==selected.id}"
       class="btn-item" tapSound="button">
-        <md-icon class="svg md-45 gray" svgIcon="uniticon" *ngIf="icon"></md-icon>
+        <mat-icon class="svg md-45 gray" svgIcon="uniticon" *ngIf="icon"></md-icon>
         <img src="assets/icons/{{item.icon}}" *ngIf="!icon" />
         {{item.name}}
         <span class="item-progress" >

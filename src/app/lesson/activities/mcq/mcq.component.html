@@ -1,8 +1,8 @@
 <div #contentDiv id="contentDiv" [style.background-image]="'url(assets/question/backgroundImg/'+data.background+'.png)'">
   <div id="dragDropMainDiv" class='wrapper'  >
     <div class="questions">
-      <md-card class="question-header">
-        <md-card class="question-header-inner">
+      <mat-card class="question-header">
+        <mat-card class="question-header-inner">
           <p [innerHtml]="data.title"></p>
             <div *ngIf="data.optional" class="question-header-inner2">
               <div *ngFor="let opt of data.optional; let i = index;"> <p>{{opt.text}}<p></div>
@@ -10,19 +10,19 @@
         </md-card>
       </md-card>
       <div *ngFor="let ans of data.answer; let i = index;">
-        <md-card id="card{{i+1}}" class="question-answers" [ngClass]="cssClass2(i)" (click)="clickCard(i+1)">
+        <mat-card id="card{{i+1}}" class="question-answers" [ngClass]="cssClass2(i)" (click)="clickCard(i+1)">
           <table width="100%">
             <tr>
               <td width="10%" align="center">
-                <md-checkbox class="answers" id="qanswers{{i+1}}" #options [ngClass]="cssClass(i)"
+                <mat-checkbox class="answers" id="qanswers{{i+1}}" #options [ngClass]="cssClass(i)"
                         [disableRipple]="true"
                         [checked]="ans.checked"
                         (change)="doChange($event)" value="{{i+1}}">
-                <md-icon *ngIf="clickedcorrect[i]">clear</md-icon>
+                <mat-icon *ngIf="clickedcorrect[i]">clear</md-icon>
                 </md-checkbox>
               </td>
               <td width="90%">
-                <md-card class="question-answers-inner" (click)="clickCard(i+1)">
+                <mat-card class="question-answers-inner" (click)="clickCard(i+1)">
                   <table width="100%">
                     <tr>
                       <td width="5%" align="center">
@@ -41,7 +41,7 @@
       </div>
     </div>
   </div>
-  <md-chip class="button-groups-alert" id ="confirm-alert"
+  <mat-chip class="button-groups-alert" id ="confirm-alert"
         color="accent"
         selected="true"
         i18n="Activity text@@mcqChipTxt"
