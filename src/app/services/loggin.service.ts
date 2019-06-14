@@ -15,7 +15,7 @@ import { Headers, Http } from '@angular/http';
 import { AppDefaultsService } from './app-defaults.service';
 import { MessageService } from './message.service';
 
-import 'rxjs/add/operator/timeout';
+
 
 @Injectable()
 export class LogginService {

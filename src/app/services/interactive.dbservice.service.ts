@@ -8,7 +8,7 @@ const Pouch: PouchDB.Static = (PouchDB as any).default;
 const find: PouchDB.Plugin = (PouchFind as any).default;
 Pouch.plugin(find);
 
-import 'rxjs/add/operator/toPromise'
+
 import { environment } from '../../environments/environment';
 
 

@@ -2,7 +2,7 @@ import { Component, Input, Output, EventEmitter, ChangeDetectionStrategy, Change
   ViewChild, AfterViewInit, AfterContentChecked, SimpleChanges,
   OnDestroy, OnInit } from '@angular/core';
 import { Headers, Http }                from '@angular/http';
-import {Observable} from 'rxjs/Rx';
+import {Observable} from 'rxjs';
 import {OverlayNotpadService} from '../../services/overlay-notpad.service';
 import { TextbookService } from '../../services/textbook.service';
 import { IconService }  from '../../services/icon.service';

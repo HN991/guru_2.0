@@ -2,7 +2,7 @@ import { Component, OnInit, OnDestroy, AfterViewInit,
   ChangeDetectionStrategy, ChangeDetectorRef, EventEmitter, Input, Output } from '@angular/core';
 import { MdDialog, MdDialogRef, MdInputModule } from '@angular/material';
 import { Headers, Http } from '@angular/http';
-import { Observable } from 'rxjs/Rx';
+import { Observable } from 'rxjs';
 import { StudenttextbookDBService }  from '../../services/studenttextbook.dbservice.service';
 
 import { ChapterListService } from '../../services/coursedb.service';

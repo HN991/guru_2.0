@@ -2,7 +2,7 @@ import { Component, OnInit, EventEmitter, Input, Output, ViewChild,
          ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import { ContentComponentInterface, ContentDirective, ContentItem }    from '../../contents';
 import { DomSanitizer, SafeHtml, SafeUrl, SafeStyle } from '@angular/platform-browser';
-import { Subscription} from 'rxjs/Subscription';
+import { Subscription} from 'rxjs';
 import { PageService } from './../../../services/page.service';
 import { MessageService} from '../../../services/message.service';
 

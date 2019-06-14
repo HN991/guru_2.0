@@ -6,7 +6,7 @@ import * as upsert from 'pouchdb-upsert';
 import * as PouchDBLoad from 'pouchdb-load';
 const Pouch: PouchDB.Static = (PouchDB as any).default;
 
-import 'rxjs/add/operator/toPromise';
+
 
 import { environment } from '../../environments/environment';
 

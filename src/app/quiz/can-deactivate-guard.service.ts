@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs/Observable';
+import { Observable } from 'rxjs';
 import { AlertService } from '../services/alert/alert.service';
 import { QuizComponent } from './quiz.component';
 import { MessageService } from '../services/message.service';

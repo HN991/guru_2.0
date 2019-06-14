@@ -1,14 +1,16 @@
+
+import {map} from 'rxjs/operators';
 import {Injectable} from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 import {Http, Response} from '@angular/http';
 import {Headers, RequestOptions} from '@angular/http';
-import {Observable} from 'rxjs/Observable';
-import 'rxjs/add/operator/map';
+import {Observable} from 'rxjs';
+
 @Injectable()
 export class MCQService {
 	constructor(private _http: Http, private sanitizer: DomSanitizer){	}
 	getXmlData(url){
-		return this._http.get(url).map(res => res.text());
+		return this._http.get(url).pipe(map(res => res.text()));
 	}
   convertXmlToJson(xml_string){
     try{

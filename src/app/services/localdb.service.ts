@@ -1,7 +1,7 @@
 import { PouchDBService } from './pouchdbservice.service';
 import { AppDefaultsService } from './app-defaults.service';
 import { environment } from '../../environments/environment';
-import 'rxjs/add/operator/toPromise'
+
 
 export class localDB extends PouchDBService {
   data: any = false;

@@ -1,7 +1,7 @@
 import { Component, OnInit, Input, Output, EventEmitter,
 ChangeDetectionStrategy, ViewChild, ChangeDetectorRef, ViewChildren, QueryList } from '@angular/core';
 import { ContentComponentInterface, ContentDirective, ContentItem }    from '../../contents';
-import { Subscription} from 'rxjs/Subscription';
+import { Subscription} from 'rxjs';
 import { PageService } from './../../../services/page.service';
 import { MdCheckboxModule, MdCheckbox } from '@angular/material';
 import { MessageService} from '../../../services/message.service';

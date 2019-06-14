@@ -3,7 +3,7 @@ import {
   ChangeDetectionStrategy, AfterViewInit, ViewChild, ChangeDetectorRef, OnDestroy
 } from '@angular/core';
 import {ContentComponentInterface, ContentDirective, ContentItem} from '../../contents';
-import {Subscription} from 'rxjs/Subscription';
+import {Subscription} from 'rxjs';
 import {PageService} from './../../../services/page.service';
 import { MessageService} from '../../../services/message.service';
 

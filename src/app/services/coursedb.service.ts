@@ -2,7 +2,7 @@ import { Injectable, EventEmitter } from '@angular/core';
 import { PouchDBService } from './pouchdbservice.service';
 import { UserdbService } from './userdb.service';
 import {  Http } from '@angular/http';
-import 'rxjs/add/operator/toPromise'
+
 import { LogginService } from './loggin.service';
 import { List } from 'immutable';
 import { Chapter } from '../models/chapter.model';

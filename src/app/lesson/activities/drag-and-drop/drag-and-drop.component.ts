@@ -3,7 +3,7 @@ import { Component, OnInit, Input, Output,
   AfterViewInit, OnDestroy ,ViewChild,ChangeDetectorRef } from '@angular/core';
 import { ContentComponentInterface, ContentDirective, ContentItem }    from '../../contents';
 import { DragulaService } from 'ng2-dragula/ng2-dragula';
-import { Subscription} from 'rxjs/Subscription';
+import { Subscription} from 'rxjs';
 import { PageService } from './../../../services/page.service';
 import { MessageService} from '../../../services/message.service';
 
