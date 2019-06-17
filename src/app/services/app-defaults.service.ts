@@ -16,7 +16,7 @@ export class AppDefaultsService {
         resolve(AppDefaultsService.LocalSettings);
       } else {
         this.http.get('assets/app.json').toPromise().then((response:any) => {
-          AppDefaultsService.LocalSettings = response.json();
+          AppDefaultsService.LocalSettings = response;
           resolve(AppDefaultsService.LocalSettings);
         }).catch(r => {
           reject(false);
@@ -32,7 +32,7 @@ export class AppDefaultsService {
         resolve(AppDefaultsService.RemoteSettings);
       } else {
         this.http.get('assets/remort-settings.json').toPromise().then((response:any) => {
-          AppDefaultsService.RemoteSettings = response.json();
+          AppDefaultsService.RemoteSettings = response;
           resolve(AppDefaultsService.LocalSettings);
         }).catch(rx => {
           console.log(rx);

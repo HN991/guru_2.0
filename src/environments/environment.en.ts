@@ -1,12 +1,12 @@
 export const environment = {
   production: false,
-  envName: 'en',
-  lang: 'en',
-  grade: 'g8',
-  subject: 'science',
+  envName: 'si',
+  lang: 'si',
+  grade: 'g6',
+  subject: 'maths',
   dbUrl: 'https://couchdb.headstartcloud.com/',
-  textbook1: 210,
-  textbook2: 214,
+  textbook1: 211,
+  textbook2: 216,
   strings: {
     'mainHeaderTxt': '8 වසර විද්‍යාව',
     'error': 'Something wrong',
