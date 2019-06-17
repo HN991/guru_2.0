@@ -1,17 +1,13 @@
 import { Injectable, EventEmitter } from '@angular/core';
-import { Headers, Http } from '@angular/http';
-import * as PouchDB from 'pouchdb';
-
-import { environment } from '../../environments/environment';
+import { HttpClient } from '@angular/common/http';
 
 @Injectable()
 export class AppDefaultsService {
   public static LocalSettings: any;
   public static RemoteSettings: any;
-  private static http: Http;
   public static knowledge_colors;
 
-  constructor(private http: Http) {
+  constructor(private http: HttpClient) {
   }
 
   public getLocalSettings() {
@@ -19,7 +15,7 @@ export class AppDefaultsService {
       if (AppDefaultsService.LocalSettings) {
         resolve(AppDefaultsService.LocalSettings);
       } else {
-        this.http.get('assets/app.json').toPromise().then(response => {
+        this.http.get('assets/app.json').toPromise().then((response:any) => {
           AppDefaultsService.LocalSettings = response.json();
           resolve(AppDefaultsService.LocalSettings);
         }).catch(r => {
@@ -35,7 +31,7 @@ export class AppDefaultsService {
       if (AppDefaultsService.RemoteSettings !== undefined) {
         resolve(AppDefaultsService.RemoteSettings);
       } else {
-        this.http.get('assets/remort-settings.json').toPromise().then(response => {
+        this.http.get('assets/remort-settings.json').toPromise().then((response:any) => {
           AppDefaultsService.RemoteSettings = response.json();
           resolve(AppDefaultsService.LocalSettings);
         }).catch(rx => {

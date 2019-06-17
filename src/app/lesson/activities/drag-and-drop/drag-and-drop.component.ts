@@ -2,7 +2,7 @@ import { Component, OnInit, Input, Output,
   EventEmitter, ChangeDetectionStrategy,
   AfterViewInit, OnDestroy , ViewChild, ChangeDetectorRef } from '@angular/core';
 import { ContentComponentInterface, ContentDirective, ContentItem }    from '../../contents';
-import { DragulaService } from 'ng2-dragula/ng2-dragula';
+import { DragulaService } from 'ng2-dragula';
 import { Subscription} from 'rxjs';
 import { PageService } from './../../../services/page.service';
 import { MessageService} from '../../../services/message.service';
@@ -112,12 +112,12 @@ confirm = false;
     console.log('ngOnInit');
     this.createQuestion(this.data);
 
-    this.subscriptions.push(this.dragulaService.drag.subscribe((value) => {
+    this.subscriptions.push(this.dragulaService.drag('bag-1').subscribe((value:any) => {
       console.log(`drag: ${value[0]}`);
       this.onDrag(value.slice(1));
     }));
 
-    this.subscriptions.push(this.dragulaService.drop.subscribe((value) => {
+    this.subscriptions.push(this.dragulaService.drop('bag-1').subscribe((value:any) => {
       console.log(`drop: ${value[0]}`);
       this.onDrop(value.slice(1));
     }));

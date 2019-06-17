@@ -1,8 +1,5 @@
-import { ChangeDetectionStrategy, ChangeDetectorRef,
-  Injectable, Component, Input, Output, EventEmitter,
-         NgZone, ViewChild, AfterViewInit } from '@angular/core';
-import {Router, ActivatedRoute, Params} from '@angular/router';
-import {Headers, Http} from '@angular/http';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Input, Output, EventEmitter, NgZone, ViewChild } from '@angular/core';
+import {Router} from '@angular/router';
 import {Location} from '@angular/common';
 import {MatSelect, MatButtonToggle, MatDialog} from '@angular/material';
 
@@ -10,7 +7,6 @@ import {PageService} from '../../services/page.service';
 import {IconService} from '../../services/icon.service';
 import {TextbookService} from '../../services/textbook.service';
 import {LogginService, User} from '../../services/loggin.service';
-import { AlertService } from '../../services/alert/alert.service';
 import { MessageService } from '../../services/message.service';
 
 import {BookmarkService} from '../../components/bookmarks/service/bookmark.service';
@@ -24,7 +20,6 @@ import {DomSanitizer} from '@angular/platform-browser';
 import { HelpComponent } from '../help/help.component';
 
 import { environment } from '../../../environments/environment';
-import { Common } from '../../services/common';
 
 @Component({
   selector: 'app-header-comp',
@@ -48,7 +43,6 @@ export class HeaderComponent {
   c_chapter: number;
   c_unit: number;
   c_lesson: number;
-
 
   private subscriptions = [];
 
@@ -216,7 +210,7 @@ export class HeaderComponent {
       this.color = this.colorPalette[0];
       if (o) {
         o.style.backgroundColor = `rgb(${this.color})`;
-        this.subscriptions.push(this.colorSelect.change.subscribe((e) => {
+        this.subscriptions.push(this.colorSelect.selectionChange.subscribe((e) => {
           console.log(e);
           if (o) { o.style.backgroundColor = `rgb(${e.value})`; }
           this.textbookService.setColor(e.value);

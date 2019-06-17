@@ -1,5 +1,4 @@
 import { Injectable } from '@angular/core';
-import { Http, Response} from '@angular/http';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import * as forge from 'node-forge';
 import { localDB } from '../../services/localdb.service';

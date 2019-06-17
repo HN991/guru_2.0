@@ -8,7 +8,7 @@ import { PageService } from '../../services/page.service';
 import { UserdbService } from '../../services/userdb.service';
 import { Common } from '../../services/common';
 
-import { Http } from '@angular/http';
+import { HttpClient } from '@angular/common/http';
 import { MatDialog } from '@angular/material';
 import { ExtraResourcesComponent } from './extra-resources/extra-resources.component';
 import { Chapter } from '../../models/chapter.model';
@@ -38,7 +38,7 @@ export class CourseComponent implements OnInit {
     private pageService: PageService,
     private userDB: UserdbService,
     private _mainDB: mainDB,
-    private http: Http,
+    private http: HttpClient,
     private changeRef: ChangeDetectorRef,
     public dialog: MatDialog,
     public messageService: MessageService

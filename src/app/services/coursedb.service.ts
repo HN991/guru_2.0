@@ -1,7 +1,7 @@
 import { Injectable, EventEmitter } from '@angular/core';
 import { PouchDBService } from './pouchdbservice.service';
 import { UserdbService } from './userdb.service';
-import {  Http } from '@angular/http';
+import { HttpClient } from '@angular/common/http';
 
 import { LogginService } from './loggin.service';
 import { List } from 'immutable';
@@ -94,7 +94,7 @@ export class ChaptersDBService {
   static chapters: List<Chapter>;
   data: any = false;
 
-  constructor(private http: Http, private userdbService: UserdbService) {}
+  constructor(private http: HttpClient, private userdbService: UserdbService) {}
 
   private reflectChapterKnowledge(chapter) {
     this.userdbService.getChapterKnowledge(chapter.id)
@@ -169,7 +169,7 @@ export class UnitsDBService {
   data: any = false;
   units: Array < Unit[] > = new Array(); // [Unit[]];
   chapter: number;
-  constructor(private http: Http, private userdbService: UserdbService) {}
+  constructor(private http: HttpClient, private userdbService: UserdbService) {}
 
 
   public getAllUinits(chapter_Id: number) {

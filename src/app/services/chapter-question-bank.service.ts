@@ -1,6 +1,5 @@
-import { NgZone, Injectable, Input } from '@angular/core';
+import { Injectable } from '@angular/core';
 import { PouchDBService } from './pouchdbservice.service';
-import { Headers, Http } from '@angular/http';
 import { environment } from '../../environments/environment';
 
 export class Question {

@@ -4,8 +4,8 @@ import { Component, Input, Output, EventEmitter,
          ViewChild, OnChanges } from '@angular/core';
 import { Router, ActivatedRoute, Params } from '@angular/router';
 import { Location } from '@angular/common';
+import { HttpClient } from '@angular/common/http';
 
-import { Headers, Http } from '@angular/http';
 import { ContentComponentInterface, ContentDirective, ContentItem } from './contents';
 import { html5Component } from './html5/html5.component';
 import { ImageComponent } from './image/image.component';
@@ -40,7 +40,6 @@ import { Lesson } from '../models/lesson.model';
 
 import { environment } from '../../environments/environment';
 import { Common } from '../services/common';
-import { setInterval } from 'core-js/library/web/timers';
 import { AlertService } from '../services/alert/alert.service';
 
 @Component({
@@ -90,7 +89,7 @@ finalslideadaptive = false;
 
   @ViewChild(ContentDirective, {static: false}) ContetnHost: ContentDirective;
 
-  constructor(private http: Http,
+  constructor(private http: HttpClient,
     private questionBankService: QuestionBankDBService,
     private _componentFactoryResolver: ComponentFactoryResolver,
     private route: ActivatedRoute,

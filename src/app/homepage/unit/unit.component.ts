@@ -1,7 +1,7 @@
 import { Component, OnInit, Input, Output, EventEmitter,
   ViewContainerRef, ElementRef, ChangeDetectionStrategy, ChangeDetectorRef, ViewChild } from '@angular/core';
 import { Router, ActivatedRoute, Params } from '@angular/router';
-import { Http } from '@angular/http';
+import { HttpClient } from '@angular/common/http';
 
 import { ChapterListService, mainDB} from '../../services/coursedb.service';
 import { PageService } from '../../services/page.service';
@@ -47,7 +47,7 @@ export class LessoninfoComponent implements OnInit {
     private elementRef: ElementRef,
     private route: ActivatedRoute,
     private router: Router,
-    private http: Http,
+    private http: HttpClient,
     private pageService: PageService,
     private userDB: UserdbService,
     private _mainDB: mainDB,

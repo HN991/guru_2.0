@@ -1,5 +1,4 @@
 import { Injectable, EventEmitter } from '@angular/core';
-import { environment } from '../../environments/environment';
 import { AlertService } from './alert/alert.service';
 import { Md5 } from 'ts-md5/dist/md5';
 declare function require(a);
@@ -11,8 +10,6 @@ import * as PouchDB from 'pouchdb';
 const Pouch: PouchDB.Static = (PouchDB as any).default;
 Pouch.plugin(require('pouchdb-authentication'));
 
-import { Headers, Http } from '@angular/http';
-import { AppDefaultsService } from './app-defaults.service';
 import { MessageService } from './message.service';
 
 

@@ -1,5 +1,5 @@
 <div layout="column" id="side-bar">
-    <td-expansion-panel #courses label="{{messageService.get('lessons')}}" [expand]="true"
+    <mat-expansion-panel #courses label="{{messageService.get('lessons')}}" [expand]="true"
         id="chapters" [ngClass]="{'unit':selectedUnit}">
         <sidebar-item-list #ChapterList
             [items]="chapters"
@@ -7,8 +7,8 @@
             (itemClicked)="chapterClick($event)"
             >
         </sidebar-item-list>
-    </td-expansion-panel>
-    <td-expansion-panel
+    </mat-expansion-panel>
+    <mat-expansion-panel
         *ngIf="selectedUnit !== undefined"
         #unitspanel expand="true"
         label = "{{selectedChapter.name}}"
@@ -20,7 +20,7 @@
             [icon]="true"
             [selected]="selectedUnit"></sidebar-item-list>
 
-    </td-expansion-panel>
+    </mat-expansion-panel>
 
     <mat-list id="finalExam" *ngIf="selectedUnit === undefined">
         <mat-list-item>

@@ -1,7 +1,7 @@
 import { Component, Input, Output, EventEmitter, ChangeDetectionStrategy, ChangeDetectorRef,
   AfterViewInit, OnDestroy, ViewChild, ElementRef } from '@angular/core';
-import { Headers, Http }                from '@angular/http';
 import { MessageService }  from '../../services/message.service';
+import { HttpClient } from '@angular/common/http';
 
 import { ContentComponentInterface, ContentDirective, ContentItem }    from '../contents';
 
@@ -56,11 +56,11 @@ export class html5Component implements ContentComponentInterface, AfterViewInit,
     public messageService: MessageService,
     private learningPointsService: LearningPointsService,
     private changeRef: ChangeDetectorRef,
-    public http: Http,
+    public http: HttpClient,
     public script: Script,
   ) {
-    const images = images || {};
-    const ss = ss || {};
+    const images = window['images'] || {};
+    const ss = window['ss'] || {};
     this.subscriptions.push(this.pageService.fullscreen.subscribe((val: boolean) => {
       setTimeout(() => {
         this.resizeCanvas();

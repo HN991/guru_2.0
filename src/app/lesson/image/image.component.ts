@@ -1,6 +1,6 @@
 import { Component, Input, Output, EventEmitter,
   AfterViewInit, OnDestroy, ViewChild, ElementRef, OnInit } from '@angular/core';
-import { Headers, Http }                from '@angular/http';
+import { HttpClient } from '@angular/common/http';
 
 import { ContentComponentInterface, ContentDirective, ContentItem }    from '../contents';
 
@@ -14,7 +14,7 @@ export class ImageComponent implements ContentComponentInterface, AfterViewInit,
   imageObj = new Image();
   @Output() callBack: EventEmitter<Object> = new EventEmitter();
 
-  constructor(public http: Http) {
+  constructor(public http: HttpClient) {
   }
 
   ngOnInit() {

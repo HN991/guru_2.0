@@ -1,6 +1,6 @@
 import { Component, Input, Output, EventEmitter, ChangeDetectionStrategy, ChangeDetectorRef,
   OnInit, AfterViewInit, OnDestroy, ViewChild, ElementRef } from '@angular/core';
-import { Headers, Http } from '@angular/http';
+import { HttpClient } from '@angular/common/http';
 import { VgCoreModule, VgAPI, VgPlayer, VgMedia, VgEvents, VgFullscreenAPI } from 'videogular2/core';
 import { ContentComponentInterface }    from '../contents';
 import { StudenttextbookDBService }  from '../../services/studenttextbook.dbservice.service';
@@ -27,7 +27,7 @@ export class VideoComponent implements ContentComponentInterface, OnDestroy {
   subscriptions = [];
 
   constructor(
-    public http: Http,
+    public http: HttpClient,
     public messageService: MessageService,
     private changeRef: ChangeDetectorRef,
     private learningPointsService: LearningPointsService

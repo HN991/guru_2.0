@@ -10,7 +10,6 @@ import { CourseComponent } from './course/course.component';
 import { LessoninfoComponent } from './unit/unit.component';
 import { IntroComponent } from './intro/intro.component';
 
-import { CovalentLayoutModule, CovalentExpansionPanelModule } from '@covalent/core';
 import { DirectivesModule } from '../directives/directives.module';
 import { ExtraResourcesComponent } from './course/extra-resources/extra-resources.component';
 import { ItemComponent } from './course/item/item.component';
@@ -24,8 +23,6 @@ import { HttpClientModule } from '@angular/common/http';
   imports: [
     CommonModule,
     HomepageRoutingModule,
-    CovalentLayoutModule,
-    CovalentExpansionPanelModule,
     DirectivesModule,
     // MaterialModule,
     HttpClientModule,

@@ -1,7 +1,7 @@
 
 @import '~@angular/material/theming';
 @import "custom-theme";
-@import '~@covalent/core/theming/all-theme';
+//@import '~@covalent/core/theming/all-theme';
 
 @include mat-core();
 
@@ -11,7 +11,7 @@ $warn: mat-palette($mat-deep-orange, 600);
 $theme: mat-light-theme($primary, $accent, $warn);
 
 @include angular-material-theme($theme);
-@include covalent-theme($theme);
+//@include covalent-theme($theme);
 
 $foreground: map-get($theme, foreground);
 $background: map-get($theme, background);

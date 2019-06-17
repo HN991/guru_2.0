@@ -1,11 +1,11 @@
 import {Injectable} from '@angular/core';
-import { Headers, Http } from '@angular/http';
+import { HttpClient } from '@angular/common/http';
 
 declare var document: any;
 
 @Injectable()
 export class Script {
-    constructor(private http: Http) {}
+    constructor(private http: HttpClient) {}
 
     removeReference(filename, filetype= 'js') {
         const targetelement = (filetype == 'js') ? 'script' : (filetype == 'css') ? 'link' : 'none'; // determine element type to create nodelist from

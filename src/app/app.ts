@@ -10,7 +10,7 @@ import { DomSanitizer } from '@angular/platform-browser';
 import { MatSidenav } from '@angular/material';
 
 import { ChapterListService } from './services/coursedb.service';
-import { ChapterQuestionBankService, Question } from './services/chapter-question-bank.service';
+import { ChapterQuestionBankService } from './services/chapter-question-bank.service';
 
 import { BookmarkService } from './components/bookmarks/service/bookmark.service';
 import { TagsService } from './components/tags/service/tags-add-dialog.service';
@@ -29,6 +29,7 @@ import { QuestionBankDBService } from './services/questionbank.dbservice.service
 
 import * as PouchDB from 'pouchdb';
 import { localDB } from './services/localdb.service';
+import { HttpClient } from '@angular/common/http';
 const Pouch: PouchDB.Static = (PouchDB as any).default;
 
 @Component({
@@ -92,7 +93,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
 
   constructor(
     private _componentFactoryResolver: ComponentFactoryResolver,
-    private zone: NgZone, private http: Http,
+    private zone: NgZone, private http: HttpClient,
     iconRegistry: MatIconRegistry,
     sanitizer: DomSanitizer,
     private appDefaultsService: AppDefaultsService,

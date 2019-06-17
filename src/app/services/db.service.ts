@@ -1,11 +1,11 @@
 import {Injectable} from '@angular/core';
-import { Headers, Http } from '@angular/http';
+import { HttpClient } from '@angular/common/http';
 import 'rxjs';
 
 @Injectable()
 export class DB {
     data: any = false;
-    constructor(private http: Http) {
+    constructor(private http: HttpClient) {
         this.getData();
     }
 
@@ -15,7 +15,7 @@ export class DB {
             if (this.data != false) {
                 resolve(this.data);
             } else {
-                this.http.get('assets/db.json?' + Date.now()).toPromise().then(response => {
+                this.http.get('assets/db.json?' + Date.now()).toPromise().then((response:any) => {
                     this.data = response.json();
                     resolve(this.data);
                 }).catch(r => console.log(r));

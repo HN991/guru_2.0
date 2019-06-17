@@ -4,8 +4,6 @@ import { CommonModule }         from '@angular/common';
 // import { MaterialModule }       from '@angular/material';
 import { MatDialogModule }       from '@angular/material';
 
-import { CovalentPagingModule } from '@covalent/core';
-
 import { QuizRoutingModule }    from './quiz.routing.module';
 import { DeactivateGuardService }    from './can-deactivate-guard.service';
 
@@ -30,7 +28,6 @@ import { AlertService } from '../services/alert/alert.service';
     // MaterialModule,
     MatDialogModule,
     QuizRoutingModule,
-    CovalentPagingModule,
     DialogsModule,
     DirectivesModule
   ],

@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, AfterViewInit, ViewChild, ChangeDet
 import { MatDialog } from '@angular/material';
 import { Router } from '@angular/router';
 
-import { Http } from '@angular/http';
+import { HttpClient } from '@angular/common/http';
 
 import { PageService } from '../services/page.service';
 import { UserdbService } from '../services/userdb.service';
@@ -32,7 +32,7 @@ export class HomeComponent implements AfterViewInit {
   chapters;
   subscriptions = [];
 
-  constructor(public http: Http,
+  constructor(public http: HttpClient,
     private router: Router,
     private pageService: PageService,
     private dialog: MatDialog,

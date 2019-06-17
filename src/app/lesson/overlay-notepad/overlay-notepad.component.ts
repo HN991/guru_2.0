@@ -1,13 +1,9 @@
-import { Component, Input, Output, EventEmitter, ChangeDetectionStrategy, ChangeDetectorRef,
-  ViewChild, AfterViewInit, AfterContentChecked, SimpleChanges,
-  OnDestroy, OnInit } from '@angular/core';
-import { Headers, Http }                from '@angular/http';
-import {Observable} from 'rxjs';
+import { Component, Input, Output, EventEmitter, ChangeDetectionStrategy, ChangeDetectorRef, OnInit } from '@angular/core';
 import {OverlayNotpadService} from '../../services/overlay-notpad.service';
 import { TextbookService } from '../../services/textbook.service';
-import { IconService }  from '../../services/icon.service';
-import { UserdbService }                  from '../../services/userdb.service';
-import { PageService }                    from '../../services/page.service';
+import { IconService } from '../../services/icon.service';
+import { UserdbService } from '../../services/userdb.service';
+import { PageService } from '../../services/page.service';
 @Component({
   selector: 'app-overlay-notepad',
   templateUrl: './overlay-notepad.component.html',

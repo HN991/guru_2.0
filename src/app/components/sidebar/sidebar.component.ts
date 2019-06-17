@@ -4,7 +4,8 @@ import { ChapterListService } from '../../services/coursedb.service';
 import { IconService } from '../../services/icon.service';
 import { PageService } from '../../services/page.service';
 import { LogginService } from '../../services/loggin.service';
-import { TdExpansionPanelComponent } from '@covalent/core';
+//import { TdExpansionPanelComponent } from '@covalent/core';
+import { MatExpansionPanel } from '@angular/material/expansion';
 import { List } from 'immutable';
 import { Chapter } from '../../models/chapter.model';
 import { Unit } from '../../models/unit.model';
@@ -25,7 +26,7 @@ export class SidebarComponent implements AfterViewInit {
   selectedChapter: any = false;
   selectedUnit: any;
 
-  @ViewChild('courses', {static: false}) courses: TdExpansionPanelComponent;
+  @ViewChild('courses', {static: false}) courses: MatExpansionPanel;
   @ViewChild('ChapterList', {static: false}) ChapterList: ItemListComponent;
   @ViewChild('UnitList', {static: false}) UnitList: ItemListComponent;
 

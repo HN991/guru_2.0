@@ -1,17 +1,16 @@
 import { BrowserModule } from '@angular/platform-browser';
 import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { HttpModule } from '@angular/http';
+import { HttpClientModule } from '@angular/common/http';
+
 // import { MaterialModule } from '@angular/material';
+import { MatDialogModule, MatSidenavModule, MatListModule, MatInputModule, MatOptionModule, MatToolbarModule, MatIconModule, MatButtonModule, MatButtonToggleModule, MatGridListModule, MatCheckboxModule, MatCardModule } from '@angular/material';
 import { BrowserAnimationsModule, NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { EditorModule } from '@tinymce/tinymce-angular';
 
 import { AppComponent } from './app';
 
 import 'hammerjs';
-
-import { CovalentLayoutModule, CovalentExpansionPanelModule } from '@covalent/core';
-import { CovalentHighlightModule } from '@covalent/highlight';
 
 // Components
 import { HeaderComponent } from './components/header/header.component';
@@ -65,14 +64,23 @@ import { localDB } from './services/localdb.service';
       // MaterialModule,
       BrowserAnimationsModule,
       NoopAnimationsModule,
-
-      CovalentLayoutModule,
-      CovalentHighlightModule,
-      CovalentExpansionPanelModule,
+      
+      MatDialogModule,
+      MatSidenavModule, 
+      MatListModule, 
+      MatInputModule, 
+      MatOptionModule, 
+      MatToolbarModule, 
+      MatIconModule, 
+      MatButtonModule, 
+      MatButtonToggleModule, 
+      MatGridListModule, 
+      MatCheckboxModule, 
+      MatCardModule,
 
       BrowserModule,
       FormsModule,
-      HttpModule,
+      HttpClientModule,
       DirectivesModule,
       EditorModule,
     ],

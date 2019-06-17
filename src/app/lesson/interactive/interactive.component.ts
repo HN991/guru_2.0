@@ -1,6 +1,6 @@
 import { Component, Input, Output, EventEmitter, ChangeDetectionStrategy, ChangeDetectorRef,
   OnInit, AfterViewInit, OnDestroy, ViewChild, ElementRef , ComponentFactoryResolver} from '@angular/core';
-import { Headers, Http }                from '@angular/http';
+import { HttpClient } from '@angular/common/http';
 
 import { InteractiveDBService }  from '../../services/interactive.dbservice.service';
 import 'rxjs/Rx';
@@ -35,7 +35,7 @@ export class InteractiveComponent implements ContentComponentInterface, OnDestro
 
   // private questionBankService: InteractiveDBService;
 
-  constructor(public http: Http,
+  constructor(public http: HttpClient,
     private changeRef: ChangeDetectorRef,
     private _componentFactoryResolver: ComponentFactoryResolver,
     private interactiveDBService: InteractiveDBService,

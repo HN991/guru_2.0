@@ -1,6 +1,5 @@
-import { NgZone, Injectable } from '@angular/core';
+import { Injectable } from '@angular/core';
 import { PouchDBService } from './pouchdbservice.service';
-import { Headers, Http } from '@angular/http';
 
 import * as PouchDB from 'pouchdb';
 import * as PouchFind from 'pouchdb-find';

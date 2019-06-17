@@ -1,6 +1,6 @@
 import { Component, OnInit, ChangeDetectionStrategy, ChangeDetectorRef, EventEmitter, Input, Output } from '@angular/core';
 import { MatDialogRef } from '@angular/material';
-import { Http } from '@angular/http';
+import { HttpClient } from '@angular/common/http';
 import { StudenttextbookDBService }  from '../../services/studenttextbook.dbservice.service';
 
 import { UserdbService } from '../../services/userdb.service';
@@ -50,7 +50,7 @@ export class StudenttextbookComponent implements OnInit {
 
   constructor(public dialogRef: MatDialogRef<StudenttextbookComponent>,
     private changeRef: ChangeDetectorRef,
-    public http: Http,
+    public http: HttpClient,
     private userDB: UserdbService,
     public messageService: MessageService
   ) {

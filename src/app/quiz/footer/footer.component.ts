@@ -1,5 +1,4 @@
 import { Component, OnInit, Input, Output, EventEmitter, AfterViewInit } from '@angular/core';
-import { IPageChangeEvent } from '@covalent/core';
 
 @Component({
   selector: 'quiz-footer',
