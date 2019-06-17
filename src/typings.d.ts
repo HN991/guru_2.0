@@ -1,5 +1,5 @@
 /* SystemJS module definition */
-declare var module: {
+declare var NodeModule: {
   id: string;
 };
 declare var tinymce: any;

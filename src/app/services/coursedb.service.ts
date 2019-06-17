@@ -127,7 +127,7 @@ export class ChaptersDBService {
               this.http.get('assets/chapters.json?' + Date.now())
                 .toPromise().then((result: any) => {
 
-                  result.json().chapters.forEach(elem => {
+                  result.chapters.forEach(elem => {
                     let ch = new Chapter(elem);
                     ch = ch.setCompleteColor('#cccccc');
                     ch = ch.setKnowledgeColor('#cccccc');
@@ -204,7 +204,7 @@ export class UnitsDBService {
               this.http.get(`assets/${dbName}.json?` + Date.now())
                 .toPromise().then((result: any) => {
 
-                  result.json().units.forEach(elem => {
+                  result.units.forEach(elem => {
                     let un = new Unit(elem);
                     un = un.setKnowledgeColor('#cccccc');
                     un = un.setCompleteColor('#cccccc');

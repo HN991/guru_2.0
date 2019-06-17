@@ -26,7 +26,8 @@
                value=""
                id="password" i18n="Password text@@loginPwdTxt">
 
-        <div *ngIf="errormsg" mat-tooltip="{{hint}}" tooltip-position="above">
+        <div *ngIf="errormsg"  tooltip-position="above">
+          <!-- mat-tooltip="{{hint}}" -->
           <button mat-button id="btnHint" (click)="showhint()" tapSound="button" i18n="Hint button text@@hintBtnEnter" ><mat-icon>help</mat-icon> Password Hint </button>
         </div>
 

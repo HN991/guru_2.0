@@ -2,7 +2,6 @@ import { NgModule, Injectable } from '@angular/core';
 import { RouterModule, CanDeactivate, ActivatedRouteSnapshot, RouterStateSnapshot } from '@angular/router';
 import { CommonModule }         from '@angular/common';
 // import { MaterialModule }       from '@angular/material';
-import { MatDialogModule }       from '@angular/material';
 
 import { QuizRoutingModule }    from './quiz.routing.module';
 import { DeactivateGuardService }    from './can-deactivate-guard.service';
@@ -20,13 +19,34 @@ import { DialogsModule }        from '../lesson/dialogs/dialogs.module';
 import { DirectivesModule } from '../directives/directives.module';
 import { AdaptiveLearningService } from '../services/adaptive-learning.service';
 import { AlertService } from '../services/alert/alert.service';
+import { MatDialogModule, MatSidenavModule, MatListModule, MatInputModule, MatOptionModule, MatToolbarModule, MatIconModule, MatButtonModule, MatButtonToggleModule, MatGridListModule, MatCheckboxModule, MatCardModule, MatTooltipModule, MatSelectModule, MatExpansionModule, MatProgressSpinnerModule, MatSnackBarModule, MatFormFieldModule } from '@angular/material';
+import { MatProgressBarModule } from '@angular/material';
 
 
 @NgModule({
   imports: [
     CommonModule,
     // MaterialModule,
-    MatDialogModule,
+      MatDialogModule,
+      MatSidenavModule, 
+      MatListModule, 
+      MatInputModule, 
+      MatOptionModule, 
+      MatToolbarModule, 
+      MatIconModule, 
+      MatButtonModule, 
+      MatButtonToggleModule, 
+      MatGridListModule, 
+      MatCheckboxModule, 
+      MatCardModule,
+      MatTooltipModule,
+      MatSelectModule,
+      MatExpansionModule,
+      MatProgressSpinnerModule,
+      MatSnackBarModule,
+      MatFormFieldModule,
+      MatProgressBarModule,
+      
     QuizRoutingModule,
     DialogsModule,
     DirectivesModule

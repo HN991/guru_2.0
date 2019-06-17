@@ -19,12 +19,27 @@ import { ActivateService } from './activate/activate.service';
 
 import { HttpClientModule } from '@angular/common/http';
 
+import { MatInputModule, MatIconModule, MatButtonModule, MatButtonToggleModule, MatTooltipModule, MatFormFieldModule, MatCheckboxModule, MatCardModule, MatGridListModule, MatExpansionModule } from '@angular/material';
+
 @NgModule({
   imports: [
     CommonModule,
     HomepageRoutingModule,
     DirectivesModule,
     // MaterialModule,
+
+
+    MatButtonModule, 
+    MatButtonToggleModule, 
+    MatTooltipModule,
+    MatIconModule, 
+    MatInputModule, 
+    MatFormFieldModule,
+    MatCheckboxModule,
+    MatCardModule,
+    MatGridListModule,
+    MatExpansionModule,
+
     HttpClientModule,
   ],
   declarations: [

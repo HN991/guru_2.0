@@ -102,6 +102,7 @@
     "@types/pouchdb": "^6.3.3",
     "@types/pouchdb-find": "^6.3.4",
     "@types/pouchdb-upsert": "^2.2.6",
+    "acorn-dynamic-import": "^3.0.0",
     "ajv": "^6.10.0",
     "codelyzer": "^5.0.1",
     "css-loader": "^2.1.1",

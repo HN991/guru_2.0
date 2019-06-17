@@ -23,7 +23,7 @@ export class DatatestComponent implements OnInit {
       this.http.get('assets/chapter_' + i + '.json?' + Date.now())
       .toPromise()
       .then((result: any) => {
-        const units = result.json().units;
+        const units = result.units;
         units.forEach(unit => {
           unit.lessons.forEach(lesson => {
             lesson.content.forEach(c => {

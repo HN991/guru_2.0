@@ -32,12 +32,33 @@ import { ShortAnswerComponent } from './activities/short-answer/short-answer.com
 
 import { DirectivesModule } from '../directives/directives.module';
 import { OverlayNotepadComponent } from './overlay-notepad/overlay-notepad.component';
+import { MatDialogModule, MatSidenavModule, MatListModule, MatInputModule, MatOptionModule, MatToolbarModule, MatIconModule, MatButtonModule, MatButtonToggleModule, MatGridListModule, MatCheckboxModule, MatCardModule, MatTooltipModule, MatSelectModule, MatExpansionModule, MatProgressSpinnerModule, MatSnackBarModule, MatFormFieldModule, MatProgressBarModule, MatChipsModule } from '@angular/material';
 
 @NgModule({
   imports: [
     LessonRoutingModule,
     CommonModule,
     // MaterialModule,
+      MatDialogModule,
+      MatSidenavModule, 
+      MatListModule, 
+      MatInputModule, 
+      MatOptionModule, 
+      MatToolbarModule, 
+      MatIconModule, 
+      MatButtonModule, 
+      MatButtonToggleModule, 
+      MatGridListModule, 
+      MatCheckboxModule, 
+      MatCardModule,
+      MatTooltipModule,
+      MatSelectModule,
+      MatExpansionModule,
+      MatProgressSpinnerModule,
+      MatSnackBarModule,
+      MatFormFieldModule,
+      MatProgressBarModule,
+      MatChipsModule,
 
     VgCoreModule,
     VgControlsModule,

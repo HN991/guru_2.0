@@ -4,7 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { HttpClientModule } from '@angular/common/http';
 
 // import { MaterialModule } from '@angular/material';
-import { MatDialogModule, MatSidenavModule, MatListModule, MatInputModule, MatOptionModule, MatToolbarModule, MatIconModule, MatButtonModule, MatButtonToggleModule, MatGridListModule, MatCheckboxModule, MatCardModule, MatTooltipModule, MatSelectModule, MatExpansionModule, MatProgressSpinnerModule } from '@angular/material';
+import { MatDialogModule, MatSidenavModule, MatListModule, MatInputModule, MatOptionModule, MatToolbarModule, MatIconModule, MatButtonModule, MatButtonToggleModule, MatGridListModule, MatCheckboxModule, MatCardModule, MatTooltipModule, MatSelectModule, MatExpansionModule, MatProgressSpinnerModule, MatSnackBarModule, MatFormFieldModule, MatProgressBarModule, MatChipsModule } from '@angular/material';
 
 import { BrowserAnimationsModule, NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { EditorModule } from '@tinymce/tinymce-angular';
@@ -60,7 +60,9 @@ import { localDB } from './services/localdb.service';
 @NgModule(
   {
     imports: [
-      RouterModule.forRoot(routes),
+      RouterModule.forRoot(routes,
+        { enableTracing: true }
+      ),
       SharedservicesModule.forRoot(),
       // MaterialModule,
       BrowserAnimationsModule,
@@ -82,6 +84,10 @@ import { localDB } from './services/localdb.service';
       MatSelectModule,
       MatExpansionModule,
       MatProgressSpinnerModule,
+      MatSnackBarModule,
+      MatFormFieldModule,
+      MatProgressBarModule,
+      MatChipsModule,
 
       BrowserModule,
       FormsModule,

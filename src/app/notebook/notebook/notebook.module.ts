@@ -5,12 +5,32 @@ import { NotebookComponent } from './notebook.component';
 import { NotebookRoutingModule } from './notebook-routing.module';
 // import { MaterialModule } from '@angular/material';
 import { DirectivesModule } from '../../directives/directives.module';
+import { MatDialogModule, MatSidenavModule, MatListModule, MatInputModule, MatOptionModule, MatToolbarModule, MatIconModule, MatButtonModule, MatButtonToggleModule, MatGridListModule, MatCheckboxModule, MatCardModule, MatTooltipModule, MatSelectModule, MatExpansionModule, MatProgressSpinnerModule, MatSnackBarModule, MatFormFieldModule, MatProgressBarModule } from '@angular/material';
 
 @NgModule({
   imports: [
     CommonModule,
     NotebookRoutingModule,
     // MaterialModule,
+      MatDialogModule,
+      MatSidenavModule, 
+      MatListModule, 
+      MatInputModule, 
+      MatOptionModule, 
+      MatToolbarModule, 
+      MatIconModule, 
+      MatButtonModule, 
+      MatButtonToggleModule, 
+      MatGridListModule, 
+      MatCheckboxModule, 
+      MatCardModule,
+      MatTooltipModule,
+      MatSelectModule,
+      MatExpansionModule,
+      MatProgressSpinnerModule,
+      MatSnackBarModule,
+      MatFormFieldModule,
+      MatProgressBarModule,
     DirectivesModule
   ],
   declarations: [
