@@ -24,15 +24,15 @@
 
     <mat-list id="finalExam" *ngIf="selectedUnit === undefined">
         <mat-list-item>
-            <button md-raised-button flex mdTooltip="{{messageService.get('final_exam')}}"
-            mdTooltipPosition="above"
+            <button mat-raised-button flex matTooltip="{{messageService.get('final_exam')}}"
+            matTooltipPosition="above"
             (click)="finalExam()" class="btn-item primary-btn" tapSound="button" style="text-align: left; padding: 0px 15px">
-            <mat-icon class="svg md-15">
-                <img src="assets/icons/test1.svg"/></md-icon>
+            <mat-icon class="svg mat-15">
+                <img src="assets/icons/test1.svg"/></mat-icon>
                 <span i18n="Final Exam@@finalExam">{{messageService.get('final_exam')}}</span>
             </button>
-        </md-list-item>
-    </md-list>
+        </mat-list-item>
+    </mat-list>
 
 
 

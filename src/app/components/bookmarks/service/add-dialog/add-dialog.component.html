@@ -3,10 +3,10 @@
 </p>
 
   <mat-input-container style="width: 100%;">
-    <input mdInput i18n-placeholer="Dialog bookmark name text@@dialogBkmarkNameTxt" placeholder="{{messageService.get('name')}}" value="{{defaultValue}}" #bookmarkName> 
-  </md-input-container>
+    <input matInput i18n-placeholer="Dialog bookmark name text@@dialogBkmarkNameTxt" placeholder="{{messageService.get('name')}}" value="{{defaultValue}}" #bookmarkName> 
+  </mat-input-container>
 
 <p>
-  <button md-button (click)="dialogRef.close(bookmarkName.value)" ><mat-icon>add</md-icon> <span i18n="Button text@@dialogBtnTxt1">Add</span></button>
-  <button md-button (click)="dialogRef.close(false)" i18n="Button text@@dialogBtnTxt2">Cancel </button>
+  <button mat-button (click)="dialogRef.close(bookmarkName.value)" ><mat-icon>add</mat-icon> <span i18n="Button text@@dialogBtnTxt1">Add</span></button>
+  <button mat-button (click)="dialogRef.close(false)" i18n="Button text@@dialogBtnTxt2">Cancel </button>
 </p>

@@ -5,13 +5,13 @@
     (click)="popActivation(!isUnitActive && !lesson.free);"
     (expanded)="expandedEvent(i)" tapSound="button">
       <ng-template td-expansion-panel-label>
-        <mat-icon class="svg md-45 gray" svgIcon="uniticon"></md-icon>
+        <mat-icon class="svg mat-45 gray" svgIcon="uniticon"></mat-icon>
         <!--<img src="assets/icons/{{data.icon}}" />-->
         <span>{{lesson.name}}</span>
 
         <span class="item-progress">
           <svg class="progressDummy" height="20" width="20"
-            mdTooltip="{{lesson.knowledge}}" mdTooltipPosition="left" >
+            matTooltip="{{lesson.knowledge}}" matTooltipPosition="left" >
             <circle
             [attr.cx]="10"
             [attr.cy]="10"
@@ -24,7 +24,7 @@
       <div class="button-container" layout="row">
           <!--Exams-->
           <div class="button-wrap" flex>
-            <button md-raised-button class="text-upper" (click)="startExam(lesson.id)" tapSound="button">
+            <button mat-raised-button class="text-upper" (click)="startExam(lesson.id)" tapSound="button">
               <img src="assets/icons/test.gif" />
               <!--<img *ngIf="SVGRect == 'undefined'" src="assets/icons/test.gif" />
               <div *ngIf="SVGRect != 'undefined'" class="svg img-test"></div>-->
@@ -34,7 +34,7 @@
           </div>
           <div class="button-wrap" flex>
           <!--Lesson-->
-          <button md-raised-button class="text-upper" (click)="startLesson(lesson.id)" tapSound="button">
+          <button mat-raised-button class="text-upper" (click)="startLesson(lesson.id)" tapSound="button">
             <img src="assets/icons/lesson-section.gif" />
             <!--<img *ngIf="SVGRect == 'undefined'" src="assets/icons/lesson-section.gif" />
             <div *ngIf="SVGRect != 'undefined'" class="svg img-section"></div>-->
@@ -44,7 +44,7 @@
 
           <!--<div class="button-wrap" flex>-->
           <!--&lt;!&ndash;Short note&ndash;&gt;-->
-          <!--<button md-raised-button class="text-upper" (click)="startShortNote(lesson.id)" tapSound="button">-->
+          <!--<button mat-raised-button class="text-upper" (click)="startShortNote(lesson.id)" tapSound="button">-->
             <!--<img src="assets/icons/shortnotes.gif" />-->
             <!--&lt;!&ndash;<img *ngIf="SVGRect == 'undefined'" src="assets/icons/shortnotes.gif" />-->
             <!--<div *ngIf="SVGRect != 'undefined'" class="svg img-shortnotes"></div>&ndash;&gt;-->
@@ -54,7 +54,7 @@
 
           <!--<div class="button-wrap" flex>-->
           <!--&lt;!&ndash;Text book&ndash;&gt;-->
-          <!--<button md-raised-button class="text-upper" (click)="startTextBook(lesson.id)" tapSound="button">-->
+          <!--<button mat-raised-button class="text-upper" (click)="startTextBook(lesson.id)" tapSound="button">-->
             <!--<img src="assets/icons/textbook.gif" />-->
             <!--&lt;!&ndash;<img *ngIf="SVGRect == 'undefined'" src="assets/icons/textbook.gif" />-->
             <!--<div *ngIf="SVGRect != 'undefined'" class="svg img-textbook"></div>&ndash;&gt;-->
@@ -64,7 +64,7 @@
 
           <div class="button-wrap" flex>
           <!--Activity-->
-          <button md-raised-button class="text-upper"
+          <button mat-raised-button class="text-upper"
               [ngClass]="{'disabled':lesson.disabled}"
               [disabled]="lesson.disabled"
               (click)="lesson.disabled ? return : startActivities(lesson.id)" tapSound="button">

@@ -1,10 +1,10 @@
 <div id="view" layout="row">
     <div class="nav" [ngClass]="{'tc-blue-A200':canGoPrevious, 'tc-blue-grey-400':!canGoPrevious}"
         class="slide-navigation prev" (click)="PreviousPage()" tapSound="button">
-        <mat-icon class="icon" *ngIf="this.type != 'shortnote'">arrow_back</md-icon>
+        <mat-icon class="icon" *ngIf="this.type != 'shortnote'">arrow_back</mat-icon>
     </div>
     <div class="slide-view">
-        <mat-spinner [ngClass]="{'hidden':loaded}"></md-spinner>
+        <mat-spinner [ngClass]="{'hidden':loaded}"></mat-spinner>
         <div style="height: 100%;" [ngClass]="{'hidden':!loaded}">
             <div id="canvas-wrapper" style="position: relative;" [ngClass]="iconClass">
                 <canvas id="canvas" [ngClass]="{'scroll':scrollable==true, 'hidden':this.loaderror==true}"
@@ -25,7 +25,7 @@
     </div>
     <div class="nav" [ngClass]="{'tc-blue-A200':canGoNext, 'tc-blue-grey-400':!canGoNext}"
         class="slide-navigation next" (click)="nextPage()" tapSound="button">
-        <mat-icon class="icon" *ngIf="this.type != 'shortnote'">arrow_forward</md-icon>
+        <mat-icon class="icon" *ngIf="this.type != 'shortnote'">arrow_forward</mat-icon>
     </div>
 </div>
 

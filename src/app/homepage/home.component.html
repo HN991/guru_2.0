@@ -9,7 +9,7 @@
 
   <div id="allCourses" *ngIf="view && chapters !== undefined ">
     <div *ngFor="let chapter of chapters" style="display: inline-flex;" class="chapwrap" >
-      <div md-raised-button *ngIf="chapter"
+      <div mat-raised-button *ngIf="chapter"
             (click)="chapterClick(chapter.id)"
             class="btn-chapter" tapSound="button">
         <img src="assets/icons/{{chapter.icon}}"/>
@@ -19,7 +19,7 @@
 
     <div style="display: inline-flex;" class="chapwrap">
       <div class="btn-chapter primary-btn" tapSound="button" (click)="finalExam()">
-      <img class="svg md-45" src="assets/icons/test1.svg" style="height: 38px; width: auto; padding: 4px;"/>
+      <img class="svg mat-45" src="assets/icons/test1.svg" style="height: 38px; width: auto; padding: 4px;"/>
         <p i18n="Final Exam@@finalExam" style="color: #ffffff">Final Examination</p>
       </div>
     </div>

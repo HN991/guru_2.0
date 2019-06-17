@@ -2,13 +2,13 @@
   <span *ngFor="let unit of units">
     <mat-grid-tile *ngIf="unit">
 
-      <button md-raised-button flex (click)="unitClick(unit.id)" class="btn-unit" tapSound="button">
-        <mat-icon class="svg md-45 gray" svgIcon="uniticon"></md-icon>
+      <button mat-raised-button flex (click)="unitClick(unit.id)" class="btn-unit" tapSound="button">
+        <mat-icon class="svg mat-45 gray" svgIcon="uniticon"></mat-icon>
         <p>{{unit.name}}</p>
         <span class="item-progress">
 
           <svg class="progressDummy outer" height="26" width="26"
-            mdTooltip="{{unit.knowledge}}">
+            matTooltip="{{unit.knowledge}}">
             <circle
                 [attr.cx]="13"
                 [attr.cy]="13"
@@ -21,6 +21,6 @@
         </span>
       </button>
 
-    </md-grid-tile>
+    </mat-grid-tile>
   </span>
-</md-grid-list>
+</mat-grid-list>

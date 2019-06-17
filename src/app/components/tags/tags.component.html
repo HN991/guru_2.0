@@ -3,7 +3,7 @@
   <p class="tags-tittle" i18n="Tags text@@tagsParaMytag">My Tags</p>
 
   <div class="tags-div" *ngIf="alltags">
-    <button md-button *ngFor="let tag of alltags ; let i =index" class="tag-btn" tapSound="button"(click)="selectTag(i)" value="{{tag._id}}">{{tag._id}}
+    <button mat-button *ngFor="let tag of alltags ; let i =index" class="tag-btn" tapSound="button"(click)="selectTag(i)" value="{{tag._id}}">{{tag._id}}
       <span class="color-box" [style.backgroundColor]="tag.color" ></span>
     </button>
   </div>

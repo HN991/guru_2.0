@@ -11,7 +11,7 @@ app-intro {
         flex-direction: column;
     }
 
-    /deep/ md-checkbox .mat-checkbox-frame{
+    /deep/ mat-checkbox .mat-checkbox-frame{
       border-color: #fff;
     }
 }

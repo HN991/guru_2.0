@@ -40,11 +40,11 @@
       }
     }
 
-    md-card-header {
+    mat-card-header {
       margin-bottom: 0;
     }
 
-    md-card-title {
+    mat-card-title {
       color: white;
       padding-bottom: 10px;
       margin-bottom: 0;
@@ -59,7 +59,7 @@
         padding: 5px 0;
       }
 
-      //.progressDummy, md-progress-spinner {
+      //.progressDummy, mat-progress-spinner {
 
       .progressDummy {
         position: absolute;
@@ -125,7 +125,7 @@
                 filter: grayscale(100%);
               }
             }
-            md-icon {
+            mat-icon {
               margin-top: -28px;
             }
 

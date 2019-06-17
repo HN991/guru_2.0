@@ -2,15 +2,15 @@
 
   <div>
     <div class="extra-buttons" layout-margin>
-      <h3 class="md-headline primary-color data-name" *ngIf="data">{{data.name}}</h3>
+      <h3 class="mat-headline primary-color data-name" *ngIf="data">{{data.name}}</h3>
 
-      <button md-raised-button (click)="openDialog()" class="bgc-gray-300"
+      <button mat-raised-button (click)="openDialog()" class="bgc-gray-300"
         tapSound="button" style="float: right">
         <img src="assets/icons/helpers.svg" style="width: 72px; float: left">
         <p class="mobile-hide extra-button-font" i18n="Paragraph text@@crsParaTxt2">Additional Learning Aid</p>
       </button>
 
-      <button md-raised-button class="bgc-gray-300" *ngIf="data"
+      <button mat-raised-button class="bgc-gray-300" *ngIf="data"
           (click)="lessonExam(data.id)" tapSound="button">
         <img src="assets/icons/main_exam.svg" style="width: 72px; float: left">
         <p class="mobile-hide" i18n="Paragraph text@@crsParaTxt1" style="                                               line-height: 40px;">Quiz</p>
@@ -21,7 +21,7 @@
 
   <div id="section2">
     <br>
-    <h3 class="md-headline tc-grey-50" i18n="Header text@@crsHeaderTxt">Lesson sub sections</h3>
+    <h3 class="mat-headline tc-grey-50" i18n="Header text@@crsHeaderTxt">Lesson sub sections</h3>
     <div layout="row">
       <div flex="100">
           <home-units-item *ngIf="data"
@@ -36,7 +36,7 @@
 
   <div id="section1" style="margin-bottom: 15px;" >
 
-    <h3 class="md-headline tc-grey-50" i18n="Sub-header text@@crsParaTxtSubHed">Learning Outcomes</h3>
+    <h3 class="mat-headline tc-grey-50" i18n="Sub-header text@@crsParaTxtSubHed">Learning Outcomes</h3>
 
     <div layout="row">
       <div flex="30" *ngIf="poster !== false">

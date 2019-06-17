@@ -1,15 +1,15 @@
 <div class="home-lessoninfo">
 
   <div class="lesson-info-header">
-  <h3 class="md-headline primary-color" *ngIf="data">{{data.name}}</h3>
+  <h3 class="mat-headline primary-color" *ngIf="data">{{data.name}}</h3>
 
     <span *ngIf="isActivated">
-      <button md-raised-button class="text-upper" (click)="startShortNote()" tapSound="button">
+      <button mat-raised-button class="text-upper" (click)="startShortNote()" tapSound="button">
       <img src="assets/icons/lesson-info-header/short_notes.png" />
       <span class="mobile-hide" i18n="Span text@@spanUnitShrtNtTxt">Short Note </span>
       </button>
 
-      <button md-raised-button class="text-upper"
+      <button mat-raised-button class="text-upper"
           [disabled]="activity_disabled"
           [ngClass]="{'disabled':activity_disabled}"
           (click)="activity_disabled ? dummy() : startActivities()" tapSound="button">
@@ -19,10 +19,10 @@
     </span>
 
     <span *ngIf="!isActivated">
-      <button md-raised-button class="bgc-gray-300 enroll-btn" *ngIf="data"
+      <button mat-raised-button class="bgc-gray-300 enroll-btn" *ngIf="data"
           (click)="activate(data.id)" tapSound="button"
           style="width: 200px;">
-          <mat-icon>lock_outline</md-icon>
+          <mat-icon>lock_outline</mat-icon>
         {{data.price}}
         <span>Enroll now</span>
       </button>

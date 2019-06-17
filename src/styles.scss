@@ -2,13 +2,13 @@
 @import "mat";
 
 // Active icon color in list nav
-md-nav-list {
-  [md-list-item].active {
-    md-icon[md-list-avatar] {
+mat-nav-list {
+  [mat-list-item].active {
+    mat-icon[mat-list-avatar] {
       background-color: mat-color($accent);
       color: mat-color($accent, default-contrast)
     }
-    md-icon[md-list-icon] {
+    mat-icon[mat-list-icon] {
       color: mat-color($accent);
     }
   }
@@ -20,7 +20,7 @@ md-nav-list {
 @media screen and (min-width: 0 \0
 ) {
   // Seems to fix flexbox type layout issues in IE10
-  span[flex], md-card-content, md-dialog-content {
+  span[flex], mat-card-content, mat-dialog-content {
     display: block;
   }
 }
@@ -87,7 +87,7 @@ ngx-charts-line-chart {
   transition: none;
 }
 
-md-list-item /deep/ .mat-list-item-content * {
+mat-list-item /deep/ .mat-list-item-content * {
 }
 
 .mat-list-item-content {
@@ -129,7 +129,7 @@ br {
 }
 
 .item-progress {
-  /* .progressDummy, md-progress-spinner {
+  /* .progressDummy, mat-progress-spinner {
     position: absolute;
     right: 10px;
     height: 30px;
@@ -216,7 +216,7 @@ html, body {
   background: transparent;
 }
 
-.md-icon-lg {
+.mat-icon-lg {
   height: 85px !important;
   width: 85px !important;
 }
@@ -258,7 +258,7 @@ app-home {
   }
 }
 
-md-icon.svg.gray {
+mat-icon.svg.gray {
   * {
     color: #c2c2c2 !important;
     stroke: #c2c2c2 !important;
@@ -266,37 +266,37 @@ md-icon.svg.gray {
   }
 }
 
-md-icon.md-18 {
+mat-icon.mat-18 {
   font-size: 18px;
   height: 18px;
   width: 18px;
 }
 
-md-icon.md-24 {
+mat-icon.mat-24 {
   font-size: 24px;
   height: 24px;
   width: 24px;
 }
 
-md-icon.md-30 {
+mat-icon.mat-30 {
   font-size: 30px;
   height: 30px;
   width: 30px;
 }
 
-md-icon.md-36 {
+mat-icon.mat-36 {
   font-size: 36px;
   height: 36px;
   width: 36px;
 }
 
-md-icon.md-45 {
+mat-icon.mat-45 {
   font-size: 45px;
   height: 45px;
   width: 45px;
 }
 
-md-icon.md-48 {
+mat-icon.mat-48 {
   font-size: 48px;
   height: 48px;
   width: 48px;
@@ -346,52 +346,52 @@ body.ie {
   }
 
   button, span,
-  app-header-comp, md-sidenav, td-expansion-panel {
+  app-header-comp, mat-sidenav, td-expansion-panel {
     box-shadow: none !important;
   }
 
-  md-tab-content.md-right:not(.md-active) {
+  mat-tab-content.mat-right:not(.mat-active) {
     animation: none !important;
     -webkit-animation: none !important;
   }
 
-  md-tab-content.md-left:not(.md-active) {
+  mat-tab-content.mat-left:not(.mat-active) {
     animation: none !important;
     -webkit-animation: none !important;
   }
 
-  md-tab-content.md-left:not(.md-active) * {
+  mat-tab-content.mat-left:not(.mat-active) * {
     transition: none !important;
     transition-duration: 0ms !important;
     transition-delay: 0ms !important;
   }
 
-  md-tab-content.md-right:not(.md-active) * {
+  mat-tab-content.mat-right:not(.mat-active) * {
     transition: none !important;
     transition-duration: 0ms !important;
     transition-delay: 0ms !important;
   }
 
-  .md-tab {
+  .mat-tab {
     transition: none !important;
     transition-duration: 0ms !important;
     transition-delay: 0ms !important;
   }
 
   /**disable slider animation for thumbs **/
-  md-slider .md-focus-thumb {
+  mat-slider .mat-focus-thumb {
     transition: none !important;
     transition-duration: 0ms !important;
     transition-delay: 0ms !important;
     animation: none !important;
     -webkit-animation: none !important;
   }
-  md-slider ._md-thumb {
+  mat-slider ._mat-thumb {
     transition: none !important;
     transition-duration: 0ms !important;
     transition-delay: 0ms !important;
   }
-  md-option {
+  mat-option {
 
     transition: none !important;
     transition-duration: 0ms !important;
@@ -400,63 +400,63 @@ body.ie {
   /*Disable transition for opening menu.*/
 
   /**disable on dialogs**/
-  md-dialog._md-transition-out {
+  mat-dialog._mat-transition-out {
     transition: none !important;
     transition-duration: 0ms !important;
     transition-delay: 0ms !important;
   }
 
-  md-dialog._md-transition-in {
+  mat-dialog._mat-transition-in {
     transition: none !important;
     transition-duration: 0ms !important;
     transition-delay: 0ms !important;
   }
 
   /**Disable on ripple buttons**/
-  .md-ripple.md-ripple-placed {
+  .mat-ripple.mat-ripple-placed {
     transition: none !important;
     transition-duration: 0ms !important;
     transition-delay: 0ms !important;
   }
 
-  .md-ripple-container, .md-ripple-placed {
+  .mat-ripple-container, .mat-ripple-placed {
     transition: none !important;
     transition-duration: 0ms !important;
     transition-delay: 0ms !important;
   }
 
   /**Disable checkbox **/
-  md-checkbox ._md-icon {
+  mat-checkbox ._mat-icon {
     transition: none !important;
     transition-duration: 0ms !important;
     transition-delay: 0ms !important;
   }
 
-  md-tabs-wrapper md-next-button, md-tabs-wrapper md-prev-button {
+  mat-tabs-wrapper mat-next-button, mat-tabs-wrapper mat-prev-button {
     transition: none !important;
     transition-duration: 0ms !important;
     transition-delay: 0ms !important;
   }
 
-  md-pagination-wrapper {
+  mat-pagination-wrapper {
     transition: none !important;
     transition-duration: 0ms !important;
     transition-delay: 0ms !important;
   }
 
-  ._md-subheader-wrapper:not(.md-sticky-no-effect) {
+  ._mat-subheader-wrapper:not(.mat-sticky-no-effect) {
     transition: none !important;
     transition-duration: 0ms !important;
     transition-delay: 0ms !important;
   }
 
-  ._md-sticky-clone[sticky-state=active]:not(.md-sticky-no-effect) ._md-subheader-inner {
+  ._mat-sticky-clone[sticky-state=active]:not(.mat-sticky-no-effect) ._mat-subheader-inner {
     -webkit-animation: none !important;
     animation: none !important;
   }
 
   /**Disable on all other buttons**/
-  button, .md-button {
+  button, .mat-button {
     transition: none !important;
     transition-duration: 0ms !important;
     transition-delay: 0ms !important;
@@ -465,44 +465,44 @@ body.ie {
   }
 
   /**Disable fading labels**/
-  md-input-container label {
+  mat-input-container label {
     transition: none !important;
     transition-duration: 0ms !important;
     transition-delay: 0ms !important;
   }
 
   /** Disable slider animations**/
-  md-slider ._md-thumb-container, ._md-focus-ring, ._md-track-fill, ._md-thumb {
+  mat-slider ._mat-thumb-container, ._mat-focus-ring, ._mat-track-fill, ._mat-thumb {
     transition: none !important;
     transition-duration: 0ms !important;
     transition-delay: 0ms !important;
   }
 
-  md-input-container .md-char-counter, md-input-container .md-input-message-animation {
+  mat-input-container .mat-char-counter, mat-input-container .mat-input-message-animation {
     transition: none !important;
   }
 
   /*  Disable dropdown animations*/
 
-  md-select-menu {
+  mat-select-menu {
     transition: none !important;
     transition-duration: 0ms !important;
     transition-delay: 0ms !important;
   }
 
-  md-select-menu md-content {
+  mat-select-menu mat-content {
     transition: none !important;
     transition-duration: 0ms !important;
     transition-delay: 0ms !important;
   }
 
-  ._md-select-menu-container._md-leave {
+  ._mat-select-menu-container._mat-leave {
     transition: none !important;
     transition-duration: 0ms !important;
     transition-delay: 0ms !important;
   }
 
-  md-tab-content {
+  mat-tab-content {
     -webkit-transition: none !important;
     -moz-transition: none !important;
     -ms-transition: none !important;
@@ -510,7 +510,7 @@ body.ie {
     transition: none !important;
   }
 
-  md-ink-bar.md-right {
+  mat-ink-bar.mat-right {
     -webkit-transition: none !important;
     -moz-transition: none !important;
     -ms-transition: none !important;
@@ -518,7 +518,7 @@ body.ie {
     transition: none !important;
   }
 
-  md-ink-bar.md-left {
+  mat-ink-bar.mat-left {
     -webkit-transition: none !important;
     -moz-transition: none !important;
     -ms-transition: none !important;
@@ -526,7 +526,7 @@ body.ie {
     transition: none !important;
   }
 
-  md-tab-content.md-right {
+  mat-tab-content.mat-right {
     -webkit-transition: none !important;
     -moz-transition: none !important;
     -ms-transition: none !important;
@@ -534,7 +534,7 @@ body.ie {
     transition: none !important;
   }
 
-  md-tab-content.md-left {
+  mat-tab-content.mat-left {
     -webkit-transition: none !important;
     -moz-transition: none !important;
     -ms-transition: none !important;
@@ -550,35 +550,35 @@ body.ie {
   ******************************************
   */
 
-  md-card {
+  mat-card {
     border: 1px solid rgba(0, 0, 0, .14) !important;
     box-shadow: none !important;
     -webkit-box-shadow: none !important;
     -moz-box-shadow: none !important;
   }
 
-  md-dialog {
+  mat-dialog {
     border: 1px solid rgba(0, 0, 0, .14) !important;
     box-shadow: none !important;
     -webkit-box-shadow: none !important;
     -moz-box-shadow: none !important;
   }
 
-  md-select-menu {
+  mat-select-menu {
     border: 1px solid rgba(0, 0, 0, .14) !important;
     box-shadow: none !important;
     -webkit-box-shadow: none !important;
     -moz-box-shadow: none !important;
   }
 
-  .md-button.md-raised {
+  .mat-button.mat-raised {
     border: 1px solid rgba(0, 0, 0, .14) !important;
     box-shadow: none !important;
     -webkit-box-shadow: none !important;
     -moz-box-shadow: none !important;
   }
 
-  md-toast .md-toast-content {
+  mat-toast .mat-toast-content {
     /**no border needed here**/
     box-shadow: none !important;
     -webkit-box-shadow: none !important;
@@ -824,7 +824,7 @@ body.ie {
 }
 
 .app-intro-dialog{
-  md-dialog-container, .md-dialog-container{
+  mat-dialog-container, .mat-dialog-container{
     background-color: mat-color($primary) !important;
     padding: 0  !important;
   }

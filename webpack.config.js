@@ -3,8 +3,7 @@ module.exports = {
         rules: [
             {
                 test: /\.scss$/,
-                loader: ['raw-loader', 'sass-loader'],
-                exclude: [helpers.root('src/index.html')]
+                loader: ['raw-loader', 'sass-loader']
             },
       
             /* {

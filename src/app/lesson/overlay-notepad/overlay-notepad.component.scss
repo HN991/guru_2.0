@@ -16,7 +16,7 @@
     text-align: center;
     vertical-align: middle;
     cursor: pointer;
-    md-icon {
+    mat-icon {
       position: relative;
       top: 50%;
       transform: translateY(-50%);
@@ -78,10 +78,10 @@
         width: 50px;
       }
     }
-    /deep/ md-button-toggle-group {
+    /deep/ mat-button-toggle-group {
       box-shadow: none;
       float: left;
-      /deep/ md-button-toggle {
+      /deep/ mat-button-toggle {
         width: 40px;
         height: 40px;
         flex-shrink: 0;
@@ -123,7 +123,7 @@
     overflow: hidden;
     overflow-y: auto;
   }
-  md-spinner {
+  mat-spinner {
     height: 100%;
     position: absolute;
     left: 0;

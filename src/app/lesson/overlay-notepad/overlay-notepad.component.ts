@@ -21,7 +21,7 @@ export class OverlayNotepadComponent implements OnInit {
   @Input() data: any;
   @Output() callBack: EventEmitter < Object > = new EventEmitter;
   @Input() loaded = false;
-  // @ViewChild('mdgroup', {static: false}) mdgroup: MdButtonToggleGroup;
+  // @ViewChild('matgroup', {static: false}) matgroup: MdButtonToggleGroup;
 
   type = 'textbook';
 
@@ -45,7 +45,7 @@ export class OverlayNotepadComponent implements OnInit {
   undos = [];
   lines = [];
   isDrawing = false;
-  mdButtonToggleGroup;
+  matButtonToggleGroup;
   scrollable = false;
   points = [];
   currentLineWidth = 30;

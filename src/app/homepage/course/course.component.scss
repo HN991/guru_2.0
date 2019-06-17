@@ -5,10 +5,10 @@
     max-height: 300px;
   }
 
-  md-card-header {
+  mat-card-header {
     margin-bottom: 0;
   }
-  md-card-title {
+  mat-card-title {
     color: white;
     padding-bottom: 10px;
     margin-bottom: 0;
@@ -74,7 +74,7 @@
 
   }
 
-  /deep/ .md-headline {
+  /deep/ .mat-headline {
     line-height: 10px;
   }
 }

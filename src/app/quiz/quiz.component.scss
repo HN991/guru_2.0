@@ -16,7 +16,7 @@
         vertical-align: middle;
         cursor: pointer;
 
-        md-icon{
+        mat-icon{
             position: relative;
             top: 50%;
             transform: translateY(-50%);
@@ -65,7 +65,7 @@
   }
 }
 
-md-spinner {
+mat-spinner {
   height: 100%;
   position: absolute;
   left: 0;
@@ -166,7 +166,7 @@ md-spinner {
       }
     }
     .item-progress .progressDummy,
-    .item-progress md-progress-spinner {
+    .item-progress mat-progress-spinner {
       //top: 23px;
     }
   }

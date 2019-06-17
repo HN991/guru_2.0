@@ -33,7 +33,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
   @Input() data: any;
   @Output() callBack: EventEmitter<Object> = new EventEmitter;
   @Input() loaded = false;
-  @ViewChild('mdgroup', {static: false}) mdgroup: MatButtonToggleGroup;
+  @ViewChild('matgroup', {static: false}) matgroup: MatButtonToggleGroup;
 
   type = 'textbook';
   tmpUrl = '';
@@ -60,7 +60,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
   undos = [];
   lines = [];
   isDrawing = false;
-  mdButtonToggleGroup;
+  matButtonToggleGroup;
   scrollable = false;
   points = [];
   currentLineWidth = 30;

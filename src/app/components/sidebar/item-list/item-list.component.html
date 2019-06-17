@@ -1,15 +1,15 @@
 <mat-list id="items">
   <span *ngFor="let item of items">
   <mat-list-item *ngIf="item !== undefined" (click)="itemClick(item.id)">
-      <button md-raised-button flex mdTooltip="{{item.name}}" mdTooltipPosition="above"
+      <button mat-raised-button flex matTooltip="{{item.name}}" matTooltipPosition="above"
       [ngClass]="{'primary-btn': selected && item.id==selected.id}"
       class="btn-item" tapSound="button">
-        <mat-icon class="svg md-45 gray" svgIcon="uniticon" *ngIf="icon"></md-icon>
+        <mat-icon class="svg mat-45 gray" svgIcon="uniticon" *ngIf="icon"></mat-icon>
         <img src="assets/icons/{{item.icon}}" *ngIf="!icon" />
         {{item.name}}
         <span class="item-progress" >
             <svg class="progressDummy outer" height="26" width="26"
-                mdTooltip="{{item.knowledge}}" mdTooltipPosition="right">
+                matTooltip="{{item.knowledge}}" matTooltipPosition="right">
             <circle
                 [attr.cx]="13"
                 [attr.cy]="13"
@@ -20,8 +20,8 @@
             </svg>
         </span>
       </button>
-  </md-list-item>
+  </mat-list-item>
   </span>
 
 
-</md-list>
+</mat-list>

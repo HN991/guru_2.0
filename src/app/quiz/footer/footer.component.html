@@ -1,16 +1,16 @@
 <div id="tab-area" layout="row">
-  <button md-button>
-    <mat-icon class="tc-grey-50" (click)="goPrev()">arrow_back</md-icon>
+  <button mat-button>
+    <mat-icon class="tc-grey-50" (click)="goPrev()">arrow_back</mat-icon>
   </button>
 
-    <button md-button class="tc-grey-50" ngClass="{'bgc-blue-700':number == currentQuiz}"
+    <button mat-button class="tc-grey-50" ngClass="{'bgc-blue-700':number == currentQuiz}"
       *ngFor="let number of numbers"
       (click)="showQuestion(number)">
       {{number}}
     </button>
 
-  <button md-button>
-    <mat-icon class="tc-grey-50" (click)="goNext()">arrow_forward</md-icon>
+  <button mat-button>
+    <mat-icon class="tc-grey-50" (click)="goNext()">arrow_forward</mat-icon>
   </button>
 
 </div>

@@ -2,9 +2,9 @@
 
   <div class="search">
     <input id="txtsearch" type="text" (keydown)="searchKeyDown($event)" placeholder="{{messageService.get('search')}}">
-    <button type="submit" class="search-btn" (click)="search()" tapSound="lesson">  <span >  <mat-icon class="primary-color search-icon">search</md-icon> </span>  </button>
+    <button type="submit" class="search-btn" (click)="search()" tapSound="lesson">  <span >  <mat-icon class="primary-color search-icon">search</mat-icon> </span>  </button>
   </div>
-    <!-- <button id="close" md-button (click)="dialogRef.close(false)" tapSound="lesson">Close</button> -->
+    <!-- <button id="close" mat-button (click)="dialogRef.close(false)" tapSound="lesson">Close</button> -->
 </div>
 
 <div id="results">
@@ -13,8 +13,8 @@
       <mat-card class="search search-box" (click)="open(item.link)" tapSound="button">
         <img *ngIf="item.svg === undefined" src="{{item.icon}}" class='{{item.class}}' />{{item.name}}
 
-        <mat-icon *ngIf="item.svg === true" class="svg md-45 gray" svgIcon="{{item.icon}}"></md-icon>
-      </md-card>
+        <mat-icon *ngIf="item.svg === true" class="svg mat-45 gray" svgIcon="{{item.icon}}"></mat-icon>
+      </mat-card>
     </div>
   <!--</ul>-->
 </div>

@@ -1,4 +1,4 @@
-<td-layout navigationRoute="/" layout="row">
+<!-- <td-layout navigationRoute="/" layout="row"> -->
     <app-header-comp *ngIf="userLoggerd === true" #header
     id="head" [data]="headerData" (callBack)="headerCallBack($event)"
     [_height]="style.head.height"
@@ -10,7 +10,7 @@
             <mat-sidenav *ngIf="userLoggerd === true"
                 #sidenav mode="side" opened="true" flex="38">
                 <app-home-sidebar #sidebar (callBack)="handleSideBarCallbackEvent($event)"></app-home-sidebar>
-            </md-sidenav>
+            </mat-sidenav>
             <div class="background" flex>
                 <!--<ng-template app-router-outlet></ng-template>-->
                 <router-outlet></router-outlet>
@@ -20,9 +20,9 @@
                 <app-bookmarks *ngIf="rightSideNavItem == 'bookmark'" (callBack)="headerCallBack($event)"></app-bookmarks>
                 <app-tags *ngIf="rightSideNavItem == 'tag'" (callBack)="headerCallBack($event)"></app-tags>
                 <app-search *ngIf="rightSideNavItem == 'search'" (callBack)="headerCallBack($event)"></app-search>
-            </md-sidenav>
-        </md-sidenav-container>
+            </mat-sidenav>
+        </mat-sidenav-container>
     </div>
 
     <!--<td-layout-footer id="foot"> Headstart (pvt) ltd. </td-layout-footer>-->
-</td-layout>
+<!-- </td-layout> -->

@@ -1,6 +1,6 @@
 @import '~@angular/material/theming';
 /* For use in src/lib/core/theming/_palette.scss */
-$md-guruenglish: (
+$mat-guruenglish: (
     50 : #f4e6e6,
     100 : #e3c1c2,
     200 : #d09799,
@@ -33,7 +33,7 @@ $md-guruenglish: (
     )
 );
 
-$md-guruenglishaccent: (
+$mat-guruenglishaccent: (
     50 : #f1e2ea,
     100 : #dbb7ca,
     200 : #c487a7,
@@ -66,7 +66,7 @@ $md-guruenglishaccent: (
     )
 );
 
-$md-guruscience: (
+$mat-guruscience: (
     50 : #eaecf5,
     100 : #cbcfe6,
     200 : #a9afd6,
@@ -99,7 +99,7 @@ $md-guruscience: (
     )
 );
 
-$md-guruscienceaccent: (
+$mat-guruscienceaccent: (
     50 : #ede7f6,
     100 : #d1c4e9,
     200 : #b39ddb,
@@ -132,7 +132,7 @@ $md-guruscienceaccent: (
     )
 );
 
-$md-gurumaths: (
+$mat-gurumaths: (
     50 : #e4f9f7,
     100 : #bcf0eb,
     200 : #90e6dd,
@@ -165,7 +165,7 @@ $md-gurumaths: (
     )
 );
 
-$md-gurumathsaccent: (
+$mat-gurumathsaccent: (
     50 : #e0f2f1,
     100 : #b2dfdb,
     200 : #80cbc4,
@@ -198,5 +198,5 @@ $md-gurumathsaccent: (
     )
 );
 
-$base-color: $md-guruscience;
-$base-color-accent: $md-guruscienceaccent;
+$base-color: $mat-guruscience;
+$base-color-accent: $mat-guruscienceaccent;

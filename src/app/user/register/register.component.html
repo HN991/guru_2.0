@@ -44,9 +44,9 @@
       <tr>
         <td>
           <!--<mat-input-container class="full-width" [ngClass]="{'mat-input-invalid':fnameerr}">-->
-            <!--<input mdInput class="input-filed" placeholder="{{messageService.get('name')}} *" id="fname" name="fullname" (focusout)="fullnameCheck()">-->
+            <!--<input matInput class="input-filed" placeholder="{{messageService.get('name')}} *" id="fname" name="fullname" (focusout)="fullnameCheck()">-->
             <!--<small *ngIf="fnameerr">{{fnameerr}}</small>-->
-          <!--</md-input-container>-->
+          <!--</mat-input-container>-->
 
           <div [ngClass]="{'mat-input-invalid':fnameerr}">
           <input class="input-filed" placeholder="{{messageService.get('name')}} *" id="fname" name="fullname" (focusout)="fullnameCheck()">
@@ -59,9 +59,9 @@
       <tr>
         <td>
           <!--<mat-input-container class="full-width" [ngClass]="{'mat-input-invalid':schoolerr}">-->
-            <!--<input mdInput placeholder="{{messageService.get('school')}} *" name="school" id="school" (focusout)="schoolCheck()">-->
+            <!--<input matInput placeholder="{{messageService.get('school')}} *" name="school" id="school" (focusout)="schoolCheck()">-->
             <!--<small *ngIf="schoolerr">{{schoolerr}}</small>-->
-          <!--</md-input-container>-->
+          <!--</mat-input-container>-->
 
           <div [ngClass]="{'mat-input-invalid':schoolerr}">
             <input class="input-filed"  placeholder="{{messageService.get('school')}} *" name="school" id="school" (focusout)="schoolCheck()">
@@ -77,9 +77,9 @@
       <tr>
         <td  class="left-input">
           <!--<mat-input-container class="full-width">-->
-            <!--<input mdInput type="number" style="height: 24px;" placeholder="{{messageService.get('grade')}}" (focusout)="gradeCheck()" id="grade" autocomplete="off">-->
+            <!--<input matInput type="number" style="height: 24px;" placeholder="{{messageService.get('grade')}}" (focusout)="gradeCheck()" id="grade" autocomplete="off">-->
             <!--<small *ngIf="gradeerr">{{gradeerr}}</small>-->
-          <!--</md-input-container>-->
+          <!--</mat-input-container>-->
           <div>
             <input class="input-filed"
             type="number"
@@ -91,9 +91,9 @@
 
         <td class="right-input">
           <!--<mat-input-container class="full-width bd-input" [ngClass]="{'mat-input-invalid':doberr}">-->
-            <!--<input mdInput  limit-to="4" type="date" placeholder="{{messageService.get('birth_day')}} *" name="birthday" id="bday"-->
+            <!--<input matInput  limit-to="4" type="date" placeholder="{{messageService.get('birth_day')}} *" name="birthday" id="bday"-->
                    <!--(focusout)="dobCheck()" value='2003-06-01' style="color: #aaabaa; font-size: 15px;">-->
-                   <!--</md-input-container>-->
+                   <!--</mat-input-container>-->
                    
           <small *ngIf="doberr">{{doberr}}</small>
           <div [ngClass]="{'mat-input-invalid':doberr}">
@@ -116,9 +116,9 @@
       <tr>
         <td>
           <!--<mat-input-container class="full-width" [ngClass]="{'mat-input-invalid':emailerr}">-->
-            <!--<input mdInput type=email placeholder="{{messageService.get('email')}} *" name="email" id="email" (focusout)="emailCheck()">-->
+            <!--<input matInput type=email placeholder="{{messageService.get('email')}} *" name="email" id="email" (focusout)="emailCheck()">-->
             <!--<small *ngIf="emailerr">{{emailerr}}</small>-->
-          <!--</md-input-container>-->
+          <!--</mat-input-container>-->
 
           <div [ngClass]="{'mat-input-invalid':emailerr}">
             <input class="input-filed" type=email placeholder="{{messageService.get('email')}} *" name="email" id="email" (focusout)="emailCheck()">
@@ -130,10 +130,10 @@
       <tr>
         <td>
           <!--<mat-input-container class="full-width" [ngClass]="{'mat-input-invalid':unameerr}">-->
-            <!--<input mdInput type="text" placeholder="{{messageService.get('user_name')}}" id="uname" (focusout)="usernameCheck()"-->
+            <!--<input matInput type="text" placeholder="{{messageService.get('user_name')}}" id="uname" (focusout)="usernameCheck()"-->
                    <!--name="username">-->
             <!--<small *ngIf="unameerr">{{unameerr}}</small>-->
-          <!--</md-input-container>-->
+          <!--</mat-input-container>-->
 
           <div [ngClass]="{'mat-input-invalid':unameerr}">
             <input class="input-filed" type="text" placeholder="{{messageService.get('user_name')}}" id="uname" (focusout)="usernameCheck()"
@@ -147,9 +147,9 @@
       <tr>
         <td class="left-input">
           <!--<mat-input-container class="full-width" [ngClass]="{'mat-input-invalid':pwderr}">-->
-            <!--<input mdInput type="password" placeholder="{{messageService.get('password')}} *" name="password" id="password"-->
+            <!--<input matInput type="password" placeholder="{{messageService.get('password')}} *" name="password" id="password"-->
                    <!--(focusout)="passCheck()">-->
-            <!--</md-input-container>-->
+            <!--</mat-input-container>-->
 
           <div [ngClass]="{'mat-input-invalid':pwderr}">
             <input class="input-filed" type="password" placeholder="{{messageService.get('password')}} *" name="password" id="password"
@@ -158,9 +158,9 @@
         </td>
         <td class="right-input">
           <!--<mat-input-container class="full-width" [ngClass]="{'mat-input-invalid':pwderr}">-->
-            <!--<input mdInput type="password" placeholder="{{messageService.get('re_password')}} *" name="password2" id="confirmpwd"-->
+            <!--<input matInput type="password" placeholder="{{messageService.get('re_password')}} *" name="password2" id="confirmpwd"-->
                    <!--(focusout)="passCheck()">-->
-          <!--</md-input-container>-->
+          <!--</mat-input-container>-->
           <!---->
           <div [ngClass]="{'mat-input-invalid':pwderr}">
             <input class="input-filed" type="password" placeholder="{{messageService.get('re_password')}} *" name="password2" id="confirmpwd"
@@ -177,11 +177,11 @@
 </form>
 
     <button class="primary-btn resiter-btn"
-            md-raised-button (click)="register()" tapSound="button" i18n="Register button text@@regBtnTxt">Register
+            mat-raised-button (click)="register()" tapSound="button" i18n="Register button text@@regBtnTxt">Register
 
     </button>
 
-    <button class="accent-btn login-btn resiter-btn" md-raised-button (click)="login()" tapSound="button"
+    <button class="accent-btn login-btn resiter-btn" mat-raised-button (click)="login()" tapSound="button"
             i18n="Login button text@@RegBtnLogin">Log in
     </button>
 

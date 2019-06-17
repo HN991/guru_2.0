@@ -1,6 +1,6 @@
 <div *ngIf="questions !== undefined && questions.length > 0" style="margin-top: 20px;">
 
-  <button md-raised-button
+  <button mat-raised-button
   (click)="showAnswers = !showAnswers" class="primary-btn" i18n="Correct answers text@@reviewCorrectAnsTxt" style="color: #ffffff">Correct Answers {{showAnswers === false ? messageService.get('show') : messageService.get('hide')}}</button>
   <br>
   <br>
@@ -21,7 +21,7 @@
   </div>
 <br>
 <br>
-  <button md-raised-button (click)="goBack()" class="bgc-grey-500" i18n="Back button text@@reviewBackBtnTxt" style="color: #ffffff">Go Back</button>
+  <button mat-raised-button (click)="goBack()" class="bgc-grey-500" i18n="Back button text@@reviewBackBtnTxt" style="color: #ffffff">Go Back</button>
 <br />
 <br />
 </div>

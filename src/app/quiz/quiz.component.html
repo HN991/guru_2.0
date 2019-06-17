@@ -5,7 +5,7 @@
         <div flex="100" flex-xs="100" id="slide-view" class="slide-view" [ngClass]="{'started':!showResult}">
             <span [ngClass]="{'hidden':reviewStarted == true}">
                 <div [ngClass]="{'hidden':dataFound == false}" style="padding-bottom: 4%;">
-                    <mat-spinner [ngClass]="{'hidden':loaded}"></md-spinner>
+                    <mat-spinner [ngClass]="{'hidden':loaded}"></mat-spinner>
 
                     <div id="view-wrapper" [ngClass]="{'hidden':!loaded || showResult}">
                         <quiz-header #header (callBack)="headerCallBack($event)"></quiz-header>
@@ -13,7 +13,7 @@
 
                         <br/>
                         <div id="actions" style="text-align: center; width: 80%; margin-left: 10%">
-                            <button flex="70" *ngIf="reviewMode == false" md-raised-button primary id="submit"
+                            <button flex="70" *ngIf="reviewMode == false" mat-raised-button primary id="submit"
                             class="btn primary-btn" (click)="submitAnswer()" tapSound="button" i18n="Submit button text@@quizMainSubmitTxt">Confirm</button>
                         </div>
                     </div>
@@ -29,13 +29,13 @@
                             <p id="marks"><span i18n="Result header text@@quizMainParaRes">Your Marks</span> : {{resultsData.percentage}}%</p>
                             <div *ngIf="unitFeedBack.length > 0" flex>
                                 <!-- Unit buttons -->
-                                <button md-raised-button flex
+                                <button mat-raised-button flex
                                 *ngFor="let unit of unitFeedBack"
                                 (click)="showUnit(unit.id)" class="btn-unit" tapSound="button">
-                                <mat-icon class="svg md-45 gray" svgIcon="uniticon"></md-icon>
+                                <mat-icon class="svg mat-45 gray" svgIcon="uniticon"></mat-icon>
                                 <p>{{unit.name}}</p>
                                 <span class="item-progress"
-                                    mdTooltip="{{unit.knowledge}}"
+                                    matTooltip="{{unit.knowledge}}"
                                 >
                                     <svg class="progressDummy" height="20" width="20">
                                     <circle [attr.cx]="10" [attr.cy]="10" [attr.r]="10"
@@ -49,12 +49,12 @@
                                 <div *ngFor="let chap of chapterFeedBack; let i = index"
                                     style="padding: 0 0 0 2%; display: inline-block;" [style.width]="chapflexwidth" >
                                     <div *ngIf="chap !== undefined">
-                                        <button md-raised-button (click)="showChapter(chap.id)"
+                                        <button mat-raised-button (click)="showChapter(chap.id)"
                                             class="btn-chap" tapSound="button">
                                         <img src="assets/icons/{{chap.icon}}" />
                                         {{chap.name}}
                                         <span class="item-progress"
-                                            mdTooltip="{{chap.knowledge}}"
+                                            matTooltip="{{chap.knowledge}}"
                                         >
                                             <svg class="progressDummy" height="20" width="20">
                                             <circle [attr.cx]="10" [attr.cy]="10" [attr.r]="10"
@@ -75,7 +75,7 @@
                                 [lesson]="lessonid"
                                 [heading]="">
                             </app-lesson-end>
-                            <button *ngIf="reviewMode == true" class="primary-btn" md-raised-button id="reviewButton"
+                            <button *ngIf="reviewMode == true" class="primary-btn" mat-raised-button id="reviewButton"
                             (click)="startReview()" i18n="Review button text@@quizMainRvwTxt">Summary</button>
                         </div>
 

@@ -4,28 +4,28 @@
 
   <form class="add-newtag-form">
     <mat-input-container class="full-width">
-      <input type="text" mdInput #tagname placeholder="{{messageService.get('create_new')}}">
-    </md-input-container>
+      <input type="text" matInput #tagname placeholder="{{messageService.get('create_new')}}">
+    </mat-input-container>
   </form>
 
   <P class="color-picker-topic" i18n="Color text@@tagParaTxt2">Select colour</P>
 
   <div #colorselect floatPlaceholder="never" class="header-select-color" tapSound="button">
 
-    <mat-option class="md-fab" *ngFor="let color of colorPalette; let i = index">
+    <mat-option class="mat-fab" *ngFor="let color of colorPalette; let i = index">
       <span class="color-box" [style.backgroundColor]="color" (click)="setcolor(color,i)" [ngClass]="{'active': colorindex==i}"></span>
-    </md-option>
+    </mat-option>
 
   </div>
 
   <div class="tags-div">
-    <button md-button *ngFor="let tag of tags" class="tag-btn" tapSound="button" (click)="selectTag(tag._id, tag.color)" value="{{tag._id}}">{{tag._id}}
+    <button mat-button *ngFor="let tag of tags" class="tag-btn" tapSound="button" (click)="selectTag(tag._id, tag.color)" value="{{tag._id}}">{{tag._id}}
       <span class="color-box" [style.backgroundColor]="tag.color"></span>
     </button>
   </div>
 
   <div class="btn-area">
-    <button md-button tapSound="button" (click)="addtag()" class="btn" tapSound="button" i18n="Tags Button text@@tagBtnTxt1">Add</button>
-    <button md-button class="remove" (click)="dialogRef.close(false)" class="btn" tapSound="button" i18n="Tags button text@@tagBtnTxt2">Cancel </button>
+    <button mat-button tapSound="button" (click)="addtag()" class="btn" tapSound="button" i18n="Tags Button text@@tagBtnTxt1">Add</button>
+    <button mat-button class="remove" (click)="dialogRef.close(false)" class="btn" tapSound="button" i18n="Tags button text@@tagBtnTxt2">Cancel </button>
   </div>
 </div>

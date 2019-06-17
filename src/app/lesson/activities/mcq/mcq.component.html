@@ -7,8 +7,8 @@
             <div *ngIf="data.optional" class="question-header-inner2">
               <div *ngFor="let opt of data.optional; let i = index;"> <p>{{opt.text}}<p></div>
             </div>
-        </md-card>
-      </md-card>
+        </mat-card>
+      </mat-card>
       <div *ngFor="let ans of data.answer; let i = index;">
         <mat-card id="card{{i+1}}" class="question-answers" [ngClass]="cssClass2(i)" (click)="clickCard(i+1)">
           <table width="100%">
@@ -18,8 +18,8 @@
                         [disableRipple]="true"
                         [checked]="ans.checked"
                         (change)="doChange($event)" value="{{i+1}}">
-                <mat-icon *ngIf="clickedcorrect[i]">clear</md-icon>
-                </md-checkbox>
+                <mat-icon *ngIf="clickedcorrect[i]">clear</mat-icon>
+                </mat-checkbox>
               </td>
               <td width="90%">
                 <mat-card class="question-answers-inner" (click)="clickCard(i+1)">
@@ -33,11 +33,11 @@
                       </td>
                     </tr>
                   </table>
-                </md-card>
+                </mat-card>
               </td>
             </tr>
           </table>
-        </md-card>
+        </mat-card>
       </div>
     </div>
   </div>
@@ -47,7 +47,7 @@
         i18n="Activity text@@mcqChipTxt"
         >
         The Activity is incomplete, Try again
-  </md-chip>
+  </mat-chip>
 
   <div  class="button-group"
   [style.width]="contentDivWidth+'px'"
