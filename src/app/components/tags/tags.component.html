@@ -10,9 +10,9 @@
 
   <hr>
 
-<td-expansion-panel *ngFor="let tag of alltags ; let k =index" tapSound="button" class="tag-tab"
-[expand]="k == selecttagindex" (expanded)="selectTag(k)" [style.backgroundColor]="tag.color">
-    <ng-template td-expansion-panel-label>
+<mat-expansion-panel *ngFor="let tag of alltags ; let k =index" tapSound="button" class="tag-tab"
+[expanded]="k == selecttagindex" (open)="selectTag(k)" [style.backgroundColor]="tag.color">
+    <ng-template mat-expansion-panel-label>
       <p>{{tag._id}}
         <!--<span class="color-box" [style.backgroundColor]="'rgb('+tag.color+')'" ></span>-->
       </p>
@@ -24,19 +24,8 @@
       <div class="remove-icon" (click)="remove(k,i)"><i class="material-icons">highlight_off</i></div>
     </div>
 
-  </td-expansion-panel>
+  </mat-expansion-panel>
 
 
-
-
-  <!--<td-expansion-panel *ngIf="selecttag._id" tapSound="button" class="tag-tab">
-    <ng-template td-expansion-panel-label>
-      <p>{{selecttag._id}}</p>
-    </ng-template>
-    <div class="button-container" *ngFor ="let link of selecttag.link ; let i =index" layout="row" flex="100">
-      <div class="tag-name" (click)="goto(i)"><p>{{link.name}}</p></div>
-      <div class="remove-icon" (click)="remove(selecttagindex,i)"><i class="material-icons">remove_circle</i></div>
-    </div>
-  </td-expansion-panel>-->
 
 </div>

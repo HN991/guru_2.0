@@ -2,9 +2,9 @@
   Bookmark
 </p>
 
-  <mat-input-container style="width: 100%;">
+  <mat-form-field style="width: 100%;">
     <input matInput i18n-placeholer="Dialog bookmark name text@@dialogBkmarkNameTxt" placeholder="{{messageService.get('name')}}" value="{{defaultValue}}" #bookmarkName> 
-  </mat-input-container>
+  </mat-form-field>
 
 <p>
   <button mat-button (click)="dialogRef.close(bookmarkName.value)" ><mat-icon>add</mat-icon> <span i18n="Button text@@dialogBtnTxt1">Add</span></button>

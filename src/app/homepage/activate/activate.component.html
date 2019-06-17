@@ -6,10 +6,10 @@
   <div style="width: 100%;">
     <!-- Serial input -->
     <div *ngIf="!offlineActivation">
-      <mat-input-container class="example-full-width">
+      <mat-form-field class="example-full-width">
         <input class="code-input" matInput placeholder="{{messageService.get('activateSerial')}}" #serial value="{{txtSerial}}" 
         (input)="formatSerial($event)"/>
-      </mat-input-container>
+      </mat-form-field>
       <button class="primary-btn active-btn" mat-button (click)="tryActivationSMS()" i18n="Button text@@ActivateButtonTitle">Activate
       </button>
       <button mat-button class="cancel-btn" (click)="dialogRef.close(false)" i18n="Button text@@dialogBtnTxt2">Cancel</button>
@@ -19,9 +19,9 @@
     <div *ngIf="offlineActivation">
       <h2 class="sms">DVD &lt;space&gt; {{sms}}</h2>
       <p class="description" [innerHtml]="messageService.get('activateInfo')"></p>
-      <mat-input-container class="full-width">
+      <mat-form-field class="full-width">
         <input matInput placeholder="{{messageService.get('activateEnterActivationCode')}}" #actKey/>
-      </mat-input-container>
+      </mat-form-field>
       <button mat-raised-button class="primary-btn active-btn" tapSound="button" (click)="tryOfflineActivation(actKey.value)" i18n="Button text@@ActivateButtonTitle">Activate</button>
       <button mat-button class="cancel-btn" (click)="dialogRef.close(false)" i18n="Button text@@dialogBtnTxt2">Cancel</button>
     </div>

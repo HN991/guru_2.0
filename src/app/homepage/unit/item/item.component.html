@@ -1,10 +1,10 @@
 <div flex *ngFor="let lesson of lessons; let i = index">
-    <td-expansion-panel *ngIf="lesson && lesson.hide !== true" id="exp{{i}}"
-    [expand]="i == selected"
+    <mat-expansion-panel *ngIf="lesson && lesson.hide !== true" id="exp{{i}}"
+    [expanded]="i == selected"
     [disabled]="!isUnitActive && (lesson.free === undefined || lesson.free === false)"
     (click)="popActivation(!isUnitActive && !lesson.free);"
-    (expanded)="expandedEvent(i)" tapSound="button">
-      <ng-template td-expansion-panel-label>
+    (open)="expandedEvent(i)" tapSound="button">
+      <ng-template mat-expansion-panel-label>
         <mat-icon class="svg mat-45 gray" svgIcon="uniticon"></mat-icon>
         <!--<img src="assets/icons/{{data.icon}}" />-->
         <span>{{lesson.name}}</span>
@@ -75,5 +75,5 @@
           </button>
           </div>
       </div>
-    </td-expansion-panel>
+    </mat-expansion-panel>
 </div>

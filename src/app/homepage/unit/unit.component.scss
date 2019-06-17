@@ -88,7 +88,7 @@
     font-size: 1.2em;
   }
 
-  td-expansion-panel {
+  mat-expansion-panel {
     margin-bottom: 15px;
     border-radius: 4px;
 
@@ -178,7 +178,7 @@
     }
 
   }
- /deep/ .td-expansion-panel-header-content {
+ /deep/ .mat-expansion-panel-header-content {
     padding: 0 4px !important;
   }
 

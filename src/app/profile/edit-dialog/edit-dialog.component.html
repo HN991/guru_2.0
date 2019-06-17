@@ -3,9 +3,9 @@
 <div class="container">
 <div class="left-box">
     <div class="form-container">
-        <mat-input-container class="full-width">
+        <mat-form-field class="full-width">
             <input matInput placeholder="{{messageService.get('first_name')}}" #txtGrade (change)="changeFullname($event)" (input)="changeFullname($event)"  id="fullname" value="{{fullname}}">
-          </mat-input-container>
+          </mat-form-field>
     
           <p *ngIf="fnameerr != ''" class="error" style="color:red">
               {{fnameerr}}
@@ -13,18 +13,18 @@
     </div>
 
     <div class="form-container">
-        <mat-input-container class="full-width">
+        <mat-form-field class="full-width">
         <input matInput placeholder="{{messageService.get('school')}}" id="school" value="{{school}}">
-        </mat-input-container>
+        </mat-form-field>
         <p *ngIf="schoolerr != ''" class="error" style="color:red">
             {{schoolerr}}
         </p>
     </div>
 
     <div class="form-container">
-        <mat-input-container class="full-width">
+        <mat-form-field class="full-width">
             <input matInput type="date" placeholder="{{messageService.get('birth_day')}}" id="bday" value="{{birthday}}">
-          </mat-input-container>
+          </mat-form-field>
     
           <p *ngIf="doberr != ''" class="error" style="color:red">
               {{doberr}}
@@ -34,18 +34,18 @@
 
 <div class="right-box">
     <div class="form-container">
-        <mat-input-container class="full-width">
+        <mat-form-field class="full-width">
             <input matInput type=email placeholder="{{messageService.get('email')}}" #txtEmail (change)="changeEmail($event)" (input)="changeEmail($event)" id="email" value="{{email}}">
-          </mat-input-container>
+          </mat-form-field>
     
           <p *ngIf="emailerr != ''" class="error" style="color:red">
               {{emailerr}}
           </p>
     </div>
     <div class="form-container">
-        <mat-input-container class="full-width">
+        <mat-form-field class="full-width">
             <input matInput type="number" placeholder="{{messageService.get('grade')}}" #txtGrade (change)="gradeCheck($event)" (input)="gradeCheck($event)" id="grade" value="{{grade}}">
-          </mat-input-container>
+          </mat-form-field>
           <p *ngIf="gradeerr != ''" class="error" style="color:red">
               {{gradeerr}}
           </p>
@@ -61,16 +61,16 @@
 <!--<div class="container" *ngIf="changePasswd && !isLoggedGuest">
     <div class="right-box">
         <div class="form-container" style="visibility: hidden">
-            <mat-input-container class="full-width">
+            <mat-form-field class="full-width">
                 <input matInput type="password">
-            </mat-input-container>
+            </mat-form-field>
         </div>
     </div>
      <div class="left-box">
         <div class="form-container">
-            <mat-input-container class="full-width">
+            <mat-form-field class="full-width">
                 <input matInput type="password" placeholder="{{messageService.get('old_password')}}" id="oldpassword">
-            </mat-input-container>
+            </mat-form-field>
             <p style="color:red">{{oldpwderr}}</p>
         </div>
     </div>
@@ -81,22 +81,22 @@
     <p *ngIf="pwderr != ''" class="error" style="color:red; margin-top: 10px; margin-bottom: 10px;">{{pwderr}}</p>
     <div class="left-box">
         <div class="form-container">
-            <mat-input-container class="full-width">
+            <mat-form-field class="full-width">
                 <input matInput type="password" placeholder="{{messageService.get('new_password')}}" id="newpass" style="font: initial;">
-            </mat-input-container>
+            </mat-form-field>
         </div>
         <div class="form-container">
-            <mat-input-container class="full-width">
+            <mat-form-field class="full-width">
                 <input matInput type="text" placeholder="{{messageService.get('pass_hint')}}" id="hint" value="{{passhint}}">
-            </mat-input-container>
+            </mat-form-field>
             <p *ngIf="hinterr != ''" class="error" style="color:red">{{hinterr}}</p>
         </div>
     </div>
     <div class="right-box">
         <div class="form-container">
-        <mat-input-container class="full-width">
+        <mat-form-field class="full-width">
             <input matInput type="password" placeholder="{{messageService.get('re_password')}}" id="newpass2" style="font: initial;" >
-        </mat-input-container>
+        </mat-form-field>
         </div>
     </div>
     <div class="clearfix"></div>
@@ -114,28 +114,28 @@
     </p>
     <div class="left-box">
         <div class="form-container">
-            <mat-input-container class="full-width" [ngClass]="{'mat-input-invalid':unameerr}">
+            <mat-form-field class="full-width" [ngClass]="{'mat-input-invalid':unameerr}">
             <input matInput type="text" placeholder="{{messageService.get('user_name')}}" id="uname" (focusout)="usernameCheck()"
             name="username">
             <small *ngIf="unameerr != ''" class="error">{{unameerr}}</small>
-          </mat-input-container>
+          </mat-form-field>
         </div>
         <div class="form-container">
-            <mat-input-container class="full-width">
+            <mat-form-field class="full-width">
                 <input matInput type="password" placeholder="{{messageService.get('password')}}" id="newpass">
-            </mat-input-container>
+            </mat-form-field>
         </div>
     </div>
     <div class="right-box">
         <div class="form-container" style="visibility: hidden">
-            <mat-input-container class="full-width" >
+            <mat-form-field class="full-width" >
                 <input matInput >
-            </mat-input-container>
+            </mat-form-field>
         </div>
         <div class="form-container">
-            <mat-input-container class="full-width">
+            <mat-form-field class="full-width">
                 <input matInput type="password" placeholder="{{messageService.get('re_password')}}" id="oldpass">
-            </mat-input-container>
+            </mat-form-field>
         </div>
     </div>
     <div class="clearfix"></div>

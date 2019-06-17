@@ -346,7 +346,7 @@ body.ie {
   }
 
   button, span,
-  app-header-comp, mat-sidenav, td-expansion-panel {
+  app-header-comp, mat-sidenav, mat-expansion-panel {
     box-shadow: none !important;
   }
 
@@ -465,7 +465,7 @@ body.ie {
   }
 
   /**Disable fading labels**/
-  mat-input-container label {
+  mat-form-field label {
     transition: none !important;
     transition-duration: 0ms !important;
     transition-delay: 0ms !important;
@@ -478,7 +478,7 @@ body.ie {
     transition-delay: 0ms !important;
   }
 
-  mat-input-container .mat-char-counter, mat-input-container .mat-input-message-animation {
+  mat-form-field .mat-char-counter, mat-form-field .mat-input-message-animation {
     transition: none !important;
   }
 
@@ -698,7 +698,7 @@ body.ie {
   }
 
   /**Disable fading labels**/
-  mat-input-container label {
+  mat-form-field label {
     transition: none !important;
     transition-duration: 0ms !important;
     transition-delay: 0ms !important;
@@ -711,7 +711,7 @@ body.ie {
     transition-delay: 0ms !important;
   }
 
-  mat-input-container .mat-char-counter, mat-input-container .mat-input-message-animation {
+  mat-form-field .mat-char-counter, mat-form-field .mat-input-message-animation {
     transition: none !important;
   }
 
