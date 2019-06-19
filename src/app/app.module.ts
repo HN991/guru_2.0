@@ -15,6 +15,7 @@ import 'hammerjs';
 
 // Components
 import { HeaderComponent } from './components/header/header.component';
+import { LeftBarComponent } from './components/left-bar/left-bar.component';
 
 // service
 import { Script } from './services/script.service';
@@ -56,6 +57,7 @@ import { HelpComponent } from './components/help/help.component';
 import { GamificationInfoComponent } from './components/gamification-info/gamification-info.component';
 import { Common } from './services/common';
 import { localDB } from './services/localdb.service';
+import { LeftBarComponent } from './components/left-bar/left-bar.component';
 
 @NgModule(
   {
@@ -67,18 +69,18 @@ import { localDB } from './services/localdb.service';
       // MaterialModule,
       BrowserAnimationsModule,
       NoopAnimationsModule,
-      
+
       MatDialogModule,
-      MatSidenavModule, 
-      MatListModule, 
-      MatInputModule, 
-      MatOptionModule, 
-      MatToolbarModule, 
-      MatIconModule, 
-      MatButtonModule, 
-      MatButtonToggleModule, 
-      MatGridListModule, 
-      MatCheckboxModule, 
+      MatSidenavModule,
+      MatListModule,
+      MatInputModule,
+      MatOptionModule,
+      MatToolbarModule,
+      MatIconModule,
+      MatButtonModule,
+      MatButtonToggleModule,
+      MatGridListModule,
+      MatCheckboxModule,
       MatCardModule,
       MatTooltipModule,
       MatSelectModule,
@@ -137,6 +139,7 @@ import { localDB } from './services/localdb.service';
       SearchComponent,
       HelpComponent,
       GamificationInfoComponent,
+      LeftBarComponent,
     ],
     entryComponents: [
       AddDialogComponent,

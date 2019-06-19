@@ -78,13 +78,15 @@
       } */
 
       .button-container {
-        padding-left: 0;
-        padding-right: 0;
         position: relative;
+        text-align: center;
+        background-color: #ECEFF1;
+        padding: 20px 0 40px;
+        border-radius: 15px;
         .button-wrap {
-          padding: 15px 15px;
-          width: 33.333%;
-          max-width: 33.333%;
+          //padding: 15px 15px;
+          //width: 33.333%;
+          //max-width: 33.333%;
 
           p.score {
             position: absolute;
@@ -97,15 +99,18 @@
           }
 
           button {
-            width: 100%;
-            height: 100%;
-            border-radius: 6px;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            //margin: 7px;
-            border: 1px solid #ccc;
-            box-shadow: none;
+            //width: 100%;
+            //height: 100%;
+            //border-radius: 6px;
+            //overflow: hidden;
+            //text-overflow: ellipsis;
+            ////margin: 7px;
+            //border: none;
+            //box-shadow: none;
             padding: 0;
+            background: transparent;
+            box-shadow: none;
+
             &.disabled{
               background-color: rgba(0, 0, 0, 0.12);
               opacity: 0.3;
@@ -137,13 +142,14 @@
             }
 
             span {
-              font-size: 1.2em;
+              font-size: 1em;
               position: absolute;
               bottom: 0px;
               left: 0;
               width: 100%;
-              height: 28px;
-              line-height: 28px;
+              height: 45px;
+              line-height: 46px;
+              font-weight: 400;
             }
 
             div.svg {
@@ -160,6 +166,11 @@
       }
 
     }
+
+ /deep/ .mat-expansion-panel-body{
+    padding: 20px 24px 16px !important;
+  }
+
    /deep/ .mat-expansion-panel-header-content {
       padding: 0 4px !important;
     }

@@ -21,7 +21,18 @@
         </span>
 
       </ng-template>
-      <div class="button-container" layout="row">
+
+
+      <div layout="row" >
+
+
+        <div flex="50">
+
+        </div>
+
+
+        <div class="button-container" flex="50">
+
           <!--Exams-->
           <div class="button-wrap" flex>
             <button mat-raised-button class="text-upper" (click)="startExam(lesson.id)" tapSound="button">
@@ -32,48 +43,56 @@
               <span i18n="Span text@@spanUnit1">Quiz</span>
             </button>
           </div>
-          <div class="button-wrap" flex>
+          <!-- end exam -->
+
           <!--Lesson-->
-          <button mat-raised-button class="text-upper" (click)="startLesson(lesson.id)" tapSound="button">
-            <img src="assets/icons/lesson-section.gif" />
-            <!--<img *ngIf="SVGRect == 'undefined'" src="assets/icons/lesson-section.gif" />
-            <div *ngIf="SVGRect != 'undefined'" class="svg img-section"></div>-->
-            <span i18n="Span text@@spanUnit2">Lesson section</span>
-          </button>
+          <div class="button-wrap" flex>
+            <button mat-raised-button class="text-upper" (click)="startLesson(lesson.id)" tapSound="button">
+              <img src="assets/icons/lesson-section.gif" />
+              <!--<img *ngIf="SVGRect == 'undefined'" src="assets/icons/lesson-section.gif" />
+              <div *ngIf="SVGRect != 'undefined'" class="svg img-section"></div>-->
+              <span i18n="Span text@@spanUnit2">Lesson section</span>
+            </button>
           </div>
+          <!--end Lesson-->
 
           <!--<div class="button-wrap" flex>-->
           <!--&lt;!&ndash;Short note&ndash;&gt;-->
           <!--<button mat-raised-button class="text-upper" (click)="startShortNote(lesson.id)" tapSound="button">-->
-            <!--<img src="assets/icons/shortnotes.gif" />-->
-            <!--&lt;!&ndash;<img *ngIf="SVGRect == 'undefined'" src="assets/icons/shortnotes.gif" />-->
-            <!--<div *ngIf="SVGRect != 'undefined'" class="svg img-shortnotes"></div>&ndash;&gt;-->
-            <!--<span>කෙටි සටහන් </span>-->
+          <!--<img src="assets/icons/shortnotes.gif" />-->
+          <!--&lt;!&ndash;<img *ngIf="SVGRect == 'undefined'" src="assets/icons/shortnotes.gif" />-->
+          <!--<div *ngIf="SVGRect != 'undefined'" class="svg img-shortnotes"></div>&ndash;&gt;-->
+          <!--<span>කෙටි සටහන් </span>-->
           <!--</button>-->
           <!--</div>-->
 
           <!--<div class="button-wrap" flex>-->
           <!--&lt;!&ndash;Text book&ndash;&gt;-->
           <!--<button mat-raised-button class="text-upper" (click)="startTextBook(lesson.id)" tapSound="button">-->
-            <!--<img src="assets/icons/textbook.gif" />-->
-            <!--&lt;!&ndash;<img *ngIf="SVGRect == 'undefined'" src="assets/icons/textbook.gif" />-->
-            <!--<div *ngIf="SVGRect != 'undefined'" class="svg img-textbook"></div>&ndash;&gt;-->
-            <!--<span i18n="Span text@@spanUnit4">Textbook</span>-->
+          <!--<img src="assets/icons/textbook.gif" />-->
+          <!--&lt;!&ndash;<img *ngIf="SVGRect == 'undefined'" src="assets/icons/textbook.gif" />-->
+          <!--<div *ngIf="SVGRect != 'undefined'" class="svg img-textbook"></div>&ndash;&gt;-->
+          <!--<span i18n="Span text@@spanUnit4">Textbook</span>-->
           <!--</button>-->
           <!--</div>-->
 
-          <div class="button-wrap" flex>
           <!--Activity-->
-          <button mat-raised-button class="text-upper"
-              [ngClass]="{'disabled':lesson.disabled}"
-              [disabled]="lesson.disabled"
-              (click)="lesson.disabled ? return : startActivities(lesson.id)" tapSound="button">
-            <img src="assets/icons/activity.gif" />
-            <!--<img *ngIf="SVGRect == 'undefined'" src="assets/icons/activity.gif" />
-            <div *ngIf="SVGRect != 'undefined'" class="svg img-activity"></div>-->
-            <span i18n="Span text@@spanUnit5">Activity</span>
-          </button>
+          <div class="button-wrap" flex>
+            <button mat-raised-button class="text-upper"
+                    [ngClass]="{'disabled':lesson.disabled}"
+                    [disabled]="lesson.disabled"
+                    (click)="lesson.disabled ? return : startActivities(lesson.id)" tapSound="button">
+              <img src="assets/icons/activity.gif" />
+              <!--<img *ngIf="SVGRect == 'undefined'" src="assets/icons/activity.gif" />
+              <div *ngIf="SVGRect != 'undefined'" class="svg img-activity"></div>-->
+              <span i18n="Span text@@spanUnit5">Activity</span>
+            </button>
           </div>
+          <!--End Activity-->
+        </div>
+
+
       </div>
+
     </mat-expansion-panel>
 </div>
