@@ -76,6 +76,8 @@ mat-spinner {
     height: 100%;
     background-color: white;
     position: relative;
+    display: flex;
+    align-items: center;
 
     .not-found {
       position: absolute;
@@ -90,6 +92,11 @@ mat-spinner {
     #title {
       font-size: 1em;
       margin: 5px 0px 12px;
+      position: absolute;
+      top: 0;
+    }
+  /deep/  .ng-star-inserted{
+      margin: 0 auto;
     }
   }
 }

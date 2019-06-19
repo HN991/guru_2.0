@@ -13,7 +13,6 @@
                      [_height]="style.head.height"
     ></app-header-comp>
     <div id="body" [style.height]="style.body.height"
-    [style.padding-top]="style.body.paddingTop"
     [style.background-image]="appLoading ? 'url(assets/images/main-back.jpg)' : 'url(assets/images/main-background.png)'">
         <mat-sidenav-container>
             <mat-sidenav *ngIf="userLoggerd === true"

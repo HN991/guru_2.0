@@ -4,7 +4,11 @@
     }
 
     .videogular-container{
-        height: calc(100% - 32px);
+      height: calc(100% - 40%);
+      background: transparent;
+      width: calc(100% - -3%);
+      margin: 0 auto;
+      border-radius: 12px
     }
 
     .not-found{

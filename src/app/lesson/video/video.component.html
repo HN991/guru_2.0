@@ -1,4 +1,5 @@
 <div *ngIf="error" class="not-found" style="text-align: center;">{{messageService.get('no_video')}}</div>
+
 <vg-player *ngIf="!error" #player class="videogular-container" (onPlayerReady)="onPlayerReady($event)" >
 <!--    <vg-overlay-play></vg-overlay-play>
     <vg-buffering></vg-buffering>
@@ -24,3 +25,4 @@
         <source *ngFor="let video of sources" [src]="video.src" [type]="video.type">
     </video>
 </vg-player>
+
