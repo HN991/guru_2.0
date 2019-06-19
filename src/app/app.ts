@@ -157,7 +157,6 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
 
   }
 
-
   // Message Recever function
   ngAfterViewInit() {
     window.addEventListener('resize', () => {
@@ -174,9 +173,15 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     // this.chapterInits();
 
     this.prepaireApp().then(r => {
-      if (!this.userLoggerd) { this.router.navigate(['login']); } else { this.afterLogin(); }
+      if (!this.userLoggerd) { 
+        //this.router.navigate(['login']); 
+        LogginService.loginAsGuest();
+      } else { 
+        this.afterLogin(); 
+      }
     }).catch(r => {
-      this.router.navigate(['login']);
+      //this.router.navigate(['login']);
+      LogginService.loginAsGuest();
     });
 
 
@@ -273,6 +278,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
       });
     });
   }
+
   afterLogin() {
     this.loginRetries++;
     const progress = AlertService.showProgress();
@@ -331,6 +337,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     });
 
   }
+
   chapterInits() {
     if (this.chaptreCount == this.cChap) { return; }
     const CQBService = new ChapterQuestionBankService();
@@ -411,6 +418,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
 
   ngAfterViewChecked() {
   }
+
   headerCallBack(ev) {
     console.log(ev)
     if (ev == 'home') {
@@ -441,7 +449,6 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
       this.sidenavRight.close();
     }
   }
-
 
   send(value) {
       console.log('calledFromOutside ' + value);
