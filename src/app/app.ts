@@ -389,6 +389,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
       })
     );
 
+    this.sidenav.close();
     this.subscriptions.push(
       this.pageService.route.subscribe(
       (val: any) => {
@@ -398,11 +399,13 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
           if (val == '') {
             this.router.navigate([ !LogginService.isLogged() ? 'login' : 'home' ]);
           }
-          if (this.sidenav && !window['mobilecheck']()) {
+          /* if (this.sidenav && !window['mobilecheck']()) {
             if (val == '' || val == 'home' || val == 'chapter' || val == 'unit' ) {
-              this.sidenav.open();
-            } else { this.sidenav.close();
-          } } else if (this.sidenav && window['mobilecheck']()) { this.sidenav.close(); }
+              //this.sidenav.open();
+            } else { 
+              this.sidenav.close();
+            } 
+          } else if (this.sidenav && window['mobilecheck']()) { this.sidenav.close(); } */
 
           this.ngOnChanges();
           if (val != 'lesson') { this.pageService.setFullscreen(false); }

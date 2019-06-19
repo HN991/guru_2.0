@@ -1,44 +1,18 @@
-<div id="st-heade" [style.height]="_height">
+<div id="st-heade" >
 
   <mat-toolbar [ngClass]="{'large':largeHeader}">
     <mat-toolbar-row class="toolbar1" layout="row" [ngClass]="{'shadow':largeHeader}">
-      <!--<div class="toolbar1" layout="row" [style.background-image]="'url(assets/images/top-banner.jpg)'">
-        <span flex>
-          <button mat-button id="btnHome" (click)="home()" layout-padding>
-            <mat-icon >home</mat-icon>
-            <b style="padding-left: 5px;">{{data.settings.name}}</b>
-          </button>
-        </span>
+     
+      <button mat-icon-button *ngIf="current_page=='home'" (click)="switchView()" tapSound="lesson"
+              [matTooltip]="view?messageService.get('view_list'):messageService.get('view_module')"
+              matTooltipPosition="right">
+        <mat-icon class="primary-color">{{view?'view_list':'view_module'}}</mat-icon>
+      </button>
 
-        <span flex style="text-align: right;">
-          <button mat-button  (click)="menu_settings()" >
-            <img src="assets/propic_tmp.png"
-            style="height: auto; width: 24px; border: 2px solid #ffffff; border-radius: 50%;">
-            <span> {{data.user.name}} </span><mat-icon >arrow_drop_down</mat-icon>
-          </button>
-        </span>
-        <mat-divider></mat-divider>
-      </div>-->
-
-      <span flex="25" class="left-btnset">
-          <button mat-icon-button *ngIf="current_page=='home'" (click)="switchView()" tapSound="lesson"
-                  [matTooltip]="view?messageService.get('view_list'):messageService.get('view_module')"
-                  matTooltipPosition="right">
-            <mat-icon class="primary-color">{{view?'view_list':'view_module'}}</mat-icon>
-          </button>
-
-          <button mat-icon-button *ngIf="current_page!='home'" (click)="home()" tapSound="lesson"
-                  matTooltip="{{messageService.get('home')}}" matTooltipPosition="right"><mat-icon
-            class="primary-color">home</mat-icon></button>
-          <button mat-icon-button *ngIf="current_page!='home'" (click)="showMenu()" tapSound="lesson"
-                  matTooltip="{{messageService.get('menu')}}"><mat-icon class="primary-color">menu</mat-icon></button>
-          <button mat-icon-button *ngIf="current_page!='home'" (click)="back()" tapSound="lesson"
-                  matTooltip="{{messageService.get('chevron_left')}}"><mat-icon class="primary-color">arrow_back</mat-icon></button>
-
-        <!--<span class="vertical-line"></span>-->
-
-      </span>
-      <span class="vertical-line"></span>
+      <button mat-icon-button *ngIf="current_page!='home'" (click)="showMenu()" tapSound="lesson"
+              matTooltip="{{messageService.get('menu')}}"><mat-icon class="primary-color">menu</mat-icon></button>
+      <button mat-icon-button *ngIf="current_page!='home'" (click)="back()" tapSound="lesson"
+              matTooltip="{{messageService.get('chevron_left')}}"><mat-icon class="primary-color">arrow_back</mat-icon></button>
 
       <div class="breadcrumb">
         <div *ngIf="breadCrumb">
@@ -51,13 +25,7 @@
         </div>
       </div>
 
-      <!--<form class="example-form">-->
-        <!--<mat-form-field class="example-full-width">-->
-        <!--<input matInput placeholder="Favorite food" type="search">-->
-        <!--</mat-form-field>-->
-      <!--</form>form-->
-
-      <span class="vertical-line"></span>
+      <!-- <span class="vertical-line"></span>
 
       <span class="other_buttons">
           <button mat-button (click)="showTags()" tapSound="lesson"><mat-icon
@@ -85,7 +53,7 @@
                   matTooltip="{{messageService.get('help')}}" matTooltipPosition="left">
             <mat-icon class="primary-color">help</mat-icon>
           </button>
-        </span>
+      </span> -->
 
     </mat-toolbar-row>
 

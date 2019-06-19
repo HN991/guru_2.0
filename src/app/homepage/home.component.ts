@@ -60,7 +60,7 @@ export class HomeComponent implements AfterViewInit {
 
   ngAfterViewInit() {
     setTimeout(() => {
-      this.view = window['mobilecheck']();
+      this.view = true; //window['mobilecheck']();
       this.changeDetectorRef.markForCheck();
 
       /* this.video.nativeElement.addEventListener('loadeddata', () => {

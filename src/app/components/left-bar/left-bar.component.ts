@@ -1,4 +1,12 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, EventEmitter, Output } from '@angular/core';
+import { Location } from '@angular/common';
+import { MessageService } from '../../services/message.service';
+import { TagsService } from '../tags/service/tags-add-dialog.service';
+import { PageService } from '../../services/page.service';
+import { Router } from '@angular/router';
+import { MatDialog } from '@angular/material';
+import { DomSanitizer } from '@angular/platform-browser';
+import { HelpComponent } from '../help/help.component';
 
 @Component({
   selector: 'app-left-bar',
@@ -6,10 +14,82 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./left-bar.component.scss']
 })
 export class LeftBarComponent implements OnInit {
+  largeHeader: boolean;
+  view: boolean;
+  @Output()callBack: EventEmitter< any > = new EventEmitter();
 
-  constructor() { }
+  constructor(
+    private tagsService: TagsService,
+    private pageService: PageService,
+    private _location: Location,
+    private router: Router,
+    private dialog: MatDialog,
+    public sanitizer: DomSanitizer,
+    public messageService: MessageService) { }
 
   ngOnInit() {
+  }
+
+  
+  home() {
+    this.router.navigate(['home']);
+  }
+
+  showMenu() {
+    this.callBack.emit('menu');
+  }
+
+  back() {
+    this._location.back();
+  }
+
+  switchView() {
+    this.view = !this.view;
+    this.callBack.emit('switchView');
+    this.pageService.common.emit('switchView');
+  }
+
+  tags() {
+    const name = '';
+    this.tagsService.add();
+  }
+
+  showBookmarks() {
+    this.callBack.emit('show_bookmarks');
+  }
+
+  showTags() {
+    this.callBack.emit('show_tags');
+  }
+
+  userprofile() {
+    // this.callBack.emit("menu_settings");
+    this.router.navigate(['profile']);
+  }
+
+  notebook() {
+    this.router.navigate(['notebook']);
+  }
+  search() {}
+
+  showHelp() {
+    const cmpdata = {width: 'auto', height: 'auto'};
+    if (window['mobilecheck']()) {
+      cmpdata.width = '80vw';
+    } else {
+      cmpdata.height = '80vh';
+    }
+    const dialogRef = this.dialog.open(HelpComponent, {});
+    const ds = dialogRef.afterClosed().subscribe(val => {
+      if (val) {
+
+      }
+      ds.unsubscribe();
+    });
+  }
+
+  showSearch() {
+    this.callBack.emit('show_search');
   }
 
 }

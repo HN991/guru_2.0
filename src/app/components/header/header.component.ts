@@ -90,8 +90,8 @@ export class HeaderComponent {
       this.current_page = val;
       this.showShare = false;
       this.overlayNotpadst = false;
-      this.largeHeader = (val === 'lesson' || val === 'activities' || val === 'textbook' || val === 'shortnote');
-      this.realHeight = this.largeHeader ? 100 : 50;
+      //this.largeHeader = (val === 'lesson' || val === 'activities' || val === 'textbook' || val === 'shortnote');
+      //this.realHeight = this.largeHeader ? 100 : 50;
       if (this.current_page === 'textbook' || this.current_page === 'shortnote') {
         this.showShare = true;
         setTimeout(() => {
@@ -177,7 +177,7 @@ export class HeaderComponent {
   }
 
   ngAfterViewInit() {
-    const _breadcrumb = <HTMLDivElement>document.getElementsByClassName('breadcrumb')[0];
+    //const _breadcrumb = <HTMLDivElement>document.getElementsByClassName('breadcrumb')[0];
     const _left_btnset = <HTMLDivElement>document.getElementsByClassName('left-btnset')[0];
     const _other_buttons = <HTMLDivElement>document.getElementsByClassName('other_buttons')[0];
 
@@ -185,7 +185,7 @@ export class HeaderComponent {
       _other_buttons.classList.add('ti');
     }
 
-    _breadcrumb.style.width = (window.innerWidth - (_left_btnset.clientWidth + _other_buttons.clientWidth) + 'px');
+    //_breadcrumb.style.width = (window.innerWidth - (_left_btnset.clientWidth + _other_buttons.clientWidth) + 'px');
   }
 
   updateColorBox() {
