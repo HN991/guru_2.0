@@ -58,83 +58,81 @@
     </mat-toolbar-row>
 
     <mat-toolbar-row class="toolbar2" [ngClass]="{'in':largeHeader}">
-      <!--<button mat-icon-button *ngIf="data.view == 'home'" (click)="showAllBookmark()">
-        <mat-icon class="tc-blue-500">collections_bookmark</mat-icon></button>
-      <span class="verticalLine"></span>-->
+     
       <span flex class="left-button">
-          <span *ngIf="c_lesson !== undefined">
-            <button mat-icon-button (click)="gotoExam()" tapSound="lesson"
-                    matTooltip="{{messageService.get('quiz')}}" matTooltipPosition="right"><img src="assets/icons/s_test.png"/></button>
-            <button mat-icon-button (click)="gotoLesson()" tapSound="lesson"
-                    matTooltip="{{messageService.get('lesson_unit')}}" matTooltipPosition="right"><img
-              src="assets/icons/s_lesson-section.png"/></button>
-            <button mat-icon-button (click)="gotoShortnotes()" tapSound="lesson"
-                    matTooltip="{{messageService.get('short_note')}} "><img
-              src="assets/icons/s_shortnotes.png"/></button>
-            <!-- <button mat-icon-button (click)="gotoTextBook()" tapSound="lesson"
-                    matTooltip="{{messageService.get('text_book')}}"><img src="assets/icons/s_textbook.png"/></button> -->
-            <button mat-icon-button (click)="gotoActivitiy()" tapSound="lesson"
-                    matTooltip="{{messageService.get('activity')}}"><img src="assets/icons/s_acti.png"/></button>
-          </span>
+        <span *ngIf="c_lesson !== undefined">
+          <button mat-icon-button (click)="gotoExam()" tapSound="lesson"
+                  matTooltip="{{messageService.get('quiz')}}" matTooltipPosition="right"><img src="assets/icons/s_test.png"/></button>
+          <button mat-icon-button (click)="gotoLesson()" tapSound="lesson"
+                  matTooltip="{{messageService.get('lesson_unit')}}" matTooltipPosition="right"><img
+            src="assets/icons/s_lesson-section.png"/></button>
+          <button mat-icon-button (click)="gotoShortnotes()" tapSound="lesson"
+                  matTooltip="{{messageService.get('short_note')}} "><img
+            src="assets/icons/s_shortnotes.png"/></button>
+          <!-- <button mat-icon-button (click)="gotoTextBook()" tapSound="lesson"
+                  matTooltip="{{messageService.get('text_book')}}"><img src="assets/icons/s_textbook.png"/></button> -->
+          <button mat-icon-button (click)="gotoActivitiy()" tapSound="lesson"
+                  matTooltip="{{messageService.get('activity')}}"><img src="assets/icons/s_acti.png"/></button>
         </span>
+      </span>
 
       <span flex id="optionButtons">
-          <div *ngIf="current_page === 'textbook' || current_page === 'shortnote'|| overlayNotpadst === true">
-            <mat-select #colorselect floatPlaceholder="never" [(ngModel)]="color" class="header-select-color"
-                       tapSound="lesson">
-              <mat-option *ngFor="let color of colorPalette; let i = index" [value]="color">
-                  <span class="color-box" [style.backgroundColor]="'rgb('+color+')'">
-                  </span>
-              </mat-option>
-            </mat-select>
-            <mat-button-toggle-group #matgroup="matButtonToggleGroup">
-                  <mat-button-toggle *ngIf="false" #pencil id="pencil" value="pencil" tapSound="lesson"
-                                    (change)="optbtn_activate('pencil')" matTooltip="{{messageService.get('pencil')}}">
-                      <mat-icon class="tc-light-blue-300" tapSound>edit</mat-icon>
-                  </mat-button-toggle>
-                  <mat-button-toggle #brush id="brush" value="brush" tapSound="lesson"
-                                    (change)="optbtn_activate('brush')" matTooltip="{{messageService.get('pen')}}">
-                      <mat-icon class="tc-light-blue-300" tapSound svgIcon='tb_higligter'></mat-icon>
-                  </mat-button-toggle>
-                  <mat-button-toggle #erase id="erase" value="erase" tapSound="lesson"
-                                    (change)="optbtn_activate('eraser')"
-                                    matTooltip="{{messageService.get('eracer')}}">
-                      <mat-icon class="tc-light-blue-300" tapSound svgIcon='tb_eraser'></mat-icon>
-                  </mat-button-toggle>
-                  <mat-button-toggle #hand id="hand" value="hand" tapSound="lesson" (change)="optbtn_activate('scroll')"
-                                    matTooltip="{{messageService.get('hand')}}">
-                      <mat-icon class="tc-light-blue-300">pan_tool</mat-icon>
-                  </mat-button-toggle>
-              </mat-button-toggle-group>
+        <div *ngIf="current_page === 'textbook' || current_page === 'shortnote'|| overlayNotpadst === true">
+          <!-- <mat-select #colorselect floatPlaceholder="never" [(ngModel)]="color" class="header-select-color"
+                      tapSound="lesson">
+            <mat-option *ngFor="let color of colorPalette; let i = index" [value]="color">
+                <span class="color-box" [style.backgroundColor]="'rgb('+color+')'">
+                </span>
+            </mat-option>
+          </mat-select>
+          <mat-button-toggle-group #matgroup="matButtonToggleGroup">
+                <mat-button-toggle *ngIf="false" #pencil id="pencil" value="pencil" tapSound="lesson"
+                                  (change)="optbtn_activate('pencil')" matTooltip="{{messageService.get('pencil')}}">
+                    <mat-icon class="tc-light-blue-300" tapSound>edit</mat-icon>
+                </mat-button-toggle>
+                <mat-button-toggle #brush id="brush" value="brush" tapSound="lesson"
+                                  (change)="optbtn_activate('brush')" matTooltip="{{messageService.get('pen')}}">
+                    <mat-icon class="tc-light-blue-300" tapSound svgIcon='tb_higligter'></mat-icon>
+                </mat-button-toggle>
+                <mat-button-toggle #erase id="erase" value="erase" tapSound="lesson"
+                                  (change)="optbtn_activate('eraser')"
+                                  matTooltip="{{messageService.get('eracer')}}">
+                    <mat-icon class="tc-light-blue-300" tapSound svgIcon='tb_eraser'></mat-icon>
+                </mat-button-toggle>
+                <mat-button-toggle #hand id="hand" value="hand" tapSound="lesson" (change)="optbtn_activate('scroll')"
+                                  matTooltip="{{messageService.get('hand')}}">
+                    <mat-icon class="tc-light-blue-300">pan_tool</mat-icon>
+                </mat-button-toggle>
+          </mat-button-toggle-group>
 
-            <button mat-icon-button (click)="optbtn_activate('undo')" tapSound="lesson"
-                    matTooltip="{{messageService.get('undo')}}">
-                <mat-icon class="tc-light-blue-300" svgIcon="tb_undo"></mat-icon>
-            </button>
-            <button mat-icon-button (click)="optbtn_activate('redo')" tapSound="lesson"
-                    matTooltip="{{messageService.get('redo')}}">
-                <mat-icon class="tc-light-blue-300" svgIcon="tb_redo">redo</mat-icon>
-            </button>
-            <button mat-icon-button (click)="optbtn_activate('clear')" tapSound="lesson"
-                    matTooltip="{{messageService.get('delete')}}">
-                <mat-icon class="tc-light-blue-300">delete</mat-icon>
-            </button>
+          <button mat-icon-button (click)="optbtn_activate('undo')" tapSound="lesson"
+                  matTooltip="{{messageService.get('undo')}}">
+              <mat-icon class="tc-light-blue-300" svgIcon="tb_undo"></mat-icon>
+          </button>
+          <button mat-icon-button (click)="optbtn_activate('redo')" tapSound="lesson"
+                  matTooltip="{{messageService.get('redo')}}">
+              <mat-icon class="tc-light-blue-300" svgIcon="tb_redo">redo</mat-icon>
+          </button>
+          <button mat-icon-button (click)="optbtn_activate('clear')" tapSound="lesson"
+                  matTooltip="{{messageService.get('delete')}}">
+              <mat-icon class="tc-light-blue-300">delete</mat-icon>
+          </button>
 
-            <button mat-icon-button tapSound="lesson"
-                  (click)="downloadTextBook()"
-                  *ngIf="showDownload"
-                  matTooltip="{{messageService.get('download')}}">
-                    <mat-icon class="tc-light-blue-300">file_download</mat-icon>
-            </button>
+          <button mat-icon-button tapSound="lesson"
+                (click)="downloadTextBook()"
+                *ngIf="showDownload"
+                matTooltip="{{messageService.get('download')}}">
+                  <mat-icon class="tc-light-blue-300">file_download</mat-icon>
+          </button>
 
-            <button mat-icon-button tapSound="lesson"
-                  (click)="share()"
-                  matTooltip="{{messageService.get('share')}}">
-                <mat-icon class="tc-light-blue-300">share</mat-icon>
-            </button>
-
-          </div>
-        </span>
+          <button mat-icon-button tapSound="lesson"
+                (click)="share()"
+                matTooltip="{{messageService.get('share')}}">
+              <mat-icon class="tc-light-blue-300">share</mat-icon>
+          </button>
+          -->
+        </div>
+      </span>
 
       <span flex *ngIf="largeHeader" id="extra-buttons">
           <!-- <button mat-icon-button *ngIf="this.current_page == 'lesson'" (click)="overlayNotepad()" tapSound="lesson" matTooltip="Overlay Notepad"><mat-icon class="tc-blue-500" svgIcon="tb_overlay"></mat-icon></button> -->

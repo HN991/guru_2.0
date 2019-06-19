@@ -5,7 +5,7 @@ import { Component, Input, Output, EventEmitter,
 
 import { Router, ActivatedRoute, Params } from '@angular/router';
 import { ChapterListService} from '../services/coursedb.service';
-import { MatButtonToggleGroup } from '@angular/material';
+import { MatButtonToggleGroup, MatSelect, MatButtonToggle } from '@angular/material';
 import { UserdbService } from '../services/userdb.service';
 import { IconService } from '../services/icon.service';
 import { PageService } from '../services/page.service';
@@ -16,6 +16,7 @@ import { BookmarkService } from '../components/bookmarks/service/bookmark.servic
 import { TagsService } from '../components/tags/service/tags-add-dialog.service';
 import { MessageService} from '../services/message.service';
 import { environment } from '../../environments/environment';
+import { OverlayNotpadService } from '../services/overlay-notpad.service';
 
 declare const device;
 declare const cordova;
@@ -101,6 +102,17 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
   curYPos = 0;
   curDown = false;
 
+  largeHeader: boolean;
+  overlayNotpadst = false;
+  @Input()_height = 50;
+  @Input()public realHeight = 50;
+  @ViewChild('colorselect', {static: false})colorSelect: MatSelect;
+  @ViewChild('pencil', {static: false})pencil: MatButtonToggle;
+  @ViewChild('brush', {static: false})brush: MatButtonToggle;
+  @ViewChild('erase', {static: false})erase: MatButtonToggle;
+  @ViewChild('hand', {static: false})hand: MatButtonToggle;
+  showShare: Boolean = false;
+
   constructor(
     private changeRef: ChangeDetectorRef,
     private route: ActivatedRoute,
@@ -111,6 +123,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
     private userDB: UserdbService,
     private bookmarkService: BookmarkService,
     private tagsService: TagsService,
+    private overlayNotpadService: OverlayNotpadService,
     public messageService: MessageService
     ) {
       iconService.addSvgIcon('brush', 'assets/icons/higligter.svg');
@@ -150,6 +163,31 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
                 break;
         }
       }
+
+      this.showShare = true;
+
+      this.iconService.addSvgIcon('s_exam', 'assets/icons/s_test.svg');
+      this.iconService.addSvgIcon('s_lesson', 'assets/icons/s_lesson-section.svg');
+      this.iconService.addSvgIcon('s_shortnotes', 'assets/icons/s_shortnotes.svg');
+      // this.iconService.addSvgIcon('s_textbook', 'assets/icons/s_textbook.svg');
+      this.iconService.addSvgIcon('s_acti', 'assets/icons/s_acti.svg');
+
+      this.iconService.addSvgIcon('tb_summary', 'assets/icons/tb_summary.svg');
+      this.iconService.addSvgIcon('tb_overlay', 'assets/icons/tb_overlay.svg');
+      this.iconService.addSvgIcon('tb_notebookfill', 'assets/icons/tb_notebookfill.svg');
+
+      this.iconService.addSvgIcon('tb_undo', 'assets/icons/undo.svg');
+      this.iconService.addSvgIcon('tb_redo', 'assets/icons/redo.svg');
+      this.iconService.addSvgIcon('tb_higligter', 'assets/icons/higligter.svg');
+      this.iconService.addSvgIcon('tb_eraser', 'assets/icons/eraser.svg');
+
+      this.iconService.addSvgIcon('download', 'assets/icons/download.svg');
+      this.iconService.addSvgIcon('share', 'assets/icons/share.svg');
+
+      this.optbtn_activate('scroll');
+      this.updateColorBox();
+
+      this.changeRef.markForCheck();
   }
 
   createBreadCrumb(name) {
@@ -186,8 +224,11 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
     });
   }
 
-  ngAfterViewInit() {}
-  ngOnInit() {}
+  ngAfterViewInit() {
+    this.hand.checked = true;
+  }
+  ngOnInit() {
+  }
   startComponent() {
     this.slide_view_div = <HTMLDivElement>document.getElementsByClassName('slide-view')[0];
     this.canvas_wrapper = <HTMLDivElement>document.getElementById('canvas-wrapper');
@@ -454,6 +495,73 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
       this.initBookPage();
     }
   }
+
+
+
+
+  /* Toolbar */
+  
+  updateColorBox() {
+    setTimeout(() => {
+      // default select
+      /* if (this.pencil.checked)
+        this.optbtn_activate('pencil');
+      else */
+      if (this.brush.checked) {
+        this.optbtn_activate('brush');
+      } else if (this.erase.checked) {
+        this.optbtn_activate('eraser');
+      } else if (this.hand.checked) {
+              this.optbtn_activate('scroll');
+      } else {
+              this.brush.checked = true;
+      }
+
+      const o: any = document
+        .getElementById('optionButtons')
+        .getElementsByClassName('mat-select-value-text')[0];
+      this.color = this.colorPalette[0];
+      if (o) {
+        o.style.backgroundColor = `rgb(${this.color})`;
+        this.subscriptions.push(this.colorSelect.selectionChange.subscribe((e) => {
+          console.log(e);
+          if (o) { o.style.backgroundColor = `rgb(${e.value})`; }
+          this.textbookService.setColor(e.value);
+          this.changeRef.markForCheck();
+        }));
+      }
+
+      this.changeRef.markForCheck();
+    });
+  }
+
+  optbtn_activate(type) {
+    this.textbookService.trigger(type);
+    this.changeRef.markForCheck();
+  }
+
+  overlayNotepad() {
+    if (this.overlayNotpadst == false) {
+      this.overlayNotpadst = true;
+      this.overlayNotpadService.trigger(this.overlayNotpadst);
+    } else {
+      this.overlayNotpadst = false;
+      this.overlayNotpadService.trigger(this.overlayNotpadst);
+    }
+  }
+
+  share() {
+    // this.callBack.emit('share');
+    this.pageService.common.emit({type: 'share'})
+  }
+
+
+  /* Toolbar end -------------------- */
+
+
+
+
+
 
 
 
