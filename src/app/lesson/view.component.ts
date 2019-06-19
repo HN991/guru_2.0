@@ -85,7 +85,7 @@ export class ViewComponent implements AfterViewInit {
   activiti_image = 'assets/images/activity_si.jpg';
 
   fsToggle = -1;
-finalslideadaptive = false;
+  finalslideadaptive = false;
 
   @ViewChild(ContentDirective, {static: false}) ContetnHost: ContentDirective;
 
@@ -603,5 +603,33 @@ finalslideadaptive = false;
     // let pdata = this.pageService.getCurrentPageData();
   }
 
+  gotoExam() {
+    const pdata = this.pageService.getCurrentPageData();
+    this.router.navigate(['quiz', this.c_chapter, this.c_unit, this.c_lesson]);
+  }
+
+  gotoLesson() {
+    const pdata = this.pageService.getCurrentPageData();
+    this.router.navigate(['lesson', this.c_chapter, this.c_unit, this.c_lesson]);
+  }
+
+  gotoShortnotes() {
+    const pdata = this.pageService.getCurrentPageData();
+    const navData = ['shortnote', this.c_chapter, this.c_unit];
+    if (this.c_lesson !== undefined) {
+      navData.push(this.c_lesson);
+    }
+    this.router.navigate(navData);
+  }
+
+  gotoTextBook() {
+    const pdata = this.pageService.getCurrentPageData();
+    this.router.navigate(['textbook', this.c_chapter, this.c_unit, this.c_lesson]);
+  }
+
+  gotoActivitiy() {
+    const pdata = this.pageService.getCurrentPageData();
+    this.router.navigate(['activities', this.c_chapter, this.c_unit, this.c_lesson]);
+  }
 
 }
