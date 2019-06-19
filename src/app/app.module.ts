@@ -57,7 +57,6 @@ import { HelpComponent } from './components/help/help.component';
 import { GamificationInfoComponent } from './components/gamification-info/gamification-info.component';
 import { Common } from './services/common';
 import { localDB } from './services/localdb.service';
-import { LeftBarComponent } from './components/left-bar/left-bar.component';
 
 @NgModule(
   {
