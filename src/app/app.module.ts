@@ -148,7 +148,7 @@ import { LeftBarComponent } from './components/left-bar/left-bar.component';
       AlertDialogComponent,
       AlertProgressComponent,
       HelpComponent,
-      GamificationInfoComponent
+      GamificationInfoComponent,
     ],
     bootstrap: [
       AppComponent,

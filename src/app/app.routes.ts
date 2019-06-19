@@ -26,7 +26,6 @@ export const routes: Routes = [
   { path: 'login'     , loadChildren: () => import('./user/user.module').then(m => m.UserModule) },
   { path: 'register'  , loadChildren: () => import('./user/user.register.module').then(m => m.UserRegisterModule)},
   { path: 'home'      , loadChildren: () => import('./homepage/homepage.module').then(m => m.HomepageModule)},
-  { path: 'home'      , loadChildren: () => import('./homepage/homepage.module').then(m => m.HomepageModule)},
   { path: 'chapter'   , loadChildren: () => import('./homepage/homepage.module').then(m => m.HomepageModule)},
   { path: 'unit'      , loadChildren: () => import('./homepage/homepage.module').then(m => m.HomepageModule)},
   { path: 'lesson'    , loadChildren: () => import('./lesson/lesson.module').then(m => m.LessonModule)},

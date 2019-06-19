@@ -89,7 +89,7 @@ export class HomeComponent implements AfterViewInit {
   }
 
   showDialog(doc = undefined) {
-    setTimeout(() => {
+    /* setTimeout(() => {
       const cmpdata = {width: 'auto', height: 'auto', panelClass: 'app-intro-dialog'};
       if (window['mobilecheck']()) {
         cmpdata.height = '80vh';
@@ -105,7 +105,7 @@ export class HomeComponent implements AfterViewInit {
         s.unsubscribe();
 
       });
-    }, 3000);
+    }, 3000); */
     window['firsttime_dialog'] = true;
   }
 
