@@ -16,7 +16,7 @@ export class Common {
 
   public static isFileExist(http, file) {
     return new Promise<any>((resolve, reject) => {
-      http.get(file).toPromise().then(r => resolve(true)).catch(e => {
+      http.get(file, {responseType: 'arraybuffer'}).toPromise().then(r => resolve(true)).catch(e => {
         console.log(e);
         reject(e);
       });

@@ -3,7 +3,7 @@ export const environment = {
   envName: 'si',
   lang: 'si',
   grade: 'g6',
-  subject: 'maths',
+  subject: 'science',
   dbUrl: 'https://couchdb.headstartcloud.com/',
   textbook1: 211,
   textbook2: 216,

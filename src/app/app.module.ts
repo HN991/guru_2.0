@@ -147,7 +147,7 @@ import { localDB } from './services/localdb.service';
       AlertDialogComponent,
       AlertProgressComponent,
       HelpComponent,
-      GamificationInfoComponent
+      GamificationInfoComponent,
     ],
     bootstrap: [
       AppComponent,
