@@ -34,7 +34,10 @@ export class VideoComponent implements ContentComponentInterface, OnDestroy {
     ) {
   }
 
-  onChangeFullscreen() {
+  onChangeFullscreen(e) {
+    e.preventDefault();
+
+    return false;
   }
 
   ngOnInit() {
