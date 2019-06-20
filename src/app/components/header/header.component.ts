@@ -218,7 +218,7 @@ export class HeaderComponent {
     dialogRef.componentInstance.units = this.c_unit;
     dialogRef.componentInstance.lesson = this.c_lesson;
   }
-  
+
   showHelp() {
     const cmpdata = {width: 'auto', height: 'auto'};
     if (window['mobilecheck']()) {

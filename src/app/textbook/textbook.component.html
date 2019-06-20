@@ -1,76 +1,104 @@
 <div id="view" layout="row">
 
-    <div class="side-tools">
 
-        <mat-select #colorselect floatPlaceholder="never" (selectionChange)="colorChange(color)" class="header-select-color"
-            tapSound="lesson">
-            <mat-option *ngFor="let color of colorPalette; let i = index" [value]="color">
+  <!--shortnote side toolbar-->
+  <div class="side-tools">
+
+    <mat-select #colorselect floatPlaceholder="never" (selectionChange)="colorChange(color)" class="header-select-color"
+                tapSound="lesson">
+      <mat-option *ngFor="let color of colorPalette; let i = index" [value]="color">
                 <span class="color-box" [style.backgroundColor]="'rgb('+color+')'">
                 </span>
-            </mat-option>
-        </mat-select>
+      </mat-option>
+    </mat-select>
 
-        <mat-button-toggle-group #matgroup="matButtonToggleGroup">
-            <mat-button-toggle *ngIf="false" #pencil mat-icon-button id="pencil" value="pencil" tapSound="lesson"
-                                (change)="optbtn_activate('pencil')" matTooltip="{{messageService.get('pencil')}}">
-                <mat-icon class="tc-light-blue-300" tapSound>edit</mat-icon>
-            </mat-button-toggle>
-            <mat-button-toggle #brush id="brush" mat-icon-button value="brush" tapSound="lesson"
-                                (change)="optbtn_activate('brush')" matTooltip="{{messageService.get('pen')}}">
-                <mat-icon class="tc-light-blue-300" tapSound svgIcon='tb_higligter'></mat-icon>
-            </mat-button-toggle>
-            <mat-button-toggle #erase id="erase" mat-icon-button value="erase" tapSound="lesson"
-                                (change)="optbtn_activate('eraser')"
-                                matTooltip="{{messageService.get('eracer')}}">
-                <mat-icon class="tc-light-blue-300" tapSound svgIcon='tb_eraser'></mat-icon>
-            </mat-button-toggle>
-            <mat-button-toggle #hand id="hand" mat-icon-button value="hand" tapSound="lesson" (change)="optbtn_activate('scroll')"
-                                matTooltip="{{messageService.get('hand')}}">
-                <mat-icon class="tc-light-blue-300">pan_tool</mat-icon>
-            </mat-button-toggle>
-        </mat-button-toggle-group>
+    <!--<mat-button-toggle-group #matgroup="matButtonToggleGroup">-->
+    <!--<mat-button-toggle *ngIf="false" #pencil mat-icon-button id="pencil" value="pencil" tapSound="lesson"-->
+    <!--(change)="optbtn_activate('pencil')" matTooltip="{{messageService.get('pencil')}}">-->
+    <!--<mat-icon class="tc-light-blue-300" tapSound>edit</mat-icon>-->
+    <!--</mat-button-toggle>-->
+    <!--<mat-button-toggle #brush id="brush" mat-icon-button value="brush" tapSound="lesson"-->
+    <!--(change)="optbtn_activate('brush')" matTooltip="{{messageService.get('pen')}}">-->
+    <!--<mat-icon class="tc-light-blue-300" tapSound svgIcon='tb_higligter'></mat-icon>-->
+    <!--</mat-button-toggle>-->
+    <!--<mat-button-toggle #erase id="erase" mat-icon-button value="erase" tapSound="lesson"-->
+    <!--(change)="optbtn_activate('eraser')"-->
+    <!--matTooltip="{{messageService.get('eracer')}}">-->
+    <!--<mat-icon class="tc-light-blue-300" tapSound svgIcon='tb_eraser'></mat-icon>-->
+    <!--</mat-button-toggle>-->
+    <!--<mat-button-toggle #hand id="hand" mat-icon-button value="hand" tapSound="lesson"-->
+    <!--(change)="optbtn_activate('scroll')"-->
+    <!--matTooltip="{{messageService.get('hand')}}">-->
+    <!--<mat-icon class="tc-light-blue-300">pan_tool</mat-icon>-->
+    <!--</mat-button-toggle>-->
+    <!---->
+    <!--</mat-button-toggle-group>-->
 
-        <button mat-icon-button (click)="optbtn_activate('undo')" tapSound="lesson"
+
+    <button mat-icon-button (click)="optbtn_activate('pencil')" tapSound="lesson"
+            matTooltip="{{messageService.get('pencil')}}">
+      <mat-icon  tapSound>edit</mat-icon>
+    </button>
+
+    <button mat-icon-button (click)="optbtn_activate('brush')" tapSound="lesson"
+            matTooltip="{{messageService.get('pen')}}">
+      <mat-icon class="tc-light-blue-300" tapSound svgIcon='tb_higligter'></mat-icon>
+    </button>
+
+    <button mat-icon-button (click)="optbtn_activate('erase')" tapSound="lesson"
+            matTooltip="{{messageService.get('eracer')}}">
+      <mat-icon class="tc-light-blue-300" tapSound svgIcon='tb_eraser'></mat-icon>
+    </button>
+
+    <button mat-icon-button (click)="optbtn_activate('hand')" tapSound="lesson"
+            matTooltip="{{messageService.get('hand')}}">
+      <mat-icon class="tc-light-blue-300">pan_tool</mat-icon>
+    </button>
+
+    <button mat-icon-button (click)="optbtn_activate('undo')" tapSound="lesson"
             matTooltip="{{messageService.get('undo')}}">
-        <mat-icon class="tc-light-blue-300" svgIcon="tb_undo"></mat-icon>
-        </button>
-        <button mat-icon-button (click)="optbtn_activate('redo')" tapSound="lesson"
+      <mat-icon class="tc-light-blue-300" svgIcon="tb_undo"></mat-icon>
+    </button>
+    <button mat-icon-button (click)="optbtn_activate('redo')" tapSound="lesson"
             matTooltip="{{messageService.get('redo')}}">
-        <mat-icon class="tc-light-blue-300" svgIcon="tb_redo">redo</mat-icon>
-        </button>
-        <button mat-icon-button (click)="optbtn_activate('clear')" tapSound="lesson"
+      <mat-icon class="tc-light-blue-300" svgIcon="tb_redo">redo</mat-icon>
+    </button>
+    <button mat-icon-button (click)="optbtn_activate('clear')" tapSound="lesson"
             matTooltip="{{messageService.get('delete')}}">
-        <mat-icon class="tc-light-blue-300">delete</mat-icon>
-        </button>
-    </div>
+      <mat-icon class="tc-light-blue-300">delete</mat-icon>
+    </button>
 
-    <div class="nav" [ngClass]="{'tc-blue-A200':canGoPrevious, 'tc-blue-grey-400':!canGoPrevious}"
-        class="slide-navigation prev" (click)="PreviousPage()" tapSound="button">
-        <mat-icon class="icon" *ngIf="this.type != 'shortnote'">arrow_back</mat-icon>
-    </div>
-    <div class="slide-view">
-        <mat-spinner [ngClass]="{'hidden':loaded}"></mat-spinner>
-        <div style="height: 100%;" [ngClass]="{'hidden':!loaded}">
-            <div id="canvas-wrapper" style="position: relative;" [ngClass]="iconClass">
-                <canvas id="canvas" [ngClass]="{'scroll':scrollable==true, 'hidden':this.loaderror==true}"
-                    style="background-color: transparent; position: absolute; top: 0; left: 0;opacity:0.7"
-                    (mousedown)  = "canvasMousedown($event)"
-                    (mousemove)  = "canvasMousemove($event)"
-                    (mouseup)    = "canvasMouseup($event)"
-                    (touchstart) = "canvasTouchstart($event)"
-                    (touchmove)  = "canvasTouchmove($event)"
-                    (touchend)   = "canvasTouchend($event)"
-                ></canvas>
-                <canvas id="canvasImage" [ngClass]="{'scroll':scrollable==true, 'hidden':this.loaderror==true}"></canvas>
-                <div class="loaderror" style="display: none;">
-                    <span>{{messageService.get('textbook_loading_error')}}</span>
-                </div>
-            </div>
+  </div>
+  <!--shortnote side toolbar-->
+
+
+  <div class="nav" [ngClass]="{'tc-blue-A200':canGoPrevious, 'tc-blue-grey-400':!canGoPrevious}"
+       class="slide-navigation prev" (click)="PreviousPage()" tapSound="button">
+    <mat-icon class="icon" *ngIf="this.type != 'shortnote'">arrow_back</mat-icon>
+  </div>
+  <div class="slide-view">
+    <mat-spinner [ngClass]="{'hidden':loaded}"></mat-spinner>
+    <div style="height: 100%;" [ngClass]="{'hidden':!loaded}">
+      <div id="canvas-wrapper" style="position: relative;" [ngClass]="iconClass">
+        <canvas id="canvas" [ngClass]="{'scroll':scrollable==true, 'hidden':this.loaderror==true}"
+                style="background-color: transparent; position: absolute; top: 0; left: 0;opacity:0.7"
+                (mousedown)="canvasMousedown($event)"
+                (mousemove)="canvasMousemove($event)"
+                (mouseup)="canvasMouseup($event)"
+                (touchstart)="canvasTouchstart($event)"
+                (touchmove)="canvasTouchmove($event)"
+                (touchend)="canvasTouchend($event)"
+        ></canvas>
+        <canvas id="canvasImage" [ngClass]="{'scroll':scrollable==true, 'hidden':this.loaderror==true}"></canvas>
+        <div class="loaderror" style="display: none;">
+          <span>{{messageService.get('textbook_loading_error')}}</span>
         </div>
+      </div>
     </div>
-    <div class="nav" [ngClass]="{'tc-blue-A200':canGoNext, 'tc-blue-grey-400':!canGoNext}"
-        class="slide-navigation next" (click)="nextPage()" tapSound="button">
-        <mat-icon class="icon" *ngIf="this.type != 'shortnote'">arrow_forward</mat-icon>
-    </div>
+  </div>
+  <div class="nav" [ngClass]="{'tc-blue-A200':canGoNext, 'tc-blue-grey-400':!canGoNext}"
+       class="slide-navigation next" (click)="nextPage()" tapSound="button">
+    <mat-icon class="icon" *ngIf="this.type != 'shortnote'">arrow_forward</mat-icon>
+  </div>
 </div>
 

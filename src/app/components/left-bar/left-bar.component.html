@@ -9,7 +9,7 @@
 
       <button mat-button (click)="showSearch()" id="search-icon" tapSound="lesson"
               matTooltip="{{messageService.get('search')}}" matTooltipPosition="left">
-        <mat-icon class="primary-color">search</mat-icon>
+        <mat-icon class="primary-color search_icon">search</mat-icon>
       </button>
     </div>
 
@@ -17,10 +17,10 @@
       <button mat-button (click)="showTags()" tapSound="lesson">
         <mat-icon class="primary-color">local_offer</mat-icon>
       </button>
-      <button mat-button (click)="showBookmarks()" tapSound="lesson">
+      <button mat-button (click)="showBookmarks()" tapSound="lesson" style="    margin-left: -6px;">
         <mat-icon class="primary-color">folder_special</mat-icon>
       </button>
-      <button mat-button (click)="notebook()" tapSound="lesson">
+      <button mat-button (click)="notebook()" tapSound="lesson" style="    margin-left: -6px;">
         <mat-icon class="primary-color notebook-icon" svgIcon="tb_notebookfill"></mat-icon>
       </button>
 
