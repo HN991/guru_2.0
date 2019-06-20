@@ -39,6 +39,9 @@ export class LessoninfoComponent implements OnInit {
 
   isActivated = false;
   activatable_chapter: any;
+  chapter: any;
+  
+  selected_lesson: any;
 
   subscriptions = [];
 
@@ -69,36 +72,43 @@ export class LessoninfoComponent implements OnInit {
   ngOnInit() {
     this.subscriptions.push(this.route.params.subscribe((value: Params) => {
       this.chapter_id = value.chapter;
-      this.unit_id = value.id;
-
-      ChapterListService.getUnitById(value.chapter, value.id).then(data => {
-        this.data = data;
-        this.lessons = data.lessons;
-
-        // Check is free
-        this.isActivated = data.free === true;
-
-        // Check is really activated
-        if (!this.isActivated) {
-
-          this.activatable_chapter = this.data.courseid;
-
-          this.activateService.isActivated(this.activatable_chapter)
-          .then((r: boolean) => {
-            this.isActivated = r;
-            this.initView(data);
-          }).catch(e => {
-            this.initView(data);
-          });
-
-        } else { this.initView(data); }
-        if (this.lesson_item) {
-          this.lesson_item.lessons = this.lessons;
-          this.lesson_item.selected = this.selectedLessonId;
-          this.lesson_item.changeRef.markForCheck();
-        }
-      })
+      ChapterListService.getChapterById(this.chapter_id).then(c => 
+        {
+          this.chapter = c;
+        });
+      this.unitSelect(value.id);
     }));
+  }
+
+  unitSelect(_unit){
+    this.unit_id = _unit;
+    ChapterListService.getUnitById(this.chapter_id, _unit).then(data => {
+      this.data = data;
+      this.lessons = data.lessons;
+
+      // Check is free
+      this.isActivated = data.free === true;
+
+      // Check is really activated
+      if (!this.isActivated) {
+
+        this.activatable_chapter = this.data.courseid;
+
+        this.activateService.isActivated(this.activatable_chapter)
+        .then((r: boolean) => {
+          this.isActivated = r;
+          this.initView(data);
+        }).catch(e => {
+          this.initView(data);
+        });
+
+      } else { this.initView(data); }
+      if (this.lesson_item) {
+        this.lesson_item.lessons = this.lessons;
+        this.lesson_item.selected = this.selectedLessonId;
+      }
+      this.lesson_item.changeRef.markForCheck();
+    })
   }
 
   initView(data) {
@@ -210,6 +220,16 @@ export class LessoninfoComponent implements OnInit {
 
   LessonItemClicked(ev) {
     switch (ev[0]) {
+      case 'lesson':
+        this.selected_lesson = ev[1];
+        break;
+      case 'activation':
+        this.activate();
+        break;
+    }
+  }
+  /* LessonItemClicked(ev) {
+    switch (ev[0]) {
       case 'exam':
         this.startExam(ev[1]);
         break;
@@ -229,37 +249,32 @@ export class LessoninfoComponent implements OnInit {
         this.activate(this.unit_id);
         break;
     }
-  }
+  } */
 
-  startLesson(id: any) {
+  startLesson() {
     this.learningPointsService.addEvent(LearningPointsService.EVENT_LESSON_VIEW);
-    this.router.navigate(['lesson', this.chapter_id, this.data.id, id ]);
+    this.router.navigate(['lesson', this.chapter_id, this.data.id, this.selected_lesson.id ]);
     // this.callBack.emit(["lesson",this.chapter_id, this.data.id, id]);
   }
 
-  startActivities(id = undefined) {
+  startActivities() {
     this.learningPointsService.addEvent(LearningPointsService.EVENT_ACTIVITY_VIEW);
     const a = ['activities', this.chapter_id, this.data.id ];
-    if (id !== undefined) { a.push(id); }
+    if (this.selected_lesson.id !== undefined) { a.push(this.selected_lesson.id); }
     this.router.navigate(a);
     // this.callBack.emit(["lesson",this.chapter_id, this.data.id, id]);
   }
 
-  startExam(id: any) {
+  startExam() {
     this.learningPointsService.addEvent(LearningPointsService.EVENT_EXAM_VIEW);
     // this.callBack.emit(["exam",this.chapter_id, this.data.id, id]);
-    this.router.navigate(['quiz', this.chapter_id, this.data.id, id ]);
+    this.router.navigate(['quiz', this.chapter_id, this.data.id, this.selected_lesson.id ]);
   }
 
-  startTextBook(id: any) {
+  startTextBook() {
     // this.callBack.emit(["textbook",this.chapter_id, this.data.id, id]);
     this.learningPointsService.addEvent(LearningPointsService.EVENT_TEXTBOOK_VIEW);
-    this.router.navigate(['textbook', this.chapter_id, this.data.id, id ]);
-  }
-
-  startShortNote() {
-    this.learningPointsService.addEvent(LearningPointsService.EVENT_SHORTNOTE_VIEW);
-    this.router.navigate(['shortnote', this.chapter_id, this.data.id]);
+    this.router.navigate(['textbook', this.chapter_id, this.data.id, this.selected_lesson.id ]);
   }
 
   expandedEvent(e) {
@@ -267,7 +282,12 @@ export class LessoninfoComponent implements OnInit {
     this.selectedLessonId = e;
   }
 
-  activate(id: any) {
+  startShortNote() {
+    this.learningPointsService.addEvent(LearningPointsService.EVENT_SHORTNOTE_VIEW);
+    this.router.navigate(['shortnote', this.chapter_id, this.data.id]);
+  }
+
+  activate() {
     const dialogRef = this.dialog.open(ActivateComponent, {width: '50vw'});
     dialogRef.componentInstance.chapter = this.activatable_chapter;
     dialogRef.componentInstance.name = this.data.name;
@@ -282,4 +302,21 @@ export class LessoninfoComponent implements OnInit {
   }
 
   dummy() {}
+
+  /* startExam() {
+    this.itemClick.emit(['exam', this.selected_lesson.id]);
+  }
+  startLesson() {
+    this.itemClick.emit(['lesson', this.selected_lesson.id]);
+  }
+  startTextBook() {
+    this.itemClick.emit(['textbook', this.selected_lesson.id]);
+  }
+  startActivities() {
+    this.itemClick.emit(['activity', this.selected_lesson.id]);
+  }
+  expandedEvent() {
+    this.itemClick.emit(['expand', this.selected_lesson.id]);
+  } */
+
 }

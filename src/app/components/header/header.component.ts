@@ -43,6 +43,8 @@ export class HeaderComponent {
   c_chapter: number;
   c_unit: number;
   c_lesson: number;
+  
+  realHeight: number;
 
   private subscriptions = [];
 
@@ -74,7 +76,7 @@ export class HeaderComponent {
     this.subscriptions.push(this.pageService.route.subscribe(val => {
       this.current_page = val;
       this.largeHeader = (val === 'lesson' || val === 'activities' || val === 'textbook' || val === 'shortnote');
-      //this.realHeight = this.largeHeader ? 100 : 50;
+      this.realHeight = 50; //this.largeHeader ? 100 : 50;
       if (this.current_page === 'textbook' || this.current_page === 'shortnote') {
         setTimeout(() => {
         }, 100);

@@ -110,7 +110,8 @@ export class HomeComponent implements AfterViewInit {
   }
 
   chapterClick(id: Number) {
-    this.router.navigate(['chapter', id]);
+    //this.router.navigate(['chapter', id]);
+    this.router.navigate(['unit', id, 1 ]);
   }
 
   finalExam() {
