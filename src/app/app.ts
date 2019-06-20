@@ -173,11 +173,11 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     // this.chapterInits();
 
     this.prepaireApp().then(r => {
-      if (!this.userLoggerd) { 
-        //this.router.navigate(['login']); 
+      if (!this.userLoggerd) {
+        //this.router.navigate(['login']);
         LogginService.loginAsGuest();
-      } else { 
-        this.afterLogin(); 
+      } else {
+        this.afterLogin();
       }
     }).catch(r => {
       //this.router.navigate(['login']);
@@ -375,7 +375,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
   }
 
   ngOnChanges() {
-    const realHeight = this.header ? this.header.realHeight : 0;
+    const realHeight = 0; //this.header ? this.header.realHeight : 0;
     this.updateHeight(this.pageService.isFullscreen() ? 0 : realHeight);
   }
 
@@ -402,9 +402,9 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
           /* if (this.sidenav && !window['mobilecheck']()) {
             if (val == '' || val == 'home' || val == 'chapter' || val == 'unit' ) {
               //this.sidenav.open();
-            } else { 
+            } else {
               this.sidenav.close();
-            } 
+            }
           } else if (this.sidenav && window['mobilecheck']()) { this.sidenav.close(); } */
 
           this.ngOnChanges();
