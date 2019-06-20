@@ -2,7 +2,7 @@
   height: 100%;
   background-color: #f5f5f5;
   position: relative;
-  
+
   .slide-view{
     width: 80%;
     overflow: hidden;
@@ -92,11 +92,14 @@
     /deep/ mat-button-toggle-group {
       box-shadow: none;
       float: left;
+      display: block;
+
       /deep/ mat-button-toggle {
         width: 40px;
         height: 40px;
         flex-shrink: 0;
         padding: 6px;
+        display: block;
 
         .mat-button-toggle-label {
           /deep/ .mat-button-toggle-label-content {
@@ -177,4 +180,37 @@
   }
 }
 
+#optionButtons {
+  .mat-select {
+    /deep/ .mat-select-trigger {
+      min-width: 40px;
+      .mat-select-value-text {
+        width: 20px;
+        height: 20px;
+        border-radius: 10px;
+      }
+      .mat-floating-placeholder {
+        margin-top: 10px;
+      }
+    }
+  }
+  mat-button-toggle-group {
+    box-shadow: none;
+  }
+  .mat-button-toggle:hover {
+    background-color: #e0e0e0;
+  }
+  /deep/ .mat-icon-button:hover {
+    background-color: #e0e0e0;
+  }
+}
+
+.side-tools{
+  width: 60px;
+  background-color: #626262;
+  position: absolute;
+  left: 20px;
+  top: 20px;
+  border-radius: 60px;
+}
 

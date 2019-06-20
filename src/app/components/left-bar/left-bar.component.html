@@ -1,20 +1,36 @@
 <mat-toolbar color="primary" class="left_bar">
-  <mat-toolbar-row>
-    <mat-icon class="example-icon" aria-hidden="false" aria-label="Example user verified icon">home</mat-icon>
-  </mat-toolbar-row>
-  <mat-toolbar-row>
-    <mat-icon class="example-icon" aria-hidden="false" aria-label="Example heart icon">search</mat-icon>
-  </mat-toolbar-row>
+  <mat-toolbar-row class="toolbar1" layout="col" [ngClass]="{'shadow':largeHeader}">
 
-  <div class="leftBar_bottom">
-    <mat-toolbar-row>
-       <mat-icon>local_offer</mat-icon>
-    </mat-toolbar-row>
-    <mat-toolbar-row>
-      <mat-icon>bookmark</mat-icon>
-    </mat-toolbar-row>
-    <mat-toolbar-row>
-     <mat-icon>insert_drive_file</mat-icon>
-    </mat-toolbar-row>
-  </div>
+    <div class="left-btnset">
+      <button mat-icon-button *ngIf="current_page!='home'" (click)="home()" tapSound="lesson"
+              matTooltip="{{messageService.get('home')}}" matTooltipPosition="right"><mat-icon
+        class="primary-color">home</mat-icon>
+      </button>
+
+      <button mat-button (click)="showSearch()" id="search-icon" tapSound="lesson"
+              matTooltip="{{messageService.get('search')}}" matTooltipPosition="left">
+        <mat-icon class="primary-color">search</mat-icon>
+      </button>
+    </div>
+
+    <div class="other_buttons leftBar_bottom">
+      <button mat-button (click)="showTags()" tapSound="lesson">
+        <mat-icon class="primary-color">local_offer</mat-icon>
+      </button>
+      <button mat-button (click)="showBookmarks()" tapSound="lesson">
+        <mat-icon class="primary-color">folder_special</mat-icon>
+      </button>
+      <button mat-button (click)="notebook()" tapSound="lesson">
+        <mat-icon class="primary-color notebook-icon" svgIcon="tb_notebookfill"></mat-icon>
+      </button>
+
+      <button mat-button (click)="userprofile()" tapSound="lesson" id="user-icon"
+              matTooltip="{{messageService.get('show_profile')}}" matTooltipPosition="left">
+        &nbsp;<img id="profilePicture" *ngIf="user !== undefined && user.image !== undefined"
+                    [src]="sanitizer.bypassSecurityTrustUrl(user.image)"/>
+      </button>
+
+    </div>
+
+  </mat-toolbar-row>
 </mat-toolbar>

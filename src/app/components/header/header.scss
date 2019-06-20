@@ -129,6 +129,8 @@
     }
     .breadcrumb {
       overflow: auto;
+      width: 100%;
+      padding-left: 15px;
       &,
       * {
         transition: none;
