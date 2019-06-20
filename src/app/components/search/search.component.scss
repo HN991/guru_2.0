@@ -14,6 +14,7 @@
       position: relative;
       color: #aaa;
       font-size: 16px;
+      background-color: #ECEFF1;
     }
 
 
@@ -27,12 +28,13 @@
       font-family: 'Malithi Web', 'Sundaram', RobotoDraft, Roboto, "Helvetica Neue", sans-serif;
       line-height: 1.42857143;
       color: #555;
-      background-color: #fff;
       background-image: none;
-      border: 1px solid #ccc;
+      background-color: #ECEFF1;
       border-radius: 4px;
       box-shadow: none;
       text-indent: 8px;
+      border-top: none;
+      border-left: none;
 
       &:focus {
         outline: none !important;
