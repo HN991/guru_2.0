@@ -32,17 +32,6 @@
 
 }
 
-mat-spinner {
-  height: 100%;
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  bottom: 0;
-  margin: 0 auto;
-  text-align: center;
-}
-
 .hidden {
   display: none;
 }
@@ -63,6 +52,7 @@ mat-spinner {
   background-color: white;
   max-width: 100%;
   overflow: hidden;
+  position: relative;
 
   &.normal {
     max-width: 77.75%;
@@ -98,6 +88,18 @@ mat-spinner {
   /deep/  .ng-star-inserted{
       margin: 0 auto;
     }
+  }
+
+  .mat-spinner {
+    height: 100%;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 40%;
+    bottom: 0;
+    margin: 0 auto;
+    text-align: center;
+    z-index: 1;
   }
 }
 

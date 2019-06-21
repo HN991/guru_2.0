@@ -5,7 +5,7 @@
   </div> -->
   <div layout="row" >
     <button mat-button *ngFor="let unit of chapter.units; let i = index" (click)="unitSelect(unit.id)" >
-      <img src="assets/icons/{{chapter.icon}}"/>
+      <img src="assets/icons/course{{chapter.id}}.svg"/>
       {{unit.name}}
     </button>
   </div>

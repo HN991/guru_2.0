@@ -57,7 +57,7 @@
 
     </mat-toolbar-row>
 
-    <mat-toolbar-row class="toolbar2" [ngClass]="{'in':largeHeader}">
+    <mat-toolbar-row *ngIf="true == false" class="toolbar2" [ngClass]="{'in':largeHeader}">
      
       <span flex class="left-button">
         <span *ngIf="c_lesson !== undefined">
@@ -146,11 +146,11 @@
 
           <button mat-icon-button *ngIf="showAddNote" (click)="textbook()" tapSound="lesson" matTooltip="{{messageService.get('add_note')}}"><mat-icon
             class="primary-color" svgIcon="tb_notebook"></mat-icon></button>
-        <!--<button mat-icon-button (click)="home()"><mat-icon class="tc-blue-500">local_offer</mat-icon></button>
-        <button mat-icon-button (click)="home()"><mat-icon class="tc-blue-500">subject</mat-icon></button>
-        <button mat-icon-button (click)="home()"><mat-icon class="tc-blue-500">book</mat-icon></button>
-        <button mat-icon-button (click)="home()"><mat-icon class="tc-blue-500">insert_drive_file</mat-icon></button>-->
-        </span>
+          <!--<button mat-icon-button (click)="home()"><mat-icon class="tc-blue-500">local_offer</mat-icon></button>
+          <button mat-icon-button (click)="home()"><mat-icon class="tc-blue-500">subject</mat-icon></button>
+          <button mat-icon-button (click)="home()"><mat-icon class="tc-blue-500">book</mat-icon></button>
+          <button mat-icon-button (click)="home()"><mat-icon class="tc-blue-500">insert_drive_file</mat-icon></button>-->
+      </span>
     </mat-toolbar-row>
 
   </mat-toolbar>

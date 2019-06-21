@@ -41,6 +41,7 @@ import { Lesson } from '../models/lesson.model';
 import { environment } from '../../environments/environment';
 import { Common } from '../services/common';
 import { AlertService } from '../services/alert/alert.service';
+import { StudenttextbookComponent } from '../notebook/studenttextbook/studenttextbook.component';
 
 @Component({
   selector: 'app-view',
@@ -632,4 +633,22 @@ export class ViewComponent implements AfterViewInit {
     this.router.navigate(['activities', this.c_chapter, this.c_unit, this.c_lesson]);
   }
 
+
+  tags() {
+    const name = '';
+    this.tagsService.add();
+  }
+
+  bookmark() {
+    const name = '';
+    this.bookmarkService.add();
+  }
+
+  textbook() {
+    const pdata = this.pageService.getCurrentPageData();
+    const dialogRef = this.dialog.open(StudenttextbookComponent, {width: '98%'});
+    dialogRef.componentInstance.chapter = this.c_chapter;
+    dialogRef.componentInstance.units = this.c_unit;
+    dialogRef.componentInstance.lesson = this.c_lesson;
+  }
 }
