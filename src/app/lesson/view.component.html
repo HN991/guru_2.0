@@ -1,31 +1,31 @@
 <div id="view" layout="row">
 
-  
+
   <div flex="70" flex-xs="70" [ngClass]="{'full':isFullscreen, 'normal':!isFullscreen}" layout-padding class="slide-view">
     <mat-spinner ></mat-spinner>
     <div id="title">{{slide.name}}</div>
 
     <span flex id="extra-buttons">
 
-      <button mat-icon-button (click)="tags()" tapSound="lesson" matTooltip="{{messageService.get('add_tags')}}">
-        <mat-icon class="primary-color" svgIcon="tb_tags"></mat-icon>
+      <button mat-icon-button class="primary-btn" (click)="tags()" tapSound="lesson" matTooltip="{{messageService.get('add_tags')}}">
+        <mat-icon svgIcon="tb_tags"></mat-icon>
       </button>
 
-      <button mat-icon-button (click)="bookmark()" tapSound="lesson"
+      <button mat-icon-button class="primary-btn"  (click)="bookmark()" tapSound="lesson"
         matTooltip="{{messageService.get('add_bookmark')}}">
-        <mat-icon class="primary-color" svgIcon="tb_bookmark"></mat-icon>
+        <mat-icon svgIcon="tb_bookmark"></mat-icon>
       </button>
-      <button mat-icon-button *ngIf="showAddNote" (click)="textbook()" tapSound="lesson"
+      <button mat-icon-button class="primary-btn" *ngIf="showAddNote" (click)="textbook()" tapSound="lesson"
         matTooltip="{{messageService.get('add_note')}}">
-        <mat-icon class="primary-color" svgIcon="tb_notebook"></mat-icon>
+        <mat-icon svgIcon="tb_notebook"></mat-icon>
       </button>
 
-      <button mat-mini-fab id="fsiocn" class="primary-color" [ngClass]="{'full':isFullscreen, 'normal':!isFullscreen}"
+      <button mat-mini-fab id="fsiocn" class="primary-btn" [ngClass]="{'full':isFullscreen, 'normal':!isFullscreen}"
         (click)="toggleFullscreen()" tapSound="button" [matTooltip]="{'full':isFullscreen, 'normal':!isFullscreen}">
         <mat-icon>{{fsIcon}}</mat-icon>
       </button>
     </span>
-    
+
     <div class="view-wrapper">
       <ng-template content-host></ng-template>
 

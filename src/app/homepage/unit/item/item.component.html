@@ -1,20 +1,20 @@
 
 <div *ngIf="lessons !== undefined">
   <div flex *ngFor="let lesson of lessons; let i = index">
-    <button class="button-lesson" mat-button *ngIf="lesson && lesson.hide !== true" id="exp{{i}}" (click)="selectLesson(lesson)" 
+    <button class="button-lesson" mat-button *ngIf="lesson && lesson.hide !== true" id="exp{{i}}" (click)="selectLesson(lesson)"
           [ngClass]="{'active': lesson == selected_lesson}" >
       <mat-icon class="svg mat-45 gray" svgIcon="uniticon"></mat-icon>
-      <span>{{lesson.name}}</span>
       <span class="item-progress">
         <svg class="progressDummy" height="20" width="20"
-          matTooltip="{{lesson.knowledge}}" matTooltipPosition="left" >
+             matTooltip="{{lesson.knowledge}}" matTooltipPosition="left" >
           <circle
-          [attr.cx]="10"
-          [attr.cy]="10"
-          [attr.r]="10"
-          [attr.fill]="lesson.knowledgeColor" />
+            [attr.cx]="22"
+            [attr.cy]="22"
+            [attr.r]="22"
+            [attr.fill]="lesson.knowledgeColor" />
         </svg>
       </span>
+      <span>{{lesson.name}}</span>
     </button>
   </div>
 </div>

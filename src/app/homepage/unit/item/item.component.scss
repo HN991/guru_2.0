@@ -60,9 +60,9 @@
 
       .progressDummy {
         position: absolute;
-        right: 50px;
-        height: 20px;
-        width: 20px;
+        left: 5px;
+        height: 52px;
+        width: 52px;
         top: 15px;
       }
 
@@ -76,9 +76,14 @@
 
       .button-lesson{
         width: 100%;
+        text-align: left;
+        height: 72px;
+        margin-bottom: 5px;
         &.active{
-          color: #ffffff;
-          background-color: #cccccc;
+          background-color: #ECEFF1;
+        }
+        &:hover{
+          background-color: #ECEFF1;
         }
       }
 

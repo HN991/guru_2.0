@@ -30,6 +30,7 @@
     }
   }
 
+
 }
 
 .hidden {
@@ -53,6 +54,10 @@
   max-width: 100%;
   overflow: hidden;
   position: relative;
+
+  #title {
+   margin: 20px 0;
+  }
 
   &.normal {
     max-width: 77.75%;
@@ -85,7 +90,7 @@
       position: absolute;
       top: 0;
     }
-  /deep/  .ng-star-inserted{
+    /deep/ .ng-star-inserted {
       margin: 0 auto;
     }
   }
