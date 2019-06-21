@@ -4,10 +4,9 @@
     <h3 class="mat-headline primary-color" *ngIf="data">{{data.name}}</h3>
   </div> -->
   <div layout="row" class="header_btnrow">
-    <button mat-button class="subject_btn" *ngFor="let unit of chapter.units; let i = index"
-            (click)="unitSelect(unit.id)">
-      <img src="assets/icons/{{chapter.icon}}"/>
-      <p class="unit_name">{{unit.name}}</p>
+    <button mat-button class="subject_btn" *ngFor="let unit of chapter.units; let i = index" (click)="unitSelect(unit.id)" >
+      <img src="assets/icons/course{{chapter.id}}.svg"/>
+      {{unit.name}}
     </button>
   </div>
 
