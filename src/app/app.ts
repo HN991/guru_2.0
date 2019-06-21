@@ -375,7 +375,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
   }
 
   ngOnChanges() {
-    const realHeight = 0; //this.header ? this.header.realHeight : 0;
+    const realHeight = this.header ? this.header.realHeight : 0;
     this.updateHeight(this.pageService.isFullscreen() ? 0 : realHeight);
   }
 
