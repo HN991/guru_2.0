@@ -1,7 +1,7 @@
 .home-lessoninfo {
   padding: 0 10px;
 
-  .lesson-info-header{
+  .lesson-info-header {
     text-align: right;
     line-height: 20px;
     margin: 0px -10px;
@@ -11,7 +11,7 @@
     width: 100%;
     margin-bottom: 10px;
 
-    h3{
+    h3 {
       display: table-cell;
       //color: #5d128a !important;
       line-height: 25px;
@@ -21,7 +21,7 @@
       vertical-align: middle;
     }
 
-    button{
+    button {
       width: 175px;
       min-width: 175px;
       white-space: normal;
@@ -43,11 +43,11 @@
       //  }
       //}
 
-      &.disabled{
+      &.disabled {
         background-color: rgba(0, 0, 0, 0.12);
         opacity: 0.3;
         //color: rgba(0, 0, 0, 0.38);
-        img{
+        img {
           -webkit-filter: grayscale(100%); /* Safari 6.0 - 9.0 */
           filter: grayscale(100%);
         }
@@ -61,7 +61,7 @@
           width: 100%;
           height: 100%;
         } */
-        &:hover{
+        &:hover {
           span {
             font-weight: normal;
             color: rgba(0, 0, 0, 0.38);
@@ -105,214 +105,164 @@
       top: 15px;
     }
 
-    /* .progressDummy {
-      path {
-        stroke: #cfd8dd;
-        stroke-width: 10px;
-        fill: transparent;
-      }
-    } */
-
-    .button-container {
-      padding-left: 10px;
-      padding-right: 10px;
-      position: relative;
-      .button-wrap {
-        padding: 15px 15px;
-        width: 25%;
-        max-width: 25%;
-
-        p.score {
-          position: absolute;
-          left: 0;
-          bottom: 42%;
-          right: 0;
-          margin: 0 auto;
-          font-size: 1em;
-          font-family: Roboto, "Helvetica Neue", sans-serif;
-        }
-
-        button {
-          width: 100%;
-          height: 100%;
-          border-radius: 6px;
-          ƒoverflow: hidden;
-          text-overflowΩ: ellipsis;
-          //margin: 7px;
-          border: 1px solid #ccc;
-          box-shadow: none;
-          padding: 0;
-
-          mat-icon {
-            margin-top: -28px;
-          }
-
-          img {
-            width: auto;
-            height: auto;
-            padding-bottom: 12px;
-          }
-
-          span {
-            font-size: 1.1em;
-            position: absolute;
-            bottom: 0px;
-            left: 0;
-            width: 100%;
-            height: 28px;
-            line-height: 28px;
-          }
-
-          div.svg {
-            width: 100%;
-            height: auto;
-            margin: 0 auto;
-            transform: translate3d(0, 0, 0);
-            transition-duration: .4s;
-            transition-timing-function: cubic-bezier(.25, .8, .25, 1);
-            transition-property: transform, height;
-          }
-        }
-      }
-    }
-
   }
- /deep/ .mat-expansion-panel-header-content {
+  /deep/ .mat-expansion-panel-header-content {
     padding: 0 4px !important;
   }
 
-  .enroll-btn{
+  .enroll-btn {
     width: 196px;
     background-color: #FF4141;
     color: #FFFFFF;
     height: 50px;
     box-shadow: 0 3px 1px -2px rgba(0, 0, 0, .2), 0 2px 2px 0 rgba(0, 0, 0, .14), 0 1px 5px 0 rgba(0, 0, 0, .12);
   }
+
+  .header_btnrow{
+    margin: 20px 0;
+    padding: 0 15px;
+    .subject_btn {
+      height: 125px;
+      text-align: center;
+      background: #ECEFF1;
+      border-radius: 5px;
+      margin: 0 10px;
+      .unit_name {
+        margin: 0;
+      }
+      &:hover{
+        background-color: #3C4795 !important;
+        color: #ffffff;
+      }
+    }
+  }
+
 }
 
+.main-card{
 
-.button-container {
-  position: relative;
-  text-align: center;
-  background-color: #ECEFF1;
-  padding: 20px 0 40px;
-  border-radius: 15px;
-  .button-wrap {
-    //padding: 15px 15px;
-    //width: 33.333%;
-    //max-width: 33.333%;
+  .button-container {
+    position: relative;
+    text-align: center;
+    background-color: #ECEFF1;
+    padding: 20px 0 40px;
+    border-radius: 15px;
+    .button-wrap {
+      //padding: 15px 15px;
+      //width: 33.333%;
+      //max-width: 33.333%;
 
-    p.score {
-      position: absolute;
-      left: 0;
-      bottom: 42%;
-      right: 0;
-      margin: 0 auto;
-      font-size: 1em;
-      font-family: Roboto, "Helvetica Neue", sans-serif;
-    }
-
-    button {
-      //width: 100%;
-      //height: 100%;
-      //border-radius: 6px;
-      //overflow: hidden;
-      //text-overflow: ellipsis;
-      ////margin: 7px;
-      //border: none;
-      //box-shadow: none;
-      padding: 0;
-      background: transparent;
-      box-shadow: none;
-
-      &.disabled{
-        background-color: rgba(0, 0, 0, 0.12);
-        opacity: 0.3;
-        //color: rgba(0, 0, 0, 0.38);
-
-        &::before{
-          content: " ";
-          background-color: rgba(255, 255, 255, 0.1);
-          position: absolute;
-          left: 0;
-          top: 0;
-          width: 100%;
-          height: 100%;
-        }
-        img{
-          -webkit-filter: grayscale(100%); /* Safari 6.0 - 9.0 */
-          filter: grayscale(100%);
-        }
-      }
-      mat-icon {
-        margin-top: -28px;
-      }
-
-      img {
-        width: auto;
-        height: auto;
-        padding-bottom: 30px;
-        margin: 20px;
-      }
-
-      span {
-        font-size: 1em;
+      p.score {
         position: absolute;
-        bottom: 0px;
         left: 0;
-        width: 100%;
-        height: 45px;
-        line-height: 46px;
-        font-weight: 400;
+        bottom: 42%;
+        right: 0;
+        margin: 0 auto;
+        font-size: 1em;
+        font-family: Roboto, "Helvetica Neue", sans-serif;
       }
 
-      div.svg {
-        width: 100%;
-        height: auto;
-        margin: 0 auto;
-        transform: translate3d(0, 0, 0);
-        transition-duration: .4s;
-        transition-timing-function: cubic-bezier(.25, .8, .25, 1);
-        transition-property: transform, height;
+      button {
+        //width: 100%;
+        //height: 100%;
+        //border-radius: 6px;
+        //overflow: hidden;
+        //text-overflow: ellipsis;
+        ////margin: 7px;
+        //border: none;
+        //box-shadow: none;
+        padding: 0;
+        background: transparent;
+        box-shadow: none;
+
+        &.disabled {
+          background-color: rgba(0, 0, 0, 0.12);
+          opacity: 0.3;
+          //color: rgba(0, 0, 0, 0.38);
+
+          &::before {
+            content: " ";
+            background-color: rgba(255, 255, 255, 0.1);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+          }
+          img {
+            -webkit-filter: grayscale(100%); /* Safari 6.0 - 9.0 */
+            filter: grayscale(100%);
+          }
+        }
+        mat-icon {
+          margin-top: -28px;
+        }
+
+        img {
+          width: auto;
+          height: auto;
+          padding-bottom: 30px;
+          margin: 20px;
+        }
+
+        span {
+          font-size: 1em;
+          position: absolute;
+          bottom: 0px;
+          left: 0;
+          width: 100%;
+          height: 45px;
+          line-height: 46px;
+          font-weight: 400;
+        }
+
+        div.svg {
+          width: 100%;
+          height: auto;
+          margin: 0 auto;
+          transform: translate3d(0, 0, 0);
+          transition-duration: .4s;
+          transition-timing-function: cubic-bezier(.25, .8, .25, 1);
+          transition-property: transform, height;
+        }
       }
     }
   }
 }
 
-
 @media only screen and (max-width: 855px) {
-  .lesson-info-header{
-    .text-upper{
-      .mobile-hide{
+  .lesson-info-header {
+    .text-upper {
+      .mobile-hide {
         display: none;
       }
     }
-    button{
+    button {
       width: auto !important;
       min-width: auto !important;
       text-align: center !important;
     }
   }
-  .home-lessoninfo{
-    .button-container{
-      .button-wrap{
-          button{
-            span{
-              font-size: 0.9em !important;
-            }
-            img{
-              width: 100% !important;
-            }
+  .home-lessoninfo {
+    .button-container {
+      .button-wrap {
+        button {
+          span {
+            font-size: 0.9em !important;
           }
+          img {
+            width: 100% !important;
+          }
+        }
       }
     }
   }
 }
 
 @media only screen and (max-width: 767px) {
-  .home-lessoninfo{
-    .lesson-info-header{
-      button{
+  .home-lessoninfo {
+    .lesson-info-header {
+      button {
         height: auto;
       }
     }
@@ -320,12 +270,12 @@
 }
 
 @media only screen and (max-width: 525px) {
-  .home-lessoninfo{
-    .button-container{
-     padding-left: 0px;
+  .home-lessoninfo {
+    .button-container {
+      padding-left: 0px;
       padding-right: 0px;
       display: inline-block;
-      .button-wrap{
+      .button-wrap {
         padding: 10px 10px !important;
         width: 48% !important;
         display: inline-block;
