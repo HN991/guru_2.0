@@ -1,15 +1,15 @@
-<button mat-icon-button aria-label="close" >
+<button mat-icon-button aria-label="close" class="close_btn">
   <mat-icon>close</mat-icon>
 </button>
 
 <div layout="col" >
-  <div flex>
+  <div flex style="border-right: 1px solid #CFD8DC">
     <button mat-button class="btn-item" *ngFor="let chapter of chapters; let i = index" (click)="chapterSelect(chapter.id)" [ngClass]="{'active': chapter.id == sel_chapter_id }" >
       <img src="assets/icons/course{{chapter.id}}.svg"/>
       {{chapter.name}}
     </button>
   </div>
-  <div flex>
+  <div flex style="border-right: 1px solid #CFD8DC">
     <button mat-button class="btn-item" *ngFor="let unit of units; let i = index" (click)="unitSelect(unit.id)" [ngClass]="{'active': unit.id == sel_unit_id }" >
       <img src="assets/icons/course{{sel_chapter_id}}.svg"/>
       {{unit.name}}

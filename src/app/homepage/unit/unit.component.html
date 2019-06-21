@@ -18,15 +18,15 @@
 
       <span *ngIf="isActivated">
 
-        <button mat-raised-button class="bgc-gray-300" *ngIf="data"
+        <button mat-raised-button class="optionBtn" *ngIf="data"
             (click)="lessonExam()" tapSound="button">
-          <img src="assets/icons/main_exam.svg" style="width: 72px; float: left">
-          <p class="mobile-hide" i18n="Paragraph text@@crsParaTxt1" style="line-height: 40px;">Quiz</p>
+          <img src="assets/icons/lesson-info-header/gotoexam.png" />
+           <span  i18n="Paragraph text@@crsParaTxt1">Quiz</span>
         </button>
-        
-        <button mat-raised-button class="text-upper optionBtn" (click)="startShortNote()" tapSound="button">
+
+        <button mat-raised-button class="optionBtn" (click)="startShortNote()" tapSound="button">
         <img src="assets/icons/lesson-info-header/short_notes.png" />
-        <span class="mobile-hide" i18n="Span text@@spanUnitShrtNtTxt">Short Note </span>
+        <span i18n="Span text@@spanUnitShrtNtTxt">Short Note </span>
         </button>
 
         <button class="optionBtn" mat-raised-button

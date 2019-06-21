@@ -18,10 +18,9 @@
         <div *ngIf="breadCrumb">
           <p *ngIf="pageTitle !== ''" class="page_title">{{pageTitle}}</p>
           <p *ngIf="breadCrumb.length > 0" class="breadcrumb_title">
-            <img *ngIf="c_chapter" src="assets/icons/course{{c_chapter}}.svg"/>
             <!-- routerLink="{{crumb.url}}" routerLinkActive="active"  -->
             <a *ngFor="let crumb of breadCrumb; let i = index" (click)="popLessonPanel(crumb.url)"
-               tapSound="lesson" class="pagetitle-link">{{crumb.name}}<span
+               tapSound="lesson" class="pagetitle-link"> <img *ngIf="c_chapter" src="assets/icons/course{{c_chapter}}.svg"/> {{crumb.name}}<span
               *ngIf="i<breadCrumb.length-1"> <i class="material-icons" style="vertical-align: middle; font-size: 18px">keyboard_arrow_right</i> </span></a>
           </p>
         </div>
