@@ -1,0 +1,10 @@
+:host{
+    button.btn-item{
+        width: 100%;
+        text-align: left;
+
+        &.active{
+            background-color: rgb(227, 242, 255);
+        }
+    }
+}

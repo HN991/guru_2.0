@@ -57,6 +57,7 @@ import { HelpComponent } from './components/help/help.component';
 import { GamificationInfoComponent } from './components/gamification-info/gamification-info.component';
 import { Common } from './services/common';
 import { localDB } from './services/localdb.service';
+import { AllLessonsDialogComponent } from './all-lessons-dialog/all-lessons-dialog.component';
 
 @NgModule(
   {
@@ -139,6 +140,7 @@ import { localDB } from './services/localdb.service';
       HelpComponent,
       GamificationInfoComponent,
       LeftBarComponent,
+      AllLessonsDialogComponent,
     ],
     entryComponents: [
       AddDialogComponent,
@@ -148,6 +150,7 @@ import { localDB } from './services/localdb.service';
       AlertProgressComponent,
       HelpComponent,
       GamificationInfoComponent,
+      AllLessonsDialogComponent,
     ],
     bootstrap: [
       AppComponent,

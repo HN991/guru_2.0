@@ -226,25 +226,28 @@ export class ViewComponent implements AfterViewInit {
   createBreadCrumb() {
     const bc = [];
     ChapterListService.getChapterById(this.c_chapter).then(c => {
-      bc.push ( {name: c.name, url: `/chapter/${c.id}`} );
+      //bc.push ( {name: c.name, url: `/chapter/${c.id}`} );
       ChapterListService.getUnitById(this.c_chapter, this.c_unit).then(u => {
-        bc.push ({name: u.name, url: `/unit/${c.id}/${u.id}`});
+        //bc.push ({name: u.name, url: `/unit/${c.id}/${u.id}`});
+        bc.push ({name: u.name, url: `${c.id}/${u.id}`});
+        /* 
         if (this.c_lesson) {
           ChapterListService.getLessonById(this.c_chapter, this.c_unit, this.c_lesson).then(l => {
 
-          bc.push ({name: l.name, url: `${c.id}/${u.id}/${l.id}`});
+            bc.push ({name: l.name, url: `${c.id}/${u.id}/${l.id}`});
 
-          if (this.c_lesson !== undefined) {
-            const slide = this.lesson.content[this.currentSlide];
-            bc.push ({name: slide.name, url: `${c.id}/${u.id}/${l.id}/${slide.id}`});
-          }
-          this.pageService.updatePageBreadCrumb(bc);
-          this.changeRef.markForCheck();
-        });
+            if (this.c_lesson !== undefined) {
+              const slide = this.lesson.content[this.currentSlide];
+              bc.push ({name: slide.name, url: `${c.id}/${u.id}/${l.id}/${slide.id}`});
+            }
+          });
         } else {
           this.pageService.updatePageBreadCrumb(bc);
           this.changeRef.markForCheck();
         }
+        */
+        this.changeRef.markForCheck();
+        this.pageService.updatePageBreadCrumb(bc);
       });
     });
 

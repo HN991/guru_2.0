@@ -48,7 +48,8 @@ export class StudenttextbookComponent implements OnInit {
   parentElementWidth = 0;
   editor;
 
-  constructor(public dialogRef: MatDialogRef<StudenttextbookComponent>,
+  constructor(
+    public dialogRef: MatDialogRef<StudenttextbookComponent>,
     private changeRef: ChangeDetectorRef,
     public http: HttpClient,
     private userDB: UserdbService,

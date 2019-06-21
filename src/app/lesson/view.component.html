@@ -2,7 +2,7 @@
 
 
   <div flex="70" flex-xs="70" [ngClass]="{'full':isFullscreen, 'normal':!isFullscreen}" layout-padding class="slide-view">
-    <mat-spinner ></mat-spinner>
+    <mat-spinner *ngIf="!loaded"></mat-spinner>
     <div id="title">{{slide.name}}</div>
 
     <span flex id="extra-buttons">

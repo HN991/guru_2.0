@@ -1,0 +1,52 @@
+import { Component, OnInit, Input, ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
+import { List } from 'immutable';
+import { ChapterListService } from '../services/coursedb.service';
+import { Router } from '@angular/router';
+import { MatDialogRef } from '@angular/material';
+
+@Component({
+  selector: 'app-all-lessons-dialog',
+  templateUrl: './all-lessons-dialog.component.html',
+  styleUrls: ['./all-lessons-dialog.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class AllLessonsDialogComponent implements OnInit {
+
+  constructor(
+    private router: Router,
+    public dialogRef: MatDialogRef<AllLessonsDialogComponent>,
+    private changeRef: ChangeDetectorRef,
+  ) { }
+
+  chapters:List<any>;
+  @Input() sel_chapter_id:number;
+  units:List<any>;
+  @Input() sel_unit_id:number;
+  lessons:List<any>;
+
+  ngOnInit() {
+    ChapterListService.AllChapters().then((data:any) => {
+      this.chapters = data;
+      if (this.sel_chapter_id) this.chapterSelect(this.sel_chapter_id);
+      this.changeRef.detectChanges();
+    });
+  }
+  
+  chapterSelect(chapter:any){
+    this.sel_chapter_id = chapter;
+    this.units = this.chapters.get(this.sel_chapter_id).units;
+    if (this.sel_unit_id) this.unitSelect(this.sel_unit_id);
+    this.changeRef.detectChanges();
+  }
+  
+  unitSelect(unit:any){
+    this.sel_unit_id = unit;
+    this.lessons = this.units.get(this.sel_unit_id).lessons;
+    this.changeRef.detectChanges();
+  }
+
+  lessonSelect(lesson:any){
+    this.router.navigate(['lesson', this.sel_chapter_id, this.sel_chapter_id, lesson.id ]);
+  }
+
+}
