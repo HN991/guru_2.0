@@ -7,6 +7,7 @@ import { Router } from '@angular/router';
 import { MatDialog } from '@angular/material';
 import { DomSanitizer } from '@angular/platform-browser';
 import { HelpComponent } from '../help/help.component';
+import { IconService } from '../../services/icon.service';
 
 @Component({
   selector: 'app-left-bar',
@@ -23,9 +24,13 @@ export class LeftBarComponent implements OnInit {
     private pageService: PageService,
     private _location: Location,
     private router: Router,
+    private iconService: IconService,
     private dialog: MatDialog,
     public sanitizer: DomSanitizer,
-    public messageService: MessageService) { }
+    public messageService: MessageService) {
+
+      this.iconService.addSvgIcon('tb_notebookfill', 'assets/icons/tb_notebookfill.svg');
+  }
 
   ngOnInit() {
   }
