@@ -60,15 +60,11 @@
       height: 12px;
     }
 
-    .page_title {
+    .page_title, .breadcrumb_title {
       margin: 0;
-      //text-align: center;
       color: #424242;
       font-size: 0.8em;
-      //white-space: nowrap;
-      //width: 80%;
-      //overflow: hidden;
-      //text-overflow: ellipsis;
+      text-align: center;
       transition: none;
       * {
         text-decoration: none;
@@ -80,6 +76,20 @@
         font-weight: 500;
       }
     }
+
+    .breadcrumb{
+      .breadcrumb_title{
+        text-align: left;
+        img{
+          display: inline-flex;
+        }
+        a{
+          display: inline-flex;
+          padding-top: 10px;
+        }
+      }
+    }
+
     .other_buttons {
       width: 480px;
       text-align: right;
@@ -136,6 +146,11 @@
       &,
       * {
         transition: none;
+      }
+      img{
+        height: 40px;
+        width: auto;
+        display: inline;
       }
     }
     ::-webkit-scrollbar {

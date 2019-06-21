@@ -67,7 +67,8 @@ export class HomeComponent implements AfterViewInit {
         if (!window['mobilecheck']()) this.video.nativeElement.style.display = 'block';
       }, false); */
 
-      this.pageService.updatePageTitle('');
+      this.pageService.updatePageTitle(window['mainHeaderTxt']);
+      
       this.subscriptions.push(this.pageService.common.subscribe((e) => {
         if (e == 'switchView') {
           this.view = !this.view;

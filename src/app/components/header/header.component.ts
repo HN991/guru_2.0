@@ -20,6 +20,7 @@ import {DomSanitizer} from '@angular/platform-browser';
 import { HelpComponent } from '../help/help.component';
 
 import { environment } from '../../../environments/environment';
+import { AllLessonsDialogComponent } from '../../all-lessons-dialog/all-lessons-dialog.component';
 
 @Component({
   selector: 'app-header-comp',
@@ -245,4 +246,10 @@ export class HeaderComponent {
     window.open('http://www.edupub.gov.lk/BooksDownload.php', '_blank')
   }
 
+  popLessonPanel(url:string){
+    const splits = url.split("/");
+    const dialogRef = this.dialog.open(AllLessonsDialogComponent, {width: '95%'});
+    if (splits.length > 0) dialogRef.componentInstance.sel_chapter_id = Number(splits[0]);
+    if (splits.length > 1) dialogRef.componentInstance.sel_unit_id = Number(splits[0]);
+  }
 }

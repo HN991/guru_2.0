@@ -211,8 +211,8 @@ export class LessoninfoComponent implements OnInit {
   createBreadCrumb() {
     const bc = [];
     ChapterListService.getChapterById(this.chapter_id).then(c => {
-      bc.push ( {name: c.name, url: `/chapter/${c.id}`} );
-      bc.push ({name: this.data.name, url: `/unit/${c.id}/${this.data.id}`});
+      bc.push ( {name: c.name, url: `${c.id}`} );
+      //bc.push ({name: this.data.name, url: `/unit/${c.id}/${this.data.id}`});
       this.pageService.updatePageBreadCrumb(bc);
     });
     this.changeRef.markForCheck();
@@ -228,6 +228,7 @@ export class LessoninfoComponent implements OnInit {
         break;
     }
   }
+  
   /* LessonItemClicked(ev) {
     switch (ev[0]) {
       case 'exam':
@@ -302,6 +303,10 @@ export class LessoninfoComponent implements OnInit {
   }
 
   dummy() {}
+
+  lessonExam() {
+    this.router.navigate(['quiz', this.chapter_id ]);
+  }
 
   /* startExam() {
     this.itemClick.emit(['exam', this.selected_lesson.id]);

@@ -193,10 +193,10 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
   createBreadCrumb(name) {
     const bc = [];
     ChapterListService.getChapterById(this.c_chapter).then(c => {
-      bc.push ( {name: c.name, url: `/chapter/${c.id}`} );
+      bc.push ( {name: c.name, url: `${c.id}`} );
 
       ChapterListService.getUnitById(this.c_chapter, this.c_unit).then(u => {
-        bc.push ({name: u.name, url: `/unit/${c.id}/${u.id}`});
+        bc.push ({name: u.name, url: `${c.id}/${u.id}`});
         if (this.c_lesson > 0) {
           ChapterListService.getLessonById(this.c_chapter, this.c_unit, this.c_lesson).then(l => {
             this.tmpUrl = `${this.type}/${this.c_chapter}/${this.c_unit}/${this.c_lesson}` + ((this.currentPage) ? `/${this.currentPage}` : '');
