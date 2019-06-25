@@ -1,45 +1,9 @@
-<div id="notebook" layout="column">
+<div id="notebook" fxLayout="column">
   <mat-card>
     <div fxLayout="row" style="display: flex; height: 100%">
 
-      <div fxFlex="20" class="mylessons">
+      <div fxFlex="30" class="mylessons">
 
-        <!-- <ul class="cd-accordion-menu">
-          <li class="has-children" *ngFor="let chapter of chapters; let i=index"
-              [ngClass]="{'active': chapterid == chapter.id && activeChapter}">
-            <input type="checkbox" name="group-1" id="group-1" checked>
-            <div tapSound="button">
-              <label for="group-1" for="group-1" *ngIf="chapter !== undefined"
-                     (click)="chapterClick(chapter.id, $event)" [ngClass]="{'clicked': chapter.id == chapterid}">
-                <P style="vertical-align: middle; display: inline-block;">{{chapter.id}}. &nbsp;</P>
-                <P style="display: inline-block;">{{chapter.name}}</P>
-              </label>
-            </div>
-
-            <ul class="cd-accordion-menu">
-              <li class="has-children" *ngFor="let unit of chapter.units; "
-                  [ngClass]="{'active': unitid == unit.id && activeUnit}">
-                <input type="checkbox" name="sub-group-1" id="sub-group-1">
-                <div tapSound="button">
-                  <label for="sub-group-1" *ngIf="unit !== undefined" (click)="unitClick(unit.id)"
-                         [ngClass]="{'clicked': unit.id == unitid}">
-                    <p id="name"> {{unit.name}}</p>
-                  </label>
-                </div>
-
-                <ul class="cd-accordion-menu">
-                  <li *ngFor="let lesson of unit.lessons;">
-                    <div tapSound="button">
-                      <label *ngIf="lesson !== undefined" (click)="lessonClick(lesson.id)"
-                             [ngClass]="{'clicked': lesson.id == lessonid}"><p id="name">{{lesson.name}}</p></label>
-                    </div>
-                  </li>
-                </ul>
-              </li>
-            </ul>
-          </li>
-
-        </ul> -->
         <div *ngIf="sel_chapter_id">
           <button mat-icon-button (click)="goMainItem()">
             <mat-icon>home</mat-icon>
@@ -50,22 +14,22 @@
           <mat-divider></mat-divider>
         </div>
 
-        <div *ngIf="!sel_chapter_id" >
-          <button mat-button class="btn-item" *ngFor="let item of chapters; let i = index" (click)="itemSelect('chapter', item)" >
+        <div fxLayout="column" *ngIf="!sel_chapter_id" >
+          <button fxFlex mat-button class="btn-item" *ngFor="let item of chapters; let i = index" (click)="itemSelect('chapter', item)" >
             <img src="assets/icons/course{{item.id}}.svg"/>
             {{item.name}}
           </button>
         </div>
 
-        <div *ngIf="sel_chapter_id && !sel_unit_id" >
-          <button mat-button class="btn-item" *ngFor="let item of units; let i = index" (click)="itemSelect('unit',item)" >
+        <div fxLayout="column" *ngIf="sel_chapter_id && !sel_unit_id" >
+          <button fxFlex mat-button class="btn-item" *ngFor="let item of units; let i = index" (click)="itemSelect('unit',item)" >
             <img src="assets/icons/course{{sel_chapter_id}}.svg"/>
             {{item.name}}
           </button>
         </div>
 
-        <div *ngIf="sel_chapter_id && sel_unit_id" >
-          <button mat-button class="btn-item" *ngFor="let item of lessons; let i = index" (click)="itemSelect('lesson',item)" >
+        <div fxLayout="column" *ngIf="sel_chapter_id && sel_unit_id" >
+          <button fxFlex mat-button class="btn-item" *ngFor="let item of lessons; let i = index" (click)="itemSelect('lesson',item)" >
             <img src="assets/icons/course{{sel_chapter_id}}.svg"/>
             {{item.name}}
           </button>
@@ -73,10 +37,19 @@
 
       </div>
 
-      <div fxFlex="50" class="topic" #notbookarea>
+      <div fxFlex="70" class="topic" #notbookarea>
         <div class="notebook-charts"><P i18n="Notebook text@@ntbkParaTxt2">Notes</P>
-          <div id="my-notetextbox-maindiv">
-            <editor apiKey="wzpc3uhpsex5vhyo1uxot5x4botnr80hsumjdbql3k2s8yfb" id='my-notetextbox'></editor>
+          <div id="my-notetextbox-maindiv" *ngIf="editorLoaded">
+            <editor 
+            id='my-notetextbox' [(ngModel)]="editorDataModel" (onChange)="onEditorChange($event)"
+            [init]="{
+              plugins: 'lists advlist link paste table',
+              toolbar: 'undo redo | bold italic | bullist numlist outdent indent',
+              menubar: false,
+              statusbar: false
+            }"
+            apiKey="wzpc3uhpsex5vhyo1uxot5x4botnr80hsumjdbql3k2s8yfb" 
+            ></editor>
           </div>
 
           <div class="text-editor-blank" id="empty-notes" *ngIf="!editorLoaded">

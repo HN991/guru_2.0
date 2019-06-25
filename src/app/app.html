@@ -8,18 +8,18 @@
     </app-header-comp>
 
     <mat-sidenav-container fxFlex>
-        <mat-sidenav *ngIf="userLoggerd === true" #sidenav mode="side">
-            <app-home-sidebar #sidebar (callBack)="handleSideBarCallbackEvent($event)"></app-home-sidebar>
+        <mat-sidenav #sidenavRight *ngIf="userLoggerd === true"
+            mode="over" align="end" class="right-side-nav">
+            <app-bookmarks *ngIf="rightSideNavItem == 'bookmark'" (callBack)="headerCallBack($event)"></app-bookmarks>
+            <!-- <app-tags *ngIf="rightSideNavItem == 'tag'" (callBack)="headerCallBack($event)"></app-tags> -->
+            <app-search *ngIf="rightSideNavItem == 'search'" (callBack)="headerCallBack($event)"></app-search>
         </mat-sidenav>
+        <!-- <mat-sidenav *ngIf="userLoggerd === true" #sidenav mode="side">
+            <app-home-sidebar #sidebar (callBack)="handleSideBarCallbackEvent($event)"></app-home-sidebar>
+        </mat-sidenav> -->
         <div class="background">
             <router-outlet></router-outlet>
         </div>
-        <mat-sidenav #sidenavRight *ngIf="userLoggerd === true" position="end"
-            mode="over" align="end" class="right-side-nav">
-            <app-bookmarks *ngIf="rightSideNavItem == 'bookmark'" (callBack)="headerCallBack($event)"></app-bookmarks>
-            <app-tags *ngIf="rightSideNavItem == 'tag'" (callBack)="headerCallBack($event)"></app-tags>
-            <app-search *ngIf="rightSideNavItem == 'search'" (callBack)="headerCallBack($event)"></app-search>
-        </mat-sidenav>
     </mat-sidenav-container>
   </div>
 </div>

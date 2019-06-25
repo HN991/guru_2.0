@@ -46,6 +46,7 @@ export class AllLessonsDialogComponent implements OnInit {
   }
 
   lessonSelect(lesson:any){
+    this.dialogRef.close();
     this.router.navigate(['lesson', this.sel_chapter_id, this.sel_chapter_id, lesson.id ]);
   }
 

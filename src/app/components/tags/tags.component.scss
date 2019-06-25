@@ -36,25 +36,7 @@
     margin-left: 10px;
     margin-right: 10px
   }
-  /deep/.td-expansion-content{
-    background-color: white;
-  }
-  /deep/ .td-expansion-label {
-    width: 100%;
-    p{
-      max-width: 220px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-  }    
-  hr {
-    margin: 15px -15px;
-  }
-
-  /deep/ .mat-expansion-panel-header-content {
-    height: 60px !important;
-  }
-
+  
   .tag-tab {
     margin-bottom: 12px;
     padding-bottom: 1px;
@@ -93,5 +75,10 @@
       left: 10px;
       color: #FFFFFF;
     }
+  }
+
+  .selected-tag{
+    background-color: rgb(255, 179, 0);
+    border-radius: 30px;
   }
 }
