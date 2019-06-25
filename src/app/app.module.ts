@@ -38,7 +38,6 @@ import { SidebarComponent } from './components/sidebar/sidebar.component';
 import { BookmarksComponent } from './components/bookmarks/bookmarks.component';
 import { AddDialogComponent } from './components/bookmarks/service/add-dialog/add-dialog.component';
 import { DatatestComponent } from './datatest/datatest.component';
-import { TagsComponent } from './components/tags/tags.component';
 import { TagsAddComponent } from './components/tags/service/tags-add-dialog/tags-add/tags-add.component';
 import { TagsService } from './components/tags/service/tags-add-dialog.service';
 import { DirectivesModule } from './directives/directives.module';
@@ -127,7 +126,6 @@ import { AllLessonsDialogComponent } from './all-lessons-dialog/all-lessons-dial
       BookmarksComponent,
       AddDialogComponent,
       DatatestComponent,
-      TagsComponent,
       TagsAddComponent,
       AlertDialogComponent,
       AlertProgressComponent,

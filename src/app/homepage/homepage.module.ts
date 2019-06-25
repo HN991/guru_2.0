@@ -21,6 +21,7 @@ import { ActivateService } from './activate/activate.service';
 import { HttpClientModule } from '@angular/common/http';
 
 import { MatInputModule, MatIconModule, MatButtonModule, MatButtonToggleModule, MatTooltipModule, MatFormFieldModule, MatCheckboxModule, MatCardModule, MatGridListModule, MatExpansionModule } from '@angular/material';
+import { TagsComponent } from '../components/tags/tags.component';
 
 @NgModule({
   imports: [
@@ -51,6 +52,7 @@ import { MatInputModule, MatIconModule, MatButtonModule, MatButtonToggleModule, 
     ItemComponent,
     LessonItemComponent,
     ActivateComponent,
+    TagsComponent,
   ],
   providers: [
     IconService,

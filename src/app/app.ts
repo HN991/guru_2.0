@@ -425,7 +425,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
 
   headerCallBack(ev) {
     console.log(ev)
-    if (ev == 'home') {
+      if (ev == 'home') {
       this.sidebar.openChaptersPanel();
     } else if (ev == 'bookmark') {
       const bookmark_data = this.currentPage.getBookMark();
@@ -438,8 +438,10 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
       this.rightSideNavItem = 'search';
       this.sidenavRight.open();
     } else if (ev == 'show_tags') {
-      this.rightSideNavItem = 'tag';
-      this.sidenavRight.open();
+      //this.rightSideNavItem = 'tag';
+      //this.sidenavRight.open();
+      this.sidenavRight.close();
+      this.router.navigate(['home/tags']);
     } else if (ev == 'hide_bookmarks') {
       this.sidenavRight.close();
     } else if (ev == 'menu_settings') {

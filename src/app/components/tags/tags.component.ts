@@ -5,6 +5,7 @@ import { Router, ActivatedRoute, Params } from '@angular/router';
 import { UserdbService } from '../../services/userdb.service';
 import { AlertService } from '../../services/alert/alert.service';
 import { MessageService } from '../../services/message.service';
+import { PageService } from '../../services/page.service';
 
 @Component({
   selector: 'app-tags',
@@ -17,12 +18,13 @@ export class TagsComponent  {
   @Output() callBack: EventEmitter<any> = new EventEmitter();
   subscriptions = [];
   alltags = [];
-  selecttag: any = [];
+  selecttag: any;
   selecttagindex: number;
 
   constructor(
     private tagsService: TagsService,
     private router: Router,
+    private pageService: PageService,
     private changeRef: ChangeDetectorRef,
     public messageService: MessageService
   ) {
@@ -33,30 +35,37 @@ export class TagsComponent  {
         this.changeRef.markForCheck();
       })
     );
+
+    this.pageService.updatePageTitle(this.messageService.get('my_tags'));
   }
 
   ngAfterViewInit() {
   }
 
-  remove(tagid, index: number) {
-    this.tagsService.remove(tagid, index);
+  remove(index: number) {
+    this.tagsService.remove(this.selecttag.id, index);
+    this.changeRef.markForCheck();
   }
 
-  removetag(k) {
-    this.selecttag = this.alltags[k];
+  removetag(tag) {
     if (this.selecttag.link !== undefined && this.selecttag.link.length > 0) {
       AlertService.alert('', this.messageService.get('delete_confirmation'),
         [AlertService.BTN_YES, AlertService.BTN_NO]).then(rep => {
-          if (rep == AlertService.BTN_YES) { this.tagsService.removetag(this.selecttag); }
+          if (rep == AlertService.BTN_YES) { 
+            this.tagsService.removetag(this.selecttag); 
+            this.changeRef.markForCheck();
+          }
         });
     } else {
       this.tagsService.removetag(this.selecttag);
     }
+    this.changeRef.markForCheck();
   }
 
   selectTag(index) {
     this.selecttagindex = index;
     this.selecttag = this.alltags[index];
+    this.changeRef.markForCheck();
   }
 
   goto(index: number) {
