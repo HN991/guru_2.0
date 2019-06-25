@@ -7,15 +7,6 @@
   </div>
 
   <div class="tags" *ngIf="selecttag" fxFlex fxLayout="column">
-    <!-- <mat-expansion-panel *ngFor="let tag of alltags ; let k =index" tapSound="button" class="tag-tab"
-    [expanded]="k == selecttagindex" (open)="selectTag(k)" [style.backgroundColor]="tag.color">
-        <ng-template mat-expansion-panel-label>
-          <p>{{tag._id}}
-          </p>
-            <i class="remove-icon material-icons" (click)="removetag(k)" >delete_forever</i>
-        </ng-template>
-    </mat-expansion-panel> -->
-
     <div class="selected-tag" fxFlex>
       <div class="tag-name"><p>{{selecttag._id}}</p></div>
       <div class="remove-icon" (click)="removetag(i)"><i class="material-icons">highlight_off</i></div>
