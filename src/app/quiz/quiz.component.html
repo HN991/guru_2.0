@@ -8,6 +8,13 @@
                     <mat-spinner [ngClass]="{'hidden':loaded}"></mat-spinner>
 
                     <div id="view-wrapper" [ngClass]="{'hidden':!loaded || showResult}">
+                      <div flex layout="row">
+
+                        <div flex="60">
+
+                        </div>
+
+                      </div>
                         <quiz-header #header (callBack)="headerCallBack($event)"></quiz-header>
                         <quiz-view #view [question]="question" (callBack)="viewCallBack($event)"></quiz-view>
 

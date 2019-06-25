@@ -1,4 +1,4 @@
-<div id="st-heade" >
+<div id="st-heade">
 
   <mat-toolbar [ngClass]="{'large':largeHeader}">
     <mat-toolbar-row class="toolbar1" layout="row" [ngClass]="{'shadow':largeHeader}">
@@ -10,9 +10,13 @@
       </button>
 
       <button mat-icon-button *ngIf="current_page!='home'" (click)="showMenu()" tapSound="lesson"
-              matTooltip="{{messageService.get('menu')}}"><mat-icon class="primary-color">menu</mat-icon></button>
+              matTooltip="{{messageService.get('menu')}}">
+        <mat-icon class="primary-color">menu</mat-icon>
+      </button>
       <button mat-icon-button *ngIf="current_page!='home'" (click)="back()" tapSound="lesson"
-              matTooltip="{{messageService.get('chevron_left')}}"><mat-icon class="primary-color">arrow_back</mat-icon></button>
+              matTooltip="{{messageService.get('chevron_left')}}">
+        <mat-icon class="primary-color">arrow_back</mat-icon>
+      </button>
 
       <div class="breadcrumb">
         <div *ngIf="breadCrumb">
@@ -20,8 +24,11 @@
           <p *ngIf="breadCrumb.length > 0" class="breadcrumb_title">
             <!-- routerLink="{{crumb.url}}" routerLinkActive="active"  -->
             <a *ngFor="let crumb of breadCrumb; let i = index" (click)="popLessonPanel(crumb.url)"
-               tapSound="lesson" class="pagetitle-link"> <img *ngIf="c_chapter" src="assets/icons/course{{c_chapter}}.svg"/> {{crumb.name}}<span
-              *ngIf="i<breadCrumb.length-1"> <i class="material-icons" style="vertical-align: middle; font-size: 18px">keyboard_arrow_right</i> </span></a>
+               tapSound="lesson" class="pagetitle-link"> <img *ngIf="c_chapter"
+                                                              src="assets/icons/course{{c_chapter}}.svg"/>
+              {{crumb.name}}<span
+                *ngIf="i<breadCrumb.length-1"> <i class="material-icons"
+                                                  style="vertical-align: middle; font-size: 18px">keyboard_arrow_right</i> </span></a>
           </p>
         </div>
       </div>
@@ -63,7 +70,8 @@
       <span flex class="left-button">
         <span *ngIf="c_lesson !== undefined">
           <button mat-icon-button (click)="gotoExam()" tapSound="lesson"
-                  matTooltip="{{messageService.get('quiz')}}" matTooltipPosition="right"><img src="assets/icons/s_test.png"/></button>
+                  matTooltip="{{messageService.get('quiz')}}" matTooltipPosition="right"><img
+            src="assets/icons/s_test.png"/></button>
           <button mat-icon-button (click)="gotoLesson()" tapSound="lesson"
                   matTooltip="{{messageService.get('lesson_unit')}}" matTooltipPosition="right"><img
             src="assets/icons/s_lesson-section.png"/></button>
@@ -138,19 +146,24 @@
       <span flex *ngIf="largeHeader" id="extra-buttons">
           <!-- <button mat-icon-button *ngIf="this.current_page == 'lesson'" (click)="overlayNotepad()" tapSound="lesson" matTooltip="Overlay Notepad"><mat-icon class="tc-blue-500" svgIcon="tb_overlay"></mat-icon></button> -->
 
-          <button mat-icon-button (click)="tags()" tapSound="lesson" matTooltip="{{messageService.get('add_tags')}}"><mat-icon
-            class="primary-color" svgIcon="tb_tags"></mat-icon></button>
+          <button mat-icon-button (click)="tags()" tapSound="lesson" matTooltip="{{messageService.get('add_tags')}}">
+
+            <mat-icon class="primary-color" svgIcon="tb_tags"></mat-icon>
+
+          </button>
 
           <button mat-icon-button (click)="bookmark()" tapSound="lesson"
                   matTooltip="{{messageService.get('add_bookmark')}}"><mat-icon class="primary-color"
-                                                                              svgIcon="tb_bookmark"></mat-icon></button>
+                                                                                svgIcon="tb_bookmark"></mat-icon></button>
 
-          <button mat-icon-button *ngIf="showAddNote" (click)="textbook()" tapSound="lesson" matTooltip="{{messageService.get('add_note')}}"><mat-icon
+          <button mat-icon-button *ngIf="showAddNote" (click)="textbook()" tapSound="lesson"
+                  matTooltip="{{messageService.get('add_note')}}"><mat-icon
             class="primary-color" svgIcon="tb_notebook"></mat-icon></button>
-          <!--<button mat-icon-button (click)="home()"><mat-icon class="tc-blue-500">local_offer</mat-icon></button>
-          <button mat-icon-button (click)="home()"><mat-icon class="tc-blue-500">subject</mat-icon></button>
-          <button mat-icon-button (click)="home()"><mat-icon class="tc-blue-500">book</mat-icon></button>
-          <button mat-icon-button (click)="home()"><mat-icon class="tc-blue-500">insert_drive_file</mat-icon></button>-->
+
+        <!--<button mat-icon-button (click)="home()"><mat-icon class="tc-blue-500">local_offer</mat-icon></button>
+        <button mat-icon-button (click)="home()"><mat-icon class="tc-blue-500">subject</mat-icon></button>
+        <button mat-icon-button (click)="home()"><mat-icon class="tc-blue-500">book</mat-icon></button>
+        <button mat-icon-button (click)="home()"><mat-icon class="tc-blue-500">insert_drive_file</mat-icon></button>-->
       </span>
     </mat-toolbar-row>
 

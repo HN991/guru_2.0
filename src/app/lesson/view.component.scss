@@ -30,6 +30,15 @@
     }
   }
 
+  #extra-buttons {
+    .sub_extrabtn {
+      line-height: 0;
+      width: 34px;
+      height: 34px;
+      margin-right: 25px;
+
+    }
+  }
 
 }
 
@@ -42,8 +51,17 @@
   border-radius: 50% !important;
   background-color: transparent;
   box-shadow: none;
-  margin: -10px;
+  //margin: -10px;
+  width: 34px;
+  height: 34px;
   z-index: 9999;
+
+  /deep/ .mat-icon{
+    height: 24px;
+    width: 24px;
+    font-size: 20px !important;
+  }
+
   .full {
 
   }
@@ -56,7 +74,7 @@
   position: relative;
 
   #title {
-   margin: 20px 0;
+    margin: 20px 0;
   }
 
   &.normal {
@@ -68,11 +86,13 @@
   }
 
   .view-wrapper {
-    height: 100%;
-    background-color: white;
-    position: relative;
-    display: flex;
-    align-items: center;
+    //height: 100%;
+    //background-color: white;
+    //position: relative;
+    //display: flex;
+    //align-items: center;
+    margin: 4em 0;
+    width: 97%;
 
     .not-found {
       position: absolute;

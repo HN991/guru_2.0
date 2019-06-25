@@ -123,12 +123,17 @@
       background: #ECEFF1;
       border-radius: 5px;
       margin: 0 10px;
+      width: 200px;
       .unit_name {
         margin: 0;
       }
       &:hover {
         background-color: #3C4795 !important;
         color: #ffffff;
+      }
+     /deep/ .mat-button-wrapper {
+        white-space: normal;
+        line-height: 1;
       }
     }
   }

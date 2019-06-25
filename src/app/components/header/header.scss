@@ -60,7 +60,12 @@
       height: 12px;
     }
 
-    .page_title, .breadcrumb_title {
+    .page_title {
+      font-size: 22px;
+      color: #3C4795;
+      text-align: center;
+    }
+    .breadcrumb_title {
       margin: 0;
       color: #424242;
       font-size: 0.8em;
@@ -77,13 +82,13 @@
       }
     }
 
-    .breadcrumb{
-      .breadcrumb_title{
+    .breadcrumb {
+      .breadcrumb_title {
         text-align: left;
-        img{
+        img {
           display: inline-flex;
         }
-        a{
+        a {
           display: inline-flex;
           padding-top: 10px;
         }
@@ -147,7 +152,7 @@
       * {
         transition: none;
       }
-      img{
+      img {
         height: 40px;
         width: auto;
         display: inline;
@@ -183,6 +188,7 @@
         border-radius: 50% !important;
       }
     }
+
     #extra-buttons {
       text-align: right;
       padding-right: 10px;
@@ -195,6 +201,7 @@
         border-radius: 50% !important;
       }
     }
+
     #optionButtons {
       .mat-select {
         /deep/ .mat-select-trigger {
@@ -275,7 +282,6 @@
     color: #ffffff;
   }
 }
-
 
 input[type=search] {
   width: 130px;
