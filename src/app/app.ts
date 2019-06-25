@@ -184,12 +184,14 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
       LogginService.loginAsGuest();
     });
 
-
     document.addEventListener('deviceready', onDeviceReady, false);
     function onDeviceReady() {
       const nav: any = navigator;
       nav.splashscreen.hide();
     }
+
+    this.sidenav.close();
+
 
     // Registering messageing service
     /*     console.log('Registering messageing service');
@@ -389,7 +391,6 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
       })
     );
 
-    this.sidenav.close();
     this.subscriptions.push(
       this.pageService.route.subscribe(
       (val: any) => {

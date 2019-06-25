@@ -5,6 +5,7 @@ import { LoginComponent } from './login/login.component';
 import { PouchDBService } from '../services/pouchdbservice.service';
 import { LogginService } from '../services/loggin.service';
 import { CommonUserSettingsService } from '../services/common-user-settings.service';
+import { FlexLayoutModule } from '@angular/flex-layout';
 
 import { UserLoginRoutingModule } from './user.routing';
 import { DirectivesModule } from '../directives/directives.module';
@@ -16,6 +17,7 @@ import { MatInputModule, MatIconModule, MatButtonModule, MatButtonToggleModule, 
     CommonModule,
     UserLoginRoutingModule,
     // MaterialModule,
+    FlexLayoutModule,
     
     MatButtonModule, 
     MatButtonToggleModule, 

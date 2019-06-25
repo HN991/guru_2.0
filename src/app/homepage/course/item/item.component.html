@@ -2,7 +2,7 @@
   <span *ngFor="let unit of units">
     <mat-grid-tile *ngIf="unit">
 
-      <button mat-raised-button flex (click)="unitClick(unit.id)" class="btn-unit" tapSound="button">
+      <button mat-raised-button fxFlex (click)="unitClick(unit.id)" class="btn-unit" tapSound="button">
         <mat-icon class="svg mat-45 gray" svgIcon="uniticon"></mat-icon>
         <p>{{unit.name}}</p>
         <span class="item-progress">

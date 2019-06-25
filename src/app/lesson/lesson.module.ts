@@ -1,5 +1,6 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { FlexLayoutModule } from '@angular/flex-layout';
 
 import { LessonRoutingModule }        from './lesson.routing.module';
 import { ViewComponent }        from './view.component';
@@ -40,6 +41,7 @@ import { MatDialogModule, MatSidenavModule, MatListModule, MatInputModule, MatOp
     CommonModule,
     // MaterialModule,
       MatDialogModule,
+      FlexLayoutModule,
       MatSidenavModule, 
       MatListModule, 
       MatInputModule, 

@@ -1,9 +1,6 @@
 <div class="home-lessoninfo">
 
-  <!-- <div class="lesson-info-header">
-    <h3 class="mat-headline primary-color" *ngIf="data">{{data.name}}</h3>
-  </div> -->
-  <div layout="row" class="header_btnrow">
+  <div fxLayout="row" class="header_btnrow">
     <button mat-button class="subject_btn" *ngFor="let unit of chapter.units; let i = index"
             (click)="unitSelect(unit.id)">
       <img src="assets/icons/course{{chapter.id}}.svg"/>
@@ -13,31 +10,31 @@
 
 
   <mat-card class="main-card">
-    <div layout="row">
-      <div flex="50">
+    <div fxLayout="row">
+      <div fxFlex="50" fxLayout="column">
 
-      <span *ngIf="isActivated">
+        <span *ngIf="isActivated">
 
-        <button mat-raised-button class="optionBtn" *ngIf="data"
-            (click)="lessonExam()" tapSound="button">
-          <img src="assets/icons/lesson-info-header/gotoexam.png" />
-           <span  i18n="Paragraph text@@crsParaTxt1">Quiz</span>
-        </button>
+          <button mat-raised-button class="bgc-gray-300" *ngIf="data"
+              (click)="lessonExam()" tapSound="button">
+            <img src="assets/icons/main_exam.svg" style="width: 72px; float: left">
+            <p class="mobile-hide" i18n="Paragraph text@@crsParaTxt1" style="line-height: 40px;">Quiz</p>
+          </button>
+          
+          <button mat-raised-button class="text-upper optionBtn" (click)="startShortNote()" tapSound="button">
+          <img src="assets/icons/lesson-info-header/short_notes.png" />
+          <span class="mobile-hide" i18n="Span text@@spanUnitShrtNtTxt">Short Note </span>
+          </button>
 
-        <button mat-raised-button class="optionBtn" (click)="startShortNote()" tapSound="button">
-        <img src="assets/icons/lesson-info-header/short_notes.png" />
-        <span i18n="Span text@@spanUnitShrtNtTxt">Short Note </span>
-        </button>
+          <button class="optionBtn" mat-raised-button
+                  [disabled]="activity_disabled"
+                  [ngClass]="{'disabled':activity_disabled}"
+                  (click)="activity_disabled ? dummy() : startActivities()" tapSound="button">
+            <img src="assets/icons/lesson-info-header/activites.png"/>
+            <span class="btn_tittle" i18n="Span text@@spanUnitActvtTxt">Activity</span>
+          </button>
 
-        <button class="optionBtn" mat-raised-button
-                [disabled]="activity_disabled"
-                [ngClass]="{'disabled':activity_disabled}"
-                (click)="activity_disabled ? dummy() : startActivities()" tapSound="button">
-          <img src="assets/icons/lesson-info-header/activites.png"/>
-          <span class="btn_tittle" i18n="Span text@@spanUnitActvtTxt">Activity</span>
-        </button>
-
-      </span>
+        </span>
 
         <span *ngIf="!isActivated">
         <button mat-raised-button class="bgc-gray-300 enroll-btn" *ngIf="data"
@@ -47,11 +44,12 @@
           {{data.price}}
           <span>Enroll now</span>
         </button>
-      </span>
+        </span>
 
         <div class="lessonItem">
           <home-lesson-item #lessonitem
                             [lessons]="lessons"
+                            [chapter_id]="chapter_id"
                             [selected]="selectedLessonId"
                             [isUnitActive]="isActivated"
                             (itemClick)="LessonItemClicked($event)"
@@ -60,10 +58,10 @@
 
       </div>
 
-      <div class="button-container" flex="50">
+      <div class="button-container" fxFlex="50" fxLayout="column" >
 
         <!--Exams-->
-        <div class="button-wrap" flex>
+        <div class="button-wrap" fxFlex>
           <button mat-raised-button class="text-upper" (click)="startExam()" tapSound="button">
             <img src="assets/icons/test.png"/>
             <!--<img *ngIf="SVGRect == 'undefined'" src="assets/icons/test.gif" />
@@ -75,7 +73,7 @@
         <!-- end exam -->
 
         <!--Lesson-->
-        <div class="button-wrap" flex>
+        <div class="button-wrap" fxFlex>
           <button mat-raised-button class="text-upper" (click)="startLesson()" tapSound="button">
             <img src="assets/icons/lesson-section.png"/>
             <!--<img *ngIf="SVGRect == 'undefined'" src="assets/icons/lesson-section.gif" />
@@ -86,7 +84,7 @@
         <!--end Lesson-->
 
         <!--Activity-->
-        <div class="button-wrap" flex>
+        <div class="button-wrap" fxFlex>
           <button mat-raised-button class="text-upper"
                   [ngClass]="{'disabled': selected_lesson && selected_lesson.disabled}"
                   [disabled]="selected_lesson && selected_lesson.disabled"

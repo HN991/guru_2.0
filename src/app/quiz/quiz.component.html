@@ -1,8 +1,8 @@
 <div id="view"  ng>
-    <div flex layout="row">
+    <div fxFlex fxLayout="row">
 
-        <!--<span flex="10" flex-xs="5"></span>-->
-        <div flex="100" flex-xs="100" id="slide-view" class="slide-view" [ngClass]="{'started':!showResult}">
+        <!--<span fxFlex="10" flex-xs="5"></span>-->
+        <div fxFlex="100" flex-xs="100" id="slide-view" class="slide-view" [ngClass]="{'started':!showResult}">
             <span [ngClass]="{'hidden':reviewStarted == true}">
                 <div [ngClass]="{'hidden':dataFound == false}" style="padding-bottom: 4%;">
                     <mat-spinner [ngClass]="{'hidden':loaded}"></mat-spinner>
@@ -20,7 +20,7 @@
 
                         <br/>
                         <div id="actions" style="text-align: center; width: 80%; margin-left: 10%">
-                            <button flex="70" *ngIf="reviewMode == false" mat-raised-button primary id="submit"
+                            <button fxFlex="70" *ngIf="reviewMode == false" mat-raised-button primary id="submit"
                             class="btn primary-btn" (click)="submitAnswer()" tapSound="button" i18n="Submit button text@@quizMainSubmitTxt">Confirm</button>
                         </div>
                     </div>
@@ -34,7 +34,7 @@
                                 </div>
                             </div>
                             <p id="marks"><span i18n="Result header text@@quizMainParaRes">Your Marks</span> : {{resultsData.percentage}}%</p>
-                            <div *ngIf="unitFeedBack.length > 0" flex>
+                            <div *ngIf="unitFeedBack.length > 0" fxFlex>
                                 <!-- Unit buttons -->
                                 <button mat-raised-button flex
                                 *ngFor="let unit of unitFeedBack"
@@ -51,7 +51,7 @@
                                 </span>
                                 </button>
                             </div>
-                            <div *ngIf="chapterFeedBack.length > 0" flex>
+                            <div *ngIf="chapterFeedBack.length > 0" fxFlex>
                                 <!-- Unit buttons -->
                                 <div *ngFor="let chap of chapterFeedBack; let i = index"
                                     style="padding: 0 0 0 2%; display: inline-block;" [style.width]="chapflexwidth" >
@@ -100,7 +100,7 @@
             </span>
 
         </div>
-        <!--<span flex="10" flex-xs="5"></span>-->
+        <!--<span fxFlex="10" flex-xs="5"></span>-->
 
     </div>
 </div>

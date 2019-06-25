@@ -23,17 +23,10 @@
             "styles": [
               "src/styles.scss",
               "node_modules/videogular2/fonts/videogular.css",
-              "node_modules/@covalent/core/common/platform.scss",
               "node_modules/dragula/dist/dragula.css"
             ],
             "scripts": [
               "node_modules/jquery/dist/jquery.min.js",
-              "node_modules/tinymce/tinymce.js",
-              "node_modules/tinymce/themes/silver/theme.js",
-              "node_modules/tinymce/plugins/link/plugin.js",
-              "node_modules/tinymce/plugins/paste/plugin.js",
-              "node_modules/tinymce/plugins/table/plugin.js",
-              "node_modules/tinymce/plugins/advlist/plugin.js",
               "node_modules/blueimp-canvas-to-blob/js/canvas-to-blob.min.js"
             ]
           },
@@ -179,18 +172,11 @@
             "tsConfig": "src/tsconfig.spec.json",
             "scripts": [
               "node_modules/jquery/dist/jquery.min.js",
-              "node_modules/tinymce/tinymce.js",
-              "node_modules/tinymce/themes/silver/theme.js",
-              "node_modules/tinymce/plugins/link/plugin.js",
-              "node_modules/tinymce/plugins/paste/plugin.js",
-              "node_modules/tinymce/plugins/table/plugin.js",
-              "node_modules/tinymce/plugins/advlist/plugin.js",
               "node_modules/blueimp-canvas-to-blob/js/canvas-to-blob.min.js"
             ],
             "styles": [
               "src/styles.scss",
               "node_modules/videogular2/fonts/videogular.css",
-              "node_modules/@covalent/core/common/platform.scss",
               "node_modules/dragula/dist/dragula.css"
             ],
             "assets": [

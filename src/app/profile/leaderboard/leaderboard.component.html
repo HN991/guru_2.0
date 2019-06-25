@@ -1,12 +1,12 @@
 <div id="leaderboard" style="display: inline">
 
   <mat-card class="leaderboard-components">
-    <div layout="row">
-      <div flex="30">
+    <div fxLayout="row">
+      <div fxFlex="30">
         <div class='student-place'>1 <a style="margin-left: -10px; font-size: 18px;">st</a></div>
         <div class="user-pic"><img id="profilePicture" [src]="sanitizer.bypassSecurityTrustUrl(user.image)"/></div>
       </div>
-      <div flex="70" style="    padding-bottom: 5px;">
+      <div fxFlex="70" style="    padding-bottom: 5px;">
         <p class="user-name"> {{user ? user.fullName : ''}}</p>
         <p class="user-point"> {{points}} Points </p>
 

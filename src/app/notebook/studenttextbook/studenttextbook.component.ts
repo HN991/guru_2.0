@@ -5,16 +5,16 @@ import { StudenttextbookDBService }  from '../../services/studenttextbook.dbserv
 
 import { UserdbService } from '../../services/userdb.service';
 
-import 'tinymce';
+/* import 'tinymce';
 import 'tinymce/themes/silver';
 import 'tinymce/plugins/link';
 import 'tinymce/plugins/paste';
 import 'tinymce/plugins/table';
-import 'tinymce/plugins/advlist';
+import 'tinymce/plugins/advlist'; */
 
 import { MessageService} from '../../services/message.service';
 
-declare var tinymce: any;
+//declare var tinymce: any;
 
 @Component({
   selector: 'app-textbook',
@@ -103,7 +103,7 @@ export class StudenttextbookComponent implements OnInit {
   private addeditor() {
     console.log(this.getdataTextbook.data);
     StudenttextbookDBService.studentTextBook$.emit(true);
-    tinymce.init({
+    /* tinymce.init({
       selector: '#my-notetextbox',
       skin_url: 'assets/skins/lightgray',
       width: '95vw',
@@ -120,12 +120,12 @@ export class StudenttextbookComponent implements OnInit {
 
       },
     });
-    tinymce.activeEditor.setContent(this.getdataTextbook.data);
+    tinymce.activeEditor.setContent(this.getdataTextbook.data); */
     this.changeRef.markForCheck();
   }
   ngOnDestroy() {
     this.savenotebook()
-    tinymce.remove(this.editor);
+    //tinymce.remove(this.editor);
     StudenttextbookDBService.studentTextBook$.emit(false);
   }
 

@@ -1,7 +1,7 @@
 <div id="st-heade">
 
   <mat-toolbar [ngClass]="{'large':largeHeader}">
-    <mat-toolbar-row class="toolbar1" layout="row" [ngClass]="{'shadow':largeHeader}">
+    <mat-toolbar-row class="toolbar1" fxLayout="row" [ngClass]="{'shadow':largeHeader}">
 
       <button mat-icon-button *ngIf="current_page=='home'" (click)="switchView()" tapSound="lesson"
               [matTooltip]="view?messageService.get('view_list'):messageService.get('view_module')"
@@ -67,7 +67,7 @@
 
     <mat-toolbar-row *ngIf="true == false" class="toolbar2" [ngClass]="{'in':largeHeader}">
 
-      <span flex class="left-button">
+      <span fxFlex class="left-button">
         <span *ngIf="c_lesson !== undefined">
           <button mat-icon-button (click)="gotoExam()" tapSound="lesson"
                   matTooltip="{{messageService.get('quiz')}}" matTooltipPosition="right"><img
@@ -85,7 +85,7 @@
         </span>
       </span>
 
-      <span flex id="optionButtons">
+      <span fxFlex id="optionButtons">
         <div *ngIf="current_page === 'textbook' || current_page === 'shortnote'|| overlayNotpadst === true">
           <!-- <mat-select #colorselect floatPlaceholder="never" [(ngModel)]="color" class="header-select-color"
                       tapSound="lesson">
@@ -143,7 +143,7 @@
         </div>
       </span>
 
-      <span flex *ngIf="largeHeader" id="extra-buttons">
+      <span fxFlex *ngIf="largeHeader" id="extra-buttons">
           <!-- <button mat-icon-button *ngIf="this.current_page == 'lesson'" (click)="overlayNotepad()" tapSound="lesson" matTooltip="Overlay Notepad"><mat-icon class="tc-blue-500" svgIcon="tb_overlay"></mat-icon></button> -->
 
           <button mat-icon-button (click)="tags()" tapSound="lesson" matTooltip="{{messageService.get('add_tags')}}">

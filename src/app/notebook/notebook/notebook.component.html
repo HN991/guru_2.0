@@ -1,78 +1,10 @@
 <div id="notebook" layout="column">
   <mat-card>
-    <div layout="row" style="display: flex; height: 100%">
+    <div fxLayout="row" style="display: flex; height: 100%">
 
-      <div flex="38" class="mylessons">
+      <div fxFlex="20" class="mylessons">
 
-        <!-- <div class="topic mylesson-div"><p i18n="Notebook text@@ntbkParaTxt1">My Lessons</p>  <i
-          class="material-icons download-icon" tapSound="button" (click)="download()">file_download</i>
-
-        </div> -->
-
-        <!--<div layout="row" style="height: 100%;">-->
-        <!--<div flex="100" class="main-lesson" style="overflow: hidden;overflow-y: auto;">-->
-        <!--<mat-list tapSound="button">-->
-        <!--<span *ngFor="let chapter of chapters; let i=index">-->
-        <!--<mat-list-item *ngIf="chapter !== undefined" (click)="chapterClick(chapter.id)"-->
-        <!--[ngClass]="{'clicked': chapter.id == chapterid}">-->
-        <!--<P style="vertical-align: middle; display: inline-table;">{{chapter.id}}. &nbsp;</P> <P>{{chapter.name}}</P></mat-list-item>-->
-        <!--</span>-->
-        <!--</mat-list>-->
-        <!--</div>-->
-        <!--<div flex="100" class="main-lesson" style="overflow: hidden;overflow-y: auto;">-->
-        <!--<mat-list tapSound="button">-->
-        <!--<span *ngFor="let unit of units; ">-->
-        <!--<mat-list-item *ngIf="unit !== undefined" (click)="unitClick(unit.id)"-->
-        <!--[ngClass]="{'clicked': unit.id == unitid}">-->
-        <!--<p> {{unit.name}}</p></mat-list-item>-->
-        <!--</span>-->
-        <!--</mat-list>-->
-        <!--</div>-->
-        <!--<div flex="100" class="sub-lessons" style="overflow: hidden;overflow-y: auto;">-->
-        <!--<mat-list tapSound="button">-->
-        <!--<span *ngFor="let lesson of lessons;">-->
-        <!--<mat-list-item *ngIf="lesson !== undefined" (click)="lessonClick(lesson.id)"-->
-        <!--[ngClass]="{'clicked': lesson.id == lessonid}"> <p>{{lesson.name}}</p></mat-list-item>-->
-        <!--</span>-->
-        <!--</mat-list>-->
-        <!--</div>-->
-        <!--</div>-->
-
-        <!--<ul class="cd-accordion-menu">-->
-        <!--<li class="has-children">-->
-        <!--<input type="checkbox" name="group-1" id="group-1" checked>-->
-        <!--<label for="group-1" *ngFor="let chapter of chapters; let i=index">-->
-
-        <!--<span *ngIf="chapter !== undefined" (click)="chapterClick(chapter.id)"-->
-        <!--[ngClass]="{'clicked': chapter.id == chapterid}">-->
-        <!--<P style="vertical-align: middle; display: inline-table;">{{chapter.id}}. &nbsp;</P> <P-->
-        <!--style="display: inline-block">{{chapter.name}}</P></span>-->
-
-        <!--</label>-->
-
-        <!--<ul>-->
-
-        <!--<li class="has-children">-->
-        <!--<input type="checkbox" name="sub-group-1" id="sub-group-1" checked>-->
-
-        <!--<label for="group-1" *ngFor="let unit of units; ">-->
-
-        <!--<span *ngIf="unit !== undefined" (click)="unitClick(unit.id)" [ngClass]="{'clicked': unit.id == unitid}">-->
-        <!--<p> {{unit.name}}</p> </span>-->
-        <!--</label>-->
-
-        <!--<ul>-->
-        <!--<li><a href="#0"></a></li>-->
-        <!--<li><a href="#0">Image</a></li>-->
-        <!--<li><a href="#0">Image</a></li>-->
-        <!--</ul>-->
-        <!--</li>-->
-        <!--</ul>-->
-        <!--</li>-->
-
-        <!--</ul> &lt;!&ndash; cd-accordion-menu &ndash;&gt;-->
-
-        <ul class="cd-accordion-menu">
+        <!-- <ul class="cd-accordion-menu">
           <li class="has-children" *ngFor="let chapter of chapters; let i=index"
               [ngClass]="{'active': chapterid == chapter.id && activeChapter}">
             <input type="checkbox" name="group-1" id="group-1" checked>
@@ -107,15 +39,44 @@
             </ul>
           </li>
 
-        </ul> <!-- cd-accordion-menu -->
+        </ul> -->
+        <div *ngIf="sel_chapter_id">
+          <button mat-icon-button (click)="goMainItem()">
+            <mat-icon>home</mat-icon>
+          </button>
+          <button mat-icon-button (click)="goPrevItem()">
+            <mat-icon>arrow_back</mat-icon>
+          </button>
+          <mat-divider></mat-divider>
+        </div>
+
+        <div *ngIf="!sel_chapter_id" >
+          <button mat-button class="btn-item" *ngFor="let item of chapters; let i = index" (click)="itemSelect('chapter', item)" >
+            <img src="assets/icons/course{{item.id}}.svg"/>
+            {{item.name}}
+          </button>
+        </div>
+
+        <div *ngIf="sel_chapter_id && !sel_unit_id" >
+          <button mat-button class="btn-item" *ngFor="let item of units; let i = index" (click)="itemSelect('unit',item)" >
+            <img src="assets/icons/course{{sel_chapter_id}}.svg"/>
+            {{item.name}}
+          </button>
+        </div>
+
+        <div *ngIf="sel_chapter_id && sel_unit_id" >
+          <button mat-button class="btn-item" *ngFor="let item of lessons; let i = index" (click)="itemSelect('lesson',item)" >
+            <img src="assets/icons/course{{sel_chapter_id}}.svg"/>
+            {{item.name}}
+          </button>
+        </div>
 
       </div>
 
-
-      <div flex="50" class="topic" #notbookarea>
+      <div fxFlex="50" class="topic" #notbookarea>
         <div class="notebook-charts"><P i18n="Notebook text@@ntbkParaTxt2">Notes</P>
           <div id="my-notetextbox-maindiv">
-            <textarea id='my-notetextbox'></textarea>
+            <editor apiKey="wzpc3uhpsex5vhyo1uxot5x4botnr80hsumjdbql3k2s8yfb" id='my-notetextbox'></editor>
           </div>
 
           <div class="text-editor-blank" id="empty-notes" *ngIf="!editorLoaded">
@@ -123,10 +84,7 @@
             <p i18n="Notebook paragraph text@@ntbkParaTxtViewNt">Select the lesson to view the note</p>
           </div>
         </div>
-
       </div>
     </div>
   </mat-card>
-
-
 </div>

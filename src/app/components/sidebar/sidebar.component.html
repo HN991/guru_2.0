@@ -36,7 +36,7 @@
 
     <mat-list id="finalExam" *ngIf="selectedUnit === undefined">
         <mat-list-item>
-            <button mat-raised-button flex matTooltip="{{messageService.get('final_exam')}}"
+            <button mat-raised-button fxFlex matTooltip="{{messageService.get('final_exam')}}"
             matTooltipPosition="above"
             (click)="finalExam()" class="btn-item primary-btn" tapSound="button" style="text-align: left; padding: 0px 15px">
             <mat-icon class="svg mat-15">

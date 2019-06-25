@@ -2,12 +2,12 @@
   <div style="width: 100%; text-align: center;">
     <img src="assets/images/{{image}}.jpg" style="width: 100%; height: auto;" />
   </div>
-  <div style="width: 100%; padding-top: 10px;" layout="row" [ngClass]="{'mobile':isMobile}">
-    <span flex> </span>
-    <span flex>
+  <div style="width: 100%; padding-top: 10px;" fxLayout="row" [ngClass]="{'mobile':isMobile}">
+    <span fxFlex> </span>
+    <span fxFlex>
       <button style="width: 100%;" mat-raised-button (click)="close()" tapSound="button" i18n="Intro button text@@introBtn">Lessons</button>
     </span>
-    <span flex layout-padding>
+    <span fxFlex layout-padding>
       <mat-checkbox #check checked="checked" style="margin-left: 10px;" class="tc-grey-50" i18n="Checkbox text@@introChkBox">Do not show me again</mat-checkbox>
     </span>
   </div>
