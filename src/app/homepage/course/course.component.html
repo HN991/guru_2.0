@@ -22,8 +22,8 @@
   <div id="section2">
     <br>
     <h3 class="mat-headline tc-grey-50" i18n="Header text@@crsHeaderTxt">Lesson sub sections</h3>
-    <div layout="row">
-      <div flex="100">
+    <div fxLayout="row">
+      <div fxFlex="100">
           <home-units-item *ngIf="data"
           [units]="data.units"
           (unitClicked)="showUnit($event)"
@@ -38,11 +38,11 @@
 
     <h3 class="mat-headline tc-grey-50" i18n="Sub-header text@@crsParaTxtSubHed">Learning Outcomes</h3>
 
-    <div layout="row">
-      <div flex="30" *ngIf="poster !== false">
+    <div fxLayout="row">
+      <div fxFlex="30" *ngIf="poster !== false">
         <div id="poster" [style.background-image]="'url('+poster+')'"></div>
       </div>
-      <div flex>
+      <div fxFlex>
         <div class="objective" *ngIf="data && data.summary" [innerHTML]="data.summary"></div>
         <div class="objective" *ngIf="data && data.objective" [innerHTML]="data.objective"></div>
       </div>

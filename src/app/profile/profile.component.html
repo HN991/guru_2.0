@@ -5,7 +5,7 @@
         <input #fileInput type="file" hidden id="profImage" visbility="hidden" (change)="onProfileImageChange($event)" />
 
         <div class="profile-pic div-border">
-          <div layout="row" style="display: table;">
+          <div fxLayout="row" style="display: table;">
             <div style="display: table-cell; position: relative">
               <img id="profilePicture" [src]="sanitizer.bypassSecurityTrustUrl(user.image)" />
               <button tapSound="button" class="browse-image" (click)="openFileDialog()">
@@ -64,7 +64,7 @@
     </mat-card>
   </div>
 
-  <div flex>
+  <div fxFlex>
     <mat-card id="profile-card" class="no-margin">
 
       <button id="tab-1" class="tab-btn" [ngClass]="{'selected':item=='overall'}"
@@ -72,8 +72,8 @@
       <button id="tab-2" class="tab-btn" [ngClass]="{'selected':item=='reportcard'}"
         mat-button tapSound="button" (click)="changeReport('reportcard')" i18n="Profile Report text@@profileParaRprt">Report</button>
 
-      <div *ngIf="item=='overall'" layout="row" id="profile-bottom" layout-xs="column">
-        <div flex="40" flex-xs="100" fxFlex="38%" class="my-lesson-menu">
+      <div *ngIf="item=='overall'" fxLayout="row" id="profile-bottom" layout-xs="column">
+        <div fxFlex="40" flex-xs="100" fxfxFlex="38%" class="my-lesson-menu">
           <p class="menu-topic" i18n="Profile my lesson text@@profileParaLsn">My Lessons</p>
           <mat-list tapSound="button">
             <mat-list-item [ngClass]="{'active':selectedChapter == 0}" (click)="updateChart(0)" [ngClass]="{'clicked': chapter.id == lineChartData.length }"
@@ -84,7 +84,7 @@
             </span>
           </mat-list>
         </div>
-        <div flex="60" flex-xs="100" fl="50%" id="report">
+        <div fxFlex="60" flex-xs="100" fl="50%" id="report">
           <p i18n="Profile report text@@profileParaRprt">Report</p>
           <mat-card class="components-margin">
             <div [style.display]="lineChartData.length > 0 && chart_loded ? 'block' : 'none'">

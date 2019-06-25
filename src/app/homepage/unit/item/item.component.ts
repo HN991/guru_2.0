@@ -14,6 +14,7 @@ import { ActivatedRoute, Params } from '@angular/router';
 export class LessonItemComponent implements OnInit {
 
   @Input() lessons: List<Lesson>;
+  @Input() chapter_id:number;
   @Input() selected: any;
   @Input() isUnitActive: boolean;
 

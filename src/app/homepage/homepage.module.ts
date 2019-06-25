@@ -2,6 +2,7 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HomepageRoutingModule } from './homepage-routing.module';
 // import { MaterialModule } from '@angular/material';
+import { FlexLayoutModule } from '@angular/flex-layout';
 
 import { IconService } from '../services/icon.service';
 
@@ -27,7 +28,7 @@ import { MatInputModule, MatIconModule, MatButtonModule, MatButtonToggleModule, 
     HomepageRoutingModule,
     DirectivesModule,
     // MaterialModule,
-
+    FlexLayoutModule,
     MatButtonModule, 
     MatButtonToggleModule, 
     MatTooltipModule,

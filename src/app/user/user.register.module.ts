@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { RegisterComponent } from './register/register.component';
 import { PouchDBService } from '../services/pouchdbservice.service';
 import { LogginService } from '../services/loggin.service';
+import { FlexLayoutModule } from '@angular/flex-layout';
 
 import { UserRegisterRoutingModule } from './user.routing';
 import { MatInputModule, MatIconModule, MatButtonModule, MatButtonToggleModule, MatTooltipModule, MatFormFieldModule } from '@angular/material';
@@ -12,6 +13,7 @@ import { MatInputModule, MatIconModule, MatButtonModule, MatButtonToggleModule, 
     CommonModule,
     UserRegisterRoutingModule,
     // MaterialModule
+    FlexLayoutModule,
 
     MatButtonModule, 
     MatButtonToggleModule, 

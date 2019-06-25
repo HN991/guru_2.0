@@ -1,5 +1,5 @@
 .add-overlay {
-  display: flex !important;
+  display: fxFlex !important;
 }
 
 #overlay-view {
@@ -8,7 +8,7 @@
   height: 100%;
   top: 0;
 
-  .slide-view{
+  .notepad-slide-view{
     width: 100%;
   }
   

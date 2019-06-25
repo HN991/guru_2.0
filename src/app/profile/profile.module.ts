@@ -10,11 +10,13 @@ import { Ng2ImgMaxModule } from 'ng2-img-max';
 import { LeaderboardComponent } from './leaderboard/leaderboard.component';
 // import { CalendarHeatmap } from 'angular2-calendar-heatmap';
 import { MatDialogModule, MatSidenavModule, MatListModule, MatInputModule, MatOptionModule, MatToolbarModule, MatIconModule, MatButtonModule, MatButtonToggleModule, MatGridListModule, MatCheckboxModule, MatCardModule, MatTooltipModule, MatSelectModule, MatExpansionModule, MatProgressSpinnerModule, MatSnackBarModule, MatFormFieldModule, MatProgressBarModule } from '@angular/material';
+import { FlexLayoutModule } from '@angular/flex-layout';
 
 @NgModule({
   imports: [
     CommonModule,
     ProfileRoutingModule,
+    FlexLayoutModule,
     ChartsModule,
     // MaterialModule,
       MatDialogModule,

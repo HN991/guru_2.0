@@ -1,11 +1,10 @@
-<div id="view" layout="row">
+<div id="view" fxLayout="row">
 
-
-  <div flex="70" flex-xs="70" [ngClass]="{'full':isFullscreen, 'normal':!isFullscreen}" layout-padding class="slide-view">
+  <div fxFlex fxLayout="column" gdAlignColumns="center" gdAlignRows="center" [ngClass]="{'full':isFullscreen, 'normal':!isFullscreen}" layout-padding class="slide-view">
     <mat-spinner *ngIf="!loaded"></mat-spinner>
-    <div id="title">{{slide.name}}</div>
+    <div fxFlex id="title">{{slide.name}}</div>
 
-    <span flex id="extra-buttons">
+    <span fxFlex id="extra-buttons">
 
       <button mat-icon-button class="primary-btn" (click)="tags()" tapSound="lesson" matTooltip="{{messageService.get('add_tags')}}">
         <mat-icon svgIcon="tb_tags"></mat-icon>
@@ -26,7 +25,7 @@
       </button>
     </span>
 
-    <div class="view-wrapper">
+    <div fxFlex class="view-wrapper">
       <ng-template content-host></ng-template>
 
       <app-overlay-notepad *ngIf="!isFullscreen"></app-overlay-notepad>
@@ -36,17 +35,18 @@
     </div>
 
   </div>
+
   <!-- =============== lessons sidebar ================ -->
-  <div flex="20" layout-padding class="content-list" [ngClass]="{'hide':isFullscreen, 'show':!isFullscreen}">
+  <div fxFlex="20" layout-padding class="content-list" [ngClass]="{'hide':isFullscreen, 'show':!isFullscreen}">
 
     <div id="thumbs-wrapper" *ngIf="lesson">
       <div *ngFor="let page of lesson.content; let i = index" class="thumbnail"
         [ngClass]="{'selected' : i == currentSlide, 'hidden':this.type=='activities' && page.type=='video'}"
-        (click)="gotoSlide(i)" layout="row" tapSound="lesson">
-        <div id="img" flex="40" [style.background-image]="page.type=='activity' || page.type=='interactive' ?
+        (click)="gotoSlide(i)" fxLayout="row" tapSound="lesson">
+        <div id="img" fxFlex="40" [style.background-image]="page.type=='activity' || page.type=='interactive' ?
                 'url(' + activiti_image + ')' :
                 'url(' + common.getThumbnail(c_chapter,c_unit,c_lesson,page) + ')' "></div>
-        <span id="name" flex="60">
+        <span id="name" fxFlex="60">
           {{page.name}}
         </span>
       </div>
@@ -54,7 +54,7 @@
   </div>
 
   <!-- =============== end lessons sidebar ================== -->
-  <div flex="10" class="rightOption-menu" [ngClass]="{'hide':isFullscreen, 'show':!isFullscreen}">
+  <div fxFlex="7" class="rightOption-menu" [ngClass]="{'hide':isFullscreen, 'show':!isFullscreen}">
     <div class="toolbar2" [ngClass]="{'in':largeHeader}">
 
       <button class="option-btn" mat-icon-button (click)="gotoExam()" tapSound="lesson"

@@ -19,7 +19,7 @@
         <i class="remove-icon material-icons" (click)="removetag(k)" >delete_forever</i>
     </ng-template>
 
-    <div class="button-container" *ngFor ="let link of tag.link ; let i =index" layout="row" flex="100">
+    <div class="button-container" *ngFor ="let link of tag.link ; let i =index" fxLayout="row" fxFlex="100">
       <div class="tag-name" (click)="goto(i)"><p>{{link.name}}</p></div>
       <div class="remove-icon" (click)="remove(k,i)"><i class="material-icons">highlight_off</i></div>
     </div>

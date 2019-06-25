@@ -7,10 +7,9 @@ import { HttpClientModule } from '@angular/common/http';
 import { MatDialogModule, MatSidenavModule, MatListModule, MatInputModule, MatOptionModule, MatToolbarModule, MatIconModule, MatButtonModule, MatButtonToggleModule, MatGridListModule, MatCheckboxModule, MatCardModule, MatTooltipModule, MatSelectModule, MatExpansionModule, MatProgressSpinnerModule, MatSnackBarModule, MatFormFieldModule, MatProgressBarModule, MatChipsModule } from '@angular/material';
 
 import { BrowserAnimationsModule, NoopAnimationsModule } from '@angular/platform-browser/animations';
-import { EditorModule } from '@tinymce/tinymce-angular';
 
 import { AppComponent } from './app';
-
+import { FlexLayoutModule } from '@angular/flex-layout';
 import 'hammerjs';
 
 // Components
@@ -27,7 +26,6 @@ import { BookmarkService } from './components/bookmarks/service/bookmark.service
 import { IconService } from './services/icon.service';
 import { LogginService } from './services/loggin.service';
 import { SoundService } from './services/sound.service';
-import { TextbookService } from './services/textbook.service';
 import { SharedservicesModule } from './services/sharedservices.module';
 import { ChaptersDBService, UnitsDBService, ChapterListService, mainDB } from './services/coursedb.service';
 import { AppDefaultsService } from './services/app-defaults.service';
@@ -95,7 +93,7 @@ import { AllLessonsDialogComponent } from './all-lessons-dialog/all-lessons-dial
       FormsModule,
       HttpClientModule,
       DirectivesModule,
-      EditorModule,
+      FlexLayoutModule,
     ],
     providers: [
       Script,

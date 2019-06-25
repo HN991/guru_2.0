@@ -1,21 +1,21 @@
-<div >
-  <div flex>
-    <div layout="row">
-      <div>
+<div fxLayout="column">
+  <div fxFlex>
+    <div fxLayout="row">
+      <div fxFlex>
 				<mat-icon [ngClass]="iconColor">{{icon}}</mat-icon>
       </div>
-      <div flex style="padding-left: 10px">
+      <div fxFlex style="padding-left: 10px">
         <h2>{{title}}</h2>
       </div>
     </div>
 	</div>
 	<br>
-  <div flex>{{message}}</div>
+  <div fxFlex>{{message}}</div>
 	<br>
 	<br>
-  <div flex style="border-top: 1px solid #eee;">
-    <div layout="row" style="padding-top: 15px;">
-      <div flex style="text-align: center;" *ngFor="let button of buttons">
+  <div fxFlex style="border-top: 1px solid #eee;">
+    <div fxLayout="row" style="padding-top: 15px;">
+      <div fxFlex style="text-align: center;" *ngFor="let button of buttons">
         <button mat-button id="ok" (click)="dialogRef.close(button)">{{button}}</button>
       </div>
     </div>

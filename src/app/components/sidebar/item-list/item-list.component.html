@@ -1,7 +1,7 @@
 <mat-list id="items">
   <span *ngFor="let item of items">
   <mat-list-item *ngIf="item !== undefined" (click)="itemClick(item.id)">
-      <button mat-raised-button flex matTooltip="{{item.name}}" matTooltipPosition="above"
+      <button mat-raised-button fxFlex matTooltip="{{item.name}}" matTooltipPosition="above"
       [ngClass]="{'primary-btn': selected && item.id==selected.id}"
       class="btn-item" tapSound="button">
         <mat-icon class="svg mat-45 gray" svgIcon="uniticon" *ngIf="icon"></mat-icon>
