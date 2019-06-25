@@ -1,19 +1,20 @@
 #header {
-  height: 60px;
-  position: relative;
-  padding-top: 20px;
+  text-align: center;
+  height: 100%;
+  border-left: 1px solid #CFD8DC;
 
   #clock {
-    position: absolute;
-    right: 75px;
-    min-width: 70px;
-    padding: 15px 30px;
-    text-align: left;
-    font-size: 1.3em;
+    //position: absolute;
+    //right: 75px;
+    //min-width: 70px;
+    //padding: 15px 30px;
+    //text-align: left;
+    padding-top: 20px;
+    font-size: 2.2em;
 
     mat-icon {
-      position: absolute;
-      left: 0;
+      //position: absolute;
+      //left: 0;
       top: 14px;
     }
   }
@@ -28,11 +29,36 @@
     }
   }
 
-  #submit {
-    position: absolute;
-    right: 0;
-    top: 27px;
-    min-width: 110px;
+  .remove_flex {
+    flex-direction: column !important;
+  }
+
+  .btn_color {
+    color: #3C4795;
+    font-size: 18px;
+  }
+
+  .confirm_btn {
+    width: 110px;
+    height: 110px;
+
+    /deep/ .mat-button-wrapper {
+
+      .mat-icon {
+        font-size: 60px;
+        position: absolute;
+        left: 25%;
+        top: 25%;
+        right: 25%;
+      }
+    }
+  }
+
+  .exit_btn {
+    padding-bottom: 20px;
+    #submit {
+      bottom: 15px;
+    }
   }
 
 }

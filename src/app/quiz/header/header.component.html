@@ -1,8 +1,32 @@
-<div id="header">
-  <div *ngIf="timer.timerAvailable == true" id="clock">
-    <mat-icon class="primary-color">timer</mat-icon> {{time}}
+<div id="header" fxLayout="column" fxLayoutAlign=" stretch">
+
+  <!-- Time -->
+  <div fxFlex="33" *ngIf="timer.timerAvailable == true" id="clock">
+    <mat-icon class="primary-color">timer</mat-icon>
+    <br/>
+    {{time}}
   </div>
-  <button mat-raised-button primary id="submit"
-  (click)="exit()" tapSound="button"  class="btn" color="warn"
-  i18n="Cancel button text@@quizMainCancelTxt"> <mat-icon style="margin-left: -33px; margin-top: -2px;">clear</mat-icon> Exit</button>
+  <!-- End Time -->
+
+  <!-- Confirm -->
+  <div fxFlex="33" id="actions" fxLayoutAlign="center center" class="remove_flex">
+    <button mat-fab color="primary" *ngIf="reviewMode == false" mat-raised-button primary
+            class="btn primary-btn confirm_btn" (click)="submitAnswer()" tapSound="button">
+      <mat-icon>done</mat-icon>
+    </button>
+    <p class="btn_color" i18n="Submit button text@@quizMainSubmitTxt">Confirm</p>
+  </div>
+  <!-- end confirm -->
+
+
+  <!-- Exit Button -->
+  <div fxFlex="33" fxLayoutAlign="end center" class="remove_flex exit_btn">
+    <button mat-fab primary id="submit"
+            (click)="exit()" tapSound="button" class="btn" color="warn">
+      <mat-icon>clear</mat-icon>
+    </button>
+    <p class="btn_color" i18n="Cancel button text@@quizMainCancelTxt" style="margin: 0">Exit</p>
+  </div>
+  <!-- End Exit Button -->
+
 </div>

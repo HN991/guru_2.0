@@ -11,6 +11,7 @@ import { MessageService } from '../../services/message.service';
 export class QuizHeaderComponent implements OnInit, AfterViewInit, OnDestroy {
   @Output() callBack: EventEmitter<Object> = new EventEmitter();
   @Input() numbers;
+  @Input() reviewMode:boolean;
   @Input() timer = {timerAvailable: false, timerLength: 0};
   _timer: any = 0;
   timerCurrent = 0;
@@ -38,6 +39,10 @@ export class QuizHeaderComponent implements OnInit, AfterViewInit, OnDestroy {
       this._timer = setInterval(() => {this.tick(); }, 1000);
     }
     this.tick();
+  }
+
+  submitAnswer() {
+    this.callBack.emit('submit');
   }
 
   tick() {

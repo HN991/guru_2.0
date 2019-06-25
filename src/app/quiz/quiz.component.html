@@ -1,28 +1,24 @@
-<div id="view"  ng>
-    <div fxFlex fxLayout="row">
-
-        <!--<span fxFlex="10" flex-xs="5"></span>-->
-        <div fxFlex="100" flex-xs="100" id="slide-view" class="slide-view" [ngClass]="{'started':!showResult}">
+<div id="view" ng>
+    <!--<span fxFlex="10" flex-xs="5"></span>-->
+    <div fxFlex="100" flex-xs="100" id="slide-view" class="slide-view" [ngClass]="{'started':!showResult}">
             <span [ngClass]="{'hidden':reviewStarted == true}">
                 <div [ngClass]="{'hidden':dataFound == false}" style="padding-bottom: 4%;">
                     <mat-spinner [ngClass]="{'hidden':loaded}"></mat-spinner>
 
                     <div id="view-wrapper" [ngClass]="{'hidden':!loaded || showResult}">
-                      <div flex layout="row">
 
-                        <div flex="60">
 
+                        <div fxFlex="85">
+                            <quiz-view #view [question]="question" (callBack)="viewCallBack($event)"></quiz-view>
                         </div>
 
-                      </div>
-                        <quiz-header #header (callBack)="headerCallBack($event)"></quiz-header>
-                        <quiz-view #view [question]="question" (callBack)="viewCallBack($event)"></quiz-view>
+                         <div fxFlex="15">
 
-                        <br/>
-                        <div id="actions" style="text-align: center; width: 80%; margin-left: 10%">
-                            <button fxFlex="70" *ngIf="reviewMode == false" mat-raised-button primary id="submit"
-                            class="btn primary-btn" (click)="submitAnswer()" tapSound="button" i18n="Submit button text@@quizMainSubmitTxt">Confirm</button>
-                        </div>
+                            <quiz-header #header [reviewMode]="reviewMode" (callBack)="headerCallBack($event)"></quiz-header>
+
+                         </div>
+
+
                     </div>
 
                     <div id="results" [ngClass]="{'hidden':!showResult}">
@@ -37,16 +33,16 @@
                             <div *ngIf="unitFeedBack.length > 0" fxFlex>
                                 <!-- Unit buttons -->
                                 <button mat-raised-button flex
-                                *ngFor="let unit of unitFeedBack"
-                                (click)="showUnit(unit.id)" class="btn-unit" tapSound="button">
+                                        *ngFor="let unit of unitFeedBack"
+                                        (click)="showUnit(unit.id)" class="btn-unit" tapSound="button">
                                 <mat-icon class="svg mat-45 gray" svgIcon="uniticon"></mat-icon>
                                 <p>{{unit.name}}</p>
                                 <span class="item-progress"
-                                    matTooltip="{{unit.knowledge}}"
+                                      matTooltip="{{unit.knowledge}}"
                                 >
                                     <svg class="progressDummy" height="20" width="20">
                                     <circle [attr.cx]="10" [attr.cy]="10" [attr.r]="10"
-                                    [attr.fill]="unit.knowledgeColor" />
+                                            [attr.fill]="unit.knowledgeColor"/>
                                     </svg>
                                 </span>
                                 </button>
@@ -54,18 +50,18 @@
                             <div *ngIf="chapterFeedBack.length > 0" fxFlex>
                                 <!-- Unit buttons -->
                                 <div *ngFor="let chap of chapterFeedBack; let i = index"
-                                    style="padding: 0 0 0 2%; display: inline-block;" [style.width]="chapflexwidth" >
+                                     style="padding: 0 0 0 2%; display: inline-block;" [style.width]="chapflexwidth">
                                     <div *ngIf="chap !== undefined">
                                         <button mat-raised-button (click)="showChapter(chap.id)"
-                                            class="btn-chap" tapSound="button">
-                                        <img src="assets/icons/{{chap.icon}}" />
+                                                class="btn-chap" tapSound="button">
+                                        <img src="assets/icons/{{chap.icon}}"/>
                                         {{chap.name}}
                                         <span class="item-progress"
-                                            matTooltip="{{chap.knowledge}}"
+                                              matTooltip="{{chap.knowledge}}"
                                         >
                                             <svg class="progressDummy" height="20" width="20">
                                             <circle [attr.cx]="10" [attr.cy]="10" [attr.r]="10"
-                                            [attr.fill]="chap.knowledgeColor" />
+                                                    [attr.fill]="chap.knowledgeColor"/>
                                             </svg>
                                         </span>
                                         </button>
@@ -76,31 +72,31 @@
 
                         <div id="result_endslide">
                             <app-lesson-end #slideEnd
-                                [ngClass]="{'hidden':reviewMode}"
-                                [chapter]="chapterid"
-                                [unit]="unitid"
-                                [lesson]="lessonid"
-                                [heading]="">
+                                            [ngClass]="{'hidden':reviewMode}"
+                                            [chapter]="chapterid"
+                                            [unit]="unitid"
+                                            [lesson]="lessonid"
+                                            [heading]="">
                             </app-lesson-end>
                             <button *ngIf="reviewMode == true" class="primary-btn" mat-raised-button id="reviewButton"
-                            (click)="startReview()" i18n="Review button text@@quizMainRvwTxt">Summary</button>
+                                    (click)="startReview()" i18n="Review button text@@quizMainRvwTxt">Summary</button>
                         </div>
 
                     </div>
                 </div>
 
                 <div id="status" [ngClass]="{'hidden':dataFound == true}">
-                    <div style="position: absolute; text-align: center; margin: 0 auto; left: 0; right: 0; bottom: 0; top: 50%;">
+                    <div
+                      style="position: absolute; text-align: center; margin: 0 auto; left: 0; right: 0; bottom: 0; top: 50%;">
                         {{status}}
                     </div>
                 </div>
             </span>
-            <span *ngIf="reviewMode == true" [ngClass]="{'hidden':reviewStarted == false}">
+      <span *ngIf="reviewMode == true" [ngClass]="{'hidden':reviewStarted == false}">
                 <quiz-review #quizreview></quiz-review>
             </span>
 
-        </div>
-        <!--<span fxFlex="10" flex-xs="5"></span>-->
-
     </div>
+    <!--<span fxFlex="10" flex-xs="5"></span>-->
+
 </div>

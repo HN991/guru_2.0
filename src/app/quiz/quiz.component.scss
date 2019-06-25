@@ -5,7 +5,6 @@
     &.started {
       background-color: #fff;
     }
-    padding: 0 4%;
     //padding-bottom: 4%;
   }
   &.in {
@@ -37,8 +36,8 @@
   }
   #actions {
     .btn {
-      width: 100%;
-      padding: 10px 0;
+      //width: 100%;
+      //padding: 10px 0;
     }
     .minbtn-wrapper {
       padding: 10px;
@@ -65,6 +64,7 @@
   }
 }
 
+
 mat-spinner {
   height: 100%;
   position: absolute;
@@ -90,7 +90,11 @@ mat-spinner {
 
 #view-wrapper {
   height: 100%;
-  padding-bottom: 4%;
+  position: absolute;
+  width: 100%;
+
+
+
 }
 
 #results {
@@ -218,8 +222,8 @@ app-lesson-end {
 
 @media only screen and (max-width: 767px) {
 
-  #results{
-    #result_endslide{
+  #results {
+    #result_endslide {
       min-width: auto;
     }
   }
@@ -228,8 +232,8 @@ app-lesson-end {
 
 @media only screen and (max-width: 524px) {
 
-  #results{
-    #result_endslide{
+  #results {
+    #result_endslide {
       padding-bottom: 1em !important;
     }
   }
@@ -237,14 +241,14 @@ app-lesson-end {
 }
 
 @media only screen and (max-width: 450px) {
-  #results{
-    button{
+  #results {
+    button {
       width: auto;
     }
   }
 
-  #view{
-    .slide-view{
+  #view {
+    .slide-view {
       padding-top: 40px;
     }
   }
