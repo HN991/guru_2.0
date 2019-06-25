@@ -1,6 +1,8 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FlexLayoutModule } from '@angular/flex-layout';
+import { FormsModule } from '@angular/forms';
+import { EditorModule } from '@tinymce/tinymce-angular';
 
 import { LessonRoutingModule }        from './lesson.routing.module';
 import { ViewComponent }        from './view.component';
@@ -8,7 +10,6 @@ import { ViewComponent }        from './view.component';
 import { html5Component }       from './html5/html5.component';
 import { ImageComponent }       from './image/image.component';
 import { VideoComponent }       from './video/video.component';
-
 
 // import { MaterialModule }       from '@angular/material';
 import { ContentDirective }     from './contents';
@@ -30,6 +31,7 @@ import { DialogsModule } from './dialogs/dialogs.module';
 import { InteractiveComponent } from './interactive/interactive.component';
 import { YesNoType2Component } from './activities/yes-no-type2/yes-no-type2.component';
 import { ShortAnswerComponent } from './activities/short-answer/short-answer.component';
+import { StudenttextbookComponent } from '../notebook/studenttextbook/studenttextbook.component';
 
 import { DirectivesModule } from '../directives/directives.module';
 import { OverlayNotepadComponent } from './overlay-notepad/overlay-notepad.component';
@@ -39,6 +41,8 @@ import { MatDialogModule, MatSidenavModule, MatListModule, MatInputModule, MatOp
   imports: [
     LessonRoutingModule,
     CommonModule,
+    EditorModule,
+    FormsModule,
     // MaterialModule,
       MatDialogModule,
       FlexLayoutModule,
@@ -83,6 +87,7 @@ import { MatDialogModule, MatSidenavModule, MatListModule, MatInputModule, MatOp
     InteractiveComponent,
     YesNoType2Component,
     ShortAnswerComponent,
+    StudenttextbookComponent,
     OverlayNotepadComponent
   ],
   entryComponents: [
@@ -96,6 +101,7 @@ import { MatDialogModule, MatSidenavModule, MatListModule, MatInputModule, MatOp
     InteractiveComponent,
     YesNoType2Component,
     ShortAnswerComponent,
+    StudenttextbookComponent,
     OverlayNotepadComponent
 
   ],

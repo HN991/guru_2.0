@@ -44,9 +44,10 @@ export class StudenttextbookComponent implements OnInit {
     'lessonname': '',
     'data': ''
   };
+  editorDataModel: string;
   parentElementHeight = 0;
   parentElementWidth = 0;
-  editor;
+  editorInit: any;
 
   constructor(
     public dialogRef: MatDialogRef<StudenttextbookComponent>,
@@ -59,17 +60,25 @@ export class StudenttextbookComponent implements OnInit {
 
   ngOnInit() {
 
-    console.log ('chapter : ' + this.chapter);
-    console.log ('units : ' + this.units);
-    console.log ('lesson : ' + this.lesson);
+    this.editorInit = {
+      plugins: 'lists advlist link paste table',
+      toolbar: 'undo redo | bold italic | bullist numlist outdent indent',
+      menubar: false,
+      statusbar: false,
+      /* setup: (editor) => {
+        editor.ui.registry.addButton('tox-toolbar', {
+          text: 'Close',
+          onAction: () => this.response("close")
+        });
+      } */
+    };
+
     const id: string = 'notebook_' + this.chapter + '_' + this.units + '_' + this.lesson;
-    console.log(id);
     const bg: HTMLDivElement = <HTMLDivElement>document.getElementById('view');
     this.parentElementHeight = bg.clientHeight;
     this.parentElementWidth = bg.clientWidth;
      this.userDB.get(id).then(data => {
       if (data) {
-        console.log(data);
         this.getdataTextbook = data;
         this.changeRef.markForCheck();
       } else {
@@ -84,7 +93,6 @@ export class StudenttextbookComponent implements OnInit {
       this.addeditor();
       // this.schedule(5000);
     }).catch((er: any) => {
-      console.log(er);
       this.getdataTextbook = {
         id: id,
         chapter: this.chapter,
@@ -96,42 +104,19 @@ export class StudenttextbookComponent implements OnInit {
     });
   }
 
-  ngAfterViewInit() {
-
-  }
-
   private addeditor() {
-    console.log(this.getdataTextbook.data);
+    this.editorDataModel = this.getdataTextbook.data
     StudenttextbookDBService.studentTextBook$.emit(true);
-    /* tinymce.init({
-      selector: '#my-notetextbox',
-      skin_url: 'assets/skins/lightgray',
-      width: '95vw',
-      menubar: false,
-      statusbar: false,
-      plugins: ['advlist', 'link', 'paste', 'table'],
-      height: (this.parentElementHeight - 174),
-      setup: editor => {
-        this.editor = editor;
-        editor.on('keyup', () => {
-          const content = editor.getContent();
-          this.onEditorKeyup.emit(content);
-        });
-
-      },
-    });
-    tinymce.activeEditor.setContent(this.getdataTextbook.data); */
     this.changeRef.markForCheck();
   }
+  
   ngOnDestroy() {
     this.savenotebook()
-    //tinymce.remove(this.editor);
     StudenttextbookDBService.studentTextBook$.emit(false);
   }
 
   private savenotebook() {
-    this.getdataTextbook.data = this.editor.save();
-    console.log('Saving Notbook', this.getdataTextbook);
+    this.getdataTextbook.data = this.editorDataModel;
 
     const textbook = this.getdataTextbook;
     this.userDB.safePut(this.getdataTextbook.id, function(doc) {

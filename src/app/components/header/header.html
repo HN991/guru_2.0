@@ -3,16 +3,14 @@
   <mat-toolbar [ngClass]="{'large':largeHeader}">
     <mat-toolbar-row class="toolbar1" fxLayout="row" [ngClass]="{'shadow':largeHeader}">
 
-      <button mat-icon-button *ngIf="current_page=='home'" (click)="switchView()" tapSound="lesson"
+      <!-- <button mat-icon-button *ngIf="current_page=='home'" (click)="switchView()" tapSound="lesson"
               [matTooltip]="view?messageService.get('view_list'):messageService.get('view_module')"
               matTooltipPosition="right">
         <mat-icon class="primary-color">{{view?'view_list':'view_module'}}</mat-icon>
-      </button>
+      </button> -->
 
-      <button mat-icon-button *ngIf="current_page!='home'" (click)="showMenu()" tapSound="lesson"
-              matTooltip="{{messageService.get('menu')}}">
-        <mat-icon class="primary-color">menu</mat-icon>
-      </button>
+      <!-- <button mat-icon-button *ngIf="current_page!='home'" (click)="showMenu()" tapSound="lesson"
+              matTooltip="{{messageService.get('menu')}}"><mat-icon class="primary-color">menu</mat-icon></button> -->
       <button mat-icon-button *ngIf="current_page!='home'" (click)="back()" tapSound="lesson"
               matTooltip="{{messageService.get('chevron_left')}}">
         <mat-icon class="primary-color">arrow_back</mat-icon>
@@ -24,11 +22,9 @@
           <p *ngIf="breadCrumb.length > 0" class="breadcrumb_title">
             <!-- routerLink="{{crumb.url}}" routerLinkActive="active"  -->
             <a *ngFor="let crumb of breadCrumb; let i = index" (click)="popLessonPanel(crumb.url)"
-               tapSound="lesson" class="pagetitle-link"> <img *ngIf="c_chapter"
-                                                              src="assets/icons/course{{c_chapter}}.svg"/>
-              {{crumb.name}}<span
-                *ngIf="i<breadCrumb.length-1"> <i class="material-icons"
-                                                  style="vertical-align: middle; font-size: 18px">keyboard_arrow_right</i> </span></a>
+               tapSound="lesson" class="pagetitle-link"> <img *ngIf="c_chapter" src="assets/icons/course{{c_chapter}}.svg"/> 
+               {{crumb.name}}<span
+              *ngIf="i < breadCrumb.length-1"> <i class="material-icons" style="vertical-align: middle; font-size: 18px">keyboard_arrow_right</i> </span></a>
           </p>
         </div>
       </div>

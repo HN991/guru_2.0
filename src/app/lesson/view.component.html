@@ -11,12 +11,13 @@
         <img src="assets/images/extra_button/tag.svg" alt="tag_button">
       </button>
 
-      <button mat-icon-button class="primary-btn sub_extrabtn"  (click)="bookmark()" tapSound="lesson"
+      <button mat-icon-button class="primary-btn sub_extrabtn" (click)="bookmark()" tapSound="lesson"
         matTooltip="{{messageService.get('add_bookmark')}}">
         <!--<mat-icon svgIcon="tb_bookmark"></mat-icon>-->
         <img class="svg" src="assets/images/extra_button/bookmark.svg" alt="bookmark_button">
       </button>
-      <button mat-icon-button class="primary-btn sub_extrabtn" *ngIf="showAddNote" (click)="textbook()" tapSound="lesson"
+
+      <button mat-icon-button class="primary-btn sub_extrabtn" (click)="textbook()" tapSound="lesson"
         matTooltip="{{messageService.get('add_note')}}">
         <!--<mat-icon svgIcon="tb_notebook"></mat-icon>-->
         <img class="svg" src="assets/images/extra_button/addnote.svg" alt="addnote_button">

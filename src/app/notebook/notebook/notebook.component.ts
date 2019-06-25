@@ -26,7 +26,7 @@ import { MessageService} from '../../services/message.service';
     changeDetection: ChangeDetectionStrategy.OnPush}
 )
 
-export class NotebookComponent implements OnInit {
+export class NotebookComponent {
     @ViewChild('notbookarea', {static: false})notbookarea: any;
 
     sel_chapter_id: number;
@@ -149,7 +149,6 @@ export class NotebookComponent implements OnInit {
 
     private addeditor() {
         this.editorLoaded = true;
-        StudenttextbookDBService.studentTextBook$.emit(true);
         this.editorDataModel = this.getdataTextbook.data;
         this.changeRef.markForCheck();
     }
@@ -173,7 +172,6 @@ export class NotebookComponent implements OnInit {
     }
     ngOnDestroy() {
         this.savenotebook()
-        StudenttextbookDBService.studentTextBook$.emit(false);
     }
 
     public download() {

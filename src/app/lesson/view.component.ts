@@ -649,7 +649,7 @@ export class ViewComponent implements AfterViewInit {
 
   textbook() {
     const pdata = this.pageService.getCurrentPageData();
-    const dialogRef = this.dialog.open(StudenttextbookComponent, {width: '98%'});
+    const dialogRef = this.dialog.open(StudenttextbookComponent, {width: '80%', height: '80%'});
     dialogRef.componentInstance.chapter = this.c_chapter;
     dialogRef.componentInstance.units = this.c_unit;
     dialogRef.componentInstance.lesson = this.c_lesson;
