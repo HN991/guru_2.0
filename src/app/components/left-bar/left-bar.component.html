@@ -2,7 +2,7 @@
   <mat-toolbar-row class="toolbar1" layout="col" [ngClass]="{'shadow':largeHeader}">
 
     <div class="left-btnset">
-      <button mat-icon-button *ngIf="current_page!='home'" (click)="home()" tapSound="lesson"
+      <button mat-button *ngIf="current_page!='home'" (click)="home()" tapSound="lesson"
               matTooltip="{{messageService.get('home')}}" matTooltipPosition="right"><mat-icon
         class="primary-color">home</mat-icon>
       </button>

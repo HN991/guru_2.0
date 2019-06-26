@@ -1,115 +1,137 @@
-<div id="profile" layout="column" layout="column" layout="column">
+<div id="profile" fxLayout="column">
   <div>
-    <mat-card class="no-margin">
-      <div id="profile-top">
-        <input #fileInput type="file" hidden id="profImage" visbility="hidden" (change)="onProfileImageChange($event)" />
+    <mat-card class="no-margin" style="padding: 0">
+      <div fxLayout="row" fxLayout.xs="column" id="profile-top">
+        <input #fileInput type="file" hidden id="profImage" visbility="hidden" (change)="onProfileImageChange($event)"/>
 
-        <div class="profile-pic div-border">
-          <div fxLayout="row" style="display: table;">
-            <div style="display: table-cell; position: relative">
-              <img id="profilePicture" [src]="sanitizer.bypassSecurityTrustUrl(user.image)" />
-              <button tapSound="button" class="browse-image" (click)="openFileDialog()">
-                <!--<mat-icon>camera_alt</mat-icon>-->
-              </button>
-              <button mat-mini-fab tapSound="button"  class="edit-profile primary-btn" (click)="editProfile()">
-                <mat-icon>mode_edit</mat-icon>
-              </button>
-            </div>
+        <!--<div  class="profile-pic div-border">-->
+        <!--<div fxLayout="row" style="display: table;">-->
+        <!--<div style="display: table-cell; position: relative">-->
+        <!--<img id="profilePicture" [src]="sanitizer.bypassSecurityTrustUrl(user.image)" />-->
+        <!--<button tapSound="button" class="browse-image" (click)="openFileDialog()">-->
+        <!--&lt;!&ndash;<mat-icon>camera_alt</mat-icon>&ndash;&gt;-->
+        <!--</button>-->
+        <!--<button mat-mini-fab tapSound="button"  class="edit-profile primary-btn" (click)="editProfile()">-->
+        <!--<mat-icon>mode_edit</mat-icon>-->
+        <!--</button>-->
+        <!--</div>-->
 
-            <div class="user-details">
-              <p style=" margin: 5px 0; font-weight: 500">{{user ? user.fullName : ''}}</p>
-              <span style="font-size: 14px">
-                <span i18n="Points text@@profilePointPara">Marks :</span> {{points}}</span>
-            </div>
+        <!--<div class="user-details">-->
+        <!--<p style=" margin: 5px 0; font-weight: 500">{{user ? user.fullName : ''}}</p>-->
+        <!--<span style="font-size: 14px">-->
+        <!--<span i18n="Points text@@profilePointPara">Marks :</span> {{points}}</span>-->
+        <!--</div>-->
 
-          </div>
+        <!--</div>-->
 
-          <div style="display: table;">
-            <div style="display: table-cell;">
-              <button class="btn" id="logout" mat-raised-button tapSound="button"  (click)="logout()" i18n="Logout button text@@profileLogoutTxtBtn">
-               <mat-icon> power_settings_new </mat-icon> Log out</button>
-            </div>
-          </div>
-        </div>
+        <!--<div style="display: table;">-->
+        <!--<div style="display: table-cell;">-->
+        <!--<button class="btn" id="logout" mat-raised-button tapSound="button"  (click)="logout()" i18n="Logout button text@@profileLogoutTxtBtn">-->
+        <!--<mat-icon> power_settings_new </mat-icon> Log out</button>-->
+        <!--</div>-->
+        <!--</div>-->
+        <!--</div>-->
 
-        <div class="process div-border">
+        <div fxFlex="20" fxFlex.xs="100" class="process div-border">
           <div class="process-wrapper">
-            <mat-progress-spinner width="150" height="150" [strokeWidth]="4" color="#cecece" mode="determinate" [value]="100" style="width: auto; height: 130px"
-              style="position: absolute; width: 100%; height: 100%" class="shadow-progress">
+            <mat-progress-spinner [strokeWidth]="4" color="#cecece" mode="determinate" [value]="100"
+                                  style="width: auto; height: 130px; display: inline-block;" class="shadow-progress">
             </mat-progress-spinner>
-            <mat-progress-spinner width="150" height="150" [strokeWidth]="4" mode="determinate" color="black" [value]="progress" style="width: auto; height: 130px"
-              style="position: absolute; width: 100%; height: 100%">
+            <mat-progress-spinner width="200" height="200" [strokeWidth]="4" mode="determinate" color="black"
+                                  [value]="progress" style="width: auto; height: 130px"
+                                  style="position: absolute; width: 100%; height: 100%; display: inline-block;">
             </mat-progress-spinner>
 
             <span class="overall-progress">
               <span class="progress-value">{{progress}}%</span>
-              <p class="process-title" i18n="Profile process text@@profileParaProcess">Overall progress</p>
             </span>
+
+            <p class="process-title" i18n="Profile process text@@profileParaProcess">Overall progress</p>
+
           </div>
         </div>
 
-        <div class="badges div-border">
+        <div fxFlex="80" fxFlex.xs="100"  class="badges div-border">
           <span class="badge" *ngFor="let chapter of chapters">
             <span *ngIf="chapter !== undefined">
-              <svg class="progressDummy" height="46" width="46">
-                <circle [id]="'circle_profile_chapter_'+chapter.id" cx="23" cy="23" r="22" fill="#fdfdfd" stroke-width="2" [attr.stroke]="chapter.knowledgeColor"
+              <svg class="progressDummy" height="38" width="38">
+                <circle [id]="'circle_profile_chapter_'+chapter.id" cx="18" cy="18" r="18" fill="#CFD8DC"
+                        stroke-width="0" [attr.stroke]="chapter.knowledgeColor"
                 />
               </svg>
-              <mat-icon class="svg mat-45" [id]="'profile_chapter_'+chapter.id" [svgIcon]="'chapter_'+chapter.id" [color]="chapter.knowledgeColor"></mat-icon>
+              <mat-icon class="svg mat-45" [id]="'profile_chapter_'+chapter.id" [svgIcon]="'chapter_'+chapter.id"
+                        [color]="chapter.knowledgeColor"></mat-icon>
             </span>
           </span>
         </div>
-        <div><mat-icon _ngcontent-c2="" (click)="gamificationInfo()" class="mat-icon material-icons" role="img" aria-hidden="true" style="background-image: url('assets/icon/gamification_info.svg'); position: absolute; bottom: 5px;"></mat-icon></div>
+
+
+        <div>
+          <mat-icon _ngcontent-c2="" (click)="gamificationInfo()" class="mat-icon material-icons" role="img"
+                    aria-hidden="true"
+                    style="background-image: url('assets/icon/gamification_info.svg'); position: absolute; bottom: 5px; right: 0"></mat-icon>
+        </div>
       </div>
     </mat-card>
   </div>
 
+
   <div fxFlex>
     <mat-card id="profile-card" class="no-margin">
 
-      <button id="tab-1" class="tab-btn" [ngClass]="{'selected':item=='overall'}"
-        mat-button tapSound="button" (click)="changeReport('overall')" i18n="Progress text@@profilePrgrsTabText">Progress</button>
+      <button  id="tab-1" class="tab-btn" [ngClass]="{'selected':item=='overall'}"
+              mat-button tapSound="button" (click)="changeReport('overall')" i18n="Progress text@@profilePrgrsTabText">
+        Progress
+      </button>
       <button id="tab-2" class="tab-btn" [ngClass]="{'selected':item=='reportcard'}"
-        mat-button tapSound="button" (click)="changeReport('reportcard')" i18n="Profile Report text@@profileParaRprt">Report</button>
-
-      <div *ngIf="item=='overall'" fxLayout="row" id="profile-bottom" layout-xs="column">
-        <div fxFlex="40" flex-xs="100" fxfxFlex="38%" class="my-lesson-menu">
-          <p class="menu-topic" i18n="Profile my lesson text@@profileParaLsn">My Lessons</p>
-          <mat-list tapSound="button">
-            <mat-list-item [ngClass]="{'active':selectedChapter == 0}" (click)="updateChart(0)" [ngClass]="{'clicked': chapter.id == lineChartData.length }"
-              i18n="Final Exam@@finalExam">Final Examination</mat-list-item>
+              mat-button tapSound="button" (click)="changeReport('reportcard')"
+              i18n="Profile Report text@@profileParaRprt">Report
+      </button>
+      <div *ngIf="item=='overall'" fxLayout="row" id="profile-bottom" zlayout-xs="column">
+        <div fxFlex="30" flex-xs="100" fxfxFlex="38%" class="my-lesson-menu">
+          <!--<p i18n="Profile my lesson text@@profileParaLsn">My Lessons</p>-->
+          <mat-list tapSound="button" style="padding: 8px">
+            <mat-list-item [ngClass]="{'active':selectedChapter == 0}" (click)="updateChart(0)"
+                           [ngClass]="{'clicked': chapter.id == lineChartData.length }"
+                           i18n="Final Exam@@finalExam">Final Examination
+            </mat-list-item>
 
             <span *ngFor="let chapter of chapters">
-              <mat-list-item *ngIf="chapter" [ngClass]="{'active':selectedChapter == chapter.id}" (click)="updateChart(chapter.id)">{{chapter.name}}</mat-list-item>
+              <mat-list-item *ngIf="chapter" [ngClass]="{'active':selectedChapter == chapter.id}"
+                             (click)="updateChart(chapter.id)">{{chapter.name}}</mat-list-item>
             </span>
           </mat-list>
         </div>
-        <div fxFlex="60" flex-xs="100" fl="50%" id="report">
+        <div fxFlex="70" flex-xs="100" fl="50%" id="report">
           <p i18n="Profile report text@@profileParaRprt">Report</p>
           <mat-card class="components-margin">
             <div [style.display]="lineChartData.length > 0 && chart_loded ? 'block' : 'none'">
-              <canvas baseChart [datasets]="lineChartData" [labels]="lineChartLabels" [options]="lineChartOptions" [colors]="lineChartColors"
-                [legend]="lineChartLegend" [chartType]="lineChartType" (chartHover)="chartHovered($event)" (chartClick)="chartClicked($event)"></canvas>
+              <canvas baseChart [datasets]="lineChartData" [labels]="lineChartLabels" [options]="lineChartOptions"
+                      [colors]="lineChartColors"
+                      [legend]="lineChartLegend" [chartType]="lineChartType" (chartHover)="chartHovered($event)"
+                      (chartClick)="chartClicked($event)"></canvas>
             </div>
+
+            <div class="text-editor-blank" id="empty-notes" *ngIf="!chart_loded && selectedChapter == undefined">
+              <img src="assets/images/notbook_blank.png">
+              <p i18n="View report text@@profileParaViewRprt">Select the lesson to view the report</p>
+
+            </div>
+
+            <p>{{chart_msg}}</p>
+
           </mat-card>
 
-          <div class="text-editor-blank" id="empty-notes" *ngIf="!chart_loded && selectedChapter == undefined">
-            <img src="assets/images/notbook_blank.png">
-            <p i18n="View report text@@profileParaViewRprt">Select the lesson to view the report</p>
-
-          </div>
-
-          <p>{{chart_msg}}</p>
 
         </div>
       </div>
 
       <div *ngIf="item=='reportcard'" id="profile-reportcard">
-            <mat-card *ngFor="let chapter of chapters" class="course_card">
-              <!--<mat-icon class="svg mat-45" [id]="'profile_chapter_'+chapter.id" -->
-                <!--[svgIcon]="'chapter_'+chapter.id" [color]="chapter.knowledgeColor"></mat-icon>-->
-            <p class="course_name"> {{chapter.name}} </p>  <span class="course_progress"> {{chapter.grade}}</span>
-            </mat-card>
+        <mat-card *ngFor="let chapter of chapters" class="course_card">
+          <!--<mat-icon class="svg mat-45" [id]="'profile_chapter_'+chapter.id" -->
+          <!--[svgIcon]="'chapter_'+chapter.id" [color]="chapter.knowledgeColor"></mat-icon>-->
+          <p class="course_name"> {{chapter.name}} </p>  <span class="course_progress"> {{chapter.grade}}</span>
+        </mat-card>
       </div>
 
     </mat-card>

@@ -1,10 +1,9 @@
-<div id="header" fxLayout="column" fxLayoutAlign=" stretch">
+<div id="header" fxLayout="column" fxLayout.xs="row" fxLayoutAlign=" stretch">
 
   <!-- Time -->
   <div fxFlex="33" *ngIf="timer.timerAvailable == true" id="clock">
     <mat-icon class="primary-color">timer</mat-icon>
-    <br/>
-    {{time}}
+    <p class="time_p">{{time}}</p>
   </div>
   <!-- End Time -->
 

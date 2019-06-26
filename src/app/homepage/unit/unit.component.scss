@@ -131,7 +131,7 @@
         background-color: #3C4795 !important;
         color: #ffffff;
       }
-     /deep/ .mat-button-wrapper {
+      /deep/ .mat-button-wrapper {
         white-space: normal;
         line-height: 1;
       }
@@ -248,45 +248,50 @@
   }
 }
 
-@media only screen and (max-width: 855px) {
-  .home-lessoninfo {
-    .button-container {
-      .button-wrap {
-        button {
-          span {
-            font-size: 0.9em !important;
-          }
-          img {
-            width: 100% !important;
-          }
-        }
-      }
+@media only screen and (max-width: 974px) {
+  .optionBtn {
+    .option_text {
+      display: none;
     }
   }
 }
 
-@media only screen and (max-width: 767px) {
-  .home-lessoninfo {
-    .lesson-info-header {
-      button {
-        height: auto;
-      }
-    }
-  }
-}
+//@media only screen and (max-width: 855px) {
+//  .home-lessoninfo {
+//    .button-container {
+//      .button-wrap {
+//        button {
+//          span {
+//            font-size: 0.9em !important;
+//          }
+//        }
+//      }
+//    }
+//  }
+//}
 
-@media only screen and (max-width: 525px) {
-  .home-lessoninfo {
-    .button-container {
-      padding-left: 0px;
-      padding-right: 0px;
-      display: inline-block;
-      .button-wrap {
-        padding: 10px 10px !important;
-        width: 48% !important;
-        display: inline-block;
-        max-width: 49% !important;
-      }
-    }
-  }
-}
+//@media only screen and (max-width: 767px) {
+//  .home-lessoninfo {
+//    .lesson-info-header {
+//      button {
+//        height: auto;
+//      }
+//    }
+//  }
+//}
+
+//@media only screen and (max-width: 525px) {
+//  .home-lessoninfo {
+//    .button-container {
+//      padding-left: 0px;
+//      padding-right: 0px;
+//      display: inline-block;
+//      .button-wrap {
+//        padding: 10px 10px !important;
+//        width: 48% !important;
+//        display: inline-block;
+//        max-width: 49% !important;
+//      }
+//    }
+//  }
+//}

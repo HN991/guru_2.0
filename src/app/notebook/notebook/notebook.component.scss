@@ -4,6 +4,15 @@
   //display: grid;
   .mylessons {
     position: relative;
+    overflow: auto;
+    padding-right: 15px;
+
+    .btn-item{
+      margin-bottom: 10px;
+      text-align: left;
+      padding: 5px;
+    }
+
   }
   .mat-card {
     height: 100%;
@@ -12,10 +21,12 @@
     display: none;
   } */
   .topic {
-    text-align: center;
     padding: 13px;
     position: relative;
-    height: 100%;
+    height: 96%;
+    background: #ECEFF1;
+    border-radius: 10px;
+    text-align: center;
     .notebook-charts {
       width: 100%;
       height: 100%;
@@ -85,12 +96,17 @@
     }
   }
   .text-editor-blank {
-    position: absolute;
-    left: 0;
-    top: 80px;
-    margin: 0 auto;
-    width: 100%;
-    overflow: hidden;
+    //position: absolute;
+    //left: 0;
+    //top: 80px;
+    //margin: 0 auto;
+    //width: 100%;
+    //overflow: hidden;
+    display: flex;
+    align-items: center;
+    height: 100%;
+    justify-content: center;
+    flex-direction: column;
   }
 
   .cd-accordion-menu {

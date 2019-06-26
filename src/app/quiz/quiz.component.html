@@ -5,20 +5,13 @@
                 <div [ngClass]="{'hidden':dataFound == false}" style="padding-bottom: 4%;">
                     <mat-spinner [ngClass]="{'hidden':loaded}"></mat-spinner>
 
-                    <div id="view-wrapper" [ngClass]="{'hidden':!loaded || showResult}">
-
-
-                        <div fxFlex="85">
+                    <div fxLayout="row" fxLayout.xs="column" id="view-wrapper" [ngClass]="{'hidden':!loaded || showResult}">
+                        <div fxFlex="85" fxFlex.xs="80">
                             <quiz-view #view [question]="question" (callBack)="viewCallBack($event)"></quiz-view>
                         </div>
-
-                         <div fxFlex="15">
-
+                         <div fxFlex="15" fxFlex.xs="20">
                             <quiz-header #header [reviewMode]="reviewMode" (callBack)="headerCallBack($event)"></quiz-header>
-
                          </div>
-
-
                     </div>
 
                     <div id="results" [ngClass]="{'hidden':!showResult}">

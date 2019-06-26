@@ -5,13 +5,12 @@
       <div fxFlex="30" class="mylessons">
 
         <div *ngIf="sel_chapter_id">
-          <button mat-icon-button (click)="goMainItem()">
+          <button color="primary" mat-icon-button (click)="goMainItem()">
             <mat-icon>home</mat-icon>
           </button>
-          <button mat-icon-button (click)="goPrevItem()">
+          <button color="primary" mat-icon-button (click)="goPrevItem()">
             <mat-icon>arrow_back</mat-icon>
           </button>
-          <mat-divider></mat-divider>
         </div>
 
         <div fxLayout="column" *ngIf="!sel_chapter_id" >
@@ -38,9 +37,11 @@
       </div>
 
       <div fxFlex="70" class="topic" #notbookarea>
+
         <div class="notebook-charts"><P i18n="Notebook text@@ntbkParaTxt2">Notes</P>
+
           <div id="my-notetextbox-maindiv" *ngIf="editorLoaded">
-            <editor 
+            <editor
             id='my-notetextbox' [(ngModel)]="editorDataModel" (onChange)="onEditorChange($event)"
             [init]="{
               plugins: 'lists advlist link paste table',
@@ -48,7 +49,7 @@
               menubar: false,
               statusbar: false
             }"
-            apiKey="wzpc3uhpsex5vhyo1uxot5x4botnr80hsumjdbql3k2s8yfb" 
+            apiKey="wzpc3uhpsex5vhyo1uxot5x4botnr80hsumjdbql3k2s8yfb"
             ></editor>
           </div>
 

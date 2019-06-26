@@ -10,12 +10,14 @@
     //padding: 15px 30px;
     //text-align: left;
     padding-top: 20px;
-    font-size: 2.2em;
-
     mat-icon {
       //position: absolute;
       //left: 0;
       top: 14px;
+    }
+    .time_p {
+      font-size: 2.2em;
+      margin: 5px;
     }
   }
 
@@ -62,3 +64,97 @@
   }
 
 }
+
+@media only screen and (max-width: 991px) {
+  #header {
+    .confirm_btn {
+      width: 80px;
+      height: 80px;
+
+      /deep/ .mat-button-wrapper {
+
+        .mat-icon {
+          font-size: 40px;
+        }
+      }
+    }
+  }
+}
+
+@media only screen and (max-width: 645px) {
+  #header {
+
+    #clock {
+      .time_p {
+        font-size: 1.8em;
+      }
+    }
+
+    .confirm_btn {
+      width: 60px;
+      height: 60px;
+
+      /deep/ .mat-button-wrapper {
+
+        .mat-icon {
+          font-size: 30px;
+        }
+      }
+    }
+  }
+}
+
+@media only screen and (max-width: 600px) {
+  #header {
+    border-top: 1px solid #CFD8DC;
+    #clock {
+      display: flex;
+      align-items: center;
+      position: relative;
+      left: 0;
+      right: 0;
+      justify-content: center;
+      padding-top: 0;
+      .time_p {
+        font-size: 1.5em;
+      }
+    }
+    .btn_color {
+      display: none;
+    }
+    .confirm_btn {
+      width: 90px;
+      height: 90px;
+
+      /deep/ .mat-button-wrapper {
+
+        .mat-icon {
+          font-size: 45px;
+        }
+      }
+    }
+  }
+}
+
+
+@media only screen and (max-width: 360px) {
+  #header {
+    #clock {
+      .time_p {
+        font-size: 1em;
+      }
+    }
+    .confirm_btn {
+      width: 75px;
+      height: 75px;
+
+      /deep/ .mat-button-wrapper {
+
+        .mat-icon {
+          font-size: 38px;
+        }
+      }
+    }
+  }
+}
+
