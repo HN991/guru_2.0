@@ -1,4 +1,4 @@
-import { NgModule }     from '@angular/core';
+import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { EndComponent, EndComponentDialog } from './end/end.component';
 import { MatDialogModule } from '@angular/material';

@@ -73,13 +73,14 @@
   overflow: hidden;
   position: relative;
   padding: 20px;
-  
+
   #title {
     margin: 20px 0;
   }
 
   &.normal {
     max-width: 77.75%;
+    min-width: 77.75%;
     border-right: 1px solid #CFD8DC;
   }
   &.full {

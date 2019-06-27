@@ -20,9 +20,9 @@ import { MessageService} from '../../services/message.service';
 
 //declare var tinymce: any;
 @Component(
-    {selector: 'app-notebook', 
-    templateUrl: './notebook.component.html', 
-    styleUrls: ['./notebook.component.scss'], 
+    {selector: 'app-notebook',
+    templateUrl: './notebook.component.html',
+    styleUrls: ['./notebook.component.scss'],
     changeDetection: ChangeDetectionStrategy.OnPush}
 )
 
@@ -32,13 +32,13 @@ export class NotebookComponent {
     sel_chapter_id: number;
     sel_unit_id: number;
     sel_lesson_id: number;
-    
+
     chapters: any;
     units: any;
     lessons: any;
 
     editorLoaded = false;
-    
+
     editorDataModel: string;
 
     getdataTextbook: any = {
@@ -93,7 +93,7 @@ export class NotebookComponent {
             default:
                 break;
         }
-     
+
         this.changeRef.markForCheck();
     }
 
@@ -275,6 +275,8 @@ export class NotebookComponent {
                 saveAs(file);
             });
     }
+
+
 
 
 }

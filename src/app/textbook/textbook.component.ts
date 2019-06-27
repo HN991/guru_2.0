@@ -202,7 +202,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
             this.tmpUrl = `${this.type}/${this.c_chapter}/${this.c_unit}/${this.c_lesson}` + ((this.currentPage) ? `/${this.currentPage}` : '');
             this.pagename = `${u.name} - ${l.name} (${this.type})` + ((this.currentPage !== null) ? ` - page ${this.currentPage + 1}` : '');
             this.bookmarkService.setData({ url: this.tmpUrl }, `${this.pagename}`);
-            this.tagsService.setData({ url: this.tmpUrl }, `${this.pagename}`);
+            this.tagsService.setData({ url: this.tmpUrl }, `${this.pagename}`, this.c_chapter);
 
             bc.push ({name: l.name, url: `${c.id}/${u.id}/${l.id}`});
             if (l !== undefined) {
@@ -218,7 +218,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
           this.tmpUrl = `${this.type}/${this.c_chapter}/${this.c_unit}/`;
           this.pagename = `${u.name} (${this.type})`;
           this.bookmarkService.setData({ url: this.tmpUrl }, `${this.pagename}`);
-          this.tagsService.setData({ url: this.tmpUrl }, `${this.pagename}`);
+          this.tagsService.setData({ url: this.tmpUrl }, `${this.pagename}`, this.c_chapter);
         }
       });
     });
@@ -500,7 +500,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
 
 
   /* Toolbar */
-  
+
   updateColorBox() {
     setTimeout(() => {
       // default select

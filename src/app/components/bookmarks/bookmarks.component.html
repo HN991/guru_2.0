@@ -5,7 +5,7 @@
   <mat-list-item class="bookmark-panel" *ngFor="let bookmark of allBookmarks; let i=index">
       <button mat-button class="bookmark" (click)="goto(i)" tapSound="button">{{bookmark.name}}</button>
       <button mat-button class="remove" (click)="remove(i)" tapSound="button">
-          <mat-icon class="remove">highlight_off</mat-icon></button>
+          <mat-icon class="remove">delete</mat-icon></button>
   </mat-list-item>
 </mat-list>
 

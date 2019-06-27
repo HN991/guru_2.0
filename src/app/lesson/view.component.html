@@ -33,7 +33,7 @@
     <div fxFlex class="view-wrapper">
       <ng-template content-host></ng-template>
 
-      <app-overlay-notepad *ngIf="!isFullscreen"></app-overlay-notepad>
+     <!-- <app-overlay-notepad *ngIf="!isFullscreen"></app-overlay-notepad> -->
       <div *ngIf="!activityFound" class="not-found" style="width: 100%; text-align: center; height: 100%;">
         {{messageService.get('no_activity')}}
       </div>

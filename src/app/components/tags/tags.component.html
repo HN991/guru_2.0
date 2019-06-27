@@ -1,20 +1,25 @@
 <div class="my-tags" fxLayout="row">
 
   <div class="tags-div" *ngIf="alltags" fxFlex="50">
-    <button mat-button *ngFor="let tag of alltags ; let i =index" class="tag-btn" 
-    [style.backgroundColor]="tag.color" tapSound="button"(click)="selectTag(i)" value="{{tag._id}}">{{tag._id}}
+    <button mat-button *ngFor="let tag of alltags ; let i =index" class="tag-btn"
+            [style.backgroundColor]="tag.color" tapSound="button" (click)="selectTag(i)" value="{{tag._id}}">{{tag._id}}
     </button>
   </div>
 
-  <div class="tags" *ngIf="selecttag" fxFlex fxLayout="column">
-    <div class="selected-tag" fxFlex>
-      <div class="tag-name"><p>{{selecttag._id}}</p></div>
-      <div class="remove-icon" (click)="removetag(i)"><i class="material-icons">highlight_off</i></div>
-    </div>
+  <div class="tags" fxFlex fxLayout="column">
+    <div *ngIf="selecttag">
+      <div class="selected-tag" [style.backgroundColor]="selecttag.color">
+        <div class="tag-name"><p>{{selecttag._id}}</p></div>
+        <div class="remove-icon" align="end" (click)="removetag(i)"><i class="material-icons">delete_forever</i></div>
+      </div>
 
-    <div class="button-container" fxFlex *ngFor ="let link of selecttag.link ; let i=index">
-      <div class="tag-name" (click)="goto(i)"><p>{{link.name}}</p></div>
-      <div class="remove-icon" (click)="remove(i)"><i class="material-icons">highlight_off</i></div>
+      <div class="button-container">
+        <div class="other_tags" *ngFor="let link of selecttag.link ; let i=index">
+          <img src="assets/icons/course{{link.chapter}}.svg"/>
+          <div class="tag-name" (click)="goto(i)"><p>{{link.name}}</p></div>
+          <div class="remove-icon" (click)="remove(i)"><i class="material-icons">delete</i></div>
+        </div>
+      </div>
     </div>
   </div>
 

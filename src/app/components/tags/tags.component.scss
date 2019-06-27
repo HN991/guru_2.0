@@ -1,5 +1,6 @@
 .my-tags {
   padding: 15px;
+  height: 100%;
 
   .tags-tittle {
     text-align: center;
@@ -9,17 +10,16 @@
     display: inline-block;
 
     .tag-btn {
-      font-size: 12px;
+      font-size: 22px;
       float: left;
+      border-radius: 36px;
       background-color: #ffffff;
-      border: 1px solid #CFD8DC;
-      padding: 0px;
+      padding: 20px;
       line-height: 20px;
-      margin: 3px 3px;
+      margin: 3px;
       text-align: left;
-      padding-left: 10px;
-      padding-top: 2px;
-
+      color: #fff;
+      font-weight: 400;
     }
   }
   span.color-box {
@@ -36,7 +36,7 @@
     margin-left: 10px;
     margin-right: 10px
   }
-  
+
   .tag-tab {
     margin-bottom: 12px;
     padding-bottom: 1px;
@@ -77,8 +77,43 @@
     }
   }
 
-  .selected-tag{
-    background-color: rgb(255, 179, 0);
-    border-radius: 30px;
+  .tags {
+    background: #ECEFF1;
+    padding: 1em;
+    border-radius: 12px;
+    .selected-tag {
+      //background-color: rgb(255, 179, 0);
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      padding: 0 10px;
+      justify-content: center;
+      color: #fff;
+      font-size: 16px;
+      .remove-icon {
+        position: absolute;
+        right: 40px;
+      }
+    }
+    .button-container {
+      .other_tags {
+        background-color: #CFD8DC;
+        border-radius: 3px;
+        display: -ms-flexbox;
+        display: flex;
+        -ms-flex-align: center;
+        align-items: center;
+        padding: 10px 10px;
+        color: #212121;
+        font-size: 16px;
+        margin: 15px 0;
+        .remove-icon {
+          position: absolute;
+          right: 40px;
+          color: #3C4795;
+        }
+      }
+    }
   }
+
 }

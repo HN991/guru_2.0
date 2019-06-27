@@ -38,12 +38,15 @@
 
   .bookmark-panel{
     background-color: #FFFFFF;
-    height: 60px;
+    height: 72px;
     margin: 10px 0;
 
     /deep/ .mat-list-item-content{
-      height: 60px;
-      border: 1px solid #CFD8DC;
+      height: 72px;
+      background: #ECEFF1
+    }
+    .remove{
+      color: #3C4795;
     }
   }
 }

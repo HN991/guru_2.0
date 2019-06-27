@@ -82,7 +82,7 @@ ngx-charts-line-chart {
   font-family: 'Malithi Web', 'Sundaram', RobotoDraft, Roboto, "Helvetica Neue", sans-serif;
   //transition: all .4s;
 }
- 
+
 .mce-container * {
   transition: none;
 }
@@ -258,13 +258,13 @@ app-home {
   }
 }
 
-mat-icon.svg.gray {
-  * {
-    color: #c2c2c2 !important;
-    stroke: #c2c2c2 !important;
-    fill: #c2c2c2 !important;
-  }
-}
+//mat-icon.svg.gray {
+//  * {
+//    color: #c2c2c2 !important;
+//    stroke: #c2c2c2 !important;
+//    fill: #c2c2c2 !important;
+//  }
+//}
 
 mat-icon.mat-18 {
   font-size: 18px;
@@ -823,9 +823,18 @@ body.ie {
   font-size: 18px;
 }
 
-.app-intro-dialog{
-  mat-dialog-container, .mat-dialog-container{
+.app-intro-dialog {
+  mat-dialog-container, .mat-dialog-container {
     background-color: mat-color($primary) !important;
-    padding: 0  !important;
+    padding: 0 !important;
   }
+}
+
+.mat-dialog-container {
+  padding: 0 !important;
+
+  .modal-body {
+    padding: 20px 20px 0;
+  }
+
 }

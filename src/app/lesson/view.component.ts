@@ -230,7 +230,7 @@ export class ViewComponent implements AfterViewInit {
       ChapterListService.getUnitById(this.c_chapter, this.c_unit).then(u => {
         //bc.push ({name: u.name, url: `/unit/${c.id}/${u.id}`});
         bc.push ({name: u.name, url: `${c.id}/${u.id}`});
-        /* 
+        /*
         if (this.c_lesson) {
           ChapterListService.getLessonById(this.c_chapter, this.c_unit, this.c_lesson).then(l => {
 
@@ -280,7 +280,7 @@ export class ViewComponent implements AfterViewInit {
     this.tagsService.setData({
       type: 'lesson',
       url: `lesson/${this.tmpUrl}${this.currentSlide + 1}`,
-    }, slide.name);
+    }, slide.name, this.c_chapter);
 
     this.canGoNext = this.currentSlide < this.lesson.content.length - 1;
     this.canGoPrevious = this.currentSlide > 0;

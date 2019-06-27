@@ -7,8 +7,10 @@ import { TagsAddComponent } from './tags-add-dialog/tags-add/tags-add.component'
 export class Tags {
   name: string;
   url: any;
-  constructor(_name: string, _url: any) {
+  chapter: number;
+  constructor(_name: string, _url: any, _chapter: number) {
     this.name = _name;
+    this.chapter = _chapter;
     this.url = _url;
   };
 }
@@ -19,6 +21,7 @@ export class TagsService {
   public static alltags: any = []
   tmpData: any = false;
   tmpName: string = null;
+  chapter: number;
   public ADDTAGS: EventEmitter<any> = new EventEmitter();
 
   onChange: EventEmitter<string> = new EventEmitter();
@@ -78,9 +81,10 @@ public getTag(index) {
   private append(name: string, link: any) {
   }
 
-  public setData(data: any, slidename: string = '') {
+  public setData(data: any, slidename: string = '', chapter: number = null) {
     this.tmpData = data;
     this.tmpName = slidename;
+    this.chapter = chapter;
   }
 
   public add() {
@@ -95,11 +99,11 @@ public getTag(index) {
         if (val) {
             this.getTag(val.value).then((result: any) => {
               if (result._id == val.value) {
-                  TagsService.tags.push(new Tags(this.tmpName, this.tmpData));
+                  TagsService.tags.push(new Tags(this.tmpName, this.tmpData, this.chapter));
                   this.userDB.put(result._id, {type: 'tags', color : val.color, link: TagsService.tags});
                   this.ADDTAGS.emit('addtag');
               } else {
-                  TagsService.tags.push(new Tags(this.tmpName, this.tmpData));
+                  TagsService.tags.push(new Tags(this.tmpName, this.tmpData, this.chapter));
                   this.userDB.put(val.value, {type: 'tags', color : val.color, link: TagsService.tags});
                   this.ADDTAGS.emit('addtag');
               }

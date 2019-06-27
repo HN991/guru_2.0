@@ -54,6 +54,7 @@ import { GamificationInfoComponent } from './components/gamification-info/gamifi
 import { Common } from './services/common';
 import { localDB } from './services/localdb.service';
 import { AllLessonsDialogComponent } from './all-lessons-dialog/all-lessons-dialog.component';
+import { ModalHeaderComponent } from './modal-header/modal-header.component';
 
 @NgModule(
   {
@@ -135,6 +136,7 @@ import { AllLessonsDialogComponent } from './all-lessons-dialog/all-lessons-dial
       GamificationInfoComponent,
       LeftBarComponent,
       AllLessonsDialogComponent,
+      ModalHeaderComponent,
     ],
     entryComponents: [
       AddDialogComponent,
