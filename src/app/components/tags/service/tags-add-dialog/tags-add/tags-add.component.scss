@@ -56,7 +56,8 @@
 .color-picker-topic {
   text-align: left;
   font-size: 14px;
-  margin-top: 0px;
+  margin-top: 0;
+  margin-bottom: 5px;
 }
 
 // /deep/ .mat-radio-outer-circle {
@@ -105,7 +106,7 @@
 .header-select-color {
   display: flex;
   .mat-option {
-    padding: 5px 0px 0px 0px;
+    padding: 10px 0 0 0;
     width: 40px;
   }
 }
@@ -115,7 +116,6 @@
 }
 
 .btn-area {
-  margin: 30px 0px;
   text-align: center;
 
   .btn {

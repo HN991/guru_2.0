@@ -1,12 +1,13 @@
-<p i18n="Dialog text@@dialogParaTxt">
-  Bookmark
-</p>
-
-  <mat-form-field style="width: 100%;">
-    <input matInput i18n-placeholer="Dialog bookmark name text@@dialogBkmarkNameTxt" placeholder="{{messageService.get('name')}}" value="{{defaultValue}}" #bookmarkName> 
+<app-modal-header [title]="' Bookmark'" i18n="Dialog text@@dialogParaTxt"></app-modal-header>
+<div class="modal-body">
+  <mat-form-field appearance="fill" style="width: 100%; min-width: 300px">
+    <input matInput i18n-placeholer="Dialog bookmark name text@@dialogBkmarkNameTxt"
+           placeholder="{{messageService.get('name')}}" value="{{defaultValue}}" #bookmarkName>
   </mat-form-field>
 
-<p>
-  <button mat-button (click)="dialogRef.close(bookmarkName.value)" ><mat-icon>add</mat-icon> <span i18n="Button text@@dialogBtnTxt1">Add</span></button>
-  <button mat-button (click)="dialogRef.close(false)" i18n="Button text@@dialogBtnTxt2">Cancel </button>
-</p>
+  <div class="btn-area">
+    <button mat-flat-button tapSound="button" color="primary" (click)="dialogRef.close(bookmarkName.value)">
+      <span i18n="Button text@@dialogBtnTxt1">Add</span></button>
+    <button mat-button color="primary" (click)="dialogRef.close(false)" i18n="Button text@@dialogBtnTxt2">Cancel</button>
+  </div>
+</div>
