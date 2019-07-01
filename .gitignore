@@ -70,3 +70,4 @@ admin
 cordova
 
 *-win32-x64/*
+dist*
