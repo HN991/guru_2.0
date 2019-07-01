@@ -1,12 +1,12 @@
-<div class="my-tags" fxLayout="row">
+<div class="my-tags" fxLayout="row" fxLayout.xs="column">
 
-  <div class="tags-div" *ngIf="alltags" fxFlex="50">
+  <div class="tags-div" *ngIf="alltags" fxFlex="50" fxFlex.xs="100">
     <button mat-button *ngFor="let tag of alltags ; let i =index" class="tag-btn"
             [style.backgroundColor]="tag.color" tapSound="button" (click)="selectTag(i)" value="{{tag._id}}">{{tag._id}}
     </button>
   </div>
 
-  <div class="tags" fxFlex fxLayout="column">
+  <div class="tags" fxFlex fxLayout="column" fxFlex.xs="100">
     <div *ngIf="selecttag">
       <div class="selected-tag" [style.backgroundColor]="selecttag.color">
         <div class="tag-name"><p>{{selecttag._id}}</p></div>
@@ -22,5 +22,4 @@
       </div>
     </div>
   </div>
-
 </div>

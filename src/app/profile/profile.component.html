@@ -88,7 +88,7 @@
               i18n="Profile Report text@@profileParaRprt">Report
       </button>
       <div *ngIf="item=='overall'" fxLayout="row" id="profile-bottom" zlayout-xs="column">
-        <div fxFlex="30" flex-xs="100" fxfxFlex="38%" class="my-lesson-menu">
+        <div fxFlex="30"  class="my-lesson-menu">
           <!--<p i18n="Profile my lesson text@@profileParaLsn">My Lessons</p>-->
           <mat-list tapSound="button" style="padding: 8px">
             <mat-list-item [ngClass]="{'active':selectedChapter == 0}" (click)="updateChart(0)"
@@ -102,7 +102,7 @@
             </span>
           </mat-list>
         </div>
-        <div fxFlex="70" flex-xs="100" fl="50%" id="report">
+        <div fxFlex="70" id="report">
           <p i18n="Profile report text@@profileParaRprt">Report</p>
           <mat-card class="components-margin">
             <div [style.display]="lineChartData.length > 0 && chart_loded ? 'block' : 'none'">

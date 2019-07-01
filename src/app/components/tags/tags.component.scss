@@ -8,6 +8,7 @@
   .tags-div {
     margin: 10px 0px 0px 0px;
     display: inline-block;
+    overflow: auto;
 
     .tag-btn {
       font-size: 22px;
@@ -115,5 +116,22 @@
       }
     }
   }
+  ::-webkit-scrollbar {
+    display: none;
+  }
 
 }
+
+@media only screen and (max-width: 600px) {
+  .tags-div {
+    flex: auto !important;
+    overflow: auto !important;
+    display: flex !important;
+    max-width: 84vw !important;
+    .tag-btn {
+      min-width: unset;
+      margin-bottom: 10px;
+    }
+  }
+}
+
