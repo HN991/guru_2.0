@@ -277,6 +277,11 @@
       }
     }
   }
+
+  .mobile{
+    display: none !important;
+  }
+
 }
 
 :host /deep/ .shadow-progress path {

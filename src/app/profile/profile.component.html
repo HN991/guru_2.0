@@ -1,4 +1,4 @@
-<div id="profile" fxLayout="column">
+<div id="profile" fxLayout="column" fxLayout.xs="column">
   <div>
     <mat-card class="no-margin" style="padding: 0">
       <div fxLayout="row" fxLayout.xs="column" id="profile-top">
@@ -87,7 +87,9 @@
               mat-button tapSound="button" (click)="changeReport('reportcard')"
               i18n="Profile Report text@@profileParaRprt">Report
       </button>
-      <div *ngIf="item=='overall'" fxLayout="row" id="profile-bottom" zlayout-xs="column">
+
+
+      <div *ngIf="item=='overall'" fxLayout="row" id="profile-bottom" [ngClass]="{'mobile':isMobile}">
         <div fxFlex="30"  class="my-lesson-menu">
           <!--<p i18n="Profile my lesson text@@profileParaLsn">My Lessons</p>-->
           <mat-list tapSound="button" style="padding: 8px">

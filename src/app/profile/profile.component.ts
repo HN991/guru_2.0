@@ -28,7 +28,7 @@ export class ProfileComponent implements OnInit {
   chart_loded = false;
   chart_msg: string = undefined;
   item = 'overall';
-
+  isMobile: boolean;
   public lineChartData: Array<any> = [
     {data: [], label: this.messageService.get('marks')},
     // {data: [], label: 'knowledge'},
@@ -133,6 +133,9 @@ export class ProfileComponent implements OnInit {
     private renderer: Renderer,
     public messageService: MessageService
   ) {
+    if (window['mobilecheck']()) {
+      this.isMobile = true;
+    }
     ChapterListService.AllChapters().then((chaps: Chapter[]) => {
       this.chapters = chaps;
       this.chapters.forEach((element: any) => {
