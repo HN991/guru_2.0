@@ -1,6 +1,6 @@
 <div class="home-lessoninfo" fxLayout="column">
 
-  <div fxLayout="row" class="header_btnrow" fxFlex="10">
+  <div fxLayout="row" class="header_btnrow">
     <button mat-button class="subject_btn" *ngFor="let unit of chapter.units; let i = index" [ngClass]="{'active': unit_id == unit.id}"
             (click)="unitSelect(unit.id)">
       <img src="assets/icons/course{{chapter.id}}.svg"/>
@@ -10,8 +10,8 @@
 
 
   <mat-card class="main-card" fxFlex>
-    <div fxLayout="row" fxLayout.xs="column-reverse">
-      <div fxFlex="50" fxFlex.xs="70">
+    <div fxLayout="row">
+      <div fxFlex="50" fxFlex.sm="70" fxFlex.xs="70">
 
         <span *ngIf="isActivated">
 
@@ -58,7 +58,7 @@
 
       </div>
 
-      <div class="button-container" fxFlex="50" fxFlex.xs="30" fxLayout="column" fxLayout.xs="row-reverse">
+      <div class="button-container" fxFlex="50" fxFlex.sm="30"  fxFlex.xs="30" fxLayout="column" fxLayout.xs="column">
 
         <!--Exams-->
         <div class="button-wrap" fxFlex>

@@ -252,6 +252,7 @@
             transition-property: transform, height;
           }
         }
+
       }
     }
   }
@@ -262,6 +263,24 @@
     .option_text {
       display: none;
     }
+  }
+}
+
+
+@media only screen and (max-width: 600px) {
+  .main-card {
+    .button-container {
+      .button-wrap {
+        button {
+          img{
+            width: 50% !important;
+          }
+        }
+      }
+    }
+  }
+  .home-lessoninfo{
+    padding: 0 !important;
   }
 }
 

@@ -87,6 +87,10 @@
       top: 15px;
     }
 
+    .buttonLesson_topic{
+      margin-left: 50px;
+    }
+
   }
 
   /deep/ .mat-expansion-panel-body {
@@ -137,6 +141,17 @@
     }
   }
 }
+
+@media only screen and (max-width: 600px) {
+  .button-lesson {
+    .buttonLesson_topic{
+      white-space: normal;
+      line-height: 1;
+    }
+  }
+}
+
+
 
 @media only screen and (max-width: 450px) {
 
