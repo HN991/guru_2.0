@@ -58,6 +58,10 @@ export class LessonItemComponent implements OnInit {
     }));
   }
 
+  ngAfterViewInit(): void {
+    this.selected_lesson = undefined;
+  }
+
   selectLesson(lesson) {
     this.selected_lesson = lesson;
     this.itemClick.emit(['lesson', lesson]);
