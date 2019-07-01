@@ -35,7 +35,6 @@ import { RouterModule } from '@angular/router';
 import { routes } from './app.routes';
 
 import { SidebarComponent } from './components/sidebar/sidebar.component';
-import { BookmarksComponent } from './components/bookmarks/bookmarks.component';
 import { AddDialogComponent } from './components/bookmarks/service/add-dialog/add-dialog.component';
 import { DatatestComponent } from './datatest/datatest.component';
 import { TagsAddComponent } from './components/tags/service/tags-add-dialog/tags-add/tags-add.component';
@@ -48,13 +47,13 @@ import { OverlayNotpadService } from './services/overlay-notpad.service';
 import { LearningPointsService } from './services/learning-points.service';
 import { MessageService } from './services/message.service';
 import { ItemListComponent } from './components/sidebar/item-list/item-list.component';
-import { SearchComponent } from './components/search/search.component';
 import { HelpComponent } from './components/help/help.component';
 import { GamificationInfoComponent } from './components/gamification-info/gamification-info.component';
 import { Common } from './services/common';
 import { localDB } from './services/localdb.service';
 import { AllLessonsDialogComponent } from './all-lessons-dialog/all-lessons-dialog.component';
 import { ModalHeaderComponent } from './modal-header/modal-header.component';
+import { SharedModule } from './components/shared.module';
 
 @NgModule(
   {
@@ -93,6 +92,7 @@ import { ModalHeaderComponent } from './modal-header/modal-header.component';
       HttpClientModule,
       DirectivesModule,
       FlexLayoutModule,
+      SharedModule,
     ],
     providers: [
       Script,
@@ -124,14 +124,12 @@ import { ModalHeaderComponent } from './modal-header/modal-header.component';
       AppComponent,
       HeaderComponent,
       SidebarComponent,
-      BookmarksComponent,
       AddDialogComponent,
       DatatestComponent,
       TagsAddComponent,
       AlertDialogComponent,
       AlertProgressComponent,
       ItemListComponent,
-      SearchComponent,
       HelpComponent,
       GamificationInfoComponent,
       LeftBarComponent,

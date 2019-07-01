@@ -21,7 +21,8 @@ import { ActivateService } from './activate/activate.service';
 import { HttpClientModule } from '@angular/common/http';
 
 import { MatInputModule, MatIconModule, MatButtonModule, MatButtonToggleModule, MatTooltipModule, MatFormFieldModule, MatCheckboxModule, MatCardModule, MatGridListModule, MatExpansionModule } from '@angular/material';
-import { TagsComponent } from '../components/tags/tags.component';
+import { AppModule } from '../app.module';
+import { SharedModule } from '../components/shared.module';
 
 @NgModule({
   imports: [
@@ -40,8 +41,8 @@ import { TagsComponent } from '../components/tags/tags.component';
     MatCardModule,
     MatGridListModule,
     MatExpansionModule,
-
     HttpClientModule,
+    SharedModule,
   ],
   declarations: [
     HomeComponent,
@@ -52,7 +53,6 @@ import { TagsComponent } from '../components/tags/tags.component';
     ItemComponent,
     LessonItemComponent,
     ActivateComponent,
-    TagsComponent,
   ],
   providers: [
     IconService,
