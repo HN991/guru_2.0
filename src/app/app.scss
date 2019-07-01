@@ -20,6 +20,9 @@ mat-sidenav-container, router-outlet {
   mat-sidenav {
     background-color: #ffffff;
     //width: 38%;
+    &.mobile{
+      background-color: #ffffff;
+    }
   }
 }
 

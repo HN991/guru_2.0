@@ -2,6 +2,11 @@
 
   <mat-toolbar [ngClass]="{'large':largeHeader}">
     <mat-toolbar-row class="toolbar1" fxLayout="row" [ngClass]="{'shadow':largeHeader}">
+      
+      <button mat-icon-button *ngIf="isMobile" (click)="openMenu()" tapSound="lesson" 
+              [matTooltip]="messageService.get('view_list')" matTooltipPosition="right">
+        <mat-icon class="primary-color">menu</mat-icon>
+      </button>
 
       <!-- <button mat-icon-button *ngIf="current_page=='home'" (click)="switchView()" tapSound="lesson"
               [matTooltip]="view?messageService.get('view_list'):messageService.get('view_module')"

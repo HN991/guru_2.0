@@ -57,6 +57,7 @@ export class HeaderComponent {
 
   view: boolean;
   largeHeader: boolean;
+  isMobile: boolean;
 
   constructor(
     private zone: NgZone,
@@ -73,6 +74,7 @@ export class HeaderComponent {
     public sanitizer: DomSanitizer,
     public messageService: MessageService) {
 
+    if (window['mobilecheck']()) this.isMobile = true;
     window['header'] = this;
     this.subscriptions.push(this.pageService.route.subscribe(val => {
       this.current_page = val;
@@ -155,6 +157,10 @@ export class HeaderComponent {
 
   updateSettings(key, value) {
     this[key] = value;
+  }
+
+  openMenu(){
+    this.callBack.emit('menu');
   }
 
   home() {

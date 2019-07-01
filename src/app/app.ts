@@ -90,6 +90,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
 
   rightSideNavItem: string;
   view: boolean;
+  isMobile: boolean;
 
   constructor(
     private _componentFactoryResolver: ComponentFactoryResolver,
@@ -112,6 +113,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     private interactiveDBService: InteractiveDBService,
     private localDB: localDB,
     ) {
+    if (window['mobilecheck']()) this.isMobile = true;
     this._construct();
   }
 

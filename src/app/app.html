@@ -1,14 +1,17 @@
 
 <div fxLayout="row" style="height: 100%;">
-
-  <app-left-bar fxFlex="58px" *ngIf="userLoggerd === true" (callBack)="headerCallBack($event)"></app-left-bar>
+  
+  <app-left-bar fxFlex="58px" *ngIf="!isMobile && userLoggerd === true" (callBack)="headerCallBack($event)"></app-left-bar>
 
   <div fxFlex id="body" fxLayout="column" [style.background-image]="appLoading ? 'url(assets/images/main-back.jpg)' : 'url(assets/images/main-background.jpg)'">
     <app-header-comp fxFlex="50px" *ngIf="userLoggerd === true" #header id="head" [data]="headerData" (callBack)="headerCallBack($event)">
     </app-header-comp>
 
     <mat-sidenav-container fxFlex>
-        <mat-sidenav #sidenavRight *ngIf="userLoggerd === true"
+        <mat-sidenav *ngIf="isMobile && userLoggerd === true" #sidenav class="mobile">
+          <app-left-bar fxFlex class="mobile" (callBack)="headerCallBack($event)"></app-left-bar>
+        </mat-sidenav>
+        <mat-sidenav #sidenavRight *ngIf="!isMobile && userLoggerd === true"
             mode="over" align="end" class="right-side-nav">
             <app-bookmarks *ngIf="rightSideNavItem == 'bookmark'" (callBack)="headerCallBack($event)"></app-bookmarks>
             <!-- <app-tags *ngIf="rightSideNavItem == 'tag'" (callBack)="headerCallBack($event)"></app-tags> -->
