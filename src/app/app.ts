@@ -435,25 +435,31 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
       this.sidenav.toggle();
 
     } else if (ev == 'show_bookmarks') {
-      this.rightSideNavItem = 'bookmark';
-      if (!this.isMobile) this.sidenavRight.open();
-
-      this.sidenav.close();
-      if (this.isMobile) this.router.navigate(['home/bookmark']);
+      if (this.isMobile) {
+        this.sidenav.close();
+        this.router.navigate(['home/bookmark']);
+      } else {
+        this.rightSideNavItem = 'bookmark';
+        this.sidenavRight.open();
+      } 
 
     } else if (ev == 'show_search') {
-      this.rightSideNavItem = 'search';
-      if (!this.isMobile) this.sidenavRight.open();
-
-      this.sidenav.close();
-      if (this.isMobile) this.router.navigate(['home/search']);
+      if (this.isMobile) {
+        this.sidenav.close();
+        this.router.navigate(['home/search']);
+      } else {
+        this.rightSideNavItem = 'search';
+        this.sidenavRight.open();
+      }
 
     } else if (ev == 'show_tags') {
-      this.rightSideNavItem = 'tag';
-      if (!this.isMobile) this.sidenavRight.close();
-
-      this.sidenav.close();
-      if (this.isMobile) this.router.navigate(['home/tags']);
+      if (this.isMobile) {
+        this.sidenav.close();
+        this.router.navigate(['home/tags']);
+      } else {
+        this.rightSideNavItem = 'tag';
+        this.sidenavRight.close();
+      }
 
     } else if (ev == 'hide_bookmarks') {
       if (!this.isMobile) this.sidenavRight.close();
