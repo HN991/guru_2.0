@@ -15,14 +15,14 @@
                     </div>
 
                     <div id="results" [ngClass]="{'hidden':!showResult}">
-                        <div id="results_text">
-                            <div class="feedback-container">
+                        <div id="results_text" fxLayout="column">
+                            <div class="feedback-container" fxFlex>
                                 <div id="header">{{resultsData.feedback}}</div>
                                 <div id="feedback" i18n="Result header text@@quizMainHed">
                                     Refer the section, you have been recommended by the Smart Textbook and improve your knowledge
                                 </div>
                             </div>
-                            <p id="marks"><span i18n="Result header text@@quizMainParaRes">Your Marks</span> : {{resultsData.percentage}}%</p>
+                            <p id="marks" fxFlex><span i18n="Result header text@@quizMainParaRes">Your Marks</span> : {{resultsData.percentage}}%</p>
                             <div *ngIf="unitFeedBack.length > 0" fxFlex>
                                 <!-- Unit buttons -->
                                 <button mat-raised-button flex

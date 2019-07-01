@@ -19,7 +19,6 @@ import {FooterComponent} from './footer/footer.component';
 import {DialogsModule} from '../lesson/dialogs/dialogs.module';
 import {DirectivesModule} from '../directives/directives.module';
 import {AdaptiveLearningService} from '../services/adaptive-learning.service';
-import {AlertService} from '../services/alert/alert.service';
 import {
   MatDialogModule,
   MatSidenavModule,

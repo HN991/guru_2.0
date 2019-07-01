@@ -77,7 +77,7 @@ mat-spinner {
 }
 
 .hidden {
-  display: none;
+  display: none !important;
 }
 
 #footer {
@@ -200,6 +200,11 @@ mat-spinner {
 
   }
 
+}
+
+mat-progress-spinner, .mat-progress-spinner {
+  background: transparent;
+  //top: 23px;
 }
 
 #status {
