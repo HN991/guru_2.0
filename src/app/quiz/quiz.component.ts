@@ -506,7 +506,9 @@ export class QuizComponent implements OnInit, OnDestroy {
 
   headerCallBack(data) {
     // this.getQuestion(data);
-    if (data == 'timeout') {
+    if (data == 'submit') {
+      this.submitAnswer();
+    } else if (data == 'timeout') {
       this.processResult();
     } else if (data == 'exit') {
       this.exitExam();
