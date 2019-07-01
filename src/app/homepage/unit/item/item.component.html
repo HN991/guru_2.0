@@ -1,7 +1,7 @@
 
 <div fxLayout="column" *ngIf="lessons !== undefined">
   <div fxFlex *ngFor="let lesson of lessons; let i = index">
-    <button class="button-lesson" mat-button *ngIf="lesson && lesson.hide !== true" id="exp{{i}}" (click)="selectLesson(lesson)" [ngClass]="{'active': selected_lesson.id == lesson.id }" >
+    <button class="button-lesson" mat-button *ngIf="lesson && lesson.hide !== true" id="exp{{i}}" (click)="selectLesson(lesson)" [ngClass]="{'active': selected_lesson && selected_lesson.id == lesson.id }" >
       <div class="item-progress">
         <svg class="progressDummy" height="20" width="20"
              matTooltip="{{lesson.knowledge}}" matTooltipPosition="left" >
@@ -13,7 +13,7 @@
         </svg>
          <img class="btn_icon" src="assets/icons/course{{chapter_id}}.svg"/>
       </div>
-      <div style="    margin-left: 50px;">{{lesson.name}}</div>
+      <div style="margin-left: 50px;">{{lesson.name}}</div>
     </button>
   </div>
 </div>
