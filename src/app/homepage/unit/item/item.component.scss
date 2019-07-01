@@ -78,10 +78,7 @@
     text-align: left;
     height: 72px;
     margin-bottom: 5px;
-    &.active {
-      background-color: #ECEFF1;
-    }
-    &:hover {
+    &.active, &:hover {
       background-color: #ECEFF1;
     }
     .btn_icon {
