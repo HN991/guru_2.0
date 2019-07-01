@@ -15,6 +15,7 @@ export class Chapter {
   knowledgeColor = '#cccccc';
   exam: any = '';
   units: Array<any>;
+  free: boolean = false;
 }
 
 @Injectable()

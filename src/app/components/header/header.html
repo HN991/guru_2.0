@@ -64,6 +64,11 @@
           </button>
       </span> -->
 
+      <button mat-icon-button *ngIf="isActivated && c_chapter" (click)="showChapterQuiz()" tapSound="lesson"
+              matTooltip="{{messageService.get('lesson_exam')}}">
+        <mat-icon class="primary-color">alarm</mat-icon>
+        <p>{{messageService.get('lesson_exam')}}</p>
+      </button>
     </mat-toolbar-row>
 
     <mat-toolbar-row *ngIf="true == false" class="toolbar2" [ngClass]="{'in':largeHeader}">

@@ -192,7 +192,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
       nav.splashscreen.hide();
     }
 
-    this.sidenav.close();
+    if (this.sidenav) this.sidenav.close();
 
 
     // Registering messageing service

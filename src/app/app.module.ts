@@ -54,6 +54,7 @@ import { localDB } from './services/localdb.service';
 import { AllLessonsDialogComponent } from './all-lessons-dialog/all-lessons-dialog.component';
 import { ModalHeaderComponent } from './modal-header/modal-header.component';
 import { SharedModule } from './components/shared.module';
+import { ActivateService } from './homepage/activate/activate.service';
 
 @NgModule(
   {
@@ -119,6 +120,7 @@ import { SharedModule } from './components/shared.module';
       MessageService,
       Common,
       localDB,
+      ActivateService,
     ],
     declarations: [
       AppComponent,
