@@ -43,7 +43,7 @@
 
   <!-- =============== lessons sidebar ================ -->
   <div fxFlex="20" layout-padding class="content-list" [ngClass]="{'hide':isFullscreen, 'show':!isFullscreen}">
-    <div id="thumbs-wrapper" *ngIf="lesson" fxLayout="row" fxLayout.xs="column">
+    <div id="thumbs-wrapper" *ngIf="lesson" fxLayout.xs="column">
       <div *ngFor="let page of lesson.content; let i = index" class="thumbnail"
         [ngClass]="{'selected' : i == currentSlide, 'hidden':this.type=='activities' && page.type=='video'}"
         (click)="gotoSlide(i)" tapSound="lesson">

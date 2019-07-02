@@ -60,6 +60,9 @@
   #view {
     #options {
       width: 90%;
+     /deep/ .mat-checkbox-label{
+        white-space: normal;
+      }
     }
   }
 }

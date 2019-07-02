@@ -160,7 +160,6 @@
     }
   }
 
-
   #profile-card {
     position: relative;
     height: calc(100% - 1px);
@@ -204,6 +203,7 @@
           height: auto;
           min-height: 48px;
           padding: 10px 16px;
+          font-size: 16px;
         }
       }
       .clicked {
@@ -278,7 +278,7 @@
     }
   }
 
-  .mobile{
+  .mobile {
     display: none !important;
   }
 
@@ -288,4 +288,10 @@
   stroke: #cecece !important;
 }
 
-
+@media only screen and (max-width: 600px) {
+  #profile-reportcard {
+    .course_card {
+      width: auto !important;
+    }
+  }
+}

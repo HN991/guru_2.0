@@ -1,4 +1,4 @@
-:host{
+:host {
   height: 100%;
   width: 100%;
   overflow: hidden;
@@ -6,7 +6,6 @@
   .home-lessoninfo {
     height: 100%;
     width: 100%;
-    overflow: hidden;
     padding: 0 10px;
 
     .lesson-info-header {
@@ -126,12 +125,12 @@
       margin: 20px 0;
       padding: 0 15px;
       .subject_btn {
-        height: 125px;
+        min-height: 125px;
         text-align: center;
         background: #ECEFF1;
         border-radius: 5px;
         margin: 0 10px;
-        width: 200px;
+        min-width: 200px;
         .unit_name {
           margin: 0;
         }
@@ -266,60 +265,54 @@
   }
 }
 
-
 @media only screen and (max-width: 600px) {
   .main-card {
     .button-container {
       .button-wrap {
         button {
-          img{
+          img {
             width: 50% !important;
           }
         }
       }
     }
   }
-  .home-lessoninfo{
+  .home-lessoninfo {
     padding: 0 !important;
   }
+
+  .home-lessoninfo {
+    .header_btnrow {
+      margin: 20px 0;
+      padding: 0 15px;
+      overflow-x: auto;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+  }
+
+  ::-webkit-scrollbar {
+    display: none;
+  }
+
 }
 
-//@media only screen and (max-width: 855px) {
-//  .home-lessoninfo {
-//    .button-container {
-//      .button-wrap {
-//        button {
-//          span {
-//            font-size: 0.9em !important;
-//          }
-//        }
-//      }
-//    }
-//  }
-//}
-
-//@media only screen and (max-width: 767px) {
-//  .home-lessoninfo {
-//    .lesson-info-header {
-//      button {
-//        height: auto;
-//      }
-//    }
-//  }
-//}
-
-//@media only screen and (max-width: 525px) {
-//  .home-lessoninfo {
-//    .button-container {
-//      padding-left: 0px;
-//      padding-right: 0px;
-//      display: inline-block;
-//      .button-wrap {
-//        padding: 10px 10px !important;
-//        width: 48% !important;
-//        display: inline-block;
-//        max-width: 49% !important;
-//      }
-//    }
-//  }
-//}
+@media only screen and (max-width: 400px) {
+  .main-card {
+    .button-container {
+      .button-wrap {
+        button {
+          span {
+            font-size: 0.8em !important;
+          }
+        }
+      }
+    }
+  }
+  .button-lesson {
+    .buttonLesson_topic{
+      margin-left: 40px;
+      font-size: 14px;
+    }
+  }
+}

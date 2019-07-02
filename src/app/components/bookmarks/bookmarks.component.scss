@@ -1,10 +1,3 @@
-.remove {
-  color: #78909C;
-  fill: #78909C;
-  //position: absolute;
-  //right: 0px;
-  cursor: pointer;
-}
 
 .mat-button.bookmark {
   width: 90%;
@@ -29,25 +22,22 @@
   }
 }
 
-.bookmark-sidebar{
+.bookmark-sidebar {
   padding: 10px;
 
   .tags-tittle {
     text-align: center;
   }
 
-  .bookmark-panel{
-    background-color: #FFFFFF;
+  .bookmark-panel {
+    background: #ECEFF1;
     height: 72px;
     margin: 10px 0;
-
-    /deep/ .mat-list-item-content{
-      height: 72px;
-      background: #ECEFF1;
-      border-radius: 4px;
-    }
-    .remove{
-      color: #3C4795;
+    border-radius: 4px;
+    display: block;
+    width: 100%;
+    .remove {
+      float: right;
     }
   }
 }

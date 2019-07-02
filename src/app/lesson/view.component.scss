@@ -84,12 +84,13 @@
   }
 
   &.normal {
-    max-width: 77.75%;
-    min-width: 77.75%;
+    max-width: 70.75%;
+    min-width: 70.75%;
     border-right: 1px solid #CFD8DC;
   }
   &.full {
     max-width: 100%;
+    min-width: 100%;
   }
 
   .view-wrapper {
@@ -212,7 +213,7 @@
       }
     }
     #name {
-      font-size: 0.85em;
+      font-size: 14px;
       padding-left: 10px;
       color: #424242;
       font-weight: 400;

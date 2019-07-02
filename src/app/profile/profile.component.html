@@ -37,10 +37,10 @@
             <mat-progress-spinner [strokeWidth]="4" color="#cecece" mode="determinate" [value]="100"
                                   style="width: auto; height: 130px; display: inline-block;" class="shadow-progress">
             </mat-progress-spinner>
-            <mat-progress-spinner width="200" height="200" [strokeWidth]="4" mode="determinate" color="black"
-                                  [value]="progress" style="width: auto; height: 130px"
-                                  style="position: absolute; width: 100%; height: 100%; display: inline-block;">
-            </mat-progress-spinner>
+            <!--<mat-progress-spinner width="200" height="200" [strokeWidth]="4" mode="determinate" color="black"-->
+                                  <!--[value]="progress" style="width: auto; height: 130px"-->
+                                  <!--style="position: absolute; width: 100%; height: 100%; display: inline-block;">-->
+            <!--</mat-progress-spinner>-->
 
             <span class="overall-progress">
               <span class="progress-value">{{progress}}%</span>
@@ -51,7 +51,7 @@
           </div>
         </div>
 
-        <div fxFlex="80" fxFlex.xs="100"  class="badges div-border">
+        <div fxFlex="80" fxFlex.xs="100" class="badges div-border">
           <span class="badge" *ngFor="let chapter of chapters">
             <span *ngIf="chapter !== undefined">
               <svg class="progressDummy" height="38" width="38">
@@ -79,7 +79,7 @@
   <div fxFlex>
     <mat-card id="profile-card" class="no-margin">
 
-      <button  id="tab-1" class="tab-btn" [ngClass]="{'selected':item=='overall'}"
+      <button id="tab-1" class="tab-btn" [ngClass]="{'selected':item=='overall'}"
               mat-button tapSound="button" (click)="changeReport('overall')" i18n="Progress text@@profilePrgrsTabText">
         Progress
       </button>
@@ -90,7 +90,7 @@
 
 
       <div *ngIf="item=='overall'" fxLayout="row" id="profile-bottom" [ngClass]="{'mobile':isMobile}">
-        <div fxFlex="30"  class="my-lesson-menu">
+        <div fxFlex="30" class="my-lesson-menu">
           <!--<p i18n="Profile my lesson text@@profileParaLsn">My Lessons</p>-->
           <mat-list tapSound="button" style="padding: 8px">
             <mat-list-item [ngClass]="{'active':selectedChapter == 0}" (click)="updateChart(0)"
@@ -127,6 +127,25 @@
 
         </div>
       </div>
+
+      <mat-accordion *ngIf="item=='overall'">
+        <mat-expansion-panel>
+          <mat-expansion-panel-header *ngFor="let chapter of chapters">
+            <mat-panel-title *ngIf="chapter" [ngClass]="{'active':selectedChapter == chapter.id}"
+                             (click)="updateChart(chapter.id)">{{chapter.name}}
+            </mat-panel-title>
+          </mat-expansion-panel-header>
+
+          <div [style.display]="lineChartData.length > 0 && chart_loded ? 'block' : 'none'">
+            <canvas baseChart [datasets]="lineChartData" [labels]="lineChartLabels" [options]="lineChartOptions"
+                    [colors]="lineChartColors"
+                    [legend]="lineChartLegend" [chartType]="lineChartType" (chartHover)="chartHovered($event)"
+                    (chartClick)="chartClicked($event)"></canvas>
+          </div>
+
+        </mat-expansion-panel>
+      </mat-accordion>
+
 
       <div *ngIf="item=='reportcard'" id="profile-reportcard">
         <mat-card *ngFor="let chapter of chapters" class="course_card">
