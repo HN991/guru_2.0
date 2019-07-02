@@ -1,33 +1,39 @@
-<mat-toolbar color="primary" class="left_bar">
-  <mat-toolbar-row class="toolbar1" layout="col" [ngClass]="{'shadow':largeHeader}">
+<mat-toolbar color="primary" class="left_bar" [ngClass]="{'mobile':isMobile, 'desktop':!isMobile}">
+  <mat-toolbar-row class="toolbar1" fxLayout="column" [ngClass]="{'shadow':largeHeader}">
 
-    <div class="left-btnset">
+    <div class="left-btnset" fxLayout="column">
       <button mat-button *ngIf="current_page!='home'" (click)="home()" tapSound="lesson"
               matTooltip="{{messageService.get('home')}}" matTooltipPosition="right"><mat-icon
         class="primary-color">home</mat-icon>
+        <p *ngIf="isMobile">{{messageService.get('home')}}</p>
       </button>
 
       <button mat-button (click)="showSearch()" id="search-icon" tapSound="lesson"
               matTooltip="{{messageService.get('search')}}" matTooltipPosition="left">
         <mat-icon class="primary-color search_icon">search</mat-icon>
+        <p *ngIf="isMobile">{{messageService.get('search')}}</p>
       </button>
     </div>
 
-    <div class="other_buttons leftBar_bottom">
+    <div class="other_buttons leftBar_bottom" fxLayout="column" [ngClass]="{'mobile':isMobile}">
       <button mat-button (click)="showTags()" tapSound="lesson">
         <mat-icon class="primary-color">local_offer</mat-icon>
+        <p *ngIf="isMobile">{{messageService.get('my_tags')}}</p>
       </button>
       <button mat-button (click)="showBookmarks()" tapSound="lesson" style="margin-left: -6px;">
         <mat-icon class="primary-color">bookmark</mat-icon>
+        <p *ngIf="isMobile">{{messageService.get('bookmarks')}}</p>
       </button>
       <button mat-button (click)="notebook()" tapSound="lesson" style="margin-left: -6px;">
         <mat-icon class="primary-color"> insert_drive_file</mat-icon>
+        <p *ngIf="isMobile">{{messageService.get('notes')}}</p>
       </button>
 
       <button mat-button (click)="userprofile()" tapSound="lesson" id="user-icon"
               matTooltip="{{messageService.get('show_profile')}}" matTooltipPosition="left">
-        &nbsp;<img id="profilePicture" *ngIf="user !== undefined && user.image !== undefined"
+        <img id="profilePicture" *ngIf="user !== undefined && user.image !== undefined"
                     [src]="sanitizer.bypassSecurityTrustUrl(user.image)"/>
+        <p *ngIf="isMobile">{{messageService.get('my_profile')}}</p>
       </button>
 
     </div>

@@ -160,6 +160,7 @@ export const environment = {
     'quiz_3' : 'Quiz',
     'activities' : 'Activities',
     'final_exam' : 'Final Examination',
+    'lesson_exam' : 'Lesson Examination',
 
     'delete_confirmation' : 'Are you sure you want to remove this tag?',
 

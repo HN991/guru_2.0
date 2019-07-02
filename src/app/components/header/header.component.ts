@@ -21,6 +21,9 @@ import { HelpComponent } from '../help/help.component';
 
 import { environment } from '../../../environments/environment';
 import { AllLessonsDialogComponent } from '../../all-lessons-dialog/all-lessons-dialog.component';
+import { ActivateService } from '../../homepage/activate/activate.service';
+import { ChapterListService } from '../../services/coursedb.service';
+import { Chapter } from '../../services/structure.service';
 
 @Component({
   selector: 'app-header-comp',
@@ -57,6 +60,8 @@ export class HeaderComponent {
 
   view: boolean;
   largeHeader: boolean;
+  isActivated: boolean = true;
+  isMobile: boolean;
 
   constructor(
     private zone: NgZone,
@@ -71,8 +76,10 @@ export class HeaderComponent {
     private logginService: LogginService,
     private changeRef: ChangeDetectorRef,
     public sanitizer: DomSanitizer,
+    public activateService: ActivateService,
     public messageService: MessageService) {
 
+    if (window['mobilecheck']()) this.isMobile = true;
     window['header'] = this;
     this.subscriptions.push(this.pageService.route.subscribe(val => {
       this.current_page = val;
@@ -94,6 +101,18 @@ export class HeaderComponent {
 
       const pdata = this.pageService.getCurrentPageData();
       this.c_chapter = Number(pdata[1]);
+
+      /* ChapterListService.getChapterById(this.c_chapter).then((data:any)=>{
+        this.isActivated = data.free === true;
+        this.activateService.isActivated(this.c_chapter)
+        .then((r: boolean) => {
+          this.isActivated = r;
+        }).catch(e => {
+          this.isActivated = false;
+        });
+      }); */
+
+
       this.c_unit = Number(pdata[2]);
       if (pdata[3] !== undefined) {
         this.c_lesson = Number(pdata[3]);
@@ -133,6 +152,8 @@ export class HeaderComponent {
     window.addEventListener('resize', () => {
       this.ngAfterViewInit();
     });
+
+
   }
 
   ngOnDestroy() {
@@ -155,6 +176,10 @@ export class HeaderComponent {
 
   updateSettings(key, value) {
     this[key] = value;
+  }
+
+  openMenu(){
+    this.callBack.emit('menu');
   }
 
   home() {
@@ -187,6 +212,11 @@ export class HeaderComponent {
   tags() {
     const name = '';
     this.tagsService.add();
+  }
+
+  showChapterQuiz() {
+    this.router.navigate(['quiz', this.c_chapter ]);
+    //this.callBack.emit('chapter_quiz');
   }
 
   showBookmarks() {

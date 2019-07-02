@@ -17,6 +17,7 @@ import { IconService } from '../../services/icon.service';
 export class LeftBarComponent implements OnInit {
   largeHeader: boolean;
   view: boolean;
+  isMobile: boolean;
   @Output()callBack: EventEmitter< any > = new EventEmitter();
 
   constructor(
@@ -28,7 +29,7 @@ export class LeftBarComponent implements OnInit {
     private dialog: MatDialog,
     public sanitizer: DomSanitizer,
     public messageService: MessageService) {
-
+      if (window['mobilecheck']()) this.isMobile = true;
       this.iconService.addSvgIcon('tb_notebookfill', 'assets/icons/tb_notebookfill.svg');
   }
 

@@ -161,6 +161,7 @@ export const environment = {
     'quiz_3' : 'கேள்விகள்',
     'activities' : 'செயற்பாடுகள்',
     'final_exam' : 'இறுதி பரீட்சை',
+    'lesson_exam' : 'Lesson Examination',
 
     'delete_confirmation' : 'இந்த அடையாள ஓட்டினை உங்களுக்கு நீக்க வேண்டுமா?',
 

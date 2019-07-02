@@ -90,6 +90,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
 
   rightSideNavItem: string;
   view: boolean;
+  isMobile: boolean;
 
   constructor(
     private _componentFactoryResolver: ComponentFactoryResolver,
@@ -112,6 +113,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     private interactiveDBService: InteractiveDBService,
     private localDB: localDB,
     ) {
+    if (window['mobilecheck']()) this.isMobile = true;
     this._construct();
   }
 
@@ -190,7 +192,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
       nav.splashscreen.hide();
     }
 
-    this.sidenav.close();
+    if (this.sidenav) this.sidenav.close();
 
 
     // Registering messageing service
@@ -431,19 +433,36 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
       const bookmark_data = this.currentPage.getBookMark();
     } else if (ev == 'menu') {
       this.sidenav.toggle();
+
     } else if (ev == 'show_bookmarks') {
-      this.rightSideNavItem = 'bookmark';
-      this.sidenavRight.open();
+      if (this.isMobile) {
+        this.sidenav.close();
+        this.router.navigate(['home/bookmark']);
+      } else {
+        this.rightSideNavItem = 'bookmark';
+        this.sidenavRight.open();
+      } 
+
     } else if (ev == 'show_search') {
-      this.rightSideNavItem = 'search';
-      this.sidenavRight.open();
+      if (this.isMobile) {
+        this.sidenav.close();
+        this.router.navigate(['home/search']);
+      } else {
+        this.rightSideNavItem = 'search';
+        this.sidenavRight.open();
+      }
+
     } else if (ev == 'show_tags') {
-      //this.rightSideNavItem = 'tag';
-      //this.sidenavRight.open();
-      this.sidenavRight.close();
-      this.router.navigate(['home/tags']);
+      if (this.isMobile) {
+        this.sidenav.close();
+        this.router.navigate(['home/tags']);
+      } else {
+        this.rightSideNavItem = 'tag';
+        this.sidenavRight.close();
+      }
+
     } else if (ev == 'hide_bookmarks') {
-      this.sidenavRight.close();
+      if (!this.isMobile) this.sidenavRight.close();
     } else if (ev == 'menu_settings') {
     } else if (ev == 'switchView') {
       this.view = !this.view;
@@ -451,8 +470,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     } else if (ev == 'tags') {
       const tags_data = this.currentPage.getTags();
     } else if (ev == 'hide_tags') {
-      this.rightSideNavItem = 'bookmark';
-      this.sidenavRight.close();
+      if (!this.isMobile) this.sidenavRight.close();
     }
   }
 
