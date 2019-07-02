@@ -1,6 +1,6 @@
 :host{
   height: 100%;
-  
+
   .left_bar {
     height: 100%;
 
@@ -12,7 +12,7 @@
       width: 58px;
       position: fixed;
       left: 0;
-    
+
       .mat-toolbar-row{
         height: 100%;
         flex-direction: column;
@@ -24,16 +24,17 @@
 
         button {
           display: block;
+          margin: 5px 0;
         }
 
-        & > div {
-          float: none;
-          width: 58px !important;
-        }
-
-        .search_icon{
-          margin-right: 10px;
-        }
+        //& > div {
+        //  float: none;
+        //  width: 58px !important;
+        //}
+        //
+        //.search_icon{
+        //  margin-right: 10px;
+        //}
 
       }
 
@@ -54,6 +55,6 @@
         }
       }
     }
-  
+
   }
 }
