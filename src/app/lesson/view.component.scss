@@ -67,6 +67,14 @@
     font-size: 20px !important;
   }
 
+  /deep/ .mat-mini-fab{
+    .mat-button-wrapper{
+      padding: 0!important;
+      display: inline-block;
+      line-height: 0 !important;
+    }
+  }
+
   .full {
 
   }
@@ -246,12 +254,12 @@
     background-color: #FFEFD3;
     border: 1px solid #FFD600;
     display: block;
-    margin: 20px auto;
+    margin: 10px auto;
   }
 
   &.show {
     display: block;
-    padding-top: 0;
+    padding-top: 15px 0;
   }
   &.hide {
     //right: -25%;

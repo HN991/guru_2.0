@@ -2,8 +2,8 @@
 
   <mat-toolbar [ngClass]="{'large':largeHeader}">
     <mat-toolbar-row class="toolbar1" fxLayout="row" [ngClass]="{'shadow':largeHeader}">
-      
-      <button mat-icon-button *ngIf="isMobile" (click)="openMenu()" tapSound="lesson" 
+
+      <button mat-icon-button *ngIf="isMobile" (click)="openMenu()" tapSound="lesson"
               [matTooltip]="messageService.get('view_list')" matTooltipPosition="right">
         <mat-icon class="primary-color">menu</mat-icon>
       </button>
@@ -27,9 +27,11 @@
           <p *ngIf="breadCrumb.length > 0" class="breadcrumb_title">
             <!-- routerLink="{{crumb.url}}" routerLinkActive="active"  -->
             <a *ngFor="let crumb of breadCrumb; let i = index" (click)="popLessonPanel(crumb.url)"
-               tapSound="lesson" class="pagetitle-link"> <img *ngIf="c_chapter" src="assets/icons/course{{c_chapter}}.svg"/>
-               {{crumb.name}} <i class="material-icons primary" color="primary"> keyboard_arrow_down </i> <span
-              *ngIf="i < breadCrumb.length-1"> <i class="material-icons" style="vertical-align: middle; font-size: 18px">keyboard_arrow_right</i> </span></a>
+               tapSound="lesson" class="pagetitle-link"> <img *ngIf="c_chapter"
+                                                              src="assets/icons/course{{c_chapter}}.svg"/>
+              {{crumb.name}} <i class="material-icons primary" color="primary"> keyboard_arrow_down </i> <span
+                *ngIf="i < breadCrumb.length-1"> <i class="material-icons"
+                                                    style="vertical-align: middle; font-size: 18px">keyboard_arrow_right</i> </span></a>
           </p>
         </div>
       </div>
@@ -64,11 +66,14 @@
           </button>
       </span> -->
 
-      <button mat-icon-button *ngIf="isActivated && c_chapter" (click)="showChapterQuiz()" tapSound="lesson"
-              matTooltip="{{messageService.get('lesson_exam')}}">
-        <mat-icon class="primary-color">alarm</mat-icon>
-        <p>{{messageService.get('lesson_exam')}}</p>
+
+      <button mat-raised-button color="primary" *ngIf="isActivated && c_chapter" (click)="showChapterQuiz()"
+              tapSound="lesson" matTooltip="{{messageService.get('lesson_exam')}}" style="    min-width: 185px;">
+        <mat-icon>alarm</mat-icon>
+        {{messageService.get('lesson_exam')}}
       </button>
+
+
     </mat-toolbar-row>
 
     <mat-toolbar-row *ngIf="true == false" class="toolbar2" [ngClass]="{'in':largeHeader}">

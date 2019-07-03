@@ -1,30 +1,38 @@
-
-<app-modal-header [title]="'Add a Tag'" ></app-modal-header>
-<div class="modal-body" >
+<app-modal-header [title]="'Add a Tag'"></app-modal-header>
+<div class="modal-body">
   <form class="add-newtag-form">
     <mat-form-field class="full-width" appearance="fill">
       <input type="text" matInput #tagname placeholder="{{messageService.get('create_new')}}">
     </mat-form-field>
   </form>
 
+  <br/>
   <P class="color-picker-topic" i18n="Color text@@tagParaTxt2">Select colour</P>
 
   <div #colorselect floatPlaceholder="never" class="header-select-color" tapSound="button">
-
     <mat-option *ngFor="let color of colorPalette; let i = index">
-      <span class="color-box" [style.backgroundColor]="color" (click)="setcolor(color,i)" [ngClass]="{'active': colorindex==i}"></span>
+      <span class="color-box" [style.backgroundColor]="color" (click)="setcolor(color,i)"
+            [ngClass]="{'active': colorindex==i}"></span>
     </mat-option>
-
   </div>
 
+  <br/>
+
   <div class="tags-div">
-    <button [style.backgroundColor]="tag.color" mat-button *ngFor="let tag of tags" class="tag-btn" tapSound="button" (click)="selectTag(tag._id, tag.color)" value="{{tag._id}}">{{tag._id}}
+    <button [style.backgroundColor]="tag.color" mat-button *ngFor="let tag of tags" class="tag-btn" tapSound="button"
+            (click)="selectTag(tag._id, tag.color)" value="{{tag._id}}">{{tag._id}}
       <!--<span class="color-box"></span>-->
     </button>
   </div>
 
+  <br/>
+
   <div class="btn-area">
-    <button mat-flat-button tapSound="button" color="primary" (click)="addtag()" class="btn" tapSound="button" i18n="Tags Button text@@tagBtnTxt1">Add</button>
-    <button mat-button class="remove" color="primary" (click)="dialogRef.close(false)" class="btn" tapSound="button" i18n="Tags button text@@tagBtnTxt2">Cancel </button>
+    <button mat-flat-button tapSound="button" color="primary" (click)="addtag()" class="btn" tapSound="button"
+            i18n="Tags Button text@@tagBtnTxt1">Add
+    </button>
+    <button mat-button class="remove" color="primary" (click)="dialogRef.close(false)" class="btn" tapSound="button"
+            i18n="Tags button text@@tagBtnTxt2">Cancel
+    </button>
   </div>
 </div>

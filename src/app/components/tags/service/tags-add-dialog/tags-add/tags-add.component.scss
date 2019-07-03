@@ -10,7 +10,7 @@
 .tags-div {
   //margin-bottom: 60px;
   clear: both;
-  max-width: 400px;
+  max-width: 500px;
   display: flex;
   overflow: auto;
   padding-bottom: 5px;
@@ -112,7 +112,7 @@
 }
 
 .add-newtag-form {
-  //padding-top: 37px;
+ min-width: 500px;
 }
 
 .btn-area {

@@ -11,7 +11,7 @@
   <!--<ul>-->
     <div *ngFor="let item of search_list">
       <mat-card class="search search-box" (click)="open(item.link)" tapSound="button">
-        <img *ngIf="item.svg === undefined" src="{{item.icon}}" class='{{item.class}}' />{{item.name}}
+        <img *ngIf="item.svg === undefined" src="{{item.icon}}" class='{{item.class}}' /> <span style="margin-left: 20px">{{item.name}} </span>
 
         <mat-icon *ngIf="item.svg === true" class="svg mat-45 gray" svgIcon="{{item.icon}}"></mat-icon>
       </mat-card>
