@@ -1,6 +1,6 @@
 <app-modal-header [title]="' Bookmark'" i18n="Dialog text@@dialogParaTxt"></app-modal-header>
 <div class="modal-body">
-  <mat-form-field appearance="fill" style="width: 100%; min-width: 300px">
+  <mat-form-field appearance="fill" class="bookmark_input" style="width: 100%;">
     <input matInput i18n-placeholer="Dialog bookmark name text@@dialogBkmarkNameTxt"
            placeholder="{{messageService.get('name')}}" value="{{defaultValue}}" #bookmarkName>
   </mat-form-field>
