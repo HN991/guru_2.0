@@ -83,6 +83,7 @@ export class HeaderComponent {
     window['header'] = this;
     this.subscriptions.push(this.pageService.route.subscribe(val => {
       this.current_page = val;
+      console.log(this.current_page);
       this.largeHeader = (val === 'lesson' || val === 'activities' || val === 'textbook' || val === 'shortnote');
       this.realHeight = 100; //this.largeHeader ? 100 : 50;
       if (this.current_page === 'textbook' || this.current_page === 'shortnote') {

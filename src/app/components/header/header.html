@@ -67,7 +67,7 @@
       </span> -->
 
 
-      <button mat-raised-button color="primary" *ngIf="isActivated && c_chapter" (click)="showChapterQuiz()"
+      <button mat-raised-button color="primary" *ngIf="this.current_page === 'unit' || this.current_page === 'lesson'" (click)="showChapterQuiz()"
               tapSound="lesson" matTooltip="{{messageService.get('lesson_exam')}}" style="    min-width: 185px;">
         <mat-icon>alarm</mat-icon>
         {{messageService.get('lesson_exam')}}

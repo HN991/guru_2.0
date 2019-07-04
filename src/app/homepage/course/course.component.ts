@@ -78,13 +78,13 @@ export class CourseComponent implements OnInit {
 
         const backgroundHTML: any = document.getElementsByClassName('background')[0];
         backgroundHTML.style.backgroundImage = 'none';
-        const background_url = 'assets/data/' + this.data.id + '/background.jpg';
+        /* const background_url = 'assets/data/' + this.data.id + '/background.jpg';
         this.background = background_url;
         // backgroundHTML.style.backgroundImage = 'url()';
         Common.isFileExist(this.http, background_url).then(() => {
           backgroundHTML.style.backgroundImage = 'url(' + background_url + ')';
           this.changeRef.markForCheck();
-        });
+        }); */
 
         this.changeRef.markForCheck();
       });

@@ -37,10 +37,10 @@ import {
   MatExpansionModule,
   MatProgressSpinnerModule,
   MatSnackBarModule,
-  MatFormFieldModule
+  MatFormFieldModule,
+  MatSlideToggleModule,
+  MatProgressBarModule,
 } from '@angular/material';
-import {MatProgressBarModule} from '@angular/material';
-
 
 @NgModule({
   imports: [
@@ -68,7 +68,8 @@ import {MatProgressBarModule} from '@angular/material';
     FlexLayoutModule,
     QuizRoutingModule,
     DialogsModule,
-    DirectivesModule
+    DirectivesModule,
+    MatSlideToggleModule
   ],
   declarations: [
     MCQComponent,

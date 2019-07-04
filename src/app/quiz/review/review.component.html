@@ -2,7 +2,7 @@
 
   <mat-toolbar class="review_header">
 
-    <button mat-raised-button (click)="goBack()" color="primary" i18n="Back button text@@reviewBackBtnTxt" style="    margin-right: 15px;">
+    <button mat-raised-button (click)="goBack()" color="primary" i18n="Back button text@@reviewBackBtnTxt" style="margin-right: 15px;">
       <i class="material-icons">
         arrow_back
       </i>
@@ -10,11 +10,14 @@
 
     Summery
 
-    <button mat-raised-button
+    <!-- <button mat-raised-button
             (click)="showAnswers = !showAnswers" class="primary-btn" i18n="Correct answers text@@reviewCorrectAnsTxt"
             style="color: #ffffff; margin-left: 15px;">Correct Answers {{showAnswers === false ? messageService.get('show') :
       messageService.get('hide')}}
-    </button>
+    </button> -->
+
+    <mat-slide-toggle labelPosition='before' (change)="showAnswers = !showAnswers"><p i18n="Correct answers text@@reviewCorrectAnsTxt">Correct Answers</p></mat-slide-toggle>
+
   </mat-toolbar>
 
   <div class="main_summery">

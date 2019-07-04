@@ -142,12 +142,12 @@ export class LessoninfoComponent implements OnInit {
 
     const backgroundHTML: any = document.getElementsByClassName('background')[0];
     // backgroundHTML.style.backgroundImage = 'none';
-    const background_url = 'assets/data/' + this.chapter_id + '/background.jpg';
+    /* const background_url = 'assets/data/' + this.chapter_id + '/background.jpg';
     // backgroundHTML.style.backgroundImage = 'url()';
     Common.isFileExist(this.http, background_url).then(() => {
       backgroundHTML.style.backgroundImage = 'url(' + background_url + ')';
       this.changeRef.markForCheck();
-    });
+    }); */
 
     this.createBreadCrumb();
 
