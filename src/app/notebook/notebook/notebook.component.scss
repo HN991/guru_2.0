@@ -11,15 +11,22 @@
       margin-bottom: 10px;
       text-align: left;
       padding: 5px;
+
+      &.small{
+        img{
+          width: 32px;
+        }
+      }
+    }
+
+    .sel-item{
+      background-color: #DDDDDD;  
     }
 
   }
   .mat-card {
     height: 100%;
   }
-  /* #my-notetextbox {
-    display: none;
-  } */
   .topic {
     padding: 13px;
     position: relative;
@@ -34,8 +41,8 @@
       #my-notetextbox-maindiv {
         width: 100%;
         position: relative;
-        height: calc(100% - 50px);
-        /deep/ .mce-tinymce.mce-container {
+        height: 100%;
+        /* /deep/ .mce-tinymce.mce-container {
           border: 1px solid rgba(0, 0, 0, 0.2);
           height: 100%;
           position: relative;
@@ -46,6 +53,10 @@
               height: calc(100% - 37px);
             }
           }
+        } */
+
+        #my-notetextbox {
+          height: 100%;
         }
       }
     }

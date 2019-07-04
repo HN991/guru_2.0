@@ -1,3 +1,31 @@
-/deep/.mat-dialog-container{
+/* /deep/.mat-dialog-container{
      max-width: 100% !important;
+}
+ */
+
+:host{
+    .modal-body{
+        height: calc(100% - 50px);
+        padding: 0;
+
+        #my-notetextbox{
+            height: 100%;
+
+            /* .tox-tinymce{
+                .tox-editor-container{
+                    .tox-toolbar{
+                        background-color: #aac5d2;
+                    }
+
+                    .tox-sidebar-wrap{
+                        padding: 10px;
+                        .tox-edit-area{
+                            border: 2px solid #75d8ff !important;
+                            box-shadow: 4px 4px 10px -5px #b9b9b9;
+                        }
+                    }
+                }
+            } */
+        }
+    }
 }

@@ -52,7 +52,6 @@ import { GamificationInfoComponent } from './components/gamification-info/gamifi
 import { Common } from './services/common';
 import { localDB } from './services/localdb.service';
 import { AllLessonsDialogComponent } from './all-lessons-dialog/all-lessons-dialog.component';
-import { ModalHeaderComponent } from './modal-header/modal-header.component';
 import { SharedModule } from './components/shared.module';
 import { ActivateService } from './homepage/activate/activate.service';
 
@@ -136,7 +135,6 @@ import { ActivateService } from './homepage/activate/activate.service';
       GamificationInfoComponent,
       LeftBarComponent,
       AllLessonsDialogComponent,
-      ModalHeaderComponent,
     ],
     entryComponents: [
       AddDialogComponent,
