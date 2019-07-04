@@ -1,9 +1,15 @@
-<button mat-button (click)='response("close")' style="float: right ;z-index:10">
-  <i class="material-icons">close</i>
-  <span i18n="Button text@@stdntNtbkBtnTxt">Close</span>
-</button>
 
-<editor id='my-notetextbox' [(ngModel)]="editorDataModel" (onChange)="onEditorChange($event)"
-  [init]="editorInit"
-  apiKey="wzpc3uhpsex5vhyo1uxot5x4botnr80hsumjdbql3k2s8yfb">
-</editor>
+<app-modal-header title="සටහන්" i18n="Dialog text@@dialogParaTxt"></app-modal-header>
+<div class="modal-body">
+
+<!--   <button mat-button class="close" (click)='response("close")' style="float: right ;z-index:10">
+    <i class="material-icons">close</i>
+    <span i18n="Button text@@stdntNtbkBtnTxt">Close</span>
+  </button> -->
+
+  <editor id='my-notetextbox' [(ngModel)]="editorDataModel" (onChange)="onEditorChange($event)"
+    [init]="editorInit"
+    apiKey="wzpc3uhpsex5vhyo1uxot5x4botnr80hsumjdbql3k2s8yfb">
+  </editor>
+
+</div>
