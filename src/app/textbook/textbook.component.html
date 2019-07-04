@@ -4,11 +4,9 @@
   <!--shortnote side toolbar-->
   <div class="side-tools">
 
-    <mat-select #colorselect floatPlaceholder="never" (selectionChange)="colorChange(color)" class="header-select-color"
-                tapSound="lesson">
-      <mat-option *ngFor="let color of colorPalette; let i = index" [value]="color">
-                <span class="color-box" [style.backgroundColor]="'rgb('+color+')'">
-                </span>
+    <mat-select #colorselect floatPlaceholder="never" [(ngModel)]="color" (selectionChange)="colorChange($event)" class="header-select-color" tapSound="lesson">
+      <mat-option *ngFor="let color of colorPalette; let i = index" [value]="i">
+        <span class="color-box" [style.backgroundColor]="'rgb('+color+')'"></span>
       </mat-option>
     </mat-select>
 
@@ -45,7 +43,7 @@
       <mat-icon class="tc-blue-900 shortnote_icon" tapSound svgIcon='tb_higligter'></mat-icon>
     </button>
 
-    <button class="shortnote_btn" mat-icon-button (click)="optbtn_activate('erase')" tapSound="lesson"
+    <button class="shortnote_btn" mat-icon-button (click)="optbtn_activate('eraser')" tapSound="lesson"
             matTooltip="{{messageService.get('eracer')}}">
       <mat-icon class="tc-blue-900 shortnote_icon" tapSound svgIcon='tb_eraser'></mat-icon>
     </button>

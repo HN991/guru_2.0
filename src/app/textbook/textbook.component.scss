@@ -180,17 +180,30 @@
   }
 }
 
-#optionButtons {
+.side-tools {
+
   .mat-select {
+    height: 40px;
+    width: 40px;
+    margin-bottom: 10px;
+
     /deep/ .mat-select-trigger {
-      min-width: 40px;
-      .mat-select-value-text {
-        width: 20px;
-        height: 20px;
-        border-radius: 10px;
+      height: 100%;
+      width: 100%;
+      background-color: #ECEFF1;
+      border-radius: 40px;
+      padding: 7px;
+      vertical-align: top;
+
+      .mat-select-value {
+        //background: yellow;
+        border-radius: 40px;
       }
-      .mat-floating-placeholder {
-        margin-top: 10px;
+      .mat-select-value-text{
+        display: none;
+      }
+      .mat-select-arrow-wrapper{
+        display: none;
       }
     }
   }
@@ -203,9 +216,8 @@
   /deep/ .mat-icon-button:hover {
     background-color: #e0e0e0;
   }
-}
 
-.side-tools {
+
   width: 62px;
   background-color: #373737;
   position: absolute;
