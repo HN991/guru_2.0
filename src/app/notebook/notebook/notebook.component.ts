@@ -10,12 +10,12 @@ import { Unit } from '../../models/unit.model';
 import { Lesson } from '../../models/lesson.model';
 
 import tinymce from 'tinymce/tinymce';
-import 'tinymce/themes/silver';
+/* import 'tinymce/themes/silver';
 import 'tinymce/plugins/lists';
 import 'tinymce/plugins/advlist';
 import 'tinymce/plugins/link';
 import 'tinymce/plugins/table';
-import 'tinymce/plugins/paste';
+import 'tinymce/plugins/paste'; */
 
 import { MessageService} from '../../services/message.service';
 
