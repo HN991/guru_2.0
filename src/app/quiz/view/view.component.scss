@@ -18,6 +18,7 @@
   #options {
     width: calc(42% - 2px);
     display: inline-flex;
+    align-items: center;
     margin-bottom: 20px;
     padding: 2%;
     margin-left: 2%;
@@ -34,11 +35,17 @@
         }
       }
     }
+    /deep/ .mat-checkbox-layout {
+      white-space: normal !important;
+    }
   }
 
   #options-wrapper {
     padding-bottom: 10px;
     text-align: center;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
   }
 
   #q_title img {
@@ -60,7 +67,7 @@
   #view {
     #options {
       width: 90%;
-     /deep/ .mat-checkbox-label{
+      /deep/ .mat-checkbox-label {
         white-space: normal;
       }
     }

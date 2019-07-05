@@ -7,20 +7,25 @@
     overflow: auto;
     padding-right: 15px;
 
-    .btn-item{
-      margin-bottom: 10px;
+    .btn-item {
+      margin: 5px 0;
       text-align: left;
-      padding: 5px;
+      padding: 10px 0;
 
-      &.small{
-        img{
+      &.small {
+        img {
           width: 32px;
         }
       }
     }
 
-    .sel-item{
-      background-color: #DDDDDD;  
+    .sel-item {
+      background-color: #ECEFF1;
+      display: flex;
+      align-items: center;
+      padding: 10px 0;
+      border-radius: 4px;
+      margin-top: 5px;
     }
 
   }
@@ -133,19 +138,19 @@
       padding-top: 0px;
     }
 
-    li ul p#name{
-        padding-left:30px;
+    li ul p#name {
+      padding-left: 30px;
     }
-    li{
-      & > ul{
+    li {
+      & > ul {
         display: none;
       }
     }
 
-    li.active{
-      & > ul{
+    li.active {
+      & > ul {
         display: block;
-        .cd-accordion-menu label::after{
+        .cd-accordion-menu label::after {
           -moz-transform: rotate(45deg);
           -o-transform: rotate(45deg);
           -webkit-transform: rotate(45deg);
@@ -210,7 +215,7 @@
   }
 
   .cd-accordion-menu {
-    li.has-children{
+    li.has-children {
       & > div {
         & > label::before {
           background: url("../../../assets/images/arrow_left.png");
@@ -227,6 +232,5 @@
     position: absolute;
     top: 50%;
   }
-
 
 }

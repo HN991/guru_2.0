@@ -1,8 +1,7 @@
-
 <div id="view" ng>
 
-    <!--<span fxFlex="10" flex-xs="5"></span>-->
-    <div fxFlex="100" flex-xs="100" id="slide-view" class="slide-view" [ngClass]="{'started':!showResult}">
+  <!--<span fxFlex="10" flex-xs="5"></span>-->
+  <div fxFlex="100" flex-xs="100" id="slide-view" class="slide-view" [ngClass]="{'started':!showResult}">
 
             <span [ngClass]="{'hidden':reviewStarted == true}">
                 <div [ngClass]="{'hidden':dataFound == false}" style="padding-bottom: 4%;">
@@ -10,13 +9,15 @@
 
                        <mat-toolbar class="quiz_header">Quiz</mat-toolbar>
 
-                    <div fxLayout="row" fxLayout.xs="column" id="view-wrapper" [ngClass]="{'hidden':!loaded || showResult}">
+                    <div fxLayout="row" fxLayout.xs="column" id="view-wrapper"
+                         [ngClass]="{'hidden':!loaded || showResult}">
 
                         <div fxFlex="85" fxFlex.xs="80">
                             <quiz-view #view [question]="question" (callBack)="viewCallBack($event)"></quiz-view>
                         </div>
                          <div fxFlex="15" fxFlex.xs="20">
-                            <quiz-header #header [reviewMode]="reviewMode" (callBack)="headerCallBack($event)"></quiz-header>
+                            <quiz-header #header [reviewMode]="reviewMode"
+                                         (callBack)="headerCallBack($event)"></quiz-header>
                          </div>
                     </div>
 
@@ -35,18 +36,19 @@
                                         *ngFor="let unit of unitFeedBack"
                                         (click)="showUnit(unit.id)" class="btn-unit" tapSound="button">
                                 <mat-icon class="svg mat-45 gray" svgIcon="uniticon"></mat-icon>
-                                   <svg class="progressDummy" height="20" width="20">
-                                    <circle [attr.cx]="10" [attr.cy]="10" [attr.r]="10"
+                                   <svg class="progressDummy" height="52" width="52">
+                                      <circle [attr.cx]="22" [attr.cy]="22" [attr.r]="22"
                                             [attr.fill]="unit.knowledgeColor"/>
                                     </svg>
+                                   <img class="btn_icon" src="assets/icons/course{{chapterid}}.svg"/>
                                 <p>{{unit.name}}</p>
                                 <span class="item-progress"
                                       matTooltip="{{unit.knowledge}}"
                                 >
-
                                 </span>
                                 </button>
                             </div>
+
                             <div *ngIf="chapterFeedBack.length > 0" fxFlex>
                                 <!-- Unit buttons -->
                                 <div *ngFor="let chap of chapterFeedBack; let i = index"
@@ -92,11 +94,11 @@
                     </div>
                 </div>
             </span>
-      <span *ngIf="reviewMode == true" [ngClass]="{'hidden':reviewStarted == false}">
+    <span *ngIf="reviewMode == true" [ngClass]="{'hidden':reviewStarted == false}">
                 <quiz-review #quizreview></quiz-review>
             </span>
 
-    </div>
-    <!--<span fxFlex="10" flex-xs="5"></span>-->
+  </div>
+  <!--<span fxFlex="10" flex-xs="5"></span>-->
 
 </div>

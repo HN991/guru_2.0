@@ -1,8 +1,9 @@
-<div *ngIf="questions !== undefined && questions.length > 0" style="margin-top: 20px;">
+<div *ngIf="questions !== undefined && questions.length > 0">
 
   <mat-toolbar class="review_header">
 
-    <button mat-raised-button (click)="goBack()" color="primary" i18n="Back button text@@reviewBackBtnTxt" style="margin-right: 15px;">
+    <button mat-raised-button (click)="goBack()" color="primary" i18n="Back button text@@reviewBackBtnTxt"
+            style="margin-right: 15px;     line-height: 20px;">
       <i class="material-icons">
         arrow_back
       </i>
@@ -16,27 +17,28 @@
       messageService.get('hide')}}
     </button> -->
 
-    <mat-slide-toggle labelPosition='before' (change)="showAnswers = !showAnswers"><p i18n="Correct answers text@@reviewCorrectAnsTxt">Correct Answers</p></mat-slide-toggle>
+    <mat-slide-toggle labelPosition='before' (change)="showAnswers = !showAnswers" style="    margin-left: 30px;"><p
+      i18n="Correct answers text@@reviewCorrectAnsTxt">Correct Answers</p></mat-slide-toggle>
 
   </mat-toolbar>
 
   <div class="main_summery">
-  <div *ngFor="let question of questions;">
-    <span>{{question.id}}.</span>
-    <span [innerHtml]="question.title"></span>
-    <ul>
-      <li *ngFor="let answer of question.answers; let i = index">
-        <span class="answer" [ngClass]=" { 'correct' : showAnswers && (question.correct[0]-1) == i }"
-              [innerHtml]="answer"></span>
-        <span *ngFor="let uAns of question.userAnswer;">
+    <div *ngFor="let question of questions;">
+      <span>{{question.id}}.</span>
+      <span [innerHtml]="question.title"></span>
+      <ul>
+        <li *ngFor="let answer of question.answers; let i = index"
+            [ngClass]=" { 'correct' : showAnswers && (question.correct[0]-1) == i }">
+          <span class="answer" [innerHtml]="answer"></span>
+          <span *ngFor="let uAns of question.userAnswer;">
           <span *ngIf="question.answers[uAns-1] == answer" id="answerIcon">
             <i *ngIf="question.isCorrect == true" class="material-icons correct-icon tc-green-600">check_circle</i>
             <i *ngIf="question.isCorrect == false" class="material-icons wrong-icon tc-red-500">cancel</i>
           </span>
         </span>
-      </li>
-    </ul>
-  </div>
+        </li>
+      </ul>
+    </div>
   </div>
 
 </div>

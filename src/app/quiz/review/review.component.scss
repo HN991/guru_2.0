@@ -6,13 +6,14 @@ ul {
     background: #ECEFF1;
     margin: 10px 0;
     width: 50%;
-    span.answer {
-      &.correct {
-        background-color: green;
-        color: white;
-        padding: 4px 12px;
-        font-weight: bold;
+    &.correct {
+      background-color: #00C853;
+      .correct-icon{
+        color: #ffffff !important;
       }
+    }
+    span.answer {
+
     }
   }
 }

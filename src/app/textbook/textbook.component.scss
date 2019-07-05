@@ -199,10 +199,10 @@
         //background: yellow;
         border-radius: 40px;
       }
-      .mat-select-value-text{
+      .mat-select-value-text {
         display: none;
       }
-      .mat-select-arrow-wrapper{
+      .mat-select-arrow-wrapper {
         display: none;
       }
     }
@@ -217,7 +217,6 @@
     background-color: #e0e0e0;
   }
 
-
   width: 62px;
   background-color: #373737;
   position: absolute;
@@ -228,9 +227,12 @@
   padding: 10px 0;
   .shortnote_btn {
     background-color: #ECEFF1;
-    margin-bottom: 15px;
+    margin: 10px 0;
+    ////width: 34px;
+    ////height: 34px;
     .shortnote_icon {
-
+      //line-height: 18px;
+      //font-size: 18px;
     }
   }
 }

@@ -1,8 +1,25 @@
+.tag_header {
+  height: 55px;
+  background: transparent;
+  border-bottom: 1px solid #CFD8DC;
+  font-size: 18px;
+  font-weight: 400;
+  display: flex;
+  -ms-flex-align: center;
+  align-items: center;
+  -ms-flex-pack: justify;
+  justify-content: space-between;
+  padding: 0 15px;
+  .Close_btn {
+    float: right;
+  }
+}
+
 .my-tags {
   padding: 15px;
   height: 100%;
   width: calc(100vw - 58px);
-  
+
   .tags-tittle {
     text-align: center;
   }

@@ -165,6 +165,7 @@ mat-spinner {
       display: inline;
       color: #ffffff;
       text-align: left;
+      margin-left: 1.5em;
     }
     img {
       vertical-align: middle;
@@ -180,6 +181,21 @@ mat-spinner {
     .item-progress mat-progress-spinner {
       //top: 23px;
     }
+
+    .progressDummy {
+      position: absolute;
+      left: 15px;
+      height: 52px;
+      width: 52px;
+      top: 13px;
+    }
+
+    .btn_icon {
+      position: absolute;
+      left: 14px;
+      top: 14px;
+    }
+
   }
 
   .btn-chap {
