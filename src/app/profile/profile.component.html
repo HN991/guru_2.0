@@ -128,23 +128,23 @@
         </div>
       </div>
 
-      <mat-accordion *ngIf="item=='overall'">
-        <mat-expansion-panel>
-          <mat-expansion-panel-header *ngFor="let chapter of chapters">
-            <mat-panel-title *ngIf="chapter" [ngClass]="{'active':selectedChapter == chapter.id}"
-                             (click)="updateChart(chapter.id)">{{chapter.name}}
-            </mat-panel-title>
-          </mat-expansion-panel-header>
+      <!--<mat-accordion *ngIf="item=='overall'">-->
+        <!--<mat-expansion-panel>-->
+          <!--<mat-expansion-panel-header *ngFor="let chapter of chapters">-->
+            <!--<mat-panel-title *ngIf="chapter" [ngClass]="{'active':selectedChapter == chapter.id}"-->
+                             <!--(click)="updateChart(chapter.id)">{{chapter.name}}-->
+            <!--</mat-panel-title>-->
+          <!--</mat-expansion-panel-header>-->
 
-          <div [style.display]="lineChartData.length > 0 && chart_loded ? 'block' : 'none'">
-            <canvas baseChart [datasets]="lineChartData" [labels]="lineChartLabels" [options]="lineChartOptions"
-                    [colors]="lineChartColors"
-                    [legend]="lineChartLegend" [chartType]="lineChartType" (chartHover)="chartHovered($event)"
-                    (chartClick)="chartClicked($event)"></canvas>
-          </div>
+          <!--<div [style.display]="lineChartData.length > 0 && chart_loded ? 'block' : 'none'">-->
+            <!--<canvas baseChart [datasets]="lineChartData" [labels]="lineChartLabels" [options]="lineChartOptions"-->
+                    <!--[colors]="lineChartColors"-->
+                    <!--[legend]="lineChartLegend" [chartType]="lineChartType" (chartHover)="chartHovered($event)"-->
+                    <!--(chartClick)="chartClicked($event)"></canvas>-->
+          <!--</div>-->
 
-        </mat-expansion-panel>
-      </mat-accordion>
+        <!--</mat-expansion-panel>-->
+      <!--</mat-accordion>-->
 
 
       <div *ngIf="item=='reportcard'" id="profile-reportcard">
