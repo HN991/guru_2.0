@@ -14,6 +14,14 @@ import 'tinymce/plugins/advlist'; */
 
 import { MessageService} from '../../services/message.service';
 
+import tinymce from 'tinymce/tinymce';
+import 'tinymce/themes/silver';
+import 'tinymce/plugins/lists';
+import 'tinymce/plugins/advlist';
+import 'tinymce/plugins/link';
+import 'tinymce/plugins/table';
+import 'tinymce/plugins/paste';
+
 //declare var tinymce: any;
 
 @Component({
@@ -56,15 +64,25 @@ export class StudenttextbookComponent implements OnInit {
     private userDB: UserdbService,
     public messageService: MessageService
   ) {
+
+    const w:any = window;
+    w.tinyMCE.overrideDefaults({
+      base_url: '/tinymce/',  // Base for assets such as skins, themes and plugins
+      suffix: '.min'          // This will make Tiny load minified versions of all its assets
+    });
+
   }
 
   ngOnInit() {
 
     this.editorInit = {
-      plugins: 'lists advlist link paste table',
-      toolbar: 'undo redo | bold italic | bullist numlist outdent indent',
+      //plugins: 'lists advlist link paste table',
+      toolbar: 'bold italic | fontselect fontsizeselect | styleselect | alignleft aligncenter alignright alignjustify | outdent indent | bullist numlist | undo redo',
       menubar: false,
       statusbar: false,
+      skin_url: "/assets/tinyMCE/stb",
+      height: "100%",
+      max_height: "100%",
       /* setup: (editor) => {
         editor.ui.registry.addButton('tox-toolbar', {
           text: 'Close',

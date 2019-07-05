@@ -9,6 +9,7 @@ import { TextbookService }   from '../services/textbook.service';
 import { SharedservicesModule }   from '../services/sharedservices.module';
 import { DirectivesModule } from '../directives/directives.module';
 import { MatDialogModule, MatSidenavModule, MatListModule, MatInputModule, MatOptionModule, MatToolbarModule, MatIconModule, MatButtonModule, MatButtonToggleModule, MatGridListModule, MatCheckboxModule, MatCardModule, MatTooltipModule, MatSelectModule, MatExpansionModule, MatProgressSpinnerModule, MatSnackBarModule, MatFormFieldModule, MatProgressBarModule } from '@angular/material';
+import { FormsModule } from '@angular/forms';
 
 @NgModule({
   imports: [
@@ -37,6 +38,7 @@ import { MatDialogModule, MatSidenavModule, MatListModule, MatInputModule, MatOp
       MatProgressBarModule,
     TextbookRoutingModule,
     DirectivesModule,
+    FormsModule
   ],
   declarations: [
     TextbookComponent

@@ -9,12 +9,13 @@ import { Chapter } from '../../models/chapter.model';
 import { Unit } from '../../models/unit.model';
 import { Lesson } from '../../models/lesson.model';
 
-/* import 'tinymce';
+import tinymce from 'tinymce/tinymce';
 import 'tinymce/themes/silver';
+import 'tinymce/plugins/lists';
+import 'tinymce/plugins/advlist';
 import 'tinymce/plugins/link';
-import 'tinymce/plugins/paste';
 import 'tinymce/plugins/table';
-import 'tinymce/plugins/advlist'; */
+import 'tinymce/plugins/paste';
 
 import { MessageService} from '../../services/message.service';
 
@@ -30,15 +31,20 @@ export class NotebookComponent {
     @ViewChild('notbookarea', {static: false})notbookarea: any;
 
     sel_chapter_id: number;
+    sel_chapter: Chapter;
+
     sel_unit_id: number;
+    sel_unit: Unit;
+
     sel_lesson_id: number;
+    sel_lesson: Lesson;
 
     chapters: any;
     units: any;
     lessons: any;
 
     editorLoaded = false;
-
+    editorInit: any;
     editorDataModel: string;
 
     getdataTextbook: any = {
@@ -56,6 +62,28 @@ export class NotebookComponent {
         private changeRef : ChangeDetectorRef,
         public messageService : MessageService
     ) {
+        const w:any = window;
+        w.tinyMCE.overrideDefaults({
+        base_url: '/tinymce/',  // Base for assets such as skins, themes and plugins
+        suffix: '.min'          // This will make Tiny load minified versions of all its assets
+        });
+
+        this.editorInit = {
+            //plugins: 'lists advlist link paste table',
+            toolbar: 'bold italic | fontselect fontsizeselect | styleselect | alignleft aligncenter alignright alignjustify | outdent indent | bullist numlist | undo redo',
+            menubar: false,
+            statusbar: false,
+            skin_url: "/assets/tinyMCE/stb",
+            height: "100%",
+            max_height: "100%",
+            /* setup: (editor) => {
+              editor.ui.registry.addButton('tox-toolbar', {
+                text: 'Close',
+                onAction: () => this.response("close")
+              });
+            } */
+        };
+        
         ChapterListService.AllChapters().then((chaps : Chapter[]) => {
             this.chapters = chaps;
             this.changeRef.markForCheck();
@@ -78,16 +106,19 @@ export class NotebookComponent {
                 break;
             case 'chapter':
                 this.sel_chapter_id = item.id
+                this.sel_chapter = item
                 this.units = item.units;
                 this.editorLoaded = false;
                 break;
             case 'unit':
                 this.sel_unit_id = item.id
+                this.sel_unit = item
                 this.lessons = item.lessons;
                 this.editorLoaded = false;
                 break;
             case 'lesson':
                 this.sel_lesson_id = item.id
+                this.sel_lesson = item
                 this.lessonClick(this.sel_lesson_id);
                 break;
             default:

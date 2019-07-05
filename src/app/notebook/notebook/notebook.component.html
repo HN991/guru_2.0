@@ -1,3 +1,4 @@
+
 <div id="notebook" fxLayout="column">
   <mat-card>
     <div fxLayout="row" style="display: flex; height: 100%">
@@ -21,14 +22,24 @@
         </div>
 
         <div fxLayout="column" *ngIf="sel_chapter_id && !sel_unit_id" >
-          <button fxFlex mat-button class="btn-item" *ngFor="let item of units; let i = index" (click)="itemSelect('unit',item)" >
+          <div fxFlex class="sel-item">
+            <img src="assets/icons/course{{sel_chapter.id}}.svg"/>
+            {{sel_chapter.name}}
+          </div>
+          
+          <button fxFlex mat-button class="btn-item small" *ngFor="let item of units; let i = index" (click)="itemSelect('unit',item)" >
             <img src="assets/icons/course{{sel_chapter_id}}.svg"/>
             {{item.name}}
           </button>
         </div>
 
         <div fxLayout="column" *ngIf="sel_chapter_id && sel_unit_id" >
-          <button fxFlex mat-button class="btn-item" *ngFor="let item of lessons; let i = index" (click)="itemSelect('lesson',item)" >
+          <div fxFlex class="sel-item">
+            <img src="assets/icons/course{{sel_unit.id}}.svg"/>
+            {{sel_unit.name}}
+          </div>
+
+          <button fxFlex mat-button class="btn-item small" *ngFor="let item of lessons; let i = index" (click)="itemSelect('lesson',item)" >
             <img src="assets/icons/course{{sel_chapter_id}}.svg"/>
             {{item.name}}
           </button>
@@ -45,12 +56,7 @@
           <div id="my-notetextbox-maindiv" *ngIf="editorLoaded">
             <editor
             id='my-notetextbox' [(ngModel)]="editorDataModel" (onChange)="onEditorChange($event)"
-            [init]="{
-              plugins: 'lists advlist link paste table',
-              toolbar: 'undo redo | bold italic | bullist numlist outdent indent',
-              menubar: false,
-              statusbar: false
-            }"
+            [init]="editorInit"
             apiKey="wzpc3uhpsex5vhyo1uxot5x4botnr80hsumjdbql3k2s8yfb"
             ></editor>
           </div>

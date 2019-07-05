@@ -36,6 +36,7 @@ import { StudenttextbookComponent } from '../notebook/studenttextbook/studenttex
 import { DirectivesModule } from '../directives/directives.module';
 import { OverlayNotepadComponent } from './overlay-notepad/overlay-notepad.component';
 import { MatDialogModule, MatSidenavModule, MatListModule, MatInputModule, MatOptionModule, MatToolbarModule, MatIconModule, MatButtonModule, MatButtonToggleModule, MatGridListModule, MatCheckboxModule, MatCardModule, MatTooltipModule, MatSelectModule, MatExpansionModule, MatProgressSpinnerModule, MatSnackBarModule, MatFormFieldModule, MatProgressBarModule, MatChipsModule } from '@angular/material';
+import { SharedModule } from '../components/shared.module';
 
 @NgModule({
   imports: [
@@ -73,6 +74,7 @@ import { MatDialogModule, MatSidenavModule, MatListModule, MatInputModule, MatOp
     DragulaModule,
     DirectivesModule,
     DialogsModule,
+    SharedModule
   ],
   declarations: [
     ContentDirective,
@@ -88,7 +90,7 @@ import { MatDialogModule, MatSidenavModule, MatListModule, MatInputModule, MatOp
     YesNoType2Component,
     ShortAnswerComponent,
     StudenttextbookComponent,
-    OverlayNotepadComponent
+    OverlayNotepadComponent,
   ],
   entryComponents: [
     VideoComponent,

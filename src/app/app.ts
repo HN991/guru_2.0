@@ -436,7 +436,6 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
 
     } else if (ev == 'show_bookmarks') {
       if (this.isMobile) {
-        this.sidenav.close();
         this.router.navigate(['home/bookmark']);
       } else {
         this.rightSideNavItem = 'bookmark';
@@ -444,8 +443,9 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
       } 
 
     } else if (ev == 'show_search') {
+      if(this.sidenav) this.sidenav.close();
+      if (this.sidenavRight) this.sidenavRight.close();
       if (this.isMobile) {
-        this.sidenav.close();
         this.router.navigate(['home/search']);
       } else {
         this.rightSideNavItem = 'search';
@@ -453,14 +453,17 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
       }
 
     } else if (ev == 'show_tags') {
+      if(this.sidenav) this.sidenav.close();
+      if (this.sidenavRight) this.sidenavRight.close();
       if (this.isMobile) {
-        this.sidenav.close();
         this.router.navigate(['home/tags']);
       } else {
         this.rightSideNavItem = 'tag';
-        this.sidenavRight.close();
+        this.sidenavRight.open();
       }
-
+    } else if (ev == 'hide_tags') {
+      if (!this.isMobile) this.sidenavRight.close();
+      
     } else if (ev == 'hide_bookmarks') {
       if (!this.isMobile) this.sidenavRight.close();
     } else if (ev == 'menu_settings') {
@@ -469,9 +472,8 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
       this.sidenav.toggle();
     } else if (ev == 'tags') {
       const tags_data = this.currentPage.getTags();
-    } else if (ev == 'hide_tags') {
-      if (!this.isMobile) this.sidenavRight.close();
     }
+    
   }
 
   send(value) {

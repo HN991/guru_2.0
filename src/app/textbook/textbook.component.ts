@@ -185,7 +185,6 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
       this.iconService.addSvgIcon('share', 'assets/icons/share.svg');
 
       this.optbtn_activate('scroll');
-      this.updateColorBox();
 
       this.changeRef.markForCheck();
   }
@@ -225,7 +224,10 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
   }
 
   ngAfterViewInit() {
-    this.hand.checked = true;
+    //this.hand.checked = true;
+    setTimeout(() => {
+      this.updateColorBox();
+    }, 500);
   }
   ngOnInit() {
   }
@@ -248,10 +250,10 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
     ];
     this.color = this.colorPalette[0];
 
-    this.subscriptions.push (this.textbookService.onColorChange.subscribe(c => {
+    /* this.subscriptions.push (this.textbookService.onColorChange.subscribe(c => {
       this.color = c;
       this.changeRef.markForCheck();
-    }));
+    })); */
     this.subscriptions.push (this.textbookService.event.subscribe(type => {
       this.iconClass = type;
       switch (type) {
@@ -507,21 +509,20 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
       /* if (this.pencil.checked)
         this.optbtn_activate('pencil');
       else */
-      if (this.brush.checked) {
+      /* if (this.brush.checked) {
         this.optbtn_activate('brush');
       } else if (this.erase.checked) {
         this.optbtn_activate('eraser');
       } else if (this.hand.checked) {
-              this.optbtn_activate('scroll');
+        this.optbtn_activate('scroll');
       } else {
-              this.brush.checked = true;
-      }
-
-      const o: any = document
-        .getElementById('optionButtons')
-        .getElementsByClassName('mat-select-value-text')[0];
+        this.brush.checked = true;
+      } */
       this.color = this.colorPalette[0];
-      if (o) {
+
+      const o: any = document.querySelector('.side-tools .mat-select-value');
+      if (o) o.style.backgroundColor = `rgb(${this.color})`; 
+      /* if (o) {
         o.style.backgroundColor = `rgb(${this.color})`;
         this.subscriptions.push(this.colorSelect.selectionChange.subscribe((e) => {
           console.log(e);
@@ -529,10 +530,20 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
           this.textbookService.setColor(e.value);
           this.changeRef.markForCheck();
         }));
-      }
+      } */
 
       this.changeRef.markForCheck();
     });
+  }
+
+  colorChange(){
+    const s:any = this.colorSelect.selected;
+    this.color = this.colorPalette[Number(s.value)];
+    const o: any = document.querySelector('.side-tools .mat-select-value');
+    if (o) {
+      o.style.backgroundColor = `rgb(${this.color})`; 
+      this.changeRef.markForCheck();
+    }
   }
 
   optbtn_activate(type) {

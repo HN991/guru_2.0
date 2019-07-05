@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, Output, EventEmitter } from '@angular/core';
 @Component({
   selector: 'app-modal-header',
   templateUrl: './modal-header.component.html',
@@ -7,6 +7,7 @@ import { Component, Input, OnInit } from '@angular/core';
 export class ModalHeaderComponent implements OnInit {
 
   @Input() title: any;
+  @Output() callBack: EventEmitter<any> = new EventEmitter();
 
   constructor() { }
 
@@ -18,4 +19,7 @@ export class ModalHeaderComponent implements OnInit {
     console.log(this.title);
   }
 
+  close(){
+    this.callBack.emit('close');
+  }
 }
