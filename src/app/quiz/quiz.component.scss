@@ -1,14 +1,14 @@
 #view {
   min-height: 100%;
   .slide-view {
-    background: #FFFFFF;
+    //background: #FFFFFF;
     &.started {
-      background-color: #fff;
+      //background-color: #fff;
     }
 
     .quiz_header {
       height: 55px;
-      background: transparent;
+      background: #ffffff;
       border-bottom: 1px solid #CFD8DC;
       font-size: 18px;
       font-weight: 400;
@@ -194,6 +194,7 @@ mat-spinner {
       position: absolute;
       left: 14px;
       top: 14px;
+      filter: brightness(0) invert(1);
     }
 
   }
