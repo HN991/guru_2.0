@@ -8,6 +8,7 @@ import { MatDialog } from '@angular/material';
 import { DomSanitizer } from '@angular/platform-browser';
 import { HelpComponent } from '../help/help.component';
 import { IconService } from '../../services/icon.service';
+import {LogginService, User} from '../../services/loggin.service';
 
 @Component({
   selector: 'app-left-bar',
@@ -19,6 +20,7 @@ export class LeftBarComponent implements OnInit {
   view: boolean;
   isMobile: boolean;
   @Output()callBack: EventEmitter< any > = new EventEmitter();
+  user: User;
 
   constructor(
     private tagsService: TagsService,
@@ -26,17 +28,24 @@ export class LeftBarComponent implements OnInit {
     private _location: Location,
     private router: Router,
     private iconService: IconService,
+    private logginService: LogginService,
     private dialog: MatDialog,
     public sanitizer: DomSanitizer,
     public messageService: MessageService) {
       if (window['mobilecheck']()) this.isMobile = true;
       this.iconService.addSvgIcon('tb_notebookfill', 'assets/icons/tb_notebookfill.svg');
+
+
+    this.logginService.getUser().then((u: User) => {
+      this.user = u;
+      this.changeRef.markForCheck();
+    });
   }
 
   ngOnInit() {
   }
 
-  
+
   home() {
     this.router.navigate(['home']);
   }

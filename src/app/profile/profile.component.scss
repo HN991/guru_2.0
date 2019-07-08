@@ -221,6 +221,21 @@
         /deep/ .mat-card {
           margin: 50px 45px;
           min-height: 45%;
+          //display: flex;
+          //align-items: center;
+        }
+        .text-editor-blank {
+          position: absolute;
+          top: 0;
+          bottom: 0;
+          left: 0;
+          right: 0;
+          width: 50%;
+          height: 30%;
+          margin: auto;
+          img{
+            width: 70%;
+          }
         }
       }
 

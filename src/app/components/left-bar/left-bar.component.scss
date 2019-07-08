@@ -49,11 +49,19 @@
 
       .leftBar_bottom {
         position: absolute;
-        bottom: 0;
+        bottom: 5px;
         &.mobile{
           position: relative;
         }
       }
+    }
+
+    #profilePicture{
+      height: 32px;
+      width: 32px;
+      border-radius: 50%;
+      object-fit: contain;
+      border: 1px solid #707070;
     }
 
   }
