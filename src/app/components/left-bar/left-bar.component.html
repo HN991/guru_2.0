@@ -1,38 +1,38 @@
-<mat-toolbar color="primary" class="left_bar" [ngClass]="{'mobile':isMobile, 'desktop':!isMobile}">
+<mat-toolbar color="primary" class="left_bar mobile_leftbar" [ngClass]="{'mobile':isMobile, 'desktop':!isMobile}">
   <mat-toolbar-row class="toolbar1" fxLayout="column" [ngClass]="{'shadow':largeHeader}">
 
     <div class="left-btnset" fxLayout="column">
-      <button mat-icon-button *ngIf="current_page!='home'" (click)="home()" tapSound="lesson"
-              matTooltip="{{messageService.get('home')}}" matTooltipPosition="right"> <mat-icon>home</mat-icon>
-        <p *ngIf="isMobile">{{messageService.get('home')}}</p>
+      <button class="mobile_leftButton"  mat-icon-button *ngIf="current_page!='home'" (click)="home()" tapSound="lesson"
+              matTooltip="{{messageService.get('home')}}" matTooltipPosition="right"> <mat-icon class="left-icon">home</mat-icon>
+        <span *ngIf="isMobile">{{messageService.get('home')}}</span>
       </button>
 
-      <button mat-icon-button (click)="showSearch()" id="search-icon" tapSound="lesson"
+      <button class="mobile_leftButton" mat-icon-button (click)="showSearch()" id="search-icon" tapSound="lesson"
               matTooltip="{{messageService.get('search')}}" matTooltipPosition="left">
-        <mat-icon class="primary-color search_icon">search</mat-icon>
-        <p *ngIf="isMobile">{{messageService.get('search')}}</p>
+        <mat-icon class="primary-color search_icon left-icon">search</mat-icon>
+        <span *ngIf="isMobile">{{messageService.get('search')}}</span>
       </button>
     </div>
 
     <div class="other_buttons leftBar_bottom" fxLayout="column" [ngClass]="{'mobile':isMobile}">
-      <button mat-icon-button  (click)="showTags()" tapSound="lesson">
-        <mat-icon class="primary-color">local_offer</mat-icon>
-        <p *ngIf="isMobile">{{messageService.get('my_tags')}}</p>
+      <button class="mobile_leftButton" mat-icon-button  (click)="showTags()" tapSound="lesson">
+        <mat-icon class="primary-color left-icon">local_offer</mat-icon>
+        <span *ngIf="isMobile">{{messageService.get('my_tags')}}</span>
       </button>
-      <button mat-icon-button  (click)="showBookmarks()" tapSound="lesson">
-        <mat-icon class="primary-color">bookmark</mat-icon>
-        <p *ngIf="isMobile">{{messageService.get('bookmarks')}}</p>
+      <button class="mobile_leftButton" mat-icon-button  (click)="showBookmarks()" tapSound="lesson">
+        <mat-icon class="primary-color left-icon">bookmark</mat-icon>
+        <span *ngIf="isMobile">{{messageService.get('bookmarks')}}</span>
       </button>
-      <button mat-icon-button  (click)="notebook()" tapSound="lesson">
-        <mat-icon class="primary-color"> insert_drive_file</mat-icon>
-        <p *ngIf="isMobile">{{messageService.get('notes')}}</p>
+      <button class="mobile_leftButton" mat-icon-button  (click)="notebook()" tapSound="lesson">
+        <mat-icon class="primary-color left-icon"> insert_drive_file</mat-icon>
+        <span *ngIf="isMobile">{{messageService.get('notes')}}</span>
       </button>
 
-      <button mat-icon-button  (click)="userprofile()" tapSound="lesson" id="user-icon"
+      <button class="mobile_leftButton" mat-icon-button  (click)="userprofile()" tapSound="lesson" id="user-icon"
               matTooltip="{{messageService.get('show_profile')}}" matTooltipPosition="left">
-        <img id="profilePicture" *ngIf="user !== undefined && user.image !== undefined"
+        <img class="left-icon" id="profilePicture" *ngIf="user !== undefined && user.image !== undefined"
                     [src]="sanitizer.bypassSecurityTrustUrl(user.image)"/>
-        <p *ngIf="isMobile">{{messageService.get('my_profile')}}</p>
+        <span *ngIf="isMobile">{{messageService.get('my_profile')}}</span>
       </button>
 
     </div>

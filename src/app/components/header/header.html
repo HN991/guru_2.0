@@ -3,9 +3,9 @@
   <mat-toolbar [ngClass]="{'large':largeHeader}">
     <mat-toolbar-row class="toolbar1" fxLayout="row" [ngClass]="{'shadow':largeHeader}">
 
-      <button mat-icon-button *ngIf="isMobile" (click)="openMenu()" tapSound="lesson"
+      <button class="mobileToggle"  mat-flat-button color="primary" *ngIf="isMobile" (click)="openMenu()" tapSound="lesson"
               [matTooltip]="messageService.get('view_list')" matTooltipPosition="right">
-        <mat-icon class="primary-color">menu</mat-icon>
+        <mat-icon>menu</mat-icon>
       </button>
 
       <!-- <button mat-icon-button *ngIf="current_page=='home'" (click)="switchView()" tapSound="lesson"
@@ -67,8 +67,8 @@
       </span> -->
 
 
-      <button mat-raised-button color="primary" *ngIf="this.current_page === 'unit' || this.current_page === 'lesson'" (click)="showChapterQuiz()"
-              tapSound="lesson" matTooltip="{{messageService.get('lesson_exam')}}" style="    min-width: 185px;">
+      <button class="mainLesson_Btn" mat-raised-button color="primary" *ngIf="this.current_page === 'unit' || this.current_page === 'lesson'" (click)="showChapterQuiz()"
+              tapSound="lesson" matTooltip="{{messageService.get('lesson_exam')}}">
         <mat-icon>alarm</mat-icon>
         {{messageService.get('lesson_exam')}}
       </button>

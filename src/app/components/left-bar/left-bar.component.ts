@@ -1,4 +1,4 @@
-import { Component, OnInit, EventEmitter, Output } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef, EventEmitter, Output } from '@angular/core';
 import { Location } from '@angular/common';
 import { MessageService } from '../../services/message.service';
 import { TagsService } from '../tags/service/tags-add-dialog.service';
@@ -31,6 +31,7 @@ export class LeftBarComponent implements OnInit {
     private logginService: LogginService,
     private dialog: MatDialog,
     public sanitizer: DomSanitizer,
+    private changeRef: ChangeDetectorRef,
     public messageService: MessageService) {
       if (window['mobilecheck']()) this.isMobile = true;
       this.iconService.addSvgIcon('tb_notebookfill', 'assets/icons/tb_notebookfill.svg');

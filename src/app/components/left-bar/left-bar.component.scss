@@ -1,4 +1,4 @@
-:host{
+:host {
   height: 100%;
 
   .left_bar {
@@ -8,12 +8,12 @@
       color: #fff !important;
     }
 
-    &.desktop{
+    &.desktop {
       width: 58px;
       position: fixed;
       left: 0;
 
-      .mat-toolbar-row{
+      .mat-toolbar-row {
         height: 100%;
         flex-direction: column;
       }
@@ -50,13 +50,13 @@
       .leftBar_bottom {
         position: absolute;
         bottom: 5px;
-        &.mobile{
+        &.mobile {
           position: relative;
         }
       }
     }
 
-    #profilePicture{
+    #profilePicture {
       height: 32px;
       width: 32px;
       border-radius: 50%;
@@ -64,5 +64,20 @@
       border: 1px solid #707070;
     }
 
+  }
+
+  .mobile.mobile_leftbar {
+    position: fixed;
+    width: 80vw;
+    padding: 20px 0;
+    .toolbar1{
+      align-items: start;
+    }
+    .mobile_leftButton{
+      margin: 10px 0;
+      .left-icon{
+        margin-right: 15px;
+      }
+    }
   }
 }
