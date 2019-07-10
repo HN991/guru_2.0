@@ -263,15 +263,31 @@ app-lesson-end {
     #results_text {
       width: 100%;
     }
+    .btn-unit {
+      width: 85%;
+      height: 60px;
+    }
   }
-}
-
-@media only screen and (max-width: 524px) {
 
   #results {
     #result_endslide {
-      padding-bottom: 1em !important;
+      width: 100% !important;
     }
+
+    .btn-unit {
+      .progressDummy {
+        left: 10px;
+        top: 8px;
+      }
+      .btn_icon {
+        left: 10px;
+        top: 10px;
+      }
+    }
+
+  }
+  #reviewButton {
+    margin: 1em 0;
   }
 
 }

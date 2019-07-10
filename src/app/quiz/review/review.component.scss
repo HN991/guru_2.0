@@ -8,7 +8,7 @@ ul {
     width: 50%;
     &.correct {
       background-color: #00C853;
-      .correct-icon{
+      .correct-icon {
         color: #ffffff !important;
       }
     }
@@ -33,20 +33,46 @@ ul {
   border-bottom: 1px solid #CFD8DC;
   font-size: 18px;
   font-weight: 400;
+
+  .back_btn {
+    margin-right: 15px;
+    line-height: 20px;
+  }
+
 }
 
 .main_summery {
   padding: 30px;
 
-  .correct-icon{
+  .correct-icon {
     color: #00C853;
   }
 
-  .wrong-icon{
+  .wrong-icon {
     color: #FF3D00;
   }
 
-  span{
+  span {
     font-size: 18px;
   }
+}
+
+@media only screen and (max-width: 600px) {
+  .review_header {
+    .back_btn {
+      min-width: auto;
+      padding: 0;
+    }
+  }
+
+  ul {
+    li {
+      width: auto;
+    }
+  }
+
+  .correct_anser {
+    font-size: 14px;
+  }
+
 }

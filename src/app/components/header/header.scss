@@ -13,6 +13,13 @@
     min-width: 185px;
   }
 
+  .mobile.mainLesson_Btn {
+    min-width: auto;
+    .finalexam_topic {
+      display: none;
+    }
+  }
+
 }
 
 :host {
@@ -328,6 +335,20 @@ input[type=search]:focus {
           min-width: auto;
         }
       }
+    }
+  }
+}
+
+@media only screen and (max-width: 400px) {
+  .toolbar1 {
+    .breadcrumb {
+      padding-left: 0 !important;
+      .breadcrumb_title {
+        font-size: 14px;
+      }
+    }
+    .mainLesson_Btn {
+      margin-right: -15px;
     }
   }
 }

@@ -3,7 +3,7 @@
   <mat-toolbar class="review_header">
 
     <button mat-raised-button (click)="goBack()" color="primary" i18n="Back button text@@reviewBackBtnTxt"
-            style="margin-right: 15px;     line-height: 20px;">
+          class="back_btn">
       <i class="material-icons">
         arrow_back
       </i>
@@ -18,7 +18,7 @@
     </button> -->
 
     <mat-slide-toggle labelPosition='before' (change)="showAnswers = !showAnswers" style="    margin-left: 30px;"><p
-      i18n="Correct answers text@@reviewCorrectAnsTxt">Correct Answers</p></mat-slide-toggle>
+      i18n="Correct answers text@@reviewCorrectAnsTxt" class="correct_anser">Correct Answers</p></mat-slide-toggle>
 
   </mat-toolbar>
 

@@ -306,6 +306,10 @@
       margin: 10px;
     }
   }
+  .rightOption-menu {
+    border-top: 1px solid #CFD8DC;
+    padding: 0;
+  }
 }
 
 @media only screen and (max-width: 392px) {
@@ -313,6 +317,7 @@
     .option-btn {
       width: 50px;
       height: 50px;
+      margin: 10px auto;
       img {
         width: 75%;
       }
