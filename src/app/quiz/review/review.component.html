@@ -23,7 +23,7 @@
   </mat-toolbar>
 
   <div class="main_summery">
-    <div *ngFor="let question of questions;">
+    <div class="summer_box" *ngFor="let question of questions;">
       <span>{{question.id}}.</span>
       <span [innerHtml]="question.title"></span>
       <ul>

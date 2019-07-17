@@ -55,6 +55,7 @@ import { AllLessonsDialogComponent } from './all-lessons-dialog/all-lessons-dial
 import { SharedModule } from './components/shared.module';
 import { ActivateService } from './homepage/activate/activate.service';
 
+
 @NgModule(
   {
     imports: [

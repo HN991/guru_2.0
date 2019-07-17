@@ -38,6 +38,7 @@ import { OverlayNotepadComponent } from './overlay-notepad/overlay-notepad.compo
 import { MatDialogModule, MatSidenavModule, MatListModule, MatInputModule, MatOptionModule, MatToolbarModule, MatIconModule, MatButtonModule, MatButtonToggleModule, MatGridListModule, MatCheckboxModule, MatCardModule, MatTooltipModule, MatSelectModule, MatExpansionModule, MatProgressSpinnerModule, MatSnackBarModule, MatFormFieldModule, MatProgressBarModule, MatChipsModule } from '@angular/material';
 import { SharedModule } from '../components/shared.module';
 
+
 @NgModule({
   imports: [
     LessonRoutingModule,
@@ -47,16 +48,16 @@ import { SharedModule } from '../components/shared.module';
     // MaterialModule,
       MatDialogModule,
       FlexLayoutModule,
-      MatSidenavModule, 
-      MatListModule, 
-      MatInputModule, 
-      MatOptionModule, 
-      MatToolbarModule, 
-      MatIconModule, 
-      MatButtonModule, 
-      MatButtonToggleModule, 
-      MatGridListModule, 
-      MatCheckboxModule, 
+      MatSidenavModule,
+      MatListModule,
+      MatInputModule,
+      MatOptionModule,
+      MatToolbarModule,
+      MatIconModule,
+      MatButtonModule,
+      MatButtonToggleModule,
+      MatGridListModule,
+      MatCheckboxModule,
       MatCardModule,
       MatTooltipModule,
       MatSelectModule,

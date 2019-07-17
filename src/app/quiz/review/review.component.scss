@@ -24,6 +24,7 @@ ul {
     position: relative;
     top: -5px;
     float: right;
+    font-size: 30px;
   }
 }
 
@@ -37,6 +38,11 @@ ul {
   .back_btn {
     margin-right: 15px;
     line-height: 20px;
+  }
+
+
+  .correct_anser {
+    font-size: 16px;
   }
 
 }
@@ -55,6 +61,11 @@ ul {
   span {
     font-size: 18px;
   }
+
+  .summer_box {
+    margin-bottom: 30px;
+  }
+
 }
 
 @media only screen and (max-width: 600px) {

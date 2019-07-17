@@ -1,30 +1,33 @@
 <div id="view" fxLayout="row" fxLayout.xs="column">
 
-  <div fxFlex fxLayout="column" fxLayout.xs="row" gdAlignColumns="center" gdAlignRows="center" [ngClass]="{'full':isFullscreen, 'normal':!isFullscreen}" layout-padding class="slide-view">
+  <div fxFlex fxLayout="column" fxLayout.xs="row" gdAlignColumns="center" gdAlignRows="center"
+       [ngClass]="{'full':isFullscreen, 'normal':!isFullscreen}" layout-padding class="slide-view">
     <mat-spinner *ngIf="!loaded"></mat-spinner>
     <div fxFlex id="title">{{slide.name}}</div>
 
     <span fxFlex id="extra-buttons">
 
-      <button mat-icon-button class="primary-btn sub_extrabtn" (click)="tags()" tapSound="lesson" matTooltip="{{messageService.get('add_tags')}}">
+      <button mat-icon-button class="primary-btn sub_extrabtn" (click)="tags()" tapSound="lesson"
+              matTooltip="{{messageService.get('add_tags')}}">
         <!--<mat-icon svgIcon="tb_tags"></mat-icon>-->
         <img src="assets/images/extra_button/tag.svg" alt="tag_button">
       </button>
 
       <button mat-icon-button class="primary-btn sub_extrabtn" (click)="bookmark()" tapSound="lesson"
-        matTooltip="{{messageService.get('add_bookmark')}}">
+              matTooltip="{{messageService.get('add_bookmark')}}">
         <!--<mat-icon svgIcon="tb_bookmark"></mat-icon>-->
         <img class="svg" src="assets/images/extra_button/bookmark.svg" alt="bookmark_button">
       </button>
 
       <button mat-icon-button class="primary-btn sub_extrabtn" (click)="textbook()" tapSound="lesson"
-        matTooltip="{{messageService.get('add_note')}}">
+              matTooltip="{{messageService.get('add_note')}}">
         <!--<mat-icon svgIcon="tb_notebook"></mat-icon>-->
         <img class="svg" src="assets/images/extra_button/addnote.svg" alt="addnote_button">
       </button>
 
       <button mat-mini-fab id="fsiocn" class="primary-btn" [ngClass]="{'full':isFullscreen, 'normal':!isFullscreen}"
-        (click)="toggleFullscreen()" tapSound="button" [matTooltip]="{'full':isFullscreen, 'normal':!isFullscreen}">
+              (click)="toggleFullscreen()" tapSound="button"
+              [matTooltip]="{'full':isFullscreen, 'normal':!isFullscreen}">
         <mat-icon>{{fsIcon}}</mat-icon>
       </button>
 
@@ -33,7 +36,7 @@
     <div fxFlex class="view-wrapper">
       <ng-template content-host></ng-template>
 
-     <!-- <app-overlay-notepad *ngIf="!isFullscreen"></app-overlay-notepad> -->
+      <!-- <app-overlay-notepad *ngIf="!isFullscreen"></app-overlay-notepad> -->
       <div *ngIf="!activityFound" class="not-found" style="width: 100%; text-align: center; height: 100%;">
         {{messageService.get('no_activity')}}
       </div>
@@ -42,11 +45,12 @@
   </div>
 
   <!-- =============== lessons sidebar ================ -->
-  <div fxFlex="30" layout-padding class="content-list" [ngClass]="{'hide':isFullscreen, 'show':!isFullscreen}">
+  <div fxFlex="30" fxFlex.xs="30" layout-padding class="content-list"
+       [ngClass]="{'hide':isFullscreen, 'show':!isFullscreen}">
     <div id="thumbs-wrapper" *ngIf="lesson" fxLayout.xs="column">
       <div *ngFor="let page of lesson.content; let i = index" class="thumbnail"
-        [ngClass]="{'selected' : i == currentSlide, 'hidden':this.type=='activities' && page.type=='video'}"
-        (click)="gotoSlide(i)" tapSound="lesson">
+           [ngClass]="{'selected' : i == currentSlide, 'hidden':this.type=='activities' && page.type=='video'}"
+           (click)="gotoSlide(i)" tapSound="lesson">
         <div id="img" fxFlex="40" [style.background-image]="page.type=='activity' || page.type=='interactive' ?
                 'url(' + activiti_image + ')' :
                 'url(' + common.getThumbnail(c_chapter,c_unit,c_lesson,page) + ')' "></div>
@@ -58,22 +62,25 @@
   </div>
 
   <!-- =============== end lessons sidebar ================== -->
-  <div fxLayout="column" fxFlex="10" fxLayout.xs="row" fxFlex.xs="15" class="rightOption-menu" [ngClass]="{'hide':isFullscreen, 'show':!isFullscreen}">
+  <div fxLayout="column" fxFlex="10" fxLayout.xs="row" fxFlex.xs="15" class="rightOption-menu"
+       [ngClass]="{'hide':isFullscreen, 'show':!isFullscreen}">
 
-      <button class="option-btn" mat-icon-button (click)="gotoExam()" tapSound="lesson"
-        matTooltip="{{messageService.get('quiz')}}" matTooltipPosition="right">
-        <img src="assets/icons/rightOption/gotoexam.png"></button>
+    <button class="option-btn" mat-icon-button (click)="gotoExam()" tapSound="lesson"
+            matTooltip="{{messageService.get('quiz')}}" matTooltipPosition="right">
+      <img src="assets/icons/rightOption/gotoexam.png"></button>
 
-      <button  class="option-btn" mat-icon-button (click)="gotoLesson()" tapSound="lesson"
-        matTooltip="{{messageService.get('lesson_unit')}}" matTooltipPosition="right">
-        <img src="assets/icons/rightOption/gotolesson.png" /></button>
+    <button class="option-btn" mat-icon-button (click)="gotoLesson()" tapSound="lesson"
+            matTooltip="{{messageService.get('lesson_unit')}}" matTooltipPosition="right">
+      <img src="assets/icons/rightOption/gotolesson.png"/></button>
 
-      <button  class="option-btn" mat-icon-button (click)="gotoShortnotes()" tapSound="lesson"
-        matTooltip="{{messageService.get('short_note')}} ">
-        <img src="assets/icons/rightOption/gotoshortnote.png" /></button>
+    <button class="option-btn" mat-icon-button (click)="gotoShortnotes()" tapSound="lesson"
+            matTooltip="{{messageService.get('short_note')}} ">
+      <img src="assets/icons/rightOption/gotoshortnote.png"/></button>
 
-      <button  class="option-btn" mat-icon-button (click)="gotoActivitiy()" tapSound="lesson"
-        matTooltip="{{messageService.get('activity')}}"><img src="assets/icons/rightOption/gotoactiviti.png" /></button>
+    <button class="option-btn" mat-icon-button (click)="gotoActivitiy()" tapSound="lesson"
+            matTooltip="{{messageService.get('activity')}}"><img src="assets/icons/rightOption/gotoactiviti.png"/>
+    </button>
+
   </div>
 
 </div>

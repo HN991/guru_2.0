@@ -43,12 +43,18 @@ import { Common } from '../services/common';
 import { AlertService } from '../services/alert/alert.service';
 import { StudenttextbookComponent } from '../notebook/studenttextbook/studenttextbook.component';
 
+
+
+
 @Component({
   selector: 'app-view',
   styleUrls: ['./view.component.scss'],
   templateUrl: './view.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
+
+
+
 export class ViewComponent implements AfterViewInit {
   loaded = false;
   currentModule;
