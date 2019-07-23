@@ -536,7 +536,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
     });
   }
 
-  colorChange(){
+  colorChange($e){
     const s:any = this.colorSelect.selected;
     this.color = this.colorPalette[Number(s.value)];
     const o: any = document.querySelector('.side-tools .mat-select-value');

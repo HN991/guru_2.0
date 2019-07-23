@@ -88,7 +88,7 @@
           <button mat-raised-button class="text-upper"
                   [ngClass]="{'disabled': selected_lesson && selected_lesson.disabled}"
                   [disabled]="selected_lesson && selected_lesson.disabled"
-                  (click)="selected_lesson && selected_lesson.disabled ? return : startActivities()" tapSound="button">
+                  (click)="startActivities()" tapSound="button">
             <img src="assets/icons/activity.png"/>
             <!--<img *ngIf="SVGRect == 'undefined'" src="assets/icons/activity.gif" />
             <div *ngIf="SVGRect != 'undefined'" class="svg img-activity"></div>-->

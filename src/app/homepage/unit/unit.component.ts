@@ -30,9 +30,9 @@ export class LessoninfoComponent implements OnInit {
   data: Unit;
   @Input() selectedLessonId: any;
   @Output() callBack: EventEmitter<any> = new EventEmitter();
-  private index: Number = 0;
-  private chapter_id: number;
-  private unit_id: number;
+  index: Number = 0;
+  chapter_id: number;
+  unit_id: number;
   lessons: any;
   activity_disabled = false;
   @ViewChild('lessonitem', {static: false}) lesson_item: LessonItemComponent;
@@ -165,7 +165,7 @@ export class LessoninfoComponent implements OnInit {
 
     if (this.chapter_id == undefined ||
         (this.data == undefined && this.data.id == undefined) ||
-        this.selectedLessonId == undefined ) { return; }
+        this.selectedLessonId == undefined ) { return true; }
 
     this.userDB.get(`settings`)
     .then((r: any) => {
@@ -259,6 +259,8 @@ export class LessoninfoComponent implements OnInit {
   }
 
   startActivities() {
+    if  (this.selected_lesson && this.selected_lesson.disabled) return;
+
     this.learningPointsService.addEvent(LearningPointsService.EVENT_ACTIVITY_VIEW);
     const a = ['activities', this.chapter_id, this.data.id ];
     if (this.selected_lesson.id !== undefined) { a.push(this.selected_lesson.id); }

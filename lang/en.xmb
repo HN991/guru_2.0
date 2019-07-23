@@ -89,4 +89,5 @@
   <msg id="loginBtnReg" desc="Register button text" meaning="ng2.template">Register</msg>
   <msg id="regBtnTxt" desc="Register button text" meaning="ng2.template">Register</msg>
   <msg id="RegBtnLogin" desc="Login button text" meaning="ng2.template">Login</msg>
+  <msg id="hintBtnEnter" desc="Password Hint" meaning="ng2.template">Password Hint</msg>
 </messagebundle>

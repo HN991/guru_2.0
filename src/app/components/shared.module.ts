@@ -10,6 +10,7 @@ import { SearchComponent } from './search/search.component';
 import { BookmarksComponent } from './bookmarks/bookmarks.component';
 import { TagsComponent } from './tags/tags.component';
 import { ModalHeaderComponent } from '../modal-header/modal-header.component';
+import { RightOptionComponent } from './right-option/right-option.component';
 
 @NgModule({
     imports: [
@@ -34,6 +35,7 @@ import { ModalHeaderComponent } from '../modal-header/modal-header.component';
         BookmarksComponent,
         TagsComponent,
         ModalHeaderComponent,
+        RightOptionComponent,
     ],
     providers: [
     ],

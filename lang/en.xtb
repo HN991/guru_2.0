@@ -109,4 +109,5 @@ attempting activities.</translation>
   <translation id="gamificTblbody3_2" desc="gamification" meaning="">Blue</translation>
   <translation id="gamificTblbody4_1" desc="gamification" meaning="">76-100</translation>
   <translation id="gamificTblbody4_2" desc="gamification" meaning="">Green</translation>
+  <translation id="hintBtnEnter" desc="gamification" meaning="">Password Hint</translation>
 </translationbundle>
