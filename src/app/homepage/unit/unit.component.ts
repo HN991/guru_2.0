@@ -225,6 +225,7 @@ export class LessoninfoComponent implements OnInit {
     this.isOpenUnit = false;
     this.unit_id = _unit;
     ChapterListService.getUnitById(this.chapter_id, _unit).then(data => {
+      if (!data) return;
       this.data = data;
       this.selectedLessonId = 0;
       this.lessons = data.lessons;

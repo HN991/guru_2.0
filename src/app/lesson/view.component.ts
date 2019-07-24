@@ -468,7 +468,7 @@ export class ViewComponent implements AfterViewInit {
         }
         const dialogRef = this.dialog.open(EndComponentDialog, {
           // height: '60%',
-          // width: '60%'
+          width: '60%'
         });
         dialogRef.componentInstance.chapter = this.c_chapter;
         dialogRef.componentInstance.unit = this.c_unit;
