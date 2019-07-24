@@ -22,6 +22,10 @@ export class SearchComponent implements OnInit {
 
   keywords = ['textbook', 'shortnote'];
 
+  inputsearch:string = '';
+
+  inSearching:boolean;
+
   tmpTime: any;
 
   constructor(
@@ -52,14 +56,13 @@ export class SearchComponent implements OnInit {
   ngOnInit() {
   }
   search() {
+    const search_txt = this.inputsearch.trim().toLowerCase();
+    if (search_txt == '') return false;
+
+    this.inSearching = true;
     this.search_list = [];
-    const inputsearch = <HTMLInputElement>document.getElementById('txtsearch');
-    const search_txt = inputsearch.value.trim().toLowerCase();
-
-    if (search_txt == '') {
-      return false;
-    }
-
+    this.changeRef.markForCheck();
+    
     const kw = this.keywords.indexOf(search_txt);
     if (kw > -1) {
       switch (this.keywords[kw]) {
@@ -87,6 +90,7 @@ export class SearchComponent implements OnInit {
 
           break;
       }
+      this.inSearching = false;
       this.changeRef.markForCheck();
       return;
     }
@@ -117,6 +121,8 @@ export class SearchComponent implements OnInit {
         }
       }
     }
+
+    this.inSearching = false;
     this.changeRef.markForCheck();
 
 
@@ -153,6 +159,9 @@ export class SearchComponent implements OnInit {
   }
   searchKeyDown(event: any) {
     // if(event.keyCode == 13)
+    this.inSearching = true;
+    this.changeRef.markForCheck();
+
     clearTimeout(this.tmpTime);
     this.tmpTime = setTimeout(() => {
       this.search();
