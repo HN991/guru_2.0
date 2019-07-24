@@ -150,12 +150,12 @@ export class LessoninfoComponent implements OnInit {
 
     this.createBreadCrumb();
 
-    if (this.lessonitem) {
+    /* if (this.lessonitem) {
       this.lessonitem.lessons = this.lessons;
       this.lessonitem.selected = this.selectedLessonId;
-      this.lessonitem.selectLesson(this.lessonitem.selected);
+      if (this.selected_lesson) this.lessonitem.selectLesson(this.selected_lesson);
       this.lessonitem.changeRef.markForCheck();
-    }
+    } */
 
   }
 
@@ -251,7 +251,7 @@ export class LessoninfoComponent implements OnInit {
       if (this.lessonitem) {
         this.lessonitem.lessons = this.lessons;
         this.lessonitem.selected = this.selectedLessonId;
-        this.lessonitem.selectLesson(this.lessonitem.selected);
+        this.lessonitem.selectLesson(this.selected_lesson);
         this.lessonitem.changeRef.markForCheck();
       }
     })
