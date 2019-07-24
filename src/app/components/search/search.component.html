@@ -1,22 +1,22 @@
 <div class="search-page">
 
   <div class="search">
-    <input id="txtsearch" type="text" (keydown)="searchKeyDown($event)" placeholder="{{messageService.get('search')}}">
+    <input id="txtsearch" type="text" [(ngModel)]="inputsearch" (keyup)="searchKeyDown($event)" placeholder="{{messageService.get('search')}}">
     <button type="submit" class="search-btn" (click)="search()" tapSound="lesson">  <span >  <mat-icon class="primary-color search-icon">search</mat-icon> </span>  </button>
   </div>
     <!-- <button id="close" mat-button (click)="dialogRef.close(false)" tapSound="lesson">Close</button> -->
 </div>
 
-<div id="results">
-  <!--<ul>-->
-    <div *ngFor="let item of search_list">
-      <mat-card class="search search-box" (click)="open(item.link)" tapSound="button">
-        <img *ngIf="item.svg === undefined" src="{{item.icon}}" class='{{item.class}}' /> <span style="margin-left: 20px">{{item.name}} </span>
+<div id="no-results" *ngIf="search_list.length == 0 && inputsearch.length > 0 && inSearching === false">{{messageService.get('no_search_results_found')}}</div>
 
-        <mat-icon *ngIf="item.svg === true" class="svg mat-45 gray" svgIcon="{{item.icon}}"></mat-icon>
-      </mat-card>
-    </div>
-  <!--</ul>-->
+<div id="results" *ngIf="search_list.length > 0">
+  <div *ngFor="let item of search_list">
+    <mat-card class="search search-box" (click)="open(item.link)" tapSound="button">
+      <img *ngIf="item.svg === undefined" src="{{item.icon}}" class='{{item.class}}' /> <span style="margin-left: 20px">{{item.name}} </span>
+
+      <mat-icon *ngIf="item.svg === true" class="svg mat-45 gray" svgIcon="{{item.icon}}"></mat-icon>
+    </mat-card>
+  </div>
 </div>
 
 

@@ -185,6 +185,7 @@ export const environment = {
     'password_required' : 'இரகசியச் சொல்லை உள்ளிடுங்கள்',
     'retype_password' : 'இரகசியச் சொல்லை மீண்டும் உள்ளிடுங்கள்',
     'search' : 'தேடு',
+    'no_search_results_found' : 'No result found',
     'help' : 'உதவி',
 
     'textbook_loading_error': 'பக்கத்தை ஏற்றுவதில் பிழை',
