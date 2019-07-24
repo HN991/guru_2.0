@@ -7,5 +7,4 @@
     <canvas id="html5-canvas"></canvas>
     <div id="dom_overlay_container"></div>
 </div>
-<iframe [style.visibility]="error === true || isJS === true ? 'none' : 'block' " 
-        id="external_container"></iframe>
+<iframe [style.display]="error === true || isJS === true ? 'none' : 'block' " id="external_container"></iframe>
