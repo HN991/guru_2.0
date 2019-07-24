@@ -154,6 +154,7 @@
   .main-card {
     box-shadow: 0 0 5px 0 rgba(84, 84, 84, 0.28);
     padding: 30px 20px;
+    //opacity: 0;
 
     .optionBtn {
       text-transform: none !important;
@@ -181,6 +182,8 @@
       background-color: #ECEFF1;
       padding: 20px 0 40px;
       border-radius: 15px;
+      //opacity: 0;
+
       .button-wrap {
         //padding: 15px 15px;
         //width: 33.333%;

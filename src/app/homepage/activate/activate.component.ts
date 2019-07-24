@@ -1,10 +1,11 @@
-import { Component, OnInit, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, ChangeDetectorRef, EventEmitter } from '@angular/core';
 import { MatDialogRef } from '@angular/material';
 import { MessageService } from '../../services/message.service';
 import { AddDialogComponent } from '../../components/bookmarks/service/add-dialog/add-dialog.component';
 import { ActivateService } from './activate.service';
 import { AlertService } from '../../services/alert/alert.service';
 import { localDB } from '../../services/localdb.service';
+import { Common } from '../../services/common';
 
 @Component({
   selector: 'app-activate',
@@ -33,7 +34,6 @@ export class ActivateComponent implements OnInit {
     public dialogRef: MatDialogRef<AddDialogComponent>,
     public messageService: MessageService,
     public activateService: ActivateService,
-    private alertService: AlertService,
     private changeRef: ChangeDetectorRef,
     private localDB: localDB,
   ) { }
@@ -60,6 +60,7 @@ export class ActivateComponent implements OnInit {
       if (ret.activated === true) {
         this.k = ret.k;
         this.finisheActivation(ret);
+        Common.activationEvent.emit({action: 'ACTIVE', value: true});
         this.dialogRef.close(true);
       } else {
         // Try offline activation
@@ -88,6 +89,7 @@ export class ActivateComponent implements OnInit {
     if (this.activateService.checkValidSMS(key, this.r, this.c)) {
       this.k = key;
       this.finisheActivation(true);
+      Common.activationEvent.emit({action: 'ACTIVE', value: true});
       this.dialogRef.close(true);
     }
   }

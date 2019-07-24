@@ -33,13 +33,10 @@ export class LessonItemComponent implements OnInit {
     public changeRef: ChangeDetectorRef  ) { }
 
   ngOnInit() {
-    this.subscriptions.push(this.route.params.subscribe((value: Params) => {
-
+    /* this.subscriptions.push(this.route.params.subscribe((value: Params) => {
       let tmp = List<Lesson>();
-
       if(this.lessons){
         this.lessons.forEach((elem:Lesson) => {
-          if (!this.selected_lesson) this.selectLesson(elem);
 
           this.hasActivity = false;
           elem.content.forEach((cont:any) => {
@@ -55,7 +52,7 @@ export class LessonItemComponent implements OnInit {
         this.lessons = tmp;
       }
       this.changeRef.markForCheck();
-    }));
+    })); */
   }
 
   ngAfterViewInit(): void {
