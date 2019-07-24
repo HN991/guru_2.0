@@ -1,6 +1,6 @@
 <div class="home-lessoninfo" fxLayout="column">
 
-  <div fxLayout="row" class="header_btnrow">
+  <div fxLayout="row" [@fadeInOut] class="header_btnrow" *ngIf="chapter && chapter.units">
     <button mat-button class="subject_btn" *ngFor="let unit of chapter.units; let i = index" [ngClass]="{'active': unit_id == unit.id}"
             (click)="unitSelect(unit.id)">
       <img src="assets/icons/course{{chapter.id}}.svg"/>
@@ -11,32 +11,28 @@
 
   <mat-card class="main-card" fxFlex>
     <div fxLayout="row">
-      <div fxFlex="50" fxFlex.sm="70" fxFlex.xs="65">
+      <div fxFlex="50" fxFlex.sm="70" fxFlex.xs="65" [@openClose]="isOpenUnit ? 'open' : 'closed'">
 
-        <span *ngIf="isActivated">
+        <!-- <button mat-raised-button class="optionBtn" *ngIf="data"
+                (click)="lessonExam()" tapSound="button">
+          <img src="assets/icons/lesson-info-header/gotoexam.png"/>
+          <span class="option_text" i18n="Paragraph text@@crsParaTxt1">Quiz</span>
+        </button> -->
 
-          <!-- <button mat-raised-button class="optionBtn" *ngIf="data"
-                  (click)="lessonExam()" tapSound="button">
-            <img src="assets/icons/lesson-info-header/gotoexam.png"/>
-            <span class="option_text" i18n="Paragraph text@@crsParaTxt1">Quiz</span>
-          </button> -->
-
-          <button mat-raised-button class="optionBtn" (click)="startShortNote()" tapSound="button">
+        <button mat-raised-button class="optionBtn" (click)="startShortNote()" tapSound="button">
           <img src="assets/icons/lesson-info-header/short_notes.png"/>
           <span class="option_text" i18n="Span text@@spanUnitShrtNtTxt">Short Note </span>
-          </button>
+        </button>
 
-          <button class="optionBtn" mat-raised-button
-                  [disabled]="activity_disabled"
-                  [ngClass]="{'disabled':activity_disabled}"
-                  (click)="activity_disabled ? dummy() : startActivities()" tapSound="button">
-            <img src="assets/icons/lesson-info-header/activites.png"/>
-            <span class="btn_tittle option_text" i18n="Span text@@spanUnitActvtTxt">Activity</span>
-          </button>
+        <button class="optionBtn" mat-raised-button
+                [disabled]="activity_disabled"
+                [ngClass]="{'disabled':activity_disabled}"
+                (click)="activity_disabled ? dummy() : startActivities()" tapSound="button">
+          <img src="assets/icons/lesson-info-header/activites.png"/>
+          <span class="btn_tittle option_text" i18n="Span text@@spanUnitActvtTxt">Activity</span>
+        </button>
 
-        </span>
-
-        <span *ngIf="!isActivated">
+        <!-- <span *ngIf="!isActivated">
           <button mat-raised-button class="bgc-gray-300 enroll-btn" *ngIf="data"
                   (click)="activate(data.id)" tapSound="button"
                   style="width: 200px;">
@@ -44,7 +40,7 @@
             {{data.price}}
             <span>Enroll now</span>
           </button>
-        </span>
+        </span> -->
 
         <div class="lessonItem">
           <home-lesson-item #lessonitem
@@ -58,7 +54,7 @@
 
       </div>
 
-      <div class="button-container" fxFlex="50" fxFlex.sm="30"  fxFlex.xs="40" fxLayout="column" fxLayout.xs="column">
+      <div class="button-container" [@openClose]="isOpen ? 'open' : 'closed'" fxFlex="50" fxFlex.sm="30" fxFlex.xs="40" fxLayout="column" fxLayout.xs="column">
 
         <!--Exams-->
         <div class="button-wrap" fxFlex>
@@ -96,7 +92,9 @@
           </button>
         </div>
         <!--End Activity-->
+
       </div>
+      
     </div>
   </mat-card>
 

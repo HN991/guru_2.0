@@ -5,7 +5,7 @@
             "id": 1,
             "name": "ජෛව ලෝකයේ අසිරිය",
             "icon": "course11.svg",
-            "objective": "",
+            "objective": "<ul><li> <li><ul>",
             "summary": "",
             "exam": {
                 "name": "Chapter Test",
@@ -25,7 +25,7 @@
             "id": 2,
             "name": "අප අවට ඇති දේ",
             "icon": "course11.svg",
-            "objective": "",
+            "objective": "<ul><li> <li><ul>",
             "summary": "",
             "exam": {
                 "name": "Chapter Test",
@@ -45,7 +45,7 @@
             "id": 3,
             "name": "ජලය ස්වාභාවික සම්පතක්",
             "icon": "course11.svg",
-            "objective": "",
+            "objective": "<ul><li> <li><ul>",
             "summary": "",
             "exam": {
                 "name": "Chapter Test",
@@ -65,7 +65,7 @@
             "id": 4,
             "name": "එදිනෙදා ජීවිතයේදී ශක්තිය",
             "icon": "course11.svg",
-            "objective": "",
+            "objective": "<ul><li> <li><ul>",
             "summary": "",
             "exam": {
                 "name": "Chapter Test",
@@ -85,7 +85,7 @@
             "id": 5,
             "name": "ආලෝකය හා පෙනීම",
             "icon": "course11.svg",
-            "objective": "",
+            "objective": "<ul><li> <li><ul>",
             "summary": "",
             "exam": {
                 "name": "Chapter Test",
@@ -105,7 +105,7 @@
             "id": 6,
             "name": "ශබ්දය හා ඇසීම",
             "icon": "course11.svg",
-            "objective": "",
+            "objective": "<ul><li> <li><ul>",
             "summary": "",
             "exam": {
                 "name": "Chapter Test",
@@ -125,7 +125,7 @@
             "id": 7,
             "name": "චුම්බක",
             "icon": "course11.svg",
-            "objective": "",
+            "objective": "<ul><li> <li><ul>",
             "summary": "",
             "exam": {
                 "name": "Chapter Test",
@@ -145,7 +145,7 @@
             "id": 8,
             "name": "සුවපහසු දිවියක් සඳහා විදුලිය",
             "icon": "course11.svg",
-            "objective": "",
+            "objective": "<ul><li> <li><ul>",
             "summary": "",
             "exam": {
                 "name": "Chapter Test",
@@ -165,7 +165,7 @@
             "id": 9,
             "name": "තාපය හා එහි බලපෑම",
             "icon": "course11.svg",
-            "objective": "",
+            "objective": "<ul><li> <li><ul>",
             "summary": "",
             "exam": {
                 "name": "Chapter Test",
@@ -185,7 +185,7 @@
             "id": 10,
             "name": "ආහාර හා බැඳුණු අන්තර් ක්‍රියා",
             "icon": "course11.svg",
-            "objective": "",
+            "objective": "<ul><li> <li><ul>",
             "summary": "",
             "exam": {
                 "name": "Chapter Test",
@@ -205,7 +205,7 @@
             "id": 11,
             "name": "කාලගුණය හා දේශගුණය",
             "icon": "course11.svg",
-            "objective": "",
+            "objective": "<ul><li> <li><ul>",
             "summary": "",
             "exam": {
                 "name": "Chapter Test",

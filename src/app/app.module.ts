@@ -6,7 +6,7 @@ import { HttpClientModule } from '@angular/common/http';
 // import { MaterialModule } from '@angular/material';
 import { MatDialogModule, MatSidenavModule, MatListModule, MatInputModule, MatOptionModule, MatToolbarModule, MatIconModule, MatButtonModule, MatButtonToggleModule, MatGridListModule, MatCheckboxModule, MatCardModule, MatTooltipModule, MatSelectModule, MatExpansionModule, MatProgressSpinnerModule, MatSnackBarModule, MatFormFieldModule, MatProgressBarModule, MatChipsModule } from '@angular/material';
 
-import { BrowserAnimationsModule, NoopAnimationsModule } from '@angular/platform-browser/animations';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 
 import { AppComponent } from './app';
 import { FlexLayoutModule } from '@angular/flex-layout';
@@ -65,7 +65,6 @@ import { ActivateService } from './homepage/activate/activate.service';
       SharedservicesModule.forRoot(),
       // MaterialModule,
       BrowserAnimationsModule,
-      NoopAnimationsModule,
 
       MatDialogModule,
       MatSidenavModule,

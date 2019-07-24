@@ -18,13 +18,33 @@ import { MatDialog } from '@angular/material';
 import { ActivateComponent } from '../activate/activate.component';
 import { ActivateService } from '../activate/activate.service';
 
+import { trigger, state, style, animate, transition } from '@angular/animations';
+
 // import bodymovin    from 'bodymovin';
 
 @Component({
   selector: 'app-unit',
   templateUrl: './unit.component.html',
   styleUrls: ['./unit.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush
+  //changeDetection: ChangeDetectionStrategy.OnPush,
+  animations: [
+    trigger('openClose', [
+      state('open', style({
+        opacity: 1,
+      })),
+      state('closed', style({
+        opacity: 0,
+      })),
+      transition('*=>closed',animate(1)),
+      transition('*=>open',animate(300)),
+    ]),
+    trigger('fadeInOut', [
+      state('void', style({
+        opacity: 0
+      })),
+      transition('void <=> *', animate(200)),
+    ]),
+  ],
 })
 export class LessoninfoComponent implements OnInit {
   data: Unit;
@@ -35,7 +55,7 @@ export class LessoninfoComponent implements OnInit {
   unit_id: number;
   lessons: any;
   activity_disabled = false;
-  @ViewChild('lessonitem', {static: false}) lesson_item: LessonItemComponent;
+  @ViewChild('lessonitem', {static: false}) lessonitem: LessonItemComponent;
 
   isActivated = false;
   activatable_chapter: any;
@@ -44,6 +64,9 @@ export class LessoninfoComponent implements OnInit {
   selected_lesson: any;
 
   subscriptions = [];
+
+  isOpen = false;
+  isOpenUnit = false;
 
   constructor(
     private viewContainerRef: ViewContainerRef,
@@ -80,35 +103,18 @@ export class LessoninfoComponent implements OnInit {
     }));
   }
 
-  unitSelect(_unit){
-    this.unit_id = _unit;
-    ChapterListService.getUnitById(this.chapter_id, _unit).then(data => {
-      this.data = data;
-      this.lessons = data.lessons;
-
-      // Check is free
-      this.isActivated = data.free === true;
-
-      // Check is really activated
-      if (!this.isActivated) {
-
-        this.activatable_chapter = this.data.courseid;
-
-        this.activateService.isActivated(this.activatable_chapter)
-        .then((r: boolean) => {
-          this.isActivated = r;
-          this.initView(data);
-        }).catch(e => {
-          this.initView(data);
-        });
-
-      } else { this.initView(data); }
-      if (this.lesson_item) {
-        this.lesson_item.lessons = this.lessons;
-        this.lesson_item.selected = this.selectedLessonId;
-      }
-      this.lesson_item.changeRef.markForCheck();
-    })
+  openActivator(){
+    this.activatable_chapter = this.data.courseid;
+    return new Promise<any>((resolve, reject) => {
+      this.activateService.isActivated(this.activatable_chapter)
+      .then((r: boolean) => {
+        this.isActivated = r;
+        resolve(true);
+      }).catch(e => {
+        resolve(false);
+        //this.initView(data);
+      });
+    });
   }
 
   initView(data) {
@@ -141,19 +147,15 @@ export class LessoninfoComponent implements OnInit {
     });
 
     const backgroundHTML: any = document.getElementsByClassName('background')[0];
-    // backgroundHTML.style.backgroundImage = 'none';
-    /* const background_url = 'assets/data/' + this.chapter_id + '/background.jpg';
-    // backgroundHTML.style.backgroundImage = 'url()';
-    Common.isFileExist(this.http, background_url).then(() => {
-      backgroundHTML.style.backgroundImage = 'url(' + background_url + ')';
-      this.changeRef.markForCheck();
-    }); */
 
     this.createBreadCrumb();
 
-    this.lesson_item.lessons = this.lessons;
-    this.lesson_item.selected = this.selectedLessonId;
-    this.lesson_item.changeRef.markForCheck();
+    if (this.lessonitem) {
+      this.lessonitem.lessons = this.lessons;
+      this.lessonitem.selected = this.selectedLessonId;
+      this.lessonitem.selectLesson(this.lessonitem.selected);
+      this.lessonitem.changeRef.markForCheck();
+    }
 
   }
 
@@ -218,10 +220,51 @@ export class LessoninfoComponent implements OnInit {
     this.changeRef.markForCheck();
   }
 
+  unitSelect(_unit){
+    this.isOpen = false;
+    this.isOpenUnit = false;
+    this.unit_id = _unit;
+    ChapterListService.getUnitById(this.chapter_id, _unit).then(data => {
+      this.data = data;
+      this.selectedLessonId = 0;
+      this.lessons = data.lessons;
+      this.selected_lesson = this.lessons.get(0);
+      setTimeout(() => {
+        this.isOpenUnit = true;
+        this.isOpen = true;
+      }, 350); 
+
+      // Check is free
+      this.isActivated = data.free === true;
+
+      // Check is really activated
+      if (!this.isActivated) {
+        this.openActivator().then(()=>{
+          this.initView(data);
+        }) 
+      } else { 
+        this.initView(data); 
+      }
+
+      this.changeRef.markForCheck();
+
+      if (this.lessonitem) {
+        this.lessonitem.lessons = this.lessons;
+        this.lessonitem.selected = this.selectedLessonId;
+        this.lessonitem.selectLesson(this.lessonitem.selected);
+        this.lessonitem.changeRef.markForCheck();
+      }
+    })
+  }
+
   LessonItemClicked(ev) {
     switch (ev[0]) {
       case 'lesson':
+        this.isOpen = false;
         this.selected_lesson = ev[1];
+        setTimeout(() => {
+          this.isOpen = true;
+        }, 350); 
         break;
       case 'activation':
         this.activate();
@@ -229,36 +272,22 @@ export class LessoninfoComponent implements OnInit {
     }
   }
   
-  /* LessonItemClicked(ev) {
-    switch (ev[0]) {
-      case 'exam':
-        this.startExam(ev[1]);
-        break;
-      case 'lesson':
-        this.startLesson(ev[1]);
-        break;
-      case 'textbook':
-        this.startTextBook(ev[1]);
-        break;
-      case 'activity':
-        this.startActivities(ev[1]);
-        break;
-      case 'expand':
-        this.expandedEvent(ev[1]);
-        break;
-      case 'activation':
-        this.activate(this.unit_id);
-        break;
-    }
-  } */
-
   startLesson() {
+    if (!this.isActivated) {
+      this.activate();
+      return;
+    }
     this.learningPointsService.addEvent(LearningPointsService.EVENT_LESSON_VIEW);
     this.router.navigate(['lesson', this.chapter_id, this.data.id, this.selected_lesson.id ]);
     // this.callBack.emit(["lesson",this.chapter_id, this.data.id, id]);
   }
 
   startActivities() {
+    if (!this.isActivated) {
+      this.activate();
+      return;
+    }
+
     if  (this.selected_lesson && this.selected_lesson.disabled) return;
 
     this.learningPointsService.addEvent(LearningPointsService.EVENT_ACTIVITY_VIEW);
@@ -269,6 +298,10 @@ export class LessoninfoComponent implements OnInit {
   }
 
   startExam() {
+    if (!this.isActivated) {
+      this.activate();
+      return;
+    }
     this.learningPointsService.addEvent(LearningPointsService.EVENT_EXAM_VIEW);
     // this.callBack.emit(["exam",this.chapter_id, this.data.id, id]);
     this.router.navigate(['quiz', this.chapter_id, this.data.id, this.selected_lesson.id ]);
@@ -286,6 +319,10 @@ export class LessoninfoComponent implements OnInit {
   }
 
   startShortNote() {
+    if (!this.isActivated) {
+      this.activate();
+      return;
+    }
     this.learningPointsService.addEvent(LearningPointsService.EVENT_SHORTNOTE_VIEW);
     this.router.navigate(['shortnote', this.chapter_id, this.data.id]);
   }
@@ -309,21 +346,4 @@ export class LessoninfoComponent implements OnInit {
   lessonExam() {
     this.router.navigate(['quiz', this.chapter_id ]);
   }
-
-  /* startExam() {
-    this.itemClick.emit(['exam', this.selected_lesson.id]);
-  }
-  startLesson() {
-    this.itemClick.emit(['lesson', this.selected_lesson.id]);
-  }
-  startTextBook() {
-    this.itemClick.emit(['textbook', this.selected_lesson.id]);
-  }
-  startActivities() {
-    this.itemClick.emit(['activity', this.selected_lesson.id]);
-  }
-  expandedEvent() {
-    this.itemClick.emit(['expand', this.selected_lesson.id]);
-  } */
-
 }

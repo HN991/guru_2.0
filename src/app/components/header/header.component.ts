@@ -24,6 +24,7 @@ import { AllLessonsDialogComponent } from '../../all-lessons-dialog/all-lessons-
 import { ActivateService } from '../../homepage/activate/activate.service';
 import { ChapterListService } from '../../services/coursedb.service';
 import { Chapter } from '../../services/structure.service';
+import { Common } from '../../services/common';
 
 @Component({
   selector: 'app-header-comp',
@@ -103,16 +104,23 @@ export class HeaderComponent {
       const pdata = this.pageService.getCurrentPageData();
       this.c_chapter = Number(pdata[1]);
 
-      /* ChapterListService.getChapterById(this.c_chapter).then((data:any)=>{
+      ChapterListService.getChapterById(this.c_chapter).then((data:any)=>{
         this.isActivated = data.free === true;
         this.activateService.isActivated(this.c_chapter)
         .then((r: boolean) => {
           this.isActivated = r;
+          if (!this.isActivated){
+            this.subscriptions.push(Common.activationEvent.subscribe(data => {
+              if (data.action == 'ACTIVE') this.isActivated = data.value;
+            }));
+          }
         }).catch(e => {
           this.isActivated = false;
+          this.subscriptions.push(Common.activationEvent.subscribe(data => {
+            if (data.action == 'ACTIVE') this.isActivated = data.value;
+          }));
         });
-      }); */
-
+      });
 
       this.c_unit = Number(pdata[2]);
       if (pdata[3] !== undefined) {
