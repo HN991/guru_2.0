@@ -34,15 +34,19 @@ export class AllLessonsDialogComponent implements OnInit {
   
   chapterSelect(chapter:any){
     this.sel_chapter_id = chapter;
-    this.units = this.chapters.get(this.sel_chapter_id).units;
-    if (this.sel_unit_id) this.unitSelect(this.sel_unit_id);
-    this.changeRef.detectChanges();
+    ChapterListService.getChapterById(this.sel_chapter_id).then(data => {
+      this.units = data.units;
+      if (this.sel_unit_id) this.unitSelect(this.sel_unit_id);
+      this.changeRef.detectChanges();
+    });
   }
   
   unitSelect(unit:any){
     this.sel_unit_id = unit;
-    this.lessons = this.units.get(this.sel_unit_id).lessons;
-    this.changeRef.detectChanges();
+    ChapterListService.getUnitById(this.sel_chapter_id, this.sel_unit_id).then(data => {
+      this.lessons = data.lessons;
+      this.changeRef.detectChanges();
+    });
   }
 
   lessonSelect(lesson:any){
