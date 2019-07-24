@@ -1,6 +1,6 @@
 <!--<div id="end-comp" [style.background-image]="'url(assets/images/lesson_end_bg.jpg)'"-->
-     <!--[style.width]="(mainImage.width*scale)+'px'" [style.height]="(mainImage.height*scale)+'px'">-->
-<div id="end-comp" [style.background-image]="'url(assets/images/lesson_end_bg.jpg)'">
+<!--[style.width]="(mainImage.width*scale)+'px'" [style.height]="(mainImage.height*scale)+'px'">-->
+<div id="end-comp" [style.background-image]="'url(assets/images/main-background.jpg)'">
   <!--<img id="mainImage" class="end-img"  src="assets/endlessonback.jpg">      -->
   <div class="heading" *ngIf="heading != undefined">{{heading}}</div>
 
@@ -15,48 +15,54 @@
       <p class="step-topic primary-bg" i18n="Paragraph text@@endParaTxt">Recomended step</p>
 
       <button mat-raised-button class="big " (click)="close(buttons[3][2],lesson)" tapSound="button">
-        <img style="width: 100%;" src="assets/icons/{{buttons[3][1]}}"/>
-        <p class="score ">{{buttons[3][0]}}</p>
+        <img src="assets/icons/rightOption/{{buttons[3][1]}}"/>
       </button>
+      <p class="score ">{{buttons[3][0]}}</p>
     </div>
 
     <div class="sub-button">
 
-      <button mat-raised-button (click)="close(buttons[0][2],lesson)" tapSound="button">
-        <img style="width: 100%;" src="assets/icons/{{buttons[0][1]}}"/>
+      <span class="sub_span">
+        <button mat-raised-button (click)="close(buttons[0][2],lesson)" tapSound="button">
+          <img src="assets/icons/rightOption/{{buttons[0][1]}}"/>
+          <!--<p class="score">0/100</p>-->
+        </button>
         <p class="score">{{buttons[0][0]}}</p>
-        <!--<p class="score">0/100</p>-->
-      </button>
+      </span>
 
       <!--Short note-->
-      <button mat-raised-button  (click)="close(buttons[1][2],lesson)" tapSound="button">
-        <img style="width: 100%;" src="assets/icons/{{buttons[1][1]}}"/>
+      <span class="sub_span">
+        <button mat-raised-button (click)="close(buttons[1][2],lesson)" tapSound="button">
+          <img src="assets/icons/rightOption/{{buttons[1][1]}}"/>
+        </button>
         <p class="score">{{buttons[1][0]}}</p>
-      </button>
+      </span>
 
-      <button mat-raised-button (click)="close(buttons[2][2],lesson)" tapSound="button">
-        <img style="width: 100%;" src="assets/icons/{{buttons[2][1]}}"/>
+      <span class="sub_span">
+        <button mat-raised-button (click)="close(buttons[2][2],lesson)" tapSound="button">
+          <img src="assets/icons/rightOption/{{buttons[2][1]}}"/>
+        </button>
         <p class="score">{{buttons[2][0]}}</p>
-      </button>
+      </span>
 
     </div>
 
     <!--<div class="left-side-button">-->
-      <!---->
-      <!---->
+    <!---->
+    <!---->
     <!--</div>-->
 
     <!---->
 
     <!--<div class="right-side-button">-->
-      <!--Activity-->
+    <!--Activity-->
 
-      <!--Text book-->
-      <!--<button mat-raised-button (click)="close(buttons[4][2],lesson)" tapSound="button">-->
-        <!--<img style="width: 100%;" src="assets/icons/{{buttons[4][1]}}"/>-->
-        <!--<p class="score">{{buttons[4][0]}}</p>-->
-      <!--</button>-->
-      <!-- </div>-->
+    <!--Text book-->
+    <!--<button mat-raised-button (click)="close(buttons[4][2],lesson)" tapSound="button">-->
+    <!--<img style="width: 100%;" src="assets/icons/{{buttons[4][1]}}"/>-->
+    <!--<p class="score">{{buttons[4][0]}}</p>-->
+    <!--</button>-->
+    <!-- </div>-->
     <!--</div>-->
   </div>
 

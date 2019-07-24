@@ -1,3 +1,6 @@
+@import '~@angular/material/theming';
+@import "../../../mat";
+
 #header {
   text-align: center;
   height: 100%;
@@ -37,7 +40,7 @@
   }
 
   .btn_color {
-    color: #3C4795;
+    color: mat-color($primary);
     font-size: 18px;
   }
 

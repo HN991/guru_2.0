@@ -1,5 +1,8 @@
+@import '~@angular/material/theming';
+@import "../../mat";
+
 .modal_header{
-  background-color: #3C4795;
+  background-color:  mat-color($primary);
   text-align: center;
   padding: 1px 15px;
   display: -webkit-box;

@@ -1,3 +1,5 @@
+@import '~@angular/material/theming';
+@import "../../../../mat";
 
 #end-comp {
   background-size: cover !important;
@@ -30,41 +32,36 @@ button {
   margin: 5px;
 
   img {
-    margin-bottom: 15px;
+    //margin-bottom: 15px;
     max-width: 120px
   }
-  .score {
-    position: absolute;
-    width: 100%;
-    top: 59%;
-    left: 0;
-    color: #000;
-    font-size: 12px;
-    margin: 0;
-    margin-top: 20px;
-  }
-
   /deep/ .mat-button-ripple {
     border-radius: 50%;
   }
+}
+
+.score {
+  position: relative;
+  width: 100%;
+  //top: 59%;
+  left: 0;
+  color: #000;
+  font-size: 12px;
+  margin: 0;
+  margin-top: 5px;
 }
 
 #button-container {
   text-align: center;
   .big {
     padding: 10px;
-    border: 1px solid #CFD8DC;
+    border: none;
     box-shadow: none;
-    /* width: 94.2%;
-    height: 97%;
-    border-radius: 0px !important;
-    border-bottom-right-radius: 4px !important;
-    border-bottom-left-radius: 4px !important; */
-    width: 94%;
-    height: 160px;
-    margin: 4% 3%;
-    border-radius: 4px !important;
     margin-bottom: 10px;
+    width: 150px;
+    height: 150px;
+    background-color: mat-color($primary) !important;
+    border-radius: 100% !important;
   }
   .step-topic {
     font-size: 16px;
@@ -92,12 +89,22 @@ button {
   }
 
   .sub-button {
-    button {
-      width: 30%;
-      margin: 0%;
-      height: 130px;
-      box-shadow: none;
-      border: 1px solid #CFD8DC;
+    position: absolute;
+    width: 100%;
+    bottom: 0;
+    border-top: 1px solid #CFD8DC;
+    padding: 10px 0;
+    .sub_span {
+      display: inline-table;
+      margin: 0 5%;
+      button {
+        width: 100px;
+        height: 100px;
+        background-color: #FFEFD3;
+        border: 1px solid #FFD600;
+        box-shadow: none;
+        border-radius: 100% !important;
+      }
     }
   }
 }
@@ -108,70 +115,70 @@ button {
   }
 }
 
-@media only screen and (max-width: 540px) {
-  .big {
-    .step-topic {
-      font-size: 14px !important;
-    }
-  }
-}
-
-@media only screen and (max-width: 525px) {
-  #end-comp {
-    height: auto !important;
-  }
-  #button-container {
-    display: block !important;
-    .left-side-button {
-      width: 100%;
-      display: inline-flex;
-    }
-    .right-side-button {
-      width: 100%;
-      display: inline-flex;
-    }
-    .big {
-      .step-topic {
-        margin-top: 0px !important;
-        margin-bottom: -15px !important;
-      }
-    }
-    .short-note-div {
-      width: 100%;
-    }
-    button {
-      margin: 10px !important;
-      width: 100%;
-      padding: 1em;
-    }
-  }
-  .heading {
-    font-size: 16px;
-  }
-}
-
-@media only screen and (max-width: 425px) {
-  .big {
-    height: 95% !important;
-    .step-topic {
-      font-size: 16px !important;
-    }
-  }
-  button .score {
-    font-size: 16px;
-  }
-}
-
-@media only screen and (max-width: 375px) {
-  #button-container {
-    .big {
-      width: 94%;
-    }
-    .step-topic {
-      font-size: 16px !important;
-    }
-    button .score {
-      font-size: 14px;
-    }
-  }
-}
+//@media only screen and (max-width: 540px) {
+//  .big {
+//    .step-topic {
+//      font-size: 14px !important;
+//    }
+//  }
+//}
+//
+//@media only screen and (max-width: 525px) {
+//  #end-comp {
+//    height: auto !important;
+//  }
+//  #button-container {
+//    display: block !important;
+//    .left-side-button {
+//      width: 100%;
+//      display: inline-flex;
+//    }
+//    .right-side-button {
+//      width: 100%;
+//      display: inline-flex;
+//    }
+//    .big {
+//      .step-topic {
+//        margin-top: 0px !important;
+//        margin-bottom: -15px !important;
+//      }
+//    }
+//    .short-note-div {
+//      width: 100%;
+//    }
+//    button {
+//      margin: 10px !important;
+//      width: 100%;
+//      padding: 1em;
+//    }
+//  }
+//  .heading {
+//    font-size: 16px;
+//  }
+//}
+//
+//@media only screen and (max-width: 425px) {
+//  .big {
+//    height: 95% !important;
+//    .step-topic {
+//      font-size: 16px !important;
+//    }
+//  }
+//  button .score {
+//    font-size: 16px;
+//  }
+//}
+//
+//@media only screen and (max-width: 375px) {
+//  #button-container {
+//    .big {
+//      width: 94%;
+//    }
+//    .step-topic {
+//      font-size: 16px !important;
+//    }
+//    button .score {
+//      font-size: 14px;
+//    }
+//  }
+//}

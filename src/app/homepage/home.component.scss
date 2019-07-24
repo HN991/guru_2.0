@@ -1,3 +1,5 @@
+@import '~@angular/material/theming';
+@import "../../mat";
 
 .center {
   text-align: center;
@@ -88,7 +90,7 @@
       width: 80px;
     }
     &:hover {
-      background-color: #3C4795 !important;
+      background-color: mat-color($primary) !important;
       p{
         font-weight: 600;
         color: #ffffff

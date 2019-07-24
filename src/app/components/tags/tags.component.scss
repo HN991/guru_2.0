@@ -1,3 +1,6 @@
+@import '~@angular/material/theming';
+@import "../../../mat";
+
 .tag_header {
   height: 55px;
   background: transparent;
@@ -131,7 +134,7 @@
         .remove-icon {
           position: absolute;
           right: 55px;
-          color: #3C4795;
+          color: mat-color($primary);
         }
       }
     }

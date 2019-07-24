@@ -1,3 +1,5 @@
+@import '~@angular/material/theming';
+@import "../../mat";
 
 #profile {
   height: 100%;
@@ -176,7 +178,7 @@
       color: #ffffff;
 
       &.selected {
-        border-bottom: 3px solid #3C4795;
+        border-bottom: 3px solid mat-color($primary);
       }
     }
 

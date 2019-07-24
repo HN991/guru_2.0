@@ -1,3 +1,6 @@
+@import '~@angular/material/theming';
+@import "../../../mat";
+
 :host {
   height: 100%;
   width: 100%;
@@ -139,7 +142,7 @@
           margin: 0;
         }
         &:hover, &.active {
-          background-color: #3C4795 !important;
+          background-color: mat-color($primary);
           color: #ffffff;
         }
         /deep/ .mat-button-wrapper {
