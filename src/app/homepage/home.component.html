@@ -1,13 +1,11 @@
 <div class="center">
 
-  <span id="info" *ngIf="!view">
-
-      <!--<img src="assets/images/instruction.gif"/>-->
-
+  <!-- <span id="info" *ngIf="!view">
+      < !--<img src="assets/images/instruction.gif"/>-- >
       <div>
           <h3 i18n="Header text@@headerHomeTxt">The lesson that you want to refer to<br /> Choose from the lessons that are given.</h3>
       </div>
-  </span>
+  </span> -->
 
   <div id="allCourses" *ngIf="view && chapters !== undefined ">
     <div *ngFor="let chapter of chapters" style="display: inline-flex;" class="chapwrap" >
