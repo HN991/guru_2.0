@@ -1,3 +1,6 @@
+@import '~@angular/material/theming';
+@import "../../mat";
+
 #view {
   min-height: 100%;
   .slide-view {
@@ -127,6 +130,7 @@ mat-spinner {
     border-radius: 0 !important;
     bottom: 0;
     text-align: center;
+
   }
   & > * {
     //width: 80%;
@@ -224,6 +228,7 @@ mat-spinner {
 
   }
 
+
 }
 
 mat-progress-spinner, .mat-progress-spinner {
@@ -240,6 +245,17 @@ app-lesson-end {
   width: 100%;
   /deep/ #end-comp {
     background: transparent !important;
+    /deep/ .primary-bg{
+      background-color: transparent !important;
+      color: mat-color($primary) !important;
+      font-size: 22px !important;
+      font-weight: 400 !important;
+    }
+    #button-container{
+      .big{
+        margin-top: 20px !important;
+      }
+    }
   }
 }
 
