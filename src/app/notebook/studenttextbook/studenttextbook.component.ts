@@ -67,7 +67,7 @@ export class StudenttextbookComponent implements OnInit {
 
     const w:any = window;
     w.tinyMCE.overrideDefaults({
-      base_url: '/tinymce/',  // Base for assets such as skins, themes and plugins
+      base_url: '/g6_science/',  // Base for assets such as skins, themes and plugins
       suffix: '.min'          // This will make Tiny load minified versions of all its assets
     });
 

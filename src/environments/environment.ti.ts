@@ -78,6 +78,8 @@ export const environment = {
     'add_tags' : 'அடையாள ஒட்டினைச்  சேர்க்கவும்',
     'add_bookmark' : 'நூல் பக்க அடையாளங்களைச் சேர்க்கவும்',
     'add_note' : 'குறிப்புகளைச் சேர்க்கவும்',
+    'fullscreen' : 'முழு திரை',
+    'normalscreen' : 'சாதாரண திரை',
 
     'lessons' : 'பாடங்கள்',
 

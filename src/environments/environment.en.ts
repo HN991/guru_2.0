@@ -78,6 +78,8 @@ export const environment = {
     'add_tags' : 'Add Tags',
     'add_bookmark' : 'Add Bookmarks',
     'add_note' : 'Add Note',
+    'fullscreen' : 'Full screen',
+    'normalscreen' : 'Normal screen',
 
     'lessons' : 'Lessons',
 

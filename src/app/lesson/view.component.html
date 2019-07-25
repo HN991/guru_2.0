@@ -27,7 +27,7 @@
 
       <button mat-mini-fab id="fsiocn" class="primary-btn" [ngClass]="{'full':isFullscreen, 'normal':!isFullscreen}"
               (click)="toggleFullscreen()" tapSound="button"
-              [matTooltip]="{'full':isFullscreen, 'normal':!isFullscreen}">
+              matTooltip="{{messageService.get( !isFullscreen ? 'fullscreen': 'normalscreen')}}">
         <mat-icon>{{fsIcon}}</mat-icon>
       </button>
 
