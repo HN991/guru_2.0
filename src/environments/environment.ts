@@ -197,7 +197,8 @@ export const environment = {
     'activationError': 'සක්‍රිය කිරීමෙ දෝෂයකි',
     'activationSuccess': 'සක්‍රිය කිරීම සාර්ථකයි.',
     'activateEnterActivationCode': 'Activation code එක මෙහි ඇතුලත් කරන්න',
-    'activateInfo': 'ඔබේ ජංගම දුරකතන සම්බන්ධතාවය <b>Dialog</b> නම් <b>445</b> ටද, <b>Mobitel</b> නම් <b>477</b> ටද මෙම කේත අංකය යොදා <b>SMS</b> කරන්න, එවිට ඔබේ ජංගම දුරකතනයට ලැබෙන <b>Password</b> එක භාවිතා කර විෂය සක‍්‍රීය කරගන්න.'
-
+    'activateInfo': 'ඔබේ ජංගම දුරකතන සම්බන්ධතාවය <b>Dialog</b> නම් <b>445</b> ටද, <b>Mobitel</b> නම් <b>477</b> ටද මෙම කේත අංකය යොදා <b>SMS</b> කරන්න, එවිට ඔබේ ජංගම දුරකතනයට ලැබෙන <b>Password</b> එක භාවිතා කර විෂය සක‍්‍රීය කරගන්න.',
+    
+    'recomended_step': 'නිර්දේශිත පියවර',
   }
 };
