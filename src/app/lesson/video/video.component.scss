@@ -1,6 +1,10 @@
 :host{
     vg-player{
       background-color: #E6EFF1;
+
+      &.full{
+        height: 100%;
+      }
     }
 
     .videogular-container{

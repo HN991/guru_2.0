@@ -2,9 +2,9 @@
     {{messageService.get('no_html_activity')}}
 </div>
 
-<div [style.display]="error === true || isJS === false ? 'none' : 'block' " 
+<div [style.display]="isJS === false ? 'none' : 'block' " 
     id="animation_container">
     <canvas id="html5-canvas"></canvas>
     <div id="dom_overlay_container"></div>
 </div>
-<iframe [style.display]="error === true || isJS === true ? 'none' : 'block' " id="external_container"></iframe>
+<iframe [style.display]="isJS === true ? 'none' : 'block' " id="external_container"></iframe>
