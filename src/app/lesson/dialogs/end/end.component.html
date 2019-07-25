@@ -15,7 +15,7 @@
       <p class="step-topic primary-bg" i18n="Paragraph text@@endParaTxt">Recomended step</p>
 
       <button mat-raised-button class="big " (click)="close(buttons[3][2],lesson)" tapSound="button">
-        <img src="assets/icons/rightOption/{{buttons[3][1]}}"/>
+        <img src="assets/icons/{{buttons[3][1]}}"/>
       </button>
       <p class="score ">{{buttons[3][0]}}</p>
     </div>
@@ -24,7 +24,7 @@
 
       <span class="sub_span">
         <button mat-raised-button (click)="close(buttons[0][2],lesson)" tapSound="button">
-          <img src="assets/icons/rightOption/{{buttons[0][1]}}"/>
+          <img src="assets/icons/{{buttons[0][1]}}"/>
           <!--<p class="score">0/100</p>-->
         </button>
         <p class="score">{{buttons[0][0]}}</p>
@@ -33,14 +33,14 @@
       <!--Short note-->
       <span class="sub_span">
         <button mat-raised-button (click)="close(buttons[1][2],lesson)" tapSound="button">
-          <img src="assets/icons/rightOption/{{buttons[1][1]}}"/>
+          <img src="assets/icons/{{buttons[1][1]}}"/>
         </button>
         <p class="score">{{buttons[1][0]}}</p>
       </span>
 
       <span class="sub_span">
         <button mat-raised-button (click)="close(buttons[2][2],lesson)" tapSound="button">
-          <img src="assets/icons/rightOption/{{buttons[2][1]}}"/>
+          <img src="assets/icons/{{buttons[2][1]}}"/>
         </button>
         <p class="score">{{buttons[2][0]}}</p>
       </span>
