@@ -476,6 +476,10 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     
   }
 
+  closeSideNav($ev){
+    if (!this.isMobile) this.sidenavRight.close();
+  }
+
   send(value) {
       console.log('calledFromOutside ' + value);
       this.messages.push({'text': value});
