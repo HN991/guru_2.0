@@ -29,6 +29,11 @@
     window['mainHeaderTxt'] = '6 වසර විද්‍යාව';
     window['dbUrl'] = 'https://couchdb.headstartcloud.com/';
 
+    var loc = window.location.toString().split('/')
+    loc.pop();
+    window['www_root'] = loc.join('/');
+    console.log(window['www_root']);
+
     window.addEventListener('load', function() {
       var lastTouchY = 0 ;
       var maybePreventPullToRefresh = false ;

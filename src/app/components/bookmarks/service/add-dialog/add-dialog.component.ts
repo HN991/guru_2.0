@@ -18,4 +18,8 @@ export class AddDialogComponent implements OnInit {
 
   ngOnInit() {
   }
+
+  close(){
+    this.dialogRef.close();
+  }
 }

@@ -87,6 +87,10 @@
       position: absolute;
       left: 5px;
       top: 15px;
+
+      &.white{
+        filter: brightness(0) invert(1);
+      }
     }
 
     .buttonLesson_topic{

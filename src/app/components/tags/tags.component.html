@@ -1,7 +1,5 @@
 <div class="tag_header">
-  <div>
-    My Tags
-  </div>
+  <div>{{messageService.get('my_tags')}}</div>
 
   <div class="Close_btn">
     <button mat-icon-button aria-label="Example icon-button with a heart icon">
@@ -11,7 +9,7 @@
 </div>
 
 
-<div class="my-tags" fxLayout="row" fxLayout.xs="column">
+<div class="my-tags" fxLayout="row" fxLayout.xs="column" *ngIf="alltags.length > 0">
 
   <div class="tags-div" *ngIf="alltags" fxFlex="50" fxFlex.xs="100">
     <button mat-button *ngFor="let tag of alltags ; let i =index" class="tag-btn"
@@ -36,3 +34,6 @@
     </div>
   </div>
 </div>
+
+<div class="no-data" *ngIf="alltags.length == 0">{{messageService.get('no_tags')}}</div>
+

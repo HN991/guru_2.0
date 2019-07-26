@@ -2,6 +2,7 @@ import { Component, AfterViewInit, Output, EventEmitter,
 ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import { BookmarkService } from './service/bookmark.service';
 import { Router, ActivatedRoute, Params, NavigationExtras } from '@angular/router';
+import { MessageService } from '../../services/message.service';
 
 @Component({
   selector: 'app-bookmarks',
@@ -16,6 +17,7 @@ export class BookmarksComponent implements AfterViewInit {
 
   constructor(
     private bookmarkService: BookmarkService,
+    public messageService: MessageService,
     private router: Router,
     private changeRef: ChangeDetectorRef
   ) {

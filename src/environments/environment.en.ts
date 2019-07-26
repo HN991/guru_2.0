@@ -49,7 +49,6 @@ export const environment = {
     'school_required': 'School name is required.',
     'birthday_required': 'Birthday is required.',
 
-    'bookmark' : 'Bookmark',
     'name' : 'Name',
     'add' : 'Add',
     'cancel' : 'Cancel',
@@ -59,8 +58,16 @@ export const environment = {
     'home' : 'Home Page',
     'menu' : 'Menu',
     'chevron_left' : 'Back',
+    
     'tags' : 'Tags',
+    'no_tags' : 'No tags found',
+    'my_tags' : 'My Tags',
+    'add_tags' : 'Add Tags',
+    'bookmark' : 'Bookmark',
     'bookmarks' : 'Bookmarks',
+    'add_bookmark' : 'Add Bookmarks',
+    'no_bookmarks' : 'No bookmark found',
+
     'notebook' : 'Notebook',
     'show_profile' : 'Show the profile',
     'quiz' : 'Quiz',
@@ -75,8 +82,6 @@ export const environment = {
     'undo' : 'Undo',
     'redo' : 'Redo',
     'delete' : 'Delete',
-    'add_tags' : 'Add Tags',
-    'add_bookmark' : 'Add Bookmarks',
     'add_note' : 'Add Note',
     'fullscreen' : 'Full screen',
     'normalscreen' : 'Normal screen',
@@ -86,7 +91,6 @@ export const environment = {
     'add_a_tag' : 'Add a Tag',
     'create_new' : 'Create New',
     'select_color' : 'Select colour',
-    'my_tags' : 'My Tags',
 
     'download' : 'Download',
     'share' : 'Share',

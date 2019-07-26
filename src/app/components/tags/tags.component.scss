@@ -1,148 +1,156 @@
 @import '~@angular/material/theming';
 @import "../../../mat";
 
-.tag_header {
-  height: 55px;
-  background: transparent;
-  border-bottom: 1px solid #CFD8DC;
-  font-size: 18px;
-  font-weight: 400;
-  display: flex;
-  -ms-flex-align: center;
-  align-items: center;
-  -ms-flex-pack: justify;
-  justify-content: space-between;
-  padding: 0 15px;
-  .Close_btn {
-    float: right;
-  }
-}
+::host{
 
-.my-tags {
-  padding: 15px;
-  width: calc(100vw - 58px);
-  overflow: hidden;
-  height: 88vh;
-
-  .tags-tittle {
-    text-align: center;
-  }
-  .tags-div {
-    margin: 10px 0 0 0;
-    display: inline-block;
-    overflow: auto;
-    padding-right: 10px;
-
-    .tag-btn {
-      font-size: 22px;
-      float: left;
-      border-radius: 36px;
-      background-color: #ffffff;
-      padding: 20px;
-      line-height: 20px;
-      margin: 3px;
-      text-align: left;
-      color: #fff;
-      font-weight: 400;
+  .tag_header {
+    height: 55px;
+    background: transparent;
+    border-bottom: 1px solid #CFD8DC;
+    font-size: 18px;
+    font-weight: 400;
+    display: flex;
+    -ms-flex-align: center;
+    align-items: center;
+    -ms-flex-pack: justify;
+    justify-content: space-between;
+    padding: 0 15px;
+    .Close_btn {
+      float: right;
     }
   }
-  span.color-box {
-    width: 14px;
-    height: 14px;
-    float: right;
-    border-radius: 20px;
-    display: -webkit-inline-box;
-    display: -ms-inline-flexbox;
-    display: inline-flex;
-    margin: 5px;
-    box-shadow: 0px 0px 2px 0px rgba(0, 0, 0, 0.75);
-    transition: 0.2s ease all;
-    margin-left: 10px;
-    margin-right: 10px
-  }
 
-  .tag-tab {
-    margin-bottom: 12px;
-    padding-bottom: 1px;
-    .button-container {
-      padding: 0px 15px;
+  .my-tags {
+    padding: 15px;
+    width: calc(100vw - 58px);
+    overflow: hidden;
+    height: 88vh;
+
+    .tags-tittle {
+      text-align: center;
     }
-    .tag-name {
-      width: 90%;
-      cursor: pointer;
-    }
-    .remove-icon {
-      i {
-        color: #78909C;
-        fill: #78909C;
+    .tags-div {
+      margin: 10px 0 0 0;
+      display: inline-block;
+      overflow: auto;
+      padding-right: 10px;
+
+      .tag-btn {
         font-size: 22px;
-        margin: 15px 0px;
+        float: left;
+        border-radius: 36px;
+        background-color: #ffffff;
+        padding: 20px;
+        line-height: 20px;
+        margin: 3px;
+        text-align: left;
+        color: #fff;
+        font-weight: 400;
+      }
+    }
+    span.color-box {
+      width: 14px;
+      height: 14px;
+      float: right;
+      border-radius: 20px;
+      display: -webkit-inline-box;
+      display: -ms-inline-flexbox;
+      display: inline-flex;
+      margin: 5px;
+      box-shadow: 0px 0px 2px 0px rgba(0, 0, 0, 0.75);
+      transition: 0.2s ease all;
+      margin-left: 10px;
+      margin-right: 10px
+    }
+
+    .tag-tab {
+      margin-bottom: 12px;
+      padding-bottom: 1px;
+      .button-container {
+        padding: 0px 15px;
+      }
+      .tag-name {
+        width: 90%;
         cursor: pointer;
       }
-    }
-    /deep/ .mat-subhead {
-      p {
-        float: left;
-        margin-left: 2em;
-        color: #FFFFFF;
-        font-weight: 500;
-      }
-      i {
-        float: right;
-        color: white;
-        font-size: 22px;
-        margin: 18px 0px;
-      }
-    }
-    /deep/ .td-expand-icon {
-      position: absolute;
-      left: 10px;
-      color: #FFFFFF;
-    }
-  }
-
-  .tags {
-    background: #ECEFF1;
-    padding: 1em;
-    border-radius: 12px;
-    .selected-tag {
-      //background-color: rgb(255, 179, 0);
-      border-radius: 3px;
-      display: flex;
-      align-items: center;
-      padding: 0 20px;
-      color: #fff;
-      font-size: 16px;
-      justify-content: space-between;
       .remove-icon {
-        float: right;
+        i {
+          color: #78909C;
+          fill: #78909C;
+          font-size: 22px;
+          margin: 15px 0px;
+          cursor: pointer;
+        }
+      }
+      /deep/ .mat-subhead {
+        p {
+          float: left;
+          margin-left: 2em;
+          color: #FFFFFF;
+          font-weight: 500;
+        }
+        i {
+          float: right;
+          color: white;
+          font-size: 22px;
+          margin: 18px 0px;
+        }
+      }
+      /deep/ .td-expand-icon {
+        position: absolute;
+        left: 10px;
+        color: #FFFFFF;
       }
     }
-    .button-container {
-      .other_tags {
-        background-color: #CFD8DC;
+
+    .tags {
+      background: #ECEFF1;
+      padding: 1em;
+      border-radius: 12px;
+      .selected-tag {
+        //background-color: rgb(255, 179, 0);
         border-radius: 3px;
-        display: -ms-flexbox;
         display: flex;
-        -ms-flex-align: center;
         align-items: center;
         padding: 0 20px;
-        color: #212121;
+        color: #fff;
         font-size: 16px;
-        margin: 15px 0;
-
+        justify-content: space-between;
         .remove-icon {
-          position: absolute;
-          right: 55px;
-          color: mat-color($primary);
+          float: right;
+        }
+      }
+      .button-container {
+        .other_tags {
+          background-color: #CFD8DC;
+          border-radius: 3px;
+          display: -ms-flexbox;
+          display: flex;
+          -ms-flex-align: center;
+          align-items: center;
+          padding: 0 20px;
+          color: #212121;
+          font-size: 16px;
+          margin: 15px 0;
+
+          .remove-icon {
+            position: absolute;
+            right: 55px;
+            color: mat-color($primary);
+          }
         }
       }
     }
-  }
-  ::-webkit-scrollbar {
-    display: none;
+    ::-webkit-scrollbar {
+      display: none;
+    }
+
   }
 
+  .no-data{
+    padding: 30px;
+    padding-top: 40px;
+  }
 }
 
 @media only screen and (max-width: 600px) {

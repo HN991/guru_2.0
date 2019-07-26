@@ -1,14 +1,18 @@
 <mat-list class="bookmark-sidebar">
 
-  <p class="tags-tittle">Bookmark</p>
+  <p class="tags-tittle">{{messageService.get('bookmarks')}}</p>
 
-  <button mat-button (click)="goto(i)" class="bookmark-panel bookmark" tapSound="button"
-          *ngFor="let bookmark of allBookmarks; let i=index">
-    <span>{{bookmark.name}}</span>
-    <button mat-icon-button color="primary" class="remove" (click)="remove(i)" tapSound="button">
-      <mat-icon>delete</mat-icon>
+  <div *ngIf="allBookmarks.length > 0">
+    <button mat-button (click)="goto(i)" class="bookmark-panel bookmark" tapSound="button"
+            *ngFor="let bookmark of allBookmarks; let i=index">
+      <span>{{bookmark.name}}</span>
+      <button mat-icon-button color="primary" class="remove" (click)="remove(i)" tapSound="button">
+        <mat-icon>delete</mat-icon>
+      </button>
     </button>
-  </button>
+  </div>
+
+  <div class="no-data" *ngIf="allBookmarks.length == 0">{{messageService.get('no_bookmarks')}}</div>
 </mat-list>
 
 
