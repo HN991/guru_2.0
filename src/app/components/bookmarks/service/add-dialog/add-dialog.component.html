@@ -1,4 +1,4 @@
-<app-modal-header title="{{messageService.get('bookmarks')}}" [callBack]="close()"></app-modal-header>
+<app-modal-header title="{{messageService.get('bookmarks')}}" (callBack)="close()"></app-modal-header>
 <div class="modal-body">
   <mat-form-field appearance="fill" class="bookmark_input" style="width: 100%;">
     <input matInput i18n-placeholer="Dialog bookmark name text@@dialogBkmarkNameTxt"

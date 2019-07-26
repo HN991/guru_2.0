@@ -9,11 +9,9 @@ export class ModalHeaderComponent implements OnInit {
   @Input() title: any;
   @Output() callBack: EventEmitter<any> = new EventEmitter();
 
-  constructor() { }
+  constructor(){}
 
-  ngOnInit() {
-
-  }
+  ngOnInit() {}
 
   ngAfterViewInit() {
     console.log(this.title);
