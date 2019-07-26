@@ -9,7 +9,7 @@
   </div>
 
 
-  <mat-card class="main-card" fxFlex>
+  <mat-card class="main-card" fxFlex *ngIf="noDataFound == false">
     <div fxLayout="row">
       <div fxFlex="50" fxFlex.sm="70" fxFlex.xs="65" [@openClose]="isOpenUnit ? 'open' : 'closed'">
 
@@ -97,6 +97,8 @@
       
     </div>
   </mat-card>
+
+  <div class="no-data" *ngIf="noDataFound == true">{{messageService.get('no_data')}}</div>
 
 </div>
 

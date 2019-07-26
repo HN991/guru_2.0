@@ -9,18 +9,32 @@ import { MessageService }  from '../../services/message.service';
 import { LearningPointsService }  from '../../services/learning-points.service';
 import { Common } from '../../services/common';
 import { PageService } from '../../services/page.service';
+import { trigger, state, style, animate, transition } from '@angular/animations';
 
 
 @Component({
   templateUrl: 'video.component.html',
   styleUrls: ['./video.component.scss'],
   // changeDetection: ChangeDetectionStrategy.OnPush
+  animations: [
+    trigger('openClose', [
+      state('open', style({
+        opacity: 1,
+      })),
+      state('closed', style({
+        opacity: 0,
+      })),
+      transition('*=>closed',animate(300)),
+      transition('*=>open',animate(600)),
+    ]),
+  ],
 })
 export class VideoComponent implements ContentComponentInterface, OnDestroy {
   @Input() data: any;
   sources: Array<any> = [];
   api: VgAPI;
   error: boolean;
+  
   @Output() callBack: EventEmitter<Object> = new EventEmitter();
 
   @ViewChild('player', {static: false}) player: VgPlayer;

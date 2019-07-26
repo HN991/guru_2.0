@@ -170,7 +170,7 @@ export const environment = {
     'you_are_correct' : 'You are correct. Let\'s move to the next section',
     'you_are_wrong' : 'Sorry your answer was incorrect, focus on the previous section',
     'try' : 'Try',
-    'no_data' : 'There is no Test Data',
+    'no_data' : 'No data found',
     'you_failed' : 'You have failed the test',
     'loading' : 'Loading ...',
     'remove_all' : 'Do you want to delete this completely?',

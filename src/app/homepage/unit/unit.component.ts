@@ -11,7 +11,7 @@ import { Common } from '../../services/common';
 import { LearningPointsService } from '../../services/learning-points.service';
 import { Unit } from '../../models/unit.model';
 import { Lesson } from '../../models/lesson.model';
-import { MessageService} from '../../services/message.service';
+import { MessageService } from '../../services/message.service';
 import { LessonItemComponent } from './item/item.component';
 import { List } from 'immutable';
 import { MatDialog } from '@angular/material';
@@ -67,6 +67,9 @@ export class LessoninfoComponent implements OnInit {
 
   isOpen = false;
   isOpenUnit = false;
+  noDataFound = false;
+
+  settings:any = {};
 
   constructor(
     private viewContainerRef: ViewContainerRef,
@@ -90,16 +93,40 @@ export class LessoninfoComponent implements OnInit {
         }
       })
     )
+
   }
 
   ngOnInit() {
     this.subscriptions.push(this.route.params.subscribe((value: Params) => {
       this.chapter_id = value.chapter;
       ChapterListService.getChapterById(this.chapter_id).then(c => 
-        {
-          this.chapter = c;
-        });
-      this.unitSelect(value.id);
+      {
+        this.chapter = c;
+      });
+      //this.unitSelect(value.id);
+
+      this.userDB.get(`units`).then((r: any) => {
+        this.settings = r;
+    
+        if (this.settings[`selectedUnit_${this.chapter_id}`] != undefined) {
+          this.unit_id = this.settings[`selectedUnit_${this.chapter_id}`];
+          this.unitSelect(this.unit_id);
+        } 
+        else 
+        if (value.id) this.unitSelect(value.id);
+      }).catch(()=>{
+        if (value.id) this.unitSelect(value.id);
+      });
+
+      /* this.userDB.get(`settings`).then((r: any) => {
+        if (r[`selectedUnit_${this.chapter_id}`] != undefined) {
+          this.unit_id = r[`selectedUnit_${this.chapter_id}`];
+          this.unitSelect(this.unit_id);
+        }
+      }).catch(()=>{
+        this.unitSelect(value.id);
+      }); */
+
     }));
   }
 
@@ -139,12 +166,17 @@ export class LessoninfoComponent implements OnInit {
     this.changeRef.markForCheck();
 
     this.selectedLessonId = 0;
-    this.userDB.get(`settings`).then((r: any) => {
-      if (r[`selectedLesson_${this.chapter_id}_${this.chapter_id}`] != undefined) {
-        this.selectedLessonId = r[`selectedLesson_${this.chapter_id}_${this.chapter_id}`];
-      }
+    if (this.settings[`selectedLesson_${this.chapter_id}_${this.unit_id}`] != undefined) {
+      this.selectedLessonId = this.settings[`selectedLesson_${this.chapter_id}_${this.unit_id}`];
+      this.changeRef.markForCheck();
+    }
+
+    /* this.userDB.get(`settings`).then((r: any) => {
+      if (r[`selectedLesson_${this.chapter_id}_${this.unit_id}`] != undefined) {
+        this.selectedLessonId = r[`selectedLesson_${this.chapter_id}_${this.unit_id}`];
         this.changeRef.markForCheck();
-    });
+      }
+    }); */
 
     const backgroundHTML: any = document.getElementsByClassName('background')[0];
 
@@ -165,19 +197,12 @@ export class LessoninfoComponent implements OnInit {
       element.unsubscribe();
     });
 
-    if (this.chapter_id == undefined ||
-        (this.data == undefined && this.data.id == undefined) ||
-        this.selectedLessonId == undefined ) { return true; }
+    this.settings[`updated`] = (new Date()).getTime();
+    this.userDB.put(`units`, this.settings);
 
-    this.userDB.get(`settings`)
-    .then((r: any) => {
-      r[`selectedLesson_${this.chapter_id}_${this.data.id}`] = this.selectedLessonId;
-      this.userDB.put(`settings`, r)
-    }).catch(() => {
-      const r = {};
-      r[`selectedLesson_${this.chapter_id}_${this.data.id}`] = this.selectedLessonId;
-      this.userDB.put(`settings`, r)
-    });
+    /* if (this.chapter_id == undefined || this.data == undefined || this.data.id == undefined || this.selectedLessonId == undefined ) {
+      return true;
+    } */
 
     /* let backgroundHTML:any = document.getElementsByClassName('background')[0];
     backgroundHTML.style.backgroundImage = 'none'; */
@@ -225,11 +250,35 @@ export class LessoninfoComponent implements OnInit {
     this.isOpenUnit = false;
     this.unit_id = _unit;
     ChapterListService.getUnitById(this.chapter_id, _unit).then(data => {
-      if (!data) return;
+      if (!data) {
+        this.noDataFound = true;
+        this.changeRef.markForCheck();
+        return;
+      }
+
+      /* this.userDB.get(`settings`)
+      .then((r: any) => {
+        r[`selectedUnit_${this.chapter_id}`] = this.unit_id;
+        this.userDB.safePut(`settings`, r)
+      }); */
+
       this.data = data;
       this.lessons = data.lessons;
-      this.selected_lesson = this.lessons.get(0);
-      this.selectedLessonId = this.selected_lesson.id;
+
+      if (this.settings[`selectedLesson_${this.chapter_id}_${this.unit_id}`] !== undefined){
+          this.selectedLessonId = this.settings[`selectedLesson_${this.chapter_id}_${this.unit_id}`];
+          ChapterListService.getLessonById(this.chapter_id, this.unit_id, this.selectedLessonId).then((lesson:any)=>{
+            this.selected_lesson = lesson;
+            this.lessonitem.selectLesson(this.selected_lesson);
+            this.changeRef.markForCheck();
+          });
+      } else {
+        this.selected_lesson = this.lessons.get(0);
+        this.selectedLessonId = this.selected_lesson.id;
+        this.lessonitem.selectLesson(this.selected_lesson);
+        this.changeRef.markForCheck();
+      };
+
       setTimeout(() => {
         this.isOpenUnit = true;
         this.isOpen = true;
@@ -249,12 +298,12 @@ export class LessoninfoComponent implements OnInit {
 
       this.changeRef.markForCheck();
 
-      if (this.lessonitem) {
+      /* if (this.lessonitem) {
         this.lessonitem.lessons = this.lessons;
         this.lessonitem.selected = this.selectedLessonId;
         this.lessonitem.selectLesson(this.selected_lesson);
         this.lessonitem.changeRef.markForCheck();
-      }
+      } */
     })
   }
 
@@ -263,6 +312,15 @@ export class LessoninfoComponent implements OnInit {
       case 'lesson':
         this.isOpen = false;
         this.selected_lesson = ev[1];
+        this.selectedLessonId = this.selected_lesson.id;
+
+        this.settings[`selectedLesson_${this.chapter_id}_${this.unit_id}`] = this.selectedLessonId;
+        /* this.userDB.get(`settings`)
+        .then((r: any) => {
+          r[`selectedLesson_${this.chapter_id}_${this.unit_id}`] = this.selectedLessonId;
+          this.userDB.safePut(`settings`, r)
+        }); */
+        
         setTimeout(() => {
           this.isOpen = true;
         }, 350); 
@@ -347,4 +405,5 @@ export class LessoninfoComponent implements OnInit {
   lessonExam() {
     this.router.navigate(['quiz', this.chapter_id ]);
   }
+
 }
