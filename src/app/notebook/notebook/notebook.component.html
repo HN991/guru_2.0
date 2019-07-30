@@ -34,15 +34,9 @@
         </div>
 
         <div fxLayout="column" *ngIf="sel_chapter_id && sel_unit_id" >
-<<<<<<< HEAD
           <div class="sel-item">
             <img src="assets/icons/course{{sel_unit.id}}.svg"/>
             <span>{{sel_unit.name}}</span>
-=======
-          <div fxFlex class="sel-item">
-            <img src="assets/icons/course{{sel_chapter_id}}.svg"/>
-            {{sel_unit.name}}
->>>>>>> 6af7eac0a17ecdbfe8ac1b38bd1f4f80c53a8475
           </div>
 
           <button mat-button class="btn-item small" *ngFor="let item of lessons; let i = index" (click)="itemSelect('lesson',item)" >
