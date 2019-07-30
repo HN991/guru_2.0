@@ -1,29 +1,41 @@
-<div class="activation-moadl">
-  <h2 class="activate-name"><mat-icon class="remove">lock</mat-icon><span i18n="Button text@@ActivateButtonTitle">Activation</span></h2>
-  <p class="subject-name">{{description}}</p>
-  <p class="price">{{price}} LKR</p>
+<div class="modal-body">
+  <div class="activation-moadl">
+    <h2 class="activate-name">
+      <mat-icon class="remove">lock</mat-icon>
+      <span i18n="Button text@@ActivateButtonTitle">Activation</span></h2>
+    <p class="subject-name">{{description}}</p>
+    <p class="price">{{price}} LKR</p>
 
-  <div style="width: 100%;">
-    <!-- Serial input -->
-    <div *ngIf="!offlineActivation">
-      <mat-form-field class="example-full-width">
-        <input class="code-input" matInput placeholder="{{messageService.get('activateSerial')}}" #serial value="{{txtSerial}}" 
-        (input)="formatSerial($event)"/>
-      </mat-form-field>
-      <button class="primary-btn active-btn" mat-button (click)="tryActivationSMS()" i18n="Button text@@ActivateButtonTitle">Activate
-      </button>
-      <button mat-button class="cancel-btn" (click)="dialogRef.close(false)" i18n="Button text@@dialogBtnTxt2">Cancel</button>
-    </div>
+    <div style="width: 100%;">
+      <!-- Serial input -->
+      <div *ngIf="!offlineActivation">
+        <mat-form-field class="example-full-width">
+          <input class="code-input" matInput placeholder="{{messageService.get('activateSerial')}}" #serial
+                 value="{{txtSerial}}"
+                 (input)="formatSerial($event)"/>
+        </mat-form-field>
+        <button class="primary-btn active-btn" mat-button (click)="tryActivationSMS()"
+                i18n="Button text@@ActivateButtonTitle">Activate
+        </button>
+        <button mat-button class="cancel-btn" (click)="dialogRef.close(false)" i18n="Button text@@dialogBtnTxt2">
+          Cancel
+        </button>
+      </div>
 
-    <!-- Key input -->
-    <div *ngIf="offlineActivation">
-      <h2 class="sms">DVD &lt;space&gt; {{sms}}</h2>
-      <p class="description" [innerHtml]="messageService.get('activateInfo')"></p>
-      <mat-form-field class="full-width">
-        <input matInput placeholder="{{messageService.get('activateEnterActivationCode')}}" #actKey/>
-      </mat-form-field>
-      <button mat-raised-button class="primary-btn active-btn" tapSound="button" (click)="tryOfflineActivation(actKey.value)" i18n="Button text@@ActivateButtonTitle">Activate</button>
-      <button mat-button class="cancel-btn" (click)="dialogRef.close(false)" i18n="Button text@@dialogBtnTxt2">Cancel</button>
+      <!-- Key input -->
+      <div *ngIf="offlineActivation">
+        <h2 class="sms">DVD &lt;space&gt; {{sms}}</h2>
+        <p class="description" [innerHtml]="messageService.get('activateInfo')"></p>
+        <mat-form-field class="full-width">
+          <input matInput placeholder="{{messageService.get('activateEnterActivationCode')}}" #actKey/>
+        </mat-form-field>
+        <button mat-raised-button class="primary-btn active-btn" tapSound="button"
+                (click)="tryOfflineActivation(actKey.value)" i18n="Button text@@ActivateButtonTitle">Activate
+        </button>
+        <button mat-button class="cancel-btn" (click)="dialogRef.close(false)" i18n="Button text@@dialogBtnTxt2">
+          Cancel
+        </button>
+      </div>
     </div>
   </div>
 </div>

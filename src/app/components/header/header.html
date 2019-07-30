@@ -69,17 +69,23 @@
 
 
       <button class="mainLesson_Btn" mat-raised-button color="primary" [ngClass]="{'mobile':isMobile}"
-              *ngIf="isActivated && (this.current_page === 'unit' || this.current_page === 'lesson')" (click)="showChapterQuiz()"
+              *ngIf="isActivated && (this.current_page === 'unit' || this.current_page === 'lesson')"
+              (click)="showChapterQuiz()"
               tapSound="lesson" matTooltip="{{messageService.get('lesson_exam')}}">
         <mat-icon class="alarm_icon">alarm</mat-icon>
         <span class="finalexam_topic">{{messageService.get('lesson_exam')}}</span>
       </button>
 
-      <button mat-raised-button class="bgc-gray-300 enroll-btn" *ngIf="!isActivated && chapter_data && (this.current_page === 'unit' || this.current_page === 'lesson')" (click)="activate()" tapSound="button" style="width: 200px;">
+      <div class="enroll_section" *ngIf="!isActivated && chapter_data && (this.current_page === 'unit' || this.current_page === 'lesson')">
+        <button mat-raised-button class="bgc-gray-300 enroll-btn" (click)="activate()" tapSound="button">
           <mat-icon>lock_outline</mat-icon>
-            {{chapter_data.price}}
-        <span>Enroll now</span>
-      </button>
+          <span>Enroll now</span>
+        </button>
+        <span style="    margin-left: 10px;">
+          <p class="price">{{chapter_data.price}} LKR</p>
+          <span style="color: #8a8a8a; font-size: 12px;">One time</span>
+        </span>
+      </div>
 
 
     </mat-toolbar-row>
@@ -104,7 +110,7 @@
 
       <span fxFlex id="optionButtons">
         <div *ngIf="current_page === 'textbook' || current_page === 'shortnote'|| overlayNotpadst === true">
-         
+
         </div>
       </span>
 
