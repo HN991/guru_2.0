@@ -39,7 +39,7 @@
             <span>{{sel_unit.name}}</span>
           </div>
 
-          <button mat-button class="btn-item small" *ngFor="let item of lessons; let i = index" (click)="itemSelect('lesson',item)" >
+          <button mat-button class="btn-item small" *ngFor="let item of lessons; let i = index" [ngClass]="{'active': this.sel_lesson_id == item.id}" (click)="itemSelect('lesson',item)" >
             <img src="assets/icons/course{{sel_chapter_id}}.svg"/>
            <span>{{item.name}}</span>
           </button>

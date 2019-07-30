@@ -60,7 +60,7 @@ export const environment = {
     'chevron_left' : 'ආපසු',
 
     'tags' : 'ටැග්ස්',
-    'no_tags' : 'පොත් සලකුණු කිසිවක් හමු නොවීය',
+    'no_tags' : 'ටැග්ස් කිසිවක් හමු නොවීය',
     'my_tags' : 'මගේ ටැග්ස්',
     'add_tags' : 'ටැග්ස් එක් කරන්න',
     'bookmark' : 'පොත් සළකුණ',
