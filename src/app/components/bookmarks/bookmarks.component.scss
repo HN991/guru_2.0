@@ -22,14 +22,29 @@
   }
 }
 
-.bookmark-sidebar {
-  padding: 10px;
+.mat-list-base{
+  padding-top: 0;
+}
 
+.bookmark-sidebar {
   .tags-tittle {
-    text-align: center;
+    height: 55px;
+    margin: 0;
+    background: transparent;
+    border-bottom: 1px solid #CFD8DC;
+    font-size: 18px;
+    font-weight: 400;
+    display: -ms-flexbox;
+    display: flex;
+    -ms-flex-align: center;
+    align-items: center;
+    -ms-flex-pack: justify;
+    justify-content: space-between;
+    padding: 0 15px;
   }
 
   .bookmark-panel {
+    padding: 10px;
     background: #ECEFF1;
     height: 72px;
     margin: 10px 0;

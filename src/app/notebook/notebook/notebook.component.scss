@@ -13,6 +13,18 @@
       padding: 10px 0;
       display: block;
 
+      &:host-context span {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        width: 100%;
+        display: block;
+      }
+
+      &.active{
+        background-color: #ECEFF1;
+      }
+
       &.small {
         img {
           width: 32px;

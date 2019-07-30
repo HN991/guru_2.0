@@ -148,8 +148,17 @@ export class NotebookComponent {
 
     lessonClick(sel_lesson_id) {
         if (this.sel_lesson_id && this.sel_chapter_id && this.sel_unit_id && this.editorLoaded) {
-            this.savenotebook();
+            this.savenotebook().then(()=>{
+                this._lessonClick(sel_lesson_id);
+            }).catch(()=>{
+                this._lessonClick(sel_lesson_id);
+            });
+        } else {
+            this._lessonClick(sel_lesson_id);
         }
+    }
+
+    private _lessonClick(sel_lesson_id) {
         this.sel_lesson_id = sel_lesson_id;
         const id: string = 'notebook_' + this.sel_chapter_id + '_' + this.sel_unit_id + '_' + this.sel_lesson_id;
         this.userDB.get(id).then((data : any) => {
@@ -188,7 +197,7 @@ export class NotebookComponent {
         console.log('Saving Notbook', this.getdataTextbook);
 
         const textbook = this.getdataTextbook;
-        this.userDB.safePut(this.getdataTextbook.id, function (doc) {
+        return this.userDB.safePut(this.getdataTextbook.id, function (doc) {
             if (textbook.data == 'undefined') return false;
             doc.data = textbook.data;
             if (!doc._id) {
