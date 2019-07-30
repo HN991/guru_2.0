@@ -33,6 +33,8 @@ export class AllLessonsDialogComponent implements OnInit {
   }
   
   chapterSelect(chapter:any){
+    this.units = undefined;
+    this.lessons = undefined;
     this.sel_chapter_id = chapter;
     ChapterListService.getChapterById(this.sel_chapter_id).then(data => {
       this.units = data.units;
@@ -43,6 +45,7 @@ export class AllLessonsDialogComponent implements OnInit {
   
   unitSelect(unit:any){
     this.sel_unit_id = unit;
+    this.lessons = undefined;
     ChapterListService.getUnitById(this.sel_chapter_id, this.sel_unit_id).then(data => {
       this.lessons = data.lessons;
       this.changeRef.detectChanges();
