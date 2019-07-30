@@ -13,7 +13,7 @@
       padding: 10px 0;
       display: block;
 
-      &:host-context span {
+      /deep/ span {
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
