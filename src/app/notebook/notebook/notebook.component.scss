@@ -11,6 +11,7 @@
       margin: 5px 0;
       text-align: left;
       padding: 10px 0;
+      display: block;
 
       &.small {
         img {
@@ -21,11 +22,14 @@
 
     .sel-item {
       background-color: #ECEFF1;
-      display: flex;
+      display: block;
       align-items: center;
       padding: 10px 0;
       border-radius: 4px;
       margin-top: 5px;
+      img{
+        vertical-align: middle;
+      }
     }
 
   }

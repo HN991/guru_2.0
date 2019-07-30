@@ -1,11 +1,11 @@
 
 <div id="notebook" fxLayout="column">
   <mat-card>
-    <div fxLayout="row" style="display: flex; height: 100%">
+    <div fxLayout="row" fxFlex style="display: flex; height: 100%">
 
-      <div fxFlex="30" class="mylessons">
+      <div fxFlex="30"  class="mylessons">
 
-        <div *ngIf="sel_chapter_id">
+        <div *ngIf="sel_chapter_id" >
           <button color="primary" mat-icon-button (click)="goMainItem()">
             <mat-icon>home</mat-icon>
           </button>
@@ -14,34 +14,34 @@
           </button>
         </div>
 
-        <div fxLayout="column" *ngIf="!sel_chapter_id" >
+        <div fxLayout="column" *ngIf="!sel_chapter_id"  style="display:block !important;">
           <button fxFlex mat-button class="btn-item" *ngFor="let item of chapters; let i = index" (click)="itemSelect('chapter', item)" >
             <img src="assets/icons/course{{item.id}}.svg"/>
-            {{item.name}}
+            <span>{{item.name}}</span>
           </button>
         </div>
 
         <div fxLayout="column" *ngIf="sel_chapter_id && !sel_unit_id" >
-          <div fxFlex class="sel-item">
+          <div  class="sel-item">
             <img src="assets/icons/course{{sel_chapter.id}}.svg"/>
             {{sel_chapter.name}}
           </div>
-          
-          <button fxFlex mat-button class="btn-item small" *ngFor="let item of units; let i = index" (click)="itemSelect('unit',item)" >
+
+          <button mat-button class="btn-item small" *ngFor="let item of units; let i = index" (click)="itemSelect('unit',item)" >
             <img src="assets/icons/course{{sel_chapter_id}}.svg"/>
-            {{item.name}}
+            <span>{{item.name}}</span>
           </button>
         </div>
 
         <div fxLayout="column" *ngIf="sel_chapter_id && sel_unit_id" >
-          <div fxFlex class="sel-item">
+          <div class="sel-item">
             <img src="assets/icons/course{{sel_unit.id}}.svg"/>
-            {{sel_unit.name}}
+            <span>{{sel_unit.name}}</span>
           </div>
 
-          <button fxFlex mat-button class="btn-item small" *ngFor="let item of lessons; let i = index" (click)="itemSelect('lesson',item)" >
+          <button mat-button class="btn-item small" *ngFor="let item of lessons; let i = index" (click)="itemSelect('lesson',item)" >
             <img src="assets/icons/course{{sel_chapter_id}}.svg"/>
-            {{item.name}}
+           <span>{{item.name}}</span>
           </button>
         </div>
 
