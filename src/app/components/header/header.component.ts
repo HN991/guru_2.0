@@ -64,6 +64,8 @@ export class HeaderComponent {
   isActivated: boolean = true;
   isMobile: boolean;
 
+  chapter_data:any;
+
   constructor(
     private zone: NgZone,
     private bookmarkService: BookmarkService,
@@ -105,6 +107,7 @@ export class HeaderComponent {
       this.c_chapter = Number(pdata[1]);
 
       ChapterListService.getChapterById(this.c_chapter).then((data:any)=>{
+        this.chapter_data = data;
         this.isActivated = data.free === true;
         this.activateService.isActivated(this.c_chapter)
         .then((r: boolean) => {
@@ -290,5 +293,9 @@ export class HeaderComponent {
     const dialogRef = this.dialog.open(AllLessonsDialogComponent, {width: '95%'});
     if (splits.length > 0) dialogRef.componentInstance.sel_chapter_id = Number(splits[0]);
     if (splits.length > 1) dialogRef.componentInstance.sel_unit_id = Number(splits[0]);
+  }
+
+  activate(){
+    Common.activationEvent.emit({'action' : 'SHOW_ACTIVATION'});
   }
 }

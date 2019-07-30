@@ -19,6 +19,7 @@ import { ActivateComponent } from '../activate/activate.component';
 import { ActivateService } from '../activate/activate.service';
 
 import { trigger, state, style, animate, transition } from '@angular/animations';
+import { Chapter } from '../../services/structure.service';
 
 // import bodymovin    from 'bodymovin';
 
@@ -54,7 +55,7 @@ export class LessoninfoComponent implements OnInit {
   chapter_id: number;
   unit_id: number;
   lessons: any;
-  activity_disabled = false;
+  activity_disabled = true;
   @ViewChild('lessonitem', {static: false}) lessonitem: LessonItemComponent;
 
   isActivated = false;
@@ -97,11 +98,25 @@ export class LessoninfoComponent implements OnInit {
   }
 
   ngOnInit() {
+    this.subscriptions.push(Common.activationEvent.subscribe(data => {
+      if (data.action == 'ACTIVE') this.isActivated = data.value;
+      if (data.action == 'SHOW_ACTIVATION') this.activate();
+    }));
+
     this.subscriptions.push(this.route.params.subscribe((value: Params) => {
       this.chapter_id = value.chapter;
-      ChapterListService.getChapterById(this.chapter_id).then(c => 
+      ChapterListService.getChapterById(this.chapter_id).then((c:any) => 
       {
         this.chapter = c;
+
+        //this.isActivated = c.free === true;
+        this.activateService.isActivated(c.id)
+        .then((r: boolean) => {
+          this.isActivated = r;
+        })/* .catch(e => {
+          this.isActivated = false;
+        }); */
+
       });
       //this.unitSelect(value.id);
 
@@ -148,6 +163,12 @@ export class LessoninfoComponent implements OnInit {
     this.activity_disabled = true;
     let tmp = List<Lesson>();
     let hasActivity: boolean;
+
+    this.selectedLessonId = false;
+    if (this.settings[`selectedLesson_${this.chapter_id}_${this.unit_id}`] !== undefined){
+      this.selectedLessonId = this.settings[`selectedLesson_${this.chapter_id}_${this.unit_id}`];
+    }
+
     data.lessons.forEach((elem: Lesson) => {
       hasActivity = false;
       elem.content.forEach((cont: any) => {
@@ -160,16 +181,39 @@ export class LessoninfoComponent implements OnInit {
       });
 
       elem = elem.setDisabled( !hasActivity );
+      if (!this.selectedLessonId) {
+        this.selected_lesson = elem;
+        this.selectedLessonId = this.selected_lesson.id;
+        this.lessonitem.selectLesson(this.selected_lesson);
+      } else if (this.selectedLessonId == elem.id) {
+        this.selected_lesson = elem;
+        this.selectedLessonId = this.selected_lesson.id;
+        this.lessonitem.selectLesson(this.selected_lesson); 
+      }
       tmp = tmp.push(elem);
     });
     this.lessons = tmp;
     this.changeRef.markForCheck();
 
-    this.selectedLessonId = 0;
+    /* this.selectedLessonId = 0;
     if (this.settings[`selectedLesson_${this.chapter_id}_${this.unit_id}`] != undefined) {
       this.selectedLessonId = this.settings[`selectedLesson_${this.chapter_id}_${this.unit_id}`];
       this.changeRef.markForCheck();
-    }
+    }*/
+
+    /* if (this.settings[`selectedLesson_${this.chapter_id}_${this.unit_id}`] !== undefined){
+      this.selectedLessonId = this.settings[`selectedLesson_${this.chapter_id}_${this.unit_id}`];
+      ChapterListService.getLessonById(this.chapter_id, this.unit_id, this.selectedLessonId).then((lesson:any)=>{
+        this.selected_lesson = lesson;
+        this.changeRef.markForCheck();
+      });
+    } else {
+      this.selected_lesson = this.lessons.get(0);
+      this.selectedLessonId = this.selected_lesson.id;
+      this.lessonitem.selectLesson(this.selected_lesson);
+      this.changeRef.markForCheck();
+    }; */
+
 
     /* this.userDB.get(`settings`).then((r: any) => {
       if (r[`selectedLesson_${this.chapter_id}_${this.unit_id}`] != undefined) {
@@ -178,7 +222,7 @@ export class LessoninfoComponent implements OnInit {
       }
     }); */
 
-    const backgroundHTML: any = document.getElementsByClassName('background')[0];
+    //const backgroundHTML: any = document.getElementsByClassName('background')[0];
 
     this.createBreadCrumb();
 
@@ -265,36 +309,22 @@ export class LessoninfoComponent implements OnInit {
       this.data = data;
       this.lessons = data.lessons;
 
-      if (this.settings[`selectedLesson_${this.chapter_id}_${this.unit_id}`] !== undefined){
-          this.selectedLessonId = this.settings[`selectedLesson_${this.chapter_id}_${this.unit_id}`];
-          ChapterListService.getLessonById(this.chapter_id, this.unit_id, this.selectedLessonId).then((lesson:any)=>{
-            this.selected_lesson = lesson;
-            this.lessonitem.selectLesson(this.selected_lesson);
-            this.changeRef.markForCheck();
-          });
-      } else {
-        this.selected_lesson = this.lessons.get(0);
-        this.selectedLessonId = this.selected_lesson.id;
-        this.lessonitem.selectLesson(this.selected_lesson);
-        this.changeRef.markForCheck();
-      };
-
       setTimeout(() => {
         this.isOpenUnit = true;
         this.isOpen = true;
       }, 350); 
 
       // Check is free
-      this.isActivated = data.free === true;
+      //this.isActivated = data.free === true;
 
       // Check is really activated
-      if (!this.isActivated) {
+      /* if (!this.isActivated) {
         this.openActivator().then(()=>{
           this.initView(data);
         }) 
       } else { 
-        this.initView(data); 
-      }
+      } */
+      this.initView(data); 
 
       this.changeRef.markForCheck();
 
