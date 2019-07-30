@@ -47,6 +47,9 @@ import { ActivateComponent } from '../homepage/activate/activate.component';
         TagsComponent,
         ModalHeaderComponent,
         ActivateComponent,
+    ],
+    entryComponents: [
+      ActivateComponent,
     ]
 })
 export class SharedModule {}

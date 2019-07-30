@@ -16,6 +16,7 @@ import { PageService } from '../../services/page.service';
 export class TagsComponent  {
   private userDB: UserdbService;
   @Output() callBack: EventEmitter<any> = new EventEmitter();
+  @Output() close: EventEmitter<any> = new EventEmitter();
   subscriptions = [];
   alltags = [];
   selecttag: any;
@@ -43,7 +44,7 @@ export class TagsComponent  {
   }
 
   remove(index: number) {
-    this.tagsService.remove(this.selecttag.id, index);
+    this.tagsService.remove(this.selecttagindex, index);
     this.changeRef.markForCheck();
   }
 
@@ -52,14 +53,18 @@ export class TagsComponent  {
       AlertService.alert('', this.messageService.get('delete_confirmation'),
         [AlertService.BTN_YES, AlertService.BTN_NO]).then(rep => {
           if (rep == AlertService.BTN_YES) { 
-            this.tagsService.removetag(this.selecttag); 
+            this.tagsService.removetag(this.selecttag);
+            this.selecttag = undefined;
+            this.selecttagindex = undefined;
             this.changeRef.markForCheck();
           }
         });
     } else {
       this.tagsService.removetag(this.selecttag);
+      this.selecttag = undefined;
+      this.selecttagindex = undefined;
+      this.changeRef.markForCheck();
     }
-    this.changeRef.markForCheck();
   }
 
   selectTag(index) {
@@ -73,6 +78,10 @@ export class TagsComponent  {
     this.callBack.emit('hide_tags');
     // if (gotag.url.type == 'lesson')
     this.router.navigate([`${gotag.url.url}/` + Date.now()]);
+  }
+
+  closeTags(){
+    this.close.emit('close');
   }
 
 }

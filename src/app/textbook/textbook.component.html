@@ -75,7 +75,7 @@
     <mat-icon class="icon" *ngIf="this.type != 'shortnote'">arrow_back</mat-icon>
   </div>
   <div class="slide-view">
-    <mat-spinner [ngClass]="{'hidden':loaded}"></mat-spinner>
+    <mat-spinner class="spinner" [ngClass]="{'hidden':loaded}"></mat-spinner>
     <div style="height: 100%;" [ngClass]="{'hidden':!loaded}">
       <div id="canvas-wrapper" style="position: relative;" [ngClass]="iconClass">
         <canvas id="canvas" [ngClass]="{'scroll':scrollable==true, 'hidden':this.loaderror==true}"

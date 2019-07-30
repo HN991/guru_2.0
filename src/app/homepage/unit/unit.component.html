@@ -9,7 +9,7 @@
   </div>
 
 
-  <mat-card class="main-card" fxFlex>
+  <mat-card class="main-card" fxFlex *ngIf="noDataFound == false">
     <div fxLayout="row">
       <div fxFlex="50" fxFlex.sm="70" fxFlex.xs="65" [@openClose]="isOpenUnit ? 'open' : 'closed'">
 
@@ -56,7 +56,6 @@
 
       <div class="button-container" [@openClose]="isOpen ? 'open' : 'closed'" fxFlex="50" fxFlex.sm="30" fxFlex.xs="40" fxLayout="column" fxLayout.xs="column">
 
-        <!--Exams-->
         <div class="button-wrap" fxFlex>
           <button mat-raised-button class="text-upper" (click)="startExam()" tapSound="button">
             <img src="assets/icons/test.png"/>
@@ -66,9 +65,7 @@
             <span i18n="Span text@@spanUnit1">Quiz</span>
           </button>
         </div>
-        <!-- end exam -->
 
-        <!--Lesson-->
         <div class="button-wrap" fxFlex>
           <button mat-raised-button class="text-upper" (click)="startLesson()" tapSound="button">
             <img src="assets/icons/lesson-section.png"/>
@@ -77,26 +74,23 @@
             <span i18n="Span text@@spanUnit2">Lesson section</span>
           </button>
         </div>
-        <!--end Lesson-->
 
-        <!--Activity-->
         <div class="button-wrap" fxFlex>
           <button mat-raised-button class="text-upper"
                   [ngClass]="{'disabled': selected_lesson && selected_lesson.disabled}"
                   [disabled]="selected_lesson && selected_lesson.disabled"
                   (click)="startActivities()" tapSound="button">
             <img src="assets/icons/activity.png"/>
-            <!--<img *ngIf="SVGRect == 'undefined'" src="assets/icons/activity.gif" />
-            <div *ngIf="SVGRect != 'undefined'" class="svg img-activity"></div>-->
             <span i18n="Span text@@spanUnit5">Activity</span>
           </button>
         </div>
-        <!--End Activity-->
 
       </div>
       
     </div>
   </mat-card>
+
+  <div class="no-data" *ngIf="noDataFound == true">{{messageService.get('no_data')}}</div>
 
 </div>
 

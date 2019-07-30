@@ -69,10 +69,16 @@
 
 
       <button class="mainLesson_Btn" mat-raised-button color="primary" [ngClass]="{'mobile':isMobile}"
-              *ngIf="this.current_page === 'unit' || this.current_page === 'lesson'" (click)="showChapterQuiz()"
+              *ngIf="isActivated && (this.current_page === 'unit' || this.current_page === 'lesson')" (click)="showChapterQuiz()"
               tapSound="lesson" matTooltip="{{messageService.get('lesson_exam')}}">
         <mat-icon class="alarm_icon">alarm</mat-icon>
         <span class="finalexam_topic">{{messageService.get('lesson_exam')}}</span>
+      </button>
+
+      <button mat-raised-button class="bgc-gray-300 enroll-btn" *ngIf="!isActivated && chapter_data && (this.current_page === 'unit' || this.current_page === 'lesson')" (click)="activate()" tapSound="button" style="width: 200px;">
+          <mat-icon>lock_outline</mat-icon>
+            {{chapter_data.price}}
+        <span>Enroll now</span>
       </button>
 
 

@@ -67,7 +67,7 @@ export class StudenttextbookComponent implements OnInit {
 
     const w:any = window;
     w.tinyMCE.overrideDefaults({
-      base_url: '/tinymce/',  // Base for assets such as skins, themes and plugins
+      base_url: '/',  // Base for assets such as skins, themes and plugins
       suffix: '.min'          // This will make Tiny load minified versions of all its assets
     });
 
@@ -80,7 +80,7 @@ export class StudenttextbookComponent implements OnInit {
       toolbar: 'bold italic | fontselect fontsizeselect | styleselect | alignleft aligncenter alignright alignjustify | outdent indent | bullist numlist | undo redo',
       menubar: false,
       statusbar: false,
-      skin_url: "/assets/tinyMCE/stb",
+      skin_url: (window['www_root']+"/assets/tinyMCE/stb"), 
       height: "100%",
       max_height: "100%",
       /* setup: (editor) => {
@@ -156,6 +156,10 @@ export class StudenttextbookComponent implements OnInit {
 
   response(response) {
     this.dialogRef.close(response);
+  }
+
+  close(){
+    this.response("close");
   }
 }
 

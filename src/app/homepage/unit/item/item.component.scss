@@ -87,6 +87,10 @@
       position: absolute;
       left: 5px;
       top: 15px;
+
+      &.white{
+        filter: brightness(0) invert(1);
+      }
     }
 
     .buttonLesson_topic{
@@ -102,6 +106,7 @@
   /deep/ .mat-expansion-panel-header-content {
     padding: 0 4px !important;
   }
+
 }
 
 .text-upper {

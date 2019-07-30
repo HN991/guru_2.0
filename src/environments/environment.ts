@@ -49,7 +49,6 @@ export const environment = {
     'school_required': 'පාසල අවශ්‍යයි.',
     'birthday_required': 'උපන්දිනය අවශ්‍යයි.',
 
-    'bookmark' : 'පොත් සළකුණ',
     'name' : 'නම',
     'add' : 'එක් කරන්න',
     'cancel' : 'අවලංගු කරන්න',
@@ -59,8 +58,16 @@ export const environment = {
     'home' : 'මුල් පිටුව',
     'menu' : 'මෙනුව',
     'chevron_left' : 'ආපසු',
+
     'tags' : 'ටැග්ස්',
+    'no_tags' : 'පොත් සලකුණු කිසිවක් හමු නොවීය',
+    'my_tags' : 'මගේ ටැග්ස්',
+    'add_tags' : 'ටැග්ස් එක් කරන්න',
+    'bookmark' : 'පොත් සළකුණ',
     'bookmarks' : 'පොත් සළකුණු',
+    'no_bookmarks' : 'පොත් සලකුණු කිසිවක් හමු නොවීය',
+    'add_bookmark' : 'පොත් සළකුණු එක් කරන්න',
+
     'notebook' : 'සටහන් පොත',
     'show_profile' : 'ප්‍රොෆයිලය පෙන්වන්න',
     'quiz' : 'දැනුම පරීක්ෂණය',
@@ -75,16 +82,15 @@ export const environment = {
     'undo' : 'අහෝසි කරන්න',
     'redo' : 'නැවත කරන්න',
     'delete' : 'මකා දමන්න',
-    'add_tags' : 'ටැග්ස් එක් කරන්න',
-    'add_bookmark' : 'පොත් සළකුණු එක් කරන්න',
     'add_note' : 'සටහන් එක් කරන්න',
+    'fullscreen' : 'පූර්ණ තිරය',
+    'normalscreen' : 'සාමාන්‍ය තිරය',
 
     'lessons' : 'පාඩම් මාලාව',
 
     'add_a_tag' : 'ටැගයක් එකතු කරන්න',
     'create_new' : 'අලුතින් නිර්මාණය කරන්න',
     'select_color' : 'වර්ණයක් තෝරන්න',
-    'my_tags' : 'මගේ ටැග්ස්',
 
     'download' : 'බාගත කරන්න',
     'share' : 'බෙදා හරින්න',
@@ -168,7 +174,7 @@ export const environment = {
     'you_are_correct' : 'ඔව් ඔබ නිවැරදියි, එහෙමනම් පාඩමේ ඉදිරියට යමු',
     'you_are_wrong' : 'කණගාටුයි  ඔබේ පිළිතුර වැරදියි, නැවතත් පෙර කොටසට අවධානය යොමු කරන්න',
     'try' : 'උත්සාහ',
-    'no_data' : 'පරික්ෂණ දත්ත නොමැත',
+    'no_data' : 'දත්ත නොමැත',
     'you_failed' : 'ඔබ පරීක්ෂණයෙන් අසමත් වී ඇත',
     'loading' : 'පූරණය වෙමින් ...',
     'remove_all' : 'ඔබට මතුපිට සටහන සම්පූර්ණයෙන්ම මකා දැමීමට අවශ්‍යද ?',
@@ -195,7 +201,8 @@ export const environment = {
     'activationError': 'සක්‍රිය කිරීමෙ දෝෂයකි',
     'activationSuccess': 'සක්‍රිය කිරීම සාර්ථකයි.',
     'activateEnterActivationCode': 'Activation code එක මෙහි ඇතුලත් කරන්න',
-    'activateInfo': 'ඔබේ ජංගම දුරකතන සම්බන්ධතාවය <b>Dialog</b> නම් <b>445</b> ටද, <b>Mobitel</b> නම් <b>477</b> ටද මෙම කේත අංකය යොදා <b>SMS</b> කරන්න, එවිට ඔබේ ජංගම දුරකතනයට ලැබෙන <b>Password</b> එක භාවිතා කර විෂය සක‍්‍රීය කරගන්න.'
-
+    'activateInfo': 'ඔබේ ජංගම දුරකතන සම්බන්ධතාවය <b>Dialog</b> නම් <b>445</b> ටද, <b>Mobitel</b> නම් <b>477</b> ටද මෙම කේත අංකය යොදා <b>SMS</b> කරන්න, එවිට ඔබේ ජංගම දුරකතනයට ලැබෙන <b>Password</b> එක භාවිතා කර විෂය සක‍්‍රීය කරගන්න.',
+    
+    'recomended_step': 'නිර්දේශිත පියවර',
   }
 };

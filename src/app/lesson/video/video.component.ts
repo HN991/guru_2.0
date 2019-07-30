@@ -1,5 +1,6 @@
 import { Component, Input, Output, EventEmitter, ChangeDetectionStrategy, ChangeDetectorRef,
   OnInit, AfterViewInit, OnDestroy, ViewChild, ElementRef } from '@angular/core';
+import 'rxjs/Rx';
 import { HttpClient } from '@angular/common/http';
 import { VgCoreModule, VgAPI, VgPlayer, VgMedia, VgEvents, VgFullscreenAPI } from 'videogular2/core';
 import { ContentComponentInterface }    from '../contents';
@@ -7,31 +8,52 @@ import { StudenttextbookDBService }  from '../../services/studenttextbook.dbserv
 import { MessageService }  from '../../services/message.service';
 import { LearningPointsService }  from '../../services/learning-points.service';
 import { Common } from '../../services/common';
+import { PageService } from '../../services/page.service';
+import { trigger, state, style, animate, transition } from '@angular/animations';
 
-import 'rxjs/Rx';
 
 @Component({
   templateUrl: 'video.component.html',
   styleUrls: ['./video.component.scss'],
   // changeDetection: ChangeDetectionStrategy.OnPush
+  animations: [
+    trigger('openClose', [
+      state('open', style({
+        opacity: 1,
+      })),
+      state('closed', style({
+        opacity: 0,
+      })),
+      transition('*=>closed',animate(300)),
+      transition('*=>open',animate(600)),
+    ]),
+  ],
 })
 export class VideoComponent implements ContentComponentInterface, OnDestroy {
   @Input() data: any;
   sources: Array<any> = [];
   api: VgAPI;
   error: boolean;
+  
   @Output() callBack: EventEmitter<Object> = new EventEmitter();
 
   @ViewChild('player', {static: false}) player: VgPlayer;
 
   subscriptions = [];
+  
+  isFullscreen:boolean = false;
 
   constructor(
     public http: HttpClient,
     public messageService: MessageService,
+    private pageService: PageService,
     private changeRef: ChangeDetectorRef,
     private learningPointsService: LearningPointsService
     ) {
+
+    this.subscriptions.push(this.pageService.fullscreen.subscribe((val: boolean) => {
+      this.isFullscreen = val;
+    }));
   }
 
   onChangeFullscreen(e) {
@@ -94,7 +116,6 @@ export class VideoComponent implements ContentComponentInterface, OnDestroy {
   onPlayerReady(api: VgAPI) {
     this.api = api;
     this.api.fsAPI.nativeFullscreen = false;
-    const video: HTMLVideoElement = <HTMLVideoElement>document.getElementsByTagName('video')[0];
     this.subscriptions.push(this.api.getDefaultMedia().subscriptions.ended.subscribe(
       () => {
         this.callBack.emit('end');

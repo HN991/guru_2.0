@@ -1,6 +1,7 @@
 <div *ngIf="error" class="not-found" style="text-align: center;">{{messageService.get('no_video')}}</div>
 
-<vg-player *ngIf="!error" #player class="videogular-container" (onPlayerReady)="onPlayerReady($event)" >
+<vg-player *ngIf="!error" #player [@openClose]="sources.length > 0 ? 'open' : 'closed'" class="videogular-container" (onPlayerReady)="onPlayerReady($event)" 
+    [ngClass]="{'full':isFullscreen, 'normal':!isFullscreen}" >
     
     <vg-overlay-play></vg-overlay-play>
     <vg-buffering></vg-buffering>
@@ -17,10 +18,10 @@
             <vg-scrub-bar-buffering-time></vg-scrub-bar-buffering-time>
         </vg-scrub-bar>
 
-        <vg-mute></vg-mute>
         <vg-volume></vg-volume>
+        <vg-mute></vg-mute>
 
-        <vg-fullscreen></vg-fullscreen>
+        <!-- <vg-fullscreen></vg-fullscreen> -->
     </vg-controls>
 
     <video controlsList="nodownload nofullscreen"

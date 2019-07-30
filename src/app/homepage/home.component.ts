@@ -9,7 +9,7 @@ import { UserdbService } from '../services/userdb.service';
 import { ChapterListService } from '../services/coursedb.service';
 import { LearningPointsService} from '../services/learning-points.service';
 
-import { IntroComponent } from './intro/intro.component';
+//import { IntroComponent } from './intro/intro.component';
 
 import { Chapter } from '../models/chapter.model';
 
@@ -18,7 +18,7 @@ import { LogginService } from '../services/loggin.service';
 
 // import bodymovin from 'bodymovin';
 
-declare var SVGRect;
+//declare var SVGRect;
 
 @Component({
   selector: 'app-home',
@@ -59,9 +59,9 @@ export class HomeComponent implements AfterViewInit {
   }
 
   ngAfterViewInit() {
-    setTimeout(() => {
+    //setTimeout(() => {
       this.view = true; //window['mobilecheck']();
-      this.changeDetectorRef.markForCheck();
+      //this.changeDetectorRef.markForCheck();
 
       /* this.video.nativeElement.addEventListener('loadeddata', () => {
         if (!window['mobilecheck']()) this.video.nativeElement.style.display = 'block';
@@ -69,24 +69,24 @@ export class HomeComponent implements AfterViewInit {
 
       this.pageService.updatePageTitle(window['mainHeaderTxt']);
       
-      this.subscriptions.push(this.pageService.common.subscribe((e) => {
+      /* this.subscriptions.push(this.pageService.common.subscribe((e) => {
         if (e == 'switchView') {
           this.view = !this.view;
           this.changeDetectorRef.markForCheck();
         };
-      }));
+      })); */
 
      // if (LogginService.isLogged() == false || LogginService._isLoggedGuest == false) return;
 
-      if (window['firsttime_dialog'] !== true) {
+      /* if (window['firsttime_dialog'] !== true) {
         this.userDB.get('firsttime_dialog').then((res: any) => {
           if ( !res ) { this.showDialog(); } else if ( res && res.value !== true ) { this.showDialog(res); }
         }).catch( () => {
           if (LogginService.isLogged()) { this.showDialog() }
         });
-      }
-
-    });
+      } */
+      this.changeDetectorRef.markForCheck();
+    //});
   }
 
   showDialog(doc = undefined) {

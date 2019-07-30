@@ -64,8 +64,8 @@ export class NotebookComponent {
     ) {
         const w:any = window;
         w.tinyMCE.overrideDefaults({
-        base_url: '/tinymce/',  // Base for assets such as skins, themes and plugins
-        suffix: '.min'          // This will make Tiny load minified versions of all its assets
+            base_url: '/',  // Base for assets such as skins, themes and plugins
+            suffix: '.min'          // This will make Tiny load minified versions of all its assets
         });
 
         this.editorInit = {
@@ -73,7 +73,7 @@ export class NotebookComponent {
             toolbar: 'bold italic | fontselect fontsizeselect | styleselect | alignleft aligncenter alignright alignjustify | outdent indent | bullist numlist | undo redo',
             menubar: false,
             statusbar: false,
-            skin_url: "/assets/tinyMCE/stb",
+            skin_url: (window['www_root']+"/assets/tinyMCE/stb"), 
             height: "100%",
             max_height: "100%",
             /* setup: (editor) => {

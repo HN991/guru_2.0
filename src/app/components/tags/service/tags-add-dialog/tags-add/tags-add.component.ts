@@ -47,12 +47,15 @@ export class TagsAddComponent implements OnInit {
     this.addtag();
   }
   addtag() {
-    this.dialogRef
-      .close({'value': this.tagname.nativeElement.value, 'color': this.color});
+    this.dialogRef.close({'value': this.tagname.nativeElement.value, 'color': this.color});
   }
   setcolor(color, i) {
     this.color = color;
     this.colorindex = i;
+  }
+
+  close(){
+    this.dialogRef.close(false);
   }
 
   // save(clear = false){   this.userDB.put("", {type:"tag", link: []}); }
