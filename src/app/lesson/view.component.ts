@@ -53,8 +53,6 @@ import { StudenttextbookComponent } from '../notebook/studenttextbook/studenttex
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 
-
-
 export class ViewComponent implements AfterViewInit {
   loaded = false;
   currentModule;
@@ -113,25 +111,18 @@ export class ViewComponent implements AfterViewInit {
     private changeRef: ChangeDetectorRef,
     private learningPointsService: LearningPointsService,
     private common: Common
-    ) {
-      this.subscriptions.push (
-        this.pageService.route.subscribe(xpage => {
-          this.type = this.pageService.getCurrentPage();
-          const pageData = this.pageService.getCurrentPageData();
-          const value = {chapter: pageData[1], unit: pageData[2], lesson: pageData[3], page: null};
-          if (pageData[4] != undefined && Number(pageData[4]) < 1000) { value.page = Number(pageData[4]) - 1; }
-        })
-      );
+  ) {
+    this.subscriptions.push (
+      this.pageService.route.subscribe(xpage => {
+        this.type = this.pageService.getCurrentPage();
+        const pageData = this.pageService.getCurrentPageData();
+        const value = {chapter: pageData[1], unit: pageData[2], lesson: pageData[3], page: null};
+        if (pageData[4] != undefined && Number(pageData[4]) < 1000) { value.page = Number(pageData[4]) - 1; }
+      })
+    );
 
-      this.activiti_image = 'assets/images/activity_' + environment.envName + '.jpg'
-    }
-
-
-    /* if(this.activityCount == 0 && this.type == 'activities'){
-      this.activityFound = false;
-      this.loaded = true;
-    } else this.activityFound = true; */
-
+    this.activiti_image = 'assets/images/activity_' + environment.envName + '.jpg'
+  }
 
   ngOnInit() {
     this.subscriptions.push (this.route.params.subscribe((value: Params) => {
@@ -212,6 +203,7 @@ export class ViewComponent implements AfterViewInit {
 
   ngOnChanges() {
   }
+
   ngAfterViewInit() {
     // this.adaptiveService.test();
     //  this.fsToggle = setTimeout(()=>this.toggleFullscreen(), 3000);
@@ -252,7 +244,7 @@ export class ViewComponent implements AfterViewInit {
           this.changeRef.markForCheck();
         }
         */
-        this.changeRef.markForCheck();
+        //this.changeRef.markForCheck();
         this.pageService.updatePageBreadCrumb(bc);
       });
     });
@@ -393,6 +385,7 @@ export class ViewComponent implements AfterViewInit {
       });
     // });
   }
+
   nextSlide() {
     if (this.type == 'lesson') {
       if (!this.inAdaptiveSession) {
@@ -431,6 +424,7 @@ export class ViewComponent implements AfterViewInit {
     this.currentSlide = id;
     this.startSlides();
   }
+
   loadComponent(item: ContentItem) {
     const componentFactory = this._componentFactoryResolver.resolveComponentFactory(item.component);
     const viewContainerRef = this.ContetnHost.viewContainerRef;
@@ -641,7 +635,6 @@ export class ViewComponent implements AfterViewInit {
     const pdata = this.pageService.getCurrentPageData();
     this.router.navigate(['activities', this.c_chapter, this.c_unit, this.c_lesson]);
   }
-
 
   tags() {
     const name = '';

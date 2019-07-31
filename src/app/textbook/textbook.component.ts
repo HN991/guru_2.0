@@ -192,11 +192,11 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
   createBreadCrumb(name) {
     const bc = [];
     ChapterListService.getChapterById(this.c_chapter).then(c => {
-      bc.push ( {name: c.name, url: `${c.id}`} );
+      //bc.push ( {name: c.name, url: `${c.id}`} );
 
       ChapterListService.getUnitById(this.c_chapter, this.c_unit).then(u => {
         bc.push ({name: u.name, url: `${c.id}/${u.id}`});
-        if (this.c_lesson > 0) {
+        /* if (this.c_lesson > 0) {
           ChapterListService.getLessonById(this.c_chapter, this.c_unit, this.c_lesson).then(l => {
             this.tmpUrl = `${this.type}/${this.c_chapter}/${this.c_unit}/${this.c_lesson}` + ((this.currentPage) ? `/${this.currentPage}` : '');
             this.pagename = `${u.name} - ${l.name} (${this.type})` + ((this.currentPage !== null) ? ` - page ${this.currentPage + 1}` : '');
@@ -218,7 +218,8 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
           this.pagename = `${u.name} (${this.type})`;
           this.bookmarkService.setData({ url: this.tmpUrl }, `${this.pagename}`);
           this.tagsService.setData({ url: this.tmpUrl }, `${this.pagename}`, this.c_chapter);
-        }
+        } */
+        this.pageService.updatePageBreadCrumb(bc);
       });
     });
   }
@@ -875,9 +876,9 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
 
   gotoShortnotes() {
     const navData = ['shortnote', this.c_chapter, this.c_unit];
-    if (this.c_lesson !== undefined) {
+    /* if (this.c_lesson !== undefined) {
       navData.push(this.c_lesson);
-    }
+    } */
     this.router.navigate(navData);
   }
 
