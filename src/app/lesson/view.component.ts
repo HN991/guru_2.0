@@ -638,12 +638,18 @@ export class ViewComponent implements AfterViewInit {
 
   tags() {
     const name = '';
-    this.tagsService.add();
+    Common.events.emit('VIDEO_PAUSE');
+    this.tagsService.add(()=>{
+      Common.events.emit('VIDEO_PLAY');
+    });
   }
 
   bookmark() {
     const name = '';
-    this.bookmarkService.add();
+    Common.events.emit('VIDEO_PAUSE');
+    this.bookmarkService.add(()=>{
+      Common.events.emit('VIDEO_PLAY');
+    });
   }
 
   textbook() {

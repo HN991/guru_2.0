@@ -85,6 +85,18 @@ export class VideoComponent implements ContentComponentInterface, OnDestroy {
         }
       })
     );
+
+    this.subscriptions.push(
+      Common.events.subscribe(data => {
+        if (data == 'VIDEO_PAUSE') {
+          console.log(data);
+          this.api.pause();
+        } else if (data == 'VIDEO_PLAY') {
+          console.log(data);
+          this.api.play();
+        }
+      })
+    );
   }
 
   startVideo() {

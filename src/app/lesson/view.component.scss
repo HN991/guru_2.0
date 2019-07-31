@@ -1,3 +1,6 @@
+@import '~@angular/material/theming';
+@import "../../mat";
+
 :host {
   width: 100%;
   max-width: 100%;
@@ -265,6 +268,10 @@
     border: 1px solid #FFD600;
     display: block;
     margin: 10px auto;
+
+    &.selected{
+      background-color: mat-color($primary) !important;;
+    }
   }
 
   &.show {

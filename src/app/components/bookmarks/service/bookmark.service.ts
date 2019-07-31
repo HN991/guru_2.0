@@ -61,7 +61,7 @@ export class BookmarkService {
     this.tmpName = defaultName;
   }
 
-  public add() {
+  public add(ret:Function = undefined) {
     if (!this.tmpData || this.tmpName == null) {
       console.log(`No data or name found ${JSON.stringify(this.tmpData)}  ${this.tmpName}`);
       return;
@@ -74,6 +74,7 @@ export class BookmarkService {
         this.userDB.put('bookmarks', {data: BookmarkService.bookmarks});
         this.events.emit('ADDED');
       }
+      if (ret) ret(val);
       ds.unsubscribe();
     });
   }

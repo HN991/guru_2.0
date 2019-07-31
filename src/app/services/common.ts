@@ -1,7 +1,7 @@
 import { Injectable, EventEmitter } from '@angular/core';
 
 export class Common {
-  static events: EventEmitter<boolean> = new EventEmitter();
+  static events: EventEmitter<any> = new EventEmitter();
   public static activationEvent: EventEmitter<any> = new EventEmitter();
 
   public static arrayRealLength(array: Array<any>) {

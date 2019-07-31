@@ -87,7 +87,7 @@ public getTag(index) {
     this.chapter = chapter;
   }
 
-  public add() {
+  public add(ret:Function = undefined) {
     if (!this.tmpData || this.tmpName == null) {
       console.log(`No data or name found ${JSON.stringify(this.tmpData)}  ${this.tmpName}`);
       return;
@@ -110,6 +110,7 @@ public getTag(index) {
               this.getAllTags();
             }).catch(r => console.log(r));
         }
+        if (ret) ret(val);
         ds.unsubscribe();
       });
   }

@@ -69,6 +69,7 @@
       <img src="assets/icons/rightOption/gotoexam.png"></button>
 
     <button class="option-btn" mat-icon-button (click)="gotoLesson()" tapSound="lesson"
+            [ngClass]="{'selected':this.type=='lesson'}"
             matTooltip="{{messageService.get('lesson_unit')}}" matTooltipPosition="right">
       <img src="assets/icons/rightOption/gotolesson.png"/></button>
 
@@ -77,6 +78,8 @@
       <img src="assets/icons/rightOption/gotoshortnote.png"/></button>
 
     <button class="option-btn" mat-icon-button (click)="gotoActivitiy()" tapSound="lesson"
+            [ngClass]="{'selected':this.type=='activities'}"
+    [ngClass]="{'selected':this.type=='lesson'}"
             matTooltip="{{messageService.get('activity')}}"><img src="assets/icons/rightOption/gotoactiviti.png"/>
     </button>
 
