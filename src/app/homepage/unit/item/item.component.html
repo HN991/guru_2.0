@@ -11,7 +11,7 @@
             [attr.r]="22"
             [attr.fill]="lesson.knowledgeColor" />
         </svg>
-         <img class="btn_icon" src="assets/icons/course{{chapter_id}}.svg" [ngClass]="{'white': lesson.knowledge > 0}" />
+         <img class="btn_icon" src="assets/icons/course{{chapter_id}}.svg" [ngClass]="{'white': lesson.knowledge >= 0}" />
       </div>
       <div class="buttonLesson_topic">{{lesson.name}}</div>
     </button>

@@ -69,34 +69,57 @@
   </div>
   <!--shortnote side toolbar-->
 
-
-  <div class="nav" [ngClass]="{'tc-blue-A200':canGoPrevious, 'tc-blue-grey-400':!canGoPrevious}"
-       class="slide-navigation prev" (click)="PreviousPage()" tapSound="button">
-    <mat-icon class="icon" *ngIf="this.type != 'shortnote'">arrow_back</mat-icon>
-  </div>
-  <div class="slide-view">
-    <mat-spinner class="spinner" [ngClass]="{'hidden':loaded}"></mat-spinner>
-    <div style="height: 100%;" [ngClass]="{'hidden':!loaded}">
-      <div id="canvas-wrapper" style="position: relative;" [ngClass]="iconClass">
-        <canvas id="canvas" [ngClass]="{'scroll':scrollable==true, 'hidden':this.loaderror==true}"
-                style="background-color: transparent; position: absolute; top: 0; left: 0;opacity:0.7"
-                (mousedown)="canvasMousedown($event)"
-                (mousemove)="canvasMousemove($event)"
-                (mouseup)="canvasMouseup($event)"
-                (touchstart)="canvasTouchstart($event)"
-                (touchmove)="canvasTouchmove($event)"
-                (touchend)="canvasTouchend($event)"
-        ></canvas>
-        <canvas id="canvasImage" [ngClass]="{'scroll':scrollable==true, 'hidden':this.loaderror==true}"></canvas>
-        <div class="loaderror" style="display: none;">
-          <span>{{messageService.get('textbook_loading_error')}}</span>
+  <div fxFlex>
+    <div fxFlex="10" [ngClass]="{'tc-blue-A200':canGoPrevious, 'tc-blue-grey-400':!canGoPrevious}"
+        class="nav slide-navigation prev" (click)="PreviousPage()" tapSound="button">
+      <mat-icon class="icon" *ngIf="this.type != 'shortnote'">arrow_back</mat-icon>
+    </div>
+    <div fxFlex class="slide-view">
+      <mat-spinner class="spinner" [ngClass]="{'hidden':loaded}"></mat-spinner>
+      <div style="height: 100%;" [ngClass]="{'hidden':!loaded}">
+        <div id="canvas-wrapper" style="position: relative;" [ngClass]="iconClass">
+          <canvas id="canvas" [ngClass]="{'scroll':scrollable==true, 'hidden':this.loaderror==true}"
+                  style="background-color: transparent; position: absolute; top: 0; left: 0;opacity:0.7"
+                  (mousedown)="canvasMousedown($event)"
+                  (mousemove)="canvasMousemove($event)"
+                  (mouseup)="canvasMouseup($event)"
+                  (touchstart)="canvasTouchstart($event)"
+                  (touchmove)="canvasTouchmove($event)"
+                  (touchend)="canvasTouchend($event)"
+          ></canvas>
+          <canvas id="canvasImage" [ngClass]="{'scroll':scrollable==true, 'hidden':this.loaderror==true}"></canvas>
+          <div class="loaderror" style="display: none;">
+            <span>{{messageService.get('textbook_loading_error')}}</span>
+          </div>
         </div>
       </div>
     </div>
+    <div fxFlex="10" [ngClass]="{'tc-blue-A200':canGoNext, 'tc-blue-grey-400':!canGoNext}"
+        class="nav slide-navigation next" (click)="nextPage()" tapSound="button">
+      <mat-icon class="icon" *ngIf="this.type != 'shortnote'">arrow_forward</mat-icon>
+    </div>
   </div>
-  <div class="nav" [ngClass]="{'tc-blue-A200':canGoNext, 'tc-blue-grey-400':!canGoNext}"
-       class="slide-navigation next" (click)="nextPage()" tapSound="button">
-    <mat-icon class="icon" *ngIf="this.type != 'shortnote'">arrow_forward</mat-icon>
+
+
+  <!-- =============== end lessons sidebar ================== -->
+  <div fxLayout="column" fxFlex="10" fxLayout.xs="row" fxFlex.xs="15" *ngIf="this.type == 'shortnote'" class="rightOption-menu">
+
+    <button class="option-btn" mat-icon-button (click)="gotoExam()" tapSound="lesson"
+            matTooltip="{{messageService.get('quiz')}}" matTooltipPosition="right">
+      <img src="assets/icons/rightOption/gotoexam.png"></button>
+
+    <button class="option-btn" mat-icon-button (click)="gotoLesson()" tapSound="lesson"
+            matTooltip="{{messageService.get('lesson_unit')}}" matTooltipPosition="right">
+      <img src="assets/icons/rightOption/gotolesson.png"/></button>
+
+    <button class="option-btn" mat-icon-button (click)="gotoShortnotes()" tapSound="lesson"
+            matTooltip="{{messageService.get('short_note')}} ">
+      <img src="assets/icons/rightOption/gotoshortnote.png"/></button>
+
+    <button class="option-btn" mat-icon-button (click)="gotoActivitiy()" tapSound="lesson"
+            matTooltip="{{messageService.get('activity')}}"><img src="assets/icons/rightOption/gotoactiviti.png"/>
+    </button>
+
   </div>
 </div>
 

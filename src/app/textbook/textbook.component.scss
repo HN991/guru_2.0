@@ -270,3 +270,40 @@
     margin-top: 5px;
   }
 }
+
+.rightOption-menu {
+  text-align: center;
+  padding: 15px 0;
+  background-color: #ffffff;
+  .option-btn {
+    width: 64px;
+    height: 64px;
+    background-color: #FFEFD3;
+    border: 1px solid #FFD600;
+    display: block;
+    margin: 10px auto;
+  }
+
+  &.show {
+    display: block;
+    padding-top: 15px 0;
+  }
+  &.hide {
+    //right: -25%;
+    display: none;
+  }
+}
+
+
+@media only screen and (max-width: 392px) {
+  .rightOption-menu {
+    .option-btn {
+      width: 50px;
+      height: 50px;
+      margin: 10px auto;
+      img {
+        width: 75%;
+      }
+    }
+  }
+}

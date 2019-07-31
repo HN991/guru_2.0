@@ -862,4 +862,31 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
   save(clear = false) {
     this.userDB.put(this.store, {height: this.canvas.height, width: this.canvas.width, value: JSON.stringify(clear ? [] : this.lines)});
   }
+
+
+
+  gotoExam() {
+    this.router.navigate(['quiz', this.c_chapter, this.c_unit, this.c_lesson]);
+  }
+
+  gotoLesson() {
+    this.router.navigate(['lesson', this.c_chapter, this.c_unit, this.c_lesson]);
+  }
+
+  gotoShortnotes() {
+    const navData = ['shortnote', this.c_chapter, this.c_unit];
+    if (this.c_lesson !== undefined) {
+      navData.push(this.c_lesson);
+    }
+    this.router.navigate(navData);
+  }
+
+  gotoTextBook() {
+    this.router.navigate(['textbook', this.c_chapter, this.c_unit, this.c_lesson]);
+  }
+
+  gotoActivitiy() {
+    this.router.navigate(['activities', this.c_chapter, this.c_unit, this.c_lesson]);
+  }
+
 }

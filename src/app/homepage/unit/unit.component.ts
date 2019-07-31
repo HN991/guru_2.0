@@ -58,7 +58,7 @@ export class LessoninfoComponent implements OnInit {
   activity_disabled = true;
   @ViewChild('lessonitem', {static: false}) lessonitem: LessonItemComponent;
 
-  isActivated = false;
+  isActivated = true;
   activatable_chapter: any;
   chapter: any;
   
@@ -112,7 +112,7 @@ export class LessoninfoComponent implements OnInit {
         //this.isActivated = c.free === true;
         this.activateService.isActivated(c.id)
         .then((r: boolean) => {
-          this.isActivated = r;
+          //this.isActivated = r;
         })/* .catch(e => {
           this.isActivated = false;
         }); */
