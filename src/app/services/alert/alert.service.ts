@@ -47,18 +47,25 @@ export class AlertService {
     });
   }
   public static showProgress(text = '', mode = 'indeterminate') {
-    this._progressDialogRef = this.dialog.open(AlertProgressComponent, {disableClose: true, panelClass: 'alert-progress-panel'});
-    this._progressDialogRef.componentInstance.mode = mode;
-    this._progressDialogRef.componentInstance.text = text;
-    const ds = this._progressDialogRef.afterClosed().subscribe(val => {
+    //if (this._progressDialogRef) return;
+    const _progressDialogRef = this.dialog.open(AlertProgressComponent, {disableClose: true, panelClass: 'alert-progress-panel'});
+    _progressDialogRef.componentInstance.mode = mode;
+    _progressDialogRef.componentInstance.text = text;
+    const ds = _progressDialogRef.afterClosed().subscribe(val => {
       ds.unsubscribe();
     });
-    return this._progressDialogRef;
+    return _progressDialogRef;
   }
 
-  public static closeProgress() {
-    if (this._progressDialogRef) { this._progressDialogRef.close(); }
+  public static closeProgress(_dialogRef) {
+    if (_dialogRef != undefined) _dialogRef.close();
   }
+
+  /* public static closeProgress() {
+    if (this._progressDialogRef) { 
+      this._progressDialogRef.close();
+    }
+  } */
 
   public static updateProgress(value) {
     this._progressDialogRef.componentInstance.value = value;

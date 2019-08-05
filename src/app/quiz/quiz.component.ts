@@ -240,8 +240,10 @@ export class QuizComponent implements OnInit, OnDestroy {
         this.getAllForFinalQuiz(r.selector, 1);
         this.userDB.get(this.userKey + subPath).then((res: any) => {
           if (res && res.tries) { this.questionAttempts = res.tries + 1; }
+          this.alertProgress.close();
         }).catch(r => {
           console.log(r);
+          this.alertProgress.close();
         });
       }).catch(() => {
         this.alertProgress.close();

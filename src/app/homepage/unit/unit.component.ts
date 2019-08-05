@@ -20,6 +20,7 @@ import { ActivateService } from '../activate/activate.service';
 
 import { trigger, state, style, animate, transition } from '@angular/animations';
 import { Chapter } from '../../services/structure.service';
+import { AlertService } from '../../services/alert/alert.service';
 
 // import bodymovin    from 'bodymovin';
 
@@ -62,6 +63,7 @@ export class LessoninfoComponent implements OnInit {
   chapter: any;
   
   selected_lesson: any;
+  pageLodingProgress: any;
 
   subscriptions = [];
 
@@ -110,11 +112,15 @@ export class LessoninfoComponent implements OnInit {
       if (data.action == 'SHOW_ACTIVATION') this.activate();
     }));
 
+    this.pageLodingProgress = AlertService.showProgress();
+    
     this.subscriptions.push(this.route.params.subscribe((value: Params) => {
       this.chapter_id = value.chapter;
       ChapterListService.getChapterById(this.chapter_id).then((c:any) => 
       {
         this.chapter = c;
+
+        this.pageLodingProgress.close();
 
         //this.isActivated = c.free === true;
         this.activateService.isActivated(this.courseid)
@@ -299,6 +305,8 @@ export class LessoninfoComponent implements OnInit {
     this.isOpen = false;
     this.isOpenUnit = false;
     this.unit_id = _unit;
+    this.pageLodingProgress = AlertService.showProgress();
+
     ChapterListService.getUnitById(this.chapter_id, _unit).then(data => {
       if (!data) {
         this.noDataFound = true;
@@ -318,6 +326,7 @@ export class LessoninfoComponent implements OnInit {
       setTimeout(() => {
         this.isOpenUnit = true;
         this.isOpen = true;
+        this.pageLodingProgress.close();
       }, 350); 
 
       // Check is free

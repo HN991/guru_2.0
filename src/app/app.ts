@@ -1,6 +1,6 @@
 import { Component, NgZone, ComponentFactoryResolver, ViewChild,
     AfterViewInit, AfterViewChecked, OnInit, ChangeDetectorRef } from '@angular/core';
-import { Router, NavigationEnd } from '@angular/router';
+import { Router, NavigationEnd, NavigationStart } from '@angular/router';
 
 import { HeaderComponent } from './components/header/header.component';
 
@@ -93,6 +93,8 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
   view: boolean;
   isMobile: boolean;
 
+  pageLodingProgress:any;
+
   constructor(
     private _componentFactoryResolver: ComponentFactoryResolver,
     private zone: NgZone, private http: HttpClient,
@@ -128,6 +130,9 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     console.info('Starting');
 
     this.subscriptions.push(this.router.events.subscribe(data => {
+      if (data instanceof NavigationStart) {
+        if (this.pageLodingProgress == undefined) this.pageLodingProgress = AlertService.showProgress();
+      }
       if (data instanceof NavigationEnd) {
         const url = data.urlAfterRedirects ? data.urlAfterRedirects : data.url;
         let i = url.indexOf('/', 1);
@@ -146,6 +151,8 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
           const backgroundHTML: any = document.getElementsByClassName('background')[0];
           backgroundHTML.style.backgroundImage = 'none';
         }
+
+        if (this.pageLodingProgress !== undefined) this.pageLodingProgress.close()
       }
     }));
 

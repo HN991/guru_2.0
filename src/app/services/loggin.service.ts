@@ -232,73 +232,73 @@ export class LogginService {
     return new Promise<any>((resolve, reject) => {
       this.authDB.getUser(data.userName)
         .then((udata: any) => {
-            this.authDB.putUser(data.userName, {
-                metadata : {
-                fullName : data.fullName,
-                school :  data.school,
-                email : data.email,
-                grade : data.grade,
-                birthday : data.birthday,
-                image : data.image
-              }
-            })
-            .then((response: any) => {
-              LogginService.userData.birthday = data.birthday;
-              LogginService.userData.email = data.email;
-              LogginService.userData.fullName = data.fullName;
-              LogginService.userData.grade = data.grade;
-              LogginService.userData.image = data.image;
-              LogginService.userData.school = data.school;
-              if (data.password !== undefined) {
-                this.authDB.changePassword(data.userName, data.newPassword)
-                .then((response: any) => {
-                  console.log(response);
-                  progress.close();
-                  AlertService.info(MessageService.get('success'), MessageService.get('profile_update_succesful'), [AlertService.BTN_OK]);
-                  resolve(true);
-                  LogginService.loginEvent.emit({action: 'profile_update', value: LogginService.userData});
-                })
-                .catch((err: any) => {
-                    resolve(false);
-                    console.log(err);
-                });
-              } else {
-                progress.close();
-                AlertService.info(MessageService.get('success'), MessageService.get('profile_update_succesful'), [AlertService.BTN_OK]);
-                resolve(true);
-                LogginService.loginEvent.emit({action: 'profile_update', value: LogginService.userData});
-              }
-            })
-            .catch((err: any) => {
-              console.log(err);
-              if (err.status == 404) {
-
-              } else {
-                AlertService.error(MessageService.get('error'), err.message);
-                progress.close();
-                resolve(false);
-              }
-
-            });
-      })
-      .catch(function (err) {
-        console.log(err);
-        if ((err.status == 404 || err.status == 0) && LogginService._isLoggedGuest) {
-
-            localStorage.setItem('birthday' , data.birthday);
-            localStorage.setItem('email' , data.email);
-            localStorage.setItem('fullName' , data.fullName);
-            localStorage.setItem('grade' , data.grade);
-            localStorage.setItem('image' , data.image);
-            localStorage.setItem('school' , data.school);
+          this.authDB.putUser(data.userName, {
+              metadata : {
+              fullName : data.fullName,
+              school :  data.school,
+              email : data.email,
+              grade : data.grade,
+              birthday : data.birthday,
+              image : data.image
+            }
+          })
+          .then((response: any) => {
             LogginService.userData.birthday = data.birthday;
             LogginService.userData.email = data.email;
             LogginService.userData.fullName = data.fullName;
             LogginService.userData.grade = data.grade;
             LogginService.userData.image = data.image;
             LogginService.userData.school = data.school;
-            LogginService.loginEvent.emit({action: 'profile_update', value: LogginService.userData});
-            progress.close();
+            if (data.password !== undefined) {
+              this.authDB.changePassword(data.userName, data.newPassword)
+              .then((response: any) => {
+                console.log(response);
+                progress.close();
+                AlertService.info(MessageService.get('success'), MessageService.get('profile_update_succesful'), [AlertService.BTN_OK]);
+                LogginService.loginEvent.emit({action: 'profile_update', value: LogginService.userData});
+                resolve(true);
+              })
+              .catch((err: any) => {
+                progress.close();
+                resolve(false);
+                console.log(err);
+              });
+            } else {
+              progress.close();
+              AlertService.info(MessageService.get('success'), MessageService.get('profile_update_succesful'), [AlertService.BTN_OK]);
+              LogginService.loginEvent.emit({action: 'profile_update', value: LogginService.userData});
+              resolve(true);
+            }
+          })
+          .catch((err: any) => {
+            console.log(err);
+            if (err.status == 404) {
+              progress.close();
+            } else {
+              AlertService.error(MessageService.get('error'), err.message);
+              progress.close();
+              resolve(false);
+            }
+          });
+      })
+      .catch(function (err) {
+        console.log(err);
+        if ((err.status == 404 || err.status == 0) && LogginService._isLoggedGuest) {
+
+          localStorage.setItem('birthday' , data.birthday);
+          localStorage.setItem('email' , data.email);
+          localStorage.setItem('fullName' , data.fullName);
+          localStorage.setItem('grade' , data.grade);
+          localStorage.setItem('image' , data.image);
+          localStorage.setItem('school' , data.school);
+          LogginService.userData.birthday = data.birthday;
+          LogginService.userData.email = data.email;
+          LogginService.userData.fullName = data.fullName;
+          LogginService.userData.grade = data.grade;
+          LogginService.userData.image = data.image;
+          LogginService.userData.school = data.school;
+          LogginService.loginEvent.emit({action: 'profile_update', value: LogginService.userData});
+          progress.close();
           resolve(false);
         } else {
           AlertService.error(MessageService.get('error'), err.message);

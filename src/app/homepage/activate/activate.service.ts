@@ -12,6 +12,7 @@ export class ActivateService {
   replace: any = {'1' : 's', '0' : 't', '5' : 'k', '9' : 'x', 'c' : 'p'}
   replace2: any = {'i' : 'x', 'l' : 'w', 'o' : 't' , '0' : 'y', '1' : 'z'}
 
+  pageLodingProgress = undefined;
   static isActive = undefined;
   
   constructor(
@@ -55,7 +56,7 @@ export class ActivateService {
         // console.log(sms);
 
         if (!sms) {
-          AlertService.closeProgress();
+          AlertService.closeProgress(this.pageLodingProgress);
           ret.error = this.messageService.get('invalidSerial');
           reject(ret);
           return;
@@ -71,7 +72,7 @@ export class ActivateService {
         headers.append('Content-Type', 'application/json');
         headers.append('serial', serial);
 
-        AlertService.showProgress();
+        this.pageLodingProgress = AlertService.showProgress();
 
         this.http.get(this.server_url + sms, {headers: headers})
         .subscribe((data: any) => {
@@ -81,20 +82,20 @@ export class ActivateService {
               if (data.code !== undefined) {
                 ret.k = data.code;
                 ActivateService.isActive = ret.activated = this.checkValidSMS(data.code, rndId, course);
-                AlertService.closeProgress();
+                AlertService.closeProgress(this.pageLodingProgress);
                 resolve(ret);
               } else {
-                AlertService.closeProgress();
+                AlertService.closeProgress(this.pageLodingProgress);
                 resolve(ret);
               }
             } else {
-                AlertService.closeProgress();
+                AlertService.closeProgress(this.pageLodingProgress);
                 ret.error = `${data.status}`;
                 reject(ret);
             }
           }, (err) => {
             console.log(err);
-            AlertService.closeProgress();
+            AlertService.closeProgress(this.pageLodingProgress);
             ret.error = this.messageService.get('internet_error');
             reject(ret);
           }

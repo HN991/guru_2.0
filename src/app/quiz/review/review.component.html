@@ -1,30 +1,33 @@
 <div *ngIf="questions !== undefined && questions.length > 0">
 
-  <mat-toolbar class="review_header">
+  <mat-toolbar class="review_header" fxLayout="row">
 
-    <button mat-raised-button (click)="goBack()" color="primary" i18n="Back button text@@reviewBackBtnTxt"
-          class="back_btn">
-      <i class="material-icons">
-        arrow_back
-      </i>
-    </button>
+    <div fxFlex="50">
+      <button mat-icon-button (click)="goBack()" color="primary" i18n="Back button text@@reviewBackBtnTxt"
+            class="back_btn">
+        <i class="material-icons">
+          arrow_back
+        </i>
+      </button>
+      {{messageService.get('summery')}}
+    </div>
 
-    Summery
+    <div fxFlex="50" fxLayoutAlign="end center">
+      <!-- <button mat-raised-button
+              (click)="showAnswers = !showAnswers" class="primary-btn" i18n="Correct answers text@@reviewCorrectAnsTxt"
+              style="color: #ffffff; margin-left: 15px;">Correct Answers {{showAnswers === false ? messageService.get('show') :
+        messageService.get('hide')}}
+      </button> -->
 
-    <!-- <button mat-raised-button
-            (click)="showAnswers = !showAnswers" class="primary-btn" i18n="Correct answers text@@reviewCorrectAnsTxt"
-            style="color: #ffffff; margin-left: 15px;">Correct Answers {{showAnswers === false ? messageService.get('show') :
-      messageService.get('hide')}}
-    </button> -->
-
-    <mat-slide-toggle labelPosition='before' (change)="showAnswers = !showAnswers" style="    margin-left: 30px;"><p
-      i18n="Correct answers text@@reviewCorrectAnsTxt" class="correct_anser">Correct Answers</p></mat-slide-toggle>
+      <mat-slide-toggle labelPosition='before' (change)="showAnswers = !showAnswers" style="margin-left: 30px;"><p
+        i18n="Correct answers text@@reviewCorrectAnsTxt" class="correct_anser">Correct Answers</p></mat-slide-toggle>
+    </div>
 
   </mat-toolbar>
 
   <div class="main_summery">
     <div class="summer_box" *ngFor="let question of questions;">
-      <span>{{question.id}}.</span>
+      <span>{{question.id}}. </span>
       <span [innerHtml]="question.title"></span>
       <ul>
         <li *ngFor="let answer of question.answers; let i = index"

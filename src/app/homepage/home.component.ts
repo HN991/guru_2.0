@@ -15,6 +15,7 @@ import { Chapter } from '../models/chapter.model';
 
 import { MessageService} from '../services/message.service';
 import { LogginService } from '../services/loggin.service';
+import { AlertService } from '../services/alert/alert.service';
 
 // import bodymovin from 'bodymovin';
 
@@ -32,6 +33,8 @@ export class HomeComponent implements AfterViewInit {
   chapters;
   subscriptions = [];
 
+  pageLodingProgress;
+
   constructor(public http: HttpClient,
     private router: Router,
     private pageService: PageService,
@@ -42,19 +45,25 @@ export class HomeComponent implements AfterViewInit {
     public messageService: MessageService
   ) {
 
+    this.pageLodingProgress = AlertService.showProgress();
+
     ChapterListService.AllChapters().then((chaps: Chapter[]) => {
       this.chapters = chaps;
+      this.pageLodingProgress.close();
       this.changeDetectorRef.markForCheck();
+    
+      this.learningPointsService.init();
+
+      ChapterListService.events.subscribe(r => {
+        if (r === ChapterListService.EVENT_KNOWLEDGE_UPDATED) {
+          //ChapterListService.AllChapters().then((chaps: Chapter[]) => {
+            this.chapters = chaps;
+            this.changeDetectorRef.markForCheck();
+          //});
+        }
+      })
+      
     });
-    this.learningPointsService.init();
-    ChapterListService.events.subscribe(r => {
-      if (r === ChapterListService.EVENT_KNOWLEDGE_UPDATED) {
-        ChapterListService.AllChapters().then((chaps: Chapter[]) => {
-          this.chapters = chaps;
-          this.changeDetectorRef.markForCheck();
-        });
-      }
-    })
 
   }
 
