@@ -54,6 +54,7 @@ import { localDBService } from './services/localdb.service';
 import { AllLessonsDialogComponent } from './all-lessons-dialog/all-lessons-dialog.component';
 import { SharedModule } from './components/shared.module';
 import { ActivateService } from './homepage/activate/activate.service';
+import { ActivateComponent } from './homepage/activate/activate.component';
 
 
 @NgModule(
@@ -136,6 +137,7 @@ import { ActivateService } from './homepage/activate/activate.service';
       GamificationInfoComponent,
       LeftBarComponent,
       AllLessonsDialogComponent,
+      ActivateComponent,
     ],
     entryComponents: [
       AddDialogComponent,
@@ -145,6 +147,7 @@ import { ActivateService } from './homepage/activate/activate.service';
       HelpComponent,
       GamificationInfoComponent,
       AllLessonsDialogComponent,
+      ActivateComponent,
     ],
     bootstrap: [
       AppComponent,

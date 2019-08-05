@@ -11,7 +11,7 @@ import { BookmarksComponent } from './bookmarks/bookmarks.component';
 import { TagsComponent } from './tags/tags.component';
 import { ModalHeaderComponent } from '../modal-header/modal-header.component';
 import { RightOptionComponent } from './right-option/right-option.component';
-import { ActivateComponent } from '../homepage/activate/activate.component';
+//import { ActivateComponent } from '../homepage/activate/activate.component';
 
 @NgModule({
     imports: [
@@ -37,7 +37,7 @@ import { ActivateComponent } from '../homepage/activate/activate.component';
         TagsComponent,
         ModalHeaderComponent,
         RightOptionComponent,
-        ActivateComponent,
+        //ActivateComponent,
     ],
     providers: [
     ],
@@ -46,10 +46,10 @@ import { ActivateComponent } from '../homepage/activate/activate.component';
         BookmarksComponent,
         TagsComponent,
         ModalHeaderComponent,
-        ActivateComponent,
+        //ActivateComponent,
     ],
     entryComponents: [
-      ActivateComponent,
+      //ActivateComponent,
     ]
 })
 export class SharedModule {}

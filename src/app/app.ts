@@ -22,6 +22,7 @@ import { AlertService } from './services/alert/alert.service';
 import { InteractiveDBService } from './services/interactive.dbservice.service';
 import { UserdbService } from './services/userdb.service'
 import { LearningPointsService } from './services/learning-points.service'
+import { Common } from './services/common';
 
 import { LogginService } from './services/loggin.service';
 import { AppDefaultsService } from './services/app-defaults.service';
@@ -31,6 +32,10 @@ import * as PouchDB from 'pouchdb';
 import { localDB, localDBService } from './services/localdb.service';
 import { HttpClient } from '@angular/common/http';
 import { ActivateService } from './homepage/activate/activate.service';
+import { MatDialog } from '@angular/material';
+
+import { ActivateComponent } from './homepage/activate/activate.component';
+
 const Pouch: PouchDB.Static = (PouchDB as any).default;
 
 @Component({
@@ -46,6 +51,9 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
   private subscriptions = [];
 
   private current_page;
+
+  private price:String;
+  private courseid: number;
 
   userLoggerd: Boolean;
 
@@ -117,6 +125,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     private questionBankDBService: QuestionBankDBService,
     private interactiveDBService: InteractiveDBService,
     private localDBService: localDBService,
+    private dialog: MatDialog,
     ) {
     if (window['mobilecheck']()) this.isMobile = true;
     this._construct();
@@ -170,6 +179,27 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     // Check is activated course
     this.mainDBService.getInstance().then((inst)=>{
       this.activateService.isActivated(inst.courseid);
+      this.courseid = Number(inst.courseid);
+      this.price = inst.price;
+    });
+
+    this.subscriptions.push(Common.activationEvent.subscribe(data => {
+      //if (data.action == 'ACTIVE') this.isActivated = data.value;
+      if (data.action == 'SHOW_ACTIVATION') this.activate();
+    }));
+  }
+
+  activate() {
+    const dialogRef = this.dialog.open(ActivateComponent, {width: '50vw'});
+    dialogRef.componentInstance.chapter = this.courseid;
+    dialogRef.componentInstance.name = window['mainHeaderTxt'];
+    dialogRef.componentInstance.description = window['mainHeaderTxt'];
+    dialogRef.componentInstance.price = this.price;
+
+    const ds = dialogRef.afterClosed().subscribe((ret: any) => {
+      //this.isActivated = ret;
+      this.changeRef.markForCheck();
+      ds.unsubscribe();
     });
   }
 
@@ -503,5 +533,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
 
   errorLoading() {
   }
+
+
 
 }

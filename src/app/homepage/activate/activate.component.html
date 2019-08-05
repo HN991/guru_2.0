@@ -11,7 +11,7 @@
       <div *ngIf="!offlineActivation">
         <mat-form-field class="example-full-width">
           <input class="code-input" matInput placeholder="{{messageService.get('activateSerial')}}" #serial
-                 value="{{txtSerial}}"
+                 value="{{txtSerial}}" autocomplete="off" 
                  (input)="formatSerial($event)"/>
         </mat-form-field>
         <button class="primary-btn active-btn" mat-button (click)="tryActivationSMS()"

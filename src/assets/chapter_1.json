@@ -6,7 +6,7 @@
             "name": " ජීවීන්ගේ ලක්ෂණ ",
             "color": "#ff0000",
             "courseid":"26",
-            "free":true,
+            "free":false,
             "lessons": [
                 {
                     "id": 1,
