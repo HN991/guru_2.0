@@ -27,7 +27,7 @@
         <button class="optionBtn" mat-raised-button
                 [disabled]="activity_disabled"
                 [ngClass]="{'disabled':activity_disabled}"
-                (click)="activity_disabled ? dummy() : startActivities()" tapSound="button">
+                (click)="activity_disabled ? dummy() : startActivities(false)" tapSound="button">
           <img src="assets/icons/lesson-info-header/activites.png"/>
           <span class="btn_tittle option_text" i18n="Span text@@spanUnitActvtTxt">Activity</span>
         </button>

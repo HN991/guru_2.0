@@ -23,6 +23,6 @@ pouchdb-dump "${server}/${grade}_${lang}_${theme}_interactive" > "src/assets/db/
 i=0
 while [ "$i" -lt "15" ]; do
     i=$(($i + 1));
-    echo "dumping [${server}/${grade}_${lang}_${theme}_chap${i}]";
+    echo "dumping question bank [${server}/${grade}_${lang}_${theme}_chap${i}_qb]";
     pouchdb-dump "${server}/${grade}_${lang}_${theme}_chap${i}_qb" > "src/assets/db/${grade}_${lang}_${theme}_chap${i}_qb"
 done

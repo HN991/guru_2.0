@@ -23,9 +23,8 @@ export class StructureService extends PouchDBService {
 
   private chapters;
 
-
-  constructor(private http: HttpClient) {
-    super();
+  constructor(public http: HttpClient) {
+    super(http);
     this.databaseName = window['grade'] + '_' + environment.lang + '_' + window['subject'];
     this.local = 'assets/db/' + this.databaseName;
     this.dbReadOnly = true;

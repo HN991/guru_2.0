@@ -613,12 +613,14 @@ export class ViewComponent implements AfterViewInit {
   }
 
   gotoLesson() {
-    const pdata = this.pageService.getCurrentPageData();
-    this.router.navigate(['lesson', this.c_chapter, this.c_unit, this.c_lesson]);
+    const navData = ['lesson', this.c_chapter, this.c_unit];
+    if (this.c_lesson !== undefined) {
+      navData.push(this.c_lesson);
+    }
+    this.router.navigate(navData);
   }
 
   gotoShortnotes() {
-    const pdata = this.pageService.getCurrentPageData();
     const navData = ['shortnote', this.c_chapter, this.c_unit];
     if (this.c_lesson !== undefined) {
       navData.push(this.c_lesson);
@@ -627,13 +629,19 @@ export class ViewComponent implements AfterViewInit {
   }
 
   gotoTextBook() {
-    const pdata = this.pageService.getCurrentPageData();
-    this.router.navigate(['textbook', this.c_chapter, this.c_unit, this.c_lesson]);
+    const navData = ['textbook', this.c_chapter, this.c_unit];
+    if (this.c_lesson !== undefined) {
+      navData.push(this.c_lesson);
+    }
+    this.router.navigate(navData);
   }
 
   gotoActivitiy() {
-    const pdata = this.pageService.getCurrentPageData();
-    this.router.navigate(['activities', this.c_chapter, this.c_unit, this.c_lesson]);
+    const navData = ['activities', this.c_chapter, this.c_unit];
+    if (this.c_lesson !== undefined) {
+      navData.push(this.c_lesson);
+    }
+    this.router.navigate(navData);
   }
 
   tags() {

@@ -32,7 +32,7 @@ export class TagsService {
     if (userDB.isLoaded) {
       this.getAllTags();
     } else {
-      userDB.loaded.subscribe(e => {
+      userDB.loadedEvent.subscribe(e => {
         this.getAllTags();
       })
     }

@@ -9,7 +9,7 @@ import { DomSanitizer } from '@angular/platform-browser';
 
 import { MatSidenav } from '@angular/material';
 
-import { ChapterListService } from './services/coursedb.service';
+import { ChapterListService, mainDBService } from './services/coursedb.service';
 import { ChapterQuestionBankService } from './services/chapter-question-bank.service';
 
 import { BookmarkService } from './components/bookmarks/service/bookmark.service';
@@ -28,8 +28,9 @@ import { AppDefaultsService } from './services/app-defaults.service';
 import { QuestionBankDBService } from './services/questionbank.dbservice.service'
 
 import * as PouchDB from 'pouchdb';
-import { localDB } from './services/localdb.service';
+import { localDB, localDBService } from './services/localdb.service';
 import { HttpClient } from '@angular/common/http';
+import { ActivateService } from './homepage/activate/activate.service';
 const Pouch: PouchDB.Static = (PouchDB as any).default;
 
 @Component({
@@ -108,10 +109,12 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     private alertService: AlertService,
     private logginService: LogginService,
     private userDB: UserdbService,
+    private mainDBService: mainDBService,
+    private activateService: ActivateService,
     private learningPointsService: LearningPointsService,
     private questionBankDBService: QuestionBankDBService,
     private interactiveDBService: InteractiveDBService,
-    private localDB: localDB,
+    private localDBService: localDBService,
     ) {
     if (window['mobilecheck']()) this.isMobile = true;
     this._construct();
@@ -157,6 +160,10 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
       }
     });
 
+    // Check is activated course
+    this.mainDBService.getInstance().then((inst)=>{
+      this.activateService.isActivated(inst.courseid);
+    });
   }
 
   // Message Recever function
@@ -169,9 +176,11 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
       this.ngOnChanges();
     }, 1);
 
-    this.localDB.init();
-    this.questionBankDBService.init();
-    this.interactiveDBService.init();
+    /* this.localDBService.getInstance().then(inst=>{
+      inst.init();
+    }) */
+    //this.questionBankDBService.init();
+    //this.interactiveDBService.init();
     // this.chapterInits();
 
     this.prepaireApp().then(r => {
@@ -260,7 +269,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
       ]
 
       for (let i = 1; i <= 15; i++) {
-        const CQBService = new ChapterQuestionBankService();
+        const CQBService = new ChapterQuestionBankService(this.http);
         CQBService.initialize(window['subject'] + '_chap' + i + '_qb');
         const ccx = CQBService.fetch().then(r => {
           // CQBService.close();
@@ -344,7 +353,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
 
   chapterInits() {
     if (this.chaptreCount == this.cChap) { return; }
-    const CQBService = new ChapterQuestionBankService();
+    const CQBService = new ChapterQuestionBankService(this.http);
     CQBService.initialize( window['subject'] + '_chap' + this.cChap + '_qb');
     CQBService.fetch().then(r => {
       this.cChap++;

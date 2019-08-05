@@ -39,62 +39,187 @@ export class Shortnote {
   url: string;
 }
 
+@Injectable()
 export class mainDB extends PouchDBService {
-  data: any = false;
-  private static instance: mainDB;
+  private unit_json:String;
+  public chapters: List<Chapter>;
+  public price: String;
+  public courseid: Number;
+  public free: Boolean;
 
-  constructor() {
-    super();
+  constructor(public http: HttpClient) {
+    super(http);
     this.databaseName = window['grade'] + '_' + environment.lang + '_' + window['subject'];
     this.local = 'assets/db/' + this.databaseName;
+    this.json = 'assets/chapters.json';
+    this.unit_json = 'assets/chapter_';
     this.dbReadOnly = true;
     this.init();
   }
 
-  public getData() {
-    return new Promise < any > ((resolve, reject) => {
-      this.database.get('chapters').then((result) => {
-        resolve(result);
+  init(){
+    super.init();
+    return new Promise((resolve, reject) => {
+
+      this.get('chapters')
+      .then((result: any) => {
+        
+        let promises = [];
+
+        let tmp = List<Chapter>();
+
+        this.price = result.price; 
+        this.courseid = result.courseid; 
+        this.free = result.free;
+        
+        result.chapters.forEach((elem) => {
+          promises.push(new Promise((resolve, reject) => {
+            let ch = new Chapter(elem);
+            const i = elem.id;
+            const dbName = `chapter_${ch.id}`;
+            let units = List<Unit>();
+            this.get(dbName).then((result: any) => {
+      
+              result.units.forEach(elem => {
+
+                let un = new Unit(elem);
+
+                let les = List<Lesson>();
+                const lessons: any = un.lessons;
+                for (let i = 0; i < lessons.length; i++) {
+                  let ls: Lesson = new Lesson(lessons[i]);
+                  les = les.push(ls);
+                };
+
+                // console.log(les);
+                un = un.setLessons(les);
+                units = units.push(un);
+              });
+
+              ch.setUnits(units);
+              tmp = tmp.push(ch);      
+              resolve(true);
+            }).catch(error => {
+              this.http.get(`${this.unit_json}${i}.json?` + Date.now())
+                .toPromise().then((result: any) => {
+      
+                  result.units.forEach(elem => {
+                    let un = new Unit(elem);
+      
+                    let les = List<Lesson>();
+                    const lessons: any = un.lessons;
+                    for (let i = 0; i < lessons.length; i++) {
+                      let ls: Lesson = new Lesson(lessons[i]);
+                      les = les.push(ls);
+                    };
+                    un = un.setLessons(les);
+      
+                    units = units.push(un);
+                  });
+      
+                  ch.setUnits(units);
+                  tmp = tmp.push(ch);
+                  resolve(true);
+                }).catch(r => {
+                  console.log(r);
+                  ch.setUnits(List<Unit>());
+                  tmp = tmp.push(ch);
+                  resolve(true);
+                });
+            })
+
+          }));
+        });
+
+        //result.chapters.reduce( (elem) => {
+          //p.then(_ => new Promise(resolve => {
+
+        //})
+        /* .then(_ =>{
+          this.chapters = this.reorder(tmp);
+          resolve(this.chapters);
+        }) */
+
+        Promise.all(promises).then(()=>{
+          this.chapters = this.reorder(tmp);
+          resolve(this.chapters);
+        });
+        
       }, error => {
-        reject(false);
+        let tmp = List<Chapter>();
+        this.chapters = this.reorder(tmp);
+        resolve(this.chapters);
       });
+
     });
   }
 
-  private static callOnce: Boolean = false;
-  // tslint:disable-next-line:member-ordering
-  public static getInstance() {
-    return new Promise((resolve, reject) => {
-      if (mainDB.instance === undefined && this.callOnce == false) {
-        mainDB.instance = new mainDB();
-        mainDB.instance.get('settings').then((response: any) => {
-          AppDefaultsService.RemoteSettings = response;
-          AppDefaultsService.knowledge_colors = response.knowledge_colors;
-        }).catch(r => {
-          // console.log('data load failed');
-        });
-
-        resolve(mainDB.instance);
-        this.callOnce = true;
-      } else if (mainDB.instance == undefined && this.callOnce) {
-        setTimeout(() => {
-          this.getInstance().then(inst => {
-            resolve(inst);
-          });
-        }, 100);
+  private reorder(chaps: any) {
+    return chaps.sort((a: any, b: any) => {
+      if (a.id < b.id) {
+        return -1;
+      } else if (a.id > b.id) {
+        return 1;
       } else {
-        resolve(mainDB.instance);
+        return 0;
       }
     });
   }
+
 }
+
+
+@Injectable()
+export class mainDBService {
+    
+    public instance: mainDB;
+    public _instance_loader:Promise<any>;
+    private callOnce: Boolean = false;
+    private loadingOnce: Boolean = false;
+
+    constructor(public http: HttpClient) {}
+    
+    public getInstance():Promise<mainDB> {
+        return new Promise((resolve, reject) => {
+            if (this.instance === undefined && this.callOnce == false) {
+              this.instance = new mainDB(this.http);
+              this._instance_loader = this.instance.init();
+              this._instance_loader.then(()=>{
+                  this._loadDefaultData();
+                  this.callOnce = true;
+                  resolve(this.instance);
+              });
+            } else if (this.instance.loaded == false) {
+              //resolve(this.instance);
+              this._instance_loader.then(()=>{
+                this._loadDefaultData();
+                this.callOnce = true;
+                resolve(this.instance);
+              });
+            } else {
+              resolve(this.instance);
+            }
+        });
+    }
+
+    private _loadDefaultData(){
+      if (this.loadingOnce == true) return;
+      this.loadingOnce = true;
+      this.instance.get('settings').then((response: any) => {
+          AppDefaultsService.RemoteSettings = response;
+          AppDefaultsService.knowledge_colors = response.knowledge_colors;
+          this.loadingOnce = false;
+      });
+    }
+}
+
 
 @Injectable()
 export class ChaptersDBService {
   static chapters: List<Chapter>;
   data: any = false;
 
-  constructor(private http: HttpClient, private userdbService: UserdbService) {}
+  constructor(private http: HttpClient, private userdbService: UserdbService, private _mainDBService: mainDBService) {}
 
   private reflectChapterKnowledge(chapter) {
     this.userdbService.getChapterKnowledge(chapter.id)
@@ -109,38 +234,32 @@ export class ChaptersDBService {
       if (ChaptersDBService.chapters) {
         resolve(this.order_chapters(ChaptersDBService.chapters));
       } else {
-        mainDB.getInstance().then((inst: mainDB) => {
+        this._mainDBService.getInstance().then((inst: mainDB) => {
+          ChaptersDBService.chapters = inst.chapters;
+          resolve(this.order_chapters(ChaptersDBService.chapters));
+        });
+        /* .then((inst: mainDB) => {
           let tmp = List<Chapter>();
           inst.get('chapters')
             .then((result: any) => {
-
-              result.chapters.forEach(elem => {
-                let ch = new Chapter(elem);
-                ch = ch.setCompleteColor('#cccccc');
-                ch = ch.setKnowledgeColor('#cccccc');
-                tmp = tmp.push(ch);
-              });
-              ChaptersDBService.chapters = this.order_chapters(tmp);
-
-              resolve(ChaptersDBService.chapters);
+              resolve(this._allChapters(tmp, result));
             }, error => {
-              this.http.get('assets/chapters.json?' + Date.now())
-                .toPromise().then((result: any) => {
-
-                  result.chapters.forEach(elem => {
-                    let ch = new Chapter(elem);
-                    ch = ch.setCompleteColor('#cccccc');
-                    ch = ch.setKnowledgeColor('#cccccc');
-                    tmp = tmp.push(ch);
-                  });
-                  ChaptersDBService.chapters = this.order_chapters(tmp);
-
-                  resolve(ChaptersDBService.chapters);
-                }).catch(r => console.log(r));
+              
             })
-        })
+        }) */
       }
     });
+  }
+
+  private _allChapters(tmp, result){
+    result.chapters.forEach(elem => {
+      let ch = new Chapter(elem);
+      ch = ch.setCompleteColor('#cccccc');
+      ch = ch.setKnowledgeColor('#cccccc');
+      tmp = tmp.push(ch);
+    });
+    ChaptersDBService.chapters = this.order_chapters(tmp);
+    return ChaptersDBService.chapters;
   }
 
   private order_chapters(chaps: any) {
@@ -157,9 +276,13 @@ export class ChaptersDBService {
 
   public getChapterById(id: number) {
     return new Promise((resolve, reject) => {
-      this.getAllChapters().then(res => {
+      if (ChaptersDBService.chapters){
         resolve(ChaptersDBService.chapters[id]);
-      }).catch(r => console.log(r));
+      } else {
+        this.getAllChapters().then(res => {
+          resolve(ChaptersDBService.chapters[id]);
+        }).catch(r => console.log(r));
+      }
     });
   }
 }
@@ -169,7 +292,7 @@ export class UnitsDBService {
   data: any = false;
   units: Array < Unit[] > = new Array(); // [Unit[]];
   chapter: number;
-  constructor(private http: HttpClient, private userdbService: UserdbService) {}
+  constructor(private http: HttpClient, private userdbService: UserdbService, private _mainDBService: mainDBService) {}
 
 
   public getAllUinits(chapter_Id: number) {
@@ -178,7 +301,7 @@ export class UnitsDBService {
         resolve(this.units[chapter_Id]);
       } else {
         const dbName = `chapter_${chapter_Id}`;
-        mainDB.getInstance().then((inst: mainDB) => {
+        this._mainDBService.getInstance().then((inst: mainDB) => {
           let tmp = List<Unit>();
           inst.get(dbName)
             .then((result: any) => {
@@ -248,7 +371,6 @@ export class UnitsDBService {
   }
 }
 
-
 @Injectable()
 export class ChapterListService {
   private static _db;
@@ -293,7 +415,7 @@ export class ChapterListService {
         }
 
 			}, 100)
-		});
+    });
   }
 
   static getChapterById(cid) {

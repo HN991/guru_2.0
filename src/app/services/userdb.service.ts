@@ -2,6 +2,7 @@ import { NgZone, Injectable, EventEmitter } from '@angular/core';
 import { PouchDBService } from './pouchdbservice.service';
 import { LogginService, User } from './loggin.service';
 import { Common } from './common';
+import { HttpClient } from '@angular/common/http';
 
 @Injectable()
 export class UserdbService extends PouchDBService {
@@ -17,7 +18,7 @@ export class UserdbService extends PouchDBService {
   private static KMap: any;
 
   public knowledgeEvents: EventEmitter<any> = new EventEmitter();
-  public loaded: EventEmitter<any> = new EventEmitter();
+  public loadedEvent: EventEmitter<any> = new EventEmitter();
   public isLoaded = false;
 
   public static hexencode(str) {
@@ -30,8 +31,8 @@ export class UserdbService extends PouchDBService {
     return result;
   }
 
-  constructor() {
-    super();
+  constructor(public http: HttpClient) {
+    super(http);
     this.dbReadOnly = false;
   }
 
@@ -59,7 +60,7 @@ export class UserdbService extends PouchDBService {
     console.log(this.databaseName);
     const promise = super.init();
     this.isLoaded = true;
-    this.loaded.emit();
+    this.loadedEvent.emit();
     return promise;
   }
 

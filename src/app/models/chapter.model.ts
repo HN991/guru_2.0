@@ -78,7 +78,7 @@ export class Chapter {
     }
 
     get knowledgeColor() {
-        return <string> this._data.get('knowledgeColor');
+        return <string> this._data.get('knowledgeColor') == undefined ? '#cccccc' : this._data.get('knowledgeColor');
     }
 
     setKnowledgeColor(value: string) {
@@ -124,4 +124,21 @@ export class Chapter {
     get units() {
         return <List<Unit>> this._data.get('units');
     }
+
+    get free() {
+        return <boolean> this._data.get('free');
+    }
+
+    get price() {
+        return <String> this._data.get('price');
+    }
+
+    get courseid() {
+        return <String> this._data.get('courseid');
+    }
+
+    get period() {
+        return <String> this._data.get('period');
+    }
+
 }

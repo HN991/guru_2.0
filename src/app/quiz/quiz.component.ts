@@ -26,6 +26,7 @@ import { Unit } from '../models/unit.model';
 import { Lesson } from '../models/lesson.model';
 import { Observable } from 'rxjs';
 import { environment } from '../../environments/environment';
+import { HttpClient } from '@angular/common/http';
 
 @Component({
   selector: 'app-quiz',
@@ -107,6 +108,7 @@ export class QuizComponent implements OnInit, OnDestroy {
       private router: Router,
       private userDB: UserdbService,
       private _mainDB: mainDB,
+      public http: HttpClient,
       private learningPointsService: LearningPointsService,
       public messageService: MessageService) {
   }
@@ -287,7 +289,7 @@ export class QuizComponent implements OnInit, OnDestroy {
 
   loadQuestionBank(chapter: number, unit: number, lesson: number) {
     return new Promise<any>((resolve, reject) => {
-      const CQBService = new ChapterQuestionBankService();
+      const CQBService = new ChapterQuestionBankService(this.http);
       console.log('qb subject : ' + window['subject']);
       // CQBService.initialize(window['grade'] +  "_" + environment.lang + "_" + window['subject']+"_chap"+chapter+"_qb");
       CQBService.initialize(window['subject'] + '_chap' + chapter + '_qb');

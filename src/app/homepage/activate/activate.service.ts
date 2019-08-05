@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import * as forge from 'node-forge';
-import { localDB } from '../../services/localdb.service';
+import { localDBService } from '../../services/localdb.service';
 import { AlertService } from '../../services/alert/alert.service';
 import { MessageService } from '../../services/message.service';
 
@@ -12,11 +12,14 @@ export class ActivateService {
   replace: any = {'1' : 's', '0' : 't', '5' : 'k', '9' : 'x', 'c' : 'p'}
   replace2: any = {'i' : 'x', 'l' : 'w', 'o' : 't' , '0' : 'y', '1' : 'z'}
 
+  static isActive = undefined;
+  
   constructor(
-    private localDB: localDB,
+    private localDBService: localDBService,
     public messageService: MessageService,
     public http: HttpClient
-    ) { }
+    ) { 
+    }
 
   Activate(serial: string) {
     return new Promise<any>((resolve, reject) => {
@@ -59,7 +62,7 @@ export class ActivateService {
         }
 
         ret.sms = sms;
-        ret.activated = false;
+        ActivateService.isActive = ret.activated = false;
         ret.r = rndId;
         ret.c = course;
         ret.s = serialId;
@@ -77,7 +80,7 @@ export class ActivateService {
             if (data.status == 1000) {
               if (data.code !== undefined) {
                 ret.k = data.code;
-                ret.activated = this.checkValidSMS(data.code, rndId, course);
+                ActivateService.isActive = ret.activated = this.checkValidSMS(data.code, rndId, course);
                 AlertService.closeProgress();
                 resolve(ret);
               } else {
@@ -135,23 +138,26 @@ export class ActivateService {
     return new Promise<any>((resolve, reject) => {
       const r = this.generateRandomInteger(100, 999);
 
-      this.localDB.get('randoms').then((res: any) => {
-        if (res && res.value !== undefined && res.value[course] !== null) {
-          resolve(res.value[course]);
-        } else {
+      this.localDBService.getInstance().then(inst=>{
+        inst.get('randoms').then((res: any) => {
+          if (res && res.value !== undefined && res.value[course] !== undefined && res.value[course] !== null) {
+            resolve(res.value[course]);
+          } else {
+            const a: Array<any> = [];
+            a[course] = r;
+            const doc = {value: a};
+            inst.put('randoms', doc);
+            resolve(r);
+          }
+        }).catch(e => {
           const a: Array<any> = [];
           a[course] = r;
           const doc = {value: a};
-          this.localDB.put('randoms', doc);
+          inst.put('randoms', doc);
           resolve(r);
-        }
-      }).catch(e => {
-        const a: Array<any> = [];
-        a[course] = r;
-        const doc = {value: a};
-        this.localDB.put('randoms', doc);
-        resolve(r);
+        });
       });
+
     });
   }
 
@@ -163,15 +169,22 @@ export class ActivateService {
 
   isActivated(chapter) {
     return new Promise<any>((resolve, reject) => {
-      const param = `activation_${chapter}`;
-      this.localDB.get(param).then((res: any) => {
-        if (res && res.activated === true) {
-          resolve(this.checkValidSMS(res.key, res.rand, res.course));
-        }
-      }).catch(e => {
-        resolve(false);
+      if (ActivateService.isActive !== undefined){
+        resolve(ActivateService.isActive);
+      } else {
+        const param = `activation_${chapter}`;
+        this.localDBService.getInstance().then(inst=>{
+          inst.get(param).then((res: any) => {
+            if (res && res.activated === true) {
+              ActivateService.isActive = this.checkValidSMS(res.key, res.rand, res.course);
+              resolve(ActivateService.isActive);
+            }
+          }).catch(e => {
+          resolve(false);
+        })
       })
-    })
+    }
+  });
   }
   unwrap_serial(string: string) {
     string = string.toLowerCase();

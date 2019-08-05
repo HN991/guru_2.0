@@ -1,5 +1,8 @@
 {
     "_id": "chapters",
+    "price":"1500.00",
+    "courseid":"26",
+    "free":false,
     "chapters": [
         {
             "id": 1,
@@ -7,6 +10,7 @@
             "icon": "course11.svg",
             "objective": "<ul><li> <li><ul>",
             "summary": "",
+            "free":true,
             "exam": {
                 "name": "Chapter Test",
                 "time": "15m",

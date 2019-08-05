@@ -171,7 +171,15 @@
         margin: 0 10px;
         font-weight: 400;
       }
-
+      
+      &.disabled {
+        background-color: rgba(0, 0, 0, 0.12);
+        opacity: 0.3;
+        img {
+          -webkit-filter: grayscale(100%); /* Safari 6.0 - 9.0 */
+          filter: grayscale(100%);
+        }
+      }
     }
 
     .lessonItem {

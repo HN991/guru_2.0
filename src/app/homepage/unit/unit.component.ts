@@ -3,7 +3,7 @@ import { Component, OnInit, Input, Output, EventEmitter,
 import { Router, ActivatedRoute, Params } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 
-import { ChapterListService, mainDB} from '../../services/coursedb.service';
+import { ChapterListService, mainDBService} from '../../services/coursedb.service';
 import { PageService } from '../../services/page.service';
 import { UserdbService } from '../../services/userdb.service';
 import { Common } from '../../services/common';
@@ -59,7 +59,6 @@ export class LessoninfoComponent implements OnInit {
   @ViewChild('lessonitem', {static: false}) lessonitem: LessonItemComponent;
 
   isActivated = true;
-  activatable_chapter: any;
   chapter: any;
   
   selected_lesson: any;
@@ -71,6 +70,9 @@ export class LessoninfoComponent implements OnInit {
   noDataFound = false;
 
   settings:any = {};
+  
+  price:String;
+  courseid: number;
 
   constructor(
     private viewContainerRef: ViewContainerRef,
@@ -80,10 +82,10 @@ export class LessoninfoComponent implements OnInit {
     private http: HttpClient,
     private pageService: PageService,
     private userDB: UserdbService,
-    private _mainDB: mainDB,
     private changeRef: ChangeDetectorRef,
     private learningPointsService: LearningPointsService,
     public messageService: MessageService,
+    private _mainDBService: mainDBService,
     public dialog: MatDialog,
     public activateService: ActivateService,
   ) {
@@ -94,6 +96,11 @@ export class LessoninfoComponent implements OnInit {
         }
       })
     )
+
+    this._mainDBService.getInstance().then(inst=>{
+      this.courseid = Number(inst.courseid);
+      this.price = inst.price;
+    });
 
   }
 
@@ -110,9 +117,9 @@ export class LessoninfoComponent implements OnInit {
         this.chapter = c;
 
         //this.isActivated = c.free === true;
-        this.activateService.isActivated(c.id)
+        this.activateService.isActivated(this.courseid)
         .then((r: boolean) => {
-          //this.isActivated = r;
+          this.isActivated = r;
         })/* .catch(e => {
           this.isActivated = false;
         }); */
@@ -146,9 +153,8 @@ export class LessoninfoComponent implements OnInit {
   }
 
   openActivator(){
-    this.activatable_chapter = this.data.courseid;
     return new Promise<any>((resolve, reject) => {
-      this.activateService.isActivated(this.activatable_chapter)
+      this.activateService.isActivated(this.courseid)
       .then((r: boolean) => {
         this.isActivated = r;
         resolve(true);
@@ -371,17 +377,17 @@ export class LessoninfoComponent implements OnInit {
     // this.callBack.emit(["lesson",this.chapter_id, this.data.id, id]);
   }
 
-  startActivities() {
+  startActivities(sendlesson = true) {
     if (!this.isActivated) {
       this.activate();
       return;
     }
 
-    if  (this.selected_lesson && this.selected_lesson.disabled) return;
+    //if (this.selected_lesson && this.selected_lesson.disabled) return;
 
     this.learningPointsService.addEvent(LearningPointsService.EVENT_ACTIVITY_VIEW);
     const a = ['activities', this.chapter_id, this.data.id ];
-    if (this.selected_lesson.id !== undefined) { a.push(this.selected_lesson.id); }
+    if (this.selected_lesson.id !== undefined && sendlesson == true) { a.push(this.selected_lesson.id); }
     this.router.navigate(a);
     // this.callBack.emit(["lesson",this.chapter_id, this.data.id, id]);
   }
@@ -418,10 +424,10 @@ export class LessoninfoComponent implements OnInit {
 
   activate() {
     const dialogRef = this.dialog.open(ActivateComponent, {width: '50vw'});
-    dialogRef.componentInstance.chapter = this.activatable_chapter;
-    dialogRef.componentInstance.name = this.data.name;
-    dialogRef.componentInstance.description = this.data.name;
-    dialogRef.componentInstance.price = this.data.price;
+    dialogRef.componentInstance.chapter = this.courseid;
+    dialogRef.componentInstance.name = window['mainHeaderTxt'];
+    dialogRef.componentInstance.description = window['mainHeaderTxt'];
+    dialogRef.componentInstance.price = this.price;
 
     const ds = dialogRef.afterClosed().subscribe((ret: any) => {
       this.isActivated = ret;

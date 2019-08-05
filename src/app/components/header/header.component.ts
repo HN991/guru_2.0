@@ -22,7 +22,7 @@ import { HelpComponent } from '../help/help.component';
 import { environment } from '../../../environments/environment';
 import { AllLessonsDialogComponent } from '../../all-lessons-dialog/all-lessons-dialog.component';
 import { ActivateService } from '../../homepage/activate/activate.service';
-import { ChapterListService } from '../../services/coursedb.service';
+import { ChapterListService, mainDB, mainDBService } from '../../services/coursedb.service';
 import { Chapter } from '../../services/structure.service';
 import { Common } from '../../services/common';
 
@@ -30,7 +30,7 @@ import { Common } from '../../services/common';
   selector: 'app-header-comp',
   templateUrl: './header.html',
   styleUrls: ['./header.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush
+  //changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class HeaderComponent {
   @Input()data: any = {
@@ -61,9 +61,12 @@ export class HeaderComponent {
 
   view: boolean;
   largeHeader: boolean;
-  isActivated: boolean = true;
+  isActivated: any = undefined;
   isMobile: boolean;
 
+  price:String;
+  isFree:boolean = true;
+  courseid: number;
   chapter_data:any;
 
   constructor(
@@ -73,6 +76,7 @@ export class HeaderComponent {
     private pageService: PageService,
     private iconService: IconService,
     private textbookService: TextbookService,
+    private _mainDBService: mainDBService,
     private _location: Location,
     private router: Router,
     private dialog: MatDialog,
@@ -104,31 +108,52 @@ export class HeaderComponent {
       }
 
       const pdata = this.pageService.getCurrentPageData();
-      this.c_chapter = Number(pdata[1]);
 
-      ChapterListService.getChapterById(this.c_chapter).then((data:any)=>{
-        this.chapter_data = data;
-        this.isActivated = data.free === true;
-        this.activateService.isActivated(this.c_chapter)
-        .then((r: boolean) => {
-          this.isActivated = r;
-          if (!this.isActivated){
-            this.subscriptions.push(Common.activationEvent.subscribe(data => {
-              if (data.action == 'ACTIVE') this.isActivated = data.value;
-            }));
-          }
-        }).catch(e => {
-          this.isActivated = false;
-          this.subscriptions.push(Common.activationEvent.subscribe(data => {
-            if (data.action == 'ACTIVE') this.isActivated = data.value;
-          }));
-        });
-      });
+      switch (this.current_page){
+        case 'unit':
+        case 'lesson':
+        case 'quiz':
+        case 'textbook':
+        case 'shortnote':
+          this.c_chapter = Number(pdata[1]);
 
-      this.c_unit = Number(pdata[2]);
-      if (pdata[3] !== undefined) {
-        this.c_lesson = Number(pdata[3]);
-      } else { this.c_lesson = undefined; }
+          this._mainDBService.getInstance().then(inst=>{
+            this.price = inst.price;
+            this.isActivated = this.isFree = Boolean(inst.free);
+            this.courseid = Number(inst.courseid);
+            this.changeRef.markForCheck();
+
+            if (!this.isFree)
+              //ChapterListService.getChapterById(this.c_chapter).then((data:any)=>{
+                //this.chapter_data = data;
+                this.activateService.isActivated(this.courseid)
+                .then((r: boolean) => {
+                  this.isActivated = r;
+                  if (!this.isActivated){
+                    this.subscriptions.push(Common.activationEvent.subscribe(data => {
+                      if (data.action == 'ACTIVE') this.isActivated = data.value;
+                    }));
+                  }
+                  this.changeRef.markForCheck();
+                }).catch(e => {
+                  this.isActivated = false;
+                  this.subscriptions.push(Common.activationEvent.subscribe(data => {
+                    if (data.action == 'ACTIVE') this.isActivated = data.value;
+                  }));
+                  this.changeRef.markForCheck();
+                });
+              //});
+          });
+
+          this.c_unit = Number(pdata[2]);
+          if (pdata[3] !== undefined) {
+            this.c_lesson = Number(pdata[3]);
+          } else { this.c_lesson = undefined; }
+        break;
+
+        defalt:
+        break;
+      }
 
       this.iconService.addSvgIcon('tb_tags', 'assets/icons/tb_tags.svg');
       this.iconService.addSvgIcon('tb_bookmark', 'assets/icons/tb_bookmark.svg');
@@ -153,7 +178,6 @@ export class HeaderComponent {
         this.changeRef.markForCheck();
       });
     }));
-
 
     this.logginService.getUser().then((u: User) => {
       this.user = u;

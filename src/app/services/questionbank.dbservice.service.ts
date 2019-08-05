@@ -9,11 +9,13 @@ Pouch.plugin(find);
 
 
 import { environment } from '../../environments/environment'
+import { HttpClient } from '@angular/common/http';
 
 @Injectable()
 export class QuestionBankDBService extends PouchDBService {
-  public constructor(private zone: NgZone) {
-    super();
+  
+  public constructor(private zone: NgZone, public http: HttpClient) {
+    super(http);
     if (!this.isInstantiated) {
         this.databaseName = window['grade'] + '_' + environment.lang + '_' + window['subject'] + '_adaptive';
         this.dbReadOnly = true;

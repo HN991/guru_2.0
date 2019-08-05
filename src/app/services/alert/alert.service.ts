@@ -35,7 +35,7 @@ export class AlertService {
 
   private static popup(title: string, message: string, icon: string = 'info', buttons: Array<string> = [AlertService.BTN_OK, AlertService.BTN_CANCEL]) {
     return new Promise((resolve, reject) => {
-      const dialogRef = this.dialog.open(AlertDialogComponent);
+      const dialogRef = this.dialog.open(AlertDialogComponent, { width: '40vw' });
       dialogRef.componentInstance.title = title;
       dialogRef.componentInstance.message = message;
       dialogRef.componentInstance.icon = icon;
@@ -47,7 +47,7 @@ export class AlertService {
     });
   }
   public static showProgress(text = '', mode = 'indeterminate') {
-    this._progressDialogRef = this.dialog.open(AlertProgressComponent, {disableClose: true});
+    this._progressDialogRef = this.dialog.open(AlertProgressComponent, {disableClose: true, panelClass: 'alert-progress-panel'});
     this._progressDialogRef.componentInstance.mode = mode;
     this._progressDialogRef.componentInstance.text = text;
     const ds = this._progressDialogRef.afterClosed().subscribe(val => {

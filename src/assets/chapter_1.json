@@ -5,15 +5,14 @@
             "id": 1,
             "name": " ජීවීන්ගේ ලක්ෂණ ",
             "color": "#ff0000",
-            "price":"100.00",
             "courseid":"26",
-            "free":false,
+            "free":true,
             "lessons": [
                 {
                     "id": 1,
                     "color": "#62ff00",
                     "name": "හැඳින්වීම",
-                    "free":false,
+                    "free":true,
                     "exam": [
                         {
                             "id": "1",

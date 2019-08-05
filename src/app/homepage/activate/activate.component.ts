@@ -4,7 +4,7 @@ import { MessageService } from '../../services/message.service';
 import { AddDialogComponent } from '../../components/bookmarks/service/add-dialog/add-dialog.component';
 import { ActivateService } from './activate.service';
 import { AlertService } from '../../services/alert/alert.service';
-import { localDB } from '../../services/localdb.service';
+import { localDBService } from '../../services/localdb.service';
 import { Common } from '../../services/common';
 
 @Component({
@@ -35,7 +35,7 @@ export class ActivateComponent implements OnInit {
     public messageService: MessageService,
     public activateService: ActivateService,
     private changeRef: ChangeDetectorRef,
-    private localDB: localDB,
+    private localDBService: localDBService,
   ) { }
 
   ngOnInit() {
@@ -100,25 +100,27 @@ export class ActivateComponent implements OnInit {
     // xthis.serial = xthis.serial.toUpperCase().replace(/-/g, '');
     const serial = this.txtSerial.toUpperCase().replace(/-/g, '');
     return new Promise<any>((resolve, reject) => {
-      this.localDB.safePut(course, function(doc) {
-        doc.activated = true;
-        doc.serial    = serial;
-        doc.serial_id = xthis.s;
-        doc.sms       = xthis.sms;
-        doc.course    = xthis.c;
-        doc.rand      = xthis.r;
-        doc.key       = xthis.k;
-        doc.offline   = xthis.offlineActivation;
-        return doc;
-      })
-      .then((result: any) => {
-        console.log(result);
-        if (result.updated == true) {
-          AlertService.alert(this.messageService.get('success'), this.messageService.get('activationSuccess'));
-        }
-      })
-      .catch(result => {
-        console.log(result);
+      this.localDBService.getInstance().then(inst=>{
+        inst.safePut(course, function(doc) {
+          doc.activated = true;
+          doc.serial    = serial;
+          doc.serial_id = xthis.s;
+          doc.sms       = xthis.sms;
+          doc.course    = xthis.c;
+          doc.rand      = xthis.r;
+          doc.key       = xthis.k;
+          doc.offline   = xthis.offlineActivation;
+          return doc;
+        })
+        .then((result: any) => {
+          console.log(result);
+          if (result.updated == true) {
+            AlertService.alert(this.messageService.get('success'), this.messageService.get('activationSuccess'));
+          }
+        })
+        .catch(result => {
+          console.log(result);
+        });
       });
 
     });

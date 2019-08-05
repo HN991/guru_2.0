@@ -19,7 +19,7 @@ export class LearningPointsService {
 
   constructor(private userdbService: UserdbService) {
     console.log('LearningPointsService');
-    userdbService.loaded.subscribe(r => {
+    userdbService.loadedEvent.subscribe(r => {
       this.updatePoint();
     });
   }

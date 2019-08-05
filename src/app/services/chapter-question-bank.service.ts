@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { PouchDBService } from './pouchdbservice.service';
 import { environment } from '../../environments/environment';
+import { HttpClient } from '@angular/common/http';
 
 export class Question {
   _id: string;
@@ -35,8 +36,8 @@ export class ChapterQuestionBankService extends PouchDBService {
   private keys: Array<any> = [];
   private vals: Array<any> = [];
 
-  constructor() {
-    super();
+  constructor(public http: HttpClient) {
+    super(http);
   }
 
   public initialize(dbname: string) {

@@ -76,7 +76,7 @@ export class Lesson {
     }
 
     get knowledgeColor() {
-        return <string> this._data.get('knowledgeColor');
+        return <string> this._data.get('knowledgeColor') == undefined ? '#cccccc' : this._data.get('knowledgeColor');
     }
 
     setKnowledgeColor(value: string) {

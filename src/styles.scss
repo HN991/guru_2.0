@@ -843,3 +843,11 @@ mat-progress-spinner, .mat-progress-spinner {
   background: transparent;
   //top: 23px;
 }
+
+.alert-progress-panel{
+    .mat-dialog-container{
+        background: transparent;
+        box-shadow: unset;
+        overflow: hidden;
+    }
+}

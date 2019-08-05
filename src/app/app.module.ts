@@ -27,7 +27,7 @@ import { IconService } from './services/icon.service';
 import { LogginService } from './services/loggin.service';
 import { SoundService } from './services/sound.service';
 import { SharedservicesModule } from './services/sharedservices.module';
-import { ChaptersDBService, UnitsDBService, ChapterListService, mainDB } from './services/coursedb.service';
+import { ChaptersDBService, UnitsDBService, ChapterListService, mainDB, mainDBService } from './services/coursedb.service';
 import { AppDefaultsService } from './services/app-defaults.service';
 import { AlertService, AlertDialogComponent, AlertProgressComponent } from './services/alert/alert.service';
 
@@ -50,7 +50,7 @@ import { ItemListComponent } from './components/sidebar/item-list/item-list.comp
 import { HelpComponent } from './components/help/help.component';
 import { GamificationInfoComponent } from './components/gamification-info/gamification-info.component';
 import { Common } from './services/common';
-import { localDB } from './services/localdb.service';
+import { localDBService } from './services/localdb.service';
 import { AllLessonsDialogComponent } from './all-lessons-dialog/all-lessons-dialog.component';
 import { SharedModule } from './components/shared.module';
 import { ActivateService } from './homepage/activate/activate.service';
@@ -118,7 +118,8 @@ import { ActivateService } from './homepage/activate/activate.service';
       LearningPointsService,
       MessageService,
       Common,
-      localDB,
+      mainDBService,
+      localDBService,
       ActivateService,
     ],
     declarations: [

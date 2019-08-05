@@ -9,6 +9,7 @@ Pouch.plugin(find);
 
 
 import { environment } from '../../environments/environment';
+import { HttpClient } from '@angular/common/http';
 
 
 @Injectable()
@@ -17,8 +18,8 @@ export class InteractiveDBService extends PouchDBService {
   // private database: any;
   // private listener: EventEmitter<any> = new EventEmitter();
 
-  public constructor() {
-    super();
+  public constructor(public http: HttpClient) {
+    super(http);
     this.databaseName = window['grade'] + '_' + environment.lang + '_' + window['subject'] + '_interactive';
     this.local = 'assets/db/' + this.databaseName;
     this.dbReadOnly = true;
