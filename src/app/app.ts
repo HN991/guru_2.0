@@ -140,7 +140,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
 
     this.subscriptions.push(this.router.events.subscribe(data => {
       if (data instanceof NavigationStart) {
-        if (this.pageLodingProgress == undefined) this.pageLodingProgress = AlertService.showProgress();
+        //if (this.pageLodingProgress == undefined) this.pageLodingProgress = AlertService.showProgress();
       }
       if (data instanceof NavigationEnd) {
         const url = data.urlAfterRedirects ? data.urlAfterRedirects : data.url;
@@ -161,7 +161,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
           backgroundHTML.style.backgroundImage = 'none';
         }
 
-        if (this.pageLodingProgress !== undefined) this.pageLodingProgress.close()
+        //if (this.pageLodingProgress !== undefined) this.pageLodingProgress.close()
       }
     }));
 
@@ -370,7 +370,9 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
   finishedLogin() {
     this.userDB.init().then(() => {
       this.userDB.put('lastaccess', {'time': new Date().getTime() });
-    });
+    }).catch((error)=>{
+      console.log(error);
+    })
     this.bookmarkService.getAllBookmarks();
     this.tagsService.getAllTags();
     this.chapterListService.init().then(() => {

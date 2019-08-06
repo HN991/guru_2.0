@@ -47,6 +47,9 @@ export class mainDB extends PouchDBService {
   public courseid: Number;
   public free: Boolean;
 
+
+  private _init_call_1:any;
+
   constructor(public http: HttpClient) {
     super(http);
     this.databaseName = window['grade'] + '_' + environment.lang + '_' + window['subject'];
@@ -57,101 +60,98 @@ export class mainDB extends PouchDBService {
     this.init();
   }
 
-  init(){
-    super.init();
-    return new Promise((resolve, reject) => {
+  init(){    
+    if (this._init_call_1) return this._init_call_1;
 
-      this.get('chapters')
-      .then((result: any) => {
+    this._init_call_1 = new Promise((resolve, reject) => {
+      super.init().then(()=>{
+        this.get('chapters').then((result: any) => {
+          
+          let promises = [];
+
+          let tmp = List<Chapter>();
+
+          this.price = result.price; 
+          this.courseid = result.courseid; 
+          this.free = result.free;
+          
+          result.chapters.forEach((elem) => {
+            promises.push(new Promise((resolve, reject) => {
+              let ch = new Chapter(elem);
+              const i = elem.id;
+              const dbName = `chapter_${ch.id}`;
+              let units = List<Unit>();
+              this.get(dbName).then((result: any) => {
         
-        let promises = [];
+                result.units.forEach(elem => {
 
-        let tmp = List<Chapter>();
+                  let un = new Unit(elem);
 
-        this.price = result.price; 
-        this.courseid = result.courseid; 
-        this.free = result.free;
-        
-        result.chapters.forEach((elem) => {
-          promises.push(new Promise((resolve, reject) => {
-            let ch = new Chapter(elem);
-            const i = elem.id;
-            const dbName = `chapter_${ch.id}`;
-            let units = List<Unit>();
-            this.get(dbName).then((result: any) => {
-      
-              result.units.forEach(elem => {
+                  let les = List<Lesson>();
+                  const lessons: any = un.lessons;
+                  for (let i = 0; i < lessons.length; i++) {
+                    let ls: Lesson = new Lesson(lessons[i]);
+                    les = les.push(ls);
+                  };
 
-                let un = new Unit(elem);
-
-                let les = List<Lesson>();
-                const lessons: any = un.lessons;
-                for (let i = 0; i < lessons.length; i++) {
-                  let ls: Lesson = new Lesson(lessons[i]);
-                  les = les.push(ls);
-                };
-
-                // console.log(les);
-                un = un.setLessons(les);
-                units = units.push(un);
-              });
-
-              ch.setUnits(units);
-              tmp = tmp.push(ch);      
-              resolve(true);
-            }).catch(error => {
-              this.http.get(`${this.unit_json}${i}.json?` + Date.now())
-                .toPromise().then((result: any) => {
-      
-                  result.units.forEach(elem => {
-                    let un = new Unit(elem);
-      
-                    let les = List<Lesson>();
-                    const lessons: any = un.lessons;
-                    for (let i = 0; i < lessons.length; i++) {
-                      let ls: Lesson = new Lesson(lessons[i]);
-                      les = les.push(ls);
-                    };
-                    un = un.setLessons(les);
-      
-                    units = units.push(un);
-                  });
-      
-                  ch.setUnits(units);
-                  tmp = tmp.push(ch);
-                  resolve(true);
-                }).catch(r => {
-                  console.log(r);
-                  ch.setUnits(List<Unit>());
-                  tmp = tmp.push(ch);
-                  resolve(true);
+                  // console.log(les);
+                  un = un.setLessons(les);
+                  units = units.push(un);
                 });
-            })
 
-          }));
-        });
-
-        //result.chapters.reduce( (elem) => {
-          //p.then(_ => new Promise(resolve => {
-
-        //})
-        /* .then(_ =>{
-          this.chapters = this.reorder(tmp);
-          resolve(this.chapters);
-        }) */
-
-        Promise.all(promises).then(()=>{
-          this.chapters = this.reorder(tmp);
-          resolve(this.chapters);
-        });
+                ch.setUnits(units);
+                tmp = tmp.push(ch);      
+                resolve(true);
+              }).catch(error => {
+                this.http.get(`${this.unit_json}${i}.json?` + Date.now())
+                  .toPromise().then((result: any) => {
         
-      }, error => {
-        let tmp = List<Chapter>();
-        this.chapters = this.reorder(tmp);
-        resolve(this.chapters);
+                    result.units.forEach(elem => {
+                      let un = new Unit(elem);
+        
+                      let les = List<Lesson>();
+                      const lessons: any = un.lessons;
+                      for (let i = 0; i < lessons.length; i++) {
+                        let ls: Lesson = new Lesson(lessons[i]);
+                        les = les.push(ls);
+                      };
+                      un = un.setLessons(les);
+        
+                      units = units.push(un);
+                    });
+        
+                    ch.setUnits(units);
+                    tmp = tmp.push(ch);
+                    resolve(true);
+                  }).catch(r => {
+                    console.log(r);
+                    ch.setUnits(List<Unit>());
+                    tmp = tmp.push(ch);
+                    resolve(true);
+                  });
+              })
+            }));
+          });
+
+          Promise.all(promises).then(()=>{
+            this.chapters = this.reorder(tmp);
+            resolve(this.chapters);
+          });
+          
+        }).catch(error => {
+          let tmp = List<Chapter>();
+          //this.chapters = this.reorder(tmp);
+          resolve(tmp);
+          console.log(error);
+        });
+      }).catch((error)=>{
+        console.log(error);
       });
 
     });
+
+    return this._init_call_1;
+
   }
 
   private reorder(chaps: any) {
@@ -209,6 +209,8 @@ export class mainDBService {
           AppDefaultsService.RemoteSettings = response;
           AppDefaultsService.knowledge_colors = response.knowledge_colors;
           this.loadingOnce = false;
+      }).catch((error)=>{
+        console.log(error);
       });
     }
 }

@@ -127,8 +127,6 @@ export class ViewComponent implements AfterViewInit {
   ngOnInit() {
     this.subscriptions.push (this.route.params.subscribe((value: Params) => {
       this.currentSlide = 0;
-      this.tmpUrl = `${value.chapter}/${value.unit}/${value.id}/`;
-      this.path = `assets/data/${this.tmpUrl}`;
       this.c_chapter = Number(value.chapter);
       this.c_unit = Number(value.unit);
       ChapterListService.AllChapters().then((chaps: List<Chapter>) => {
@@ -141,13 +139,18 @@ export class ViewComponent implements AfterViewInit {
         this.unit = u;
       });
 
-      if (value.id !== undefined) {
-        this.c_lesson = Number(value.id);
+      let les_id = value.id;
+      if (this.type == 'lesson' && (les_id == undefined || les_id == 0)) {
+        les_id = 1;
+      }
+
+      if (les_id !== undefined) {
+        this.c_lesson = Number(les_id);
         if (value.slide !== undefined && Number(value.slide) < 1000) {
           this.currentSlide = Number(value.slide) - 1;
         }
 
-          ChapterListService.getLessonById(value.chapter, value.unit, value.id).then(l => {
+          ChapterListService.getLessonById(value.chapter, value.unit, les_id).then(l => {
           this.lesson = l;
           for (let i = 0; i < l.content.length; i++) {
             const e = l.content[i];
@@ -198,6 +201,9 @@ export class ViewComponent implements AfterViewInit {
 
         // }
       }
+
+      this.tmpUrl = `${value.chapter}/${value.unit}/${les_id}/`;
+      this.path = `assets/data/${this.tmpUrl}`;
     }));
   }
 

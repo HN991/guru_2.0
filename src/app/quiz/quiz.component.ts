@@ -135,10 +135,12 @@ export class QuizComponent implements OnInit, OnDestroy {
         this.unitid = value.unit;
         if (value.unit) { subPath +=  '/' + value.unit; }
 
-        if (value.id) {
-          this.lessonid = value.id;
-          ChapterListService.getLessonById(value.chapter, value.unit, value.id).then(les => this.lesson  = les);
-          if (value.id) { subPath +=  '/' + value.id; }
+        let les_id = value.id;
+        if (les_id) {
+          if (les_id == 0) les_id = 1;
+          this.lessonid = les_id;
+          ChapterListService.getLessonById(value.chapter, value.unit, les_id).then(les => this.lesson  = les);
+          if (les_id) { subPath +=  '/' + les_id; }
         }
 
         this.data.path = 'assets/data/' + subPath + '/';

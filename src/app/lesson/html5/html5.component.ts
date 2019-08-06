@@ -5,9 +5,9 @@ import { HttpClient } from '@angular/common/http';
 
 import { ContentComponentInterface, ContentDirective, ContentItem }    from '../contents';
 
-import { Script }                       from '../../services/script.service';
-import { PageService }                  from '../../services/page.service';
-import { LearningPointsService }                  from '../../services/learning-points.service';
+import { Script } from '../../services/script.service';
+import { PageService }  from '../../services/page.service';
+import { LearningPointsService }  from '../../services/learning-points.service';
 
 import * as jquery from 'jquery';
 window['jQuery'] = window['$'] = jquery;

@@ -24,6 +24,7 @@ export class PouchDBService {
     private __readonly = true;
     private _localonly = false;
     public loaded: boolean = false;
+    private _init_call: any;
 
     public static isOffline() {
         return new Promise((resolve, reject) => {
@@ -84,35 +85,48 @@ export class PouchDBService {
 
     public _init_from_dumpfile() {
         return new Promise((resolve, reject) => {
-            this.database = new Pouch(this.databaseName, {
+            /* this.database = new Pouch(this.databaseName, {
                 auto_compaction: true,
                 revs_limit: 1,
-            });
-            this.database.load(this.local).then(response => {
-                resolve(true);
-            }).catch(error => {
-                reject(false);
-            });
+            }); */
+            if (this.local != ''){
+                console.log(`loading fron local file [${this.local}]`);
+                this.database.load(this.local).then(response => {
+                    resolve(true);
+                }).catch(error => {
+                    console.log(error);
+                    reject(error);
+                });
+            } else {
+                reject(`No local db file [${this.databaseName}]`);                    
+            }
         });
     }
 
     public _init_from_jsonfile() {
         return new Promise((resolve, reject) => {
-            this.database = new Pouch(this.databaseName, {
-                auto_compaction: true,
-                revs_limit: 1,
-            });
-            this.http.get(this.json + '?' + Date.now())
-            .toPromise().then((result: any) => {
-                resolve(true);
-                this.database.load(result).then(response => {
-                    resolve(true);
-                }).catch(() => {
-                    reject(false);
+            if (this.json != ''){
+                /* this.database = new Pouch(this.databaseName, {
+                    auto_compaction: true,
+                    revs_limit: 1,
+                }); */
+                console.log(`loading fron json file [${this.json}]`);
+                this.http.get(this.json + '?' + Date.now())
+                .toPromise().then((result: any) => {
+                    this.database.load(result).then(response => {
+                        resolve(true);
+                    }).catch((error) => {
+                        console.log(error);
+                        reject(error);
+                    });
+                }).catch((error) => {
+                    console.log(error);
+                    reject(error);
                 });
-            }).catch(() => {
-                reject(false);
-            });
+            } else {
+                console.log(`No json file [${this.databaseName}]`);
+                reject(false);                    
+            }
         });
     }
 
@@ -121,64 +135,43 @@ export class PouchDBService {
             this._init_from_dumpfile().then(response => {
                 resolve(true);
             }).catch(error => {
-
                 // loading from json file
                 this._init_from_jsonfile().then(response => {
                     resolve(true);
                 }).catch(error => {
-                    reject(false);
+                    console.log(error);
+                    reject(error);
                 });
             });
         });
     }
 
-    public init() {
-        return new Promise((resolve, reject) => {
-            this._init().then(()=>{
-                this.sync(window['dbUrl'] + this.databaseName);
-                this.loaded = true;
-                resolve(true);
-            }).catch(()=>{
-                reject(false);
-            })
-        });
-    }
 
     public _init() {
         return new Promise((resolve, reject) => {
 
             // Allready loaded
-            if (PouchDBService.dbOpened[this.databaseName]) {
+            if (PouchDBService.dbOpened.hasOwnProperty(this.databaseName)) {
                 this.database = PouchDBService.dbOpened[this.databaseName];
                 resolve(true);
 
             // load and sync with online db, if error load local
-            } else if (this.local == '') {
+            /* } else if (this.local === undefined || this.local === '') {
                 this.database = new Pouch(this.databaseName);
                 this.database.load(this.local).then(() => {
                     PouchDBService.dbOpened[this.databaseName] = this.database;
-                    
-                    /* if (this.dbLocalOnly === false) {
-                        PouchDBService.isOffline().then(r => {
-                            if (r == false) {
-                                this.sync(window['dbUrl'] + this.databaseName);
-                            }
-                            resolve(true);
-                        });
-                    } else { */
-                        resolve(true);
-                    //}
-
+                    resolve(true);
                 }).catch(() => {
                     this._try_local_init().then(response => {
                         resolve(true);
                     }).catch(error => {
-                        reject(false);
+                        reject(error);
                     });
                 });
+                 */
 
             // if local file mentioned
-            } else if (this.local !== '') {
+            } else { // if (this.local !== '') {
                 this.database = new Pouch(this.databaseName, {
                     auto_compaction: true,
                     revs_limit: 1,
@@ -186,12 +179,31 @@ export class PouchDBService {
                 this._try_local_init().then(response => {
                     resolve(true);
                 }).catch(error => {
-                    reject(false);
+                    reject(error);
                 });
             }
 
         });
     }
+
+    public init() {
+        if (this._init_call) return this._init_call;
+
+        this._init_call = new Promise((resolve, reject) => {
+            this._init().then(()=>{
+                this.sync(window['dbUrl'] + this.databaseName);
+                this.loaded = true;
+                resolve(true);
+            }).catch((error)=>{
+                console.log(`Error loading [${this.databaseName}]`);
+                console.log(error);
+                reject(false);
+            })
+        });
+
+        return this._init_call;
+    }
+
 
     public fetch() {
         return this.database.allDocs({include_docs: true});
@@ -202,6 +214,8 @@ export class PouchDBService {
             this.database.get(id).then(ret => {
                 resolve(ret);
             }).catch(ret => {
+                console.log(id);
+                console.log(ret);
                 reject(ret);
             });
         })

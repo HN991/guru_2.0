@@ -209,7 +209,7 @@ export class OverlayNotepadComponent implements OnInit {
         if (lines != '') { this.lines = lines;
         } }
         this.redrawLines();
-      }, error => {
+      }).catch(error => {
         console.log(error);
       });
 

@@ -65,7 +65,7 @@ export class StructureService extends PouchDBService {
 
                 });
                 resolve(this.chapters);
-            }, error => {
+            }).catch((error) => {
                 this.http.get('assets/chapters.json?' + Date.now())
                 .toPromise().then((result: any) => {
                     this.chapters = result.chapters as Chapter[];
