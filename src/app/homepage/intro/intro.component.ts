@@ -23,7 +23,7 @@ export class IntroComponent implements OnInit {
     if (window['mobilecheck']()) {
       this.isMobile = true;
       this.layout = 'column';
-      this.image = 'intro-mobile'
+      this.image =  ''; //'intro-mobile'
     }
   }
 

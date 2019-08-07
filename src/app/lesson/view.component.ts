@@ -92,6 +92,8 @@ export class ViewComponent implements AfterViewInit {
   fsToggle = -1;
   finalslideadaptive = false;
 
+  private web_xpath:string = '';
+
   @ViewChild(ContentDirective, {static: false}) ContetnHost: ContentDirective;
 
   constructor(private http: HttpClient,
@@ -120,6 +122,8 @@ export class ViewComponent implements AfterViewInit {
         if (pageData[4] != undefined && Number(pageData[4]) < 1000) { value.page = Number(pageData[4]) - 1; }
       })
     );
+
+    this.web_xpath = window['grade'] + '_' + environment.lang + '_' + window['subject'] + "/";
 
     this.activiti_image = 'assets/images/activity_' + environment.envName + '.jpg'
   }
@@ -298,7 +302,11 @@ export class ViewComponent implements AfterViewInit {
         const sources = [];
         slide.data.url.forEach(element => {
           const elem = Object.assign({}, element);
-          elem.src = this.path + elem.src;
+          if (window['data_root'] !== undefined){
+            elem.src = window['data_root'] + this.web_xpath + this.tmpUrl + elem.src;
+          } else {
+            elem.src = this.path + elem.src;
+          }
           sources.push(elem);
         });
         this.currentModule = this.loadComponent(new ContentItem(VideoComponent, {sources: sources}));
