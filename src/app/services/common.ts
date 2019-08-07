@@ -1,4 +1,5 @@
 import { Injectable, EventEmitter } from '@angular/core';
+import { environment } from '../../environments/environment';
 
 export class Common {
   static events: EventEmitter<any> = new EventEmitter();
@@ -28,8 +29,13 @@ export class Common {
     const src = page.data.url[0].src.replace('.mp4', '');
     const li = src.lastIndexOf('/');
     const img = src.substr(li + 1, src.length - li) + '.png';
+    
+    const web_xpath = window['grade'] + '_' + environment.lang + '_' + window['subject'] + "/";
 
-    return 'assets/data/' + c_chapter + '/' + c_unit + '/' + c_lesson + '/' + img;
+    if (window['data_root'] !== undefined) 
+      return window['data_root'] + web_xpath + c_chapter + '/' + c_unit + '/' + c_lesson + '/' + img;
+    else
+      return 'assets/data/' + c_chapter + '/' + c_unit + '/' + c_lesson + '/' + img;
   }
 
   public getThumbnail(c_chapter, c_unit, c_lesson, page) {

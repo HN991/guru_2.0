@@ -65,14 +65,23 @@ export class VideoComponent implements ContentComponentInterface, OnDestroy {
   ngOnInit() {
     this.error = false;
 
-    Common.isFileExist(this.http, this.data.sources[0].src).then(() => {
+    if (window['data_root'] !== undefined){
+      this.sources = this.data.sources;
+    } else {
+      Common.isFileExist(this.http, this.data.sources[0].src).then(() => {
+        this.sources = this.data.sources;
+        this.changeRef.markForCheck();
+      })  
+    }
+
+    /* Common.isFileExist(this.http, this.data.sources[0].src).then(() => {
       this.sources = this.data.sources;
       this.startVideo();
     }).catch(() => {
       this.error = true;
       this.callBack.emit({loaded: true});
       this.changeRef.markForCheck();
-    });
+    }); */
 
     this.subscriptions.push(
       StudenttextbookDBService.studentTextBook$.subscribe(data => {
@@ -100,15 +109,15 @@ export class VideoComponent implements ContentComponentInterface, OnDestroy {
   }
 
   startVideo() {
-    const slide_view_div: HTMLDivElement = <HTMLDivElement>document.getElementsByClassName('slide-view')[0];
-    const video: HTMLVideoElement = <HTMLVideoElement>document.getElementsByTagName('video')[0];
+    //const slide_view_div: HTMLDivElement = <HTMLDivElement>document.getElementsByClassName('slide-view')[0];
+    //const video: HTMLVideoElement = <HTMLVideoElement>document.getElementsByTagName('video')[0];
 
-    video.addEventListener('loadeddata', () => {
+    /* video.addEventListener('loadeddata', () => {
       video.width = slide_view_div.clientWidth;
       video.height = slide_view_div.clientHeight;
       this.callBack.emit({loaded: true});
-    }, false);
-    this.changeRef.markForCheck();
+    }, false); */
+    //this.changeRef.markForCheck();
   }
 
   ngOnDestroy() {
@@ -140,6 +149,23 @@ export class VideoComponent implements ContentComponentInterface, OnDestroy {
 
     this.subscriptions.push(this.api.getDefaultMedia().subscriptions.play.subscribe(() => {
       // if (!this.api.fsAPI.isFullscreen) this.api.fsAPI.toggleFullscreen();
+    }));
+
+    this.subscriptions.push(this.api.getDefaultMedia().subscriptions.error.subscribe(() => {
+      this.error = true;
+      this.callBack.emit({loaded: false});
+      this.changeRef.markForCheck();
+    }));
+
+    this.subscriptions.push(this.api.getDefaultMedia().subscriptions.loadedData.subscribe(() => {
+      this.error = false;
+      this.callBack.emit({loaded: true});
+      this.changeRef.markForCheck();
+    
+        // video.width = slide_view_div.clientWidth;
+        // video.height = slide_view_div.clientHeight;
+        // this.callBack.emit({loaded: true});
+
     }));
 
 
