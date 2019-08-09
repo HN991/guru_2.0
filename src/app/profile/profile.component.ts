@@ -1,5 +1,4 @@
-import { ViewChild, Renderer, ElementRef, Component, OnInit, EventEmitter,
-  Input, Output, HostListener, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
+import { ViewChild, ElementRef, Component, OnInit, EventEmitter, Input, Output, HostListener, ChangeDetectionStrategy, ChangeDetectorRef, Renderer2 } from '@angular/core';
 import { PageService } from '../services/page.service';
 import { UserdbService } from '../services/userdb.service';
 import { User, LogginService } from '../services/loggin.service';
@@ -130,7 +129,7 @@ export class ProfileComponent implements OnInit {
     public sanitizer: DomSanitizer,
     private ng2ImgMax: Ng2ImgMaxService,
     private changeRef: ChangeDetectorRef,
-    private renderer: Renderer,
+    private renderer: Renderer2,
     public messageService: MessageService
   ) {
     if (window['mobilecheck']()) {
@@ -164,7 +163,7 @@ export class ProfileComponent implements OnInit {
 
   openFileDialog() {
     const event = new MouseEvent('click', {bubbles: true});
-    this.renderer.invokeElementMethod(this.fileInput.nativeElement, 'dispatchEvent', [event]);
+    this.fileInput.nativeElement.dispatchEvent(event);
   }
 
   onProfileImageChange(event) {
