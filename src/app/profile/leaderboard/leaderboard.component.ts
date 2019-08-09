@@ -1,6 +1,4 @@
-import { ViewChild, Renderer, ElementRef, Component, OnInit, EventEmitter,
-  ChangeDetectionStrategy, ChangeDetectorRef,
-  Input, Output } from '@angular/core';
+import { ViewChild, ElementRef, Component, OnInit, EventEmitter, ChangeDetectionStrategy, ChangeDetectorRef, Input, Output, Renderer2 } from '@angular/core';
 import { PageService } from '../../services/page.service';
 import { UserdbService } from '../../services/userdb.service';
 import { User, LogginService } from '../../services/loggin.service';
@@ -72,7 +70,7 @@ export class LeaderboardComponent implements OnInit {
     private logginService: LogginService,
     public sanitizer: DomSanitizer,
     private ng2ImgMax: Ng2ImgMaxService,
-    private renderer: Renderer
+    private renderer: Renderer2
   ) {
     ChapterListService.AllChapters().then((chaps: Chapter[]) => {
       this.chapters = chaps;
