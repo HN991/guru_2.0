@@ -18,7 +18,7 @@ import 'tinymce/plugins/table';
 import 'tinymce/plugins/paste'; */
 
 import { MessageService} from '../../services/message.service';
-import { PageService } from 'src/app/services/page.service';
+import { PageService } from '../../services/page.service';
 
 //declare var tinymce: any;
 @Component(

@@ -113,11 +113,12 @@
       <img src="assets/icons/rightOption/gotolesson.png"/></button>
 
     <button class="option-btn selected" mat-icon-button (click)="gotoShortnotes()" tapSound="lesson"
-            matTooltip="{{messageService.get('short_note')}} ">
+            matTooltip="{{messageService.get('short_note')}} " matTooltipPosition="right">
       <img src="assets/icons/rightOption/gotoshortnote.png"/></button>
 
     <button class="option-btn" mat-icon-button (click)="gotoActivitiy()" tapSound="lesson"
-            matTooltip="{{messageService.get('activity')}}"><img src="assets/icons/rightOption/gotoactiviti.png"/>
+            matTooltip="{{messageService.get('activity')}}" matTooltipPosition="right">
+            <img src="assets/icons/rightOption/gotoactiviti.png"/>
     </button>
 
   </div>

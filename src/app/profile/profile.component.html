@@ -54,13 +54,14 @@
         <div fxFlex="80" fxFlex.xs="100" class="badges div-border">
           <span class="badge" *ngFor="let chapter of chapters">
             <span *ngIf="chapter !== undefined">
-              <svg class="progressDummy" height="38" width="38">
-                <circle [id]="'circle_profile_chapter_'+chapter.id" cx="18" cy="18" r="18" fill="#CFD8DC"
+              <svg class="progressDummy" height="40" width="40">
+                <circle id="circle_profile_chapter_{{chapter.id}}" cx="18" cy="18" r="18" [fill]="chapter.knowledgeColor"
                         stroke-width="0" [attr.stroke]="chapter.knowledgeColor"
                 />
               </svg>
-              <mat-icon class="svg mat-45" [id]="'profile_chapter_'+chapter.id" [svgIcon]="'chapter_'+chapter.id"
-                        [color]="chapter.knowledgeColor"></mat-icon>
+              <!-- <mat-icon class="svg mat-45" id="assets/icons/course{{chapter.id}}.svg" svgIcon="chapter_{{chapter.id}}"
+                        [color]="chapter.knowledgeColor"></mat-icon> -->
+                <img class="svg mat-45" src="assets/icons/course{{chapter.id}}.svg"/>
             </span>
           </span>
         </div>

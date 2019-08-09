@@ -15,15 +15,18 @@
     </div>
 
     <div class="other_buttons leftBar_bottom" fxLayout="column" [ngClass]="{'mobile':isMobile}">
-      <button class="mobile_leftButton" mat-icon-button  (click)="showTags()" tapSound="lesson">
+      <button class="mobile_leftButton" mat-icon-button  (click)="showTags()" tapSound="lesson"
+        matTooltip="{{messageService.get('my_tags')}}" matTooltipPosition="left">
         <mat-icon class="primary-color left-icon">local_offer</mat-icon>
         <span *ngIf="isMobile">{{messageService.get('my_tags')}}</span>
       </button>
-      <button class="mobile_leftButton" mat-icon-button  (click)="showBookmarks()" tapSound="lesson">
+      <button class="mobile_leftButton" mat-icon-button  (click)="showBookmarks()" tapSound="lesson"
+        matTooltip="{{messageService.get('bookmarks')}}" matTooltipPosition="left">
         <mat-icon class="primary-color left-icon">bookmark</mat-icon>
         <span *ngIf="isMobile">{{messageService.get('bookmarks')}}</span>
       </button>
-      <button class="mobile_leftButton" mat-icon-button  (click)="notebook()" tapSound="lesson">
+      <button class="mobile_leftButton" mat-icon-button  (click)="notebook()" tapSound="lesson"
+        matTooltip="{{messageService.get('notes')}}" matTooltipPosition="left">
         <mat-icon class="primary-color left-icon"> insert_drive_file</mat-icon>
         <span *ngIf="isMobile">{{messageService.get('notes')}}</span>
       </button>
