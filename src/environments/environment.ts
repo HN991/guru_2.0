@@ -63,8 +63,8 @@ export const environment = {
     'no_tags' : 'ටැග්ස් කිසිවක් හමු නොවීය',
     'my_tags' : 'මගේ ටැග්ස්',
     'add_tags' : 'ටැග්ස් එක් කරන්න',
-    'bookmark' : 'පොත් සළකුණ',
-    'bookmarks' : 'පොත් සළකුණු',
+    'bookmark' : 'පොත් සලකුණ',
+    'bookmarks' : 'පොත් සලකුණු',
     'no_bookmarks' : 'පොත් සලකුණු කිසිවක් හමු නොවීය',
     'add_bookmark' : 'පොත් සළකුණු එක් කරන්න',
 

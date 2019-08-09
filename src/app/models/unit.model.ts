@@ -77,6 +77,10 @@ export class Unit {
         return new Unit(this._data.set('lessons', value));
     }
 
+    setFree(value:boolean) {
+        return new Unit(this._data.set('free', value));
+    }
+
     get free() {
         return <boolean> this._data.get('free');
     }

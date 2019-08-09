@@ -37,7 +37,7 @@ export class TagsComponent  {
       })
     );
 
-    this.pageService.updatePageTitle(this.messageService.get('my_tags'));
+    //this.pageService.updatePageTitle(this.messageService.get('my_tags'));
   }
 
   ngAfterViewInit() {

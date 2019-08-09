@@ -4,7 +4,7 @@
     <body>
       <trans-unit id="dialogParaTxt" datatype="html">
         <source>
-  පොත් සළකුණ
+  පොත් සලකුණ
 </source>
         <target/>
         <context-group purpose="location">
@@ -86,7 +86,7 @@
         <note priority="1" from="description">Tags text</note>
       </trans-unit>
       <trans-unit id="hdrSpanBkmrkTxt" datatype="html">
-        <source> පොත් සළකුණු </source>
+        <source> පොත් සලකුණු </source>
         <target/>
         <context-group purpose="location">
           <context context-type="sourcefile">app/components/header/header.component.ts</context>
@@ -464,7 +464,7 @@
         <note priority="1" from="description">Result text</note>
       </trans-unit>
       <trans-unit id="reviewCorrectAnsTxt" datatype="html">
-        <source><x id="INTERPOLATION"/> නිවැරැදී පිළිතුරු</source>
+        <source><x id="INTERPOLATION"/> නිවැරදී පිළිතුරු</source>
         <target/>
         <context-group purpose="location">
           <context context-type="sourcefile">app/quiz/review/review.component.ts</context>

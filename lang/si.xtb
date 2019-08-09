@@ -18,7 +18,7 @@
   <translation id="appTitle" meaning="Main title text">8 වසර විද්‍යාව</translation>
   <translation id="ActivateButtonTitle" meaning="Button text">සක්‍රිය කරන්න</translation>
 
-  <translation id="dialogParaTxt" desc="Dialog text" meaning="ng2.template">පොත් සළකුණ</translation>
+  <translation id="dialogParaTxt" desc="Dialog text" meaning="ng2.template">පොත් සලකුණ</translation>
   <translation id="dialogBtnTxt1" desc="Button text" meaning="ng2.template">එක් කරන්න</translation>
   <translation id="dialogBtnTxt2" desc="Button text" meaning="ng2.template">අවලංගු කරන්න</translation>
   <translation id="tagParaTxt1" desc="Tags text" meaning="ng2.template">ටැගයක් එකතු කරන්න</translation>
@@ -27,7 +27,7 @@
   <translation id="tagBtnTxt2" desc="Tags button text" meaning="ng2.template">අවලංගු කරන්න</translation>
   <translation id="stdntNtbkBtnTxt" desc="Button text" meaning="ng2.template">වසන්න</translation>
   <translation id="hdrSpanTagTxt" desc="Tags text" meaning="ng2.template">ටැග්ස්</translation>
-  <translation id="hdrSpanBkmrkTxt" desc="Bookmark text" meaning="ng2.template">පොත් සළකුණු</translation>
+  <translation id="hdrSpanBkmrkTxt" desc="Bookmark text" meaning="ng2.template">පොත් සලකුණු</translation>
   <translation id="hdrSpanNtbkTxt" desc="Notebook text" meaning="ng2.template">සටහන් පොත</translation>
   <translation id="tagsParaMytag" desc="Tags text" meaning="ng2.template">මගේ ටැග්ස්</translation>
   <translation id="introBtn" desc="Intro button text" meaning="ng2.template">පාඩම් මාලාව</translation>
@@ -67,7 +67,7 @@
   <translation id="profileParaViewRprt" desc="View report text" meaning="ng2.template">වාර්තාව බැලීමට අවශ්‍ය පාඩම තෝරන්න</translation>
   <translation id="quizResHed" desc="Result header text" meaning="ng2.template">සුහුරු පෙළ පොත මගින් ඔබට නිර්දේශනය කොට ඇති කොටස වෙත යොමු වී ඔබගේ දැනුම වර්ධනය කර ගැනීමට උනන්දු වන්න</translation>
   <translation id="quizResMarks" desc="Result text" meaning="ng2.template">ඔබේ ලකුණු :</translation>
-  <translation id="reviewCorrectAnsTxt" desc="Correct answers text" meaning="ng2.template">නිවැරැදී පිළිතුරු</translation>
+  <translation id="reviewCorrectAnsTxt" desc="Correct answers text" meaning="ng2.template">නිවැරදී පිළිතුරු</translation>
   <translation id="reviewBackBtnTxt" desc="Back button text" meaning="ng2.template">ආපසු යන්න</translation>
   <translation id="quizMainSubmitTxt" desc="Submit button text" meaning="ng2.template">තහවුරු කරන්න</translation>
   <translation id="quizMainCancelTxt" desc="Cancel button text" meaning="ng2.template">ඉවත්වන්න</translation>

@@ -91,11 +91,13 @@ export class mainDB extends PouchDBService {
                   const lessons: any = un.lessons;
                   for (let i = 0; i < lessons.length; i++) {
                     let ls: Lesson = new Lesson(lessons[i]);
+                    if (ls.free == undefined) ls.setFree(false); 
                     les = les.push(ls);
                   };
 
                   // console.log(les);
                   un = un.setLessons(les);
+                  if (un.free == undefined) un.setFree(false); 
                   units = units.push(un);
                 });
 
@@ -113,9 +115,12 @@ export class mainDB extends PouchDBService {
                       const lessons: any = un.lessons;
                       for (let i = 0; i < lessons.length; i++) {
                         let ls: Lesson = new Lesson(lessons[i]);
+                        if (ls.free == undefined) ls.setFree(false); 
                         les = les.push(ls);
                       };
                       un = un.setLessons(les);
+
+                      if (un.free == undefined) un.setFree(false); 
         
                       units = units.push(un);
                     });

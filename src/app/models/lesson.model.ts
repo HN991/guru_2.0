@@ -115,6 +115,10 @@ export class Lesson {
         return new Lesson(this._data.set('disabled', value));
     }
 
+    setFree(value:boolean) {
+        return new Lesson(this._data.set('free', value));
+    }
+    
     get free() {
         return <boolean> this._data.get('free');
     }

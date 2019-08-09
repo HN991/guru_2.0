@@ -18,6 +18,7 @@ import 'tinymce/plugins/table';
 import 'tinymce/plugins/paste'; */
 
 import { MessageService} from '../../services/message.service';
+import { PageService } from 'src/app/services/page.service';
 
 //declare var tinymce: any;
 @Component(
@@ -59,6 +60,7 @@ export class NotebookComponent {
 
     constructor(
         private userDB : UserdbService,
+        private pageService: PageService,
         private changeRef : ChangeDetectorRef,
         public messageService : MessageService
     ) {
@@ -88,6 +90,8 @@ export class NotebookComponent {
             this.chapters = chaps;
             this.changeRef.markForCheck();
         });
+
+        this.pageService.updatePageTitle(this.messageService.get('notebook'));
     }
 
     onEditorChange(ev){}

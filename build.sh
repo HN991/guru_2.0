@@ -19,4 +19,17 @@ cp "build_support/${3}/lesson_end_bg.jpg" "src/assets/images/"
 cp "build_support/${3}/login-main-background.png" "src/assets/images/"
 cp "build_support/${3}/main_bg.png" "src/assets/images/"
 
-node --max_old_space_size=8192 node_modules/@angular/cli/bin/ng build --i18nFile=lang/$lang.xtb --i18nFormat=xtb --i18nLocale=$lang --configuration=${lang} --aot=true --prod=true --base-href=./ --output-path=dist_${grade}_${lang}_${theme}
+if [ "${4}" = "debug" ]
+then
+    node --max_old_space_size=8192 node_modules/@angular/cli/bin/ng build --i18nFile=lang/$lang.xtb --i18nFormat=xtb --i18nLocale=$lang --configuration=${lang} --base-href=./ --output-path=dist_${grade}_${lang}_${theme}
+else
+    node --max_old_space_size=8192 node_modules/@angular/cli/bin/ng build --i18nFile=lang/$lang.xtb --i18nFormat=xtb --i18nLocale=$lang --configuration=${lang} --aot=true --prod=true --base-href=./ --output-path=dist_${grade}_${lang}_${theme}
+fi
+
+y='type="text/javascript"'
+
+x='type="module"'
+sed -i -e 's|'$x'|'$y'|g' "dist_${grade}_${lang}_${theme}/index.html"
+
+x='nomodule'
+sed -i -e 's|'$x'|'$y'|g' "dist_${grade}_${lang}_${theme}/index.html"

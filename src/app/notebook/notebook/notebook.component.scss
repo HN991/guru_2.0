@@ -1,3 +1,6 @@
+@import '~@angular/material/theming';
+@import "../../../mat";
+
 #notebook {
   height: calc(100% - 8px);
   overflow: hidden;
@@ -22,7 +25,7 @@
       } */
 
       &.active{
-        background-color: #ECEFF1;
+        background-color: mat-color($primary);
       }
 
       &.small {

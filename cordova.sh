@@ -17,7 +17,8 @@ access_origin='*'
 cachepath="cordova/platforms/android/assets/www";
 path="cordova/www";
 
-rel="platforms/android/app/build/outputs/apk/release"
+rel_path="platforms/android/app/build/outputs/apk/"
+rel="${rel_path}/release"
 relfile="app-release-unsigned.apk"
 relApkFile="${1}_${2}_${3}.apk"
 
@@ -37,13 +38,28 @@ echo -e "\e[1m\e[92m Building \e[0m";
 #sed -i -e 's/{{APP_NAME}}/Smart Textbook ('$i')/g' cordova/config.xml
 
 cd "cordova"
-cordova build android --release --prod
 
+rm ${rel}/${relApkFile}
 
-jarsigner -verbose -sigalg SHA1withRSA -digestalg SHA1 -keystore ${keystore} -storetype pkcs12 -storepass ${storepass} -keypass ${keypass} -tsa http://timestamp.digicert.com ${rel}/${relfile} ${alias}
+if [ "${4}" = "debug" ]
+then
 
-zipalign -v 4 ${rel}/${relfile} ${rel}/${relApkFile}
+    cordova build android
+    
+    adb install ${rel_path}/debug/app-debug.apk
 
-echo ${rel}/${relApkFile}
+else
+
+    cordova build android --release --prod
+
+    jarsigner -verbose -sigalg SHA1withRSA -digestalg SHA1 -keystore ${keystore} -storetype pkcs12 -storepass ${storepass} -keypass ${keypass} -tsa http://timestamp.digicert.com ${rel}/${relfile} ${alias}
+
+    zipalign -v 4 ${rel}/${relfile} ${rel}/${relApkFile}
+
+    echo ${rel}/${relApkFile}
+
+    adb install ${rel}/${relApkFile}
+
+fi
 
 cd ..
