@@ -84,8 +84,7 @@
     "tslib": "^1.9.0",
     "videogular2": "^6.4.0",
     "web-animations-js": "github:angular/web-animations-js#release_pr208",
-    "yuki-createjs": "0.0.3",
-    "zone.js": "~0.9.1"
+    "yuki-createjs": "0.0.3"
   },
   "devDependencies": {
     "@angular-devkit/build-angular": "^0.802.1",
