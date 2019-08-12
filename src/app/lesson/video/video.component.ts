@@ -2,7 +2,7 @@ import { Component, Input, Output, EventEmitter, ChangeDetectionStrategy, Change
   OnInit, AfterViewInit, OnDestroy, ViewChild, ElementRef } from '@angular/core';
 import 'rxjs/Rx';
 import { HttpClient } from '@angular/common/http';
-import { VgCoreModule, VgAPI, VgPlayer, VgMedia, VgEvents, VgFullscreenAPI } from 'videogular2/core';
+import { VgCoreModule, VgAPI, VgPlayer, VgMedia, VgEvents, VgFullscreenAPI } from 'videogular2/compiled/core';
 import { ContentComponentInterface }    from '../contents';
 import { StudenttextbookDBService }  from '../../services/studenttextbook.dbservice.service';
 import { MessageService }  from '../../services/message.service';

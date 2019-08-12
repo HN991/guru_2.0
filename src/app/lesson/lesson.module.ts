@@ -14,10 +14,10 @@ import { VideoComponent }       from './video/video.component';
 // import { MaterialModule }       from '@angular/material';
 import { ContentDirective }     from './contents';
 
-import { VgCoreModule }         from 'videogular2/core';
-import { VgControlsModule }     from 'videogular2/controls';
-import { VgOverlayPlayModule }  from 'videogular2/overlay-play';
-import { VgBufferingModule }    from 'videogular2/buffering';
+import { VgCoreModule }         from 'videogular2/compiled/core';
+import { VgControlsModule }     from 'videogular2/compiled/controls';
+import { VgOverlayPlayModule }  from 'videogular2/compiled/overlay-play';
+import { VgBufferingModule }    from 'videogular2/compiled/buffering';
 
 import { AdaptiveLearningService }         from '../services/adaptive-learning.service';
 

@@ -8,7 +8,7 @@ import { ImageComponent }       from './image/image.component';
 import { VideoComponent }       from './video/video.component';
 import { InteractiveComponent } from './interactive/interactive.component';
 
-import { VgFullscreenAPI } from 'videogular2/core';
+import { VgFullscreenAPI } from 'videogular2/compiled/core';
 
 const routes: Routes = [
   { path: ':chapter/:unit', component: ViewComponent },
