@@ -18,7 +18,7 @@ import { SharedModule } from './components/shared.module';
 import { DirectivesModule } from './directives/directives.module';
 
 // Components
-import { AppComponent } from './app';
+import { AppComponent } from './app.component';
 import { HeaderComponent } from './components/header/header.component';
 import { LeftBarComponent } from './components/left-bar/left-bar.component';
 import { SidebarComponent } from './components/sidebar/sidebar.component';
@@ -58,15 +58,13 @@ import { ActivateService } from './homepage/activate/activate.service';
 
 
 // Router
-import { routes } from './app.routes';
+import { AppRoutingModule } from './app-routing.module';
 
 
 @NgModule(
   {
     imports: [
-      RouterModule.forRoot(routes,
-        { enableTracing: true }
-      ),
+      AppRoutingModule,
       SharedservicesModule.forRoot(),
       // MaterialModule,
       BrowserAnimationsModule,

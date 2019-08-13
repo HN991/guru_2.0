@@ -123,6 +123,8 @@ export class LessoninfoComponent implements OnInit {
       {
         this.chapter = c;
 
+        if (c.units == undefined) this.noDataFound = true;
+
         this.isChapterFree = c.free;
 
         this.pageLodingProgress.close();
@@ -359,6 +361,8 @@ export class LessoninfoComponent implements OnInit {
         this.lessonitem.selectLesson(this.selected_lesson);
         this.lessonitem.changeRef.markForCheck();
       } */
+    }).catch(()=>{
+      this.pageLodingProgress.close();
     })
   }
 

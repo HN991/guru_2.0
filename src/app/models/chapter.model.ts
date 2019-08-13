@@ -118,7 +118,8 @@ export class Chapter {
     }
 
     setUnits(value: List<Unit>) {
-        return new Chapter(this._data.set('units', value));
+        const c = this._data.set('units', value);
+        return new Chapter(c);
     }
 
     get units() {

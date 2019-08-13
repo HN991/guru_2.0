@@ -1,31 +1,23 @@
 import { Component, OnInit, OnDestroy, Input, Output, EventEmitter, ViewChild,
 ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
-import { Router, ActivatedRoute, ActivatedRouteSnapshot, RouterStateSnapshot,
-   Params, NavigationStart } from '@angular/router';
-import { DomSanitizer } from '@angular/platform-browser';
+import { Router, Params, ActivatedRoute} from '@angular/router';
 import { ChapterListService, mainDB } from '../services/coursedb.service';
 import { PageService } from '../services/page.service';
 import { UserdbService } from '../services/userdb.service';
 import { AlertService } from '../services/alert/alert.service';
-import { IconService } from '../services/icon.service';
 import { Common } from '../services/common';
 import { AdaptiveLearningService } from '../services/adaptive-learning.service';
 import { MessageService } from '../services/message.service';
 import { QuizHeaderComponent } from './header/header.component';
 import { FooterComponent } from './footer/footer.component';
 import { QuizViewComponent } from './view/view.component';
-import { QuizResultComponent } from './result/result.component';
 import { ReviewComponent } from './review/review.component';
 
-import { MCQService } from './mcq/services/mcq.service';
 import { ChapterQuestionBankService, Question } from '../services/chapter-question-bank.service';
 
 import { EndComponent } from '../lesson/dialogs/end/end.component';
 import { LearningPointsService } from '../services/learning-points.service';
-import { Unit } from '../models/unit.model';
 import { Lesson } from '../models/lesson.model';
-import { Observable } from 'rxjs';
-import { environment } from '../../environments/environment';
 import { HttpClient } from '@angular/common/http';
 
 @Component({
@@ -99,10 +91,6 @@ export class QuizComponent implements OnInit, OnDestroy {
 
   constructor(
       private changeRef: ChangeDetectorRef,
-      private sanitizer: DomSanitizer,
-      private iconService: IconService,
-      private mcqService: MCQService,
-      private adaptiveLearningService: AdaptiveLearningService,
       private route: ActivatedRoute,
       private pageService: PageService,
       private router: Router,

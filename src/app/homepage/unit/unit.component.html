@@ -1,6 +1,6 @@
 <div class="home-lessoninfo" fxLayout="column">
 
-  <div fxLayout="row" [@fadeInOut] class="header_btnrow" *ngIf="chapter && chapter.units">
+  <div fxLayout="row" [@fadeInOut] class="header_btnrow" *ngIf="chapter && chapter.units !== undefined">
     <button mat-button class="subject_btn" *ngFor="let unit of chapter.units; let i = index" [ngClass]="{'active': unit_id == unit.id}"
             (click)="unitSelect(unit.id)">
       <img src="assets/icons/course{{chapter.id}}.svg"/>

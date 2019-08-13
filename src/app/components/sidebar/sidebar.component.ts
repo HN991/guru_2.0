@@ -1,14 +1,10 @@
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, AfterViewInit, OnInit, Input, Output, ViewChild, EventEmitter, OnDestroy } from '@angular/core';
-import { Router, ActivatedRoute, Params } from '@angular/router';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, AfterViewInit, Input, Output, ViewChild, EventEmitter } from '@angular/core';
+import { Router } from '@angular/router';
 import { ChapterListService } from '../../services/coursedb.service';
-import { IconService } from '../../services/icon.service';
 import { PageService } from '../../services/page.service';
-import { LogginService } from '../../services/loggin.service';
-//import { TdExpansionPanelComponent } from '@covalent/core';
 import { MatExpansionPanel } from '@angular/material/expansion';
 import { List } from 'immutable';
 import { Chapter } from '../../models/chapter.model';
-import { Unit } from '../../models/unit.model';
 import { ItemListComponent } from './item-list/item-list.component';
 import { MessageService } from '../../services/message.service';
 
@@ -36,9 +32,7 @@ export class SidebarComponent implements AfterViewInit {
 
   constructor(
     private pageService: PageService,
-    private route: ActivatedRoute,
     private router: Router,
-    private iconService: IconService,
     private changeRef: ChangeDetectorRef,
     public messageService: MessageService
     ) {

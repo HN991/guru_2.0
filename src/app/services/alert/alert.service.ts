@@ -20,6 +20,10 @@ export class AlertService {
 
   private static _progressDialogRef: MatDialogRef<any>;
 
+  constructor(private _dialog: MatDialog , public messageService: MessageService) {
+    AlertService.dialog = this._dialog;
+  }
+  
   static info(title: string, message: string, buttons: Array<string> = [AlertService.BTN_OK, AlertService.BTN_CANCEL]) {
     return this.popup(title, message, this.ICON_INFO, buttons);
   }
@@ -31,7 +35,6 @@ export class AlertService {
   static alert(title: string, message: string, buttons: Array<string> = [AlertService.BTN_OK]) {
     return this.popup(title, message, this.ICON_WARNING, buttons);
   }
-
 
   private static popup(title: string, message: string, icon: string = 'info', buttons: Array<string> = [AlertService.BTN_OK, AlertService.BTN_CANCEL]) {
     return new Promise((resolve, reject) => {
@@ -70,12 +73,6 @@ export class AlertService {
   public static updateProgress(value) {
     this._progressDialogRef.componentInstance.value = value;
   }
-
-  constructor(private _dialog: MatDialog , public messageService: MessageService) {
-    AlertService.dialog = this._dialog;
-  }
-
-
 
 }
 

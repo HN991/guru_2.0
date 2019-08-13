@@ -21,9 +21,9 @@ cp "build_support/${3}/main_bg.png" "src/assets/images/"
 
 if [ "${4}" = "debug" ]
 then
-    node --max_old_space_size=8192 node_modules/@angular/cli/bin/ng build --i18nFile=lang/$lang.xtb --i18nFormat=xtb --i18nLocale=$lang --configuration=${lang} --base-href=./ --output-path=dist_${grade}_${lang}_${theme}
+    node --max_old_space_size=8192 node_modules/@angular/cli/bin/ng build --i18nFile=lang/$lang.xtb --i18nFormat=xtb --i18nLocale=$lang --configuration=${lang} --base-href=./ --output-path=dist_${grade}_${lang}_${theme} --build-optimizer=false
 else
-    node --max_old_space_size=8192 node_modules/@angular/cli/bin/ng build --i18nFile=lang/$lang.xtb --i18nFormat=xtb --i18nLocale=$lang --configuration=${lang} --aot=true --prod=true --base-href=./ --output-path=dist_${grade}_${lang}_${theme}
+    node --max_old_space_size=8192 node_modules/@angular/cli/bin/ng build --i18nFile=lang/$lang.xtb --i18nFormat=xtb --i18nLocale=$lang --configuration=${lang} --base-href=./ --output-path=dist_${grade}_${lang}_${theme} --build-optimizer=false --prod=true --aot=false # --aot=true 
 fi
 
 y='type="text/javascript"'

@@ -8,7 +8,8 @@ import { TextbookComponent }   from './textbook.component';
 import { TextbookService }   from '../services/textbook.service';
 import { SharedservicesModule }   from '../services/sharedservices.module';
 import { DirectivesModule } from '../directives/directives.module';
-import { MatDialogModule, MatSidenavModule, MatListModule, MatInputModule, MatOptionModule, MatToolbarModule, MatIconModule, MatButtonModule, MatButtonToggleModule, MatGridListModule, MatCheckboxModule, MatCardModule, MatTooltipModule, MatSelectModule, MatExpansionModule, MatProgressSpinnerModule, MatSnackBarModule, MatFormFieldModule, MatProgressBarModule } from '@angular/material';
+import { MatButtonToggleModule, MatSelectModule, MatButtonModule, MatOptionModule, MatIconModule, MatProgressSpinnerModule, MatTooltipModule } from '@angular/material';
+
 import { FormsModule } from '@angular/forms';
 
 @NgModule({
@@ -16,26 +17,16 @@ import { FormsModule } from '@angular/forms';
     CommonModule,
     FlexLayoutModule,
     SharedservicesModule,
-    // MaterialModule,
-      MatDialogModule,
-      MatSidenavModule, 
-      MatListModule, 
-      MatInputModule, 
-      MatOptionModule, 
-      MatToolbarModule, 
-      MatIconModule, 
-      MatButtonModule, 
-      MatButtonToggleModule, 
-      MatGridListModule, 
-      MatCheckboxModule, 
-      MatCardModule,
-      MatTooltipModule,
-      MatSelectModule,
-      MatExpansionModule,
-      MatProgressSpinnerModule,
-      MatSnackBarModule,
-      MatFormFieldModule,
-      MatProgressBarModule,
+    
+    MatOptionModule, 
+    MatIconModule, 
+    MatButtonModule, 
+    MatButtonToggleModule, 
+    MatSelectModule,
+    MatProgressSpinnerModule,
+    MatTooltipModule,
+    MatButtonModule,
+      
     TextbookRoutingModule,
     DirectivesModule,
     FormsModule

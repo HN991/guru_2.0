@@ -60,7 +60,7 @@ export class mainDB extends PouchDBService {
     this.init();
   }
 
-  init(){    
+  init(){
     if (this._init_call_1) return this._init_call_1;
 
     this._init_call_1 = new Promise((resolve, reject) => {
@@ -101,7 +101,7 @@ export class mainDB extends PouchDBService {
                   units = units.push(un);
                 });
 
-                ch.setUnits(units);
+                ch = ch.setUnits(units);
                 tmp = tmp.push(ch);      
                 resolve(true);
               }).catch(error => {
@@ -125,12 +125,12 @@ export class mainDB extends PouchDBService {
                       units = units.push(un);
                     });
         
-                    ch.setUnits(units);
+                    ch = ch.setUnits(units);
                     tmp = tmp.push(ch);
                     resolve(true);
                   }).catch(r => {
                     console.log(r);
-                    ch.setUnits(List<Unit>());
+                    ch = ch.setUnits(List<Unit>());
                     tmp = tmp.push(ch);
                     resolve(true);
                   });
@@ -239,21 +239,12 @@ export class ChaptersDBService {
   public getAllChapters() {
     return new Promise < any > ((resolve, reject) => {
       if (ChaptersDBService.chapters) {
-        resolve(this.order_chapters(ChaptersDBService.chapters));
+        resolve(this.reorder(ChaptersDBService.chapters));
       } else {
         this._mainDBService.getInstance().then((inst: mainDB) => {
           ChaptersDBService.chapters = inst.chapters;
-          resolve(this.order_chapters(ChaptersDBService.chapters));
+          resolve(ChaptersDBService.chapters);
         });
-        /* .then((inst: mainDB) => {
-          let tmp = List<Chapter>();
-          inst.get('chapters')
-            .then((result: any) => {
-              resolve(this._allChapters(tmp, result));
-            }, error => {
-              
-            })
-        }) */
       }
     });
   }
@@ -265,15 +256,15 @@ export class ChaptersDBService {
       ch = ch.setKnowledgeColor('#cccccc');
       tmp = tmp.push(ch);
     });
-    ChaptersDBService.chapters = this.order_chapters(tmp);
+    ChaptersDBService.chapters = this.reorder(tmp);
     return ChaptersDBService.chapters;
   }
 
-  private order_chapters(chaps: any) {
+  private reorder(chaps: any) {
     return chaps.sort((a: any, b: any) => {
-      if (a < b) {
+      if (a.id < b.id) {
         return -1;
-      } else if (a > b) {
+      } else if (a.id > b.id) {
         return 1;
       } else {
         return 0;
@@ -404,24 +395,20 @@ export class ChapterListService {
 
   static AllChapters() {
     return new Promise((resolve, reject) => {
-
-			setTimeout(() => {
-
+			/* setTimeout(() => {
 				if (this._db === undefined) {
-
           this.AllChapters().then(r => {
             resolve(r);
-
-          })
-
+          });
 				} else {
           console.log(this._db)
-
           resolve(this._db);
-
         }
-
-			}, 100)
+			}, 100); */
+      this.chapterDB.getAllChapters().then((r)=>{
+        this._db = r;
+        resolve(this._db);
+      });
     });
   }
 

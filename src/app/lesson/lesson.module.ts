@@ -35,9 +35,10 @@ import { StudenttextbookComponent } from '../notebook/studenttextbook/studenttex
 
 import { DirectivesModule } from '../directives/directives.module';
 import { OverlayNotepadComponent } from './overlay-notepad/overlay-notepad.component';
-import { MatDialogModule, MatSidenavModule, MatListModule, MatInputModule, MatOptionModule, MatToolbarModule, MatIconModule, MatButtonModule, MatButtonToggleModule, MatGridListModule, MatCheckboxModule, MatCardModule, MatTooltipModule, MatSelectModule, MatExpansionModule, MatProgressSpinnerModule, MatSnackBarModule, MatFormFieldModule, MatProgressBarModule, MatChipsModule } from '@angular/material';
-import { SharedModule } from '../components/shared.module';
 
+import { MatIconModule, MatButtonModule, MatFormFieldModule, MatCardModule, MatGridListModule, MatCheckboxModule, MatProgressSpinnerModule, MatTooltipModule, MatChipsModule} from '@angular/material';
+
+import { SharedModule } from '../components/shared.module';
 
 @NgModule({
   imports: [
@@ -46,28 +47,19 @@ import { SharedModule } from '../components/shared.module';
     EditorModule,
     FormsModule,
     // MaterialModule,
-      MatDialogModule,
-      FlexLayoutModule,
-      MatSidenavModule,
-      MatListModule,
-      MatInputModule,
-      MatOptionModule,
-      MatToolbarModule,
-      MatIconModule,
-      MatButtonModule,
-      MatButtonToggleModule,
-      MatGridListModule,
-      MatCheckboxModule,
-      MatCardModule,
-      MatTooltipModule,
-      MatSelectModule,
-      MatExpansionModule,
-      MatProgressSpinnerModule,
-      MatSnackBarModule,
-      MatFormFieldModule,
-      MatProgressBarModule,
-      MatChipsModule,
-
+    FlexLayoutModule,
+    
+    MatIconModule,
+    MatGridListModule,
+    MatCheckboxModule,
+    MatButtonModule,
+    MatCardModule,
+    MatFormFieldModule,
+    MatProgressSpinnerModule,
+    MatTooltipModule,
+    MatChipsModule,
+    MatButtonModule,
+    
     VgCoreModule,
     VgControlsModule,
     VgOverlayPlayModule,
@@ -106,7 +98,6 @@ import { SharedModule } from '../components/shared.module';
     ShortAnswerComponent,
     StudenttextbookComponent,
     OverlayNotepadComponent
-
   ],
   providers: [
     AdaptiveLearningService,

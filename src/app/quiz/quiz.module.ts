@@ -1,8 +1,6 @@
-import {NgModule, Injectable} from '@angular/core';
-import {RouterModule, CanDeactivate, ActivatedRouteSnapshot, RouterStateSnapshot} from '@angular/router';
-import {CommonModule} from '@angular/common';
+import { NgModule } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { FlexLayoutModule } from '@angular/flex-layout';
-// import { MaterialModule }       from '@angular/material';
 
 import {QuizRoutingModule} from './quiz.routing.module';
 import {DeactivateGuardService} from './can-deactivate-guard.service';
@@ -21,50 +19,27 @@ import {DirectivesModule} from '../directives/directives.module';
 import {AdaptiveLearningService} from '../services/adaptive-learning.service';
 import {
   MatDialogModule,
-  MatSidenavModule,
-  MatListModule,
-  MatInputModule,
-  MatOptionModule,
-  MatToolbarModule,
   MatIconModule,
-  MatButtonModule,
-  MatButtonToggleModule,
-  MatGridListModule,
-  MatCheckboxModule,
-  MatCardModule,
-  MatTooltipModule,
-  MatSelectModule,
-  MatExpansionModule,
   MatProgressSpinnerModule,
-  MatSnackBarModule,
-  MatFormFieldModule,
+  MatToolbarModule,
   MatSlideToggleModule,
-  MatProgressBarModule,
+  MatCardModule,
+  MatCheckboxModule,
+  MatTooltipModule,
+  MatButtonModule,
 } from '@angular/material';
 
 @NgModule({
   imports: [
     CommonModule,
-    // MaterialModule,
     MatDialogModule,
-    MatSidenavModule,
-    MatListModule,
-    MatInputModule,
-    MatOptionModule,
     MatToolbarModule,
     MatIconModule,
-    MatButtonModule,
-    MatButtonToggleModule,
-    MatGridListModule,
     MatCheckboxModule,
     MatCardModule,
-    MatTooltipModule,
-    MatSelectModule,
-    MatExpansionModule,
     MatProgressSpinnerModule,
-    MatSnackBarModule,
-    MatFormFieldModule,
-    MatProgressBarModule,
+    MatTooltipModule,
+    MatButtonModule,
     FlexLayoutModule,
     QuizRoutingModule,
     DialogsModule,
@@ -84,7 +59,6 @@ import {
   providers: [
     MCQService,
     AdaptiveLearningService,
-    // QuizComponent,
     DeactivateGuardService
   ]
 })

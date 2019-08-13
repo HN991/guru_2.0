@@ -1,7 +1,6 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HomepageRoutingModule } from './homepage-routing.module';
-// import { MaterialModule } from '@angular/material';
 import { FlexLayoutModule } from '@angular/flex-layout';
 
 import { IconService } from '../services/icon.service';
@@ -19,8 +18,7 @@ import { ActivateService } from './activate/activate.service';
 
 import { HttpClientModule } from '@angular/common/http';
 
-import { MatInputModule, MatIconModule, MatButtonModule, MatButtonToggleModule, MatTooltipModule, MatFormFieldModule, MatCheckboxModule, MatCardModule, MatGridListModule, MatExpansionModule } from '@angular/material';
-import { AppModule } from '../app.module';
+import { MatDialogModule, MatIconModule, MatFormFieldModule, MatCardModule, MatGridListModule, MatCheckboxModule, MatTooltipModule, MatButtonModule } from '@angular/material';
 import { SharedModule } from '../components/shared.module';
 
 @NgModule({
@@ -28,18 +26,15 @@ import { SharedModule } from '../components/shared.module';
     CommonModule,
     HomepageRoutingModule,
     DirectivesModule,
-    // MaterialModule,
     FlexLayoutModule,
-    MatButtonModule,
-    MatButtonToggleModule,
-    MatTooltipModule,
+    MatDialogModule, 
     MatIconModule,
-    MatInputModule,
     MatFormFieldModule,
     MatCheckboxModule,
     MatCardModule,
+    MatButtonModule,
     MatGridListModule,
-    MatExpansionModule,
+    MatTooltipModule,
     HttpClientModule,
     SharedModule,
   ],
