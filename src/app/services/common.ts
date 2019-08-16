@@ -28,7 +28,7 @@ export class Common {
   public static getThumbnail(c_chapter, c_unit, c_lesson, page) {
     const src = page.data.url[0].src.replace('.mp4', '');
     const li = src.lastIndexOf('/');
-    const img = src.substr(li + 1, src.length - li) + '.png';
+    const img = src.substr(li + 1, src.length - li) + '.jpg';
     
     const web_xpath = window['grade'] + '_' + environment.lang + '_' + window['subject'] + "/";
 

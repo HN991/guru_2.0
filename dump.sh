@@ -5,8 +5,8 @@ lang=$2
 theme=$3
 
 #server="http://52.187.24.214:5984";
-#server="http://172.16.16.4:5984";
-server="https://couchdb.headstartcloud.com";
+server="http://172.16.16.4:5984";
+#server="https://couchdb.headstartcloud.com";
 echo "Dump using ${server}";
 
 rm -rf "src/assets/db/*"

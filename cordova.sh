@@ -3,6 +3,7 @@
 echo "Create apk"
 
 data_dest="/media/dananjaya/Projects/stb-guru/data_to_build/${1}_${2}_${3}"
+video_dest="/media/dananjaya/Projects/stb-guru/converted_video_data/${1}_${2}_${3}"
 
 # apk settings
 dest_apk="${dest}${1}_${2}_${3}/apk/"
@@ -14,7 +15,7 @@ storepass='Learn_123'
 keypass='Learn_123'
 access_origin='*'
 
-cachepath="cordova/platforms/android/assets/www";
+cachepath="cordova/platforms/android/app/src/main/assets/www";
 path="cordova/www";
 
 rel_path="platforms/android/app/build/outputs/apk/"
@@ -22,15 +23,14 @@ rel="${rel_path}/release"
 relfile="app-release-unsigned.apk"
 relApkFile="${1}_${2}_${3}.apk"
 
+echo -e "\e[1m\e[92m Reseting app cache \e[0m";
 # reseting app cache
 rm $cachepath/* -rf
 rm $path/* -rf
 
-cp -r "dist_${1}_${2}_${3}/"* "${path}/"
-cp -r "${data_dest}/data" "${path}/assets/"
-cp -r "${data_dest}/question" "${path}/assets/"
-cp -r "${data_dest}/shortnotes" "${path}/assets/"
-cp -r "${data_dest}/images/quiz" "${path}/assets/images"
+rsync -rav "dist_${1}_${2}_${3}/" "${path}/"
+rsync -rav "${data_dest}/" "${path}/assets/"
+#rsync -rav "${video_dest}/data" "${path}/assets/"
 
 echo -e "\e[1m\e[92m Building \e[0m";
 #cp cordova/config.xml.tmpl cordova/config.xml
@@ -56,7 +56,7 @@ else
 
     zipalign -v 4 ${rel}/${relfile} ${rel}/${relApkFile}
 
-    echo ${rel}/${relApkFile}
+    echo "cordova/${rel}/${relApkFile}"
 
     adb install ${rel}/${relApkFile}
 
