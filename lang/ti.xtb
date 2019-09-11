@@ -16,7 +16,7 @@
 ]>
 <translationbundle lang="ta">
   <translation id="appTitle" meaning="Main title text">Textbook</translation>
-  <translation id="mainHeaderTxt" meaning="Main header text">முதல் Smart Textbook இடம் வரவேற்கிறோம்</translation>
+  <translation id="mainHeaderTxt" meaning="Main header text">முதல் Guru Text Book இடம் வரவேற்கிறோம்</translation>
 
   <translation id="dialogParaTxt" desc="Dialog text" meaning="ng2.template">நூல் பக்க அடையாளம்</translation>
   <translation id="dialogBtnTxt1" desc="Button text" meaning="ng2.template">சேர்க்கவும்</translation>

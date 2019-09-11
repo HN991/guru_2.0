@@ -147,7 +147,7 @@ export const environment = {
     'previous_question' : 'Previous Question',
     'next_question' : 'Next Question',
 
-    'improve_your_knowledge' : 'Refer the section, you have been recommended by the Smart Textbook and improve your knowledge.',
+    'improve_your_knowledge' : 'Refer the section, you have been recommended by the Guru Text Book and improve your knowledge.',
     'your_marks' : 'Your Marks',
 
     'show' : 'Show',

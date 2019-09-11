@@ -35,7 +35,7 @@ rsync -rav "${data_dest}/" "${path}/assets/"
 echo -e "\e[1m\e[92m Building \e[0m";
 #cp cordova/config.xml.tmpl cordova/config.xml
 #sed -i -e 's/{{APP_ID}}/com.headstart.smarttextbook.'$i'/g' cordova/config.xml
-#sed -i -e 's/{{APP_NAME}}/Smart Textbook ('$i')/g' cordova/config.xml
+#sed -i -e 's/{{APP_NAME}}/Guru Text Book ('$i')/g' cordova/config.xml
 
 cd "cordova"
 

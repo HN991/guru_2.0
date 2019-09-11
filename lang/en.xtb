@@ -65,13 +65,13 @@
   <translation id="profileParaLsn" desc="Profile my lesson text" meaning="ng2.template">My Lessons</translation>
   <translation id="profileParaRprt" desc="Profile report text" meaning="ng2.template">Report</translation>
   <translation id="profileParaViewRprt" desc="View report text" meaning="ng2.template">Select the lesson to view the report</translation>
-  <translation id="quizResHed" desc="Result header text" meaning="ng2.template">Refer the section, you have been recommended by the Smart Textbook and improve your knowledge</translation>
+  <translation id="quizResHed" desc="Result header text" meaning="ng2.template">Refer the section, you have been recommended by the Guru Text Book and improve your knowledge</translation>
   <translation id="quizResMarks" desc="Result text" meaning="ng2.template">Your Marks</translation>
   <translation id="reviewCorrectAnsTxt" desc="Correct answers text" meaning="ng2.template">Correct Answers</translation>
   <translation id="reviewBackBtnTxt" desc="Back button text" meaning="ng2.template">Back</translation>
   <translation id="quizMainSubmitTxt" desc="Submit button text" meaning="ng2.template">Confirm</translation>
   <translation id="quizMainCancelTxt" desc="Cancel button text" meaning="ng2.template">Quit</translation>
-  <translation id="quizMainHed" desc="Result header text" meaning="ng2.template">Refer the section, you have been recommended by the Smart Textbook and improve your knowledge</translation>
+  <translation id="quizMainHed" desc="Result header text" meaning="ng2.template">Refer the section, you have been recommended by the Guru Text Book and improve your knowledge</translation>
   <translation id="quizMainParaRes" desc="Result header text" meaning="ng2.template">Your Marks</translation>
   <translation id="quizMainRvwTxt" desc="Review button text" meaning="ng2.template">Summery</translation>
   <translation id="quizMcqBtn1" desc="Quiz button text" meaning="ng2.template">Show Answer</translation>

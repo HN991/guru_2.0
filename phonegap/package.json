@@ -1,7 +1,7 @@
 {
   "name": "com.headstart.smarttextbook",
   "version": "0.1.0",
-  "displayName": "Smart Text Book (R1)",
+  "displayName": "Guru Text Book (R1)",
   "cordova": {
     "platforms": [
       "android"
