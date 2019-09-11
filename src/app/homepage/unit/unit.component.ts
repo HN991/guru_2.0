@@ -89,6 +89,7 @@ export class LessoninfoComponent implements OnInit {
     private userDB: UserdbService,
     private changeRef: ChangeDetectorRef,
     private learningPointsService: LearningPointsService,
+    private chapterListService: ChapterListService,
     public messageService: MessageService,
     private _mainDBService: mainDBService,
     public dialog: MatDialog,
@@ -146,9 +147,8 @@ export class LessoninfoComponent implements OnInit {
         if (this.settings[`selectedUnit_${this.chapter_id}`] != undefined) {
           this.unit_id = this.settings[`selectedUnit_${this.chapter_id}`];
           this.unitSelect(this.unit_id);
-        } 
-        else 
-        if (value.id) this.unitSelect(value.id);
+        } else if (value.id) this.unitSelect(value.id);
+
       }).catch(()=>{
         if (value.id) this.unitSelect(value.id);
       });
@@ -361,6 +361,7 @@ export class LessoninfoComponent implements OnInit {
         this.lessonitem.selectLesson(this.selected_lesson);
         this.lessonitem.changeRef.markForCheck();
       } */
+
     }).catch(()=>{
       this.pageLodingProgress.close();
     })

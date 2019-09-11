@@ -313,7 +313,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
     window['resolveLocalFileSystemURL'](
     fileUri,
     (fileEntry) => {
-      const parentEntry = this.storageLocation + 'Download';
+      const parentEntry:any = this.storageLocation + 'Download';
       fileEntry.copyTo(parentEntry, 'newFile.pdf', () => {
         console.log('File downloaded');
       },
@@ -681,20 +681,18 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
       y: Math.round(y * this.scaleY)
     }
 
-    this.ctx.quadraticCurveTo(
-      this.prev_scaled.x , this.prev_scaled.y,
-      scaled.x, scaled.y
-    );
+    this.ctx.quadraticCurveTo(this.prev_scaled.x, this.prev_scaled.y, scaled.x, scaled.y);
 
     this.points.push({ x: x, y: y});
 
-    this.prev.x = x;
-    this.prev.y = y;
+    //this.prev.x = x;
+    //this.prev.y = y;
+    this.prev = { x: x, y: y};
     this.prev_scaled = scaled;
 
     this.ctx.stroke();
-
   }
+
   canvasMouseup(e) {
     if (this.scrollable) {
       this.curDown = false;
@@ -702,9 +700,11 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
     }
     this.isDrawing = false;
     this.points = [];
+    this.ctx.moveTo(this.prev_scaled.x, this.prev_scaled.y);
     this.ctx.closePath();
     this.save();
   }
+  
   getMousePos(canvas, evt) {
     const rect = canvas.getBoundingClientRect();
     return {

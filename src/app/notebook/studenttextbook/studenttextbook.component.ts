@@ -80,7 +80,6 @@ export class StudenttextbookComponent implements OnInit {
       toolbar: 'bold italic | fontselect fontsizeselect | styleselect | alignleft aligncenter alignright alignjustify | outdent indent | bullist numlist | undo redo',
       menubar: false,
       statusbar: false,
-      skin_url: (window['www_root']+"/assets/tinyMCE/stb"), 
       height: "100%",
       max_height: "100%",
       /* setup: (editor) => {
@@ -90,6 +89,11 @@ export class StudenttextbookComponent implements OnInit {
         });
       } */
     };
+
+    let w:any = window;
+    if (!w.cordova){
+      this.editorInit.skin_url = (window['www_root']+"/assets/tinyMCE/stb");
+    }
 
     const id: string = 'notebook_' + this.chapter + '_' + this.units + '_' + this.lesson;
     const bg: HTMLDivElement = <HTMLDivElement>document.getElementById('view');

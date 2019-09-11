@@ -85,10 +85,6 @@ export class PouchDBService {
 
     public _init_from_dumpfile() {
         return new Promise((resolve, reject) => {
-            /* this.database = new Pouch(this.databaseName, {
-                auto_compaction: true,
-                revs_limit: 1,
-            }); */
             if (this.local != ''){
                 console.log(`loading fron local file [${this.local}]`);
                 this.database.load(this.local).then(response => {
@@ -106,10 +102,6 @@ export class PouchDBService {
     public _init_from_jsonfile() {
         return new Promise((resolve, reject) => {
             if (this.json != ''){
-                /* this.database = new Pouch(this.databaseName, {
-                    auto_compaction: true,
-                    revs_limit: 1,
-                }); */
                 console.log(`loading fron json file [${this.json}]`);
                 this.http.get(this.json + '?' + Date.now())
                 .toPromise().then((result: any) => {
@@ -136,12 +128,16 @@ export class PouchDBService {
                 resolve(true);
             }).catch(error => {
                 // loading from json file
-                this._init_from_jsonfile().then(response => {
-                    resolve(true);
-                }).catch(error => {
-                    console.log(error);
+                if (this.json != ''){
+                    this._init_from_jsonfile().then(response => {
+                        resolve(true);
+                    }).catch(error => {
+                        console.log(error);
+                        reject(error);
+                    });
+                } else {
                     reject(error);
-                });
+                }
             });
         });
     }
@@ -195,9 +191,14 @@ export class PouchDBService {
                 this.loaded = true;
                 resolve(true);
             }).catch((error)=>{
-                console.log(`Error loading [${this.databaseName}]`);
-                console.log(error);
-                reject(false);
+                this.sync(window['dbUrl'] + this.databaseName).then(()=>{
+                    this.loaded = true;
+                    resolve(true);
+                }).catch(()=>{
+                    console.log(`Error loading [${this.databaseName}]`);
+                    console.log(error);
+                    reject(error);
+                });
             })
         });
 
@@ -280,29 +281,37 @@ export class PouchDBService {
         });
     } */
 
-
-
     public sync(remote: string) {
         PouchDBService.dbCount++;
         // console.log('DB Opened : ' + PouchDBService.dbCount);
         const remoteDatabase = new Pouch(remote, this.databaseOptions);
-        if (this.__readonly) {
-            console.info('Replicate : ' + this.databaseName);
-            this.database.replicate.from(remoteDatabase, {live: false})
-            .then(response => {
-                // console.log(response);
-            })
-            .catch(error => {
-                // console.log(error);
-            })
-        } else {
-            console.info('Sync : ' + this.databaseName);
-            this.database.sync(remoteDatabase, {
-                live: true
-            }).on('change', change => {
-                this.listener.emit(change);
-            });
-        }
+        return new Promise((resolve, reject) => {
+            if (this.__readonly) {
+                console.info('Replicate : ' + this.databaseName);
+                this.database.replicate.from(remoteDatabase, {live: false})
+                .then(response => {
+                    // console.log(response);
+                    resolve(response);
+                })
+                .catch(error => {
+                    // console.log(error);
+                    reject(error);
+                })
+            } else {
+                console.info('Sync : ' + this.databaseName);
+                this.database.sync(remoteDatabase, {
+                    live: true
+                }).on('change', change => {
+                    this.listener.emit(change);
+                }).on('complete', function () {
+                    // yay, we're done!
+                    resolve('sync started');
+                }).on('error', function (err) {
+                    reject(err);
+                    // boo, something went wrong!
+                });
+            }
+        });
     }
 
     public guestUserSync() {

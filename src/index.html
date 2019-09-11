@@ -32,7 +32,7 @@
 
     var loc = window.location.toString().split('/')
     loc.pop();
-    window['www_root'] = loc.join('/');
+    window['www_root'] = location.origin; //loc.join('/');
     console.log(window['www_root']);
 
     window.addEventListener('load', function() {

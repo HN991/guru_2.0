@@ -42,6 +42,7 @@ export class HomeComponent implements AfterViewInit {
     private userDB: UserdbService,
     private learningPointsService: LearningPointsService,
     private changeDetectorRef: ChangeDetectorRef,
+    private chapterListService: ChapterListService,
     public messageService: MessageService
   ) {
 
@@ -61,8 +62,13 @@ export class HomeComponent implements AfterViewInit {
             this.changeDetectorRef.markForCheck();
           //});
         }
-      })
+      });
       
+      this.chapterListService.reBuildKnowledgeMaps();
+      
+    }).catch(()=>{
+      AlertService.alert('Error', 'Error loading data.');
+      this.pageLodingProgress.close();
     });
 
   }

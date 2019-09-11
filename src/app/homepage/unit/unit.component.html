@@ -10,8 +10,8 @@
 
 
   <mat-card class="main-card" fxFlex *ngIf="noDataFound == false">
-    <div fxLayout="row">
-      <div fxFlex="50" fxFlex.sm="70" fxFlex.xs="65" [@openClose]="isOpenUnit ? 'open' : 'closed'">
+    <div fxLayout="row" class='mcard'>
+      <div class="leftside" fxFlex="50" fxFlex.sm="70" fxFlex.xs="65" [@openClose]="isOpenUnit ? 'open' : 'closed'">
 
         <!-- <button mat-raised-button class="optionBtn" *ngIf="data"
                 (click)="lessonExam()" tapSound="button">

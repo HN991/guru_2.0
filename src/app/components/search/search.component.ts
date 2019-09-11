@@ -55,6 +55,9 @@ export class SearchComponent implements OnInit {
 
   ngOnInit() {
   }
+  clear() {
+    this.inputsearch = '';
+  }
   search() {
     const search_txt = this.inputsearch.trim().toLowerCase();
     if (search_txt == '') return false;

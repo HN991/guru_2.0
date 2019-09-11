@@ -193,14 +193,14 @@ export class mainDBService {
                   this._loadDefaultData();
                   this.callOnce = true;
                   resolve(this.instance);
-              });
+              }).catch((e)=>reject(e));
             } else if (this.instance.loaded == false) {
               //resolve(this.instance);
               this._instance_loader.then(()=>{
                 this._loadDefaultData();
                 this.callOnce = true;
                 resolve(this.instance);
-              });
+              }).catch((e)=>reject(e));
             } else {
               resolve(this.instance);
             }
@@ -237,7 +237,7 @@ export class ChaptersDBService {
   }
 
   public getAllChapters() {
-    return new Promise < any > ((resolve, reject) => {
+    return new Promise <any> ((resolve, reject) => {
       if (ChaptersDBService.chapters) {
         resolve(this.reorder(ChaptersDBService.chapters));
       } else {
@@ -408,7 +408,7 @@ export class ChapterListService {
       this.chapterDB.getAllChapters().then((r)=>{
         this._db = r;
         resolve(this._db);
-      });
+      }).catch(() => reject(false));
     });
   }
 

@@ -2,9 +2,15 @@
 
   <div class="search">
     <input id="txtsearch" type="text" [(ngModel)]="inputsearch" (keyup)="searchKeyDown($event)" placeholder="{{messageService.get('search')}}">
-    <button type="submit" class="search-btn" (click)="search()" tapSound="lesson">  <span >  <mat-icon class="primary-color search-icon">search</mat-icon> </span>  </button>
+
+    <button mat-button class="search-btn btn" (click)="search()" tapSound="lesson">
+      <mat-icon class="primary-color search-icon">search</mat-icon>
+    </button>
+    <button mat-button *ngIf="inputsearch.length > 0" class="clear-btn btn" (click)="clear()" tapSound="lesson">
+      <mat-icon class="primary-color clear-icon">clear</mat-icon>
+    </button>
+
   </div>
-    <!-- <button id="close" mat-button (click)="dialogRef.close(false)" tapSound="lesson">Close</button> -->
 </div>
 
 <div id="no-results" *ngIf="search_list.length == 0 && inputsearch.length > 0 && inSearching === false">{{messageService.get('no_search_results_found')}}</div>

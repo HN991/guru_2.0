@@ -15,6 +15,7 @@ const routes: Routes = [
   { path: 'bookmark', component: BookmarksComponent },
   { path: ':id', component: CourseComponent },
   { path: ':chapter/:id', component: LessoninfoComponent },
+  { path: ':chapter/:id/:lesson', component: LessoninfoComponent },
 ];
 
 @NgModule({

@@ -10,29 +10,6 @@
       </mat-option>
     </mat-select>
 
-    <!--<mat-button-toggle-group #matgroup="matButtonToggleGroup">-->
-    <!--<mat-button-toggle *ngIf="false" #pencil mat-icon-button id="pencil" value="pencil" tapSound="lesson"-->
-    <!--(change)="optbtn_activate('pencil')" matTooltip="{{messageService.get('pencil')}}">-->
-    <!--<mat-icon class="tc-light-blue-300" tapSound>edit</mat-icon>-->
-    <!--</mat-button-toggle>-->
-    <!--<mat-button-toggle #brush id="brush" mat-icon-button value="brush" tapSound="lesson"-->
-    <!--(change)="optbtn_activate('brush')" matTooltip="{{messageService.get('pen')}}">-->
-    <!--<mat-icon class="tc-light-blue-300" tapSound svgIcon='tb_higligter'></mat-icon>-->
-    <!--</mat-button-toggle>-->
-    <!--<mat-button-toggle #erase id="erase" mat-icon-button value="erase" tapSound="lesson"-->
-    <!--(change)="optbtn_activate('eraser')"-->
-    <!--matTooltip="{{messageService.get('eracer')}}">-->
-    <!--<mat-icon class="tc-light-blue-300" tapSound svgIcon='tb_eraser'></mat-icon>-->
-    <!--</mat-button-toggle>-->
-    <!--<mat-button-toggle #hand id="hand" mat-icon-button value="hand" tapSound="lesson"-->
-    <!--(change)="optbtn_activate('scroll')"-->
-    <!--matTooltip="{{messageService.get('hand')}}">-->
-    <!--<mat-icon class="tc-light-blue-300">pan_tool</mat-icon>-->
-    <!--</mat-button-toggle>-->
-    <!---->
-    <!--</mat-button-toggle-group>-->
-
-
     <button class="shortnote_btn" mat-icon-button (click)="optbtn_activate('pencil')" tapSound="lesson"
             matTooltip="{{messageService.get('pencil')}}">
       <mat-icon class=" shortnote_icon"  tapSound>edit</mat-icon>
@@ -48,8 +25,7 @@
       <mat-icon class="primary-color shortnote_icon" tapSound svgIcon='tb_eraser'></mat-icon>
     </button>
 
-    <button class="shortnote_btn" mat-icon-button (click)="optbtn_activate('hand')" tapSound="lesson"
-            matTooltip="{{messageService.get('hand')}}">
+    <button class="shortnote_btn" mat-icon-button (click)="optbtn_activate('scroll')" tapSound="lesson" matTooltip="{{messageService.get('hand')}}">
       <mat-icon class="primary-color shortnote_icon">pan_tool</mat-icon>
     </button>
 

@@ -359,7 +359,7 @@ export class LogginService {
 }
 
 export class User {
-  userName: string;
+  userName: string = 'guest';
   fullName: string;
   email: string;
   school: string;
