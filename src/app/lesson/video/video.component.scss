@@ -1,29 +1,36 @@
 :host{
-    vg-player{
-      background-color: #E6EFF1;
+  vg-player{
+    background-color: #E6EFF1;
 
-      &.full{
-        height: 100%;
-      }
+    &.full{
+      height: 100%;
     }
+  }
 
-    .videogular-container{
-      height: 60%;
-      min-height: 40vh;
-      background: transparent;
-      width: 100%;
+  .videogular-container{
+    height: 60%;
+    min-height: 40vh;
+    background: transparent;
+    width: 100%;
+    margin: 0 auto;
+    border-radius: 12px;
+  }
+
+  .not-found{
+      position: absolute;
+      text-align: center;
       margin: 0 auto;
-      border-radius: 12px;
-    }
+      left: 0;
+      right: 0;
+      bottom: 0;
+      top: 50%;
+  }
 
-    .not-found{
-        position: absolute;
-        text-align: center;
-        margin: 0 auto;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        top: 50%;
+  @media only screen and (max-width: 600px) {
+    .videogular-container{
+      min-height: 30vh;
+      min-width: 100%;
     }
+  }
 }
 

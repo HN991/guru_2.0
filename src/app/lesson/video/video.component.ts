@@ -11,7 +11,6 @@ import { Common } from '../../services/common';
 import { PageService } from '../../services/page.service';
 import { trigger, state, style, animate, transition } from '@angular/animations';
 
-
 @Component({
   templateUrl: 'video.component.html',
   styleUrls: ['./video.component.scss'],
@@ -34,7 +33,8 @@ export class VideoComponent implements ContentComponentInterface, OnDestroy {
   sources: Array<any> = [];
   api: VgAPI;
   error: boolean;
-  
+  isMobile = false;
+
   @Output() callBack: EventEmitter<Object> = new EventEmitter();
 
   @ViewChild('player', {static: false}) player: VgPlayer;
@@ -50,6 +50,8 @@ export class VideoComponent implements ContentComponentInterface, OnDestroy {
     private changeRef: ChangeDetectorRef,
     private learningPointsService: LearningPointsService
     ) {
+
+    this.isMobile = window['isMobile'];
 
     this.subscriptions.push(this.pageService.fullscreen.subscribe((val: boolean) => {
       this.isFullscreen = val;

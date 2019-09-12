@@ -286,8 +286,17 @@
 }
 
 @media only screen and (max-width: 600px) {
+
+  #view{
+    overflow-y: auto;
+    height: auto;
+  }
+
   .content-list {
-    padding-bottom: 15px;
+    //padding-bottom: 15px;
+    height: auto;
+    overflow: unset;
+    padding-bottom: 70px;
   }
 
   #thumbs-wrapper {
@@ -302,7 +311,9 @@
   }
 
   .slide-view {
-    padding: 10px;
+    padding: 10px 0;
+    margin-bottom: 0;
+
     &.normal {
       max-width: 100%;
       min-width: 100%;
@@ -311,6 +322,20 @@
     }
     &.full {
       max-width: 100%;
+    }
+
+    #title{
+      margin: 5px 0 15px 0;
+      padding: 0 10px;
+    }
+
+    #extra-buttons{
+      padding: 0 10px;
+    }
+
+    .view-wrapper{
+      min-height: auto;
+      margin: 10px 0;
     }
   }
   .toolbar2 {
@@ -331,6 +356,7 @@
     position: fixed;
     bottom: 0;
     width: 100%;
+    height: 70px;
   }
 }
 

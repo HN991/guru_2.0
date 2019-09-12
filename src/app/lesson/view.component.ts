@@ -262,6 +262,9 @@ export class ViewComponent implements AfterViewInit {
   }
 
   startSlides() {
+    let background = document.querySelector('.mat-sidenav-content .background');
+    if (background) background.scrollTo({top:0, behavior: 'smooth'})
+
     if (this.currentSlide < 0 || this.currentSlide >= this.lesson.content.length) { return; }
     if (this.currentSlide > 0) { this.canGoPrevious = true; }
     if (this.currentSlide < this.lesson.content.length) { this.canGoNext = true; }
