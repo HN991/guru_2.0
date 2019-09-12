@@ -128,7 +128,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     private localDBService: localDBService,
     private dialog: MatDialog,
     ) {
-    if (window['mobilecheck']()) this.isMobile = true;
+    if (window['isMobile']) this.isMobile = true;
     this._construct();
   }
 
@@ -383,7 +383,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     this.router.navigate(['home']).then(r => {
       this.userLoggerd = true;
 
-      /* if ( window['mobilecheck']() ){
+      /* if ( window['isMobile'] ){
         setTimeout(() => {
           this.headerCallBack('switchView');
         }, 500);
@@ -452,13 +452,13 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
           if (val == '') {
             this.router.navigate([ !LogginService.isLogged() ? 'login' : 'home' ]);
           }
-          /* if (this.sidenav && !window['mobilecheck']()) {
+          /* if (this.sidenav && !window['isMobile']) {
             if (val == '' || val == 'home' || val == 'chapter' || val == 'unit' ) {
               //this.sidenav.open();
             } else {
               this.sidenav.close();
             }
-          } else if (this.sidenav && window['mobilecheck']()) { this.sidenav.close(); } */
+          } else if (this.sidenav && window['isMobile']) { this.sidenav.close(); } */
 
           this.ngOnChanges();
           if (val != 'lesson') { this.pageService.setFullscreen(false); }

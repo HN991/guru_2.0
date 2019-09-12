@@ -75,11 +75,11 @@ export class HomeComponent implements AfterViewInit {
 
   ngAfterViewInit() {
     //setTimeout(() => {
-      this.view = true; //window['mobilecheck']();
+      this.view = true; //window['isMobile'];
       //this.changeDetectorRef.markForCheck();
 
       /* this.video.nativeElement.addEventListener('loadeddata', () => {
-        if (!window['mobilecheck']()) this.video.nativeElement.style.display = 'block';
+        if (!window['isMobile']) this.video.nativeElement.style.display = 'block';
       }, false); */
 
       this.pageService.updatePageTitle(window['mainHeaderTxt']);
@@ -107,7 +107,7 @@ export class HomeComponent implements AfterViewInit {
   showDialog(doc = undefined) {
     /* setTimeout(() => {
       const cmpdata = {width: 'auto', height: 'auto', panelClass: 'app-intro-dialog'};
-      if (window['mobilecheck']()) {
+      if (window['isMobile']) {
         cmpdata.height = '80vh';
       } else {
         cmpdata.width = '67vw';

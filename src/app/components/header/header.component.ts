@@ -86,7 +86,7 @@ export class HeaderComponent {
     public activateService: ActivateService,
     public messageService: MessageService) {
 
-    if (window['mobilecheck']()) this.isMobile = true;
+    if (window['isMobile']) this.isMobile = true;
     window['header'] = this;
     this.subscriptions.push(this.pageService.route.subscribe(val => {
       this.current_page = val;
@@ -290,7 +290,7 @@ export class HeaderComponent {
 
   showHelp() {
     const cmpdata = {width: 'auto', height: 'auto'};
-    if (window['mobilecheck']()) {
+    if (window['isMobile']) {
       cmpdata.width = '80vw';
     } else {
       cmpdata.height = '80vh';

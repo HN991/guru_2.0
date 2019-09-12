@@ -75,12 +75,18 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
 
   currentTool = '';
 
+  zoom_level = 1;
   scaleX = 1;
   scaleY = 1;
-  imageWidth = 0;
-  imageHeight = 0;
+  imageX:number = 0;
+  imageY:number = 0;
+  imageWidth:number = 0;
+  imageHeight:number = 0;
   canvasWidth = 0;
   canvasHeight = 0;
+
+  org_clientWidth;
+  org_clientHeight;
 
   subscriptions = [];
 
@@ -152,7 +158,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
         setTimeout(() => { this.startComponent(); }, 400);
       }));
 
-      if (window['mobilecheck']() && window['cordova'] == true) {
+      if (window['isMobile'] && window['cordova'] == true) {
         console.log(device.platform);
         switch (device.platform) {
             case 'Android':
@@ -241,6 +247,9 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
     this.canvasImage    = <HTMLCanvasElement>document.getElementById('canvasImage');
     this.ctxImage       = <CanvasRenderingContext2D>this.canvasImage.getContext('2d');
 
+    this.org_clientWidth = this.slide_view_div.clientWidth
+    this.org_clientHeight = this.slide_view_div.clientHeight
+
     // creating color palette
     this.colorPalette = [
       '255,000,000',
@@ -298,7 +307,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
 
     this.subscriptions.push(this.pageService.common.subscribe((ev: any) => {
       if (ev.type == 'share') {
-        if (!window['mobilecheck']()) {
+        if (!window['isMobile']) {
           window.open(this.imgURL, '_blank');
         } else {
           this.downloadFileToMobile(this.imgURL);
@@ -405,8 +414,8 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
     const _t          = this;
     const canvasSize  = {width: 1000, height: 450};
 
-    this.oldWidth  = this.slide_view_div.clientWidth;
-    this.oldHeight = this.slide_view_div.clientHeight;
+    this.oldWidth  = this.org_clientWidth;
+    this.oldHeight = this.org_clientHeight;
 
     this.loaderror  = false;
     this.img        = new Image();
@@ -414,29 +423,40 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
       // _t.canvas.width  = _t.img.width;
       // _t.canvas.height = _t.img.height;
 
-      const cw = this.slide_view_div.clientWidth;
-      const ch = this.slide_view_div.clientHeight;
+      const cw = this.oldWidth * this.zoom_level;
+      //const ch = this.oldHeight * this.zoom_level;
 
       this.imageWidth = this.img.width;
       this.imageHeight = this.img.height;
 
       const wrh = this.img.width / this.img.height;
       const newWidth = cw;
-      const newHeight = newWidth / wrh;
+      const newHeight = (newWidth / wrh);
       /*if (newHeight > ch) {
           newHeight = ch;
           newWidth = newHeight*wrh;
       }*/
-      const _x = (cw - newWidth) / 2;
-      // let _y = (ch-newHeight)/2;
+
 
       this.canvas.width = newWidth;
       this.canvas.height = newHeight;
 
-      this.canvasWidth = this.canvasImage.width = newWidth;
-      this.canvasHeight = this.canvasImage.height = newHeight;
+      this.imageX = Math.max(0, (this.org_clientWidth - newWidth)/ 2);
+      this.imageY = Math.max(0, (this.org_clientHeight - newHeight)/ 2);
 
-      this.canvas_rect = {x: _x, y: 0, width: newWidth, height: newHeight};
+      this.canvas.style.left = this.imageX + 'px';
+      //this.canvasImage.style.left = this.imageX + 'px';
+
+      this.canvas.style.top = this.imageY + 'px';
+      //this.canvasImage.style.top = this.imageY + 'px';
+
+      this.canvasWidth = newWidth;
+      this.canvasHeight = newHeight;
+
+      this.canvasImage.width = newWidth + this.imageX;
+      this.canvasImage.height = newHeight + this.imageY;
+
+      this.canvas_rect = {x: this.imageX, y: this.imageY, width: newWidth, height: newHeight};
 
       let lines;
       this.lines = [];
@@ -551,6 +571,17 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
     this.changeRef.markForCheck();
   }
 
+  optbtn_zoom(zoom){
+    if (zoom == 'in'){
+      if (this.zoom_level == 0.5) this.zoom_level += 0.5;
+      else if (this.zoom_level <= 5) this.zoom_level += 1;
+    } else if (zoom == 'out'){
+      if (this.zoom_level >= 2) this.zoom_level -= 1;
+      else if (this.zoom_level > 0.5) this.zoom_level -= 0.5;
+    }
+    this.initBookPage();
+  }
+
   overlayNotepad() {
     if (this.overlayNotpadst == false) {
       this.overlayNotpadst = true;
@@ -590,7 +621,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
 
   activate_erasor(e) {
     this.currentTool = 'erasor';
-    this.currentLineWidth = 30;
+    this.currentLineWidth = 30 * (this.zoom_level/2);;
     this.opacity = 1;
     this.scrollable = false;
     this.GCO = 'destination-out';
@@ -598,7 +629,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
 
   activate_brush(e) {
     this.currentTool = '';
-    this.currentLineWidth = 30;
+    this.currentLineWidth = 30 * (this.zoom_level/2);
     this.opacity = 0.1;
     this.scrollable = false;
     this.GCO = 'multiply';
@@ -661,6 +692,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
       if (this.curDown === true) {
         // this.canvas_wrapper.scrollTop = document.body.scrollLeft + (this.curXPos - e.pageX);
         this.canvas_wrapper.scrollTop = this.canvas_wrapper.scrollTop + (this.curYPos - mousePos.y);
+        this.canvas_wrapper.scrollLeft = this.canvas_wrapper.scrollLeft + (this.curXPos - mousePos.x);
       }
       return;
     }
@@ -823,7 +855,8 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
     this.changeRef.markForCheck();
   }
   clear_canvas() {
-    this.ctx.clearRect(0, 0, this.ctx.canvas.width, this.ctx.canvas.height);
+    this.ctx.clearRect(0, 0, this.canvasWidth, this.canvasHeight);
+    this.points = [];
     this.ctxImage.drawImage(this.img,
       this.canvas_rect.x, this.canvas_rect.y, this.canvas_rect.width, this.canvas_rect.height);
     this.changeRef.markForCheck();

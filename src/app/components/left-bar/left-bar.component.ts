@@ -33,7 +33,7 @@ export class LeftBarComponent implements OnInit {
     public sanitizer: DomSanitizer,
     private changeRef: ChangeDetectorRef,
     public messageService: MessageService) {
-      if (window['mobilecheck']()) this.isMobile = true;
+      if (window['isMobile']) this.isMobile = true;
       this.iconService.addSvgIcon('tb_notebookfill', 'assets/icons/tb_notebookfill.svg');
 
 
@@ -90,7 +90,7 @@ export class LeftBarComponent implements OnInit {
 
   showHelp() {
     const cmpdata = {width: 'auto', height: 'auto'};
-    if (window['mobilecheck']()) {
+    if (window['isMobile']) {
       cmpdata.width = '80vw';
     } else {
       cmpdata.height = '80vh';

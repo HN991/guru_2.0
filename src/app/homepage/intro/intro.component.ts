@@ -20,7 +20,7 @@ export class IntroComponent implements OnInit {
     public dialogRef: MatDialogRef<IntroComponent>,
     public messageService: MessageService
   ) {
-    if (window['mobilecheck']()) {
+    if (window['isMobile']) {
       this.isMobile = true;
       this.layout = 'column';
       this.image =  ''; //'intro-mobile'

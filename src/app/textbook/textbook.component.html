@@ -1,51 +1,61 @@
+
+<!--shortnote side toolbar-->
+<div class="side-tools">
+
+  <mat-select #colorselect floatPlaceholder="never" [(ngModel)]="color" (selectionChange)="colorChange($event)" class="header-select-color" tapSound="lesson">
+    <mat-option *ngFor="let color of colorPalette; let i = index" [value]="i">
+      <span class="color-box" [style.backgroundColor]="'rgb('+color+')'"></span>
+    </mat-option>
+  </mat-select>
+
+  <button class="shortnote_btn pencil" mat-icon-button (click)="optbtn_activate('pencil')" tapSound="lesson"
+          matTooltip="{{messageService.get('pencil')}}">
+    <mat-icon class=" shortnote_icon"  tapSound>edit</mat-icon>
+  </button>
+
+  <button class="shortnote_btn pen" mat-icon-button (click)="optbtn_activate('brush')" tapSound="lesson"
+          matTooltip="{{messageService.get('pen')}}">
+    <mat-icon class="primary-color shortnote_icon" tapSound svgIcon='tb_higligter'></mat-icon>
+  </button>
+
+  <button class="shortnote_btn eracer" mat-icon-button (click)="optbtn_activate('eraser')" tapSound="lesson"
+          matTooltip="{{messageService.get('eracer')}}">
+    <mat-icon class="primary-color shortnote_icon" tapSound svgIcon='tb_eraser'></mat-icon>
+  </button>
+
+  <button class="shortnote_btn hand" mat-icon-button (click)="optbtn_activate('scroll')" tapSound="lesson" matTooltip="{{messageService.get('hand')}}">
+    <mat-icon class="primary-color shortnote_icon">pan_tool</mat-icon>
+  </button>
+
+  <button class="shortnote_btn undo" mat-icon-button (click)="optbtn_activate('undo')" tapSound="lesson"
+          matTooltip="{{messageService.get('undo')}}">
+    <mat-icon class="primary-color shortnote_icon" svgIcon="tb_undo"></mat-icon>
+  </button>
+  <button class="shortnote_btn redo" mat-icon-button (click)="optbtn_activate('redo')" tapSound="lesson"
+          matTooltip="{{messageService.get('redo')}}">
+    <mat-icon class="primary-color shortnote_icon" svgIcon="tb_redo">redo</mat-icon>
+  </button>
+  <button class="shortnote_btn delete" mat-icon-button (click)="optbtn_activate('clear')" tapSound="lesson"
+          matTooltip="{{messageService.get('delete')}}">
+    <mat-icon class="primary-color shortnote_icon">close</mat-icon>
+  </button>
+
+  <button class="shortnote_btn zoom_in" mat-icon-button (click)="optbtn_zoom('in')" tapSound="lesson"
+          matTooltip="{{messageService.get('zoom_in')}}">
+    <mat-icon class="primary-color shortnote_icon">zoom_in</mat-icon>
+  </button>
+
+  <button class="shortnote_btn zoom_out" mat-icon-button (click)="optbtn_zoom('out')" tapSound="lesson"
+          matTooltip="{{messageService.get('zoom_out')}}">
+    <mat-icon class="primary-color shortnote_icon">zoom_out</mat-icon>
+  </button>
+
+</div>
+<!--shortnote side toolbar-->
+
 <div id="view" fxLayout="row">
 
-
-  <!--shortnote side toolbar-->
-  <div class="side-tools">
-
-    <mat-select #colorselect floatPlaceholder="never" [(ngModel)]="color" (selectionChange)="colorChange($event)" class="header-select-color" tapSound="lesson">
-      <mat-option *ngFor="let color of colorPalette; let i = index" [value]="i">
-        <span class="color-box" [style.backgroundColor]="'rgb('+color+')'"></span>
-      </mat-option>
-    </mat-select>
-
-    <button class="shortnote_btn" mat-icon-button (click)="optbtn_activate('pencil')" tapSound="lesson"
-            matTooltip="{{messageService.get('pencil')}}">
-      <mat-icon class=" shortnote_icon"  tapSound>edit</mat-icon>
-    </button>
-
-    <button class="shortnote_btn" mat-icon-button (click)="optbtn_activate('brush')" tapSound="lesson"
-            matTooltip="{{messageService.get('pen')}}">
-      <mat-icon class="primary-color shortnote_icon" tapSound svgIcon='tb_higligter'></mat-icon>
-    </button>
-
-    <button class="shortnote_btn" mat-icon-button (click)="optbtn_activate('eraser')" tapSound="lesson"
-            matTooltip="{{messageService.get('eracer')}}">
-      <mat-icon class="primary-color shortnote_icon" tapSound svgIcon='tb_eraser'></mat-icon>
-    </button>
-
-    <button class="shortnote_btn" mat-icon-button (click)="optbtn_activate('scroll')" tapSound="lesson" matTooltip="{{messageService.get('hand')}}">
-      <mat-icon class="primary-color shortnote_icon">pan_tool</mat-icon>
-    </button>
-
-    <button class="shortnote_btn" mat-icon-button (click)="optbtn_activate('undo')" tapSound="lesson"
-            matTooltip="{{messageService.get('undo')}}">
-      <mat-icon class="primary-color shortnote_icon" svgIcon="tb_undo"></mat-icon>
-    </button>
-    <button class="shortnote_btn" mat-icon-button (click)="optbtn_activate('redo')" tapSound="lesson"
-            matTooltip="{{messageService.get('redo')}}">
-      <mat-icon class="primary-color shortnote_icon" svgIcon="tb_redo">redo</mat-icon>
-    </button>
-    <button class="shortnote_btn" mat-icon-button (click)="optbtn_activate('clear')" tapSound="lesson"
-            matTooltip="{{messageService.get('delete')}}">
-      <mat-icon class="primary-color shortnote_icon">close</mat-icon>
-    </button>
-
-  </div>
-  <!--shortnote side toolbar-->
-
-  <div fxFlex>
+  <div fxFlex class="center">
     <div fxFlex="10" [ngClass]="{'tc-blue-A200':canGoPrevious, 'tc-blue-grey-400':!canGoPrevious}"
         class="nav slide-navigation prev" (click)="PreviousPage()" tapSound="button">
       <mat-icon class="icon" *ngIf="this.type != 'shortnote'">arrow_back</mat-icon>
@@ -55,7 +65,6 @@
       <div style="height: 100%;" [ngClass]="{'hidden':!loaded}">
         <div id="canvas-wrapper" style="position: relative;" [ngClass]="iconClass">
           <canvas id="canvas" [ngClass]="{'scroll':scrollable==true, 'hidden':this.loaderror==true}"
-                  style="background-color: transparent; position: absolute; top: 0; left: 0;opacity:0.7"
                   (mousedown)="canvasMousedown($event)"
                   (mousemove)="canvasMousemove($event)"
                   (mouseup)="canvasMouseup($event)"
@@ -63,8 +72,10 @@
                   (touchmove)="canvasTouchmove($event)"
                   (touchend)="canvasTouchend($event)"
           ></canvas>
+
           <canvas id="canvasImage" [ngClass]="{'scroll':scrollable==true, 'hidden':this.loaderror==true}"></canvas>
-          <div class="loaderror" style="display: none;">
+
+          <div class="loaderror" *ngIf="this.loaderror">
             <span>{{messageService.get('textbook_loading_error')}}</span>
           </div>
         </div>
@@ -75,7 +86,6 @@
       <mat-icon class="icon" *ngIf="this.type != 'shortnote'">arrow_forward</mat-icon>
     </div>
   </div>
-
 
   <!-- =============== end lessons sidebar ================== -->
   <div fxLayout="column" fxFlex="10" fxLayout.xs="row" fxFlex.xs="15" *ngIf="this.type == 'shortnote'" class="rightOption-menu">

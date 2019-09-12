@@ -132,7 +132,7 @@ export class ProfileComponent implements OnInit {
     private renderer: Renderer2,
     public messageService: MessageService
   ) {
-    if (window['mobilecheck']()) {
+    if (window['isMobile']) {
       this.isMobile = true;
     }
     ChapterListService.AllChapters().then((chaps: Chapter[]) => {
