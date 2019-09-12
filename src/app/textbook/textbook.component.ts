@@ -152,7 +152,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
         setTimeout(() => { this.startComponent(); }, 400);
       }));
 
-      if (window['mobilecheck']()) {
+      if (window['mobilecheck']() && window['cordova'] == true) {
         console.log(device.platform);
         switch (device.platform) {
             case 'Android':
@@ -389,7 +389,6 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
     } else {
       this.canGoPrevious = (this.currentPage > 0);
       this.canGoNext = (this.currentPage < this.pages[this.currentBook].length - 1);
-
 
       if (this.pages[this.currentBook][this.currentPage] == undefined) {
         this.nextPage();

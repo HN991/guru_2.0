@@ -236,6 +236,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     document.addEventListener('deviceready', onDeviceReady, false);
     function onDeviceReady() {
       const nav: any = navigator;
+      window['cordova'] = true;
       nav.splashscreen.hide();
     }
 
