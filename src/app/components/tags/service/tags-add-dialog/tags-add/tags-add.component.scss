@@ -112,7 +112,7 @@
 }
 
 .add-newtag-form {
- min-width: 500px;
+  min-width: 500px;
 }
 
 .btn-area {
@@ -127,4 +127,10 @@
 
 input:placeholder {
   color: #b4b4b4 !important;
+}
+
+@media only screen and (max-width: 767px) {
+  .add-newtag-form {
+    min-width: auto;
+  }
 }

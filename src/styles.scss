@@ -851,3 +851,14 @@ mat-progress-spinner, .mat-progress-spinner {
         overflow: hidden;
     }
 }
+
+@media only screen and (max-width: 767px) {
+  .cdk-overlay-container{
+    .cdk-overlay-pane{
+      max-width: 100% !important;
+      max-height: 100% !important;
+      width: 100vw !important;
+      height: 100vh !important;
+    }
+  }
+}
