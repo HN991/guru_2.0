@@ -13,6 +13,10 @@
   position: relative;
   display: flex;
 
+  &.full{
+    flex-direction: row !important;
+  }
+
   .slide-navigation {
     text-align: center;
     vertical-align: middle;

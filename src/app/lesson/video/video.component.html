@@ -1,5 +1,6 @@
 <div *ngIf="error" class="not-found" style="text-align: center;">{{messageService.get('no_video')}}</div>
 
+<!-- 
 <vg-player *ngIf="!error" #player [@openClose]="sources.length > 0 ? 'open' : 'closed'" class="videogular-container" (onPlayerReady)="onPlayerReady($event)" 
     [ngClass]="{'full':isFullscreen, 'normal':!isFullscreen}" >
     
@@ -11,7 +12,7 @@
 
         <vg-time-display vgProperty="current" vgFormat="mm:ss"></vg-time-display>
 
-        <!-- <vg-scrub-bar style="pointer-events: none;"></vg-scrub-bar> -->
+        < !-- <vg-scrub-bar style="pointer-events: none;"></vg-scrub-bar> -- >
 
         <vg-scrub-bar>
             <vg-scrub-bar-current-time></vg-scrub-bar-current-time>
@@ -21,12 +22,27 @@
         <vg-volume *ngIf="!isMobile"></vg-volume>
         <vg-mute></vg-mute>
 
-        <!-- <vg-fullscreen></vg-fullscreen> -->
+        < !-- <vg-fullscreen></vg-fullscreen> -- >
     </vg-controls>
 
-    <video controlsList="nodownload nofullscreen"
-           #myMedia [vgMedia]="myMedia" id="singleVideo" class="singleVideo" preload="auto" crossorigin playsinline autoplay>
+    <video controlsList="nodownload nofullscreen" (fullscreen)="onChangeFullscreen($event)" 
+           #myMedia [vgMedia]="myMedia" id="singleVideo" class="singleVideo" preload="auto" playsinline webkit-playsinline autoplay crossorigin>
         <source *ngFor="let video of sources" [src]="video.src" [type]="video.type">
     </video>
-</vg-player>
+</vg-player> -->
 
+
+<video #player id="singleVideo" preload="none" width="100%" playsinline webkit-playsinline autoplay crossorigin controls controlsList="nodownload nofullscreen" 
+(fullscreen)="fullscreen($event)" 
+(ended)="videoEnded($event)" 
+(loadedmetadata)="canplay($event, player)" 
+(play)="playStart($event, player)" 
+(loadstart)="loadstart($event)" 
+(progress)="timeUpdate($event, player)" 
+(error)="videoError($event)" 
+(stalled)="videoError($event)" 
+(volumechange)="volumeChange($event, player)" 
+[ngClass]="{'show':loaded, 'full':isFullscreen, 'normal':!isFullscreen}"
+>
+  <source *ngFor="let video of sources" [src]="video.src" [type]="video.type" poster="/assets/imgs/content/video/not_started_1.png">
+</video>

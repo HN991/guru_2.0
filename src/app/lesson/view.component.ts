@@ -43,9 +43,6 @@ import { Common } from '../services/common';
 import { AlertService } from '../services/alert/alert.service';
 import { StudenttextbookComponent } from '../notebook/studenttextbook/studenttextbook.component';
 
-
-
-
 @Component({
   selector: 'app-view',
   styleUrls: ['./view.component.scss'],
@@ -125,7 +122,13 @@ export class ViewComponent implements AfterViewInit {
 
     this.web_xpath = window['grade'] + '_' + environment.lang + '_' + window['subject'] + "/";
 
-    this.activiti_image = 'assets/images/activity_' + environment.envName + '.jpg'
+    this.activiti_image = 'assets/images/activity_' + environment.envName + '.jpg';
+
+    this.subscriptions.push(this.pageService.fullscreen.subscribe((val: boolean) => {
+        this.isFullscreen = val;
+        this.fsIcon = this.isFullscreen ? 'fullscreen_exit' : 'zoom_out_map';
+        this.changeRef.markForCheck();
+    }));
   }
 
   ngOnInit() {
@@ -614,10 +617,10 @@ export class ViewComponent implements AfterViewInit {
   }
 
   toggleFullscreen() {
-    this.isFullscreen = !this.isFullscreen;
-    this.pageService.setFullscreen(this.isFullscreen);
+    this.pageService.setFullscreen(!this.isFullscreen);
+    /* this.isFullscreen = !this.isFullscreen;
     this.fsIcon = this.isFullscreen ? 'fullscreen_exit' : 'zoom_out_map';
-    this.changeRef.markForCheck();
+    this.changeRef.markForCheck(); */
   }
 
   getOverlayNotpad() {

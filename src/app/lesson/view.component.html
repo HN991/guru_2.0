@@ -1,4 +1,4 @@
-<div id="view" fxLayout="row" fxLayout.xs="column">
+<div id="view" fxLayout="row" fxLayout.xs="column" [ngClass]="{'full':isFullscreen, 'normal':!isFullscreen}">
 
   <div fxFlex fxLayout="column" fxLayout.xs="row" gdAlignColumns="center" gdAlignRows="center"
        [ngClass]="{'full':isFullscreen, 'normal':!isFullscreen}" layout-padding class="slide-view">

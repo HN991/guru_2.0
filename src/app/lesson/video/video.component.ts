@@ -33,15 +33,18 @@ export class VideoComponent implements ContentComponentInterface, OnDestroy {
   sources: Array<any> = [];
   api: VgAPI;
   error: boolean;
-  isMobile = false;
+  isMobile:boolean = false;
+  loaded:boolean = false;
 
   @Output() callBack: EventEmitter<Object> = new EventEmitter();
 
-  @ViewChild('player', {static: false}) player: VgPlayer;
+  @ViewChild('player', {static: false}) player: HTMLElement; // VgPlayer;
 
   subscriptions = [];
   
   isFullscreen:boolean = false;
+  fn_enter;
+  fn_exit;
 
   constructor(
     public http: HttpClient,
@@ -53,15 +56,57 @@ export class VideoComponent implements ContentComponentInterface, OnDestroy {
 
     this.isMobile = window['isMobile'];
 
-    this.subscriptions.push(this.pageService.fullscreen.subscribe((val: boolean) => {
-      this.isFullscreen = val;
-    }));
+    if (this.pageService.isFullscreen()) this.isFullscreen = true;
+
+    this.subscriptions.push(
+      this.pageService.fullscreen.subscribe((val: boolean) => {
+        //if (this.api && this.isMobile){
+        if (this.isMobile){
+          //this.api.fsAPI.toggleFullscreen();
+          const p:any = this.player;
+          if (val == true){
+            this.fn_enter.call(p.nativeElement);
+          } else {
+            /* fn_exit.call(player); */
+          }
+          this.isFullscreen = val;
+        } 
+        else if (!this.isMobile) this.isFullscreen = val;
+      })
+    );
+  }
+
+  ngAfterViewInit(): void {
+    const p:any = this.player;
+    const player:any = p.nativeElement;
+
+    this.fn_enter = player.requestFullscreen || player.webkitRequestFullscreen || player.mozRequestFullScreen || player.oRequestFullscreen || player.msRequestFullscreen;
+
+    this.fn_exit = player.exitFullScreen || player.webkitExitFullScreen || player.mozExitFullScreen || player.oExitFullScreen || player.msExitFullScreen;
+
+    player.nativeElement.addEventListener("fullscreenchange", (ev) => {
+      console.log("fullscreenchange event fired!");
+      this.onChangeFullscreen(ev);
+    });
+    player.nativeElement.addEventListener("mozfullscreenchange", (ev) => {
+      console.log("mozfullscreenchange event fired!");
+      this.onChangeFullscreen(ev);
+    });
+    player.nativeElement.addEventListener("webkitfullscreenchange", (ev) => {
+      console.log("webkitfullscreenchange event fired!");
+      this.onChangeFullscreen(ev);
+    });
+
+    if (this.pageService.isFullscreen()){
+      if (this.isMobile){
+        const p:any = this.player;
+        this.fn_enter.call(p.nativeElement);
+      }
+    }
   }
 
   onChangeFullscreen(e) {
-    e.preventDefault();
-
-    return false;
+    if (this.isFullscreen) this.pageService.setFullscreen(false);
   }
 
   ngOnInit() {
@@ -128,23 +173,25 @@ export class VideoComponent implements ContentComponentInterface, OnDestroy {
     });
   }
 
+  duration
+  currentTime
+  volume
   @Output() getBookMark() {
     return {
-      'duration'    : this.player.api.duration,
-      'currentTime' : this.player.api.currentTime,
-      'volume'      : this.player.api.volume,
+      'duration'    : this.duration,
+      'currentTime' : this.currentTime,
+      'volume'      : this.volume,
     };
   }
 
   onPlayerReady(api: VgAPI) {
     this.api = api;
-    this.api.fsAPI.nativeFullscreen = false;
-    this.subscriptions.push(this.api.getDefaultMedia().subscriptions.ended.subscribe(
-      () => {
+    this.api.fsAPI.nativeFullscreen = this.isMobile;
+    this.subscriptions.push(this.api.getDefaultMedia().subscriptions.ended.subscribe(() => {
         this.callBack.emit('end');
-        if (this.api.fsAPI.isFullscreen) {
+        /* if (this.api.fsAPI.isFullscreen) {
           this.api.fsAPI.toggleFullscreen();
-        }
+        } */
         this.markCompleted();
       }
     ));
@@ -170,10 +217,53 @@ export class VideoComponent implements ContentComponentInterface, OnDestroy {
 
     }));
 
+    this.subscriptions.push(this.api.fsAPI.onChangeFullscreen.subscribe((fullScreen)=>{
+      //this.isFullscreen = fullScreen;
+      console.log("isFullscreen = " + fullScreen);
+      //this.isFullscreen = fullScreen;
+      //if (fullScreen == false) this.pageService.setFullscreen(fullScreen);
+    }));
+
 
     this.learningPointsService.addPoints(LearningPointsService.EVENT_ACTIVITY_VIEW);
   }
 
   private markCompleted() {
+  }
+  
+
+  lastPos=0;
+  timeUpdate($event, player){
+    this.currentTime = player.currentTime;
+    this.volume = player.volume;
+  }
+  volumeChange($event, player){
+    this.volume = player.volume;
+  }
+  videoEnded($event){
+    this.callBack.emit('end');
+    this.markCompleted();
+  }
+  loadstart($event){
+    this.loaded = false;
+  }
+  playStart($event, player){
+    //forse fullscreen
+  }
+  canplay($event, player){
+    this.duration = player.duration;
+    this.error = false;
+    this.loaded = true;
+    this.callBack.emit({loaded: true});
+    this.changeRef.markForCheck();
+  }
+  videoError($event){
+    this.loaded = false;
+    this.error = true;
+    this.callBack.emit({loaded: false});
+    this.changeRef.markForCheck();
+  }
+  fullScreen($event) {
+    console.log($event);
   }
 }

@@ -104,7 +104,8 @@ confirm = false;
     }
     this.subscriptions.push(this.pageService.fullscreen.subscribe((val: boolean) => {
       setTimeout(() => {
-          this.slideScale();
+        this.slideScale();
+        
       }, 400);
     }));
     this.dragAndDropQtype = this.data.type;
