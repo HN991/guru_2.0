@@ -80,21 +80,17 @@ export class VideoComponent implements ContentComponentInterface, OnDestroy {
     const p:any = this.player;
     const player:any = p.nativeElement;
 
-    this.fn_enter = player.requestFullscreen || player.webkitRequestFullscreen || player.mozRequestFullScreen || player.oRequestFullscreen || player.msRequestFullscreen;
+    this.fn_enter = player.requestFullscreen || player.webkitRequestFullscreen || player.webkitEnterFullscreen || player.mozRequestFullScreen || player.oRequestFullscreen || player.msRequestFullscreen;
 
-    this.fn_exit = player.exitFullScreen || player.webkitExitFullScreen || player.mozExitFullScreen || player.oExitFullScreen || player.msExitFullScreen;
+    this.fn_exit = player.exitFullScreen || player.webkitExitFullScreen || player.webkitCancelFullScreen || player.mozExitFullScreen || player.oExitFullScreen || player.msExitFullScreen;
 
-    player.nativeElement.addEventListener("fullscreenchange", (ev) => {
-      console.log("fullscreenchange event fired!");
-      this.onChangeFullscreen(ev);
-    });
-    player.nativeElement.addEventListener("mozfullscreenchange", (ev) => {
-      console.log("mozfullscreenchange event fired!");
-      this.onChangeFullscreen(ev);
-    });
-    player.nativeElement.addEventListener("webkitfullscreenchange", (ev) => {
-      console.log("webkitfullscreenchange event fired!");
-      this.onChangeFullscreen(ev);
+    let ev = ['fullscreenchange', 'webkitfullscreenchange', 'webkitfullscreenchange', 'mozfullscreenchange', 'webkitendfullscreen', 'MSFullscreenChange']
+
+    ev.forEach(e => {
+      player.addEventListener(e, (ev) => {
+        console.log("fullscreenchange event fired!");
+        this.onChangeFullscreen(ev);
+      });
     });
 
     if (this.pageService.isFullscreen()){

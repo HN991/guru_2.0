@@ -32,7 +32,7 @@
 </vg-player> -->
 
 
-<video #player id="singleVideo" preload="none" width="100%" playsinline webkit-playsinline autoplay crossorigin controls controlsList="nodownload nofullscreen" 
+<video #player id="singleVideo" preload="none" width="100%" playsinline webkit-playsinline autoplay crossorigin controls controlsList="nodownload" 
 (fullscreen)="fullscreen($event)" 
 (ended)="videoEnded($event)" 
 (loadedmetadata)="canplay($event, player)" 
@@ -42,7 +42,7 @@
 (error)="videoError($event)" 
 (stalled)="videoError($event)" 
 (volumechange)="volumeChange($event, player)" 
-[ngClass]="{'show':loaded, 'full':isFullscreen, 'normal':!isFullscreen}"
+[ngClass]="{'show':loaded, 'notmob':!isMobile, 'mobile':isMobile, 'full':isFullscreen, 'normal':!isFullscreen}"
 >
   <source *ngFor="let video of sources" [src]="video.src" [type]="video.type" poster="/assets/imgs/content/video/not_started_1.png">
 </video>
