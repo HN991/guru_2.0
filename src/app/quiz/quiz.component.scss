@@ -124,7 +124,7 @@ mat-spinner {
   }
   #result_endslide {
     background-color: transparent !important;
-    position: fixed !important;
+    position: fixed;
     overflow: hidden;
     border-top: 1px solid #CFD8DC;
     width: 95% !important;
@@ -229,7 +229,6 @@ mat-spinner {
 
   }
 
-
 }
 
 mat-progress-spinner, .mat-progress-spinner {
@@ -246,14 +245,14 @@ app-lesson-end {
   width: 100%;
   /deep/ #end-comp {
     background: transparent !important;
-    /deep/ .primary-bg{
+    /deep/ .primary-bg {
       background-color: transparent !important;
       color: mat-color($primary) !important;
       font-size: 22px !important;
       font-weight: 400 !important;
     }
-    #button-container{
-      .big{
+    #button-container {
+      .big {
         margin-top: 20px !important;
       }
     }
@@ -284,11 +283,20 @@ app-lesson-end {
       width: 85%;
       height: 60px;
     }
+
+    #header {
+      font-size: 22px;
+    }
+    #feedback {
+      font-size: 16px;
+    }
   }
 
   #results {
     #result_endslide {
       width: 100% !important;
+      border-top: none;
+      position: relative;
     }
 
     .btn-unit {

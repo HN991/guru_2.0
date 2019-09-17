@@ -45,6 +45,7 @@ export class NotebookComponent {
     lessons: any;
 
     editorLoaded = false;
+    isMobile = false;
     editorInit: any;
     editorDataModel: string;
 
@@ -70,12 +71,14 @@ export class NotebookComponent {
             suffix: '.min'          // This will make Tiny load minified versions of all its assets
         });
 
+        this.isMobile = window['isMobile'];
+
         this.editorInit = {
             //plugins: 'lists advlist link paste table',
             toolbar: 'bold italic | fontselect fontsizeselect | styleselect | alignleft aligncenter alignright alignjustify | outdent indent | bullist numlist | undo redo',
             menubar: false,
             statusbar: false,
-            skin_url: (window['www_root']+"/assets/tinyMCE/stb"), 
+            skin_url: (window['www_root']+"/assets/tinyMCE/stb"),
             height: "100%",
             max_height: "100%",
             /* setup: (editor) => {
@@ -85,7 +88,7 @@ export class NotebookComponent {
               });
             } */
         };
-        
+
         ChapterListService.AllChapters().then((chaps : Chapter[]) => {
             this.chapters = chaps;
             this.changeRef.markForCheck();

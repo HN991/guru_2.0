@@ -160,11 +160,11 @@
     //opacity: 0;
     max-height: calc(100% - 160px);
 
-    .mcard{
+    .mcard {
       height: 100%;
     }
 
-    .leftside{
+    .leftside {
       height: 100%;
       overflow: hidden;
     }
@@ -182,7 +182,7 @@
         margin: 0 10px;
         font-weight: 400;
       }
-      
+
       &.disabled {
         background-color: rgba(0, 0, 0, 0.12);
         opacity: 0.3;
@@ -294,7 +294,7 @@
     }
   }
 
-  .no-data{
+  .no-data {
     text-align: center;
     padding-top: 35vh;
   }
@@ -310,11 +310,15 @@
 
 @media only screen and (max-width: 600px) {
   .main-card {
+    padding: 10px !important;
     .button-container {
       .button-wrap {
         button {
           img {
             width: 50% !important;
+          }
+          span {
+            font-size: 14px !important;
           }
         }
       }
@@ -337,25 +341,11 @@
   ::-webkit-scrollbar {
     display: none;
   }
-
-}
-
-@media only screen and (max-width: 400px) {
-  .main-card {
-    .button-container {
-      .button-wrap {
-        button {
-          span {
-            font-size: 0.8em !important;
-          }
-        }
-      }
-    }
-  }
   .button-lesson {
     .buttonLesson_topic {
       margin-left: 40px;
       font-size: 14px;
     }
   }
+
 }

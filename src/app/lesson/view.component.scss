@@ -120,7 +120,7 @@
     margin: 1em 0;
     width: 100%;
     min-height: 50vh;
-    
+
     &.full{
       height: calc(100vh - 90px);
       margin: 0
@@ -321,7 +321,6 @@
     &.normal {
       max-width: 100%;
       min-width: 100%;
-      place-content: flex-start !important;
       flex: none !important;
     }
     &.full {

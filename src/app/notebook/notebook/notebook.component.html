@@ -3,7 +3,7 @@
   <mat-card>
     <div fxLayout="row" fxFlex style="display: flex; height: 100%">
 
-      <div fxFlex="30"  class="mylessons">
+      <div [fxFlex]=" isMobile ? 100 : 30"  class="mylessons" *ngIf="!sel_chapter_id || !sel_unit_id || !sel_lesson_id" >
 
         <div *ngIf="sel_chapter_id" >
           <button color="primary" mat-icon-button (click)="goMainItem()">
@@ -47,7 +47,17 @@
 
       </div>
 
-      <div fxFlex="70" class="topic" #notbookarea>
+      <div [fxFlex]=" isMobile ? 100 : 70"  class="topic" #notbookarea *ngIf="sel_chapter_id && sel_unit_id && sel_lesson_id" >
+
+
+        <div *ngIf="sel_chapter_id && isMobile" style="text-align: left">
+          <button color="primary" mat-icon-button (click)="goMainItem()">
+            <mat-icon>home</mat-icon>
+          </button>
+          <button color="primary" mat-icon-button (click)="goPrevItem()">
+            <mat-icon>arrow_back</mat-icon>
+          </button>
+        </div>
 
         <div class="notebook-charts">
 

@@ -105,7 +105,7 @@ button {
         border: 1px solid #FFD600;
         box-shadow: none;
         border-radius: 100% !important;
-        img{
+        img {
           width: 70px;
         }
       }
@@ -116,6 +116,35 @@ button {
 .buttom {
   button {
     margin: 0 7em;
+  }
+}
+
+@media only screen and (max-width: 600px) {
+  #button-container {
+    .sub-button {
+      box-sizing: border-box;
+      display: flex;
+      flex: 1 1 100%;
+      justify-content: center;
+      .sub_span {
+        margin: 0 auto;
+        button {
+          width: 62px;
+          height: 62px;
+          margin: 0;
+          padding: 10px 0;
+          img {
+            width: 70%;
+          }
+        }
+        .score {
+          font-size: 14px
+        }
+      }
+    }
+  }
+  #end-comp {
+    height: 400px;
   }
 }
 
