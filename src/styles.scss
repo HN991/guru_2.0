@@ -848,21 +848,31 @@ mat-progress-spinner, .mat-progress-spinner {
   position: absolute !important;
 }
 
-.alert-progress-panel{
-    .mat-dialog-container{
-        background: transparent;
-        box-shadow: unset;
-        overflow: hidden;
-    }
+.alert-progress-panel {
+  .mat-dialog-container {
+    background: transparent;
+    box-shadow: unset;
+    overflow: hidden;
+  }
 }
 
 @media only screen and (max-width: 767px) {
-  .cdk-overlay-container{
-    .cdk-overlay-pane{
+  .cdk-overlay-container {
+    .cdk-overlay-pane {
       max-width: 100% !important;
       max-height: 100% !important;
       width: 100vw !important;
       height: 100vh !important;
     }
   }
+}
+
+@media only screen and (max-width: 600px) {
+  mat-progress-spinner, .mat-progress-spinner {
+    background: transparent;
+    left: 0;
+    top: 0;
+    position: relative !important;
+  }
+
 }
