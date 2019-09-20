@@ -95,6 +95,7 @@ export class LessoninfoComponent implements OnInit {
     public dialog: MatDialog,
     public activateService: ActivateService,
   ) {
+    console.log('constructor');
     this.subscriptions.push(
       ChapterListService.events.subscribe(r => {
         if (r === ChapterListService.EVENT_KNOWLEDGE_UPDATED) {
@@ -108,61 +109,16 @@ export class LessoninfoComponent implements OnInit {
       //this.price = inst.price;
     });
 
-  }
-
-  ngOnInit() {
     this.subscriptions.push(Common.activationEvent.subscribe(data => {
       if (data.action == 'ACTIVE') this.isActivated = data.value;
       //if (data.action == 'SHOW_ACTIVATION') this.activate();
     }));
 
-    this.pageLodingProgress = AlertService.showProgress();
-    
-    this.subscriptions.push(this.route.params.subscribe((value: Params) => {
-      this.chapter_id = value.chapter;
-      ChapterListService.getChapterById(this.chapter_id).then((c:any) => 
-      {
-        this.chapter = c;
+    this.changeRef.markForCheck();
+  }
 
-        if (c.units == undefined) this.noDataFound = true;
-
-        this.isChapterFree = c.free;
-
-        this.pageLodingProgress.close();
-
-        //this.isActivated = c.free === true;
-        this.activateService.isActivated(this.courseid)
-        .then((r: boolean) => {
-          this.isActivated = r;
-        })/* .catch(e => {
-          this.isActivated = false;
-        }); */
-
-      });
-      //this.unitSelect(value.id);
-
-      this.userDB.get(`units`).then((r: any) => {
-        this.settings = r;
-    
-        if (this.settings[`selectedUnit_${this.chapter_id}`] != undefined) {
-          this.unit_id = this.settings[`selectedUnit_${this.chapter_id}`];
-          this.unitSelect(this.unit_id);
-        } else if (value.id) this.unitSelect(value.id);
-
-      }).catch(()=>{
-        if (value.id) this.unitSelect(value.id);
-      });
-
-      /* this.userDB.get(`settings`).then((r: any) => {
-        if (r[`selectedUnit_${this.chapter_id}`] != undefined) {
-          this.unit_id = r[`selectedUnit_${this.chapter_id}`];
-          this.unitSelect(this.unit_id);
-        }
-      }).catch(()=>{
-        this.unitSelect(value.id);
-      }); */
-
-    }));
+  ngOnInit() {
+    console.log('ngOnInit');
   }
 
   openActivator(){
@@ -273,6 +229,56 @@ export class LessoninfoComponent implements OnInit {
 
   ngAfterViewInit() {
     console.log('ngAfterViewInit');
+    
+    this.pageLodingProgress = AlertService.showProgress();
+    
+    this.subscriptions.push(this.route.params.subscribe((value: Params) => {
+      this.chapter_id = value.chapter;
+      ChapterListService.getChapterById(this.chapter_id).then((c:any) => 
+      {
+        this.chapter = c;
+
+        if (c.units == undefined) this.noDataFound = true;
+
+        this.isChapterFree = c.free;
+
+        this.pageLodingProgress.close();
+
+        //this.isActivated = c.free === true;
+        this.activateService.isActivated(this.courseid)
+        .then((r: boolean) => {
+          this.isActivated = r;
+        })/* .catch(e => {
+          this.isActivated = false;
+        }); */
+
+      });
+      //this.unitSelect(value.id);
+
+      this.userDB.get(`units`).then((r: any) => {
+        this.settings = r;
+    
+        if (this.settings[`selectedUnit_${this.chapter_id}`] != undefined) {
+          this.unit_id = this.settings[`selectedUnit_${this.chapter_id}`];
+          this.unitSelect(this.unit_id);
+        } else if (value.id) this.unitSelect(value.id);
+
+      }).catch(()=>{
+        if (value.id) this.unitSelect(value.id);
+      });
+
+      /* this.userDB.get(`settings`).then((r: any) => {
+        if (r[`selectedUnit_${this.chapter_id}`] != undefined) {
+          this.unit_id = r[`selectedUnit_${this.chapter_id}`];
+          this.unitSelect(this.unit_id);
+        }
+      }).catch(()=>{
+        this.unitSelect(value.id);
+      }); */
+      this.changeRef.markForCheck();
+
+    }));
+
   }
 
   ngOnChanges() {
@@ -281,6 +287,7 @@ export class LessoninfoComponent implements OnInit {
 
   ngAfterContentInit() {
     console.log('ngAfterContentInit');
+    this.changeRef.markForCheck();
   }
 
   addAnimation(container, path) {
