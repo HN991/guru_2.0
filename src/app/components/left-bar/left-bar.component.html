@@ -25,11 +25,11 @@
         <mat-icon class="primary-color left-icon">bookmark</mat-icon>
         <span *ngIf="isMobile">{{messageService.get('bookmarks')}}</span>
       </button>
-      <button class="mobile_leftButton" mat-icon-button  (click)="notebook()" tapSound="lesson"
+      <!-- <button class="mobile_leftButton" mat-icon-button  (click)="notebook()" tapSound="lesson"
         matTooltip="{{messageService.get('notes')}}" matTooltipPosition="left">
         <mat-icon class="primary-color left-icon"> insert_drive_file</mat-icon>
         <span *ngIf="isMobile">{{messageService.get('notes')}}</span>
-      </button>
+      </button> -->
 
       <button class="mobile_leftButton" mat-icon-button  (click)="userprofile()" tapSound="lesson" id="user-icon"
               matTooltip="{{messageService.get('show_profile')}}" matTooltipPosition="left">
