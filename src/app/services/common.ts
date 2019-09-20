@@ -31,7 +31,6 @@ export class Common {
     const img = src.substr(li + 1, src.length - li) + '.jpg';
     
     const web_xpath = window['grade'] + '_' + environment.lang + '_' + window['subject'] + "/";
-
     if (window['data_root'] !== undefined) 
       return window['data_root'] + web_xpath + c_chapter + '/' + c_unit + '/' + c_lesson + '/' + img;
     else

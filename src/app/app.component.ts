@@ -103,6 +103,8 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
 
   pageLodingProgress:any;
 
+  navHistory:Array<any> = [];
+
   constructor(
     private _componentFactoryResolver: ComponentFactoryResolver,
     private zone: NgZone,
@@ -144,6 +146,9 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
         //if (this.pageLodingProgress == undefined) this.pageLodingProgress = AlertService.showProgress();
       }
       if (data instanceof NavigationEnd) {
+        console.log(this.router.url)
+        if (this.navHistory[this.navHistory.length-1] !== this.router.url) this.navHistory.push(this.router.url);
+
         const url = data.urlAfterRedirects ? data.urlAfterRedirects : data.url;
         let i = url.indexOf('/', 1);
         i = i > 0 ? i - 1 : url.length;
@@ -188,6 +193,16 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
       //if (data.action == 'ACTIVE') this.isActivated = data.value;
       if (data.action == 'SHOW_ACTIVATION') this.activate();
     }));
+
+    this.subscriptions.push(Common.events.subscribe(eve=>{
+      if (eve == 'NAV_GO_BACK'){
+        this.navHistory.pop();
+        const lastUrl = this.navHistory[this.navHistory.length-1];
+        this.router.navigate([lastUrl]);
+      }
+    })
+
+    );
   }
 
   activate() {

@@ -70,12 +70,10 @@ export class HeaderComponent {
   chapter_data:any;
 
   constructor(
-    private zone: NgZone,
     private bookmarkService: BookmarkService,
     private tagsService: TagsService,
     private pageService: PageService,
     private iconService: IconService,
-    private textbookService: TextbookService,
     private _mainDBService: mainDBService,
     private _location: Location,
     private router: Router,
@@ -188,8 +186,6 @@ export class HeaderComponent {
     window.addEventListener('resize', () => {
       this.ngAfterViewInit();
     });
-
-
   }
 
   ngOnDestroy() {
@@ -237,7 +233,12 @@ export class HeaderComponent {
         if (ret == AlertService.BTN_CONFIRM) this._location.back();
       });
     } else  */
-      this._location.back();
+
+    //this._location.back();
+    //this.changeRef.markForCheck();
+
+    Common.events.emit('NAV_GO_BACK');
+
   }
 
   bookmark() {
