@@ -43,6 +43,7 @@
 (stalled)="videoError($event)" 
 (volumechange)="volumeChange($event, player)" 
 [ngClass]="{'show':loaded, 'notmob':!isMobile, 'mobile':isMobile, 'full':isFullscreen, 'normal':!isFullscreen}"
+poster="{{poster}}"
 >
-  <source *ngFor="let video of sources" [src]="video.src" [type]="video.type" poster="/assets/imgs/content/video/not_started_1.png">
+  <source *ngFor="let video of sources" [src]="video.src" [type]="video.type">
 </video>

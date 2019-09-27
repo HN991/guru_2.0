@@ -30,6 +30,7 @@ import { trigger, state, style, animate, transition } from '@angular/animations'
 })
 export class VideoComponent implements ContentComponentInterface, OnDestroy {
   @Input() data: any;
+  poster: string;
   sources: Array<any> = [];
   api: VgAPI;
   error: boolean;
@@ -110,6 +111,7 @@ export class VideoComponent implements ContentComponentInterface, OnDestroy {
 
     if (window['data_root'] !== undefined){
       this.sources = this.data.sources;
+      this.poster = this.data.poster;
     } else {
       Common.isFileExist(this.http, this.data.sources[0].src).then(() => {
         this.sources = this.data.sources;

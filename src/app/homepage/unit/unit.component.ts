@@ -199,7 +199,6 @@ export class LessoninfoComponent implements OnInit {
 
     //const backgroundHTML: any = document.getElementsByClassName('background')[0];
 
-    this.createBreadCrumb();
 
     /* if (this.lessonitem) {
       this.lessonitem.lessons = this.lessons;
@@ -251,8 +250,12 @@ export class LessoninfoComponent implements OnInit {
         })/* .catch(e => {
           this.isActivated = false;
         }); */
+        this.createBreadCrumb();
 
-      });
+      }).catch((e)=>{
+        console.log(e);
+        this.pageLodingProgress.close();
+      })
       //this.unitSelect(value.id);
 
       this.userDB.get(`units`).then((r: any) => {
@@ -307,11 +310,11 @@ export class LessoninfoComponent implements OnInit {
 
   createBreadCrumb() {
     const bc = [];
-    ChapterListService.getChapterById(this.chapter_id).then(c => {
-      bc.push ( {name: c.name, url: `${c.id}`} );
+    //ChapterListService.getChapterById(this.chapter_id).then(c => {
+      bc.push ( {name: this.chapter.name, url: `${this.chapter.id}`} );
       //bc.push ({name: this.data.name, url: `/unit/${c.id}/${this.data.id}`});
       this.pageService.updatePageBreadCrumb(bc);
-    });
+    //f});
     this.changeRef.markForCheck();
   }
 

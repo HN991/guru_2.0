@@ -4,6 +4,9 @@ grade=$1
 lang=$2
 theme=$3
 
+u="admin"
+p="adrTHbnm"
+
 #server="http://52.187.24.214:5984";
 server="http://172.16.16.4:5984";
 #server="https://couchdb.headstartcloud.com";
@@ -12,17 +15,17 @@ echo "Dump using ${server}";
 rm -rf "src/assets/db/*"
 
 echo "dumping [${server}/${grade}_${lang}_${theme}]";
-pouchdb-dump "${server}/${grade}_${lang}_${theme}" > "src/assets/db/${grade}_${lang}_${theme}"
+pouchdb-dump -u $u -p $p "${server}/${grade}_${lang}_${theme}" > "src/assets/db/${grade}_${lang}_${theme}"
 
 echo "dumping [${server}/${grade}_${lang}_${theme}_adaptive]";
-pouchdb-dump "${server}/${grade}_${lang}_${theme}_adaptive" > "src/assets/db/${grade}_${lang}_${theme}_adaptive"
+pouchdb-dump -u $u -p $p "${server}/${grade}_${lang}_${theme}_adaptive" > "src/assets/db/${grade}_${lang}_${theme}_adaptive"
 
 echo "dumping [${server}/${grade}_${lang}_${theme}_interactive]";
-pouchdb-dump "${server}/${grade}_${lang}_${theme}_interactive" > "src/assets/db/${grade}_${lang}_${theme}_interactive"
+pouchdb-dump -u $u -p $p "${server}/${grade}_${lang}_${theme}_interactive" > "src/assets/db/${grade}_${lang}_${theme}_interactive"
 
 i=0
 while [ "$i" -lt "15" ]; do
     i=$(($i + 1));
     echo "dumping question bank [${server}/${grade}_${lang}_${theme}_chap${i}_qb]";
-    pouchdb-dump "${server}/${grade}_${lang}_${theme}_chap${i}_qb" > "src/assets/db/${grade}_${lang}_${theme}_chap${i}_qb"
+    pouchdb-dump -u $u -p $p "${server}/${grade}_${lang}_${theme}_chap${i}_qb" > "src/assets/db/${grade}_${lang}_${theme}_chap${i}_qb"
 done

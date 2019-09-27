@@ -43,7 +43,7 @@ const Pouch: PouchDB.Static = (PouchDB as any).default;
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss']
 })
-export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
+export class AppComponent implements OnInit, AfterViewInit {
   private messages = [];
   private currentPage: any;
   private history: Array<any> = [];
@@ -128,13 +128,11 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     private questionBankDBService: QuestionBankDBService,
     private interactiveDBService: InteractiveDBService,
     private localDBService: localDBService,
+    private changeDetectorRef: ChangeDetectorRef,
     private dialog: MatDialog,
     ) {
     if (window['isMobile']) this.isMobile = true;
-    this._construct();
-  }
 
-  _construct() {
     this.appLoading = true;
     this.userLoggerd = false;
     // LogginService.softLogout();
@@ -171,7 +169,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
       }
     }));
 
-    LogginService.loginEvent.subscribe((ev: any) => {
+    this.subscriptions.push(LogginService.loginEvent.subscribe((ev: any) => {
       if (ev.action == LogginService.EVENT_LOGIN) {
         this.afterLogin();
       } else if (ev.action === LogginService.EVENT_LOGOUT) {
@@ -180,14 +178,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
         this.progress.close();
         this.router.navigate(['login']);
       }
-    });
-
-    // Check is activated course
-    this.mainDBService.getInstance().then((inst)=>{
-      this.activateService.isActivated(inst.courseid);
-      this.courseid = Number(inst.courseid);
-      this.price = inst.price;
-    });
+    }));
 
     this.subscriptions.push(Common.activationEvent.subscribe(data => {
       //if (data.action == 'ACTIVE') this.isActivated = data.value;
@@ -200,9 +191,13 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
         const lastUrl = this.navHistory[this.navHistory.length-1];
         this.router.navigate([lastUrl]);
       }
-    })
+    }));
 
-    );
+    document.addEventListener('deviceready', ()=>{
+      const nav: any = navigator;
+      window['cordova'] = true;
+      nav.splashscreen.hide();
+    }, false);
   }
 
   activate() {
@@ -229,54 +224,25 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
       this.ngOnChanges();
     }, 1);
 
-    /* this.localDBService.getInstance().then(inst=>{
-      inst.init();
-    }) */
-    //this.questionBankDBService.init();
-    //this.interactiveDBService.init();
-    // this.chapterInits();
-
     this.prepaireApp().then(r => {
+      this.changeDetectorRef.markForCheck();
       if (!this.userLoggerd) {
-        //this.router.navigate(['login']);
         LogginService.loginAsGuest();
       } else {
         this.afterLogin();
       }
+
+      // Check is activated course
+      this.mainDBService.getInstance().then((inst)=>{
+        this.activateService.isActivated(inst.courseid);
+        this.courseid = Number(inst.courseid);
+        this.price = inst.price;
+      });
     }).catch(r => {
-      //this.router.navigate(['login']);
       LogginService.loginAsGuest();
     });
 
-    document.addEventListener('deviceready', onDeviceReady, false);
-    function onDeviceReady() {
-      const nav: any = navigator;
-      window['cordova'] = true;
-      nav.splashscreen.hide();
-    }
-
     if (this.sidenav) this.sidenav.close();
-
-
-    // Registering messageing service
-    /*     console.log('Registering messageing service');
-      window['messageHandler'] = {
-        zone: this.zone,
-        componentFn: (value) => this.send(value),
-        component: this
-      };
-      window['comp'] = this;
-
-      //Injecting messageReceverJS
-      const script = document.createElement('script');
-      script.innerHTML = 'function sendToApp(data){window[\'messageHandler\'].zone.run(() => {window[\'messageHandler\'].component.send(data);})}';
-      document.getElementsByTagName('head')[0].appendChild(script);
-    */
-
-    // (<any>navigator).splashscreen.hide();
-
-    // this.changeRef.detectChanges();
-
   }
 
   prepaireApp() {
@@ -319,7 +285,7 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
         this.promiseLoadLocal,
         this.promiseLoadRemote,
         this.promiseChapterList,
-        this.promiseCredentialTest
+        //this.promiseCredentialTest
       ]
 
       for (let i = 1; i <= 15; i++) {
@@ -333,8 +299,8 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
 
       Promise.all(allpromises).then(result => {
         console.log('Completed : ' + ((new Date()).getTime() - this.start_time));
-        this.progress.close();
         this.appLoading = false;
+        this.progress.close();
         resolve(true);
       }).catch(error => {
         console.log('Loading Error ' + error);
@@ -392,19 +358,20 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
     })
     this.bookmarkService.getAllBookmarks();
     this.tagsService.getAllTags();
-    this.chapterListService.init().then(() => {
+    /* this.chapterListService.init().then(() => {
       this.chapterListService.reBuildKnowledgeMaps();
-    })
-    this.router.navigate(['home']).then(r => {
-      this.userLoggerd = true;
+    }) */
 
-      /* if ( window['isMobile'] ){
-        setTimeout(() => {
-          this.headerCallBack('switchView');
-        }, 500);
-      } */
-    });
-
+    this.userLoggerd = true;
+    setTimeout(() => {
+      this.router.navigate(['home']).then(r => {
+        /* if ( window['isMobile'] ){
+          setTimeout(() => {
+            this.headerCallBack('switchView');
+          }, 500);
+        } */
+      });
+    }, 100);
   }
 
   chapterInits() {
@@ -480,14 +447,6 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
         });
     })
     );
-
-    /*this.http.get('assets/app.json').toPromise().then(response => {
-        this.header.data.settings = response.json();
-    });*/
-
-  }
-
-  ngAfterViewChecked() {
   }
 
   headerCallBack(ev) {
@@ -552,7 +511,5 @@ export class AppComponent implements OnInit, AfterViewInit, AfterViewChecked {
 
   errorLoading() {
   }
-
-
 
 }

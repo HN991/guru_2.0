@@ -33,6 +33,7 @@ export class HomeComponent implements AfterViewInit {
   chapters;
   subscriptions = [];
 
+  loaded = false;
   pageLodingProgress;
 
   constructor(public http: HttpClient,
@@ -45,11 +46,11 @@ export class HomeComponent implements AfterViewInit {
     private chapterListService: ChapterListService,
     public messageService: MessageService
   ) {
-
     this.pageLodingProgress = AlertService.showProgress();
 
     ChapterListService.AllChapters().then((chaps: Chapter[]) => {
       this.chapters = chaps;
+      this.loaded = true;
       this.pageLodingProgress.close();
       this.changeDetectorRef.markForCheck();
     
@@ -68,6 +69,7 @@ export class HomeComponent implements AfterViewInit {
       
     }).catch(()=>{
       AlertService.alert('Error', 'Error loading data.');
+      this.loaded = true;
       this.pageLodingProgress.close();
     });
 

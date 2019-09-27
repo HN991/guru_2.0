@@ -315,7 +315,7 @@ export class ViewComponent implements AfterViewInit {
           }
           sources.push(elem);
         });
-        this.currentModule = this.loadComponent(new ContentItem(VideoComponent, {sources: sources}));
+        this.currentModule = this.loadComponent(new ContentItem(VideoComponent, {sources: sources, poster: this.common.getThumbnail(this.c_chapter,this.c_unit,this.c_lesson, this.slide)}));
         break;
       case 'activity':
         console.log(slide);

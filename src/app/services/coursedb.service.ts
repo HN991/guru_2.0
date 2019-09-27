@@ -406,7 +406,7 @@ export class ChapterListService {
         }
 			}, 100); */
       this.chapterDB.getAllChapters().then((r)=>{
-        this._db = r;
+        if (!this._db) this._db = r;
         resolve(this._db);
       }).catch(() => reject(false));
     });
@@ -483,7 +483,7 @@ export class ChapterListService {
       if (data.action == LogginService.EVENT_LOGIN) {
         this.reBuildKnowledgeMaps();
       } else if (data.action == LogginService.EVENT_LOGOUT) {
-        delete ChapterListService._db;
+        //delete ChapterListService._db;
       }
     });
 
@@ -541,69 +541,72 @@ export class ChapterListService {
       this.userDbService.getKnowledge().then((kmap: any) => {
 
         const map = kmap.knowledgeMap;
-        ChapterListService._db.forEach((chap: Chapter) => {
-          let k: any = -1;
-          // Chapter knowledge
-          if (map[chap.id]) {
-            k = map[chap.id].knowledge;
-            k = k[k.length - 1];
-            if (k !== undefined && k !== null && !isNaN(k)) {
-              chap = chap.setKnowledge(k);
-              chap = chap.setKnowledgeColor(this.userDbService.getKnowledgeColor(k));
+        
+        if (ChapterListService._db.size > 0){
+          ChapterListService._db.forEach((chap: Chapter) => {
+            let k: any = -1;
+            // Chapter knowledge
+            if (map[chap.id]) {
+              k = map[chap.id].knowledge;
+              k = k[k.length - 1];
+              if (k !== undefined && k !== null && !isNaN(k)) {
+                chap = chap.setKnowledge(k);
+                chap = chap.setKnowledgeColor(this.userDbService.getKnowledgeColor(k));
 
-              let allUnitsCompleted = true;
-              // unit knowledge
-              let unitList: List<Unit> = List<Unit>();
-              chap.units.forEach( (unit: Unit) => {
-                let k: any = -1;
-                if (map[chap.id].units && map[chap.id].units[unit.id] && map[chap.id].units[unit.id].knowledge) {
-                  k = map[chap.id].units[unit.id].knowledge;
-                  k = k[k.length - 1];
-                  if (k !== undefined && k !== null && !isNaN(k)) {
-                    unit = unit.setKnowledge(k);
-                    unit = unit.setKnowledgeColor(this.userDbService.getKnowledgeColor(k));
-                    const aus = unit.lessons.filter((l: Lesson) => (l.hide === undefined || l.hide === false)).size;
-                    const rus = Common.arrayRealLength(map[chap.id].units[unit.id].lessons);
-                    const complete = aus === rus;
-                    if (!complete) { allUnitsCompleted = false; }
-                    unit = unit.setComplete(complete);
-                    unit = unit.setCompleteColor(complete ? unit.knowledgeColor : '#ccc');
+                let allUnitsCompleted = true;
+                // unit knowledge
+                let unitList: List<Unit> = List<Unit>();
+                chap.units.forEach( (unit: Unit) => {
+                  let k: any = -1;
+                  if (map[chap.id].units && map[chap.id].units[unit.id] && map[chap.id].units[unit.id].knowledge) {
+                    k = map[chap.id].units[unit.id].knowledge;
+                    k = k[k.length - 1];
+                    if (k !== undefined && k !== null && !isNaN(k)) {
+                      unit = unit.setKnowledge(k);
+                      unit = unit.setKnowledgeColor(this.userDbService.getKnowledgeColor(k));
+                      const aus = unit.lessons.filter((l: Lesson) => (l.hide === undefined || l.hide === false)).size;
+                      const rus = Common.arrayRealLength(map[chap.id].units[unit.id].lessons);
+                      const complete = aus === rus;
+                      if (!complete) { allUnitsCompleted = false; }
+                      unit = unit.setComplete(complete);
+                      unit = unit.setCompleteColor(complete ? unit.knowledgeColor : '#ccc');
 
-                    // Lesson knowledge
-                    let lessonList: List<Lesson> = List<Lesson>();
-                    unit.lessons.forEach( (lesson: Lesson) => {
-                      let k: any = -1;
-                      const l = map[chap.id].units[unit.id].lessons;
-                      if (l && l[lesson.id] && l[lesson.id].knowledge) {
-                        k = map[chap.id].units[unit.id].lessons[lesson.id].knowledge;
-                        k = k[k.length - 1];
-                      if (k !== undefined && k !== null && !isNaN(k)) {
-                          lesson = lesson.setKnowledge(k);
-                          lesson = lesson.setKnowledgeColor(this.userDbService.getKnowledgeColor(k));
+                      // Lesson knowledge
+                      let lessonList: List<Lesson> = List<Lesson>();
+                      unit.lessons.forEach( (lesson: Lesson) => {
+                        let k: any = -1;
+                        const l = map[chap.id].units[unit.id].lessons;
+                        if (l && l[lesson.id] && l[lesson.id].knowledge) {
+                          k = map[chap.id].units[unit.id].lessons[lesson.id].knowledge;
+                          k = k[k.length - 1];
+                        if (k !== undefined && k !== null && !isNaN(k)) {
+                            lesson = lesson.setKnowledge(k);
+                            lesson = lesson.setKnowledgeColor(this.userDbService.getKnowledgeColor(k));
+                          }
                         }
-                      }
-                      lessonList = lessonList.push(lesson);
-                    });
+                        lessonList = lessonList.push(lesson);
+                      });
 
-                    unit = unit.setLessons(lessonList);
+                      unit = unit.setLessons(lessonList);
+                    }
                   }
-                }
-                unitList = unitList.push(unit);
-              });
+                  unitList = unitList.push(unit);
+                });
 
-              const ul = Common.arrayRealLength(map[chap.id].units);
-              const chapComplete = allUnitsCompleted && chap.units.size === ul;
-              chap = chap.setComplete(chapComplete);
-              chap = chap.setCompleteColor(chapComplete ? chap.knowledgeColor : '#ccc');
+                const ul = Common.arrayRealLength(map[chap.id].units);
+                const chapComplete = allUnitsCompleted && chap.units.size === ul;
+                chap = chap.setComplete(chapComplete);
+                chap = chap.setCompleteColor(chapComplete ? chap.knowledgeColor : '#ccc');
 
-              chap = chap.setUnits(unitList);
+                chap = chap.setUnits(unitList);
+              }
             }
-          }
-          chapterList = chapterList.push(chap);
+            chapterList = chapterList.push(chap);
 
-        });
+          });
+          ChapterListService._db = chapterList;
+        }
 
-        ChapterListService._db = chapterList;
         ChapterListService.inReBuilding = false;
 
         ChapterListService.events.emit(ChapterListService.EVENT_KNOWLEDGE_UPDATED);

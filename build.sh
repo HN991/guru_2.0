@@ -14,8 +14,8 @@ make_apk="false";
 
 
 # Settings
-data_dest="/media/dananjaya/Projects/stb-guru/data_to_build/${grade}_${lang}_${theme}"
-dest="/media/dananjaya/Projects/stb-guru/output/"
+data_dest="${xdir}/data_to_build/${grade}_${lang}_${theme}"
+dest="${xdir}/output/"
 mkdir -p ${dest}
 
 
@@ -161,8 +161,10 @@ if [ "${make_apk}" = "true" ]
 then
     echo -e "\e[44m\e[1;90m   Create apk   \e[0m"
 
-    data_dest="/media/dananjaya/Projects/stb-guru/data_to_build/${grade}_${lang}_${theme}"
-    video_dest="/media/dananjaya/Projects/stb-guru/converted_video_data/${grade}_${lang}_${theme}"
+    xdir="/media/dananjaya/Projects/stb-guru"
+
+    data_dest="${xdir}/data_to_build/${grade}_${lang}_${theme}"
+    video_dest="${xdir}/converted_video_data/${grade}_${lang}_${theme}"
 
     # apk settings
     dest_apk="${dest}${grade}_${lang}_${theme}/apk/"
@@ -207,6 +209,10 @@ then
         jarsigner -verbose -sigalg SHA1withRSA -digestalg SHA1 -keystore ${keystore} -storetype pkcs12 -storepass ${storepass} -keypass ${keypass} -tsa http://timestamp.digicert.com ${rel}/${relfile} ${alias}
         zipalign -v 4 ${rel}/${relfile} ${rel}/${relApkFile}
         echo "cordova/${rel}/${relApkFile}"
+
+        mkdir -p "${xdir}/output/${grade}_${lang}_${theme}/apk"
+        cp "${rel}/${relApkFile}" "${xdir}/output/${grade}_${lang}_${theme}/apk/"
+
         adb install ${rel}/${relApkFile}
     fi
     cd ..
