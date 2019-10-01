@@ -131,24 +131,32 @@ export class VideoComponent implements ContentComponentInterface, OnDestroy {
 
     this.subscriptions.push(
       StudenttextbookDBService.studentTextBook$.subscribe(data => {
+
+        const p:any = this.player;
+        const player:any = p.nativeElement;
+        
         if (data) {
           console.log(data);
-          this.api.pause();
+          this.api ? this.api.pause() : player.pause();
         } else {
           console.log(data);
-          this.api.play();
+          this.api ? this.api.play() : player.play();
         }
       })
     );
 
     this.subscriptions.push(
       Common.events.subscribe(data => {
+
+        const p:any = this.player;
+        const player:any = p.nativeElement;
+        
         if (data == 'VIDEO_PAUSE') {
           console.log(data);
-          this.api.pause();
+          this.api ? this.api.pause() : player.pause();
         } else if (data == 'VIDEO_PLAY') {
           console.log(data);
-          this.api.play();
+          this.api ? this.api.play() : player.play();
         }
       })
     );
