@@ -99,6 +99,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
   pagename: string;
 
   storageLocation = '';
+  web_xpath = '';
 
   compLoaded = false;
 
@@ -485,7 +486,10 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
       this.loaded = true;
       this.changeRef.markForCheck();
     }
-    this.img.src = this.imgURL =  (window['data_root'] !== undefined ? window['data_root'] : 'assets/') + url;
+
+    this.web_xpath = window['data_root'] + window['grade'] + '_' + environment.lang + '_' + window['subject'] + "/";
+
+    this.img.src = this.imgURL =  (window['data_root'] !== undefined ? this.web_xpath : 'assets/') + url;
 
     if (this.type == TextbookComponent.TEXTBOOK) {
       this.createBreadCrumb(this.messageService.get('text_book'));

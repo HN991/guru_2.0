@@ -13,7 +13,8 @@ app-textbook{
   position: relative;
 
   .center{
-    max-width: calc(100% - 130px);
+    max-width: 100%;
+    //max-width: calc(100% - 130px);
   }
 
   .slide-view {
