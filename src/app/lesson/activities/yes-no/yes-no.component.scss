@@ -53,3 +53,14 @@ button{
       width: 100%;
     }
 }
+
+.hammer{
+  animation-name: bounce;
+  animation-duration: 450ms;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+.submit{
+  background-size: contain;
+}

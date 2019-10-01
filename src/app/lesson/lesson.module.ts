@@ -64,7 +64,7 @@ import { SharedModule } from '../components/shared.module';
     VgControlsModule,
     VgOverlayPlayModule,
     VgBufferingModule,
-    DragulaModule,
+    DragulaModule.forRoot(),
     DirectivesModule,
     DialogsModule,
     SharedModule

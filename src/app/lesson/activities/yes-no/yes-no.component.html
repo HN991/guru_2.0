@@ -14,11 +14,12 @@
         <div class="qyes" [style.top]="744*scale+'px'" [style.left]="394*scale+'px'" [style.width]="(200*scale)+'px'" [style.height]="(50*scale)+'px'" style="position: absolute;"><p style="margin-top: 0px;color: #787c7d;">{{data.yes}}</p></div>
         <div class="qNo" [style.top]="744*scale+'px'" [style.left]="1452*scale+'px'" [style.width]="(200*scale)+'px'" [style.height]="(50*scale)+'px'" style="position: absolute;"><p style="margin-top: 0px;color: #787c7d;">{{data.no}}</p></div>
         
-        <img src="assets/question/yes-no/hammer.png" [style.width]="hammer.width*scale+'px'" style="position: absolute;transform-origin:50% 0%;" [style.transform]="hammer.rotation" [style.top] = "hammer.top*scale+'px'" [style.left] = "hammer.left*scale+'px'" />
+        <img class='hammer' src="assets/question/yes-no/hammer.png" [style.width]="hammer.width*scale+'px'" style="position: absolute;transform-origin:50% 0%;" [style.transform]="hammer.rotation" [style.top] = "hammer.top*scale+'px'" [style.left] = "hammer.left*scale+'px'" />
+
         <img src="assets/question/yes-no/hammernail.png" [style.width]="hammernail.width*scale+'px'" style="position: absolute;" [style.top] = "hammernail.top*scale+'px'" [style.left] = "hammernail.left*scale+'px'" />
 
-        <button mat-raised-button mat-fab [style.top]="donebtn.top*scale+'px'" [style.left]="donebtn.left*scale+'px'" [style.width]="donebtn.width*scale+'px'" [style.height]="donebtn.height*scale+'px'" style="position:absolute;" (click)="done()" tapSound="lesson">
-            <img src="assets/question/yes-no/done.png">
+        <button class="submit" mat-raised-button mat-fab [style.top]="donebtn.top*scale+'px'" [style.left]="donebtn.left*scale+'px'" [style.width]="donebtn.width*scale+'px'" [style.height]="donebtn.height*scale+'px'" [style.background-image]="'url(assets/question/yes-no/done.png)'" style="position:absolute;" (click)="done()" tapSound="lesson">
+            <!-- <img src="assets/question/yes-no/done.png"> -->
         </button>
 
         <!--<div class="oriantation-status" style="position:absolute;margin-left: 23px;">

@@ -53,8 +53,8 @@ export class YesNoComponent implements ContentComponentInterface, OnInit {
      'top' : 156,
      'left' : 276,
      'image' : this.sanitization.bypassSecurityTrustStyle('url(assets/question/yes-no/qcontainer.png)'),
-    //  "width" : "240",
-    //  "height" : "240"
+      //  "width" : "240",
+      //  "height" : "240"
      'width' : 1512,
      'height' : 512
    }
@@ -152,12 +152,13 @@ export class YesNoComponent implements ContentComponentInterface, OnInit {
  // }
 
   private slideScale() {
-     const div: any = this.contentDiv;
-     const divHeight = div.nativeElement.clientHeight;
+     //const div: any = this.contentDiv;
+     const div: any = document.querySelector('.slide-view');
+     const divHeight = div.clientHeight - 20;
      const imageHeight = this.container.height;
      const scaleHeight = divHeight / Number(imageHeight);
 
-     const divWidth = div.nativeElement.clientWidth;
+     const divWidth = div.clientWidth - 20;
      const imageWidth = this.container.width;
      const scaleWidth = divWidth / Number(imageWidth);
 
@@ -216,23 +217,31 @@ export class YesNoComponent implements ContentComponentInterface, OnInit {
        // this.finallAnswer =false;
 
       }
-      this.hammer.rotation = this.sanitization.bypassSecurityTrustStyle('rotateZ(' + (this.orientation.y * -1) + 'deg)')
-      console.log(this.hammer.rotation);
+      //this.hammer.rotation = this.sanitization.bypassSecurityTrustStyle('rotateZ(' + (this.orientation.y * -1) + 'deg)');
+      //console.log(this.hammer.rotation);
+      this.updateHammerRotation(this.orientation.y);
     // this.orientation.z = evt.alpha.toFixed(2);
     }
+  }
+
+  updateHammerRotation(deg:number){
+    this.hammer.rotation = this.sanitization.bypassSecurityTrustStyle('rotateZ(' + (deg * -1) + 'deg)')
+    console.log(this.hammer.rotation);
   }
 
   bellClick(feedback) {
       if (feedback == 'yes') {
         this.bell.n_class = '';
         this.bell.y_class = 'bell shake';
-          this.ball.y_image = 'ball-green.png';
-          this.ball.n_image = 'ball-black.png';
+        this.ball.y_image = 'ball-green.png';
+        this.ball.n_image = 'ball-black.png';
+        this.updateHammerRotation(-27);
       } else {
         this.bell.y_class = '';
         this.bell.n_class = 'bell shake';
         this.ball.y_image = 'ball-black.png';
         this.ball.n_image = 'ball-green.png';
+        this.updateHammerRotation(27);
       }
         if (this.data.correct == feedback) {
                 this.finallAnswer = true;

@@ -1,7 +1,5 @@
-import { Component, OnInit, Input, Output,
-  EventEmitter, ChangeDetectionStrategy,
-  AfterViewInit, OnDestroy , ViewChild, ChangeDetectorRef } from '@angular/core';
-import { ContentComponentInterface, ContentDirective, ContentItem }    from '../../contents';
+import { Component, OnInit, Input, Output, EventEmitter, ChangeDetectionStrategy, ViewChild, ChangeDetectorRef } from '@angular/core';
+import { ContentComponentInterface}    from '../../contents';
 import { DragulaService } from 'ng2-dragula';
 import { Subscription} from 'rxjs';
 import { PageService } from './../../../services/page.service';
@@ -83,7 +81,7 @@ confirm = false;
   fullscreen: Subscription;
 
   constructor(private dragulaService: DragulaService, private pageService: PageService, private changeDetectorRef: ChangeDetectorRef, public messageService: MessageService) {
- this.correctImagesrc = 'assets/question/buttonGroup/theme1/correctAnswerDisable.png';
+  this.correctImagesrc = 'assets/question/buttonGroup/theme1/correctAnswerDisable.png';
   }
 
   ngOnInit() {
@@ -446,11 +444,13 @@ confirm = false;
   }
 
   private slideScale() {
-    const div: any = this.contentDiv;
-    const divHeight = div.nativeElement.clientHeight;
+    //const div: any = this.contentDiv;
+    const div: any = document.querySelector('.slide-view');
+
+    const divHeight = div.clientHeight;
     const imageHeight = this.data.mainImage.height + this.buttonGroup.height;
     const scaleHeight = divHeight / imageHeight;
-    const divWidth = div.nativeElement.clientWidth;
+    const divWidth = div.clientWidth;
     const imageWidth = this.data.mainImage.width;
     const scaleWidth = divWidth / imageWidth;
     this.contentDivWidth = divWidth;

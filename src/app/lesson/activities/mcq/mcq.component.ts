@@ -175,26 +175,31 @@ backImagesrc;
   }
 
   private slideScale() {
-     const div: any = this.contentDiv;
-     const divHeight = div.nativeElement.clientHeight;
-     const imageHeight = 1288 + this.buttonGroup.height;
+    const div: any = document.querySelector('.slide-view');
+    //const div: any = this.contentDiv;
+    const divHeight = div.clientHeight - 20;
+    const imageHeight = 1288 + this.buttonGroup.height;
 
-     const scaleHeight = divHeight / imageHeight;
+    const scaleHeight = divHeight / imageHeight;
 
-     const divWidth = div.nativeElement.clientWidth;
-     const imageWidth = 2048;
-     const scaleWidth = divWidth / imageWidth;
-     this.contentDivWidth = divWidth;
-     if (scaleHeight > scaleWidth) {
-       this.scale = scaleWidth;
-       this.buttonScale = scaleWidth;
-     } else {
+    const divWidth = div.clientWidth - 20;
+    const imageWidth = 2048;
+    const scaleWidth = divWidth / imageWidth;
+    this.contentDivWidth = divWidth;
 
-       this.buttonScale = scaleHeight ;
-       this.scale = scaleHeight;
+    const cdiv: any = document.querySelector('#contentDiv');
+    
+    if (scaleHeight > scaleWidth) {
+      this.scale = scaleWidth;
+      this.buttonScale = scaleWidth;
+    } else {
+      this.buttonScale = scaleHeight ;
+      this.scale = scaleHeight;
+    }
 
-     }
-     this.changeDetectorRef.markForCheck();
+    cdiv.style.width = divWidth + 'px';
+
+    this.changeDetectorRef.markForCheck();
   }
 
 
