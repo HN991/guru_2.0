@@ -110,8 +110,9 @@ export class VideoComponent implements ContentComponentInterface, OnDestroy {
     this.error = false;
 
     if (window['data_root'] !== undefined){
-      this.sources = this.data.sources;
       this.poster = this.data.poster;
+      this.sources = this.data.sources;
+      this.changeRef.markForCheck();
     } else {
       Common.isFileExist(this.http, this.data.sources[0].src).then(() => {
         this.sources = this.data.sources;

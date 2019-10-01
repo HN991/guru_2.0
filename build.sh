@@ -163,7 +163,6 @@ then
 
     xdir="/media/dananjaya/Projects/stb-guru"
 
-    data_dest="${xdir}/data_to_build/${grade}_${lang}_${theme}"
     video_dest="${xdir}/converted_video_data/${grade}_${lang}_${theme}"
 
     # apk settings
@@ -190,7 +189,7 @@ then
     rm $path/* -rf
 
     rsync -rav "dist_${grade}_${lang}_${theme}/" "${path}/"
-    rsync -rav "${data_dest}/" "${path}/assets/"
+    rsync -rav "${data_dest}/" "${path}/assets/" --exclude "shortnotes"
     #rsync -rav "${video_dest}/data" "${path}/assets/"
 
     echo -e "\e[1m\e[92m Building \e[0m";

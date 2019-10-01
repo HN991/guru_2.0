@@ -485,7 +485,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
       this.loaded = true;
       this.changeRef.markForCheck();
     }
-    this.img.src = this.imgURL = 'assets/' + url;
+    this.img.src = this.imgURL =  (window['data_root'] !== undefined ? window['data_root'] : 'assets/') + url;
 
     if (this.type == TextbookComponent.TEXTBOOK) {
       this.createBreadCrumb(this.messageService.get('text_book'));
