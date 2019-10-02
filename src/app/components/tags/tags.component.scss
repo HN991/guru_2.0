@@ -169,6 +169,18 @@
     .tags {
       margin: 10px;
     }
+    .button-container {
+      .other_tags {
+        .tag-name {
+          width: 100%;
+        }
+        .remove-icon {
+          position: relative !important;
+          text-align: right;
+          right: 0 !important;
+        }
+      }
+    }
   }
 }
 

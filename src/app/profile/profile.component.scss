@@ -133,7 +133,7 @@
       position: relative;
       display: inline-flex;
       float: left;
-      
+
       span {
         padding: 15px;
         height: 40px;
@@ -160,6 +160,13 @@
       padding: 10px 10px;
       border-right: 1px solid #DDDDDD;
       text-align: center;
+      height: 150px;
+      .process-title {
+        position: absolute;
+        bottom: -15px;
+        right: 0;
+        left: 0;
+      }
     }
   }
 
@@ -236,7 +243,7 @@
           width: 50%;
           height: 30%;
           margin: auto;
-          img{
+          img {
             width: 70%;
           }
         }
