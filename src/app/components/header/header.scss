@@ -14,7 +14,7 @@
 
   .mainLesson_Btn {
     min-width: 185px;
-    .alarm_icon{
+    .alarm_icon {
       margin: 0 6px;
     }
   }
@@ -99,9 +99,9 @@
         color: #424242;
         transition: none;
       }
-      .pagetitle-link{
+      .pagetitle-link {
         cursor: pointer;
-        
+
         &:hover {
           color: mat-color($primary);
           font-weight: 500;
@@ -311,7 +311,7 @@
     color: #ffffff;
   }
 
-  .enroll_section{
+  .enroll_section {
     display: flex;
     padding-top: 8px;
     .enroll-btn {
@@ -322,7 +322,7 @@
       margin-top: 0px;
       box-shadow: 0 3px 1px -2px rgba(0, 0, 0, .2), 0 2px 2px 0 rgba(0, 0, 0, .14), 0 1px 5px 0 rgba(0, 0, 0, .12);
     }
-    .price{
+    .price {
       color: #FF4141;
       margin-top: 0;
       margin-bottom: -17px;
@@ -368,6 +368,34 @@ input[type=search]:focus {
   }
 }
 
+@media only screen and (max-width: 600px) {
+  .toolbar1 {
+    padding: 0;
+    .breadcrumb {
+      .breadcrumb_title {
+        a {
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          width: 86%;
+        }
+      }
+    }
+    .mainLesson_Btn {
+      margin-right: 10px;
+    }
+    button {
+      margin-left: 5px;
+    }
+  }
+  #st-heade {
+    .mobileToggle {
+      margin: 0 !important;
+    }
+  }
+
+}
+
 @media only screen and (max-width: 400px) {
   .toolbar1 {
     .breadcrumb {
@@ -375,9 +403,6 @@ input[type=search]:focus {
       .breadcrumb_title {
         font-size: 14px;
       }
-    }
-    .mainLesson_Btn {
-      margin-right: -15px;
     }
   }
 }

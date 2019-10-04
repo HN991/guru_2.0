@@ -319,4 +319,31 @@
       width: auto !important;
     }
   }
+  #profile {
+    .badges {
+      display: flex;
+      flex-wrap: nowrap;
+      flex-direction: column;
+      flex-flow: wrap;
+      .badge{
+        margin: 0 auto;
+      }
+    }
+  }
 }
+
+//@media only screen and (max-width: 509px) {
+//  #profile {
+//    .badges {
+//      .badge {
+//        span {
+//          padding: 10px;
+//          img {
+//            left: 6px;
+//            top: 6px;
+//          }
+//        }
+//      }
+//    }
+//  }
+//}
