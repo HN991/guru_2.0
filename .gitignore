@@ -67,7 +67,11 @@ node_modules.zip
 /src/assets/db/*
 admin
 
-cordova
+cordova/platforms
+cordova/plugins
+cordova/node_modules
+cordova/resources
+cordova/www
 
 *-win32-x64/*
 dist*

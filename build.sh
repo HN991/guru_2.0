@@ -198,7 +198,7 @@ then
     #sed -i -e 's/{{APP_NAME}}/Guru Text Book ('$i')/g' cordova/config.xml
 
     cd "cordova"
-    if [ "${debug}" = "debug" ]
+    if [ "${debug}" = "true" ]
     then
         cordova build android
         adb install ${rel_path}/debug/app-debug.apk

@@ -49,6 +49,7 @@ export class LeftBarComponent implements OnInit {
 
   home() {
     this.router.navigate(['home']);
+    this.callBack.emit('menu');
   }
 
   showMenu() {
@@ -72,6 +73,7 @@ export class LeftBarComponent implements OnInit {
 
   showBookmarks() {
     this.callBack.emit('show_bookmarks');
+    this.callBack.emit('menu');
   }
 
   showTags() {
@@ -81,6 +83,7 @@ export class LeftBarComponent implements OnInit {
   userprofile() {
     // this.callBack.emit("menu_settings");
     this.router.navigate(['profile']);
+    this.callBack.emit('menu');
   }
 
   notebook() {

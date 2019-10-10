@@ -156,7 +156,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
           this.tmpUrl += `${this.currentPage}`;
         }
 
-        setTimeout(() => { this.startComponent(); }, 400);
+        //setTimeout(() => { this.startComponent(); }, 400);
       }));
 
       if (window['isMobile'] && window['cordova'] == true) {
@@ -234,6 +234,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
   ngAfterViewInit() {
     //this.hand.checked = true;
     setTimeout(() => {
+      this.startComponent(); 
       this.updateColorBox();
     }, 500);
   }
@@ -393,6 +394,8 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
   }
 
   initBookPage() {
+    this.loaded = false;
+    
     if (this.type !== TextbookComponent.TEXTBOOK) {
       this.canGoPrevious = false;
       this.canGoNext = false;
