@@ -1,14 +1,16 @@
 import { Injectable } from '@angular/core';
 import { Map } from 'immutable';
-import { environment } from '../../environments/environment';
+import { translations } from '../translation';
 
 @Injectable()
 export class MessageService {
 
-  private static messages_si = Map(environment.strings);
+  private static messages_si = Map(translations);
+  private static current_lang = "si";
 
   public static get(key: string) {
-      return MessageService.messages_si.get(key);
+      const m = MessageService.messages_si.get(key);
+      return m ? m[MessageService.current_lang] : '';
   }
 
   public get(key: string) {

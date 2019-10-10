@@ -75,3 +75,5 @@ cordova/www
 
 *-win32-x64/*
 dist*
+
+java
