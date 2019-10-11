@@ -7,6 +7,7 @@ import { FlexLayoutModule } from '@angular/flex-layout';
 
 import { UserRegisterRoutingModule } from './user.routing';
 import { MatInputModule, MatIconModule, MatButtonModule, MatButtonToggleModule, MatTooltipModule, MatFormFieldModule } from '@angular/material';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 @NgModule({
   imports: [
@@ -21,6 +22,9 @@ import { MatInputModule, MatIconModule, MatButtonModule, MatButtonToggleModule, 
     MatIconModule, 
     MatInputModule, 
     MatFormFieldModule,
+
+    FormsModule,
+    ReactiveFormsModule,
 
   ],
   declarations: [

@@ -16,7 +16,9 @@ import { MessageService } from './message.service';
 
 @Injectable()
 export class LogginService {
-  private static _isLogged = false;
+  public static usertoken = "";
+
+  public static _isLogged = false;
   public static _isLoggedGuest = false;
   private static databaseName = 'dbusers';
   public static userData: User;
@@ -33,6 +35,20 @@ export class LogginService {
   // tslint:disable-next-line:member-ordering
   public static isLogged() {
     return LogginService._isLogged;
+  }
+
+  public static guruLogin(data:any = {}){
+    LogginService._isLogged = true;
+    LogginService.userData = new User();
+    LogginService.userData.userName = "";
+    LogginService.userData.fullName = "";
+    LogginService.userData.email = "";
+    LogginService.userData.school = "";
+    LogginService.userData.birthday = "";
+    LogginService.userData.grade = "";
+    LogginService.userData.image = 'assets/profile/default_profile.png';
+    
+    LogginService.loginEvent.emit({action: LogginService.EVENT_LOGIN, value: true});
   }
 
   // tslint:disable-next-line:member-ordering
@@ -95,7 +111,7 @@ export class LogginService {
   }
 
   static makePasswordHash(username: string, password: string) {
-    Md5.hashStr(password + username + '@123')
+    return Md5.hashStr(password + username + '@Df+mUGGu9cC-Vj6R')
   }
 
   constructor() {
@@ -354,7 +370,6 @@ export class LogginService {
     })
     .catch(error => console.log(error) );
   }
-
 
 }
 

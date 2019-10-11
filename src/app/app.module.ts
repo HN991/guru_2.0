@@ -1,6 +1,6 @@
 import { BrowserModule } from '@angular/platform-browser';
 import { NgModule } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { HttpClientModule } from '@angular/common/http';
 
 // import { MaterialModule } from '@angular/material';
@@ -16,6 +16,8 @@ import 'hammerjs';
 import { FlexLayoutModule } from '@angular/flex-layout';
 import { SharedModule } from './components/shared.module';
 import { DirectivesModule } from './directives/directives.module';
+
+import { StorageServiceModule } from 'ngx-webstorage-service';
 
 // Components
 import { AppComponent } from './app.component';
@@ -55,6 +57,7 @@ import { MessageService } from './services/message.service';
 import { Common } from './services/common';
 import { localDBService } from './services/localdb.service';
 import { ActivateService } from './homepage/activate/activate.service';
+import { UserService } from './services/user.service';
 
 
 // Router
@@ -92,10 +95,12 @@ import { AppRoutingModule } from './app-routing.module';
 
       BrowserModule,
       FormsModule,
+      ReactiveFormsModule,
       HttpClientModule,
       DirectivesModule,
       FlexLayoutModule,
       SharedModule,
+      StorageServiceModule,
     ],
     providers: [
       Script,
@@ -123,6 +128,7 @@ import { AppRoutingModule } from './app-routing.module';
       Common,
       mainDBService,
       localDBService,
+      UserService,
       ActivateService,
     ],
     declarations: [

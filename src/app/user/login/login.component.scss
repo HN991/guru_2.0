@@ -9,6 +9,10 @@
   display: -moz-inline-grid;
   width: 100%;
 
+  .hide{
+    display: none;
+  }
+
   .logo {
     margin-top: -50px !important;
     width: 30%;
@@ -145,6 +149,11 @@
       font-size: 18px;
       color: #fff;
       height: 45px;
+
+      &:disabled{
+        color: #7c7c7c !important;
+        background-color: #c3c3c3 !important;
+      }
     }
 
     .login-intro {

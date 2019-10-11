@@ -1,0 +1,87 @@
+import { Injectable } from '@angular/core';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class WebreqService {
+  
+  appzone = 'https://guru.lk/appzone/v1/';
+  appzone_headers:HttpHeaders;
+
+  constructor(public http:HttpClient) {
+    this.appzone_headers = new HttpHeaders({
+      "Content-Type": "application/json",
+      "app": "XRN8UXVJF99QD94ANS4TU4FQ5FGXSEXH",
+      "cache-control": "no-cache",
+      "Postman-Token": "316cd708-e732-47b6-b1d7-c5e79c7139a0",
+    });
+  }
+
+  request(api:string, data:any = {}, headers:HttpHeaders = new HttpHeaders()){
+    let _headers = this.appzone_headers;
+    headers.keys().forEach((v,i)=>{
+      _headers = _headers.append(v, headers.get(v));
+    })
+
+    const pr = this.http.post(this.appzone + api, data, {headers: _headers}).toPromise();
+    pr.then((result: any) => {
+      console.log(result);
+    });
+    return pr;
+  }
+
+  login(number:string){
+    const data = {
+      "phone": number,
+      "name": ""
+    };
+    return this.request('auth/login-phone', data);
+  }
+
+  setToken(token){
+    this.appzone_headers = this.appzone_headers.append('Authorization', `Bearer ${token}`);
+  }
+
+  otpVerify(number:string, otp:string){
+    const data = {
+      "phone": number,
+      "otp": otp
+    };
+    return this.request('auth/verify-phone', data);
+  }
+
+  products(){
+    return this.request('auth/product');
+  }
+
+  purchase(product:number){
+    const data = {
+      "product": 3
+    };
+    return this.request('order/buy', data);
+  }
+
+  app_settings(type:string = ""){
+    const data = {
+      "type": type,
+    };
+    return this.request('settings/app', data);
+  }
+
+  set_user_settings(type:string, name:string, value:string){
+    const data = {
+      "type": type,
+      "name": name,
+      "value": value
+    };
+    return this.request('settings/set-user', data);
+  }
+
+  get_user_settings(type:string = ""){
+    const data = {
+      "type": type,
+    };
+    return this.request('settings/user', data);
+  }
+}

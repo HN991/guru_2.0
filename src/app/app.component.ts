@@ -35,6 +35,8 @@ import { ActivateService } from './homepage/activate/activate.service';
 import { MatDialog } from '@angular/material';
 
 import { ActivateComponent } from './homepage/activate/activate.component';
+import { UserService } from './services/user.service';
+import { WebreqService } from './services/webreq.service';
 
 const Pouch: PouchDB.Static = (PouchDB as any).default;
 
@@ -130,6 +132,8 @@ export class AppComponent implements OnInit, AfterViewInit {
     private localDBService: localDBService,
     private changeDetectorRef: ChangeDetectorRef,
     private dialog: MatDialog,
+    private userservice: UserService,
+    private webreq: WebreqService,
     ) {
     if (window['isMobile']) this.isMobile = true;
 
@@ -226,18 +230,23 @@ export class AppComponent implements OnInit, AfterViewInit {
 
     this.prepaireApp().then(r => {
       this.changeDetectorRef.markForCheck();
-      if (!this.userLoggerd) {
+      /* if (!this.userLoggerd) {
         LogginService.loginAsGuest();
       } else {
         this.afterLogin();
-      }
+      } */
 
-      // Check is activated course
-      this.mainDBService.getInstance().then((inst)=>{
-        this.activateService.isActivated(inst.courseid);
-        this.courseid = Number(inst.courseid);
-        this.price = inst.price;
-      });
+      const token = this.userservice.get_settings('token');
+      if (token){
+        this.webreq.setToken(token);
+
+        this.webreq.get_user_settings().then((res:any)=>{
+          LogginService.guruLogin(res);
+        })
+      } else { 
+        if (!this.userLoggerd) this.router.navigate(['login']);
+        else this.afterLogin();
+      }
     }).catch(r => {
       LogginService.loginAsGuest();
     });
@@ -348,6 +357,13 @@ export class AppComponent implements OnInit, AfterViewInit {
         } else { this.afterLogin(); }  // retry
       });
     }
+
+    // Check is activated course
+    this.mainDBService.getInstance().then((inst)=>{
+      this.activateService.isActivated(inst.courseid);
+      this.courseid = Number(inst.courseid);
+      this.price = inst.price;
+    });
   }
 
   finishedLogin() {

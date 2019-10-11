@@ -11,6 +11,7 @@ import { UserLoginRoutingModule } from './user.routing';
 import { DirectivesModule } from '../directives/directives.module';
 
 import { MatInputModule, MatIconModule, MatButtonModule, MatButtonToggleModule, MatTooltipModule, MatFormFieldModule } from '@angular/material';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 @NgModule({
   imports: [
@@ -25,6 +26,9 @@ import { MatInputModule, MatIconModule, MatButtonModule, MatButtonToggleModule, 
     MatIconModule, 
     MatInputModule, 
     MatFormFieldModule,
+
+    FormsModule,
+    ReactiveFormsModule,
 
     DirectivesModule
   ],

@@ -1,9 +1,13 @@
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { Router, ActivatedRoute, Params } from '@angular/router';
-import { LogginService } from '../../services/loggin.service';
+import { LogginService, User } from '../../services/loggin.service';
 import { AlertService } from '../../services/alert/alert.service'
 import { MessageService } from '../../services/message.service';
 import { CommonUserSettingsService } from '../../services/common-user-settings.service';
+import { WebreqService } from '../../services/webreq.service';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { Md5 } from 'ts-md5/dist/md5';
+import { UserService } from '../../services/user.service';
 
 @Component({
   selector: 'app-login',
@@ -12,85 +16,92 @@ import { CommonUserSettingsService } from '../../services/common-user-settings.s
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class LoginComponent implements OnInit {
-  email = '';
-  password = '';
   errormsg = '';
   hint = '';
   checkConnection = true;
-
+  
+  otpform = false;
+  mobile;
+  otp;
+  
   txtwelcome = window['mainHeaderTxt'];
+  
+  mobileForm: FormGroup;
 
   constructor(
     private router: Router,
     private logginService: LogginService,
     private changeRef: ChangeDetectorRef,
+    private webreq: WebreqService,
+    private fb: FormBuilder,
+    private userservice: UserService,
     public messageService: MessageService
   ) {
-
+    this.mobileForm = this.fb.group({
+      mobileNumber: ['', [Validators.required, CustomValidator.numberValidator]]
+    });
   }
 
   ngOnInit() {
   }
 
-  login() {
-    const progress = AlertService.showProgress();
+  sendOTP(){
+    const loader = AlertService.showProgress();
+    this.webreq.login(this.mobile).then((res:any)=>{
+      if (res.status){
+        this.otpform = true;
+      }
+      this.changeRef.markForCheck();
+      loader.close();
+    }).catch(()=>{
+      loader.close();
+    });
+  }
+
+  loginWithOTP(){
+    const loader = AlertService.showProgress();
+    LogginService._isLogged = false;
     this.errormsg = '';
-    const uname = (<HTMLInputElement>document.getElementById('uname')).value.toLowerCase();
-    const password = (<HTMLInputElement>document.getElementById('password')).value;
-    if (uname == '' || password == '') {
-      this.errormsg = MessageService.get('required_username_password');
-      progress.close();
-    } else {
-      this.logginService.login({username: uname, password: password}).then(data => {
-        console.log(data);
-        if (data === 200) {
-          // this.userDB.init();
-          // this.router.navigate(['home']);
-          this.errormsg = '';
-        } else {
-          if (data === 404) {
-            this.errormsg = MessageService.get('invaid_username_password');
-            AlertService.info(MessageService.get('internet_error'), MessageService.get('ask_guest_login'),
-              [AlertService.BTN_YES, AlertService.BTN_CANCEL]
-            )
-            .then(r => {
-              if (r == AlertService.BTN_YES) {
-                LogginService.loginAsGuest();
-              }
-            });
+    this.webreq.otpVerify(this.mobile, this.otp).then((res:any)=>{
+      if (res.status){
+        this.userservice.set_settings('token', res.data);
+        this.webreq.setToken(res.data);
 
-          } else if (data === 500) {
-            this.errormsg = MessageService.get('unkown_error');
-          }
-
-        }
-        this.changeRef.markForCheck();
-        progress.close();
-      }).catch(r => {
-        console.log(r);
-        this.errormsg = MessageService.get('check_username_or_password');
-        this.changeRef.markForCheck();
-        progress.close();
-        CommonUserSettingsService.getPasswordHint(uname).then((r: any) => {
-          this.hint = r;
-          this.changeRef.markForCheck();
+        this.webreq.get_user_settings().then((res:any)=>{
+          LogginService.guruLogin(res);
         });
-      });
-    }
-  }
-  loginasGuest() {
-    LogginService.loginAsGuest();
-  }
-  register() {
-    this.router.navigate(['register']);
+        
+      } else if (res.status){
+        this.errormsg = res.msg;
+      }
+      this.changeRef.markForCheck();
+      loader.close();
+    }).catch(()=>{
+      loader.close();
+    });
   }
 
-  showhint() {
-    const password = (<HTMLInputElement>document.getElementById('uname')).value;
-    CommonUserSettingsService.getPasswordHint(password).then((r: any) => {
-      AlertService.info(MessageService.get('pass_hint'), r, [MessageService.get('ok')]);
-    }).catch(() => {
-      AlertService.error(MessageService.get('error'), MessageService.get('no_hint'));
-    })
+  changeMobile(){
+    this.otpform = false;
+    this.changeRef.markForCheck();
+  }
+
+}
+
+
+export class CustomValidator {
+  // Validates numbers
+  static numberValidator(number): any {
+    if (number.pristine) {
+      return null;
+    }
+    const NUMBER_REGEXP = /^7|0|(?:\+94)[0-9]{9,10}$/;
+    number.markAsTouched();
+    if (NUMBER_REGEXP.test(number.value)) {
+        return null;
+    }
+    return {
+        invalidNumber: true
+    };
   }
 }

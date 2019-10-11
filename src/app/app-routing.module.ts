@@ -24,7 +24,7 @@ import { Routes, RouterModule } from '@angular/router';
   { path: 'profile', loadChildren: './profile/profile.module#ProfileModule' }
 ]; */
 const routes: Routes = [
-  //{ path: 'login'     , loadChildren: () => import('./user/user.module').then(m => m.UserModule) },
+  { path: 'login'     , loadChildren: () => import('./user/user.module').then(m => m.UserModule) },
   //{ path: 'register'  , loadChildren: () => import('./user/user.register.module').then(m => m.UserRegisterModule)},
   { path: 'home'      , loadChildren: () => import('./homepage/homepage.module').then(m => m.HomepageModule)},
   { path: 'chapter'   , loadChildren: () => import('./homepage/homepage.module').then(m => m.HomepageModule)},
