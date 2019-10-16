@@ -1,9 +1,12 @@
-import { Injectable, EventEmitter } from '@angular/core';
+import { Injectable, EventEmitter, Inject } from '@angular/core';
 import { environment } from '../../environments/environment';
+import { LOCAL_STORAGE, StorageService } from 'ngx-webstorage-service';
 
 export class Common {
   static events: EventEmitter<any> = new EventEmitter();
   public static activationEvent: EventEmitter<any> = new EventEmitter();
+
+  constructor(@Inject(LOCAL_STORAGE) private storage: StorageService) {}
 
   public static arrayRealLength(array: Array<any>) {
     return array.filter(function(value) { return value !== undefined && value !== null }).length;
@@ -41,4 +44,11 @@ export class Common {
     return Common.getThumbnail(c_chapter, c_unit, c_lesson, page);
   }
 
+  public get_settings(key){
+    return this.storage.get("GLOBAL_"+key) || false;
+  }
+
+  public set_settings(key, value){
+    this.storage.set("GLOBAL_"+key, value);
+  }
 }

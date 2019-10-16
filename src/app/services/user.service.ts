@@ -6,8 +6,7 @@ import { LOCAL_STORAGE, StorageService } from 'ngx-webstorage-service';
 })
 export class UserService {
 
-  constructor(@Inject(LOCAL_STORAGE) private storage: StorageService) {
-  }
+  constructor(@Inject(LOCAL_STORAGE) private storage: StorageService) {}
 
   public get_settings(key){
     return this.storage.get(key) || false;

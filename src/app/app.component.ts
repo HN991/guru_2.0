@@ -26,7 +26,6 @@ import { Common } from './services/common';
 
 import { LogginService } from './services/loggin.service';
 import { AppDefaultsService } from './services/app-defaults.service';
-import { QuestionBankDBService } from './services/questionbank.dbservice.service'
 
 import * as PouchDB from 'pouchdb';
 import { localDB, localDBService } from './services/localdb.service';
@@ -124,11 +123,10 @@ export class AppComponent implements OnInit, AfterViewInit {
     private alertService: AlertService,
     private logginService: LogginService,
     private userDB: UserdbService,
-    private mainDBService: mainDBService,
+    //private mainDBService: mainDBService,
     private activateService: ActivateService,
     private learningPointsService: LearningPointsService,
-    private questionBankDBService: QuestionBankDBService,
-    private interactiveDBService: InteractiveDBService,
+    //private interactiveDBService: InteractiveDBService,
     private localDBService: localDBService,
     private changeDetectorRef: ChangeDetectorRef,
     private dialog: MatDialog,
@@ -190,10 +188,18 @@ export class AppComponent implements OnInit, AfterViewInit {
     }));
 
     this.subscriptions.push(Common.events.subscribe(eve=>{
-      if (eve == 'NAV_GO_BACK'){
-        this.navHistory.pop();
-        const lastUrl = this.navHistory[this.navHistory.length-1];
-        this.router.navigate([lastUrl]);
+      switch (eve) {
+        case 'NAV_GO_BACK':
+          this.navHistory.pop();
+          const lastUrl = this.navHistory[this.navHistory.length-1];
+          this.router.navigate([lastUrl]);
+          break;
+        case 'LOAD_CHAPTERS':
+          /* this.chapterListService.loadChapterData().then(()=>{
+            this.bookmarkService.getAllBookmarks();
+            this.tagsService.getAllTags();
+          }) */
+          break;
       }
     }));
 
@@ -218,7 +224,6 @@ export class AppComponent implements OnInit, AfterViewInit {
     });
   }
 
-  // Message Recever function
   ngAfterViewInit() {
     window.addEventListener('resize', () => {
       this.ngOnChanges();
@@ -230,18 +235,14 @@ export class AppComponent implements OnInit, AfterViewInit {
 
     this.prepaireApp().then(r => {
       this.changeDetectorRef.markForCheck();
-      /* if (!this.userLoggerd) {
-        LogginService.loginAsGuest();
-      } else {
-        this.afterLogin();
-      } */
-
       const token = this.userservice.get_settings('token');
       if (token){
         this.webreq.setToken(token);
 
         this.webreq.get_user_settings().then((res:any)=>{
           LogginService.guruLogin(res);
+        }).catch(_=>{
+          this.router.navigate(['login']);
         })
       } else { 
         if (!this.userLoggerd) this.router.navigate(['login']);
@@ -272,15 +273,7 @@ export class AppComponent implements OnInit, AfterViewInit {
       .catch(err => {
         console.log('Loading Error (LoadRemote)', err);
       });
-      this.promiseChapterList = this.chapterListService.init();
-      this.promiseChapterList.then(val => {
-        this.courseChached = true;
-        this.chapterListService.reBuildKnowledgeMaps();
-        console.log('promiseChapterList Complete');
-      })
-      .catch(err => {
-        console.log('Loading Error (ChapterList)', err);
-      });
+    
       this.promiseCredentialTest = this.logginService.checkExistingCredentials();
       this.promiseCredentialTest.then(val => {
         console.log('promiseCredentialTest Complete');
@@ -293,18 +286,7 @@ export class AppComponent implements OnInit, AfterViewInit {
       const allpromises = [
         this.promiseLoadLocal,
         this.promiseLoadRemote,
-        this.promiseChapterList,
-        //this.promiseCredentialTest
       ]
-
-      for (let i = 1; i <= 15; i++) {
-        const CQBService = new ChapterQuestionBankService(this.http);
-        CQBService.initialize(window['subject'] + '_chap' + i + '_qb');
-        const ccx = CQBService.fetch().then(r => {
-          // CQBService.close();
-        })
-        allpromises.push(ccx);
-      }
 
       Promise.all(allpromises).then(result => {
         console.log('Completed : ' + ((new Date()).getTime() - this.start_time));
@@ -321,8 +303,9 @@ export class AppComponent implements OnInit, AfterViewInit {
     });
   }
 
+
   afterLogin() {
-    this.loginRetries++;
+    /* this.loginRetries++;
     const progress = AlertService.showProgress();
     const databaseName = 'userdb-' + UserdbService.hexencode(LogginService.userData.userName);
     const db = new Pouch(databaseName);
@@ -347,7 +330,7 @@ export class AppComponent implements OnInit, AfterViewInit {
           this.finishedLogin();
         } else { this.afterLogin(); }  // retry
       })
-      .on('error', (err) => {
+      .on('error', (err) => {s
         // handle error
         console.log(err);
         db.close();
@@ -356,26 +339,23 @@ export class AppComponent implements OnInit, AfterViewInit {
           this.finishedLogin();
         } else { this.afterLogin(); }  // retry
       });
-    }
+    } */
+
+    this.finishedLogin();
 
     // Check is activated course
-    this.mainDBService.getInstance().then((inst)=>{
+    /* this.mainDBService.getInstance().then((inst)=>{
       this.activateService.isActivated(inst.courseid);
       this.courseid = Number(inst.courseid);
       this.price = inst.price;
-    });
+    }); */
   }
 
   finishedLogin() {
-    this.userDB.init().then(() => {
+    /* this.userDB.init().then(() => {
       this.userDB.put('lastaccess', {'time': new Date().getTime() });
     }).catch((error)=>{
       console.log(error);
-    })
-    this.bookmarkService.getAllBookmarks();
-    this.tagsService.getAllTags();
-    /* this.chapterListService.init().then(() => {
-      this.chapterListService.reBuildKnowledgeMaps();
     }) */
 
     this.userLoggerd = true;
@@ -472,7 +452,7 @@ export class AppComponent implements OnInit, AfterViewInit {
     } else if (ev == 'bookmark') {
       const bookmark_data = this.currentPage.getBookMark();
     } else if (ev == 'menu') {
-      this.sidenav.toggle();
+      if (this.sidenav) this.sidenav.toggle();
 
     } else if (ev == 'show_bookmarks') {
       if (this.isMobile) {

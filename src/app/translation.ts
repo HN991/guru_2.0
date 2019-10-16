@@ -818,5 +818,75 @@ export const translations = {
 		"en":"Well done, all the lessons are over.",
 		"si":"සුභපැතුම්! සියලුම පාඩම් අවසානයි.",
 		"ti":"நல்லது. அனைத்து பாடங்களும் நிறைவடைந்துள்ளது."
+	},
+	"please_select_grade" : {
+		"en":"Please select the grade",
+		"si":"කරුණාකර ශ්‍රේණිය තෝරන්න",
+		"ti":"தரத்தைத் தேர்ந்தெடுக்கவும்"
+	},
+	"num_6" : {
+		"en":"Grade six",
+		"si":"හය ශ්‍රේණිය",
+		"ti":"ஆறாம் வகுப்பு"
+	},
+	"num_7" : {
+		"en":"Grade seven",
+		"si":"හත ශ්‍රේණිය",
+		"ti":"தரம் ஏழு"
+	},
+	"num_8" : {
+		"en":"Grade eight",
+		"si":"අට ශ්‍රේණිය",
+		"ti":"எட்டாம் வகுப்பு"
+	},
+	"num_9" : {
+		"en":"Grade nine",
+		"si":"නවය ශ්‍රේණිය",
+		"ti":"ஒன்பது தரம்"
+	},
+	"num_10" : {
+		"en":"Grade ten",
+		"si":"දහය ශ්‍රේණිය",
+		"ti":"தரம் பத்து"
+	},
+	"num_11" : {
+		"en":"Grade eleven",
+		"si":"එකොළහ ශ්‍රේණිය",
+		"ti":"தரம் பதினொன்று"
+	},
+	"num_12" : {
+		"en":"Grade twelve",
+		"si":"දොළහ ශ්‍රේණිය",
+		"ti":"தரம் பன்னிரண்டு"
+	},
+	"science" : {
+		"en":"Science",
+		"si":"විද්‍යාව",
+		"ti":"அறிவியல்"
+	},
+	"maths" : {
+		"en":"Maths",
+		"si":"ගණිතය",
+		"ti":"கணிதம்"
+	},
+	"sinhala" : {
+		"en":"Sinhala",
+		"si":"සිංහල",
+		"ti":"சிங்களம்"
+	},
+	"english" : {
+		"en":"English",
+		"si":"English",
+		"ti":"English"
+	},
+	"history" : {
+		"en":"History",
+		"si":"ඉතිහාසය",
+		"ti":"வரலாறு"
+	},
+	"geology" : {
+		"en":"Geology",
+		"si":"භූ විද්‍යාව",
+		"ti":"ஜியாலஜி"
 	}
 }

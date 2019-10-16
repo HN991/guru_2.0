@@ -12,20 +12,28 @@ server="http://172.16.16.4:5984";
 #server="https://couchdb.headstartcloud.com";
 echo "Dump using ${server}";
 
-rm -rf "src/assets/db/*"
+array=( science maths )
+dbloc='src/assets/db/'
 
-echo "dumping [${server}/${grade}_${lang}_${theme}]";
-pouchdb-dump -u $u -p $p "${server}/${grade}_${lang}_${theme}" > "src/assets/db/${grade}_${lang}_${theme}"
+for u in "${array[@]}"
+do
+    loc = "${dbloc}/$u"
+    rm -rf "${loc}/*";
 
-echo "dumping [${server}/${grade}_${lang}_${theme}_adaptive]";
-pouchdb-dump -u $u -p $p "${server}/${grade}_${lang}_${theme}_adaptive" > "src/assets/db/${grade}_${lang}_${theme}_adaptive"
+    echo "dumping [${server}/${grade}_${lang}_${theme}]";
+    pouchdb-dump -u $u -p $p "${server}/${grade}_${lang}_${theme}" > "${loc}/${grade}_${lang}_${theme}"
 
-echo "dumping [${server}/${grade}_${lang}_${theme}_interactive]";
-pouchdb-dump -u $u -p $p "${server}/${grade}_${lang}_${theme}_interactive" > "src/assets/db/${grade}_${lang}_${theme}_interactive"
+    echo "dumping [${server}/${grade}_${lang}_${theme}_adaptive]";
+    pouchdb-dump -u $u -p $p "${server}/${grade}_${lang}_${theme}_adaptive" > "${loc}/${grade}_${lang}_${theme}_adaptive"
 
-i=0
-while [ "$i" -lt "15" ]; do
-    i=$(($i + 1));
-    echo "dumping question bank [${server}/${grade}_${lang}_${theme}_chap${i}_qb]";
-    pouchdb-dump -u $u -p $p "${server}/${grade}_${lang}_${theme}_chap${i}_qb" > "src/assets/db/${grade}_${lang}_${theme}_chap${i}_qb"
+    echo "dumping [${server}/${grade}_${lang}_${theme}_interactive]";
+    pouchdb-dump -u $u -p $p "${server}/${grade}_${lang}_${theme}_interactive" > "${loc}/${grade}_${lang}_${theme}_interactive"
+
+    i=0
+    while [ "$i" -lt "15" ]; do
+        i=$(($i + 1));
+        echo "dumping question bank [${server}/${grade}_${lang}_${theme}_chap${i}_qb]";
+        pouchdb-dump -u $u -p $p "${server}/${grade}_${lang}_${theme}_chap${i}_qb" > "${loc}/${grade}_${lang}_${theme}_chap${i}_qb"
+    done
+
 done

@@ -135,7 +135,7 @@ export class ProfileComponent implements OnInit {
     if (window['isMobile']) {
       this.isMobile = true;
     }
-    ChapterListService.AllChapters().then((chaps: Chapter[]) => {
+    /* ChapterListService.AllChapters().then((chaps: Chapter[]) => {
       this.chapters = chaps;
       this.chapters.forEach((element: any) => {
         this.iconService.buildChapterIcon(`chapter_${element.id}`, element.icon);
@@ -148,7 +148,7 @@ export class ProfileComponent implements OnInit {
         })
       });
       this.changeRef.markForCheck();
-    });
+    }); */
 
     this.logginService.getUser()
     .then((u: User) => this.user = u )

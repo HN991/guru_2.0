@@ -20,12 +20,19 @@ export class InteractiveDBService extends PouchDBService {
 
   public constructor(public http: HttpClient) {
     super(http);
+    if (!this.isInstantiated) {
+      this._reinit();
+    }
+  }
+
+  private _reinit(){
     this.databaseName = window['grade'] + '_' + environment.lang + '_' + window['subject'] + '_interactive';
     this.local = 'assets/db/' + this.databaseName;
     this.dbReadOnly = true;
     this.init();
+    this.createIndex();
+    this.isInstantiated = true;
   }
-
 
   private createIndex() {
     this.database.createIndex({
@@ -62,4 +69,8 @@ export class InteractiveDBService extends PouchDBService {
     });
   }
 
+  public reset(){
+    this.isInstantiated = false;
+    this._reinit();
+  }
 }

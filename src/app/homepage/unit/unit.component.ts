@@ -233,6 +233,7 @@ export class LessoninfoComponent implements OnInit {
     
     this.subscriptions.push(this.route.params.subscribe((value: Params) => {
       this.chapter_id = value.chapter;
+      this.unit_id = value.unit;
       ChapterListService.getChapterById(this.chapter_id).then((c:any) => 
       {
         this.chapter = c;
@@ -252,23 +253,29 @@ export class LessoninfoComponent implements OnInit {
         }); */
         this.createBreadCrumb();
 
+        if (this.unit_id == undefined) this.unit_id = 1;
+        this.unitSelect(this.unit_id);
+
       }).catch((e)=>{
         console.log(e);
         this.pageLodingProgress.close();
       })
       //this.unitSelect(value.id);
 
+      /* if (value.id == undefined) value.id = 1;
+      
       this.userDB.get(`units`).then((r: any) => {
         this.settings = r;
     
         if (this.settings[`selectedUnit_${this.chapter_id}`] != undefined) {
           this.unit_id = this.settings[`selectedUnit_${this.chapter_id}`];
           this.unitSelect(this.unit_id);
-        } else if (value.id) this.unitSelect(value.id);
+        }
+        else if (value.id) this.unitSelect(value.id);
 
       }).catch(()=>{
         if (value.id) this.unitSelect(value.id);
-      });
+      }); */
 
       /* this.userDB.get(`settings`).then((r: any) => {
         if (r[`selectedUnit_${this.chapter_id}`] != undefined) {

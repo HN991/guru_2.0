@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, AfterViewInit, ViewChild, ChangeDetectorRef, Input } from '@angular/core';
 import { MatDialog } from '@angular/material';
-import { Router } from '@angular/router';
+import { Router, ActivatedRoute, Params } from '@angular/router';
 
 import { HttpClient } from '@angular/common/http';
 
@@ -16,6 +16,7 @@ import { Chapter } from '../models/chapter.model';
 import { MessageService} from '../services/message.service';
 import { LogginService } from '../services/loggin.service';
 import { AlertService } from '../services/alert/alert.service';
+import { Common } from '../services/common';
 
 // import bodymovin from 'bodymovin';
 
@@ -41,37 +42,52 @@ export class HomeComponent implements AfterViewInit {
     private pageService: PageService,
     private dialog: MatDialog,
     private userDB: UserdbService,
+    private route: ActivatedRoute,
     private learningPointsService: LearningPointsService,
     private changeDetectorRef: ChangeDetectorRef,
     private chapterListService: ChapterListService,
     public messageService: MessageService
   ) {
-    this.pageLodingProgress = AlertService.showProgress();
+    this.pageLodingProgress = AlertService.showProgress('Loading Lessons...');
 
-    ChapterListService.AllChapters().then((chaps: Chapter[]) => {
-      this.chapters = chaps;
-      this.loaded = true;
-      this.pageLodingProgress.close();
-      this.changeDetectorRef.markForCheck();
-    
-      this.learningPointsService.init();
+    this.subscriptions.push(this.route.params.subscribe((value: Params) => {
+      if (value.g){
+        window['grade'] = `g${value.g}`
+      }
+      if (value.s){
+        window['subject'] = value.s;
+        window['mainHeaderTxt'] = messageService.get('num_'+window['grade']) + this.messageService.get(window['subject']);
+      }
+
+      Common.events.emit('LOAD_CHAPTERS');
+      this.chapterListService.loadChapterData().then(_=>{
+        ChapterListService.AllChapters().then((chaps: Chapter[]) => {
+          this.chapters = chaps;
+          this.loaded = true;
+          this.pageLodingProgress.close();
+          this.changeDetectorRef.markForCheck();
+        
+          this.learningPointsService.init();
+        }).catch(()=>{
+          AlertService.alert('Error', 'Error loading data.');
+          this.loaded = true;
+          this.pageLodingProgress.close();
+        });
+      }).catch(error=>{
+        this.pageLodingProgress.close();
+        console.log(error);
+      });
 
       ChapterListService.events.subscribe(r => {
         if (r === ChapterListService.EVENT_KNOWLEDGE_UPDATED) {
-          //ChapterListService.AllChapters().then((chaps: Chapter[]) => {
+          ChapterListService.AllChapters().then((chaps: Chapter[]) => {
             this.chapters = chaps;
             this.changeDetectorRef.markForCheck();
-          //});
+          });
         }
       });
-      
-      this.chapterListService.reBuildKnowledgeMaps();
-      
-    }).catch(()=>{
-      AlertService.alert('Error', 'Error loading data.');
-      this.loaded = true;
-      this.pageLodingProgress.close();
-    });
+
+    }));
 
   }
 
@@ -129,7 +145,7 @@ export class HomeComponent implements AfterViewInit {
 
   chapterClick(id: Number) {
     //this.router.navigate(['chapter', id]);
-    this.router.navigate(['unit', id, 1 ]);
+    this.router.navigate(['unit', id ]);
   }
 
   finalExam() {

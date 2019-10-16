@@ -32,9 +32,7 @@ export class InteractiveComponent implements ContentComponentInterface, OnDestro
   currentModule;
   loaded = false;
   private currentComponent: any;
-
-  // private questionBankService: InteractiveDBService;
-
+  
   constructor(public http: HttpClient,
     private changeRef: ChangeDetectorRef,
     private _componentFactoryResolver: ComponentFactoryResolver,

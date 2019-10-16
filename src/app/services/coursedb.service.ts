@@ -12,6 +12,9 @@ import { Lesson } from '../models/lesson.model';
 import { AppDefaultsService } from './app-defaults.service';
 import { Common } from './common';
 import { environment } from '../../environments/environment';
+import { ChapterQuestionBankService } from './chapter-question-bank.service';
+import { QuestionBankDBService } from './questionbank.dbservice.service';
+import { InteractiveDBService } from './interactive.dbservice.service';
 
 export class Exam {
   id: number;
@@ -52,16 +55,17 @@ export class mainDB extends PouchDBService {
 
   constructor(public http: HttpClient) {
     super(http);
-    this.databaseName = window['grade'] + '_' + environment.lang + '_' + window['subject'];
-    this.local = 'assets/db/' + this.databaseName;
-    this.json = 'assets/chapters.json';
-    this.unit_json = 'assets/chapter_';
-    this.dbReadOnly = true;
     this.init();
   }
 
   init(){
     if (this._init_call_1) return this._init_call_1;
+
+    this.databaseName = window['grade'] + '_' + environment.lang + '_' + window['subject'];
+    this.local = ''; //'assets/db/' + this.databaseName;
+    this.json = ''; //'assets/chapters.json';
+    this.unit_json = 'assets/chapter_';
+    this.dbReadOnly = true;
 
     this._init_call_1 = new Promise((resolve, reject) => {
       super.init().then(()=>{
@@ -176,48 +180,53 @@ export class mainDB extends PouchDBService {
 
 @Injectable()
 export class mainDBService {
-    
-    public instance: mainDB;
-    public _instance_loader:Promise<any>;
-    private callOnce: Boolean = false;
-    private loadingOnce: Boolean = false;
+  
+  public instance: mainDB;
+  public _instance_loader:Promise<any>;
+  private callOnce: Boolean = false;
+  private loadingOnce: Boolean = false;
 
-    constructor(public http: HttpClient) {}
-    
-    public getInstance():Promise<mainDB> {
-        return new Promise((resolve, reject) => {
-            if (this.instance === undefined && this.callOnce == false) {
-              this.instance = new mainDB(this.http);
-              this._instance_loader = this.instance.init();
-              this._instance_loader.then(()=>{
-                  this._loadDefaultData();
-                  this.callOnce = true;
-                  resolve(this.instance);
-              }).catch((e)=>reject(e));
-            } else if (this.instance.loaded == false) {
-              //resolve(this.instance);
-              this._instance_loader.then(()=>{
-                this._loadDefaultData();
-                this.callOnce = true;
-                resolve(this.instance);
-              }).catch((e)=>reject(e));
-            } else {
-              resolve(this.instance);
-            }
-        });
-    }
+  constructor(public http: HttpClient) {}
+  
+  public getInstance():Promise<mainDB> {
+    return new Promise((resolve, reject) => {
+      if (this.instance === undefined && this.callOnce == false) {
+        this.instance = new mainDB(this.http);
+        this._instance_loader = this.instance.init();
+        this._instance_loader.then(()=>{
+            this._loadDefaultData();
+            this.callOnce = true;
+            resolve(this.instance);
+        }).catch((e)=>reject(e));
+      } else if (this.instance.loaded == false) {
+        //resolve(this.instance);
+        this._instance_loader.then(()=>{
+          this._loadDefaultData();
+          this.callOnce = true;
+          resolve(this.instance);
+        }).catch((e)=>reject(e));
+      } else {
+        resolve(this.instance);
+      }
+    });
+  }
 
-    private _loadDefaultData(){
-      if (this.loadingOnce == true) return;
-      this.loadingOnce = true;
-      this.instance.get('settings').then((response: any) => {
-          AppDefaultsService.RemoteSettings = response;
-          AppDefaultsService.knowledge_colors = response.knowledge_colors;
-          this.loadingOnce = false;
-      }).catch((error)=>{
-        console.log(error);
-      });
-    }
+  private _loadDefaultData(){
+    if (this.loadingOnce == true) return;
+    this.loadingOnce = true;
+    this.instance.get('settings').then((response: any) => {
+        AppDefaultsService.RemoteSettings = response;
+        AppDefaultsService.knowledge_colors = response.knowledge_colors;
+        this.loadingOnce = false;
+    }).catch((error)=>{
+      console.log(error);
+    });
+  }
+
+  public reset(){
+    this.instance = undefined
+    this.callOnce = false
+  }
 }
 
 
@@ -239,7 +248,7 @@ export class ChaptersDBService {
   public getAllChapters() {
     return new Promise <any> ((resolve, reject) => {
       if (ChaptersDBService.chapters) {
-        resolve(this.reorder(ChaptersDBService.chapters));
+        resolve(ChaptersDBService.chapters);
       } else {
         this._mainDBService.getInstance().then((inst: mainDB) => {
           ChaptersDBService.chapters = inst.chapters;
@@ -282,6 +291,12 @@ export class ChaptersDBService {
         }).catch(r => console.log(r));
       }
     });
+  }
+
+  public reset(){
+    this._mainDBService.reset();
+    ChaptersDBService.chapters = undefined;
+    this.data = false;
   }
 }
 
@@ -344,7 +359,10 @@ export class UnitsDBService {
 
                   resolve(tmp);
 
-                }).catch(r => console.log(r));
+                }).catch(r => {
+                  console.log(r);
+                  resolve(tmp);
+                });
             })
         })
       }
@@ -372,6 +390,7 @@ export class UnitsDBService {
 @Injectable()
 export class ChapterListService {
   private static _db;
+  private static _dbs: Array<any>;
   private static userDbService;
   private static inReBuilding: boolean;
 
@@ -385,9 +404,81 @@ export class ChapterListService {
   public static instance: ChapterListService;
   public static chapterDB;
   public static unitDB;
+  public static common:Common;
 
   private onInitializing: boolean;
   private initPromis;
+  
+  private static samePromise:Promise<any>;
+
+  constructor(
+    private chapterDB: ChaptersDBService,
+    private unitDB: UnitsDBService,
+    private http: HttpClient,
+    private questionBankDBService: QuestionBankDBService,
+    private interactiveDBService: InteractiveDBService,
+    private userDbService: UserdbService,
+    public _common: Common,
+  ) {
+    ChapterListService.instance = this;
+    ChapterListService.chapterDB = chapterDB;
+    ChapterListService.unitDB = unitDB;
+    ChapterListService.userDbService = userDbService;
+    ChapterListService.common = _common;
+
+    LogginService.loginEvent.subscribe((data: any) => {
+      if (data.action == LogginService.EVENT_LOGIN) {
+      } else if (data.action == LogginService.EVENT_LOGOUT) {
+        //delete ChapterListService._db;
+      }
+    });
+
+    userDbService.knowledgeEvents.subscribe((data: any) => {
+      ChapterListService.reBuildKnowledgeMaps(ChapterListService._db);
+    });
+
+    const chaps = _common.get_settings('CHAPTERS');
+    if (chaps) ChapterListService._dbs = JSON.parse(chaps);
+    else ChapterListService._dbs = [];
+  }
+
+  public init() {
+    if (!this.onInitializing) {
+      this.onInitializing = true;
+      this.initPromis = new Promise((resolve, reject) => {
+        this.chapterDB.getAllChapters().then((chaps: List<Chapter>) => {
+          let i = 1;
+          let chapterList = List<Chapter>();
+          chaps.forEach(item => {
+            this.unitDB.getAllUinits(item.id).then((uns: any) => {
+              item = item.setUnits(uns);
+              chapterList = chapterList.push(item);
+              if (i === chaps.size) {
+                ChapterListService._db = chapterList;
+                console.log(ChapterListService._db);
+                this.onInitializing = false;
+                resolve(ChapterListService._db);
+              }
+              i++;
+            }).catch(e => {
+              if (i === chaps.size) {
+                ChapterListService._db = chapterList;
+                console.log(ChapterListService._db);
+                this.onInitializing = false;
+                resolve(ChapterListService._db);
+              }
+              i++;
+            });
+          });
+        }).catch(r => {
+          // console.log(r);
+          this.onInitializing = false;
+          reject(false);
+        });
+      });
+    }
+    return this.initPromis;
+  }
 
   static getInstance() {
 		return ChapterListService.instance;
@@ -395,20 +486,20 @@ export class ChapterListService {
 
   static AllChapters() {
     return new Promise((resolve, reject) => {
-			/* setTimeout(() => {
-				if (this._db === undefined) {
-          this.AllChapters().then(r => {
-            resolve(r);
-          });
-				} else {
-          console.log(this._db)
-          resolve(this._db);
-        }
-			}, 100); */
-      this.chapterDB.getAllChapters().then((r)=>{
-        if (!this._db) this._db = r;
+      const dbname = window['grade'] + '_' + environment.lang + '_' + window['subject'];
+      if (this._dbs[dbname] != undefined){
+        this._db = this._dbs[dbname];
+        this.common.set_settings('CHAPTERS', JSON.stringify(this._dbs));
         resolve(this._db);
-      }).catch(() => reject(false));
+      } else 
+        this.chapterDB.getAllChapters().then((r)=>{
+          ChapterListService.reBuildKnowledgeMaps(r).then(db=>{
+            this._db = this._dbs[dbname] = db;
+            resolve(this._db);
+          });
+        }).catch(() => {
+          reject(false);
+        });
     });
   }
 
@@ -469,79 +560,16 @@ export class ChapterListService {
 
   }
 
-  constructor(
-    private chapterDB: ChaptersDBService,
-    private unitDB: UnitsDBService,
-    private userDbService: UserdbService
-  ) {
-    ChapterListService.instance = this;
-    ChapterListService.chapterDB = chapterDB;
-    ChapterListService.unitDB = unitDB;
-    ChapterListService.userDbService = userDbService;
+  static knowledgeBuilder:Promise<any>;
+  
+  static reBuildKnowledgeMaps(all: List<Chapter>) {
 
-    LogginService.loginEvent.subscribe((data: any) => {
-      if (data.action == LogginService.EVENT_LOGIN) {
-        this.reBuildKnowledgeMaps();
-      } else if (data.action == LogginService.EVENT_LOGOUT) {
-        //delete ChapterListService._db;
-      }
-    });
-
-    userDbService.knowledgeEvents.subscribe((data: any) => {
-      this.reBuildKnowledgeMaps();
-    });
-  }
-  public init() {
-    if (!this.onInitializing) {
-      this.onInitializing = true;
-      this.initPromis = new Promise((resolve, reject) => {
-        this.chapterDB.getAllChapters().then((chaps: List<Chapter>) => {
-          let i = 1;
-          let chapterList = List<Chapter>();
-          chaps.forEach(item => {
-            this.unitDB.getAllUinits(item.id).then((uns: any) => {
-              item = item.setUnits(uns);
-              chapterList = chapterList.push(item);
-              if (i === chaps.size) {
-                ChapterListService._db = chapterList;
-                console.log(ChapterListService._db);
-                this.onInitializing = false;
-                resolve(ChapterListService._db);
-              }
-              i++;
-            }).catch(e => {
-              if (i === chaps.size) {
-                ChapterListService._db = chapterList;
-                console.log(ChapterListService._db);
-                this.onInitializing = false;
-                resolve(ChapterListService._db);
-              }
-              i++;
-            });
-          });
-
-        }).catch(r => {
-          // console.log(r);
-          this.onInitializing = false;
-          reject(false);
-        });
-      });
-    }
-    return this.initPromis;
-  }
-
-  public reBuildKnowledgeMaps() {
-
-    ChapterListService.AllChapters().then((all: List<Chapter>) => {
-      if (ChapterListService.inReBuilding) { return; }
-
+    if (ChapterListService.inReBuilding) { return ChapterListService.knowledgeBuilder; }
+    ChapterListService.knowledgeBuilder = new Promise((resolve, reject) => {
       ChapterListService.inReBuilding = true;
-
       let chapterList: List<Chapter> = List<Chapter>();
       this.userDbService.getKnowledge().then((kmap: any) => {
-
         const map = kmap.knowledgeMap;
-        
         if (ChapterListService._db.size > 0){
           ChapterListService._db.forEach((chap: Chapter) => {
             let k: any = -1;
@@ -606,14 +634,54 @@ export class ChapterListService {
           });
           ChapterListService._db = chapterList;
         }
-
         ChapterListService.inReBuilding = false;
-
         ChapterListService.events.emit(ChapterListService.EVENT_KNOWLEDGE_UPDATED);
 
+        resolve(ChapterListService._db);
+      }).catch((error)=>{
+        ChapterListService.inReBuilding = false;
+        reject(error)
       });
+    });
+    return ChapterListService.knowledgeBuilder;
 
+  }
+
+  public loadChapterData(){
+    return new Promise((resolve, reject)=>{
+      const allpromises = [];
+
+      this.questionBankDBService.reset();
+      this.interactiveDBService.reset();
+      this.chapterDB.reset();
+      this.onInitializing = false;
+
+      let promiseChapterList = this.init();
+      promiseChapterList.then(val => {
+        console.log('promiseChapterList Complete');
+
+        for (let i = 1; i <= 15; i++) {
+          const CQBService = new ChapterQuestionBankService(this.http);
+          CQBService.initialize(window['subject'] + '_chap' + i + '_qb');
+          const ccx = CQBService.fetch().then(r => {
+            // CQBService.close();
+          })
+          allpromises.push(ccx);
+        }
+
+        Promise.all(allpromises).then(result => {
+          resolve(true);
+        }).catch(error => {
+          reject(error);
+        });
+
+      })
+      .catch(err => {
+        console.log('Loading Error (ChapterList)', err);
+        reject(err);
+      });      
     });
 
   }
+
 }
