@@ -1,29 +1,50 @@
+<div [style.backgroundImage]="'url(assets/images/login-main-background.png)'"
+     style="height: 100vh; background-size: cover; background-repeat: no-repeat; background-position: center center;">
+  <!--<div id="login" [style.backgroundImage]="'url(assets/images/login-bg.png)'">-->
+  <div id="login">
 
-<div [style.backgroundImage]="'url(assets/images/login-main-background.png)'" style="height: 100vh">
-  <div id="login" [style.backgroundImage]="'url(assets/images/login-bg.png)'" >
+    <div  fxFlex="40" class="login-area">
+      <!--<h3 class="welcome-topic">{{txtwelcome}}</h3>-->
 
-    <div fxFlex="40" class="login-area">
-      <h3 class="welcome-topic">{{txtwelcome}}</h3>
+      <img class="guru_logo" src="assets/images/guru_logo.png" alt="logo_icon">
+
+      <br/>
+
+      <img class="guru_sch" src="assets/images/guru_school.png" alt="logo_icon">
+
       <h4 class="login-tittle" i18n="Login text@@loginHeaderTxt">Login</h4>
 
       <form (ngSubmit)="submit(mobileForm)" [formGroup]="mobileForm" [ngClass]="{'hide':otpform}">
         <div id="form" class="loginform">
-          <input class="input-filed" placeholder="{{messageService.get('mobile')}}" type="phone" [(ngModel)]="mobile" formControlName="mobileNumber">
-          
-          <small class="form-text text-muted" *ngIf="mobileForm.get('mobileNumber').touched && mobileForm.get('mobileNumber').hasError('required')">This field is required!</small>
-          <small class="form-text text-muted" *ngIf="mobileForm.get('mobileNumber').touched && mobileForm.get('mobileNumber').hasError('invalidNumber')">Numbers accepted only!</small>
-          
-          <button type="submit" id="btnLogin" class="primary-btn btn" mat-raised-button (click)="sendOTP()" tapSound="button" [disabled]="mobileForm.invalid">Send OTP</button>
+          <input class="input-filed" placeholder="{{messageService.get('mobile')}}" type="phone" [(ngModel)]="mobile"
+                 formControlName="mobileNumber">
+
+          <span><small class="form-text text-muted"
+                       *ngIf="mobileForm.get('mobileNumber').touched && mobileForm.get('mobileNumber').hasError('required')">
+              This field is required!
+            </small></span>
+          <span> <small class="form-text text-muted"
+                        *ngIf="mobileForm.get('mobileNumber').touched && mobileForm.get('mobileNumber').hasError('invalidNumber')">
+              Numbers accepted only!
+            </small></span>
+
+          <button type="submit" id="btnLogin" class="primary-btn btn" mat-raised-button (click)="sendOTP()"
+                  tapSound="button" [disabled]="mobileForm.invalid">Send OTP
+          </button>
         </div>
       </form>
 
       <div id="form" class="loginform-otp" [ngClass]="{'hide':!otpform}">
         <input class="input-filed" placeholder="{{messageService.get('otp')}}" type="phone" [(ngModel)]="otp">
-        <div>
-            <label class="otp-extra-links" (click)="sendOTP()">Resend OTP</label> 
-            <label class="otp-extra-links" (click)="changeMobile()">Change mobile number</label>
+
+        <div class="otplink_set">
+          <label class="otp-extra-links left-link" (click)="sendOTP()">Resend OTP</label>
+          <label class="otp-extra-links right-link" (click)="changeMobile()">Change mobile number</label>
         </div>
-        <button id="btnLogin" class="primary-btn btn" mat-raised-button (click)="loginWithOTP()" tapSound="button">Login</button>
+
+        <button id="btnLogin" class="primary-btn btn" mat-raised-button (click)="loginWithOTP()" tapSound="button">
+          Login
+        </button>
       </div>
     </div>
 

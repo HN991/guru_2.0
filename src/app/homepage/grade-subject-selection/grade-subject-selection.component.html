@@ -1,13 +1,18 @@
-<div class="center">{{messageService.get('please_select_grade')}}</div>
-<div fxLayout="row">
-    <div fxFlex>
-        <button class="btn grade-btn" mat-icon-button (click)="onClick" *ngFor="let g of geades" (click)="selectGrade(g)">
-            <h2 class="large">{{g}}</h2>{{messageService.get('num_'+g)}}
-        </button>
+<div class="center"><p class="select_guid">{{messageService.get('please_select_grade')}}</p></div>
+<div fxLayout="row" class="selecting_grade">
+  <div fxFlex="60" class="gradebtn_set">
+    <button class="btn grade-btn" mat-raised-button (click)="onClick" *ngFor="let g of geades"
+            (click)="selectGrade(g)">
+      <h2 class="large"><span class="grade_num">{{g}}</span></h2>{{messageService.get('num_'+g)}}
+    </button>
+  </div>
+  <div fxFlex="40" *ngIf="selectedGrade">
+    <div class="user_selected">
+      <button class="btn subject-btn" mat-icon-button (click)="onClick" *ngFor="let s of subjects"
+              (click)="selectSubject(s)">
+        <mat-icon class="mat-18 subject_icon"></mat-icon>
+        <p style="margin: 0"> {{s.name}}</p>
+      </button>
     </div>
-    <div fxFlex="40" *ngIf="selectedGrade">
-        <button class="btn subject-btn" mat-icon-button (click)="onClick" *ngFor="let s of subjects" (click)="selectSubject(s)">
-            <mat-icon class="mat-18"></mat-icon>{{s.name}}
-        </button>
-    </div>
+  </div>
 </div>
