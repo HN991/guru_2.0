@@ -11,11 +11,10 @@ pool:
   demands: npm
 
 - script: |
+    npm install -g ionic
     npm install -g cordova
     npm install -g cordova-res
-    npm install -g ionic
   displayName: 'Install Tools'
-
 
 steps:
 - task: Npm@1
