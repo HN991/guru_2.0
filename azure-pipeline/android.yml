@@ -10,13 +10,13 @@ pool:
   vmImage: 'ubuntu-latest'
   demands: npm
 
+steps:
 - script: |
     npm install -g ionic
     npm install -g cordova
     npm install -g cordova-res
   displayName: 'Install Tools'
 
-steps:
 - task: Npm@1
   displayName: 'npm install'
   inputs:
