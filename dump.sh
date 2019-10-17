@@ -13,6 +13,36 @@ echo "Dump using ${server}";
 grades=( 6 7 8 9 10 11 12 )
 themes=( science maths sinhala english history geology )
 dbloc='src/assets/db/'
+noquiz='false'
+
+usage() { 
+    echo "Usage: $0 " 1>&2;
+    echo " " 1>&2;
+    echo "-g Grade <6|7|8|9>" 1>&2;
+    echo "-t Theme <science|maths|english>" 1>&2;
+    echo "-n Don't dump questions dbs <true|false>" 1>&2;
+    echo " " 1>&2; 
+    exit 1 ;
+}
+while getopts ":g:t:n:" o; do
+    case "${o}" in
+        g)
+            grades=( ${OPTARG} )
+            ;;
+        t)
+            themes=( ${OPTARG} )
+            ;;
+        n)
+            noquiz=${OPTARG}
+            ;;
+        *)
+            usage
+            ;;
+    esac
+done
+shift $((OPTIND-1))
+
+echo "dump data for ${grades[@]} - ${themes[@]}";
 
 for grade in "${grades[@]}"
 do
@@ -37,12 +67,17 @@ do
 
         i=1
         len=$((curl -X GET ${server}/${grade}_${lang}_${theme}/_all_docs) | jq '.rows[] | select(.id|match("chapter_"))' | grep id | wc -l);
+
         echo "len = ${len}"
-        while [ "$i" -lt "${len}" ]; do
-            echo "dumping question bank [${server}/${grade}_${lang}_${theme}_chap${i}_qb]";
-            pouchdb-dump -u $u -p $p "${server}/${grade}_${lang}_${theme}_chap${i}_qb" > "${loc}/${grade}_${lang}_${theme}_chap${i}_qb"
-            i=$(($i + 1));
-        done
+
+        if [ noquiz = "false" ]
+        then
+            while [ "$i" -lt "${len}" ]; do
+                echo "dumping question bank [${server}/${grade}_${lang}_${theme}_chap${i}_qb]";
+                pouchdb-dump -u $u -p $p "${server}/${grade}_${lang}_${theme}_chap${i}_qb" > "${loc}/${grade}_${lang}_${theme}_chap${i}_qb"
+                i=$(($i + 1));
+            done
+        fi
 
     done
     
