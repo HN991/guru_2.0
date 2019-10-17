@@ -62,7 +62,7 @@ export class mainDB extends PouchDBService {
     if (this._init_call_1) return this._init_call_1;
 
     this.databaseName = window['grade'] + '_' + environment.lang + '_' + window['subject'];
-    this.local = ''; //'assets/db/' + this.databaseName;
+    this.local = 'assets/db/' + window['grade'] + "/" + this.databaseName;
     this.json = ''; //'assets/chapters.json';
     this.unit_json = 'assets/chapter_';
     this.dbReadOnly = true;

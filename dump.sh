@@ -1,39 +1,49 @@
 #!/bin/bash
 
-grade=$1
-lang=$2
-theme=$3
+lang="si"
 
 u="admin"
 p="adrTHbnm"
 
 #server="http://52.187.24.214:5984";
-server="http://172.16.16.4:5984";
-#server="https://couchdb.headstartcloud.com";
+#server="http://172.16.16.4:5984";
+server="https://couchdb.headstartcloud.com";
 echo "Dump using ${server}";
 
-array=( science maths )
+grades=( 6 7 8 9 10 11 12 )
+themes=( science maths sinhala english history geology )
 dbloc='src/assets/db/'
 
-for u in "${array[@]}"
+for grade in "${grades[@]}"
 do
-    loc = "${dbloc}/$u"
-    rm -rf "${loc}/*";
 
-    echo "dumping [${server}/${grade}_${lang}_${theme}]";
-    pouchdb-dump -u $u -p $p "${server}/${grade}_${lang}_${theme}" > "${loc}/${grade}_${lang}_${theme}"
+    grade="g${grade}"
 
-    echo "dumping [${server}/${grade}_${lang}_${theme}_adaptive]";
-    pouchdb-dump -u $u -p $p "${server}/${grade}_${lang}_${theme}_adaptive" > "${loc}/${grade}_${lang}_${theme}_adaptive"
+    for theme in "${themes[@]}"
+    do
 
-    echo "dumping [${server}/${grade}_${lang}_${theme}_interactive]";
-    pouchdb-dump -u $u -p $p "${server}/${grade}_${lang}_${theme}_interactive" > "${loc}/${grade}_${lang}_${theme}_interactive"
+        loc="${dbloc}/${grade}"
+        mkdir -p ${loc}
+        rm -rf "${loc}/*";
 
-    i=0
-    while [ "$i" -lt "15" ]; do
-        i=$(($i + 1));
-        echo "dumping question bank [${server}/${grade}_${lang}_${theme}_chap${i}_qb]";
-        pouchdb-dump -u $u -p $p "${server}/${grade}_${lang}_${theme}_chap${i}_qb" > "${loc}/${grade}_${lang}_${theme}_chap${i}_qb"
+        echo "dumping [${server}/${grade}_${lang}_${theme}]";
+        pouchdb-dump -u $u -p $p "${server}/${grade}_${lang}_${theme}" > "${loc}/${grade}_${lang}_${theme}"
+
+        echo "dumping [${server}/${grade}_${lang}_${theme}_adaptive]";
+        pouchdb-dump -u $u -p $p "${server}/${grade}_${lang}_${theme}_adaptive" > "${loc}/${grade}_${lang}_${theme}_adaptive"
+
+        echo "dumping [${server}/${grade}_${lang}_${theme}_interactive]";
+        pouchdb-dump -u $u -p $p "${server}/${grade}_${lang}_${theme}_interactive" > "${loc}/${grade}_${lang}_${theme}_interactive"
+
+        i=1
+        len=$((curl -X GET ${server}/${grade}_${lang}_${theme}/_all_docs) | jq '.rows[] | select(.id|match("chapter_"))' | grep id | wc -l);
+        echo "len = ${len}"
+        while [ "$i" -lt "${len}" ]; do
+            echo "dumping question bank [${server}/${grade}_${lang}_${theme}_chap${i}_qb]";
+            pouchdb-dump -u $u -p $p "${server}/${grade}_${lang}_${theme}_chap${i}_qb" > "${loc}/${grade}_${lang}_${theme}_chap${i}_qb"
+            i=$(($i + 1));
+        done
+
     done
-
+    
 done
