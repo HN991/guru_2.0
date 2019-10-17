@@ -16,12 +16,9 @@ steps:
   inputs:
     verbose: false
 
-- task: Npm@1
-  displayName: 'npm build'
-  inputs:
-    command: custom
-    verbose: false
-    customCommand: 'run build'
+- script: |
+    node --max_old_space_size=8192 node_modules/@angular/cli/bin/ng build --prod
+  displayName: 'build'
 
 - task: CopyFiles@2
   displayName: 'Copy Files to: $(Build.ArtifactStagingDirectory)'
