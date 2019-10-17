@@ -4,7 +4,8 @@
 
   <app-left-bar fxFlex="58px" *ngIf="!isMobile && userLoggerd === true" (callBack)="headerCallBack($event)"></app-left-bar>
 
-  <div fxFlex id="body" fxLayout="column" [style.background-image]="'url(assets/images/main-background.png)'">
+  <div fxFlex id="body" fxLayout="column" [style.background-image]="'url(assets/images/main-background.jpg)'">
+
     <app-header-comp fxFlex="50px" *ngIf="userLoggerd === true" #header id="head" [data]="headerData" (callBack)="headerCallBack($event)">
     </app-header-comp>
 

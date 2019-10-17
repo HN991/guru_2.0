@@ -12,6 +12,9 @@ export class GradeSubjectSelectionComponent implements OnInit {
   geades = [6, 7, 8, 9, 10, 11, 12];
   selectedGrade:number;
 
+  defA  = 60;
+  defB = 40;
+
   subjects = [];
   selectedSubject:any;
 
@@ -26,6 +29,9 @@ export class GradeSubjectSelectionComponent implements OnInit {
 
   selectGrade(grade:number){
     this.selectedGrade = grade;
+
+    this.defA = 40;
+    this.defB = 60;
 
     this.subjects = [
       {

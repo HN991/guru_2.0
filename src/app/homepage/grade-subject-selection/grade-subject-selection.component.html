@@ -1,12 +1,51 @@
-<div class="center"><p class="select_guid">{{messageService.get('please_select_grade')}}</p></div>
+<div fxFlex  fxLayout="column" class="gradeSelecting_bg" [style.background-image]="'url(assets/images/main-background_new.png)'">
 <div fxLayout="row" class="selecting_grade">
-  <div fxFlex="60" class="gradebtn_set">
-    <button class="btn grade-btn" mat-raised-button (click)="onClick" *ngFor="let g of geades"
-            (click)="selectGrade(g)">
-      <h2 class="large"><span class="grade_num">{{g}}</span></h2>{{messageService.get('num_'+g)}}
+  <div fxFlex="{{defA}}" class="gradebtn_set" ngClass="{'min':selectedGrade > 0 }">
+    <!--<button class="btn grade-btn" mat-raised-button (click)="onClick" *ngFor="let g of geades"-->
+    <!--(click)="selectGrade(g)">-->
+    <!--<h2 class="large"><span class="grade_num">{{g}}</span></h2>{{messageService.get('num_'+g)}}-->
+    <!--</button>-->
+
+    <div class="center"><p class="select_guid">{{messageService.get('please_select_grade')}}</p></div>
+
+    <button class="btn grade-btn" mat-raised-button (click)="onClick"
+            (click)="selectGrade(6)">
+      <h2 class="large"><span class="grade_num six_color">6</span></h2>{{messageService.get('num_6')}}
     </button>
+
+    <button class="btn grade-btn" mat-raised-button (click)="onClick"
+            (click)="selectGrade(7)">
+      <h2 class="large"><span class="grade_num seven_color">7</span></h2>{{messageService.get('num_7')}}
+    </button>
+
+    <button class="btn grade-btn" mat-raised-button (click)="onClick"
+            (click)="selectGrade(8)">
+      <h2 class="large"><span class="grade_num eight_color">8</span></h2>{{messageService.get('num_8')}}
+    </button>
+
+    <button class="btn grade-btn" mat-raised-button (click)="onClick"
+            (click)="selectGrade(9)">
+      <h2 class="large"><span class="grade_num nine_color">9</span></h2>{{messageService.get('num_9')}}
+    </button>
+
+    <button class="btn grade-btn" mat-raised-button (click)="onClick"
+            (click)="selectGrade(10)">
+      <h2 class="large"><span class="grade_num ten_color">10</span></h2>{{messageService.get('num_10')}}
+    </button>
+
+    <button class="btn grade-btn" mat-raised-button (click)="onClick"
+            (click)="selectGrade(11)">
+      <h2 class="large"><span class="grade_num eleven_color">11</span></h2>{{messageService.get('num_11')}}
+    </button>
+
+    <button class="btn grade-btn" mat-raised-button (click)="onClick"
+            (click)="selectGrade(12)">
+      <h2 class="large"><span class="grade_num twelve_color">12</span></h2>{{messageService.get('num_12')}}
+    </button>
+
+
   </div>
-  <div fxFlex="40" *ngIf="selectedGrade">
+  <div fxFlex="{{defB}}" *ngIf="selectedGrade">
     <div class="user_selected">
       <button class="btn subject-btn" mat-icon-button (click)="onClick" *ngFor="let s of subjects"
               (click)="selectSubject(s)">
@@ -15,4 +54,5 @@
       </button>
     </div>
   </div>
+</div>
 </div>
