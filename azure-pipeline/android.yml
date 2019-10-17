@@ -1,0 +1,59 @@
+# Node.js with Angular
+# Build a Node.js project that uses Angular.
+# Add steps that analyze code, save build artifacts, deploy, and more:
+# https://docs.microsoft.com/azure/devops/pipelines/languages/javascript
+
+trigger:
+- master
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+steps:
+- task: NodeTool@0
+  inputs:
+    versionSpec: '10.x'
+  displayName: 'Install Node.js'
+
+- script: |
+    npm install -g @angular/cli
+  displayName: 'Install Angular'
+  
+- script: |
+    npm install -g ionic
+  displayName: 'Install Ionic'
+
+- script: |
+    npm install -g cordova
+  displayName: 'Install Cordova'
+
+- script: |
+    npm install -g cordova-res
+  displayName: 'Install CordovaRes'
+
+- task: Npm@1
+  displayName: 'npm install'
+  inputs:
+    verbose: false
+
+- script: |
+    ng build --i18nFile=lang/en.xtb --i18nFormat=xtb --i18nLocale=en --configuration=en --base-href=./  --build-optimizer=false --prod=true --aot=false
+    rsync -rav dist cordova/www
+  displayName: 'Angular Build'
+
+- script: |
+    cordova build android --release --prod
+  displayName: 'Cordova Build'
+
+- task: CopyFiles@2
+  displayName: 'Copy Files to: $(Build.ArtifactStagingDirectory)'
+  inputs:
+    SourceFolder: platforms/android/app/build/outputs/apk
+    TargetFolder: '$(Build.ArtifactStagingDirectory)'
+
+- task: PublishBuildArtifacts@1
+  displayName: 'Publish Artifact: dist'
+  inputs:
+    ArtifactName: dist
+
+

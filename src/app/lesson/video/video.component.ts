@@ -270,7 +270,7 @@ export class VideoComponent implements ContentComponentInterface, OnDestroy {
     this.callBack.emit({loaded: false});
     this.changeRef.markForCheck();
   }
-  fullScreen($event) {
+  fullscreen($event) {
     console.log($event);
   }
 }

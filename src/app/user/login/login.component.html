@@ -15,7 +15,7 @@
 
       <h4 class="login-tittle" i18n="Login text@@loginHeaderTxt">Login</h4>
 
-      <form (ngSubmit)="submit(mobileForm)" [formGroup]="mobileForm" [ngClass]="{'hide':otpform}">
+      <form [formGroup]="mobileForm" [ngClass]="{'hide':otpform}">
         <div id="form" class="loginform">
           <input class="input-filed" placeholder="{{messageService.get('mobile')}}" type="phone" [(ngModel)]="mobile"
                  formControlName="mobileNumber">
