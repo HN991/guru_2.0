@@ -102,6 +102,8 @@ export class AppComponent implements OnInit, AfterViewInit {
   view: boolean;
   isMobile: boolean;
 
+  isGradeSubjectSelectionComponent:false;
+
   pageLodingProgress:any;
 
   navHistory:Array<any> = [];
@@ -133,6 +135,8 @@ export class AppComponent implements OnInit, AfterViewInit {
     private userservice: UserService,
     private webreq: WebreqService,
     ) {
+    console.log(this.router)
+
     if (window['isMobile']) this.isMobile = true;
 
     this.appLoading = true;
@@ -244,7 +248,7 @@ export class AppComponent implements OnInit, AfterViewInit {
         }).catch(_=>{
           this.router.navigate(['login']);
         })
-      } else { 
+      } else {
         if (!this.userLoggerd) this.router.navigate(['login']);
         else this.afterLogin();
       }
@@ -273,7 +277,7 @@ export class AppComponent implements OnInit, AfterViewInit {
       .catch(err => {
         console.log('Loading Error (LoadRemote)', err);
       });
-    
+
       this.promiseCredentialTest = this.logginService.checkExistingCredentials();
       this.promiseCredentialTest.then(val => {
         console.log('promiseCredentialTest Complete');
@@ -460,7 +464,7 @@ export class AppComponent implements OnInit, AfterViewInit {
       } else {
         this.rightSideNavItem = 'bookmark';
         this.sidenavRight.open();
-      } 
+      }
 
     } else if (ev == 'show_search') {
       if(this.sidenav) this.sidenav.close();
@@ -483,7 +487,7 @@ export class AppComponent implements OnInit, AfterViewInit {
       }
     } else if (ev == 'hide_tags') {
       if (!this.isMobile) this.sidenavRight.close();
-      
+
     } else if (ev == 'hide_bookmarks') {
       if (!this.isMobile) this.sidenavRight.close();
     } else if (ev == 'menu_settings') {
@@ -493,7 +497,7 @@ export class AppComponent implements OnInit, AfterViewInit {
     } else if (ev == 'tags') {
       const tags_data = this.currentPage.getTags();
     }
-    
+
   }
 
   closeSideNav($ev){
