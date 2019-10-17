@@ -17,10 +17,19 @@ steps:
 
 - script: |
     npm install -g @angular/cli
+  displayName: 'Install Angular'
+  
+- script: |
     npm install -g ionic
+  displayName: 'Install Ionic'
+
+- script: |
     npm install -g cordova
+  displayName: 'Install Cordova'
+
+- script: |
     npm install -g cordova-res
-  displayName: 'Install Tools'
+  displayName: 'Install CordovaRes'
 
 - task: Npm@1
   displayName: 'npm install'
