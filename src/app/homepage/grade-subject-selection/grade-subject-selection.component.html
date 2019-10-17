@@ -1,5 +1,5 @@
 <div fxFlex fxLayout="column" class="gradeSelecting_bg"
-     [style.background-image]="'url(assets/images/main-background_new.png)'">
+     [style.background-image]="'url(assets/images/main-background_new.png)'" [ngClass]="{'add_opacity': selectedGrade > 0}">
   <div fxLayout="row" class="selecting_grade">
     <div fxFlex="{{defA}}" class="gradebtn_set" [ngClass]="{'whn_Selected': selectedGrade > 0}">
       <!--<button class="btn grade-btn" mat-raised-button *ngFor="let g of geades"-->
