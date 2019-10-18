@@ -14,11 +14,8 @@ import { WebreqService } from 'src/app/services/webreq.service';
     trigger('slideInRight', [
       transition(':enter', [
         style({transform: 'translateX(100%)'}),
-        animate('200ms ease-in', style({transform: 'translateX(0%)'}))
+        animate('100ms ease-in', style({transform: 'translateX(0%)'}))
       ]),
-      transition(':leave', [
-        animate('200ms ease-in', style({transform: 'translateX(-100%)'}))
-      ])
     ])
   ]
 })
@@ -27,7 +24,7 @@ export class GradeSubjectSelectionComponent implements OnInit {
   geades = [6, 7, 8, 9, 10, 11, 12];
   selectedGrade:number;
 
-  defA  = 60;
+  // defA  = 60;
   defB = 40;
 
   all_products = [];

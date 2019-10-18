@@ -1,7 +1,7 @@
 <div fxFlex fxLayout="column" class="gradeSelecting_bg"
      [style.background-image]="'url(assets/images/main-background_new.png)'" [ngClass]="{'add_opacity': selectedGrade > 0}">
-  <div fxLayout="row" class="selecting_grade">
-    <div fxFlex="{{defA}}" class="gradebtn_set" [ngClass]="{'whn_Selected': selectedGrade > 0}">
+  <div fxLayout="row" class="selecting_grade" [@slideInLeft]>
+    <div  class="gradebtn_set" [ngClass]="{'whn_Selected': selectedGrade > 0}">
       <!--<button class="btn grade-btn" mat-raised-button *ngFor="let g of geades"-->
       <!--(click)="selectGrade(g)">-->
       <!--<h2 class="large"><span class="grade_num">{{g}}</span></h2>{{messageService.get('num_'+g)}}-->
@@ -54,7 +54,7 @@
       </div>
     </div>
 
-    <div fxFlex="{{defB}}" class="selectedSub" *ngIf="selectedGrade"  [@slideInRight]>
+    <div class="selectedSub" *ngIf="selectedGrade"  [@slideInRight]>
       <div class="user_selected">
         <div class="center"><p class="select_guid">{{messageService.get('num_'+selectedGrade)}} {{messageService.get('syllabus')}}</p></div>
         <div class="subjectbtn_set">
