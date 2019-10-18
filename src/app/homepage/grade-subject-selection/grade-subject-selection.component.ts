@@ -45,30 +45,6 @@ export class GradeSubjectSelectionComponent implements OnInit {
     this.defA = 40;
     this.defB = 60;
 
-    /* this.subjects = [
-      ,
-      {
-        id: 'maths',
-        name: this.messageService.get('maths'),
-      },
-      {
-        id: 'sinhala',
-        name: this.messageService.get('sinhala'),
-      },
-      {
-        id: 'english',
-        name: this.messageService.get('english'),
-      },
-      {
-        id: 'history',
-        name: this.messageService.get('history'),
-      },
-      {
-        id: 'geology',
-        name: this.messageService.get('geology'),
-      }
-    ] */
-
     this.subjects = []
     this.webreq.products({"group": this.selectedGrade}).then((ret:any)=>{
       const data = ret.data;
@@ -76,10 +52,13 @@ export class GradeSubjectSelectionComponent implements OnInit {
         if (typeof element.meta == "string"){
           try {
             const j = JSON.parse(element.meta);
-            this.subjects.push({
+            element.meta = j;
+            /* {
               id: j.id,
+              product: element.id,
               name: this.messageService.get(j.id),
-            });    
+            } */
+            this.subjects.push(element);    
           } catch (error) {
           }
         }
@@ -91,7 +70,9 @@ export class GradeSubjectSelectionComponent implements OnInit {
 
   selectSubject(subject:any){
     this.selectedSubject = subject;
-    this.router.navigate(['home', this.selectedGrade, subject.id]);
+    window['product'] = subject.id;
+    window['price'] = subject.price;
+    this.router.navigate(['home', this.selectedGrade, subject.meta.id]);
   }
 
 }

@@ -61,7 +61,7 @@
           <button class="btn subject-btn" mat-icon-button *ngFor="let s of subjects"
                   (click)="selectSubject(s)">
             <mat-icon class="mat-18 subject_icon"></mat-icon>
-            <p style="margin: 0"> {{s.name}}</p>
+            <p style="margin: 0">{{messageService.get(s.meta.id)}}</p>
           </button>
         </div>
       </div>
