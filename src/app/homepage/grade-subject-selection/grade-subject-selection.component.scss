@@ -88,7 +88,7 @@
 
   .gradebtn_set.whn_Selected {
     text-align: left;
-    transition: 1000ms width;
+    transition: 500ms width;
     width: 40%;
     .btnSet {
       display: flex;
@@ -96,6 +96,8 @@
       justify-content: center;
       .btn {
         margin: 1em;
+        transition-duration: 2s;
+        transition-property: margin-right, color;
       }
     }
   }
