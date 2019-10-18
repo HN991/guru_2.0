@@ -26,6 +26,7 @@ export class GradeSubjectSelectionComponent implements OnInit {
 
   // defA  = 60;
   defB = 40;
+  isMobile:boolean;
 
   all_products = [];
   subjects = [];
