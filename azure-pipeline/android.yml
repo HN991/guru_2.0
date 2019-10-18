@@ -43,7 +43,7 @@ steps:
 
 - script: |
     cordova build android --release --prod
-  workingDirectory: $(Agent.BuildDirectory)/cordova
+  workingDirectory: $(Build.Repository.LocalPath)/cordova
   displayName: 'Cordova Build'
 
 - task: CopyFiles@2
