@@ -30,6 +30,20 @@
   padding: 20px 0;
 }
 
+.add_opacity {
+  background-image: linear-gradient(0deg, rgba(16, 14, 14, 0.3), rgba(16, 14, 14, 0.3)), url(../../../assets/images/main-background_new.png) !important;
+  height: 100%;
+  position: absolute;
+  margin: -10px;
+  width: 100%;
+  background-repeat: no-repeat;
+  background-size: auto;
+  background-position: center bottom;
+  background-color: #2358ff;
+  overflow: hidden;
+  padding: 20px 0;
+}
+
 .selecting_grade {
   .gradebtn_set {
     margin: 0 auto;
@@ -98,10 +112,10 @@
     .subjectbtn_set {
       overflow: auto;
       height: 71vh;
-      padding: 20px;
+      //padding: 20px;
       .subject-btn {
         width: 35% !important;
-        margin: 1.5em;
+        margin: 1em;
         max-width: 180px;
         .subject_icon {
           background: #78909C;

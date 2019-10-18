@@ -2,11 +2,13 @@ import { BrowserModule } from '@angular/platform-browser';
 import { NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { HttpClientModule } from '@angular/common/http';
+import { BrowserModule } from '@angular/platform-browser';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 
 // import { MaterialModule } from '@angular/material';
-import { MatDialogModule, MatSidenavModule, MatListModule, MatInputModule, MatOptionModule, 
-  MatToolbarModule, MatIconModule, MatButtonModule, MatButtonToggleModule, MatGridListModule, 
-  MatCheckboxModule, MatCardModule, MatTooltipModule, MatSelectModule, MatExpansionModule, 
+import { MatDialogModule, MatSidenavModule, MatListModule, MatInputModule, MatOptionModule,
+  MatToolbarModule, MatIconModule, MatButtonModule, MatButtonToggleModule, MatGridListModule,
+  MatCheckboxModule, MatCardModule, MatTooltipModule, MatSelectModule, MatExpansionModule,
   MatProgressSpinnerModule, MatSnackBarModule, MatFormFieldModule, MatProgressBarModule, MatChipsModule } from '@angular/material';
 
 import { RouterModule } from '@angular/router';
