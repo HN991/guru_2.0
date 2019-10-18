@@ -1,5 +1,5 @@
 import { Component, NgZone, ComponentFactoryResolver, ViewChild,
-    AfterViewInit, AfterViewChecked, OnInit, ChangeDetectorRef } from '@angular/core';
+    AfterViewInit, OnInit, ChangeDetectorRef } from '@angular/core';
 import { Router, NavigationEnd, NavigationStart } from '@angular/router';
 
 import { HeaderComponent } from './components/header/header.component';
@@ -9,7 +9,7 @@ import { DomSanitizer } from '@angular/platform-browser';
 
 import { MatSidenav } from '@angular/material';
 
-import { ChapterListService, mainDBService } from './services/coursedb.service';
+import { ChapterListService } from './services/coursedb.service';
 import { ChapterQuestionBankService } from './services/chapter-question-bank.service';
 
 import { BookmarkService } from './components/bookmarks/service/bookmark.service';
@@ -19,7 +19,6 @@ import { SidebarComponent } from './components/sidebar/sidebar.component';
 import { PageService } from './services/page.service';
 import { SoundService } from './services/sound.service';
 import { AlertService } from './services/alert/alert.service';
-import { InteractiveDBService } from './services/interactive.dbservice.service';
 import { UserdbService } from './services/userdb.service'
 import { LearningPointsService } from './services/learning-points.service'
 import { Common } from './services/common';
@@ -28,7 +27,7 @@ import { LogginService } from './services/loggin.service';
 import { AppDefaultsService } from './services/app-defaults.service';
 
 import * as PouchDB from 'pouchdb';
-import { localDB, localDBService } from './services/localdb.service';
+import { localDBService } from './services/localdb.service';
 import { HttpClient } from '@angular/common/http';
 import { ActivateService } from './homepage/activate/activate.service';
 import { MatDialog } from '@angular/material';
@@ -346,6 +345,7 @@ export class AppComponent implements OnInit, AfterViewInit {
     } */
 
     this.finishedLogin();
+
 
     // Check is activated course
     /* this.mainDBService.getInstance().then((inst)=>{

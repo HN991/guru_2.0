@@ -2,6 +2,9 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { MessageService } from '../../services/message.service';
 import { trigger, transition, animate, style } from '@angular/animations'
+import { Common } from 'src/app/services/common';
+import { UserService } from 'src/app/services/user.service';
+import { WebreqService } from 'src/app/services/webreq.service';
 
 @Component({
   selector: 'app-grade-subject-selection',
@@ -27,13 +30,22 @@ export class GradeSubjectSelectionComponent implements OnInit {
   defA  = 60;
   defB = 40;
 
+  all_products = [];
   subjects = [];
   selectedSubject:any;
 
   constructor(
     private router: Router,
-    public messageService: MessageService
-  ) { }
+    private userService: UserService,
+    private common: Common,
+    public messageService: MessageService,
+    private webreq: WebreqService,
+  ) {
+  }
+
+  ngAfterViewInit(){
+
+  }
 
   ngOnInit() {
 
@@ -45,37 +57,34 @@ export class GradeSubjectSelectionComponent implements OnInit {
     this.defA = 40;
     this.defB = 60;
 
-    this.subjects = [
-      {
-        id: 'science',
-        name: this.messageService.get('science'),
-      },
-      {
-        id: 'maths',
-        name: this.messageService.get('maths'),
-      },
-      {
-        id: 'sinhala',
-        name: this.messageService.get('sinhala'),
-      },
-      {
-        id: 'english',
-        name: this.messageService.get('english'),
-      },
-      {
-        id: 'history',
-        name: this.messageService.get('history'),
-      },
-      {
-        id: 'geology',
-        name: this.messageService.get('geology'),
-      }
-    ]
+    this.subjects = []
+    this.webreq.products({"group": this.selectedGrade}).then((ret:any)=>{
+      const data = ret.data;
+      data.forEach(element => {
+        if (typeof element.meta == "string"){
+          try {
+            const j = JSON.parse(element.meta);
+            element.meta = j;
+            /* {
+              id: j.id,
+              product: element.id,
+              name: this.messageService.get(j.id),
+            } */
+            this.subjects.push(element);
+          } catch (error) {
+          }
+        }
+
+      });
+    });
+
   }
 
   selectSubject(subject:any){
     this.selectedSubject = subject;
-    this.router.navigate(['home', this.selectedGrade, subject.id]);
+    window['product'] = subject.id;
+    window['price'] = subject.price;
+    this.router.navigate(['home', this.selectedGrade, subject.meta.id]);
   }
 
 }
