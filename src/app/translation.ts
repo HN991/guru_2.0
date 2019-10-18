@@ -888,5 +888,10 @@ export const translations = {
 		"en":"Geology",
 		"si":"භූ විද්‍යාව",
 		"ti":"ஜியாலஜி"
+	},
+	"syllabus" : {
+		"en":"Syllabus",
+		"si":"විෂය නිර්දේශය",
+		"ti":"பாடத்திட்டங்கள்"
 	}
 }

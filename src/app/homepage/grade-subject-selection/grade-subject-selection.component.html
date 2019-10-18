@@ -56,7 +56,7 @@
 
     <div fxFlex="{{defB}}" class="selectedSub" *ngIf="selectedGrade">
       <div class="user_selected">
-        <div class="center"><p class="select_guid"> Grade 7 Syllabus </p></div>
+        <div class="center"><p class="select_guid">{{messageService.get('num_'+selectedGrade)}} {{messageService.get('syllabus')}}</p></div>
         <div class="subjectbtn_set">
           <button class="btn subject-btn" mat-icon-button *ngFor="let s of subjects"
                   (click)="selectSubject(s)">

@@ -51,15 +51,31 @@ export class WebreqService {
     return this.request('auth/verify-phone', data);
   }
 
-  products(){
-    return this.request('auth/product');
+  products(data:any){
+    /* const data = {
+      "product": product
+    }; */
+    return this.request('product', data);
   }
 
   purchase(product:number){
     const data = {
-      "product": 3
+      "product": product
     };
     return this.request('order/buy', data);
+  }
+
+  serialActivation(product:number, serial:string){
+    const data = {
+      "product": product,
+      "serial": serial
+    };
+    return this.request('order/buy', data);
+  }
+
+  get_purchases(){
+    const data = {};
+    return this.request('order/purchases', data);
   }
 
   app_settings(type:string = ""){

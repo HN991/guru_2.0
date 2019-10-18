@@ -56,7 +56,7 @@ export class HomeComponent implements AfterViewInit {
       }
       if (value.s){
         window['subject'] = value.s;
-        window['mainHeaderTxt'] = messageService.get('num_'+window['grade']) + this.messageService.get(window['subject']);
+        window['mainHeaderTxt'] = messageService.get('num_'+value.g) + " " + this.messageService.get(window['subject']);
       }
 
       Common.events.emit('LOAD_CHAPTERS');

@@ -10,7 +10,7 @@ export class MessageService {
 
   public static get(key: string) {
       const m = MessageService.messages_si.get(key);
-      return m ? m[MessageService.current_lang] : '';
+      return m ? m[MessageService.current_lang] : key;
   }
 
   public get(key: string) {

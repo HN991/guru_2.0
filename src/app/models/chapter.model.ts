@@ -138,6 +138,10 @@ export class Chapter {
         return <String> this._data.get('courseid');
     }
 
+    get product() {
+        return <String> this._data.get('product');
+    }
+
     get period() {
         return <String> this._data.get('period');
     }
