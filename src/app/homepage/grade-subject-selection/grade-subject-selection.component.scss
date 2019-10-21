@@ -101,6 +101,11 @@
       }
     }
   }
+
+  .whn_Selected.mobile {
+    display: none;
+  }
+
   .selectedSub {
     width: 60%;
     .user_selected {
@@ -130,6 +135,19 @@
             border-radius: 100%;
           }
         }
+      }
+    }
+  }
+
+  .selectedSub.mobile {
+    width: 100%;
+    .user_selected {
+      height: 100vh;
+      margin-right: 0;
+      margin-top: -20px;
+      border-radius: 0;
+      .subjectbtn_set{
+        height: 96vh;
       }
     }
   }
@@ -183,9 +201,4 @@
   .remove-mobile {
     display: none;
   }
-
-  .selectedSub {
-    width: 100%;
-  }
-
 }

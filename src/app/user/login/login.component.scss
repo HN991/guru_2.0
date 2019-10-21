@@ -15,6 +15,12 @@
   .login-area {
     max-width: 510px;
     margin: 0 auto;
+    .guru_sch {
+      max-width: 100%;
+      display: block;
+      height: auto;
+      margin: 0 auto;
+    }
   }
 
   .hide {
@@ -126,8 +132,10 @@
     .input-filed {
       width: 95%;
       //max-width: 508px;
-      padding: 15px;
+      //padding: 15px;
+      padding: 0 15px;
       display: block;
+      height: 50px;
       margin: 10px auto;
       margin-bottom: 15px;
       font-size: 16px;
@@ -139,6 +147,7 @@
       border-radius: 3px;
       text-align: left;
       font-weight: 500;
+      max-width: 486px;
     }
 
     input#uname {
@@ -334,6 +343,10 @@
     left: 0;
     padding-top: 19px;
   }
+}
+
+@media only screen and (max-width: 600px) {
+
 }
 
 //@media only screen and (max-width: 767px) {
