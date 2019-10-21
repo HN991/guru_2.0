@@ -215,10 +215,10 @@ export class AppComponent implements OnInit, AfterViewInit {
 
   activate() {
     const dialogRef = this.dialog.open(ActivateComponent, {width: '50vw'});
-    dialogRef.componentInstance.chapter = this.courseid;
+    dialogRef.componentInstance.chapter = window['product'];
     dialogRef.componentInstance.name = window['mainHeaderTxt'];
     dialogRef.componentInstance.description = window['mainHeaderTxt'];
-    dialogRef.componentInstance.price = this.price;
+    dialogRef.componentInstance.price = window['price'];
 
     const ds = dialogRef.afterClosed().subscribe((ret: any) => {
       //this.isActivated = ret;
@@ -241,10 +241,17 @@ export class AppComponent implements OnInit, AfterViewInit {
       const token = this.userservice.get_settings('token');
       if (token){
         this.webreq.setToken(token);
-
-        this.webreq.get_user_settings().then((res:any)=>{
-          LogginService.guruLogin(res);
-        }).catch(_=>{
+        this.webreq.validateToken(token).then((r2:any)=>{
+          if (r2.status == true){
+            this.webreq.get_user_settings().then((res:any)=>{
+              LogginService.guruLogin(res);
+            }).catch(()=>{
+              this.router.navigate(['login']);
+            })
+          } else {
+            this.router.navigate(['login']);
+          }
+        }).catch(()=>{
           this.router.navigate(['login']);
         })
       } else {
@@ -344,7 +351,9 @@ export class AppComponent implements OnInit, AfterViewInit {
       });
     } */
 
-    this.finishedLogin();
+    this.activateService.updateActivations().then(()=>{
+      this.finishedLogin();
+    });
 
 
     // Check is activated course
