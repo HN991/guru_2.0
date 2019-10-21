@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 import { List } from 'immutable';
-import { UserdbService } from '../../../services/userdb.service';
+import { Common } from '../../../services/common';
 
 @Component({
   selector: 'sidebar-item-list',
@@ -17,8 +17,8 @@ export class ItemListComponent implements OnInit {
 
   @Output() itemClicked = new EventEmitter();
 
-  constructor(private changeRef: ChangeDetectorRef, private userDB: UserdbService) {
-    userDB.knowledgeEvents.subscribe(r => {
+  constructor(private changeRef: ChangeDetectorRef) {
+    Common.knowledgeEvents.subscribe(r => {
       this.changeRef.markForCheck();
     });
   }

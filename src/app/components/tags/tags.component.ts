@@ -1,11 +1,8 @@
-import { Component, OnInit, Output, EventEmitter, AfterViewInit,
-         ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
+import { Component, Output, EventEmitter, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import { TagsService } from './service/tags-add-dialog.service';
-import { Router, ActivatedRoute, Params } from '@angular/router';
-import { UserdbService } from '../../services/userdb.service';
+import { Router } from '@angular/router';
 import { AlertService } from '../../services/alert/alert.service';
 import { MessageService } from '../../services/message.service';
-import { PageService } from '../../services/page.service';
 
 @Component({
   selector: 'app-tags',
@@ -14,7 +11,6 @@ import { PageService } from '../../services/page.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TagsComponent  {
-  private userDB: UserdbService;
   @Output() callBack: EventEmitter<any> = new EventEmitter();
   @Output() close: EventEmitter<any> = new EventEmitter();
   subscriptions = [];
@@ -25,7 +21,6 @@ export class TagsComponent  {
   constructor(
     private tagsService: TagsService,
     private router: Router,
-    private pageService: PageService,
     private changeRef: ChangeDetectorRef,
     public messageService: MessageService
   ) {
@@ -37,7 +32,6 @@ export class TagsComponent  {
       })
     );
 
-    //this.pageService.updatePageTitle(this.messageService.get('my_tags'));
   }
 
   ngAfterViewInit() {

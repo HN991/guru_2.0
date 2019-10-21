@@ -104,8 +104,9 @@ export class WebreqService {
     return this.request('settings/set-user', data);
   }
 
-  get_user_settings(type:string = ""){
+  get_user_settings(type:string = "", name:string = ''){
     const data = {
+      "name": name,
       "type": type,
     };
     return this.request('settings/user', data);
