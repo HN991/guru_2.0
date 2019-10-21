@@ -59,8 +59,8 @@
       </div>
     </div>
 
-    <div class="selectedSub" *ngIf="selectedGrade" [@slideInRight] [ngClass]="{'mobile':isMobile}">
-      <div class="user_selected">
+    <div class="selectedSub" *ngIf="selectedGrade" [ngClass]="{'mobile':isMobile}">
+      <div class="user_selected grade{{selectedGrade}}" [@slideInRight] >
         <div class="center">
           <p class="select_guid">
             <button *ngIf="isMobile" mat-icon-button aria-label="Example icon-button with a heart icon">

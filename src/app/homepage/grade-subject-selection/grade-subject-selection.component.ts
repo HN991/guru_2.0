@@ -5,7 +5,6 @@ import {trigger, transition, animate, style} from '@angular/animations';
 import {Common} from 'src/app/services/common';
 import {UserService} from 'src/app/services/user.service';
 import {WebreqService} from 'src/app/services/webreq.service';
-import {Location} from '@angular/common';
 
 @Component({
   selector: 'app-grade-subject-selection',
@@ -37,7 +36,7 @@ export class GradeSubjectSelectionComponent implements OnInit {
               private common: Common,
               public messageService: MessageService,
               private webreq: WebreqService,
-              private _location: Location,) {
+             ) {
     if (window['isMobile']) this.isMobile = true;
     // this._location.back();
   }

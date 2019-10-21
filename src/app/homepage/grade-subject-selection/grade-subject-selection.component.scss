@@ -77,10 +77,10 @@
         color: #57BC2F;
       }
       .ten_color {
-        color: #5573BF;
+        color: #3EBC91;
       }
       .eleven_color {
-        color: #3EBC91;
+        color: #5573BF;
       }
       .twelve_color {
         color: #FF80AB;
@@ -112,7 +112,6 @@
     width: 60%;
     .user_selected {
       text-align: center;
-      background-color: #E14473;
       margin-right: 1.5em;
       border-radius: 12px;
       height: 88vh;
@@ -139,6 +138,35 @@
         }
       }
     }
+
+    .user_selected.grade6 {
+      background-color: #F2A837;
+    }
+
+    .user_selected.grade7 {
+      background-color: #E14473;
+    }
+
+    .user_selected.grade8 {
+      background-color: #C37AC3;
+    }
+
+    .user_selected.grade9 {
+      background-color: #57BC2F;
+    }
+
+    .user_selected.grade10 {
+      background-color: #3EBC91;
+    }
+
+    .user_selected.grade11 {
+      background-color: #5573BF;
+    }
+
+    .user_selected.grade12 {
+      background-color: #FF80AB;
+    }
+
   }
 
   .selectedSub.mobile {
