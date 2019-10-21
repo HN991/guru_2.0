@@ -54,6 +54,8 @@
       overflow: auto;
       height: 80vh;
       padding-bottom: 50px;
+      max-width: 767px;
+      margin: 0 auto;
     }
 
     .large {
@@ -146,7 +148,7 @@
       margin-right: 0;
       margin-top: -20px;
       border-radius: 0;
-      .subjectbtn_set{
+      .subjectbtn_set {
         height: 96vh;
       }
     }
