@@ -19,7 +19,6 @@ import { SidebarComponent } from './components/sidebar/sidebar.component';
 import { PageService } from './services/page.service';
 import { SoundService } from './services/sound.service';
 import { AlertService } from './services/alert/alert.service';
-import { UserdbService } from './services/userdb.service'
 import { LearningPointsService } from './services/learning-points.service'
 import { Common } from './services/common';
 
@@ -123,8 +122,6 @@ export class AppComponent implements OnInit, AfterViewInit {
     private soundService: SoundService,
     private alertService: AlertService,
     private logginService: LogginService,
-    private userDB: UserdbService,
-    //private mainDBService: mainDBService,
     private activateService: ActivateService,
     private learningPointsService: LearningPointsService,
     //private interactiveDBService: InteractiveDBService,
@@ -179,7 +176,6 @@ export class AppComponent implements OnInit, AfterViewInit {
         this.afterLogin();
       } else if (ev.action === LogginService.EVENT_LOGOUT) {
         this.userLoggerd = false;
-        this.userDB.close();
         this.progress.close();
         this.router.navigate(['login']);
       }
@@ -315,62 +311,12 @@ export class AppComponent implements OnInit, AfterViewInit {
 
 
   afterLogin() {
-    /* this.loginRetries++;
-    const progress = AlertService.showProgress();
-    const databaseName = 'userdb-' + UserdbService.hexencode(LogginService.userData.userName);
-    const db = new Pouch(databaseName);
-    console.log('User Replicating');
-    if (LogginService.userData.userName == 'guest') {
-      this.finishedLogin();
-      progress.close();
-    } else {
-      db.replicate.from(window['dbUrl'] + databaseName, {live: false})
-      .on('complete', (info) => {
-        console.log('Login Complete');
-        db.close();
-        this.finishedLogin();
-        progress.close();
-      })
-      .on('denied', (err) => {
-        // a document failed to replicate (e.g. due to permissions)
-        console.log(err);
-        db.close();
-        progress.close();
-        if (this.loginRetries > 3) {
-          this.finishedLogin();
-        } else { this.afterLogin(); }  // retry
-      })
-      .on('error', (err) => {s
-        // handle error
-        console.log(err);
-        db.close();
-        progress.close();
-        if (this.loginRetries > 3) {
-          this.finishedLogin();
-        } else { this.afterLogin(); }  // retry
-      });
-    } */
-
     this.activateService.updateActivations().then(()=>{
       this.finishedLogin();
     });
-
-
-    // Check is activated course
-    /* this.mainDBService.getInstance().then((inst)=>{
-      this.activateService.isActivated(inst.courseid);
-      this.courseid = Number(inst.courseid);
-      this.price = inst.price;
-    }); */
   }
 
   finishedLogin() {
-    /* this.userDB.init().then(() => {
-      this.userDB.put('lastaccess', {'time': new Date().getTime() });
-    }).catch((error)=>{
-      console.log(error);
-    }) */
-
     this.userLoggerd = true;
     setTimeout(() => {
       this.router.navigate(['home']).then(r => {

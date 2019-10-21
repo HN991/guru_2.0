@@ -1,11 +1,8 @@
-import { Component, OnInit, AfterViewInit, Input, Output, EventEmitter,
-  ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import { Router, ActivatedRoute, Params } from '@angular/router';
 import { ChapterListService, mainDB } from '../../services/coursedb.service';
-import { AppDefaultsService } from '../../services/app-defaults.service';
 import { IconService } from '../../services/icon.service';
 import { PageService } from '../../services/page.service';
-import { UserdbService } from '../../services/userdb.service';
 import { Common } from '../../services/common';
 
 import { HttpClient } from '@angular/common/http';
@@ -36,7 +33,6 @@ export class CourseComponent implements OnInit {
     private route: ActivatedRoute,
     private router: Router,
     private pageService: PageService,
-    private userDB: UserdbService,
     private _mainDB: mainDB,
     private http: HttpClient,
     private changeRef: ChangeDetectorRef,

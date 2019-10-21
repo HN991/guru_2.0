@@ -1,6 +1,5 @@
 import {ChangeDetectionStrategy, Component, OnInit, ViewChild} from '@angular/core';
 import {MatDialogRef, MatSelect} from '@angular/material';
-import {UserdbService} from '../../../../../services/userdb.service';
 import { MessageService } from '../../../../../services/message.service';
 
 @Component({
@@ -10,8 +9,6 @@ import { MessageService } from '../../../../../services/message.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TagsAddComponent implements OnInit {
-  private userDB: UserdbService;
-  // private tagsService: TagsService;
   public defaultValue = '';
   color = '#E14473';
   tags;
@@ -58,5 +55,4 @@ export class TagsAddComponent implements OnInit {
     this.dialogRef.close(false);
   }
 
-  // save(clear = false){   this.userDB.put("", {type:"tag", link: []}); }
 }

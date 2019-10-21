@@ -3,8 +3,9 @@ import { environment } from '../../environments/environment';
 import { LOCAL_STORAGE, StorageService } from 'ngx-webstorage-service';
 
 export class Common {
-  static events: EventEmitter<any> = new EventEmitter();
+  public static events: EventEmitter<any> = new EventEmitter();
   public static activationEvent: EventEmitter<any> = new EventEmitter();
+  public static knowledgeEvents: EventEmitter<any> = new EventEmitter();
 
   constructor(@Inject(LOCAL_STORAGE) private storage: StorageService) {}
 

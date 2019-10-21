@@ -1,8 +1,9 @@
 import { Injectable, EventEmitter } from '@angular/core';
-import { UserdbService } from '../../../services/userdb.service';
 
 import { MatDialog } from '@angular/material';
 import { AddDialogComponent } from './add-dialog/add-dialog.component';
+import { WebreqService } from 'src/app/services/webreq.service';
+import { isArray } from 'util';
 
 export class Bookmark {
   name: string;
@@ -21,7 +22,10 @@ export class BookmarkService {
   tmpData: any = false;
   tmpName: string = null;
 
-  constructor(public dialog: MatDialog, private userDB: UserdbService) {
+  constructor(
+    public dialog: MatDialog, 
+    private webReq: WebreqService,
+    ) {
   }
 
   public getAllBookmarks() {
@@ -29,14 +33,25 @@ export class BookmarkService {
       if (BookmarkService.bookmarks != undefined && BookmarkService.bookmarks.length > 0) {
         resolve(BookmarkService.bookmarks);
       } else {
-        this.userDB.get('bookmarks').then((result: any) => {
-          BookmarkService.bookmarks = result.data;
-          resolve(BookmarkService.bookmarks);
-        }, error => {
+        
+        this.webReq.get_user_settings('BOOKMARKS').then((result: any) => {
+          if (result.status == true && isArray(result.data)){
+            try {
+              BookmarkService.bookmarks = JSON.parse(result.data[0]);
+              resolve(BookmarkService.bookmarks); 
+            } catch (error) {
+              BookmarkService.bookmarks = [];
+              resolve([]);
+            }
+          } else {
+            BookmarkService.bookmarks = [];
+            resolve([]);
+          }
+        }).catch(error => {
           console.log(error);
           BookmarkService.bookmarks = [];
           resolve([]);
-        }).catch(r => console.log(r));
+        })
       }
     });
   }
@@ -51,9 +66,6 @@ export class BookmarkService {
         }
       }).catch(r => console.log(r));
     });
-  }
-
-  private append(name: string, link: any) {
   }
 
   public setData(data: any, defaultName: string = '') {
@@ -71,7 +83,7 @@ export class BookmarkService {
     const ds = dialogRef.afterClosed().subscribe(val => {
       if (val) {
         BookmarkService.bookmarks.push(new Bookmark(val, this.tmpData));
-        this.userDB.put('bookmarks', {data: BookmarkService.bookmarks});
+        this.webReq.set_user_settings('BOOKMARKS', 'data', JSON.stringify(BookmarkService.bookmarks))
         this.events.emit('ADDED');
       }
       if (ret) ret(val);
@@ -81,12 +93,12 @@ export class BookmarkService {
 
   public remove(index) {
     BookmarkService.bookmarks.splice(index, 1);
-    this.userDB.put('bookmarks', {data: BookmarkService.bookmarks});
+    this.webReq.set_user_settings('BOOKMARKS', 'data', JSON.stringify(BookmarkService.bookmarks))
     this.events.emit('REMOVED');
   }
 
   public clear() {
-    this.userDB.put('bookmarks', {data: []});
+    this.webReq.set_user_settings('BOOKMARKS', 'data', JSON.stringify([]))
     this.events.emit('CLEAR');
   }
 
