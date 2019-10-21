@@ -1,7 +1,7 @@
 <div fxFlex fxLayout="column" class="gradeSelecting_bg"
      [style.background-image]="'url(assets/images/main-background_new.png)'"
      [ngClass]="{'add_opacity': selectedGrade > 0}">
-  <div fxLayout="row" class="selecting_grade" [@slideInLeft]>
+  <div fxLayout="row" class="selecting_grade">
     <div class="gradebtn_set" [ngClass]="{'whn_Selected': selectedGrade > 0, 'mobile':isMobile}">
       <!--<button class="btn grade-btn" mat-raised-button *ngFor="let g of geades"-->
       <!--(click)="selectGrade(g)">-->
