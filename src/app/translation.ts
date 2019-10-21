@@ -644,6 +644,26 @@ export const translations = {
 		"si":"Serial අංකය මෙහි ඇතුලත් කරන්න",
 		"ti":"Enter Serial here"
 	},
+	"enterDialogNumber" : {
+		"en":"Enter 'Dialog' number",
+		"si":"'Dialog' දුරකථන අංකය මෙහි ඇතුලත් කරන්න",
+		"ti":"Enter 'Dialog' number"
+	},
+	"enterDialogMobitel" : {
+		"en":"Enter 'Mobitel' number",
+		"si":"'Mobitel' දුරකථන අංකය මෙහි ඇතුලත් කරන්න",
+		"ti":"Enter 'Mobitel' number"
+	},
+	"enterOTP" : {
+		"en":"Enter OTP",
+		"si":"OTP අංකය මෙහි ඇතුලත් කරන්න",
+		"ti":"Enter OTP"
+	},
+	"paywith" : {
+		"en":"Pay with",
+		"si":"ගෙවීමේ ක්‍රමය",
+		"ti":"Pay with"
+	},
 	"redo" : {
 		"en":"Redo",
 		"si":"නැවත කරන්න",

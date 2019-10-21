@@ -4,6 +4,7 @@ import * as forge from 'node-forge';
 import { localDBService } from '../../services/localdb.service';
 import { AlertService } from '../../services/alert/alert.service';
 import { MessageService } from '../../services/message.service';
+import { WebreqService } from 'src/app/services/webreq.service';
 
 @Injectable()
 export class ActivateService {
@@ -14,15 +15,41 @@ export class ActivateService {
 
   pageLodingProgress = undefined;
   static isActive = undefined;
+
+  activationList;
   
   constructor(
     private localDBService: localDBService,
     public messageService: MessageService,
+    private webReq: WebreqService,
     public http: HttpClient
-    ) { 
-    }
+  ) { 
+  }
+  
+  isActivated(product) {
+    return new Promise<any>((resolve, reject) => {
+      if (this.activationList != undefined && this.activationList[product] != undefined && this.activationList[product].id == product && this.activationList[product].payment_status == 1){
+        resolve(true);
+      } else {
+        reject(false);
+      }
+    });
+  }
 
-  Activate(serial: string) {
+  updateActivations(){
+    return new Promise<any>((resolve, reject) => {
+      this.webReq.get_purchases().then((ret:any)=>{
+        ret.data.forEach(elem => {
+          this.activationList[elem.id] = elem;
+        });
+        resolve(true);
+      }).catch(err=>{
+        reject(err);
+      });
+    });
+  }
+
+  /* Activate(serial: string) {
     return new Promise<any>((resolve, reject) => {
       let sms = '';
       const retObj: any = {};
@@ -102,11 +129,11 @@ export class ActivateService {
         );
       });
     });
-  }
+  } */
 
   /* Help functions */
 
-  Decrypt(encryptedValue: string) {
+  /* Decrypt(encryptedValue: string) {
     const key: any = 'MVB8CZD4AC4QC9SKL2UGAPCJ';
     const iv = '12345678';
 
@@ -209,6 +236,6 @@ export class ActivateService {
 
   generateRandomInteger(min, max) {
     return Math.floor(min + Math.random() * (max + 1 - min))
-  }
+  } */
 
 }

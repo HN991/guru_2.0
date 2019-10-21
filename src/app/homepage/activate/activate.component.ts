@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectionStrategy, ChangeDetectorRef, EventEmitter } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { MatDialogRef } from '@angular/material';
 import { MessageService } from '../../services/message.service';
 import { AddDialogComponent } from '../../components/bookmarks/service/add-dialog/add-dialog.component';
@@ -6,20 +6,21 @@ import { ActivateService } from './activate.service';
 import { AlertService } from '../../services/alert/alert.service';
 import { localDBService } from '../../services/localdb.service';
 import { Common } from '../../services/common';
+import { WebreqService } from 'src/app/services/webreq.service';
 
 @Component({
   selector: 'app-activate',
   templateUrl: './activate.component.html',
   styleUrls: ['./activate.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+  //changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ActivateComponent implements OnInit {
   public chapter: any;
   public name: string;
   public price: any;
   public description: string;
-  private server_url = 'https://dvd.guru.lk/index.php/';
-
+  //private server_url = 'https://dvd.guru.lk/index.php/';
+  
   public validSerial: boolean;
   public offlineActivation: boolean;
   public sms: string;
@@ -29,19 +30,102 @@ export class ActivateComponent implements OnInit {
   public c: any;
   public s: any;
   public k: any = null;
+  
+  public modeInfo: string;
+  public modeInfo_placeholder: string;
+  public selectedMode: any;
+  public inputtxt: string;
+  public inputotp: string;
+  public otpPanel: boolean;
 
   constructor(
     public dialogRef: MatDialogRef<AddDialogComponent>,
     public messageService: MessageService,
     public activateService: ActivateService,
-    private changeRef: ChangeDetectorRef,
+    public alertService: AlertService,
+    //private changeRef: ChangeDetectorRef,
+    private webReq: WebreqService,
     private localDBService: localDBService,
   ) { }
 
   ngOnInit() {
   }
 
-  formatSerial(ev) {
+  tryWithOtherModeOfPayment(mode:string){
+    this.modeInfo = undefined;
+    this.modeInfo_placeholder = undefined;
+    this.inputtxt = '';
+    this.selectedMode = mode;
+    this.otpPanel = false;
+    switch (mode) {
+      case 'serial':
+        this.modeInfo = this.modeInfo_placeholder = this.messageService.get('activateSerial');
+
+        break;
+      case 'dialog':
+        this.inputtxt = '0776127374';   //tmp
+        this.modeInfo_placeholder = this.modeInfo = this.messageService.get('enterDialogNumber');
+        break;
+
+      case 'mobitel':
+        this.modeInfo_placeholder = this.modeInfo = this.messageService.get('enterDialogMobitel');
+        break;
+      case 'credit':
+        AlertService.alert('Opps!', 'Sorry. This method is not yet implemented.')
+        break;
+    }
+  }
+
+  activate(){
+    switch (this.selectedMode) {
+      case 'serial':
+        this.webReq.serialActivation(window['product'], this.inputtxt).then((ret:any)=>{
+          if (ret.status === true){
+            AlertService.alert('Success', 'Product Successfully Activated.');
+          } else {
+            AlertService.alert('Error', ret.msg);
+          }
+        });
+
+        break;
+      case 'dialog':
+      case 'mobitel':
+        this.webReq.purchase(window['product'], this.inputtxt, this.inputotp).then((ret:any)=>{
+          if (ret.status === true){
+            if (ret.data == 'OTP'){
+              this.modeInfo = ret.msg;
+              this.modeInfo_placeholder = this.modeInfo = this.messageService.get('enterOTP');
+              this.otpPanel = true;
+            } else if (ret.data.product) {  // Activation success
+              this.activateService.updateActivations().then(()=>{
+                AlertService.alert('Success', 'Product Successfully Activated.');
+                this.dialogRef.close(true);
+              });
+            }
+          } else {
+            AlertService.alert('Error', ret.msg);
+          }
+        });
+
+        break;
+      case 'credit':
+        AlertService.alert('Opps!', 'Sorry. This method is not yet implemented.')
+        break;
+    }
+  }
+
+  otpChangeNumber(){
+    this.otpPanel = false;
+    this.inputotp = '';
+  }
+
+  otpResend(){
+    this.otpPanel = false;
+    this.inputotp = '';
+    this.activate();
+  }
+
+  /* formatSerial(ev) {
     const text = ev.target.value.toUpperCase().replace(/-/g, '');
     const t = text.match(/.{1,4}/g);
     const x = t.join('-', t);
@@ -66,7 +150,7 @@ export class ActivateComponent implements OnInit {
         // Try offline activation
         // AlertService.error(this.messageService.get('activationError'), `Activation Not success.`);
         this.offlineActivation = true;
-        this.changeRef.markForCheck();
+        //this.changeRef.markForCheck();
       }
     }).catch(ret => {
       if (ret.sms) {
@@ -77,7 +161,7 @@ export class ActivateComponent implements OnInit {
         this.k = null;
         AlertService.error(this.messageService.get('activationError'), `${this.messageService.get('error')} : ${ret.error}`);
         this.offlineActivation = true;
-        this.changeRef.markForCheck();
+        //this.changeRef.markForCheck();
       } else {
         AlertService.error(this.messageService.get('activationError'), `${this.messageService.get('error')} : ${ret.error}`);
       }
@@ -124,6 +208,6 @@ export class ActivateComponent implements OnInit {
       });
 
     });
-  }
+  } */
 
 }

@@ -77,7 +77,7 @@ export class LessoninfoComponent implements OnInit {
   settings:any = {};
   
   //price:String;
-  courseid: number;
+  product: number;
 
   constructor(
     private viewContainerRef: ViewContainerRef,
@@ -104,11 +104,12 @@ export class LessoninfoComponent implements OnInit {
       })
     )
 
-    this._mainDBService.getInstance().then(inst=>{
-      this.courseid = Number(inst.courseid);
-      //this.price = inst.price;
-    });
+    /* this._mainDBService.getInstance().then((inst:any)=>{
+      this.product = Number(inst.product);
+    }); */
 
+    this.product = Number(window['product']);
+    
     this.subscriptions.push(Common.activationEvent.subscribe(data => {
       if (data.action == 'ACTIVE') this.isActivated = data.value;
       //if (data.action == 'SHOW_ACTIVATION') this.activate();
@@ -123,7 +124,7 @@ export class LessoninfoComponent implements OnInit {
 
   openActivator(){
     return new Promise<any>((resolve, reject) => {
-      this.activateService.isActivated(this.courseid)
+      this.activateService.isActivated(this.product)
       .then((r: boolean) => {
         this.isActivated = r;
         resolve(true);
@@ -245,7 +246,7 @@ export class LessoninfoComponent implements OnInit {
         this.pageLodingProgress.close();
 
         //this.isActivated = c.free === true;
-        this.activateService.isActivated(this.courseid)
+        this.activateService.isActivated(this.product)
         .then((r: boolean) => {
           this.isActivated = r;
         })/* .catch(e => {

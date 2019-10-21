@@ -1,13 +1,58 @@
 <div class="modal-body">
-  <div class="activation-moadl">
+  <div class="activation-modal">
     <h2 class="activate-name">
       <mat-icon class="remove">lock</mat-icon>
       <span i18n="Button text@@ActivateButtonTitle">Activation</span></h2>
     <p class="subject-name">{{description}}</p>
     <p class="price">{{price}} LKR</p>
 
+    <label>{{messageService.get('paywith')}}</label>
+    <div fxLayout="column" style="width: 100%;">
+      <div fxLayout="row">
+        <button class="primary-btn quik-mode-btn" mat-button (click)="tryWithOtherModeOfPayment('serial')">
+          <img src="">
+          Serial
+        </button>
+        <button class="primary-btn quik-mode-btn" mat-button (click)="tryWithOtherModeOfPayment('dialog')">
+          <img src="">
+          Dialog
+        </button>
+        <button class="primary-btn quik-mode-btn" mat-button (click)="tryWithOtherModeOfPayment('mobitel')">
+          <img src="">
+          Mobitel
+        </button>
+        <button class="primary-btn quik-mode-btn" mat-button (click)="tryWithOtherModeOfPayment('credit')">
+          <img src="">
+          Credit/Debit card
+        </button>
+      </div>
+      <div fxFlexFill *ngIf="selectedMode" >
+        <label>{{modeInfo}}</label>
+        <mat-form-field class="full-width" *ngIf="!otpPanel">
+          <input matInput placeholder="{{modeInfo_placeholder}}" [(ngModel)]="inputtxt" />
+        </mat-form-field>
+
+        <mat-form-field *ngIf="otpPanel">
+          <input matInput placeholder="{{modeInfo_placeholder}}" [(ngModel)]="inputotp" />
+        </mat-form-field>
+        <button *ngIf="otpPanel" mat-button (click)="otpResend()">Re-send OTP</button>
+        <button *ngIf="otpPanel" mat-button (click)="otpChangeNumber()">Change Number</button>
+
+      </div>
+      <div fxFlexFill>
+        <button *ngIf="selectedMode" class="primary-btn active-btn" mat-button (click)="activate()">
+          Activate
+        </button>
+        <button mat-button class="cancel-btn" (click)="dialogRef.close(false)" i18n="Button text@@dialogBtnTxt2">
+          Cancel
+        </button>
+      </div>
+    </div>
+
+    <!-- <br>
+    <label>{{messageService.get('activateSerial')}}</label>
     <div style="width: 100%;">
-      <!-- Serial input -->
+      <! -- Serial input -- >
       <div *ngIf="!offlineActivation">
         <mat-form-field class="example-full-width">
           <input class="code-input" matInput placeholder="{{messageService.get('activateSerial')}}" #serial
@@ -22,7 +67,7 @@
         </button>
       </div>
 
-      <!-- Key input -->
+      <! -- Key input -- >
       <div *ngIf="offlineActivation">
         <h2 class="sms">DVD &lt;space&gt; {{sms}}</h2>
         <p class="description" [innerHtml]="messageService.get('activateInfo')"></p>
@@ -36,6 +81,7 @@
           Cancel
         </button>
       </div>
-    </div>
+      
+    </div> -->
   </div>
 </div>

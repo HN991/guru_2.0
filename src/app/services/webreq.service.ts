@@ -43,6 +43,13 @@ export class WebreqService {
     this.appzone_headers = this.appzone_headers.append('Authorization', `Bearer ${token}`);
   }
 
+  validateToken(token){
+    const data = {
+      "token": token
+    };
+    return this.request('auth/validate-token', data);
+  }
+
   otpVerify(number:string, otp:string){
     const data = {
       "phone": number,
@@ -55,12 +62,15 @@ export class WebreqService {
     /* const data = {
       "product": product
     }; */
+    if (!data) data = {};
     return this.request('product', data);
   }
 
-  purchase(product:number){
+  purchase(product:number, phone:string='', otp:string=''){
     const data = {
-      "product": product
+      "product": product,
+      "phone": phone,
+      "otp": otp,
     };
     return this.request('order/buy', data);
   }
@@ -70,7 +80,7 @@ export class WebreqService {
       "product": product,
       "serial": serial
     };
-    return this.request('order/buy', data);
+    return this.request('order/serial-activate', data);
   }
 
   get_purchases(){

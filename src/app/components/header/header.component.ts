@@ -116,9 +116,9 @@ export class HeaderComponent {
           this.c_chapter = Number(pdata[1]);
 
           this._mainDBService.getInstance().then(inst=>{
-            this.price = inst.price;
+            this.price = window['price'];
             this.isActivated = this.isFree = Boolean(inst.free);
-            this.courseid = Number(inst.courseid);
+            this.courseid = Number(window['product']);
             this.changeRef.markForCheck();
 
             if (!this.isFree)
