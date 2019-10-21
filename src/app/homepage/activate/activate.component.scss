@@ -3,22 +3,25 @@ app-activate {
 }
 
 .activation-modal {
-  text-align: center;
   border-radius: 20px;
-  padding: 0px 40px;
+  padding: 0 40px;
+  max-width: 550px;
+  margin: 0 auto;
 
   .activate-name {
-    font-size: 24px;
-    color: #373737;
-    font-weight: 500;
-    margin-bottom: 25px;
+    font-size: 22px;
+    color: #3C4795;
+    font-weight: 400;
+    text-align: center;
   }
   .subject-name {
     font-size: 20px;
   }
   .price {
     font-size: 20px;
-    margin-top: 25px;
+    margin: 25px 0 30px;
+    font-weight: 500;
+    text-align: center;
   }
   .code-input {
     text-align: center;
@@ -65,28 +68,51 @@ app-activate {
     margin-left: calc(30% - 12px);
   }
 
-  .full-width{
+  .full-width {
     width: 50%;
     margin-left: 25%;
     display: block;
     text-align: center;
-    input{
+    input {
       text-align: center;
     }
   }
 
-  .mat-form-field{
+  .mat-form-field {
     display: block;
   }
 
-
+  .activation-label {
+    font-size: 14px;
+    color: #000000;
+    font-weight: 300;
+    text-align: left;
+  }
+  .pay-btnDiv {
+    margin: 0 auto;
+    .quik-mode-btn {
+      background-color: #ECEFF1;
+      border-radius: 12px;
+      min-width: 100px;
+      min-height: 75px;
+      img {
+        height: 45px;
+      }
+    }
+    .btn-label {
+      color: #424242;
+      font-size: 12px;
+      text-align: center;
+      font-weight: 400;
+    }
+  }
 }
 
 @media only screen and (max-width: 390px) {
-    .code-input {
-      min-width: auto !important;
-    }
-  .active-btn{
+  .code-input {
+    min-width: auto !important;
+  }
+  .active-btn {
     margin-left: 0 !important;
   }
 }
