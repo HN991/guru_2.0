@@ -28,16 +28,18 @@ app-activate {
     min-width: 225px;
   }
   .active-btn {
-    background-color: #1E88E5;
+    background-color: #3C4795 !important;
     color: #FFFFFF;
     min-width: 140px;
     margin: 0 15px;
+    height: 40px;
     //margin-left: 15px;
   }
   .cancel-btn {
     background-color: #808080;
     color: #FFFFFF;
     min-width: 140px;
+    height: 40px;
   }
   ::-webkit-input-placeholder { /* Chrome/Opera/Safari */
     color: #919191;
@@ -85,7 +87,7 @@ app-activate {
   .activation-label {
     font-size: 14px;
     color: #000000;
-    font-weight: 300;
+    font-weight: 500;
     text-align: left;
   }
   .pay-btnDiv {
@@ -103,7 +105,78 @@ app-activate {
       color: #424242;
       font-size: 12px;
       text-align: center;
-      font-weight: 400;
+      font-weight: 500;
+    }
+  }
+  .payment-btnset {
+    margin-top: 25px;
+  }
+
+  .serial-inputField {
+    width: 90%;
+    padding: 0 15px;
+    display: block;
+    height: 50px;
+    margin: 10px auto;
+    margin-bottom: 15px;
+    font-size: 14px;
+    line-height: 1.42857143;
+    color: #424242;
+    background-color: #EFEFEF;
+    background-image: none;
+    border: none;
+    border-radius: 3px;
+    text-align: left;
+    font-weight: 500;
+  }
+
+  ::-webkit-input-placeholder { /* Edge */
+    color: #424242;
+    font-size: 14px;
+  }
+
+  :-ms-input-placeholder { /* Internet Explorer 10-11 */
+    color: #424242;
+    font-size: 14px;
+  }
+
+  ::placeholder {
+    color: #424242;
+    font-size: 14px;
+  }
+
+}
+
+@media only screen and (max-width: 1090px) {
+  .activation-modal {
+    padding: 0 0;
+    max-width: 100%;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 925px) {
+  .activation-modal {
+    .pay-btnDiv {
+      .quik-mode-btn {
+        min-width: 70px;
+        min-height: 70px;
+        img {
+          height: 30px;
+        }
+      }
+    }
+  }
+}
+
+@media only screen and (max-width: 460px) {
+  .mobile_flexRemove {
+    flex-direction: column !important;
+    display: inline-block !important;
+  }
+  .activation-modal {
+    .pay-btnDiv {
+      width: 50%;
+      display: inline-block;
     }
   }
 }
