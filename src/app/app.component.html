@@ -2,11 +2,11 @@
 <div class="toploader" *ngIf="appLoading" [style.background-image]="'url(assets/images/main-back.jpg)'"></div>
 <div fxLayout="row" style="height: 100%;">
 
-  <app-left-bar fxFlex="58px" *ngIf="!isMobile && userLoggerd === true" (callBack)="headerCallBack($event)"></app-left-bar>
+  <app-left-bar fxFlex="58px" *ngIf="!isMobile && userLoggerd === true && !nopannels" (callBack)="headerCallBack($event)"></app-left-bar>
 
   <div fxFlex id="body" fxLayout="column" [style.background-image]="'url(assets/images/main-background.jpg)'">
 
-    <app-header-comp fxFlex="50px" *ngIf="userLoggerd === true" #header id="head" [data]="headerData" (callBack)="headerCallBack($event)">
+    <app-header-comp fxFlex="50px" *ngIf="userLoggerd === true && !nopannels" #header id="head" [data]="headerData" (callBack)="headerCallBack($event)">
     </app-header-comp>
 
     <mat-sidenav-container fxFlex>
