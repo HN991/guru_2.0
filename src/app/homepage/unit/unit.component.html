@@ -8,16 +8,9 @@
     </button>
   </div>
 
-
   <mat-card class="main-card" fxFlex *ngIf="noDataFound == false">
     <div fxLayout="row" class='mcard'>
       <div class="leftside" fxFlex="50" fxFlex.sm="70" fxFlex.xs="65" [@openClose]="isOpenUnit ? 'open' : 'closed'">
-
-        <!-- <button mat-raised-button class="optionBtn" *ngIf="data"
-                (click)="lessonExam()" tapSound="button">
-          <img src="assets/icons/lesson-info-header/gotoexam.png"/>
-          <span class="option_text" i18n="Paragraph text@@crsParaTxt1">Quiz</span>
-        </button> -->
 
         <button mat-raised-button class="optionBtn" (click)="startShortNote()" tapSound="button">
           <img src="assets/icons/lesson-info-header/short_notes.png"/>
@@ -31,16 +24,6 @@
           <img src="assets/icons/lesson-info-header/activites.png"/>
           <span class="btn_tittle option_text" i18n="Span text@@spanUnitActvtTxt">Activity</span>
         </button>
-
-        <!-- <span *ngIf="!isActivated">
-          <button mat-raised-button class="bgc-gray-300 enroll-btn" *ngIf="data"
-                  (click)="activate(data.id)" tapSound="button"
-                  style="width: 200px;">
-              <mat-icon>lock_outline</mat-icon>
-            {{data.price}}
-            <span>Enroll now</span>
-          </button>
-        </span> -->
 
         <div class="lessonItem">
           <home-lesson-item #lessonitem
@@ -56,35 +39,45 @@
 
       <div class="button-container" [@openClose]="isOpen ? 'open' : 'closed'" fxFlex="50" fxFlex.sm="30" fxFlex.xs="40" fxLayout="column" fxLayout.xs="column">
 
-        <div class="button-wrap" fxFlex>
-          <button mat-raised-button class="text-upper" (click)="startExam()" tapSound="button">
-            <img src="assets/icons/test.png"/>
-            <!--<img *ngIf="SVGRect == 'undefined'" src="assets/icons/test.gif" />
-            <div *ngIf="SVGRect != 'undefined'" class="svg img-test"></div>-->
-            <!--<p class="score" *ngIf="selected_lesson">{{selected_lesson.marks}}/100</p>-->
-            <span i18n="Span text@@spanUnit1">Quiz</span>
+        <span *ngIf="this.selected_lesson">{{this.selected_lesson.name}}<span *ngIf="this.selectedVideo"> > {{selectedVideo.name}}</span></span>
+
+        <span id="extra-buttons">
+
+          <button mat-icon-button class="primary-btn sub_extrabtn" *ngIf="!isFullscreen" (click)="tags()" tapSound="lesson"
+                  matTooltip="{{messageService.get('add_tags')}}">
+            <img src="assets/images/extra_button/tag.svg" alt="tag_button">
           </button>
+    
+          <button mat-icon-button class="primary-btn sub_extrabtn" *ngIf="!isFullscreen" (click)="bookmark()" tapSound="lesson"
+                  matTooltip="{{messageService.get('add_bookmark')}}">
+            <img class="svg" src="assets/images/extra_button/bookmark.svg" alt="bookmark_button">
+          </button>
+    
+          <button mat-icon-button class="primary-btn sub_extrabtn" *ngIf="!isFullscreen" (click)="textbook()" tapSound="lesson"
+                  matTooltip="{{messageService.get('add_note')}}">
+            <img class="svg" src="assets/images/extra_button/addnote.svg" alt="addnote_button">
+          </button>
+    
+          <button mat-mini-fab id="fsiocn" class="primary-btn" [ngClass]="{'full':isFullscreen, 'normal':!isFullscreen}"
+                  (click)="toggleFullscreen()" tapSound="button"
+                  matTooltip="{{messageService.get( !isFullscreen ? 'fullscreen': 'normalscreen')}}">
+            <mat-icon>{{fsIcon}}</mat-icon>
+          </button>
+    
+        </span>
+    
+        <div class="view-wrapper">
+          <app-video-comp #videoComp [data]='videoData' (callBack)="videoCallBack($event)"></app-video-comp>
         </div>
 
-        <div class="button-wrap" fxFlex>
-          <button mat-raised-button class="text-upper" (click)="startLesson()" tapSound="button">
-            <img src="assets/icons/lesson-section.png"/>
-            <!--<img *ngIf="SVGRect == 'undefined'" src="assets/icons/lesson-section.gif" />
-            <div *ngIf="SVGRect != 'undefined'" class="svg img-section"></div>-->
-            <span i18n="Span text@@spanUnit2">Lesson section</span>
+        <div  class="view-wrapper">
+          <button mat-icon-button *ngIf="activityFound" (click)="startActivities(true)">
+              <img src="assets/icons/activity.png"/>
+              {{messageService.get('activity')}}
+              <mat-icon aria-hidden="false">arrow_forward</mat-icon>
           </button>
         </div>
-
-        <div class="button-wrap" fxFlex>
-          <button mat-raised-button class="text-upper"
-                  [ngClass]="{'disabled': selected_lesson && selected_lesson.disabled}"
-                  [disabled]="selected_lesson && selected_lesson.disabled"
-                  (click)="startActivities()" tapSound="button">
-            <img src="assets/icons/activity.png"/>
-            <span i18n="Span text@@spanUnit5">Activity</span>
-          </button>
-        </div>
-
+          
       </div>
       
     </div>

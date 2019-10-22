@@ -9,7 +9,6 @@ import { ViewComponent }        from './view.component';
 
 import { html5Component }       from './html5/html5.component';
 import { ImageComponent }       from './image/image.component';
-import { VideoComponent }       from './video/video.component';
 
 // import { MaterialModule }       from '@angular/material';
 import { ContentDirective }     from './contents';
@@ -74,7 +73,6 @@ import { SharedModule } from '../components/shared.module';
     ViewComponent,
     html5Component,
     ImageComponent,
-    VideoComponent,
     McqComponent,
     DragAndDropComponent,
     YesNoComponent,
@@ -86,7 +84,6 @@ import { SharedModule } from '../components/shared.module';
     OverlayNotepadComponent,
   ],
   entryComponents: [
-    VideoComponent,
     html5Component,
     ImageComponent,
     McqComponent,

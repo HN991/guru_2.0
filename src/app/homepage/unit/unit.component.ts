@@ -20,6 +20,8 @@ import { ActivateService } from '../activate/activate.service';
 import { trigger, state, style, animate, transition } from '@angular/animations';
 import { Chapter } from '../../services/structure.service';
 import { AlertService } from '../../services/alert/alert.service';
+import { environment } from '../../../environments/environment';
+import { VideoComponent } from 'src/app/lesson/video/video.component';
 
 // import bodymovin    from 'bodymovin';
 
@@ -58,6 +60,8 @@ export class LessoninfoComponent implements OnInit {
   activity_disabled = true;
   @ViewChild('lessonitem', {static: false}) lessonitem: LessonItemComponent;
 
+  @ViewChild('videoComp', {static: false}) videoComp: VideoComponent;
+
   isActivated = true;
   isChapterFree = true;
   isUnitFree = true;
@@ -73,8 +77,18 @@ export class LessoninfoComponent implements OnInit {
   isOpen = false;
   isOpenUnit = false;
   noDataFound = false;
-
+  
   settings:any = {};
+  
+  tmpUrl: string;
+  web_xpath:string;
+  videos:Array<any> = [];
+  selectedVideo:any;
+  selectedVideoIndex:number;
+  videoData:any = {};
+  isFullscreen = false;
+  fsIcon = 'zoom_out_map';
+  activityFound = false;
   
   //price:String;
   product: number;
@@ -87,6 +101,7 @@ export class LessoninfoComponent implements OnInit {
     private http: HttpClient,
     private pageService: PageService,
     private userDB: UserdbService,
+    private common: Common,
     private changeRef: ChangeDetectorRef,
     private learningPointsService: LearningPointsService,
     private chapterListService: ChapterListService,
@@ -96,6 +111,9 @@ export class LessoninfoComponent implements OnInit {
     public activateService: ActivateService,
   ) {
     console.log('constructor');
+
+    this.web_xpath = window['grade'] + '_' + environment.lang + '_' + window['subject'] + "/";
+
     this.subscriptions.push(
       ChapterListService.events.subscribe(r => {
         if (r === ChapterListService.EVENT_KNOWLEDGE_UPDATED) {
@@ -113,6 +131,12 @@ export class LessoninfoComponent implements OnInit {
     this.subscriptions.push(Common.activationEvent.subscribe(data => {
       if (data.action == 'ACTIVE') this.isActivated = data.value;
       //if (data.action == 'SHOW_ACTIVATION') this.activate();
+    }));
+
+    this.subscriptions.push(this.pageService.fullscreen.subscribe((val: boolean) => {
+      this.isFullscreen = val;
+      this.fsIcon = this.isFullscreen ? 'fullscreen_exit' : 'zoom_out_map';
+      this.changeRef.markForCheck();
     }));
 
     this.changeRef.markForCheck();
@@ -386,18 +410,34 @@ export class LessoninfoComponent implements OnInit {
   }
 
   LessonItemClicked(ev) {
+ 
     switch (ev[0]) {
       case 'lesson':
         this.isOpen = false;
         this.selected_lesson = ev[1];
         this.selectedLessonId = this.selected_lesson.id;
-
+        
         this.settings[`selectedLesson_${this.chapter_id}_${this.unit_id}`] = this.selectedLessonId;
-        /* this.userDB.get(`settings`)
-        .then((r: any) => {
-          r[`selectedLesson_${this.chapter_id}_${this.unit_id}`] = this.selectedLessonId;
-          this.userDB.safePut(`settings`, r)
-        }); */
+        
+        this.videos = [];
+        this.selectedVideo = undefined;
+        this.selectedVideoIndex = 0;
+        this.activityFound = false;
+        this.videoComp.updateSources({sources:[], poster:''});
+        this.changeRef.markForCheck();
+        ChapterListService.getLessonById(this.chapter_id, this.unit_id, this.selectedLessonId).then((l:any) => {
+          for (let i = 0; i < l.content.length; i++) {
+            const e = l.content[i];
+            if (e.type == 'activity' || (e.activity && e.activity === true) || e.type == 'interactive') {
+              this.activityFound = true;
+              break;
+            } else if (e.type =='video') {
+              this.videos.push(e);
+            }
+          };
+          if (this.videos.length > 0) this.videoCallBack('end');
+          if (this.videos.length == 0 && this.activityFound) this.startActivities(true);
+        });
         
         setTimeout(() => {
           this.isOpen = true;
@@ -408,6 +448,37 @@ export class LessoninfoComponent implements OnInit {
         break;
     }
   }
+
+  videoCallBack($ev){
+    if ($ev == 'end') {
+      if (this.videos.length > 0 && this.videos[this.selectedVideoIndex]){
+        this.selectedVideo = this.videos[this.selectedVideoIndex];
+        this.startVideo(this.selectedVideo);
+        this.selectedVideoIndex++;
+      }
+    }
+  }
+
+  startVideo(slide){
+    this.tmpUrl = `${this.chapter_id}/${this.unit_id}/${this.selectedLessonId}/`;
+    let path = `assets/data/${this.tmpUrl}`;
+    const sources = [];
+    slide.data.url.forEach(element => {
+      const elem = Object.assign({}, element);
+      if (window['data_root'] !== undefined){
+        elem.src = window['data_root'] + this.web_xpath + this.tmpUrl + elem.src;
+      } else {
+        elem.src = path + elem.src;
+      }
+      sources.push(elem);
+    });
+    this.videoData = {sources: sources, poster: this.common.getThumbnail(this.chapter_id,this.unit_id,this.selectedLessonId, slide)};
+    this.changeRef.markForCheck();
+    this.videoComp.updateSources(this.videoData);
+  }
+
+
+
   
   startLesson() {
     /* if (!this.isActivated) {

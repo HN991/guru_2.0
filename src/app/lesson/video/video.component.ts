@@ -12,6 +12,7 @@ import { PageService } from '../../services/page.service';
 import { trigger, state, style, animate, transition } from '@angular/animations';
 
 @Component({
+  selector: 'app-video-comp',
   templateUrl: 'video.component.html',
   styleUrls: ['./video.component.scss'],
   // changeDetection: ChangeDetectionStrategy.OnPush
@@ -102,6 +103,28 @@ export class VideoComponent implements ContentComponentInterface, OnDestroy {
     }
   }
 
+  updateSources(data){
+    const p:any = this.player;
+    const player:HTMLVideoElement = p.nativeElement;
+    this.data = data;
+    if (window['data_root'] !== undefined){
+      player.pause();
+      player.querySelectorAll('source').forEach(element => {
+        element.remove();
+      });
+      this.poster = this.data.poster;
+      this.sources = this.data.sources;
+      this.changeRef.markForCheck();
+      player.load();
+      player.play();
+    } else {
+      Common.isFileExist(this.http, this.data.sources[0].src).then(() => {
+        this.sources = this.data.sources;
+        this.changeRef.markForCheck();
+      })  
+    }
+  }
+
   onChangeFullscreen(e) {
     if (this.isFullscreen) this.pageService.setFullscreen(false);
   }
@@ -109,16 +132,7 @@ export class VideoComponent implements ContentComponentInterface, OnDestroy {
   ngOnInit() {
     this.error = false;
 
-    if (window['data_root'] !== undefined){
-      this.poster = this.data.poster;
-      this.sources = this.data.sources;
-      this.changeRef.markForCheck();
-    } else {
-      Common.isFileExist(this.http, this.data.sources[0].src).then(() => {
-        this.sources = this.data.sources;
-        this.changeRef.markForCheck();
-      })  
-    }
+    this.updateSources(this.data);
 
     /* Common.isFileExist(this.http, this.data.sources[0].src).then(() => {
       this.sources = this.data.sources;

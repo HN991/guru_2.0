@@ -145,9 +145,9 @@ export class AppComponent implements OnInit, AfterViewInit {
     this.subscriptions.push(this.router.events.subscribe(data => {
       if (data instanceof NavigationStart) {
         //if (this.pageLodingProgress == undefined) this.pageLodingProgress = AlertService.showProgress();
-        this.nopannels = (data.url == "/home");
       }
       if (data instanceof NavigationEnd) {
+        this.nopannels = (data.url == "/home");
         console.log(this.router.url)
         if (this.navHistory[this.navHistory.length-1] !== this.router.url) this.navHistory.push(this.router.url);
 
