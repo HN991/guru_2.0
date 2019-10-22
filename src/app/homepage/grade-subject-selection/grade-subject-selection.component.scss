@@ -129,6 +129,7 @@
           width: 35% !important;
           margin: 1em;
           max-width: 180px;
+          padding: 28px 0;
           .subject_icon {
             background: #78909C;
             width: 46px;
@@ -196,6 +197,30 @@
 
   ::-webkit-scrollbar {
     display: none;
+  }
+
+  .subject_bg {
+    width: 60px;
+    height: 55px;
+    background-size: contain;
+    margin: 0 auto;
+    display: inline-block;
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+
+  .subjecticon_science {
+    background-image: url("../../../assets/new_subjecticon/science.png");
+  }
+  .subjecticon_maths {
+    background-image: url("../../../assets/new_subjecticon/maths.png");
+  }
+
+  .subjecticon_english {
+    background-image: url("../../../assets/new_subjecticon/english.png");
+  }
+  .subjecticon_commingsoon {
+    background-image: url("../../../assets/new_subjecticon/comming_soon.png");
   }
 
 }
