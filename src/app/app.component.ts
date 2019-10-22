@@ -55,6 +55,7 @@ export class AppComponent implements OnInit, AfterViewInit {
   private courseid: number;
 
   userLoggerd: Boolean;
+  nopannels: Boolean;
 
   @ViewChild('sidenav', {static: false}) sidenav: MatSidenav;
   @ViewChild('sidenavRight', {static: false}) sidenavRight: MatSidenav;
@@ -144,6 +145,7 @@ export class AppComponent implements OnInit, AfterViewInit {
     this.subscriptions.push(this.router.events.subscribe(data => {
       if (data instanceof NavigationStart) {
         //if (this.pageLodingProgress == undefined) this.pageLodingProgress = AlertService.showProgress();
+        this.nopannels = (data.url == "/home");
       }
       if (data instanceof NavigationEnd) {
         console.log(this.router.url)
