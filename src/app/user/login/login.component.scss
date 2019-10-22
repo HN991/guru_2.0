@@ -109,6 +109,10 @@
 
     .text-muted {
       display: block;
+      margin: 10px 0;
+      color: #b72e2e;
+      font-size: 14px;
+      font-weight: 400;
     }
 
     .login-options {
@@ -130,7 +134,7 @@
     }
 
     .input-filed {
-      width: 95%;
+      width: 90%;
       //max-width: 508px;
       //padding: 15px;
       padding: 0 15px;
@@ -346,7 +350,28 @@
 }
 
 @media only screen and (max-width: 600px) {
+  #login {
 
+    .login-area {
+      max-width: 90% !important;
+      .guru_logo {
+        width: 75px;
+      }
+      .guru_sch {
+        width: 290px;
+      }
+    }
+
+    #form {
+      .btn {
+        height: 44px;
+        font-size: 16px;
+        min-width: 170px;
+      }
+
+    }
+
+  }
 }
 
 //@media only screen and (max-width: 767px) {
@@ -354,13 +379,6 @@
 //    height: auto;
 //  }
 //}
-
-@media only screen and (max-width: 490px) {
-  .loginform {
-    //width: 92% !important;
-    padding: 0px 20px !important;
-  }
-}
 
 @media only screen and (max-width: 378px) {
   #login {
