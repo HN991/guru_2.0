@@ -4,226 +4,225 @@
     text-align: center;
     width: 100%;
   }
-  //.btn{
-  //    width: 120px;
-  //    height: 120px;
-  //    margin: 20px;
-  //}
-}
 
-.select_guid {
-  font-size: 22px;
-  color: #ffffff;
-  //margin-top: 1.5em;
-}
+  .select_guid {
+    font-size: 22px;
+    color: #ffffff;
+    //margin-top: 1.5em;
+  }
 
-.gradeSelecting_bg {
-  height: 100%;
-  position: absolute;
-  margin: -10px;
-  width: 100%;
-  background-repeat: no-repeat;
-  background-size: auto;
-  background-position: center bottom;
-  background-color: #2358ff;
-  overflow: hidden;
-  padding: 20px 0;
-}
-
-.add_opacity {
-  background-image: linear-gradient(0deg, rgba(16, 14, 14, 0.3), rgba(16, 14, 14, 0.3)), url(../../../assets/images/main-background_new.png) !important;
-  height: 100%;
-  position: absolute;
-  margin: -10px;
-  width: 100%;
-  background-repeat: no-repeat;
-  background-size: auto;
-  background-position: center bottom;
-  background-color: #2358ff;
-  overflow: hidden;
-  padding: 20px 0;
-}
-
-.selecting_grade {
-  .gradebtn_set {
-    margin: 0 auto;
-    text-align: center;
+  .gradeSelecting_bg {
+    height: 100%;
+    position: absolute;
+    margin: -10px;
     width: 100%;
+    background-repeat: no-repeat;
+    background-size: auto;
+    background-position: center bottom;
+    background-color: #2358ff;
+    overflow: hidden;
+    padding: 20px 0;
+  }
 
-    .btnSet {
-      overflow: auto;
-      height: 80vh;
-      padding-bottom: 50px;
-      max-width: 767px;
+  .add_opacity {
+    background-image: linear-gradient(0deg, rgba(16, 14, 14, 0.3), rgba(16, 14, 14, 0.3)), url(../../../assets/images/main-background_new.png) !important;
+    height: 100%;
+    position: absolute;
+    margin: -10px;
+    width: 100%;
+    background-repeat: no-repeat;
+    background-size: auto;
+    background-position: center bottom;
+    background-color: #2358ff;
+    overflow: hidden;
+    padding: 20px 0;
+  }
+
+  .selecting_grade {
+    .gradebtn_set {
       margin: 0 auto;
-    }
-
-    .large {
-      margin: 0;
-      .grade_num {
-        font-size: 60px;
-        font-weight: 400;
-      }
-      .six_color {
-        color: #F2A837;
-      }
-      .seven_color {
-        color: #E14473;
-      }
-      .eight_color {
-        color: #C37AC3;
-      }
-      .nine_color {
-        color: #5B9843;
-      }
-      .ten_color {
-        color: #3EBC91;
-      }
-      .eleven_color {
-        color: #5573BF;
-      }
-      .twelve_color {
-        color: #FF80AB;
-      }
-    }
-  }
-
-  .gradebtn_set.whn_Selected {
-    text-align: left;
-    transition: 500ms width;
-    width: 40%;
-    .btnSet {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      .btn {
-        margin: 1em;
-        transition-duration: 2s;
-        transition-property: margin-right, color;
-      }
-    }
-  }
-
-  .whn_Selected.mobile {
-    display: none;
-  }
-
-  .selectedSub {
-    width: 60%;
-    .user_selected {
       text-align: center;
-      margin-right: 1.5em;
-      border-radius: 12px;
-      height: 88vh;
-      padding: 1px;
-      //display: flex;
-      //align-items: center;
-      //flex-wrap: wrap;
-      justify-content: center;
-      overflow: hidden;
-      .subjectbtn_set {
+      width: 100%;
+
+      .btnSet {
         overflow: auto;
-        height: 71vh;
-        //padding: 20px;
-        .subject-btn {
-          width: 35% !important;
-          margin: 1em;
-          max-width: 180px;
-          padding: 28px 0;
-          .subject_icon {
-            background: #78909C;
-            width: 46px;
-            height: 46px;
-            border-radius: 100%;
-          }
+        height: 80vh;
+        padding-bottom: 50px;
+        max-width: 767px;
+        margin: 0 auto;
+      }
+
+      .large {
+        margin: 0;
+        .grade_num {
+          font-size: 60px;
+          font-weight: 400;
+        }
+        .six_color {
+          color: #F2A837;
+        }
+        .seven_color {
+          color: #E14473;
+        }
+        .eight_color {
+          color: #C37AC3;
+        }
+        .nine_color {
+          color: #5B9843;
+        }
+        .ten_color {
+          color: #3EBC91;
+        }
+        .eleven_color {
+          color: #5573BF;
+        }
+        .twelve_color {
+          color: #FF80AB;
         }
       }
     }
 
-    .user_selected.grade6 {
-      background-color: #F2A837;
-    }
-
-    .user_selected.grade7 {
-      background-color: #E14473;
-    }
-
-    .user_selected.grade8 {
-      background-color: #C37AC3;
-    }
-
-    .user_selected.grade9 {
-      background-color: #5B9843;
-    }
-
-    .user_selected.grade10 {
-      background-color: #3EBC91;
-    }
-
-    .user_selected.grade11 {
-      background-color: #5573BF;
-    }
-
-    .user_selected.grade12 {
-      background-color: #FF80AB;
-    }
-
-  }
-
-  .selectedSub.mobile {
-    width: 100%;
-    .user_selected {
-      height: 100vh;
-      margin-right: 0;
-      margin-top: -20px;
-      border-radius: 0;
-      .subjectbtn_set {
-        height: 96vh;
+    .gradebtn_set.whn_Selected {
+      text-align: left;
+      transition: 500ms width;
+      width: 40%;
+      .btnSet {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        .btn {
+          margin: 1em;
+          transition-duration: 2s;
+          transition-property: margin-right, color;
+        }
       }
     }
-  }
 
-  .btn {
-    width: 25%;
-    height: 135px;
-    margin: 1.5em;
-    background-color: #ffffff;
-    border-radius: 12px;
-    padding: 40px 0;
-    min-width: 170px;
-    transition: transform .4s cubic-bezier(.25, .8, .25, 1);
-    transform: translate3d(0, 0, 0);
-  }
+    .whn_Selected.mobile {
+      display: none;
+    }
 
-  ::-webkit-scrollbar {
-    display: none;
-  }
+    .selectedSub {
+      width: 60%;
+      .user_selected {
+        text-align: center;
+        margin-right: 1.5em;
+        border-radius: 12px;
+        height: 88vh;
+        padding: 1px;
+        //display: flex;
+        //align-items: center;
+        //flex-wrap: wrap;
+        justify-content: center;
+        overflow: hidden;
+        .subjectbtn_set {
+          overflow: auto;
+          height: 71vh;
+          //padding: 20px;
+          .subject-btn {
+            width: 35% !important;
+            margin: 1em;
+            max-width: 180px;
+            padding: 28px 0;
+            .subject_icon {
+              background: #78909C;
+              width: 46px;
+              height: 46px;
+              border-radius: 100%;
+            }
+          }
+        }
+      }
 
-  .subject_bg {
-    width: 60px;
-    height: 55px;
-    background-size: contain;
-    margin: 0 auto;
-    display: inline-block;
-    background-repeat: no-repeat;
-    background-position: center;
-  }
+      .user_selected.grade6 {
+        background-color: #F2A837;
+      }
 
-  .subjecticon_science {
-    background-image: url("../../../assets/new_subjecticon/science.png");
-  }
-  .subjecticon_maths {
-    background-image: url("../../../assets/new_subjecticon/maths.png");
-  }
+      .user_selected.grade7 {
+        background-color: #E14473;
+      }
 
-  .subjecticon_english {
-    background-image: url("../../../assets/new_subjecticon/english.png");
-  }
-  .subjecticon_commingsoon {
-    background-image: url("../../../assets/new_subjecticon/comming_soon.png");
-  }
+      .user_selected.grade8 {
+        background-color: #C37AC3;
+      }
 
+      .user_selected.grade9 {
+        background-color: #5B9843;
+      }
+
+      .user_selected.grade10 {
+        background-color: #3EBC91;
+      }
+
+      .user_selected.grade11 {
+        background-color: #5573BF;
+      }
+
+      .user_selected.grade12 {
+        background-color: #FF80AB;
+      }
+
+    }
+
+    .selectedSub.mobile {
+      width: 100%;
+      .hidden{
+        display: none !important;
+      }
+      .user_selected {
+        height: 100vh;
+        margin-right: 0;
+        margin-top: -20px;
+        border-radius: 0;
+        .subjectbtn_set {
+          height: 96vh;
+        }
+      }
+    }
+
+    .btn {
+      width: 25%;
+      height: 135px;
+      margin: 1.5em;
+      background-color: #ffffff;
+      border-radius: 12px;
+      padding: 40px 0;
+      min-width: 170px;
+      transition: transform .4s cubic-bezier(.25, .8, .25, 1);
+      transform: translate3d(0, 0, 0);
+    }
+
+    ::-webkit-scrollbar {
+      display: none;
+    }
+
+    .subject_bg {
+      width: 60px;
+      height: 55px;
+      background-size: contain;
+      margin: 0 auto;
+      display: inline-block;
+      background-repeat: no-repeat;
+      background-position: center;
+    }
+
+    .subjecticon_science {
+      background-image: url("../../../assets/new_subjecticon/science.png");
+    }
+    .subjecticon_maths {
+      background-image: url("../../../assets/new_subjecticon/maths.png");
+    }
+
+    .subjecticon_english {
+      background-image: url("../../../assets/new_subjecticon/english.png");
+    }
+    .subjecticon_commingsoon {
+      background-image: url("../../../assets/new_subjecticon/comming_soon.png");
+    }
+
+  }
 }
+
 
 @media only screen and (max-width: 1147px) {
   .selecting_grade {

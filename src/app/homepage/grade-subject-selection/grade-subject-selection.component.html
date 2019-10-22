@@ -2,18 +2,12 @@
      [style.background-image]="'url(assets/images/main-background_new.png)'"
      [ngClass]="{'add_opacity': selectedGrade > 0}">
   <div fxLayout="row" class="selecting_grade">
-    <div class="gradebtn_set" [ngClass]="{'whn_Selected': selectedGrade > 0, 'mobile':isMobile}">
-      <!--<button class="btn grade-btn" mat-raised-button *ngFor="let g of geades"-->
-      <!--(click)="selectGrade(g)">-->
-      <!--<h2 class="large"><span class="grade_num">{{g}}</span></h2>{{messageService.get('num_'+g)}}-->
-      <!--</button>-->
-
+    <div class="gradebtn_set" *ngIf="!isMobile || (isMobile && !selectedGrade)" [ngClass]="{'whn_Selected': selectedGrade > 0, 'mobile':isMobile}" [@gradesList] [@.disabled]="isMobile">
       <div class="center">
         <p class="select_guid">
           {{messageService.get('please_select_grade')}}
         </p>
       </div>
-
       <div class="btnSet">
         <button class="btn grade-btn" mat-raised-button
                 (click)="selectGrade(6)">
@@ -59,11 +53,11 @@
       </div>
     </div>
 
-    <div class="selectedSub" *ngIf="selectedGrade" [ngClass]="{'mobile':isMobile}">
-      <div class="user_selected grade{{selectedGrade}}" [@slideInRight] >
+    <div class="selectedSub" *ngIf="selectedGrade" [ngClass]="{'mobile':isMobile}" [@slideInRight]>
+      <div class="user_selected grade{{selectedGrade}}">
         <div class="center">
           <p class="select_guid">
-            <button *ngIf="isMobile" mat-icon-button aria-label="Example icon-button with a heart icon">
+            <button *ngIf="isMobile" mat-icon-button (click)="removeGradeSelecton()">
               <mat-icon>arrow_back</mat-icon>
             </button>
             {{messageService.get('num_'+selectedGrade)}}
