@@ -6,7 +6,7 @@
     <label class="activation-label">{{messageService.get('paywith')}}</label>
 
     <div fxLayout="column" style="width: 100%; margin-top: 10px">
-      <div fxLayout="row" align="center">
+      <div fxLayout="row" class="mobile_flexRemove" align="center">
 
         <div class="pay-btnDiv">
           <button class="quik-mode-btn" mat-button (click)="tryWithOtherModeOfPayment('serial')">
@@ -33,11 +33,12 @@
         </div>
 
       </div>
-      <div fxFlexFill *ngIf="selectedMode">
-        <label>{{modeInfo}}</label>
-        <mat-form-field class="full-width" *ngIf="!otpPanel">
-          <input matInput placeholder="{{modeInfo_placeholder}}" [(ngModel)]="inputtxt"/>
-        </mat-form-field>
+      <div fxFlexFill *ngIf="selectedMode" style="margin-top: 20px;">
+        <br/>
+        <label class="activation-label">{{modeInfo}}</label>
+        <div *ngIf="!otpPanel">
+          <input class="serial-inputField" placeholder="{{modeInfo_placeholder}}" [(ngModel)]="inputtxt"/>
+        </div>
 
         <mat-form-field *ngIf="otpPanel">
           <input matInput placeholder="{{modeInfo_placeholder}}" [(ngModel)]="inputotp"/>
@@ -48,7 +49,7 @@
       </div>
     </div>
 
-    <div fxFlexFill align="center">
+    <div fxFlexFill align="center" class="payment-btnset">
       <button *ngIf="selectedMode" class="primary-btn active-btn" mat-button (click)="activate()">
         Activate
       </button>
