@@ -74,7 +74,7 @@
         color: #C37AC3;
       }
       .nine_color {
-        color: #57BC2F;
+        color: #5B9843;
       }
       .ten_color {
         color: #3EBC91;
@@ -152,7 +152,7 @@
     }
 
     .user_selected.grade9 {
-      background-color: #57BC2F;
+      background-color: #5B9843;
     }
 
     .user_selected.grade10 {
@@ -230,5 +230,19 @@
   }
   .remove-mobile {
     display: none;
+  }
+
+  .selecting_grade {
+    .selectedSub {
+      .user_selected {
+        .subjectbtn_set {
+          .subject-btn {
+            width: 80% !important;
+            margin: 10px 0;
+            max-width: 100%;
+          }
+        }
+      }
+    }
   }
 }
