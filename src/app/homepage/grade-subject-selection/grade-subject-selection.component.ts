@@ -14,9 +14,23 @@ import {WebreqService} from 'src/app/services/webreq.service';
     trigger('slideInRight', [
       transition(':enter', [
         style({transform: 'translateX(100%)'}),
-        animate('100ms ease-in', style({transform: 'translateX(0%)'}))
+        animate('200ms 200ms ease-in', style({transform: 'translateX(0%)'}))
       ]),
-    ])
+      transition(':leave', [
+        style({transform: 'translateX(0%)'}),
+        animate('200ms ease-out', style({transform: 'translateX(100%)'}))
+      ]),
+    ]),
+    trigger('gradesList', [
+      transition(':enter', [
+        style({opacity: '0'}),
+        animate('200ms 300ms ease-in', style({opacity: '1'}))
+      ]),
+      transition(':leave', [
+        style({opacity: '1'}),
+        animate('200ms ease-out', style({opacity: '0'}))
+      ]),
+    ]),
   ]
 })
 export class GradeSubjectSelectionComponent implements OnInit {
@@ -24,7 +38,6 @@ export class GradeSubjectSelectionComponent implements OnInit {
   geades = [6, 7, 8, 9, 10, 11, 12];
   selectedGrade: number;
 
-  defB = 40;
   isMobile: boolean;
 
   all_products = [];
@@ -51,9 +64,6 @@ export class GradeSubjectSelectionComponent implements OnInit {
 
   selectGrade(grade: number) {
     this.selectedGrade = grade;
-
-    // this.defA = 40;
-    this.defB = 60;
 
     this.subjects = []
     this.webreq.products({"group": this.selectedGrade}).then((ret: any) => {
@@ -83,6 +93,10 @@ export class GradeSubjectSelectionComponent implements OnInit {
     window['product'] = subject.id;
     window['price'] = subject.price;
     this.router.navigate(['home', this.selectedGrade, subject.meta.id]);
+  }
+
+  removeGradeSelecton(){
+    this.selectedGrade = undefined;
   }
 
 }
