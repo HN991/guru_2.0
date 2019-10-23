@@ -2,8 +2,11 @@
   <mat-toolbar-row class="toolbar1" fxLayout="column" [ngClass]="{'shadow':largeHeader}">
 
     <div class="left-btnset" fxLayout="column">
-      <button class="mobile_leftButton"  mat-icon-button (click)="home()" tapSound="lesson"
-              matTooltip="{{messageService.get('home')}}" matTooltipPosition="right"> <mat-icon class="left-icon">home</mat-icon>
+      
+
+      <button class="mobile_leftButton" mat-icon-button (click)="home()" tapSound="lesson"
+              matTooltip="{{messageService.get('home')}}" matTooltipPosition="right">
+        <mat-icon class="left-icon">home</mat-icon>
         <span *ngIf="isMobile">{{messageService.get('home')}}</span>
       </button>
 
@@ -12,14 +15,23 @@
         <mat-icon class="primary-color search_icon left-icon">search</mat-icon>
         <span *ngIf="isMobile">{{messageService.get('search')}}</span>
       </button>
+
+      <button class="mobile_leftButton"  mat-icon-button (click)="category()" tapSound="lesson"
+              matTooltip="{{messageService.get('category')}}" matTooltipPosition="right">
+        <mat-icon class="left-icon">category</mat-icon>
+        <span *ngIf="isMobile">{{messageService.get('category')}}</span>
+      </button>
+
     </div>
 
     <div class="other_buttons leftBar_bottom" fxLayout="column" [ngClass]="{'mobile':isMobile}">
+      
       <button class="mobile_leftButton" mat-icon-button  (click)="showTags()" tapSound="lesson"
         matTooltip="{{messageService.get('my_tags')}}" matTooltipPosition="left">
         <mat-icon class="primary-color left-icon">local_offer</mat-icon>
         <span *ngIf="isMobile">{{messageService.get('my_tags')}}</span>
       </button>
+
       <button class="mobile_leftButton" mat-icon-button  (click)="showBookmarks()" tapSound="lesson"
         matTooltip="{{messageService.get('bookmarks')}}" matTooltipPosition="left">
         <mat-icon class="primary-color left-icon">bookmark</mat-icon>
