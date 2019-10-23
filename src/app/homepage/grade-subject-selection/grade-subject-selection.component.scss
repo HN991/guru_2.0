@@ -117,7 +117,7 @@
         overflow: hidden;
         .subjectbtn_set {
           overflow: auto;
-          height: 71vh;
+          height: 88vh !important;
           //padding: 20px;
           .subject-btn {
             width: 35% !important;
@@ -241,7 +241,8 @@
 @media only screen and (max-width: 600px) {
   .selecting_grade {
     .btn {
-      width: 80%;
+      min-width: 140px !important;
+      margin: 1em !important;
     }
     .gradebtn_set {
       .large {
@@ -252,9 +253,7 @@
       }
     }
   }
-  .remove-mobile {
-    display: none;
-  }
+
 
   .selecting_grade {
     .selectedSub {

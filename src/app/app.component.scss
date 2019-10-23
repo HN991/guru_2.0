@@ -3,9 +3,9 @@
   height: 100%;
   transition: all .2s;
   background-repeat: no-repeat;
-  background-position: center;
   background-size: cover;
   overflow-x: hidden;
+  background-position: left;
 }
 
 #head {
@@ -21,7 +21,7 @@ mat-sidenav-container, router-outlet {
   mat-sidenav {
     background-color: #ffffff;
     //width: 38%;
-    &.mobile{
+    &.mobile {
       background-color: #ffffff;
     }
   }
@@ -49,8 +49,8 @@ mat-sidenav-container, router-outlet {
   background-repeat: no-repeat;
   background-position: center;
 
-  &::-webkit-scrollbar { 
-    display: none; 
+  &::-webkit-scrollbar {
+    display: none;
   }
 }
 
@@ -69,7 +69,7 @@ mat-sidenav {
   display: table;
 }
 
-.toploader{
+.toploader {
   background-repeat: no-repeat;
   background-position: center;
   background-size: cover;
@@ -82,7 +82,7 @@ mat-sidenav {
 }
 
 @media only screen and (max-width: 600px) {
-  #body{
+  #body {
     //background-position-x: left;
   }
 }

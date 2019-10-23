@@ -298,6 +298,8 @@
     background-position: left;
     background-position-x: 15%;
     background-position-y: bottom;
+    padding: 3em 0;
+
 
     .content {
       display: none;
@@ -305,7 +307,16 @@
 
     .login-area {
       max-width: 80% !important;
+
+      .guru_logo {
+        width: 50px;
+      }
+      .guru_sch {
+        width: 275px;
+      }
+
     }
+
 
     #form {
       .title {
