@@ -7,6 +7,7 @@
       <button class="mobile_leftButton" mat-icon-button (click)="home()" tapSound="lesson"
               matTooltip="{{messageService.get('home')}}" matTooltipPosition="right">
         <mat-icon class="left-icon">home</mat-icon>
+        <span *ngIf="isMobile">{{messageService.get('home')}}</span>
       </button>
 
       <button class="mobile_leftButton" mat-icon-button (click)="showSearch()" id="search-icon" tapSound="lesson"
