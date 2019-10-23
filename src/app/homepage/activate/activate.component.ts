@@ -79,18 +79,21 @@ export class ActivateComponent implements OnInit {
   activate(){
     switch (this.selectedMode) {
       case 'serial':
-        this.webReq.serialActivation(window['product'], this.inputtxt).then((ret:any)=>{
+        this.webReq.serialActivation(window['product'], this.inputtxt.toUpperCase().replace(/-/g, '')).then((ret:any)=>{
           if (ret.status === true){
-            AlertService.alert('Success', 'Product Successfully Activated.');
+            this.activateService.updateActivations().then(()=>{
+              AlertService.info('Success', 'Product Successfully Activated.');
+              this.dialogRef.close(true);
+            });
           } else {
-            AlertService.alert('Error', ret.msg);
+            AlertService.error('Error', ret.msg);
           }
         });
 
         break;
       case 'dialog':
       case 'mobitel':
-        this.webReq.purchase(window['product'], this.inputtxt, this.inputotp).then((ret:any)=>{
+        this.webReq.purchase(window['product'], this.inputtxt.toUpperCase().replace(/-/g, ''), this.inputotp).then((ret:any)=>{
           if (ret.status === true){
             if (ret.data == 'OTP'){
               this.modeInfo = ret.msg;
@@ -98,18 +101,18 @@ export class ActivateComponent implements OnInit {
               this.otpPanel = true;
             } else if (ret.data.product) {  // Activation success
               this.activateService.updateActivations().then(()=>{
-                AlertService.alert('Success', 'Product Successfully Activated.');
+                AlertService.info('Success', 'Product Successfully Activated.');
                 this.dialogRef.close(true);
               });
             }
           } else {
-            AlertService.alert('Error', ret.msg);
+            AlertService.error('Error', ret.msg);
           }
         });
 
         break;
       case 'credit':
-        AlertService.alert('Opps!', 'Sorry. This method is not yet implemented.')
+        AlertService.error('Opps!', 'Sorry. This method is not yet implemented.')
         break;
     }
   }
@@ -125,14 +128,14 @@ export class ActivateComponent implements OnInit {
     this.activate();
   }
 
-  /* formatSerial(ev) {
+  formatSerial(ev) {
     const text = ev.target.value.toUpperCase().replace(/-/g, '');
     const t = text.match(/.{1,4}/g);
     const x = t.join('-', t);
-    this.txtSerial = x;
+    this.inputtxt = x;
   }
 
-  tryActivationSMS() {
+  /* tryActivationSMS() {
     this.offlineActivation = false;
     const serial = this.txtSerial.toUpperCase().replace(/-/g, '');
     this.activateService.Activate(serial).then(ret => {

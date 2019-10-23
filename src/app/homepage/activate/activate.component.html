@@ -36,8 +36,9 @@
       <div fxFlexFill *ngIf="selectedMode" style="margin-top: 20px;">
         <br/>
         <label class="activation-label">{{modeInfo}}</label>
-        <div *ngIf="!otpPanel">
-          <input class="serial-inputField" placeholder="{{modeInfo_placeholder}}" [(ngModel)]="inputtxt"/>
+        <div *ngIf="!otpPanel && modeInfo">
+          <input class="serial-inputField" [ngClass]="{'havetext': inputtxt.length > 0}" autocomplete="off"
+          (input)="formatSerial($event)" placeholder="{{modeInfo_placeholder}}" [(ngModel)]="inputtxt"/>
         </div>
 
         <mat-form-field *ngIf="otpPanel">

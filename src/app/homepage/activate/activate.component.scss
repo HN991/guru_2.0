@@ -129,6 +129,9 @@ app-activate {
     border-radius: 3px;
     text-align: left;
     font-weight: 500;
+    &.havetext{
+      text-align: center;
+    }
   }
 
   ::-webkit-input-placeholder { /* Edge */
