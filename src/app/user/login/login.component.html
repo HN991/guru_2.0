@@ -1,5 +1,5 @@
 <div [style.backgroundImage]="'url(assets/images/login-main-background.png)'"
-     style="height: 100vh; background-size: 100% 100%; background-repeat: no-repeat; background-position: center bottom; background-size: auto;  background-color: #fff;">
+     style="height: 100vh; background-size: 100% 100%; background-repeat: no-repeat; background-position: center bottom; background-size: auto;  background-color: #fff; transition: all .2s; overflow-x: hidden;">
   <!--<div id="login" [style.backgroundImage]="'url(assets/images/login-bg.png)'">-->
 
   <div id="login">
@@ -17,7 +17,7 @@
 
       <form [formGroup]="mobileForm" [ngClass]="{'hide':otpform}">
         <div id="form" class="loginform">
-          <input class="input-filed" placeholder="{{messageService.get('mobile')}}" type="phone" [(ngModel)]="mobile"
+          <input class="input-filed" placeholder="Phone Number" type="phone" [(ngModel)]="mobile"
                  formControlName="mobileNumber">
 
           <span><small class="form-text text-muted"
@@ -36,7 +36,7 @@
       </form>
 
       <div id="form" class="loginform-otp" [ngClass]="{'hide':!otpform}">
-        <input class="input-filed" placeholder="{{messageService.get('otp')}}" type="phone" [(ngModel)]="otp">
+        <input class="input-filed" placeholder="{{messageService.get('Enter OTP')}}" type="phone" [(ngModel)]="otp">
 
         <div class="otplink_set">
           <label class="otp-extra-links left-link" (click)="sendOTP()">Resend OTP</label>

@@ -18,10 +18,10 @@
       <div class="btnSet">
         <button class="btn grade-btn" *ngFor="let g of greades" mat-raised-button (click)="selectGrade(g)">
           <h2 class="large"><span class="grade_num g{{g.meta.id}}_color">{{g.name}}</span></h2>
-          <span class="remove-mobile">{{messageService.get('num_'+g.meta.id)}}</span>
+          <span >{{messageService.get('num_'+g.meta.id)}}</span>
         </button>
 
-      <!-- 
+      <!--
         <button class="btn grade-btn" mat-raised-button (click)="selectGrade(6)">
           <h2 class="large">
             <span class="grade_num six_color">6</span></h2>
