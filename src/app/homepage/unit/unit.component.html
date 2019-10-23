@@ -8,8 +8,10 @@
     </button>
   </div>
 
-  <mat-card class="main-card" fxFlex *ngIf="noDataFound == false">
-    <div fxLayout="row" class='mcard'>
+  <mat-card class="main-card" fxFlex *ngIf="noDataFound == false" gdAlignColumns="center" gdAlignRows="center">
+
+    <div fxLayout="row" fxLayout.xs="column-reverse" class='mcard'>
+
       <div class="leftside" fxFlex="50" fxFlex.sm="70" fxFlex.xs="65" [@openClose]="isOpenUnit ? 'open' : 'closed'">
 
         <button mat-raised-button class="optionBtn" (click)="startShortNote()" tapSound="button">

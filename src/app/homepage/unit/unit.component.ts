@@ -477,6 +477,21 @@ export class LessoninfoComponent implements OnInit {
     this.videoComp.updateSources(this.videoData);
   }
 
+  toggleFullscreen(){
+    this.pageService.setFullscreen(!this.isFullscreen);
+  }
+
+
+
+
+
+
+
+
+
+
+
+
 
 
   
