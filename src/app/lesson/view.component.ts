@@ -475,7 +475,7 @@ export class ViewComponent implements AfterViewInit {
       }
 
       if (this.currentSlide == this.lesson.content.length - 1) {
-        if (this.type == 'lesson' && !this.inAdaptiveSession) {
+        /* if (this.type == 'lesson' && !this.inAdaptiveSession) {
           this.finalslideadaptive = true;
           this.testAdaptive();
           return;
@@ -522,7 +522,7 @@ export class ViewComponent implements AfterViewInit {
           if (val) {
             this.router.navigate([val]);
           }
-        }));
+        })); */
       } else {
         this.nextSlide();
       }
