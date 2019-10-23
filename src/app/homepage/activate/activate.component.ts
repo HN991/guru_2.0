@@ -63,7 +63,7 @@ export class ActivateComponent implements OnInit {
 
         break;
       case 'dialog':
-        this.inputtxt = '0776127374';   //tmp
+        //this.inputtxt = '0776127374';   //tmp
         this.modeInfo_placeholder = this.modeInfo = this.messageService.get('enterDialogNumber');
         break;
 
