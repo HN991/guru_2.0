@@ -854,6 +854,8 @@ body.ie {
     top: 65vh;
     top: calc(50% + 100px);
     width: 100%;
+    width: 100vw;
+    left: 0;
     position: absolute;
     text-align: center;
   }
