@@ -129,8 +129,8 @@ export class LessoninfoComponent implements OnInit {
         this.isActivated = r;
         resolve(true);
       }).catch(e => {
+        this.isActivated = false;
         resolve(false);
-        //this.initView(data);
       });
     });
   }
@@ -249,9 +249,9 @@ export class LessoninfoComponent implements OnInit {
         this.activateService.isActivated(this.product)
         .then((r: boolean) => {
           this.isActivated = r;
-        })/* .catch(e => {
+        }).catch(e => {
           this.isActivated = false;
-        }); */
+        });
         this.createBreadCrumb();
 
         if (this.unit_id == undefined) this.unit_id = 1;
