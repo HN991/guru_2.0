@@ -142,6 +142,9 @@ export class AppComponent implements OnInit, AfterViewInit {
     this.start_time = (new Date()).getTime();
     console.info('Starting');
 
+    AppDefaultsService.selected_grade = userservice.get_settings('last_selected_grade');
+    AppDefaultsService.selected_subject = userservice.get_settings('last_selected_subject');
+
     this.subscriptions.push(this.router.events.subscribe(data => {
       if (data instanceof NavigationStart) {
         //if (this.pageLodingProgress == undefined) this.pageLodingProgress = AlertService.showProgress();
@@ -321,7 +324,11 @@ export class AppComponent implements OnInit, AfterViewInit {
   finishedLogin() {
     this.userLoggerd = true;
     setTimeout(() => {
-      this.router.navigate(['home']).then(r => {
+      let nav = ['home'];
+      if(AppDefaultsService.selected_grade && AppDefaultsService.selected_subject){
+        nav = ['home', AppDefaultsService.selected_grade, AppDefaultsService.selected_subject];
+      }
+      this.router.navigate(nav).then(r => {
         /* if ( window['isMobile'] ){
           setTimeout(() => {
             this.headerCallBack('switchView');
@@ -389,7 +396,11 @@ export class AppComponent implements OnInit, AfterViewInit {
         setTimeout(() => {
           this.current_page = val;
           if (val == '') {
-            this.router.navigate([ !LogginService.isLogged() ? 'login' : 'home' ]);
+            let nav = [ !LogginService.isLogged() ? 'login' : 'home' ];
+            if (LogginService.isLogged() && AppDefaultsService.selected_grade && AppDefaultsService.selected_subject){
+              nav = ['home', AppDefaultsService.selected_grade, AppDefaultsService.selected_subject];
+            }
+            this.router.navigate(nav);
           }
           /* if (this.sidenav && !window['isMobile']) {
             if (val == '' || val == 'home' || val == 'chapter' || val == 'unit' ) {
@@ -409,8 +420,11 @@ export class AppComponent implements OnInit, AfterViewInit {
   headerCallBack(ev) {
     console.log(ev)
     if (ev == 'home') {
-      this.router.navigate(['home']);
+      this.router.navigate(['home', AppDefaultsService.selected_grade, AppDefaultsService.selected_subject]);
       if (this.sidenav) this.sidenav.toggle();
+    } else if (ev == 'category') {
+      if (this.sidenav) this.sidenav.toggle();
+      this.router.navigate(['home']);
     } else if (ev == 'bookmark') {
       const bookmark_data = this.currentPage.getBookMark();
     } else if (ev == 'menu') {

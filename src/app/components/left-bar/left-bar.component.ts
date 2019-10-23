@@ -46,6 +46,9 @@ export class LeftBarComponent implements OnInit {
   ngOnInit() {
   }
 
+  category() {
+    this.callBack.emit('category');
+  }
 
   home() {
     this.callBack.emit('home');

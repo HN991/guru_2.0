@@ -799,6 +799,11 @@ export const translations = {
 		"si":"මුල් පිටුව",
 		"ti":"மனைப் பகுதி"
 	},
+	"category" : {
+		"en":"Category Page",
+		"si":"ශ්‍රේණිය තෝරන්න",
+		"ti":"ஒரு தரத்தைத் தேர்ந்தெடுக்கவும்"
+	},
 	"birth_day" : {
 		"en":"Birthday",
 		"si":"උපන්දිනය",

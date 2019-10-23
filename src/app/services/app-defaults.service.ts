@@ -7,6 +7,9 @@ export class AppDefaultsService {
   public static RemoteSettings: any;
   public static knowledge_colors;
 
+  public static selected_grade;
+  public static selected_subject;
+
   constructor(private http: HttpClient) {
   }
 

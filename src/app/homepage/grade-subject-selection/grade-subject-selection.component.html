@@ -1,6 +1,14 @@
 <div fxFlex fxLayout="column" class="gradeSelecting_bg"
      [style.background-image]="'url(assets/images/main-background_new.png)'"
      [ngClass]="{'add_opacity': selectedGrade > 0}">
+
+
+  <button class="mobile_leftButton" *ngIf="canGoHome" mat-icon-button (click)="home()" tapSound="lesson" matTooltip="{{messageService.get('home')}}" matTooltipPosition="right">
+    <mat-icon class="left-icon">home</mat-icon>
+    <span *ngIf="isMobile">{{messageService.get('home')}}</span>
+  </button>
+
+
   <div fxLayout="row" class="selecting_grade">
     <div class="gradebtn_set" *ngIf="!isMobile || (isMobile && !selectedGrade)" [ngClass]="{'whn_Selected': selectedGrade > 0, 'mobile':isMobile}" [@gradesList] [@.disabled]="isMobile">
       <div class="center">

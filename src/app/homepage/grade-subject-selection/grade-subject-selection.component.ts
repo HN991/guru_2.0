@@ -5,6 +5,7 @@ import {trigger, transition, animate, style} from '@angular/animations';
 import {Common} from 'src/app/services/common';
 import {UserService} from 'src/app/services/user.service';
 import {WebreqService} from 'src/app/services/webreq.service';
+import { AppDefaultsService } from 'src/app/services/app-defaults.service';
 
 @Component({
   selector: 'app-grade-subject-selection',
@@ -41,6 +42,9 @@ export class GradeSubjectSelectionComponent implements OnInit {
 
   isMobile: boolean;
 
+  canGoHome: boolean;
+  _tmpgrade;
+
   all_products = [];
   subjects = [];
   selectedSubject: any;
@@ -70,6 +74,16 @@ export class GradeSubjectSelectionComponent implements OnInit {
 
       });
     });
+
+    if (AppDefaultsService.selected_grade && AppDefaultsService.selected_subject){
+      this.canGoHome = true;
+      this._tmpgrade = AppDefaultsService.selected_grade;
+      AppDefaultsService.selected_grade = false;
+      this.userService.set_settings('last_selected_grade', AppDefaultsService.selected_grade);
+    } else {
+      this.canGoHome = false;
+    }
+    
   }
 
   ngOnInit() {
@@ -79,19 +93,29 @@ export class GradeSubjectSelectionComponent implements OnInit {
   selectGrade(grade: any) {
     this.selectedGrade = grade.meta.id;
 
+    AppDefaultsService.selected_grade = this.selectedGrade;
     window['product'] = grade.id;
     window['price'] = grade.price;
 
+    this.userService.set_settings('last_selected_grade', AppDefaultsService.selected_grade);
     this.subjects = grade.meta.subjects;
   }
 
   selectSubject(subject: any) {
     this.selectedSubject = subject;
+    AppDefaultsService.selected_subject = subject.id;
+    this.userService.set_settings('last_selected_subject', AppDefaultsService.selected_subject);
     this.router.navigate(['home', this.selectedGrade, subject.id]);
   }
 
   removeGradeSelecton(){
     this.selectedGrade = undefined;
+  }
+
+  home(){
+    AppDefaultsService.selected_grade = this._tmpgrade;
+    this.userService.set_settings('last_selected_grade', AppDefaultsService.selected_grade);
+    this.router.navigate(['home', AppDefaultsService.selected_grade, AppDefaultsService.selected_subject]);
   }
 
 }
