@@ -9,9 +9,16 @@
         </p>
       </div>
       <div class="btnSet">
-        <button class="btn grade-btn" mat-raised-button
-                (click)="selectGrade(6)">
-          <h2 class="large"><span class="grade_num six_color">6</span></h2> <span class="remove-mobile">{{messageService.get('num_6')}}</span>
+        <button class="btn grade-btn" *ngFor="let g of greades" mat-raised-button (click)="selectGrade(g)">
+          <h2 class="large"><span class="grade_num g{{g.meta.id}}_color">{{g.name}}</span></h2>
+          <span class="remove-mobile">{{messageService.get('num_'+g.meta.id)}}</span>
+        </button>
+
+      <!-- 
+        <button class="btn grade-btn" mat-raised-button (click)="selectGrade(6)">
+          <h2 class="large">
+            <span class="grade_num six_color">6</span></h2>
+            <span class="remove-mobile">{{messageService.get('num_6')}}</span>
         </button>
 
         <button class="btn grade-btn" mat-raised-button
@@ -48,7 +55,7 @@
                 (click)="selectGrade(12)">
           <h2 class="large"><span class="grade_num twelve_color">12</span></h2>
           <span class="remove-mobile">{{messageService.get('num_12')}}</span>
-        </button>
+        </button> -->
 
       </div>
     </div>
@@ -68,8 +75,8 @@
           <button class="btn subject-btn" mat-icon-button *ngFor="let s of subjects"
                   (click)="selectSubject(s)">
             <!--<mat-icon class="mat-18 subject_icon"></mat-icon>-->
-            <div class="subjecticon_{{s.meta.id}} subject_bg"> </div>
-            <p style="margin: 0">{{messageService.get(s.meta.id)}}</p>
+            <div class="subjecticon_{{s.id}} subject_bg"> </div>
+            <p style="margin: 0">{{messageService.get(s.id)}}</p>
           </button>
         </div>
       </div>

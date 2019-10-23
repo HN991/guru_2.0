@@ -35,7 +35,8 @@ import {WebreqService} from 'src/app/services/webreq.service';
 })
 export class GradeSubjectSelectionComponent implements OnInit {
 
-  geades = [6, 7, 8, 9, 10, 11, 12];
+  //greades = [6, 7, 8, 9, 10, 11, 12];
+  greades = [];
   selectedGrade: number;
 
   isMobile: boolean;
@@ -55,44 +56,38 @@ export class GradeSubjectSelectionComponent implements OnInit {
   }
 
   ngAfterViewInit() {
-
-  }
-
-  ngOnInit() {
-
-  }
-
-  selectGrade(grade: number) {
-    this.selectedGrade = grade;
-
-    this.subjects = []
-    this.webreq.products({"group": this.selectedGrade}).then((ret: any) => {
+    this.webreq.products({}).then((ret: any) => {
       const data = ret.data;
       data.forEach(element => {
         if (typeof element.meta == "string") {
           try {
             const j = JSON.parse(element.meta);
-            element.meta = j;
-            /* {
-              id: j.id,
-              product: element.id,
-              name: this.messageService.get(j.id),
-            } */
-            this.subjects.push(element);
+            element.meta = j; //{"subjects":[{"id":"science"},{"id":"maths"},{"id":"english"}]}
+            this.greades.push(element);
           } catch (error) {
           }
         }
 
       });
     });
+  }
 
+  ngOnInit() {
+
+  }
+
+  selectGrade(grade: any) {
+    this.selectedGrade = grade.meta.id;
+
+    window['product'] = grade.id;
+    window['price'] = grade.price;
+
+    this.subjects = grade.meta.subjects;
   }
 
   selectSubject(subject: any) {
     this.selectedSubject = subject;
-    window['product'] = subject.id;
-    window['price'] = subject.price;
-    this.router.navigate(['home', this.selectedGrade, subject.meta.id]);
+    this.router.navigate(['home', this.selectedGrade, subject.id]);
   }
 
   removeGradeSelecton(){
