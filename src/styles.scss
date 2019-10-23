@@ -840,13 +840,23 @@ body.ie {
 
 }
 
-mat-progress-spinner, .mat-progress-spinner {
-  background: transparent;
-  //top: 23px;
+.alert-progress-panel{
+  mat-progress-spinner, .mat-progress-spinner {
+    background: transparent;
+    //top: 23px;
 
-  left: calc(50% - 50px);
-  top: calc(50% - 50px);
-  position: absolute !important;
+    left: calc(50% - 50px);
+    top: calc(50% - 50px);
+    position: absolute !important;
+  }
+
+  .text{
+    top: 65vh;
+    top: calc(50% + 100px);
+    width: 100%;
+    position: absolute;
+    text-align: center;
+  }
 }
 
 .alert-progress-panel {

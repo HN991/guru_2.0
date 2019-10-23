@@ -408,8 +408,9 @@ export class AppComponent implements OnInit, AfterViewInit {
 
   headerCallBack(ev) {
     console.log(ev)
-      if (ev == 'home') {
-      this.sidebar.openChaptersPanel();
+    if (ev == 'home') {
+      this.router.navigate(['home']);
+      if (this.sidenav) this.sidenav.toggle();
     } else if (ev == 'bookmark') {
       const bookmark_data = this.currentPage.getBookMark();
     } else if (ev == 'menu') {

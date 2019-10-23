@@ -48,7 +48,7 @@ export class LeftBarComponent implements OnInit {
 
 
   home() {
-    this.router.navigate(['home']);
+    this.callBack.emit('home');
   }
 
   showMenu() {
