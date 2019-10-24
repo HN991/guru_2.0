@@ -105,8 +105,13 @@ export class PouchDBService {
                 console.log(`loading fron json file [${this.json}]`);
                 this.http.get(this.json + '?' + Date.now())
                 .toPromise().then((result: any) => {
-                    this.database.load(result).then(response => {
-                        resolve(true);
+                    this.database.load("{}").then(response => {
+                        this.database.put(result).then(r=>{
+                            resolve(true);
+                        }).catch((error) => {
+                            console.log(error);
+                            reject(error);
+                        });
                     }).catch((error) => {
                         console.log(error);
                         reject(error);

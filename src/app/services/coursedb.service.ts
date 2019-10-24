@@ -570,7 +570,7 @@ export class ChapterListService {
       let chapterList: List<Chapter> = List<Chapter>();
       this.userDbService.getKnowledge().then((kmap: any) => {
         const map = kmap.knowledgeMap;
-        if (ChapterListService._db.size > 0){
+        if (ChapterListService._db && ChapterListService._db.size > 0){
           ChapterListService._db.forEach((chap: Chapter) => {
             let k: any = -1;
             // Chapter knowledge
