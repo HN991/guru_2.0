@@ -61,7 +61,6 @@
   }
 
   .exit_btn {
-    padding-bottom: 20px;
     #submit {
       bottom: 15px;
     }
@@ -111,14 +110,14 @@
 @media only screen and (max-width: 600px) {
   #header {
     border-top: 1px solid #CFD8DC;
+    border-left-color: transparent;
     #clock {
-      display: flex;
-      align-items: center;
+      //display: flex;
+      //align-items: center;
       position: relative;
       left: 0;
       right: 0;
       justify-content: center;
-      padding-top: 0;
       .time_p {
         font-size: 1.5em;
       }
@@ -137,9 +136,16 @@
         }
       }
     }
+    .exit_btn {
+      left: 0;
+      right: 0;
+      justify-content: center !important;
+      #submit {
+        bottom: 0;
+      }
+    }
   }
 }
-
 
 @media only screen and (max-width: 360px) {
   #header {
@@ -161,4 +167,14 @@
     }
   }
 }
+
+@media only screen and (min-device-width: 600px) and (max-device-width: 768px) and (orientation: landscape) {
+  #header {
+    height: 100vh;
+    #clock {
+      max-width: 100% !important;
+    }
+  }
+}
+
 

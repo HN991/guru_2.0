@@ -13,7 +13,7 @@
   position: relative;
   display: flex;
 
-  &.full{
+  &.full {
     flex-direction: row !important;
   }
 
@@ -43,7 +43,7 @@
   }
 
   #extra-buttons {
-    &.full{
+    &.full {
       position: absolute;
       width: 100%;
       top: 0;
@@ -121,7 +121,7 @@
     width: 100%;
     min-height: 50vh;
 
-    &.full{
+    &.full {
       height: calc(100vh - 90px);
       margin: 0
     }
@@ -274,7 +274,7 @@
     display: block;
     margin: 10px auto;
 
-    &.selected{
+    &.selected {
       background-color: mat-color($primary) !important;;
     }
   }
@@ -289,9 +289,50 @@
   }
 }
 
+@media only screen and (min-device-width: 601px) and (max-device-width: 768px) and (orientation: landscape) {
+  .slide-view{
+    overflow: auto !important;
+  }
+  .content-list {
+    #thumbs-wrapper {
+      position: absolute;
+      width: 30%;
+      .thumbnail {
+        height: 60px;
+        #img {
+          max-width: 28% !important;
+          height: 100% !important;
+          background-repeat: no-repeat;
+          background-size: cover;
+          background-position: center;
+          background-position-x: left;
+          border: 1px solid #ffffff;
+        }
+      }
+      #name {
+        max-width: 80% !important;
+      }
+    }
+  }
+  .rightOption-menu {
+    text-align: center;
+    background-color: #ffffff;
+    height: 101vh;
+    position: absolute;
+    right: 0;
+    display: inline-block;
+    padding: 15px 5px !important;
+    border-left: 1px solid #ddd;
+    .option-btn {
+      width: 55px;
+      height: 55px;
+    }
+  }
+}
+
 @media only screen and (max-width: 600px) {
 
-  #view{
+  #view {
     overflow-y: auto;
     height: auto;
   }
@@ -305,9 +346,9 @@
   }
 
   #thumbs-wrapper {
-    border-top: 1px solid rgb(230, 230, 230);
+    //border-top: 1px solid rgb(230, 230, 230);
     padding-bottom: 80px;
-    
+
     .thumbnail {
       height: auto !important;
       padding: 10px 0 !important;
@@ -332,16 +373,16 @@
       max-width: 100%;
     }
 
-    #title{
+    #title {
       margin: 5px 0 15px 0;
       padding: 0 10px;
     }
 
-    #extra-buttons{
+    #extra-buttons {
       padding: 0 10px;
     }
 
-    .view-wrapper{
+    .view-wrapper {
       min-height: auto;
       margin: 10px 0;
     }

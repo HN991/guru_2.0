@@ -3,6 +3,8 @@
     <h2 class="activate-name"><span i18n="Button text@@ActivateButtonTitle">Activation</span> - {{description}}</h2>
     <p class="price">{{price}} LKR</p>
 
+    <p [ngClass]="{'mobile':isMobile}" class="on_time">One Time</p>
+
     <label class="activation-label">{{messageService.get('paywith')}}</label>
 
     <div fxLayout="column" style="width: 100%; margin-top: 10px">

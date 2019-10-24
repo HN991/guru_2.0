@@ -1,7 +1,17 @@
 <div class="search-page">
 
-  <div class="search">
-    <input id="txtsearch" type="text" [(ngModel)]="inputsearch" (keyup)="searchKeyDown($event)" placeholder="{{messageService.get('search')}}">
+
+  <div class="Close_btn" style="float: right; margin-bottom: 10px">
+    <button mat-icon-button aria-label="Example icon-button with a heart icon">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <br/>
+
+  <div class="search" style="margin-top: 35px">
+    <input id="txtsearch" type="text" [(ngModel)]="inputsearch" (keyup)="searchKeyDown($event)"
+           placeholder="{{messageService.get('search')}}">
 
     <button mat-button class="search-btn btn" (click)="search()" tapSound="lesson">
       <mat-icon class="primary-color search-icon">search</mat-icon>
@@ -13,12 +23,14 @@
   </div>
 </div>
 
-<div id="no-results" *ngIf="search_list.length == 0 && inputsearch.length > 0 && inSearching === false">{{messageService.get('no_search_results_found')}}</div>
+<div id="no-results" *ngIf="search_list.length == 0 && inputsearch.length > 0 && inSearching === false">
+  {{messageService.get('no_search_results_found')}}
+</div>
 
 <div id="results" *ngIf="search_list.length > 0">
   <div *ngFor="let item of search_list">
     <mat-card class="search search-box" (click)="open(item.link)" tapSound="button">
-      <img *ngIf="item.svg === undefined" src="{{item.icon}}" class='{{item.class}}' /> <span style="margin-left: 20px">{{item.name}} </span>
+      <img *ngIf="item.svg === undefined" src="{{item.icon}}" class='{{item.class}}'/> <span style="margin-left: 20px">{{item.name}} </span>
 
       <mat-icon *ngIf="item.svg === true" class="svg mat-45 gray" svgIcon="{{item.icon}}"></mat-icon>
     </mat-card>

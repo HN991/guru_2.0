@@ -24,6 +24,19 @@ app-activate {
     font-weight: 500;
     text-align: center;
   }
+
+  .on_time {
+    display: none;
+    color: #78909C;
+    font-size: 14px;
+    font-weight: 500;
+    margin-top: -27px;
+  }
+
+  .on_time.mobile {
+    display: block !important;
+  }
+
   .code-input {
     text-align: center;
     min-width: 225px;
@@ -129,7 +142,7 @@ app-activate {
     border-radius: 3px;
     text-align: left;
     font-weight: 500;
-    &.havetext{
+    &.havetext {
       text-align: center;
     }
   }
@@ -179,7 +192,7 @@ app-activate {
   }
   .activation-modal {
     .pay-btnDiv {
-      width: 50%;
+      width: 33%;
       display: inline-block;
     }
   }

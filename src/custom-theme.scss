@@ -86,6 +86,7 @@
     #thumbs-wrapper {
       .thumbnail.selected {
         background-color: mat-color($hoverprimary) !important;
+        padding: 10px !important;
       }
     }
   }
@@ -95,8 +96,8 @@
       background-color: mat-color($notebookprimary) !important;
       color: mat-color($accent) !important;
     }
-    .mat-list-item{
-      &:hover{
+    .mat-list-item {
+      &:hover {
         background-color: mat-color($primary) !important;
       }
     }
@@ -117,17 +118,17 @@
         }
       }
     }
-    #profile-reportcard{
-      .course_card{
-        &:hover{
+    #profile-reportcard {
+      .course_card {
+        &:hover {
           background-color: mat-color($primary) !important;
         }
       }
     }
   }
 
-  #results{
-    .btn-unit{
+  #results {
+    .btn-unit {
       &:hover {
         background-color: mat-color($hoverprimary) !important;
       }
@@ -148,7 +149,7 @@
     }
   }
 
-  .activation-moadl{
+  .activation-moadl {
     .subject-name, .sms {
       color: mat-color($primary);
     }

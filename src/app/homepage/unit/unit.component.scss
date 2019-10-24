@@ -127,6 +127,7 @@
 
     .header_btnrow {
       margin: 20px 0 10px;
+      margin-right: 10px;
       padding: 0 0 10px;
       overflow-x: auto;
       white-space: nowrap;
@@ -194,7 +195,7 @@
     }
 
     .lessonItem {
-      margin-top: 30px;
+      margin-top: 20px;
       padding-right: 10px;
       height: calc(100% - 68px);
       overflow: auto;
@@ -300,6 +301,24 @@
   }
 }
 
+@media only screen and (max-width: 767px) {
+  .main-card {
+    max-height: unset !important;
+    margin: 0 10px 10px;
+    .leftside {
+      overflow: unset !important;
+    }
+    .lessonItem {
+      overflow: unset !important;
+      margin-right: 0 !important;
+    }
+    .button-container {
+      overflow: unset !important;
+      display: inline-block !important;
+    }
+  }
+}
+
 @media only screen and (max-width: 974px) {
   .optionBtn {
     .option_text {
@@ -326,10 +345,13 @@
   }
   .home-lessoninfo {
     padding: 0 !important;
-    .header_btnrow{
-      .subject_btn{
+    .header_btnrow {
+      margin: 20px 10px 10px 10px !important;
+      .subject_btn {
         min-height: 106px !important;
-        min-width: 170px !important;
+        min-width: 160px !important;
+        max-width: 160px;
+        margin: 5px !important;
       }
     }
   }
@@ -353,6 +375,5 @@
       font-size: 14px;
     }
   }
-
 
 }

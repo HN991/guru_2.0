@@ -188,14 +188,14 @@ app-textbook{
     #canvas{
       background-color: transparent;
       position: absolute;
-      top: 0; 
+      top: 0;
       left: 0;
       opacity:0.7
     }
 
     #canvasImage{
-      //position: absolute; 
-      top: 0; 
+      //position: absolute;
+      top: 0;
       left: 0;
     }
   }
@@ -354,7 +354,7 @@ app-textbook{
     }
   }
   .center{
-    padding-bottom: 70px;
+    //padding-bottom: 70px;
     max-width: 100% !important;
   }
 }

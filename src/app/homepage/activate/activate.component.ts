@@ -20,7 +20,7 @@ export class ActivateComponent implements OnInit {
   public price: any;
   public description: string;
   //private server_url = 'https://dvd.guru.lk/index.php/';
-  
+
   public validSerial: boolean;
   public offlineActivation: boolean;
   public sms: string;
@@ -30,13 +30,15 @@ export class ActivateComponent implements OnInit {
   public c: any;
   public s: any;
   public k: any = null;
-  
+
   public modeInfo: string;
   public modeInfo_placeholder: string;
   public selectedMode: any;
   public inputtxt: string;
   public inputotp: string;
   public otpPanel: boolean;
+
+  isMobile: boolean;
 
   constructor(
     public dialogRef: MatDialogRef<AddDialogComponent>,
@@ -46,7 +48,9 @@ export class ActivateComponent implements OnInit {
     //private changeRef: ChangeDetectorRef,
     private webReq: WebreqService,
     private localDBService: localDBService,
-  ) { }
+  ) {
+    if (window['isMobile']) this.isMobile = true;
+  }
 
   ngOnInit() {
   }

@@ -21,7 +21,13 @@
     background-position: center bottom;
     background-color: #2358ff;
     overflow: hidden;
-    padding: 20px 0;
+    padding: 10px 0;
+
+    .mobile_leftButton {
+      margin: 0 10px;
+      color: #ffffff;
+    }
+
   }
 
   .add_opacity {
@@ -166,7 +172,7 @@
 
     .selectedSub.mobile {
       width: 100%;
-      .hidden{
+      .hidden {
         display: none !important;
       }
       .user_selected {
@@ -223,7 +229,6 @@
   }
 }
 
-
 @media only screen and (max-width: 1147px) {
   .selecting_grade {
     .gradebtn_set {
@@ -253,7 +258,6 @@
       }
     }
   }
-
 
   .selecting_grade {
     .selectedSub {
