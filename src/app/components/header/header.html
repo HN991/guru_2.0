@@ -83,7 +83,7 @@
           <mat-icon>lock_outline</mat-icon>
           <span *ngIf="!isMobile">Enroll now</span>
         </button>
-        <span style="    margin-left: 10px;">
+        <span style="    margin-left: 10px;" *ngIf="!isMobile">
           <p class="price">{{price}} LKR</p>
           <span style="color: #8a8a8a; font-size: 12px;">One time</span>
         </span>
