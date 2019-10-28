@@ -70,7 +70,7 @@ export class LeftBarComponent implements OnInit {
 
   tags() {
     const name = '';
-    this.tagsService.add();
+    this.tagsService.addTag();
   }
 
   showBookmarks() {

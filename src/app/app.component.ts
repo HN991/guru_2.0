@@ -13,7 +13,6 @@ import { ChapterListService } from './services/coursedb.service';
 import { ChapterQuestionBankService } from './services/chapter-question-bank.service';
 
 import { BookmarkService } from './components/bookmarks/service/bookmark.service';
-import { TagsService } from './components/tags/service/tags-add-dialog.service';
 import { SidebarComponent } from './components/sidebar/sidebar.component';
 
 import { PageService } from './services/page.service';
@@ -115,7 +114,6 @@ export class AppComponent implements OnInit, AfterViewInit {
     private sanitizer: DomSanitizer,
     private appDefaultsService: AppDefaultsService,
     private bookmarkService: BookmarkService,
-    private tagsService: TagsService,
     private changeRef: ChangeDetectorRef,
     private router: Router,
     private pageService: PageService,
@@ -199,10 +197,7 @@ export class AppComponent implements OnInit, AfterViewInit {
           this.router.navigate([lastUrl]);
           break;
         case 'LOAD_CHAPTERS':
-          /* this.chapterListService.loadChapterData().then(()=>{
-            this.bookmarkService.getAllBookmarks();
-            this.tagsService.getAllTags();
-          }) */
+         
           break;
       }
     }));

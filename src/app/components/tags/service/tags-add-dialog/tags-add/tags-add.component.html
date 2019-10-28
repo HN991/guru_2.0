@@ -2,7 +2,7 @@
 <div class="modal-body">
   <form class="add-newtag-form">
     <mat-form-field class="full-width" appearance="fill">
-      <input type="text" matInput #tagname placeholder="{{messageService.get('create_new')}}">
+      <input type="text" autocomplete="false" matInput [(ngModel)]="tagname" [ngModelOptions]="{standalone: true}" placeholder="{{messageService.get('create_new')}}" (input)="txtInput($event)">
     </mat-form-field>
   </form>
 

@@ -248,7 +248,7 @@ export class HeaderComponent {
 
   tags() {
     const name = '';
-    this.tagsService.add();
+    this.tagsService.addTag();
   }
 
   showChapterQuiz() {

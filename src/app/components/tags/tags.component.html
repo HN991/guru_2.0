@@ -13,21 +13,21 @@
 
   <div class="tags-div" *ngIf="alltags" fxFlex="50" fxFlex.xs="100">
     <button mat-button *ngFor="let tag of alltags ; let i =index" class="tag-btn"
-            [style.backgroundColor]="tag.color" tapSound="button" (click)="selectTag(i)" value="{{tag._id}}">{{tag._id}}
+      [style.backgroundColor]="tag.color" tapSound="button" (click)="selectTag(i)" value="{{tag.name}}">{{tag.name}}
     </button>
   </div>
 
   <div class="tags" fxFlex fxLayout="column" fxFlex.xs="100">
     <div *ngIf="selecttag">
       <div class="selected-tag" [style.backgroundColor]="selecttag.color">
-        <div class="tag-name"><p>{{selecttag._id}}</p></div>
+        <div class="tag-name"><p>{{selecttag.name}}</p></div>
         <button mat-icon-button class="remove-icon" align="end" (click)="removetag(i)">
           <i class="material-icons">delete_forever</i>
         </button>
       </div>
 
       <div class="button-container">
-        <div class="other_tags" *ngFor="let link of selecttag.link ; let i=index">
+        <div class="other_tags" *ngFor="let link of selecttag.items; let i=index">
           <img src="assets/icons/course{{link.chapter}}.svg"/>
           <div class="tag-name" (click)="goto(i)"><p>{{link.name}}</p></div>
           <button mat-icon-button  class="remove-icon" (click)="remove(i)">
