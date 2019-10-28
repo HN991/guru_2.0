@@ -38,20 +38,24 @@ export class UserdbService {
   }
 
   public put(id: string, document: any, type:string="USER") {
-    /* return new Promise((resolve, reject) => {
-      super.put(id, document).then(r => {
-        this.database.compact();
+    return new Promise((resolve, reject) => {
+      this.webreq.set_user_settings(type,id,JSON.stringify(document)).then(r => {
         resolve(r);
       }).catch(error => reject(error));
-    }); */
-    return this.webreq.set_user_settings(type,id,JSON.stringify(document));
+    });
   }
 
   public get(id:string, type:string = "USER"){
     return new Promise((resolve, reject) => {
      this.webreq.get_user_settings(type, id).then((ret:webReturn)=>{
        if (ret.status){
-         resolve(JSON.parse(ret.data));
+          let r;
+          try {
+            r = JSON.parse(ret.data);
+          } catch (error) {
+            r = ret.data;
+          }
+         resolve(r);
        } else {
          reject(ret);
        }
