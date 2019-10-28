@@ -1,6 +1,6 @@
 <div id="view" fxLayout="row" fxLayout.xs="column" [ngClass]="{'full':isFullscreen, 'normal':!isFullscreen}">
 
-  <div fxFlex fxLayout="column" fxLayout.xs="row" gdAlignColumns="center" gdAlignRows="center"
+  <div fxFlex fxLayout="row" fxLayout.xs="row" gdAlignColumns="center" gdAlignRows="center"
        [ngClass]="{'full':isFullscreen, 'normal':!isFullscreen}" layout-padding class="slide-view">
     <mat-spinner *ngIf="!loaded"></mat-spinner>
     <div fxFlex id="title" *ngIf="!isFullscreen">{{slide.name}}</div>
@@ -46,7 +46,7 @@
   </div>
 
   <!-- =============== lessons sidebar ================ -->
-  <div fxFlex="30" fxFlex.xs="30" layout-padding class="content-list" *ngIf="!isFullscreen" [ngClass]="{'hide':isFullscreen, 'show':!isFullscreen}">
+  <div fxFlex="30" fxFlex.xs="100" layout-padding class="content-list" *ngIf="!isFullscreen" [ngClass]="{'hide':isFullscreen, 'show':!isFullscreen}">
     <div id="thumbs-wrapper" *ngIf="lesson" fxLayout.xs="column">
       <div *ngFor="let page of lesson.content; let i = index" class="thumbnail"
            [ngClass]="{'selected' : i == currentSlide, 'hidden':this.type=='activities' && page.type=='video'}"
@@ -62,7 +62,7 @@
   </div>
 
   <!-- =============== end lessons sidebar ================== -->
-  <div fxLayout="column" fxFlex="10" fxLayout.xs="row" fxFlex.xs="15" *ngIf="!isFullscreen" class="rightOption-menu"
+  <div fxLayout="column" fxFlex="10" fxLayout.xs="row" fxFlex.xs="100" *ngIf="!isFullscreen" class="rightOption-menu"
        [ngClass]="{'hide':isFullscreen, 'show':!isFullscreen}">
 
     <button class="option-btn" mat-icon-button (click)="gotoExam()" tapSound="lesson"
