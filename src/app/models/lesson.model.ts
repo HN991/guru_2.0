@@ -51,6 +51,14 @@ export class Lesson {
         return new Lesson(this._data.set('shortnote', value));
     }
 
+    get completion() {
+        return <number> this._data.get('completion');
+    }
+
+    setCompletione(value: number) {
+        return new Lesson(this._data.set('completion', value));
+    }
+
     get textbook() {
         return <number> this._data.get('textbook');
     }

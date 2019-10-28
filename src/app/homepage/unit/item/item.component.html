@@ -14,12 +14,12 @@
          <img class="btn_icon" src="assets/icons/course{{chapter_id}}.svg" [ngClass]="{'white': lesson.knowledge >= 0}" /> 
       </div>
       <div class="buttonLesson_topic">{{lesson.name}}</div>
-      <div class="buttonLesson_progress">
-        <p>{{(!lesson.knowledge ? 0 : lesson.knowledge)}} % </p>
+      <!-- <div class="buttonLesson_progress">
+        <p>{{(!lesson.completion ? 0 : lesson.completion)}} % </p>
         <span class="progress">
-          <span class="bar" [style.width]="(!lesson.knowledge ? 0 : lesson.knowledge)+'%'" [style.backgroundColor]="lesson.knowledgeColor" ></span>
+          <span class="bar" [style.width]="(!lesson.completion ? 0 : lesson.completion)+'%'" [style.backgroundColor]="lesson.knowledgeColor" ></span>
         </span>
-      </div>
+      </div> -->
     </button>
   </div>
 </div>

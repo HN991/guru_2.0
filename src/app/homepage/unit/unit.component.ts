@@ -171,6 +171,19 @@ export class LessoninfoComponent implements OnInit {
     this.lessons = tmp;
     this.changeRef.markForCheck();
 
+    this.userDB.get('', 'COMPLETION').then((ret:Array<any>)=>{
+
+      this.lessons.forEach((lesson: Lesson) => {
+        lesson.content.forEach(slide => {
+          const docid = this.chapter_id + '_' + this.unit_id + '_' + lesson.id + '_' + slide.id;
+          if (ret.findIndex(x=> x.name == docid) > -1){
+            lesson.setCompletione(100);
+          }
+        });
+        tmp = tmp.push(lesson);
+      });
+    })
+
     /* this.selectedLessonId = 0;
     if (this.settings[`selectedLesson_${this.chapter_id}_${this.unit_id}`] != undefined) {
       this.selectedLessonId = this.settings[`selectedLesson_${this.chapter_id}_${this.unit_id}`];

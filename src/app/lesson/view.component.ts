@@ -468,7 +468,7 @@ export class ViewComponent implements AfterViewInit {
         this.userdbService.put(docid, {
           type : 'completion',
           completed_on: new Date().getTime(),
-        });
+        }, 'COMPLETION');
         /* this.userdbService.put(docid, function(doc) {
           if (doc.type === undefined) {
             doc.type = 'completion';

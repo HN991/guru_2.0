@@ -38,7 +38,7 @@ export class LearningPointsService {
 
   public addEvent(event, extra = false) {
     let history:any;
-    this.userdbService.get('event', 'POINTS').then(ev=>{
+    /* this.userdbService.get('event', 'POINTS').then(ev=>{
       history = ev;
       if (history.length >= 10) {
         history.shift();
@@ -47,7 +47,7 @@ export class LearningPointsService {
       history = Array<Object>();
     }).finally(()=>{
       this.userdbService.put('event', history, 'POINTS');
-    });
+    }); */
   }
 
   public addPoints(event, extra = false) {
