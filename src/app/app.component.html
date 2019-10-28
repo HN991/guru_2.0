@@ -15,8 +15,8 @@
         </mat-sidenav>
         <mat-sidenav #sidenavRight *ngIf="!isMobile && userLoggerd === true"
             mode="over" align="end" class="right-side-nav">
-            <app-bookmarks *ngIf="rightSideNavItem == 'bookmark'" (callBack)="headerCallBack($event)"></app-bookmarks>
-            <app-tags *ngIf="rightSideNavItem == 'tag'" (callBack)="headerCallBack($event)" (close)="closeSideNav($event)"></app-tags>
+            <!-- <app-bookmarks *ngIf="rightSideNavItem == 'bookmark'" (callBack)="headerCallBack($event)"></app-bookmarks>
+            <app-tags *ngIf="rightSideNavItem == 'tag'" (callBack)="headerCallBack($event)" (close)="closeSideNav($event)"></app-tags> -->
             <app-search *ngIf="rightSideNavItem == 'search'" (callBack)="headerCallBack($event)"></app-search>
         </mat-sidenav>
         <!-- <mat-sidenav *ngIf="userLoggerd === true" #sidenav mode="side">

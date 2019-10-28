@@ -7,8 +7,8 @@ import { MatInputModule, MatIconModule, MatButtonModule, MatButtonToggleModule, 
 import { FlexLayoutModule } from '@angular/flex-layout';
 
 import { SearchComponent } from './search/search.component';
-//import { BookmarksComponent } from './bookmarks/bookmarks.component';
-//import { TagsComponent } from './tags/tags.component';
+import { BookmarksComponent } from './bookmarks/bookmarks.component';
+import { TagsComponent } from './tags/tags.component';
 import { ModalHeaderComponent } from '../modal-header/modal-header.component';
 import { RightOptionComponent } from './right-option/right-option.component';
 //import { ActivateComponent } from '../homepage/activate/activate.component';
@@ -33,8 +33,8 @@ import { RightOptionComponent } from './right-option/right-option.component';
     ],
     declarations: [
         SearchComponent,
-        //BookmarksComponent,
-        //TagsComponent,
+        BookmarksComponent,
+        TagsComponent,
         ModalHeaderComponent,
         RightOptionComponent,
         //ActivateComponent,
