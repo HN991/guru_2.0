@@ -10,7 +10,7 @@ import {LogginService, User} from '../../services/loggin.service';
 import { MessageService } from '../../services/message.service';
 
 import {BookmarkService} from '../../components/bookmarks/service/bookmark.service';
-import {TagsService} from '../../components/tags/service/tags-add-dialog.service';
+//import {TagsService} from '../../components/tags/service/tags-add-dialog.service';
 
 import {StudenttextbookComponent} from '../../notebook/studenttextbook/studenttextbook.component';
 import {OverlayNotpadService} from '../../services/overlay-notpad.service';
@@ -71,7 +71,7 @@ export class HeaderComponent {
 
   constructor(
     private bookmarkService: BookmarkService,
-    private tagsService: TagsService,
+    //private tagsService: TagsService,
     private pageService: PageService,
     private iconService: IconService,
     private _mainDBService: mainDBService,
@@ -248,7 +248,7 @@ export class HeaderComponent {
 
   tags() {
     const name = '';
-    this.tagsService.add();
+    //this.tagsService.add();
   }
 
   showChapterQuiz() {

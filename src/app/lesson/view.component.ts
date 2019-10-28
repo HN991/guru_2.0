@@ -16,7 +16,7 @@ import { McqComponent } from './activities/mcq/mcq.component';
 
 import { PageService } from '../services/page.service';
 import { BookmarkService } from '../components/bookmarks/service/bookmark.service';
-import { TagsService } from '../components/tags/service/tags-add-dialog.service';
+//import { TagsService } from '../components/tags/service/tags-add-dialog.service';
 import { MessageService } from '../services/message.service';
 import { QuestionBankDBService } from '../services/questionbank.dbservice.service';
 
@@ -100,7 +100,7 @@ export class ViewComponent implements AfterViewInit {
     private router: Router,
     private pageService: PageService,
     private bookmarkService: BookmarkService,
-    private tagsService: TagsService,
+    //private tagsService: TagsService,
     private location: Location,
     private dialog: MatDialog,
     private adaptiveService: AdaptiveLearningService,
@@ -291,10 +291,10 @@ export class ViewComponent implements AfterViewInit {
       slide: this.currentSlide + 1
     }, slide.name);
 
-    this.tagsService.setData({
+    /* this.tagsService.setData({
       type: 'lesson',
       url: `lesson/${this.tmpUrl}${this.currentSlide + 1}`,
-    }, slide.name, this.c_chapter);
+    }, slide.name, this.c_chapter); */
 
     this.canGoNext = this.currentSlide < this.lesson.content.length - 1;
     this.canGoPrevious = this.currentSlide > 0;
@@ -671,9 +671,9 @@ export class ViewComponent implements AfterViewInit {
   tags() {
     const name = '';
     Common.events.emit('VIDEO_PAUSE');
-    this.tagsService.add(()=>{
+    /* this.tagsService.add(()=>{
       Common.events.emit('VIDEO_PLAY');
-    });
+    }); */
   }
 
   bookmark() {
