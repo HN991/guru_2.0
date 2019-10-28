@@ -141,21 +141,14 @@ export class StudenttextbookComponent implements OnInit {
     this.getdataTextbook.data = this.editorDataModel;
 
     const textbook = this.getdataTextbook;
-    this.userDB.safePut(this.getdataTextbook.id, function(doc) {
-      if (textbook.data == 'undefined') {
-        return false;
-      }
-      doc.data = textbook.data;
-      if (!doc._id) {
-        doc.chapter = textbook.chapterid;
-        doc.units   = textbook.unitid;
-        doc.lesson  = textbook.lessonid;
-        doc._id     = textbook.id;
-        doc.type    = 'notebook';
-      }
-      return doc;
-    });
-
+    let doc:any = {};
+    doc.chapter = textbook.chapterid;
+    doc.units   = textbook.unitid;
+    doc.lesson  = textbook.lessonid;
+    doc.id     = textbook.id;
+    doc.type    = 'notebook';
+    doc.data    = textbook.data;
+    this.userDB.put(this.getdataTextbook.id, doc);
   }
 
   response(response) {

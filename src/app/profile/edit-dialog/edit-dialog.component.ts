@@ -156,7 +156,7 @@ unameerr: any;
         credentials[0] = uname;
         credentials[1] = this.password;
         this.logginService.login(credentials).then(res => {
-          this.userdbService.guestUserSync();
+          //this.userdbService.guestUserSync();
           this.dialogRef.close({success: true, passchanged: this.changePasswd, password: this.password});
         });
       }).catch(result => {

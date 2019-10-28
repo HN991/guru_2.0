@@ -3,9 +3,10 @@ import { PouchDBService } from './pouchdbservice.service';
 import { LogginService, User } from './loggin.service';
 import { Common } from './common';
 import { HttpClient } from '@angular/common/http';
+import { WebreqService, webReturn } from './webreq.service';
 
 @Injectable()
-export class UserdbService extends PouchDBService {
+export class UserdbService {
   private static knowledge_colors: Array<knowledgeColor> = [
     {'color': 'red', 'min': 0, 'max': 25},
     {'color': 'yellow', 'min': 26, 'max': 50},
@@ -31,55 +32,37 @@ export class UserdbService extends PouchDBService {
     return result;
   }
 
-  constructor(public http: HttpClient) {
-    super(http);
-    this.dbReadOnly = false;
+  constructor(
+    public webreq: WebreqService,
+  ) {
   }
 
-  public put(id: string, document: any) {
-    return new Promise((resolve, reject) => {
+  public put(id: string, document: any, type:string="USER") {
+    /* return new Promise((resolve, reject) => {
       super.put(id, document).then(r => {
         this.database.compact();
         resolve(r);
       }).catch(error => reject(error));
-    });
+    }); */
+    return this.webreq.set_user_settings(type,id,JSON.stringify(document));
   }
 
-  // tslint:disable-next-line:member-ordering
-  public init() {
-    console.log('Initialize the user db', LogginService.userData.userName);
-    this.databaseOptions = {
-        skip_setup : false
-      }
-    if (LogginService.userData.userName !== 'guest') {
-      this.databaseName = 'userdb-' + UserdbService.hexencode(LogginService.userData.userName);
-    } else {
-      this.databaseName = 'userdb-guest';
-      this.dbLocalOnly = true;
-    }
-    console.log(this.databaseName);
-    const promise = super.init();
-    this.isLoaded = true;
-    this.loadedEvent.emit();
-    return promise;
-  }
-
-  public getalltags() {
+  public get(id:string, type:string = "USER"){
     return new Promise((resolve, reject) => {
-        this.database.find({
-            selector: {type: 'tags'}
-        }).then(function (result) {
-            resolve(result);
-        }).catch(function (err) {
-            resolve(err);
-        });
+     this.webreq.get_user_settings(type, id).then((ret:webReturn)=>{
+       if (ret.status){
+         resolve(JSON.parse(ret.data));
+       } else {
+         reject(ret);
+       }
+     });
     });
   }
 
   public getKnowledge() {
     return new Promise((resolve, reject) => {
         this.get('knowledge').then((data: any) => {
-          if (data === undefined) { data = {knowledgeMap: []} }
+          if (data === '' || data === undefined) { data = {knowledgeMap: []} }
           UserdbService.KMap = data;
           if (UserdbService.KMap.knowledgeMap === undefined) { UserdbService.KMap.knowledgeMap = []; }
           // if (UserdbService.KMap.chapterknowledgeMap === undefined) UserdbService.KMap.chapterknowledgeMap = [];
@@ -175,8 +158,7 @@ export class UserdbService extends PouchDBService {
       UserdbService.KMap.knowledgeMap = map;
 
       // this.put('knowledge', UserdbService.KMap).then( ()=> this.knowledgeEvents.emit(data) );
-      this.safePut('knowledge', (doc) => { return UserdbService.KMap; })
-        .then( () => this.knowledgeEvents.emit(data) );
+      this.put('knowledge', UserdbService.KMap).then( () => this.knowledgeEvents.emit(data) );
 
     // }).catch(r=>console.log(r));
   }
@@ -254,9 +236,8 @@ export class UserdbService extends PouchDBService {
 
       UserdbService.KMap.knowledgeMap = map;
 
-      // this.put('knowledge', UserdbService.KMap).then( ()=> this.knowledgeEvents.emit(data) );
-      this.safePut('knowledge', (doc) => { return UserdbService.KMap; })
-        .then( () => this.knowledgeEvents.emit(data) );
+      this.put('knowledge', UserdbService.KMap).then( ()=> this.knowledgeEvents.emit(data) );
+      //this.safePut('knowledge', (doc) => { return UserdbService.KMap; }).then( () => this.knowledgeEvents.emit(data) );
     // }).catch(r=>console.log(r));
   }
 
@@ -267,8 +248,8 @@ export class UserdbService extends PouchDBService {
   public getChapterGrades() {
     return new Promise((resolve, reject) => {
         this.get('chapterGrades').then((data: any) => {
-          if (data === undefined) { data = {chapterknowledgeMap: []}; }
-          if (data.chapterknowledgeMap === undefined) { data.chapterknowledgeMap = []; }
+          if (data === '' && data === undefined) { data = {chapterknowledgeMap: []}; }
+          if (data.chapterknowledgeMap == '' && data.chapterknowledgeMap === undefined) { data.chapterknowledgeMap = []; }
           resolve(data);
         }).catch(() => {
           resolve({chapterknowledgeMap: []});

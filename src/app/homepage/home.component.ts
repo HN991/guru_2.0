@@ -66,8 +66,6 @@ export class HomeComponent implements AfterViewInit {
           this.loaded = true;
           this.pageLodingProgress.close();
           this.changeDetectorRef.markForCheck();
-        
-          this.learningPointsService.init();
         }).catch(()=>{
           AlertService.alert('Error', 'Error loading data.');
           this.loaded = true;

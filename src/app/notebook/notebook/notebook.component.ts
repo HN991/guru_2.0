@@ -204,19 +204,16 @@ export class NotebookComponent {
         console.log('Saving Notbook', this.getdataTextbook);
 
         const textbook = this.getdataTextbook;
-        return this.userDB.safePut(this.getdataTextbook.id, function (doc) {
-            if (textbook.data == 'undefined') return false;
-            doc.data = textbook.data;
-            if (!doc._id) {
-                doc.chapter = textbook.sel_chapter_id;
-                doc.units = textbook.sel_unit_id;
-                doc.lesson = textbook.sel_lesson_id;
-                doc._id = textbook.id;
-            }
-            doc.type = 'notebook';
-            return doc;
-        });
+        let doc:any = {};
+        doc.data = textbook.data;
+        doc.chapter = textbook.sel_chapter_id;
+        doc.units = textbook.sel_unit_id;
+        doc.lesson = textbook.sel_lesson_id;
+        doc.id = textbook.id;
+
+        return this.userDB.put(this.getdataTextbook.id, doc);
     }
+
     ngOnDestroy() {
         this.savenotebook()
     }
@@ -224,23 +221,13 @@ export class NotebookComponent {
     public download() {
         console.log('Downlaod notebook');
         const notes = [];
-        this
-            .userDB
-            .getDatabase()
-            .find({
-                selector: {
-                    type: 'notebook'
-                }
-            })
-            .then(docs => {
-                console.log('Notebooks', docs);
-                docs
-                    .docs
-                    .forEach(doc => {
-                        notes[doc._id] = doc.data;
-                    });
-                this._download(notes);
+        this.userDB.get('notebook').then((doc:any) => {
+            console.log('Notebooks', doc);
+            doc.data.forEach(doc => {
+                notes[doc._id] = doc.data;
             });
+            this._download(notes);
+        });
     }
 
     private _download(notes : any[]) {

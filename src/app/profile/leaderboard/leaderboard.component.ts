@@ -97,13 +97,8 @@ export class LeaderboardComponent implements OnInit {
   ngOnInit() {
     this.pageService.updatePageTitle('Leaderboard');
     this.points = LearningPointsService.TOTAL_POINTS;
-    this.userDB.getDatabase().find({
-      selector : {
-        type : 'completion'
-      }
-    })
-    .then(result => {
-      const cnt = result.docs.length;
+    this.userDB.get('completion').then((result:any) => {
+      const cnt = result.length;
       this.progress = Math.ceil(cnt * 100 / 500);
       this.changeRef.markForCheck();
     });

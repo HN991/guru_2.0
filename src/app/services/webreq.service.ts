@@ -112,3 +112,10 @@ export class WebreqService {
     return this.request('settings/user', data);
   }
 }
+
+
+export class webReturn {
+  status:boolean
+  msg:string
+  data:any
+}

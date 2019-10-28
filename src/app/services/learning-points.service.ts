@@ -36,31 +36,22 @@ export class LearningPointsService {
     });
   }
 
-  public init() {
-
-  }
-
   public addEvent(event, extra = false) {
-    this.userdbService.safePut('points', function(doc) {
-      if (!(doc.history instanceof Array)) {
-        doc.history = Array<Object>();
+    let history:any;
+    this.userdbService.get('event', 'POINTS').then(ev=>{
+      history = ev;
+      if (history.length >= 10) {
+        history.shift();
       }
-      doc.history.push(event);
-      if (doc.history.length > 10) {
-        doc.history.shift();
-      }
-      return doc;
-    })
-    .then(result => {
-      console.log(result);
-    })
-    .catch(result => {
-      console.log(result);
+    }).catch(()=>{
+      history = Array<Object>();
+    }).finally(()=>{
+      this.userdbService.put('event', history, 'POINTS');
     });
   }
 
   public addPoints(event, extra = false) {
-    let points = 0;
+    let points:number = 0;
     switch (event) {
       case LearningPointsService.EVENT_LESSON_VIEW: points += 10;
         break;
@@ -78,30 +69,14 @@ export class LearningPointsService {
         break;
     }
 
-    this.userdbService.safePut('points', function(doc) {
-      if (doc.points == undefined) {
-        doc.points = 0;
-      }
-      doc.points += points;
-      LearningPointsService.TOTAL_POINTS = doc.points;
-      /* if(!(doc.history instanceof Array)){
-        doc.history = Array<Object>();
-      }
-      doc.history.push({
-        time : new Date().getTime(),
-        points : points,
-        event : event
-      });
-      if(doc.history.length>10){
-        doc.history.shift();
-      } */
-      return doc;
-    })
-    .then(result => {
-      console.log(result);
-    })
-    .catch(result => {
-      console.log(result);
+    let totPoints
+    this.userdbService.get('points', 'POINTS').then(_points => {
+      totPoints = Number(_points) + points;
+    }).catch(()=>{
+      totPoints = 0;
+    }).finally(()=>{
+      LearningPointsService.TOTAL_POINTS = totPoints;
+      this.userdbService.put('points', totPoints, 'POINTS');
     });
   }
 

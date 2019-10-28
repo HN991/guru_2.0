@@ -465,13 +465,17 @@ export class ViewComponent implements AfterViewInit {
     } else if (_data == 'end') {
       if (this.slide.type === 'video') {
         const docid = this.c_chapter + '_' + this.c_unit + '_' + this.c_lesson + '_' + this.currentSlide;
-        this.userdbService.safePut(docid, function(doc) {
+        this.userdbService.put(docid, {
+          type : 'completion',
+          completed_on: new Date().getTime(),
+        });
+        /* this.userdbService.put(docid, function(doc) {
           if (doc.type === undefined) {
             doc.type = 'completion';
           }
           doc.completed_on = new Date().getTime();
           return doc;
-        });
+        }); */
       }
 
       if (this.currentSlide == this.lesson.content.length - 1) {
