@@ -12,7 +12,7 @@ import { PageService } from '../services/page.service';
 import { TextbookService } from '../services/textbook.service';
 import { AlertService } from '../services/alert/alert.service';
 
-import { BookmarkService } from '../components/bookmarks/service/bookmark.service';
+//import { BookmarkService } from '../components/bookmarks/service/bookmark.service';
 //import { TagsService } from '../components/tags/service/tags-add-dialog.service';
 import { MessageService} from '../services/message.service';
 import { environment } from '../../environments/environment';
@@ -128,7 +128,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
     private textbookService: TextbookService,
     private iconService: IconService,
     private userDB: UserdbService,
-    private bookmarkService: BookmarkService,
+    //private bookmarkService: BookmarkService,
     //private tagsService: TagsService,
     private overlayNotpadService: OverlayNotpadService,
     public messageService: MessageService

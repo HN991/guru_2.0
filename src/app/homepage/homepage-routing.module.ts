@@ -6,7 +6,7 @@ import { CourseComponent } from './course/course.component';
 import { LessoninfoComponent } from './unit/unit.component';
 //import { TagsComponent } from '../components/tags/tags.component';
 import { SearchComponent } from '../components/search/search.component';
-import { BookmarksComponent } from '../components/bookmarks/bookmarks.component';
+//import { BookmarksComponent } from '../components/bookmarks/bookmarks.component';
 import { GradeSubjectSelectionComponent } from './grade-subject-selection/grade-subject-selection.component';
 
 const routes: Routes = [
@@ -19,7 +19,7 @@ const routes: Routes = [
 
   //{ path: 'tags', component: TagsComponent },
   { path: 'search', component: SearchComponent },
-  { path: 'bookmark', component: BookmarksComponent },
+  //{ path: 'bookmark', component: BookmarksComponent },
 
   //{ path: ':id', component: CourseComponent },
   { path: ':chapter', component: LessoninfoComponent },

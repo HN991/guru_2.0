@@ -9,7 +9,7 @@ import {TextbookService} from '../../services/textbook.service';
 import {LogginService, User} from '../../services/loggin.service';
 import { MessageService } from '../../services/message.service';
 
-import {BookmarkService} from '../../components/bookmarks/service/bookmark.service';
+//import {BookmarkService} from '../../components/bookmarks/service/bookmark.service';
 //import {TagsService} from '../../components/tags/service/tags-add-dialog.service';
 
 import {StudenttextbookComponent} from '../../notebook/studenttextbook/studenttextbook.component';
@@ -70,7 +70,7 @@ export class HeaderComponent {
   chapter_data:any;
 
   constructor(
-    private bookmarkService: BookmarkService,
+    //private bookmarkService: BookmarkService,
     //private tagsService: TagsService,
     private pageService: PageService,
     private iconService: IconService,
@@ -243,7 +243,7 @@ export class HeaderComponent {
 
   bookmark() {
     const name = '';
-    this.bookmarkService.add();
+    //this.bookmarkService.add();
   }
 
   tags() {
