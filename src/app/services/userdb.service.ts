@@ -59,6 +59,18 @@ export class UserdbService {
     });
   }
 
+  public remove(id:string, type:string = "USER"){
+    return new Promise((resolve, reject) => {
+      this.webreq.remove_user_settings(type, id).then((ret:webReturn)=>{
+        if (ret.status){
+          resolve(true);
+        } else {
+          reject(ret);
+        }
+      });
+    });
+  }
+
   public getKnowledge() {
     return new Promise((resolve, reject) => {
         this.get('knowledge').then((data: any) => {

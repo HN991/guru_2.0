@@ -50,8 +50,8 @@ export class TagsService {
  getAllTags() {
     return new Promise((resolve, reject) => {
         resolve([]);
-        this.userDB.getalltags().then((result: any) => {
-          TagsService.alltags = result.docs;
+        this.userDB.get('TAGS').then((result: any) => {
+          TagsService.alltags = result;
           this.onChange.emit(TagsService.alltags);
           resolve(TagsService.alltags);
         }, error => {
@@ -76,11 +76,6 @@ public getTag(index) {
     });
   }
 
-
-
-  private append(name: string, link: any) {
-  }
-
   public setData(data: any, slidename: string = '', chapter: number = null) {
     this.tmpData = data;
     this.tmpName = slidename;
@@ -100,11 +95,11 @@ public getTag(index) {
             this.getTag(val.value).then((result: any) => {
               if (result._id == val.value) {
                   TagsService.tags.push(new Tags(this.tmpName, this.tmpData, this.chapter));
-                  this.userDB.put(result._id, {type: 'tags', color : val.color, link: TagsService.tags});
+                  this.userDB.put(result._id, {type: 'tags', color : val.color, link: TagsService.tags}, 'TAGS');
                   this.ADDTAGS.emit('addtag');
               } else {
                   TagsService.tags.push(new Tags(this.tmpName, this.tmpData, this.chapter));
-                  this.userDB.put(val.value, {type: 'tags', color : val.color, link: TagsService.tags});
+                  this.userDB.put(val.value, {type: 'tags', color : val.color, link: TagsService.tags}, 'TAGS');
                   this.ADDTAGS.emit('addtag');
               }
               this.getAllTags();
@@ -119,11 +114,11 @@ public getTag(index) {
     const selecttag = TagsService.alltags[selecttagindex];
     selecttag.link.splice(index, 1);
     this.userDB.put(selecttag._id, {type: 'tags', color : selecttag.color, link: selecttag.link});
-   TagsService.alltags[selecttagindex].link = selecttag.link;
+    TagsService.alltags[selecttagindex].link = selecttag.link;
   }
 
   public removetag(index) {
-    this.userDB.remove(index).then(data => {
+    this.userDB.remove(index, 'TAGS').then(data => {
         this.ADDTAGS.emit('removetag');
         this.getAllTags();
     }).catch(ex => {
@@ -132,7 +127,7 @@ public getTag(index) {
     });
   }
   public clear() {
-    this.userDB.put('tags', {data: []});
+    this.userDB.put('tags', {data: []}, 'TAGS');
   }
 
 }

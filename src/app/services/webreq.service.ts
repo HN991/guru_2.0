@@ -111,6 +111,14 @@ export class WebreqService {
     };
     return this.request('settings/user', data);
   }
+
+  remove_user_settings(type:string = "", name:string = ''){
+    const data = {
+      "name": name,
+      "type": type,
+    };
+    return this.request('settings/remove-user', data);
+  }
 }
 
 
