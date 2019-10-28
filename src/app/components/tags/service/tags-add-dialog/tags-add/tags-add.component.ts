@@ -8,13 +8,10 @@ import { MessageService } from '../../../../../services/message.service';
   styleUrls: ['./tags-add.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class TagsAddComponent {
+export class TagsAddComponent implements OnInit {
   public defaultValue = '';
   color = '#E14473';
   tags;
-  colorindex: number;
-  tagname:string = '';
-
   colorPalette = [
     '#E14473',
     '#3EBC91',
@@ -23,20 +20,31 @@ export class TagsAddComponent {
     '#5573BF',
     '#C37AC3'
   ];
-  
+  colorindex: number;
+  @ViewChild('colorselect', {static: false})colorSelect: MatSelect;
+  @ViewChild('tagname', {static: false})tagname: any;
+
   constructor(
-    public dialogRef: MatDialogRef <TagsAddComponent>,
+    public dialogRef: MatDialogRef < TagsAddComponent >,
     public messageService: MessageService
-  ) {
+  ) {}
+
+  ngOnInit() {
+    /* TagsService.getAllTags().then((val:any)=>{
+     this.tags=val;
+  }); */
   }
 
-  selectTag(tagName, tagColor) {
-    this.tagname = tagName;
-    this.color = tagColor;
+  remove(e) {}
+
+  selectTag(sTag, sColor) {
+    const a: any = this.tagname // document.getElementById('tagname')
+    a.nativeElement.value = sTag;
+    this.color = sColor;
     this.addtag();
   }
   addtag() {
-    this.dialogRef.close({'value': this.tagname, 'color': this.color, "id":this.colorindex});
+    this.dialogRef.close({'value': this.tagname.nativeElement.value, 'color': this.color});
   }
   setcolor(color, i) {
     this.color = color;
@@ -47,9 +55,4 @@ export class TagsAddComponent {
     this.dialogRef.close(false);
   }
 
-  txtInput(ev){
-    //this.tagname = ev.currentTarget.value;
-    console.log(this.tagname);
-    console.log(ev);
-  }
 }

@@ -1,5 +1,5 @@
 import { Component, Output, EventEmitter, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
-import { TagsService, Tag } from './service/tags-add-dialog.service';
+import { TagsService } from './service/tags-add-dialog.service';
 import { Router } from '@angular/router';
 import { AlertService } from '../../services/alert/alert.service';
 import { MessageService } from '../../services/message.service';
@@ -15,7 +15,7 @@ export class TagsComponent  {
   @Output() close: EventEmitter<any> = new EventEmitter();
   subscriptions = [];
   alltags = [];
-  selecttag:Tag;
+  selecttag: any;
   selecttagindex: number;
 
   constructor(
@@ -24,39 +24,37 @@ export class TagsComponent  {
     private changeRef: ChangeDetectorRef,
     public messageService: MessageService
   ) {
-    this.updateAlltags();
+    this.alltags = TagsService.alltags;
     this.subscriptions.push(
-      this.tagsService.ADDTAGS_EVENT.subscribe(data => {
-        this.updateAlltags();
+      this.tagsService.onChange.subscribe(data => {
+        this.alltags = data;
+        this.changeRef.markForCheck();
       })
     );
+
   }
 
-  updateAlltags(){
-    this.tagsService.getAllTags().then((ret:any)=>{
-      this.alltags = ret;  
-      this.changeRef.markForCheck();
-    });
+  ngAfterViewInit() {
   }
 
   remove(index: number) {
-    this.tagsService.removeItem(this.selecttagindex, index);
+    this.tagsService.remove(this.selecttagindex, index);
     this.changeRef.markForCheck();
   }
 
   removetag(tag) {
-    if (this.selecttag.items !== undefined && this.selecttag.items.length > 0) {
+    if (this.selecttag.link !== undefined && this.selecttag.link.length > 0) {
       AlertService.alert('', this.messageService.get('delete_confirmation'),
         [AlertService.BTN_YES, AlertService.BTN_NO]).then(rep => {
           if (rep == AlertService.BTN_YES) { 
-            this.tagsService.removeTag(this.selecttagindex);
+            this.tagsService.removetag(this.selecttag);
             this.selecttag = undefined;
             this.selecttagindex = undefined;
             this.changeRef.markForCheck();
           }
         });
     } else {
-      this.tagsService.removeTag(this.selecttagindex);
+      this.tagsService.removetag(this.selecttag);
       this.selecttag = undefined;
       this.selecttagindex = undefined;
       this.changeRef.markForCheck();
@@ -65,13 +63,14 @@ export class TagsComponent  {
 
   selectTag(index) {
     this.selecttagindex = index;
-    this.selecttag = this.tagsService.getTag(index);
+    this.selecttag = this.alltags[index];
     this.changeRef.markForCheck();
   }
 
   goto(index: number) {
-    const gotag = this.selecttag.items[index];
+    const gotag = this.selecttag.link[index];
     this.callBack.emit('hide_tags');
+    // if (gotag.url.type == 'lesson')
     this.router.navigate([`${gotag.url.url}/` + Date.now()]);
   }
 

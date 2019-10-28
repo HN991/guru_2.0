@@ -671,7 +671,7 @@ export class ViewComponent implements AfterViewInit {
   tags() {
     const name = '';
     Common.events.emit('VIDEO_PAUSE');
-    this.tagsService.addTag().then(()=>{
+    this.tagsService.add(()=>{
       Common.events.emit('VIDEO_PLAY');
     });
   }

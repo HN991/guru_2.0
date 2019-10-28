@@ -1,8 +1,9 @@
 import { Component, Input, Output, EventEmitter,
   ChangeDetectionStrategy, ChangeDetectorRef,
-  ViewChild, AfterViewInit, AfterContentChecked, OnDestroy } from '@angular/core';
+  ViewChild, AfterViewInit, AfterContentChecked, SimpleChanges,
+  OnDestroy, OnInit } from '@angular/core';
 
-import { Router } from '@angular/router';
+import { Router, ActivatedRoute, Params } from '@angular/router';
 import { ChapterListService} from '../services/coursedb.service';
 import { MatButtonToggleGroup, MatSelect, MatButtonToggle } from '@angular/material';
 import { UserdbService } from '../services/userdb.service';
@@ -11,6 +12,8 @@ import { PageService } from '../services/page.service';
 import { TextbookService } from '../services/textbook.service';
 import { AlertService } from '../services/alert/alert.service';
 
+import { BookmarkService } from '../components/bookmarks/service/bookmark.service';
+import { TagsService } from '../components/tags/service/tags-add-dialog.service';
 import { MessageService} from '../services/message.service';
 import { environment } from '../../environments/environment';
 import { OverlayNotpadService } from '../services/overlay-notpad.service';
@@ -119,11 +122,14 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
 
   constructor(
     private changeRef: ChangeDetectorRef,
+    private route: ActivatedRoute,
     private router: Router,
     private pageService: PageService,
     private textbookService: TextbookService,
     private iconService: IconService,
     private userDB: UserdbService,
+    private bookmarkService: BookmarkService,
+    private tagsService: TagsService,
     private overlayNotpadService: OverlayNotpadService,
     public messageService: MessageService
     ) {
@@ -197,7 +203,29 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
 
       ChapterListService.getUnitById(this.c_chapter, this.c_unit).then(u => {
         bc.push ({name: u.name, url: `${c.id}/${u.id}`});
-       
+        /* if (this.c_lesson > 0) {
+          ChapterListService.getLessonById(this.c_chapter, this.c_unit, this.c_lesson).then(l => {
+            this.tmpUrl = `${this.type}/${this.c_chapter}/${this.c_unit}/${this.c_lesson}` + ((this.currentPage) ? `/${this.currentPage}` : '');
+            this.pagename = `${u.name} - ${l.name} (${this.type})` + ((this.currentPage !== null) ? ` - page ${this.currentPage + 1}` : '');
+            this.bookmarkService.setData({ url: this.tmpUrl }, `${this.pagename}`);
+            this.tagsService.setData({ url: this.tmpUrl }, `${this.pagename}`, this.c_chapter);
+
+            bc.push ({name: l.name, url: `${c.id}/${u.id}/${l.id}`});
+            if (l !== undefined) {
+              bc.push ({name: name, url: `${c.id}/${u.id}/${l.id}`});
+            } else {
+              bc.push ({name: name, url: `${this.type}/${c.id}/${u.id}`});
+            }
+
+            this.pageService.updatePageBreadCrumb(bc);
+            this.changeRef.markForCheck();
+          });
+        } else {
+          this.tmpUrl = `${this.type}/${this.c_chapter}/${this.c_unit}/`;
+          this.pagename = `${u.name} (${this.type})`;
+          this.bookmarkService.setData({ url: this.tmpUrl }, `${this.pagename}`);
+          this.tagsService.setData({ url: this.tmpUrl }, `${this.pagename}`, this.c_chapter);
+        } */
         this.pageService.updatePageBreadCrumb(bc);
       });
     });
