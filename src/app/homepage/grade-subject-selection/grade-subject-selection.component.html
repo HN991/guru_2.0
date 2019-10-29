@@ -16,7 +16,7 @@
         </p>
       </div>
       <div class="btnSet">
-        <button class="btn grade-btn" *ngFor="let g of greades" mat-raised-button (click)="selectGrade(g)">
+        <button *ngFor="let g of greades" class="btn grade-btn g{{g.meta.id}}_color" [ngClass]="{'selected': selectedGrade == g.meta.id}" mat-raised-button (click)="selectGrade(g)">
           <h2 class="large"><span class="grade_num g{{g.meta.id}}_color">{{g.name}}</span></h2>
           <span >{{messageService.get('num_'+g.meta.id)}}</span>
         </button>
