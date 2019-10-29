@@ -1,6 +1,6 @@
 import { Component, AfterViewInit, Output, EventEmitter,
 ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
-//import { BookmarkService } from './service/bookmark.service';
+import { BookmarkService } from './service/bookmark.service';
 import { Router, ActivatedRoute, Params, NavigationExtras } from '@angular/router';
 import { MessageService } from '../../services/message.service';
 
@@ -16,25 +16,25 @@ export class BookmarksComponent implements AfterViewInit {
   allBookmarks = [];
 
   constructor(
-    //private bookmarkService: BookmarkService,
+    private bookmarkService: BookmarkService,
     public messageService: MessageService,
     private router: Router,
     private changeRef: ChangeDetectorRef
   ) {
-    /* this.bookmarkService.events.subscribe(e => {
+    this.bookmarkService.events.subscribe(e => {
       this.changeRef.markForCheck();
-    }); */
+    });
   }
 
   ngAfterViewInit() {
-    /* this.bookmarkService.getAllBookmarks().then((data: any) => {
+    this.bookmarkService.getAllBookmarks().then((data: any) => {
       this.allBookmarks = data;
       this.changeRef.markForCheck();
-    }).catch(r => console.log(r)); */
+    }).catch(r => console.log(r));
   }
 
   goto(index: number) {
-    /* this.bookmarkService.getBookmark(index).then((result: any) => {
+    this.bookmarkService.getBookmark(index).then((result: any) => {
       console.log(result);
       this.callBack.emit('hide_bookmarks');
       if (result.data.type == 'lesson') {
@@ -42,11 +42,11 @@ export class BookmarksComponent implements AfterViewInit {
       } else {
         this.router.navigate([`${result.data.url}/` + Date.now()]);
       }
-    }).catch(r => console.log(r)); */
+    }).catch(r => console.log(r));
   }
 
   remove(index: number) {
-    //this.bookmarkService.remove(index);
+    this.bookmarkService.remove(index);
   }
 
 }

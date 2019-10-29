@@ -15,7 +15,7 @@ import { InteractiveComponent } from './interactive/interactive.component';
 import { McqComponent } from './activities/mcq/mcq.component';
 
 import { PageService } from '../services/page.service';
-//import { BookmarkService } from '../components/bookmarks/service/bookmark.service';
+import { BookmarkService } from '../components/bookmarks/service/bookmark.service';
 //import { TagsService } from '../components/tags/service/tags-add-dialog.service';
 import { MessageService } from '../services/message.service';
 import { QuestionBankDBService } from '../services/questionbank.dbservice.service';
@@ -99,7 +99,7 @@ export class ViewComponent implements AfterViewInit {
     private route: ActivatedRoute,
     private router: Router,
     private pageService: PageService,
-    //private bookmarkService: BookmarkService,
+    private bookmarkService: BookmarkService,
     //private tagsService: TagsService,
     private location: Location,
     private dialog: MatDialog,
@@ -285,11 +285,12 @@ export class ViewComponent implements AfterViewInit {
 
     this.inAdaptiveSession = false;
 
-    /* this.bookmarkService.setData({
+    this.bookmarkService.setData({
       type: 'lesson',
       url: `lesson/${this.tmpUrl}`,
-      slide: this.currentSlide + 1
-    }, slide.name); */
+      slide: this.currentSlide + 1,
+      chapter: this.c_chapter,
+    }, slide.name);
 
     /* this.tagsService.setData({
       type: 'lesson',
@@ -679,9 +680,9 @@ export class ViewComponent implements AfterViewInit {
   bookmark() {
     const name = '';
     Common.events.emit('VIDEO_PAUSE');
-    /* this.bookmarkService.add(()=>{
+    this.bookmarkService.add(()=>{
       Common.events.emit('VIDEO_PLAY');
-    }); */
+    });
   }
 
   textbook() {

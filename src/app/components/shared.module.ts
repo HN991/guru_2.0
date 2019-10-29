@@ -43,7 +43,7 @@ import { RightOptionComponent } from './right-option/right-option.component';
     ],
     exports: [
         SearchComponent,
-        //BookmarksComponent,
+        BookmarksComponent,
         //TagsComponent,
         ModalHeaderComponent,
         //ActivateComponent,

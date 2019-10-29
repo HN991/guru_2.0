@@ -40,7 +40,7 @@ import { PageService } from './services/page.service';
 import { UserdbService } from './services/userdb.service';
 import { QuestionBankDBService } from './services/questionbank.dbservice.service';
 import { InteractiveDBService } from './services/interactive.dbservice.service';
-//import { BookmarkService } from './components/bookmarks/service/bookmark.service';
+import { BookmarkService } from './components/bookmarks/service/bookmark.service';
 import { IconService } from './services/icon.service';
 import { LogginService } from './services/loggin.service';
 import { SoundService } from './services/sound.service';
@@ -107,7 +107,7 @@ import { AppRoutingModule } from './app-routing.module';
       PageService,
       UserdbService,
       QuestionBankDBService,
-      //BookmarkService,
+      BookmarkService,
       //TagsService,
       IconService,
       LogginService,

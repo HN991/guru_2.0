@@ -37,7 +37,7 @@ export class BookmarkService {
         this.webReq.get_user_settings('BOOKMARKS').then((result: any) => {
           if (result.status == true && isArray(result.data)){
             try {
-              BookmarkService.bookmarks = JSON.parse(result.data[0]);
+              BookmarkService.bookmarks = JSON.parse(result.data[0].value);
               resolve(BookmarkService.bookmarks); 
             } catch (error) {
               BookmarkService.bookmarks = [];
