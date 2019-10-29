@@ -8,6 +8,12 @@
 
   .search-page {
     padding: 15px;
+    height: 100px;
+
+    .Close_btn{
+      float: right;
+      margin-bottom: 10px
+    }
 
     .search {
       position: relative;

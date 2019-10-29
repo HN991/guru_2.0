@@ -21,10 +21,8 @@ const routes: Routes = [
   { path: 'search', component: SearchComponent },
   //{ path: 'bookmark', component: BookmarksComponent },
 
-  //{ path: ':id', component: CourseComponent },
   { path: ':chapter', component: LessoninfoComponent },
-  //{ path: 'unit/:chapter', component: LessoninfoComponent },
-  //{ path: ':chapter/:id/:lesson', component: LessoninfoComponent },
+  { path: ':chapter/:unit/:lesson', component: LessoninfoComponent },
 ];
 
 @NgModule({
