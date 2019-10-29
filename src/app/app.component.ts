@@ -12,8 +12,8 @@ import { MatSidenav } from '@angular/material';
 import { ChapterListService } from './services/coursedb.service';
 import { ChapterQuestionBankService } from './services/chapter-question-bank.service';
 
-import { BookmarkService } from './components/bookmarks/service/bookmark.service';
-import { TagsService } from './components/tags/service/tags-add-dialog.service';
+//import { BookmarkService } from './components/bookmarks/service/bookmark.service';
+//import { TagsService } from './components/tags/service/tags-add-dialog.service';
 import { SidebarComponent } from './components/sidebar/sidebar.component';
 
 import { PageService } from './services/page.service';
@@ -114,8 +114,8 @@ export class AppComponent implements OnInit, AfterViewInit {
     private iconRegistry: MatIconRegistry,
     private sanitizer: DomSanitizer,
     private appDefaultsService: AppDefaultsService,
-    private bookmarkService: BookmarkService,
-    private tagsService: TagsService,
+    //private bookmarkService: BookmarkService,
+    //private tagsService: TagsService,
     private changeRef: ChangeDetectorRef,
     private router: Router,
     private pageService: PageService,

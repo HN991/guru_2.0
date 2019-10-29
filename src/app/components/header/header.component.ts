@@ -1,19 +1,19 @@
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Input, Output, EventEmitter, NgZone, ViewChild } from '@angular/core';
-import {Router} from '@angular/router';
-import {Location} from '@angular/common';
-import {MatSelect, MatButtonToggle, MatDialog} from '@angular/material';
+import { ChangeDetectorRef, Component, Input, Output, EventEmitter, NgZone, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
+import { Location } from '@angular/common';
+import { MatDialog } from '@angular/material';
 
-import {PageService} from '../../services/page.service';
-import {IconService} from '../../services/icon.service';
-import {TextbookService} from '../../services/textbook.service';
-import {LogginService, User} from '../../services/loggin.service';
+import { PageService } from '../../services/page.service';
+import { IconService } from '../../services/icon.service';
+//import {TextbookService} from '../../services/textbook.service';
+import { LogginService, User} from '../../services/loggin.service';
 import { MessageService } from '../../services/message.service';
 
-import {BookmarkService} from '../../components/bookmarks/service/bookmark.service';
-import {TagsService} from '../../components/tags/service/tags-add-dialog.service';
+import { BookmarkService } from '../../components/bookmarks/service/bookmark.service';
+//import {TagsService} from '../../components/tags/service/tags-add-dialog.service';
 
-import {StudenttextbookComponent} from '../../notebook/studenttextbook/studenttextbook.component';
-import {OverlayNotpadService} from '../../services/overlay-notpad.service';
+import { StudenttextbookComponent} from '../../notebook/studenttextbook/studenttextbook.component';
+//import {OverlayNotpadService} from '../../services/overlay-notpad.service';
 
 import {DomSanitizer} from '@angular/platform-browser';
 
@@ -22,8 +22,8 @@ import { HelpComponent } from '../help/help.component';
 import { environment } from '../../../environments/environment';
 import { AllLessonsDialogComponent } from '../../all-lessons-dialog/all-lessons-dialog.component';
 import { ActivateService } from '../../homepage/activate/activate.service';
-import { ChapterListService, mainDB, mainDBService } from '../../services/coursedb.service';
-import { Chapter } from '../../services/structure.service';
+import { mainDBService } from '../../services/coursedb.service';
+//import { Chapter } from '../../services/structure.service';
 import { Common } from '../../services/common';
 
 @Component({
@@ -71,7 +71,7 @@ export class HeaderComponent {
 
   constructor(
     private bookmarkService: BookmarkService,
-    private tagsService: TagsService,
+    //private tagsService: TagsService,
     private pageService: PageService,
     private iconService: IconService,
     private _mainDBService: mainDBService,
@@ -248,7 +248,7 @@ export class HeaderComponent {
 
   tags() {
     const name = '';
-    this.tagsService.add();
+    //this.tagsService.add();
   }
 
   showChapterQuiz() {

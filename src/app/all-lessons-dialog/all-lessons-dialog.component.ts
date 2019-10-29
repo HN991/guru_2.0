@@ -42,6 +42,10 @@ export class AllLessonsDialogComponent implements OnInit {
       this.changeRef.detectChanges();
     });
   }
+  gotoChapter(chapter:any){
+    this.dialogRef.close();
+    this.router.navigate(['unit', chapter ]);
+  }
   
   unitSelect(unit:any){
     this.sel_unit_id = unit;
@@ -51,10 +55,14 @@ export class AllLessonsDialogComponent implements OnInit {
       this.changeRef.detectChanges();
     });
   }
+  gotoUnit(unit:any){
+    this.dialogRef.close();
+    this.router.navigate(['unit', this.sel_chapter_id, unit, 1 ]);
+  }
 
   lessonSelect(lesson:any){
     this.dialogRef.close();
-    this.router.navigate(['lesson', this.sel_chapter_id, this.sel_chapter_id, lesson.id ]);
+    this.router.navigate(['lesson', this.sel_chapter_id, this.sel_unit_id, lesson.id ]);
   }
 
 }

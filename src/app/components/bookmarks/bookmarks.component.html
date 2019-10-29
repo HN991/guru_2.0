@@ -1,10 +1,11 @@
 <mat-list class="bookmark-sidebar">
 
-  <p class="tags-tittle">{{messageService.get('add_bookmark')}}</p>
+  <p class="tags-tittle">{{messageService.get('bookmarks')}}</p>
 
   <div *ngIf="allBookmarks.length > 0">
     <button mat-button (click)="goto(i)" class="bookmark-panel bookmark" tapSound="button"
             *ngFor="let bookmark of allBookmarks; let i=index">
+      <img src="assets/icons/course{{bookmark.data.chapter}}.svg"/>
       <span>{{bookmark.name}}</span>
       <button mat-icon-button color="primary" class="remove" (click)="remove(i)" tapSound="button">
         <mat-icon>delete</mat-icon>

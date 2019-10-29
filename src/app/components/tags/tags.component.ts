@@ -19,17 +19,17 @@ export class TagsComponent  {
   selecttagindex: number;
 
   constructor(
-    private tagsService: TagsService,
+    //private tagsService: TagsService,
     private router: Router,
     private changeRef: ChangeDetectorRef,
     public messageService: MessageService
   ) {
     this.alltags = TagsService.alltags;
     this.subscriptions.push(
-      this.tagsService.onChange.subscribe(data => {
+      /* this.tagsService.onChange.subscribe(data => {
         this.alltags = data;
         this.changeRef.markForCheck();
-      })
+      }) */
     );
 
   }
@@ -38,12 +38,12 @@ export class TagsComponent  {
   }
 
   remove(index: number) {
-    this.tagsService.remove(this.selecttagindex, index);
+    //this.tagsService.remove(this.selecttagindex, index);
     this.changeRef.markForCheck();
   }
 
   removetag(tag) {
-    if (this.selecttag.link !== undefined && this.selecttag.link.length > 0) {
+    /* if (this.selecttag.link !== undefined && this.selecttag.link.length > 0) {
       AlertService.alert('', this.messageService.get('delete_confirmation'),
         [AlertService.BTN_YES, AlertService.BTN_NO]).then(rep => {
           if (rep == AlertService.BTN_YES) { 
@@ -58,7 +58,7 @@ export class TagsComponent  {
       this.selecttag = undefined;
       this.selecttagindex = undefined;
       this.changeRef.markForCheck();
-    }
+    } */
   }
 
   selectTag(index) {

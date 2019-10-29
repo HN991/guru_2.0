@@ -48,7 +48,7 @@ import { SharedservicesModule } from './services/sharedservices.module';
 import { ChaptersDBService, UnitsDBService, ChapterListService, mainDB, mainDBService } from './services/coursedb.service';
 import { AppDefaultsService } from './services/app-defaults.service';
 import { AlertService, AlertDialogComponent, AlertProgressComponent } from './services/alert/alert.service';
-import { TagsService } from './components/tags/service/tags-add-dialog.service';
+//import { TagsService } from './components/tags/service/tags-add-dialog.service';
 import { StudenttextbookDBService } from './services/studenttextbook.dbservice.service';
 import { PouchDBService } from './services/pouchdbservice.service';
 import { OverlayNotpadService } from './services/overlay-notpad.service';
@@ -108,7 +108,7 @@ import { AppRoutingModule } from './app-routing.module';
       UserdbService,
       QuestionBankDBService,
       BookmarkService,
-      TagsService,
+      //TagsService,
       IconService,
       LogginService,
       SoundService,

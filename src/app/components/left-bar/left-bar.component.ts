@@ -1,7 +1,7 @@
 import { Component, OnInit, ChangeDetectorRef, EventEmitter, Output } from '@angular/core';
 import { Location } from '@angular/common';
 import { MessageService } from '../../services/message.service';
-import { TagsService } from '../tags/service/tags-add-dialog.service';
+//import { TagsService } from '../tags/service/tags-add-dialog.service';
 import { PageService } from '../../services/page.service';
 import { Router } from '@angular/router';
 import { MatDialog } from '@angular/material';
@@ -23,7 +23,7 @@ export class LeftBarComponent implements OnInit {
   user: User;
 
   constructor(
-    private tagsService: TagsService,
+    //private tagsService: TagsService,
     private pageService: PageService,
     private _location: Location,
     private router: Router,
@@ -70,7 +70,7 @@ export class LeftBarComponent implements OnInit {
 
   tags() {
     const name = '';
-    this.tagsService.add();
+    //this.tagsService.add();
   }
 
   showBookmarks() {

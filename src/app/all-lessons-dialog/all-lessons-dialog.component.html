@@ -5,13 +5,13 @@
 
 <div layout="col" >
   <div fxFlex style="border-right: 1px solid #CFD8DC">
-    <button mat-button class="btn-item" *ngFor="let chapter of chapters; let i = index" (click)="chapterSelect(chapter.id)" [ngClass]="{'active': chapter.id == sel_chapter_id }" >
+    <button mat-button class="btn-item" *ngFor="let chapter of chapters; let i = index" (click)="chapterSelect(chapter.id)" (dblclick)="gotoChapter(chapter.id)" [ngClass]="{'active': chapter.id == sel_chapter_id }" >
       <img src="assets/icons/course{{chapter.id}}.svg"/>
       {{chapter.name}}
     </button>
   </div>
   <div fxFlex style="border-right: 1px solid #CFD8DC">
-    <button mat-button class="btn-item" *ngFor="let unit of units; let i = index" (click)="unitSelect(unit.id)" [ngClass]="{'active': unit.id == sel_unit_id }" >
+    <button mat-button class="btn-item" *ngFor="let unit of units; let i = index" (click)="unitSelect(unit.id)" (dblclick)="gotoUnit(unit.id)" [ngClass]="{'active': unit.id == sel_unit_id }" >
       <img src="assets/icons/course{{sel_chapter_id}}.svg"/>
       {{unit.name}}
     </button>
