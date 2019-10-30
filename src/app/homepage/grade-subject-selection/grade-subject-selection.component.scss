@@ -14,8 +14,8 @@
   }
 
   .gradeSelecting_bg {
-    height: 100%;
-    position: absolute;
+    //height: 100%;
+    //position: absolute;
     margin: -10px;
     width: 100%;
     background-repeat: no-repeat;
@@ -45,7 +45,7 @@
     background-size: auto;
     background-position: center bottom;
     background-color: #2358ff;
-    overflow: hidden;
+    //overflow: hidden;
     padding: 20px 0;
   }
 
@@ -56,8 +56,8 @@
       width: 100%;
 
       .btnSet {
-        overflow: auto;
-        height: 80vh;
+        //overflow: auto;
+        //height: 80vh;
         padding-bottom: 50px;
         max-width: 767px;
         margin: 0 auto;

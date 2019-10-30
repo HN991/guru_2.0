@@ -7,19 +7,19 @@
       <button class="mobile_leftButton" mat-icon-button (click)="home()" tapSound="lesson"
               matTooltip="{{messageService.get('home')}}" matTooltipPosition="right">
         <mat-icon class="left-icon">home</mat-icon>
-        <span *ngIf="isMobile">{{messageService.get('home')}}</span>
+        <span class="mobile-left-para" *ngIf="isMobile">{{messageService.get('home')}}</span>
       </button>
 
       <button class="mobile_leftButton" mat-icon-button (click)="showSearch()" id="search-icon" tapSound="lesson"
               matTooltip="{{messageService.get('search')}}" matTooltipPosition="left">
         <mat-icon class="primary-color search_icon left-icon">search</mat-icon>
-        <span *ngIf="isMobile">{{messageService.get('search')}}</span>
+        <span class="mobile-left-para" *ngIf="isMobile">{{messageService.get('search')}}</span>
       </button>
 
       <button class="mobile_leftButton"  mat-icon-button (click)="category()" tapSound="lesson"
               matTooltip="{{messageService.get('category')}}" matTooltipPosition="right">
         <mat-icon class="left-icon">category</mat-icon>
-        <span *ngIf="isMobile">{{messageService.get('category')}}</span>
+        <span class="mobile-left-para" *ngIf="isMobile">{{messageService.get('category')}}</span>
       </button>
 
     </div>
@@ -32,11 +32,11 @@
         <span *ngIf="isMobile">{{messageService.get('my_tags')}}</span>
       </button> -->
 
-      <button class="mobile_leftButton" mat-icon-button (click)="showBookmarks()" tapSound="lesson"
-        matTooltip="{{messageService.get('bookmarks')}}" matTooltipPosition="left">
-        <mat-icon class="primary-color left-icon">bookmark</mat-icon>
-        <span *ngIf="isMobile">{{messageService.get('bookmarks')}}</span>
-      </button>
+      <!--<button class="mobile_leftButton" mat-icon-button (click)="showBookmarks()" tapSound="lesson"-->
+        <!--matTooltip="{{messageService.get('bookmarks')}}" matTooltipPosition="left">-->
+        <!--<mat-icon class="primary-color left-icon">bookmark</mat-icon>-->
+        <!--<span *ngIf="isMobile">{{messageService.get('bookmarks')}}</span>-->
+      <!--</button>-->
 
       <!-- <button class="mobile_leftButton" mat-icon-button (click)="notebook()" tapSound="lesson"
         matTooltip="{{messageService.get('notes')}}" matTooltipPosition="left">

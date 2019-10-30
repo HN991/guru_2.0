@@ -67,18 +67,22 @@
   }
 
   .mobile.mobile_leftbar {
-    position: fixed;
+    //position: fixed;
     width: 80vw;
     padding: 20px 0;
-    .toolbar1{
+    .toolbar1 {
       align-items: start;
     }
-    .mobile_leftButton{
+    .mobile_leftButton {
       margin: 10px 0;
       padding: 0px 9px;
-      .left-icon{
+      .left-icon {
         margin-right: 15px;
         line-height: 20px;
+      }
+      .mobile-left-para {
+        color: #ffffff;
+        position: relative;
       }
     }
   }
