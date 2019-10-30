@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit, Output, EventEmitter } from '@angular/core';
 import { MessageService }  from '../../services/message.service';
 import { DomSanitizer } from '@angular/platform-browser';
 import { Router, ActivatedRoute, Params } from '@angular/router';
@@ -16,6 +16,9 @@ import { IconService } from '../../services/icon.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SearchComponent implements OnInit {
+  
+  @Output() callBack: EventEmitter<any> = new EventEmitter();
+
   search_list = [];
 
   meta_json: any = {};
@@ -201,6 +204,10 @@ export class SearchComponent implements OnInit {
   open(link: string) {
     this.router.navigate([link]);
     // this.dialogRef.close(true);
+  }
+
+  close(){
+    this.callBack.emit('hide_bookmarks');
   }
 
   boldSearchString(str: string, search: string): string {
