@@ -10,12 +10,11 @@
     color: #ffffff;
     //margin-top: 1.5em;
 
-
   }
 
   .gradeSelecting_bg {
-    //height: 100%;
-    //position: absolute;
+    height: 100%;
+    position: absolute;
     margin: -10px;
     width: 100%;
     background-repeat: no-repeat;
@@ -45,7 +44,7 @@
     background-size: auto;
     background-position: center bottom;
     background-color: #2358ff;
-    //overflow: hidden;
+    overflow: hidden;
     padding: 20px 0;
   }
 
@@ -56,13 +55,13 @@
       width: 100%;
 
       .btnSet {
-        //overflow: auto;
-        //height: 80vh;
+        overflow: auto;
+        height: 80vh;
         padding-bottom: 50px;
         max-width: 767px;
         margin: 0 auto;
 
-        .grade-btn{
+        .grade-btn {
           .large {
             margin: 0;
             .grade_num {
@@ -92,7 +91,7 @@
             }
           }
 
-          &.selected{
+          &.selected {
             &.g6_color {
               background-color: #F2A837;
             }
@@ -114,7 +113,7 @@
             &.g12_color {
               background-color: #FF80AB;
             }
-            span, .grade_num{
+            span, .grade_num {
               color: #ffffff !important;
             }
           }
@@ -274,6 +273,21 @@
 @media only screen and (max-width: 991px) {
   .gradeSelecting_bg {
 
+  }
+}
+
+@media only screen and (max-width: 767px) {
+  .gradeSelecting_bg {
+    height: auto !important;
+    position: relative !important;
+    overflow: auto !important;
+     .selecting_grade{
+       .gradebtn_set{
+         .btnSet{
+           height: auto !important;
+         }
+       }
+     }
   }
 }
 
