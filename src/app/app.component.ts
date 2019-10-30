@@ -448,6 +448,12 @@ export class AppComponent implements OnInit, AfterViewInit {
         this.sidenavRight.open();
       }
 
+    } else if (ev == 'hide_search') {
+      if (this.isMobile) {
+        Common.events.emit('NAV_GO_BACK');
+      } else 
+        this.sidenavRight.close();
+
     } else if (ev == 'show_tags') {
       if(this.sidenav) this.sidenav.close();
       if (this.sidenavRight) this.sidenavRight.close();
@@ -459,6 +465,7 @@ export class AppComponent implements OnInit, AfterViewInit {
       }
     } else if (ev == 'hide_tags') {
       if (!this.isMobile) this.sidenavRight.close();
+
 
     } else if (ev == 'hide_bookmarks') {
       if (!this.isMobile) this.sidenavRight.close();

@@ -8,6 +8,7 @@ import { Chapter } from '../../models/chapter.model';
 import { Unit } from '../../models/unit.model';
 import { Lesson } from '../../models/lesson.model';
 import { IconService } from '../../services/icon.service';
+import { Common } from 'src/app/services/common';
 
 @Component({
   selector: 'app-search',
@@ -29,6 +30,8 @@ export class SearchComponent implements OnInit {
 
   inSearching:boolean;
 
+  isMobile:boolean;
+
   tmpTime: any;
 
   constructor(
@@ -39,6 +42,8 @@ export class SearchComponent implements OnInit {
     private router: Router,
     private iconService: IconService,
   ) {
+    if (window['isMobile']) this.isMobile = true;
+
     let i = 0;
     ChapterListService.AllChapters().then((chaps: any) => {
       chaps.forEach((chap: Chapter) => {
@@ -207,7 +212,10 @@ export class SearchComponent implements OnInit {
   }
 
   close(){
-    this.callBack.emit('hide_bookmarks');
+    if (this.isMobile) {
+      Common.events.emit('NAV_GO_BACK');
+    }
+    this.callBack.emit('hide_search');
   }
 
   boldSearchString(str: string, search: string): string {
