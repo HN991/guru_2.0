@@ -17,7 +17,7 @@ export class ActivateService {
   static isActive = undefined;
 
   static activationList = [];
-  
+
   constructor(
     private localDBService: localDBService,
     public messageService: MessageService,

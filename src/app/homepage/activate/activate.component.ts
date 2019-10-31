@@ -85,8 +85,9 @@ export class ActivateComponent implements OnInit {
       case 'serial':
         this.webReq.serialActivation(window['product'], this.inputtxt.toUpperCase().replace(/-/g, '')).then((ret:any)=>{
           if (ret.status === true){
-            this.activateService.updateActivations().then(()=>{
+              this.activateService.updateActivations().then(()=>{
               AlertService.info('Success', 'Product Successfully Activated.');
+              Common.activationEvent.emit({'action' : 'ACTIVE', "value": true});
               this.dialogRef.close(true);
             });
           } else {
@@ -96,8 +97,17 @@ export class ActivateComponent implements OnInit {
 
         break;
       case 'dialog':
+        if (!this.mobileValidator("dialog", this.inputtxt.toUpperCase())){
+          AlertService.error('Invalid number', 'Invalid dialog number inserted.');
+          break;
+        }
       case 'mobitel':
-        this.webReq.purchase(window['product'], this.inputtxt.toUpperCase().replace(/-/g, ''), this.inputotp).then((ret:any)=>{
+        if (!this.mobileValidator("mobitel", this.inputtxt.toUpperCase())){
+          AlertService.error('Invalid number', 'Invalid mobitel number inserted.');
+          break;
+        }
+      case 'phone':
+        this.webReq.purchase(window['product'], this.inputtxt.toUpperCase(), this.inputotp).then((ret:any)=>{
           if (ret.status === true){
             if (ret.data == 'OTP'){
               this.modeInfo = ret.msg;
@@ -106,6 +116,7 @@ export class ActivateComponent implements OnInit {
             } else if (ret.data.product) {  // Activation success
               this.activateService.updateActivations().then(()=>{
                 AlertService.info('Success', 'Product Successfully Activated.');
+                Common.activationEvent.emit({'action' : 'ACTIVE', "value": true});
                 this.dialogRef.close(true);
               });
             }
@@ -119,6 +130,11 @@ export class ActivateComponent implements OnInit {
         AlertService.error('Opps!', 'Sorry. This method is not yet implemented.')
         break;
     }
+  }
+
+  mobileValidator(type, phone){
+    let _validators = {"dialog": /^07(7|6)\d{7}$/gi, "mobitel": /^07(0|1)\d{7}$/gi};
+    return ((new RegExp(_validators[type])).test(phone) == true);
   }
 
   otpChangeNumber(){
