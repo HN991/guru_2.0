@@ -17,6 +17,7 @@ import { MessageService} from '../services/message.service';
 import { LogginService } from '../services/loggin.service';
 import { AlertService } from '../services/alert/alert.service';
 import { Common } from '../services/common';
+import { environment } from '../../environments/environment';
 
 // import bodymovin from 'bodymovin';
 
@@ -58,6 +59,7 @@ export class HomeComponent implements AfterViewInit {
         Common.variables.selected_subject = value.s;
         window['mainHeaderTxt'] = messageService.get('num_'+value.g) + " " + this.messageService.get(Common.variables.selected_subject);
       }
+      Common.variables.path = `${Common.variables.selected_grade}_${environment.lang}_${Common.variables.selected_subject}`
 
       Common.events.emit('LOAD_CHAPTERS');
       this.chapterListService.loadChapterData().then(_=>{

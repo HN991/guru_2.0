@@ -25,7 +25,6 @@ import { HeaderComponent } from './components/header/header.component';
 import { LeftBarComponent } from './components/left-bar/left-bar.component';
 import { SidebarComponent } from './components/sidebar/sidebar.component';
 import { AddDialogComponent } from './components/bookmarks/service/add-dialog/add-dialog.component';
-import { DatatestComponent } from './datatest/datatest.component';
 import { TagsAddComponent } from './components/tags/service/tags-add-dialog/tags-add/tags-add.component';
 import { ItemListComponent } from './components/sidebar/item-list/item-list.component';
 import { HelpComponent } from './components/help/help.component';
@@ -136,7 +135,6 @@ import { AppRoutingModule } from './app-routing.module';
       HeaderComponent,
       SidebarComponent,
       AddDialogComponent,
-      DatatestComponent,
       TagsAddComponent,
       AlertDialogComponent,
       AlertProgressComponent,

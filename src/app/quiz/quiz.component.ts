@@ -131,7 +131,7 @@ export class QuizComponent implements OnInit, OnDestroy {
           if (les_id) { subPath +=  '/' + les_id; }
         }
 
-        this.data.path = 'assets/data/' + subPath + '/';
+        this.data.path = `assets/data/${Common.variables.path}/` + subPath + '/';
         this.startQuiz();
         this.updateResultView();
       });

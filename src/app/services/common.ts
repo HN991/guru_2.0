@@ -7,6 +7,7 @@ export class appVar {
   product_price:string
   selected_grade:string
   selected_subject:string
+  path:string
   data_root:string
   dbUrl:string
   isMobile:boolean
@@ -50,7 +51,7 @@ export class Common {
     if (Common.variables.data_root !== undefined) 
       return Common.variables.data_root + web_xpath + c_chapter + '/' + c_unit + '/' + c_lesson + '/' + img;
     else
-      return 'assets/data/' + c_chapter + '/' + c_unit + '/' + c_lesson + '/' + img;
+      return `assets/data/${Common.variables.path}/` + c_chapter + '/' + c_unit + '/' + c_lesson + '/' + img;
   }
 
   public getThumbnail(c_chapter, c_unit, c_lesson, page) {

@@ -66,7 +66,7 @@ export class CourseComponent implements OnInit {
         this.iconService.buildUnitIcon(this.data.icon);
 
         this.poster = false;
-        const poster_url = 'assets/data/' + this.data.id + '/poster.png';
+        const poster_url = `assets/data/${Common.variables.path}/` + this.data.id + '/poster.png';
         Common.isFileExist(this.http, poster_url).then(() => {
           this.poster = poster_url;
           this.changeRef.markForCheck();

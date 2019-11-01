@@ -8,7 +8,6 @@ import { Routes, RouterModule } from '@angular/router';
 // import { ProfileComponent }    from './pages/profile/profile.component';
 
 /* const routes: Routes = [
-  //{ path: 'data'      , component: DatatestComponent },
   //{ path: 'login'     , loadChildren: './user/user.module#UserModule'},
   //{ path: 'register'  , loadChildren: './user/user.register.module#UserRegisterModule' },
   { path: 'home'      , loadChildren: './homepage/homepage.module#HomepageModule' },

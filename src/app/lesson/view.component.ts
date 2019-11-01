@@ -209,8 +209,8 @@ export class ViewComponent implements AfterViewInit {
         // }
       }
 
-      this.tmpUrl = `${value.chapter}/${value.unit}/${les_id}/`;
-      this.path = `assets/data/${this.tmpUrl}`;
+      this.tmpUrl = `${Common.variables.path}/${value.chapter}/${value.unit}/${les_id}/`;
+      this.path = `assets/data/${Common.variables.path}/${this.tmpUrl}`;
     }));
   }
 
@@ -323,7 +323,7 @@ export class ViewComponent implements AfterViewInit {
         if (this.type == 'activities') {
           this.activityCount++;
           this.tmpUrl = `${this.c_chapter}/${this.c_unit}/${slide.lesson ? slide.lesson : this.c_lesson}/`;
-          this.path = `assets/data/${this.tmpUrl}`;
+          this.path = `assets/data/${Common.variables.path}/${this.tmpUrl}`;
         }
         this.currentModule = this.loadComponent(new ContentItem(html5Component, {path: this.path, url: this.path + slide.data.url, id: slide.data.id, call: slide.data.call}));
         let s = 0;
@@ -339,7 +339,7 @@ export class ViewComponent implements AfterViewInit {
         if (this.type == 'activities') {
           this.activityCount++;
           this.tmpUrl = `${this.c_chapter}/${this.c_unit}/${slide.lesson ? slide.lesson : this.c_lesson}/`;
-          this.path = `assets/data/${this.tmpUrl}`;
+          this.path = `assets/data/${Common.variables.path}/${this.tmpUrl}`;
         }
         this.currentModule = this.loadComponent(new ContentItem(InteractiveComponent,
           { data: slide.data,

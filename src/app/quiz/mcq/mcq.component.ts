@@ -45,7 +45,7 @@ export class MCQComponent {
     this.safeWrongStyle = this.sanitizer.bypassSecurityTrustStyle('background-color:red;');
   }
   ngOnInit() {
-    this.data.path = 'assets/data/' + this.data.chapterid + '_' + this.data.unitid + '_' + this.data.lessonid + '/';
+    this.data.path = `assets/data/${Common.variables.path}/` + this.data.chapterid + '_' + this.data.unitid + '_' + this.data.lessonid + '/';
 
     ChapterListService.getLessonById(this.data.chapterid, this.data.unitid, this.data.lessonid)
     .then(l => {
