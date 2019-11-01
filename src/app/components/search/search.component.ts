@@ -42,7 +42,7 @@ export class SearchComponent implements OnInit {
     private router: Router,
     private iconService: IconService,
   ) {
-    if (window['isMobile']) this.isMobile = true;
+    if (Common.variables.isMobile) this.isMobile = true;
 
     let i = 0;
     ChapterListService.AllChapters().then((chaps: any) => {

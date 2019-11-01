@@ -61,8 +61,8 @@ export class mainDB extends PouchDBService {
   init(){
     if (this._init_call_1) return this._init_call_1;
 
-    this.databaseName = window['grade'] + '_' + environment.lang + '_' + window['subject'];
-    this.local = 'assets/db/' + window['grade'] + "/" + this.databaseName;
+    this.databaseName = Common.variables.selected_grade + '_' + environment.lang + '_' + Common.variables.selected_subject;
+    this.local = 'assets/db/' + Common.variables.selected_grade + "/" + this.databaseName;
     this.json = ''; //'assets/chapters.json';
     this.unit_json = 'assets/chapter_';
     this.dbReadOnly = true;
@@ -486,7 +486,7 @@ export class ChapterListService {
 
   static AllChapters() {
     return new Promise((resolve, reject) => {
-      const dbname = window['grade'] + '_' + environment.lang + '_' + window['subject'];
+      const dbname = Common.variables.selected_grade + '_' + environment.lang + '_' + Common.variables.selected_subject;
       if (this._dbs[dbname] != undefined){
         this._db = this._dbs[dbname];
         this.common.set_settings('CHAPTERS', JSON.stringify(this._dbs));
@@ -662,7 +662,7 @@ export class ChapterListService {
 
         for (let i = 1; i <= 15; i++) {
           const CQBService = new ChapterQuestionBankService(this.http);
-          CQBService.initialize(window['subject'] + '_chap' + i + '_qb');
+          CQBService.initialize(Common.variables.selected_subject + '_chap' + i + '_qb');
           const ccx = CQBService.fetch().then(r => {
             // CQBService.close();
           })

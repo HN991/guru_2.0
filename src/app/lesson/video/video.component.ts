@@ -55,7 +55,7 @@ export class VideoComponent implements ContentComponentInterface, OnDestroy {
     private learningPointsService: LearningPointsService
     ) {
 
-    this.isMobile = window['isMobile'];
+    this.isMobile = Common.variables.isMobile;
 
     if (this.pageService.isFullscreen()) this.isFullscreen = true;
 
@@ -109,7 +109,7 @@ export class VideoComponent implements ContentComponentInterface, OnDestroy {
   ngOnInit() {
     this.error = false;
 
-    if (window['data_root'] !== undefined){
+    if (Common.variables.data_root !== undefined){
       this.poster = this.data.poster;
       this.sources = this.data.sources;
       this.changeRef.markForCheck();

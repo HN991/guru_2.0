@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, OnInit, AfterViewInit, ViewChild } from '@angular/core';
 import { MatDialogRef, MatCheckbox } from '@angular/material';
 import { MessageService} from '../../services/message.service';
+import { Common } from 'src/app/services/common';
 
 declare var body;
 @Component({
@@ -20,7 +21,7 @@ export class IntroComponent implements OnInit {
     public dialogRef: MatDialogRef<IntroComponent>,
     public messageService: MessageService
   ) {
-    if (window['isMobile']) {
+    if (Common.variables.isMobile) {
       this.isMobile = true;
       this.layout = 'column';
       this.image =  ''; //'intro-mobile'

@@ -84,7 +84,7 @@ export class HeaderComponent {
     public activateService: ActivateService,
     public messageService: MessageService) {
 
-    if (window['isMobile']) this.isMobile = true;
+    if (Common.variables.isMobile) this.isMobile = true;
     window['header'] = this;
     this.subscriptions.push(this.pageService.route.subscribe(val => {
       this.current_page = val;
@@ -116,9 +116,9 @@ export class HeaderComponent {
           this.c_chapter = Number(pdata[1]);
 
           this._mainDBService.getInstance().then(inst=>{
-            this.price = window['price'];
+            this.price = Common.variables.product_price;
             this.isActivated = this.isFree = Boolean(inst.free);
-            this.courseid = Number(window['product']);
+            this.courseid = Number(Common.variables.product);
             this.changeRef.markForCheck();
 
             if (!this.isFree)
@@ -291,7 +291,7 @@ export class HeaderComponent {
 
   showHelp() {
     const cmpdata = {width: 'auto', height: 'auto'};
-    if (window['isMobile']) {
+    if (Common.variables.isMobile) {
       cmpdata.width = '80vw';
     } else {
       cmpdata.height = '80vh';

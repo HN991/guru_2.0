@@ -108,7 +108,7 @@ export class LessoninfoComponent implements OnInit {
       this.product = Number(inst.product);
     }); */
 
-    this.product = Number(window['product']);
+    this.product = Number(Common.variables.product);
     
     this.subscriptions.push(Common.activationEvent.subscribe(data => {
       if (data.action == 'ACTIVE') this.isActivated = data.value;

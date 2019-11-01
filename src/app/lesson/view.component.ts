@@ -120,7 +120,7 @@ export class ViewComponent implements AfterViewInit {
       })
     );
 
-    this.web_xpath = window['grade'] + '_' + environment.lang + '_' + window['subject'] + "/";
+    this.web_xpath = Common.variables.selected_grade + '_' + environment.lang + '_' + Common.variables.selected_subject + "/";
 
     this.activiti_image = 'assets/images/activity_' + environment.envName + '.jpg';
 
@@ -309,8 +309,8 @@ export class ViewComponent implements AfterViewInit {
         const sources = [];
         slide.data.url.forEach(element => {
           const elem = Object.assign({}, element);
-          if (window['data_root'] !== undefined){
-            elem.src = window['data_root'] + this.web_xpath + this.tmpUrl + elem.src;
+          if (Common.variables.data_root !== undefined){
+            elem.src = Common.variables.data_root + this.web_xpath + this.tmpUrl + elem.src;
           } else {
             elem.src = this.path + elem.src;
           }

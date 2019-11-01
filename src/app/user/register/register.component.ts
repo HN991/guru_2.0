@@ -13,6 +13,7 @@ import { AlertService } from '../../services/alert/alert.service';
 import { MessageService } from '../../services/message.service';
 
 import { environment } from '../../../environments/environment';
+import { Common } from 'src/app/services/common';
 
 @Component({
   selector: 'app-register',
@@ -70,7 +71,7 @@ export class RegisterComponent implements OnInit {
       this.unameerr = MessageService.get('username_error');
       if (this.loader) { this.loader.close(); }
     } else {
-      const url = window['dbUrl'] + 'userdb-' + this.hexencode(uname);
+      const url = Common.variables.dbUrl + 'userdb-' + this.hexencode(uname);
       const db = new Pouch(url, { skip_setup: true });
       db.info()
       .then(() => {

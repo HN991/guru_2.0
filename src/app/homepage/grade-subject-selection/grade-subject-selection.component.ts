@@ -55,7 +55,7 @@ export class GradeSubjectSelectionComponent implements OnInit {
               public messageService: MessageService,
               private webreq: WebreqService,
              ) {
-    if (window['isMobile']) this.isMobile = true;
+    if (Common.variables.isMobile) this.isMobile = true;
     // this._location.back();
   }
 
@@ -94,8 +94,8 @@ export class GradeSubjectSelectionComponent implements OnInit {
     this.selectedGrade = grade.meta.id;
 
     AppDefaultsService.selected_grade = this.selectedGrade;
-    window['product'] = grade.id;
-    window['price'] = grade.price;
+    Common.variables.product = grade.id;
+    Common.variables.product_price = grade.price;
 
     this.userService.set_settings('last_selected_product', grade.id);
     this.userService.set_settings('last_selected_price', grade.price);

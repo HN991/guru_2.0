@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { PouchDBService } from './pouchdbservice.service';
 import { environment } from '../../environments/environment';
 import { HttpClient } from '@angular/common/http';
+import { Common } from './common';
 
 export class Question {
   _id: string;
@@ -41,7 +42,7 @@ export class ChapterQuestionBankService extends PouchDBService {
   }
 
   public initialize(dbname: string) {
-    this.databaseName = window['grade'] + '_' + environment.lang + '_' + dbname;
+    this.databaseName = Common.variables.selected_grade + '_' + environment.lang + '_' + dbname;
     this.dbReadOnly = true;
     this.local = 'assets/db/' + this.databaseName;
     this.init();

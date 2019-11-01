@@ -71,7 +71,7 @@ export class NotebookComponent {
             suffix: '.min'          // This will make Tiny load minified versions of all its assets
         });
 
-        this.isMobile = window['isMobile'];
+        this.isMobile = Common.variables.isMobile;
 
         this.editorInit = {
             //plugins: 'lists advlist link paste table',

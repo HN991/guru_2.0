@@ -49,7 +49,7 @@ export class ActivateComponent implements OnInit {
     private webReq: WebreqService,
     private localDBService: localDBService,
   ) {
-    if (window['isMobile']) this.isMobile = true;
+    if (Common.variables.isMobile) this.isMobile = true;
   }
 
   ngOnInit() {
@@ -83,7 +83,7 @@ export class ActivateComponent implements OnInit {
   activate(){
     switch (this.selectedMode) {
       case 'serial':
-        this.webReq.serialActivation(window['product'], this.inputtxt.toUpperCase().replace(/-/g, '')).then((ret:any)=>{
+        this.webReq.serialActivation(Common.variables.product, this.inputtxt.toUpperCase().replace(/-/g, '')).then((ret:any)=>{
           if (ret.status === true){
               this.activateService.updateActivations().then(()=>{
               AlertService.info('Success', 'Product Successfully Activated.');
@@ -107,7 +107,7 @@ export class ActivateComponent implements OnInit {
           break;
         }
       case 'phone':
-        this.webReq.purchase(window['product'], this.inputtxt.toUpperCase(), this.inputotp).then((ret:any)=>{
+        this.webReq.purchase(Common.variables.product, this.inputtxt.toUpperCase(), this.inputotp).then((ret:any)=>{
           if (ret.status === true){
             if (ret.data == 'OTP'){
               this.modeInfo = ret.msg;

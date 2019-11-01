@@ -11,6 +11,7 @@ const Pouch: PouchDB.Static = (PouchDB as any).default;
 Pouch.plugin(require('pouchdb-authentication'));
 
 import { MessageService } from './message.service';
+import { Common } from './common';
 
 
 
@@ -95,7 +96,7 @@ export class LogginService {
         password: credentials[1]
       }
     }
-    const _authDB: any = new Pouch(window['dbUrl'] + '_users');
+    const _authDB: any = new Pouch(Common.variables.dbUrl + '_users');
     return new Promise<any>((resolve, reject) => {
       _authDB.login(credentials.username, credentials.password)
       .then(response => {
@@ -117,7 +118,7 @@ export class LogginService {
   constructor() {
     LogginService._isLogged = false;
     LogginService._isLoggedGuest = false;
-    this.authDB = new Pouch(window['dbUrl'] + '_users') as any;
+    this.authDB = new Pouch(Common.variables.dbUrl + '_users') as any;
   }
 
   // public static softLogout(){
@@ -326,7 +327,7 @@ export class LogginService {
   }
 
   public validateUsername(uname) {
-    const dbname = new Pouch(window['dbUrl'] + LogginService.databaseName, {skip_setup: true});
+    const dbname = new Pouch(Common.variables.dbUrl + LogginService.databaseName, {skip_setup: true});
       return new Promise<any>((resolve, reject) => {
         dbname.allDocs().then(data => {
         console.log(data);
@@ -359,7 +360,7 @@ export class LogginService {
 
   private pushGuestToNewUser(username) {
     const guestdb = new Pouch('user_guest', {skip_setup: true});
-    const newUserdb = new Pouch(window['dbUrl'] + 'user_' + username);
+    const newUserdb = new Pouch(Common.variables.dbUrl + 'user_' + username);
     guestdb.allDocs({include_docs: true})
     .then( ret => {
       newUserdb.put(ret.rows).then( r => {

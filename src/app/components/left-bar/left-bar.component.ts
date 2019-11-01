@@ -9,6 +9,7 @@ import { DomSanitizer } from '@angular/platform-browser';
 import { HelpComponent } from '../help/help.component';
 import { IconService } from '../../services/icon.service';
 import {LogginService, User} from '../../services/loggin.service';
+import { Common } from 'src/app/services/common';
 
 @Component({
   selector: 'app-left-bar',
@@ -33,7 +34,7 @@ export class LeftBarComponent implements OnInit {
     public sanitizer: DomSanitizer,
     private changeRef: ChangeDetectorRef,
     public messageService: MessageService) {
-      if (window['isMobile']) this.isMobile = true;
+      if (Common.variables.isMobile) this.isMobile = true;
       this.iconService.addSvgIcon('tb_notebookfill', 'assets/icons/tb_notebookfill.svg');
 
 
@@ -99,7 +100,7 @@ export class LeftBarComponent implements OnInit {
 
   showHelp() {
     const cmpdata = {width: 'auto', height: 'auto'};
-    if (window['isMobile']) {
+    if (Common.variables.isMobile) {
       cmpdata.width = '80vw';
     } else {
       cmpdata.height = '80vh';

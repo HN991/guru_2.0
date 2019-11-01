@@ -8,6 +8,7 @@ import * as PouchDBLoad from 'pouchdb-load';
 const Pouch: PouchDB.Static = (PouchDB as any).default;
 
 import { environment } from '../../environments/environment';
+import { Common } from './common';
 
 @Injectable()
 export class PouchDBService {
@@ -192,11 +193,11 @@ export class PouchDBService {
 
         this._init_call = new Promise((resolve, reject) => {
             this._init().then(()=>{
-                this.sync(window['dbUrl'] + this.databaseName);
+                this.sync(Common.variables.dbUrl + this.databaseName);
                 this.loaded = true;
                 resolve(true);
             }).catch((error)=>{
-                this.sync(window['dbUrl'] + this.databaseName).then(()=>{
+                this.sync(Common.variables.dbUrl + this.databaseName).then(()=>{
                     this.loaded = true;
                     resolve(true);
                 }).catch(()=>{
@@ -320,7 +321,7 @@ export class PouchDBService {
     }
 
     public guestUserSync() {
-        const userdbguest = Pouch.replicate('userdb-guest', window['dbUrl'] + this.databaseName, {
+        const userdbguest = Pouch.replicate('userdb-guest', Common.variables.dbUrl + this.databaseName, {
             live: true
            }).on('complete', function(info) {
                // console.log('Userdb replication finish',info);

@@ -17,6 +17,7 @@ import { AlertService } from '../services/alert/alert.service';
 import { MessageService} from '../services/message.service';
 import { environment } from '../../environments/environment';
 import { OverlayNotpadService } from '../services/overlay-notpad.service';
+import { Common } from '../services/common';
 
 declare const device;
 declare const cordova;
@@ -159,7 +160,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
         //setTimeout(() => { this.startComponent(); }, 400);
       }));
 
-      if (window['isMobile'] && window['cordova'] == true) {
+      if (Common.variables.isMobile && window['cordova'] == true) {
         console.log(device.platform);
         switch (device.platform) {
             case 'Android':
@@ -309,7 +310,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
 
     this.subscriptions.push(this.pageService.common.subscribe((ev: any) => {
       if (ev.type == 'share') {
-        if (!window['isMobile']) {
+        if (!Common.variables.isMobile) {
           window.open(this.imgURL, '_blank');
         } else {
           this.downloadFileToMobile(this.imgURL);
@@ -490,9 +491,9 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
       this.changeRef.markForCheck();
     }
 
-    this.web_xpath = window['data_root'] + window['grade'] + '_' + environment.lang + '_' + window['subject'] + "/";
+    this.web_xpath = Common.variables.data_root + Common.variables.selected_grade + '_' + environment.lang + '_' + Common.variables.selected_subject + "/";
 
-    this.img.src = this.imgURL =  (window['data_root'] !== undefined ? this.web_xpath : 'assets/') + url;
+    this.img.src = this.imgURL =  (Common.variables.data_root !== undefined ? this.web_xpath : 'assets/') + url;
 
     if (this.type == TextbookComponent.TEXTBOOK) {
       this.createBreadCrumb(this.messageService.get('text_book'));

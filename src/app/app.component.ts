@@ -134,7 +134,7 @@ export class AppComponent implements OnInit, AfterViewInit {
     ) {
     console.log(this.router)
 
-    if (window['isMobile']) this.isMobile = true;
+    if (Common.variables.isMobile) this.isMobile = true;
 
     this.appLoading = true;
     this.userLoggerd = false;
@@ -142,11 +142,15 @@ export class AppComponent implements OnInit, AfterViewInit {
     this.start_time = (new Date()).getTime();
     console.info('Starting');
 
+    Common.variables.data_root = window['data_root']
+    Common.variables.isMobile = window['isMobile']
+    Common.variables.dbUrl = window['dbUrl']
+    Common.variables.product = userservice.get_settings('last_selected_product');
+    Common.variables.product_price = userservice.get_settings('last_selected_price');
+    
     AppDefaultsService.selected_grade = userservice.get_settings('last_selected_grade');
     AppDefaultsService.selected_subject = userservice.get_settings('last_selected_subject');
-    window['product'] = userservice.get_settings('last_selected_product');
-    window['price'] = userservice.get_settings('last_selected_price');
-
+    
     this.subscriptions.push(this.router.events.subscribe(data => {
       if (data instanceof NavigationStart) {
         //if (this.pageLodingProgress == undefined) this.pageLodingProgress = AlertService.showProgress();
@@ -220,10 +224,10 @@ export class AppComponent implements OnInit, AfterViewInit {
 
   activate() {
     const dialogRef = this.dialog.open(ActivateComponent, {width: '50vw'});
-    dialogRef.componentInstance.chapter = window['product'];
+    dialogRef.componentInstance.chapter =   Common.variables.product;
     dialogRef.componentInstance.name = window['mainHeaderTxt'];
     dialogRef.componentInstance.description = window['mainHeaderTxt'];
-    dialogRef.componentInstance.price = window['price'];
+    dialogRef.componentInstance.price = Common.variables.product_price;
 
     const ds = dialogRef.afterClosed().subscribe((ret: any) => {
       //this.isActivated = ret;
@@ -333,7 +337,7 @@ export class AppComponent implements OnInit, AfterViewInit {
         nav = ['home', AppDefaultsService.selected_grade, AppDefaultsService.selected_subject];
       }
       this.router.navigate(nav).then(r => {
-        /* if ( window['isMobile'] ){
+        /* if ( Common.variables.isMobile ){
           setTimeout(() => {
             this.headerCallBack('switchView');
           }, 500);
@@ -345,7 +349,7 @@ export class AppComponent implements OnInit, AfterViewInit {
   chapterInits() {
     if (this.chaptreCount == this.cChap) { return; }
     const CQBService = new ChapterQuestionBankService(this.http);
-    CQBService.initialize( window['subject'] + '_chap' + this.cChap + '_qb');
+    CQBService.initialize( Common.variables.selected_subject + '_chap' + this.cChap + '_qb');
     CQBService.fetch().then(r => {
       this.cChap++;
       setTimeout(() => {
@@ -406,13 +410,13 @@ export class AppComponent implements OnInit, AfterViewInit {
             }
             this.router.navigate(nav);
           }
-          /* if (this.sidenav && !window['isMobile']) {
+          /* if (this.sidenav && !Common.variables.isMobile) {
             if (val == '' || val == 'home' || val == 'chapter' || val == 'unit' ) {
               //this.sidenav.open();
             } else {
               this.sidenav.close();
             }
-          } else if (this.sidenav && window['isMobile']) { this.sidenav.close(); } */
+          } else if (this.sidenav && Common.variables.isMobile) { this.sidenav.close(); } */
 
           this.ngOnChanges();
           if (val != 'lesson') { this.pageService.setFullscreen(false); }

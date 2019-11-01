@@ -52,11 +52,11 @@ export class HomeComponent implements AfterViewInit {
 
     this.subscriptions.push(this.route.params.subscribe((value: Params) => {
       if (value.g){
-        window['grade'] = `g${value.g}`
+        Common.variables.selected_grade = `g${value.g}`
       }
       if (value.s){
-        window['subject'] = value.s;
-        window['mainHeaderTxt'] = messageService.get('num_'+value.g) + " " + this.messageService.get(window['subject']);
+        Common.variables.selected_subject = value.s;
+        window['mainHeaderTxt'] = messageService.get('num_'+value.g) + " " + this.messageService.get(Common.variables.selected_subject);
       }
 
       Common.events.emit('LOAD_CHAPTERS');
@@ -91,11 +91,11 @@ export class HomeComponent implements AfterViewInit {
 
   ngAfterViewInit() {
     //setTimeout(() => {
-      this.view = true; //window['isMobile'];
+      this.view = true; //Common.variables.isMobile;
       //this.changeDetectorRef.markForCheck();
 
       /* this.video.nativeElement.addEventListener('loadeddata', () => {
-        if (!window['isMobile']) this.video.nativeElement.style.display = 'block';
+        if (!Common.variables.isMobile) this.video.nativeElement.style.display = 'block';
       }, false); */
 
       this.pageService.updatePageTitle(window['mainHeaderTxt']);
@@ -123,7 +123,7 @@ export class HomeComponent implements AfterViewInit {
   showDialog(doc = undefined) {
     /* setTimeout(() => {
       const cmpdata = {width: 'auto', height: 'auto', panelClass: 'app-intro-dialog'};
-      if (window['isMobile']) {
+      if (Common.variables.isMobile) {
         cmpdata.height = '80vh';
       } else {
         cmpdata.width = '67vw';

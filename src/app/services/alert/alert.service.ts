@@ -1,6 +1,7 @@
 import { Injectable, Component, OnInit } from '@angular/core';
 import { MatDialog, MatDialogRef } from '@angular/material';
 import { MessageService } from '../../services/message.service';
+import { Common } from '../common';
 
 @Injectable()
 export class AlertService {
@@ -38,7 +39,7 @@ export class AlertService {
 
   private static popup(title: string, message: string, icon: string = 'info', buttons: Array<string> = [AlertService.BTN_OK, AlertService.BTN_CANCEL]) {
     return new Promise((resolve, reject) => {
-      const dialogRef = this.dialog.open(AlertDialogComponent, { width: window['isMobile'] ? '80vw' : '40vw' });
+      const dialogRef = this.dialog.open(AlertDialogComponent, { width: Common.variables.isMobile ? '80vw' : '40vw' });
       dialogRef.componentInstance.title = title;
       dialogRef.componentInstance.message = message;
       dialogRef.componentInstance.icon = icon;

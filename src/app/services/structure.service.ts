@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { PouchDBService } from './pouchdbservice.service';
 import { environment } from '../../environments/environment';
 import { HttpClient } from '@angular/common/http';
+import { Common } from './common';
 
 
 export class Chapter {
@@ -25,7 +26,7 @@ export class StructureService extends PouchDBService {
 
   constructor(public http: HttpClient) {
     super(http);
-    this.databaseName = window['grade'] + '_' + environment.lang + '_' + window['subject'];
+    this.databaseName = Common.variables.selected_grade + '_' + environment.lang + '_' + Common.variables.selected_subject;
     this.local = 'assets/db/' + this.databaseName;
     this.dbReadOnly = true;
   }

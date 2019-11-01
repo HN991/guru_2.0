@@ -14,6 +14,7 @@ import { Chapter } from '../models/chapter.model';
 import { MessageService } from '../services/message.service';
 import { GamificationInfoComponent } from '../components/gamification-info/gamification-info.component';
 import { CommonUserSettingsService } from '../services/common-user-settings.service';
+import { Common } from '../services/common';
 @Component({
   selector: 'app-profile',
   templateUrl: './profile.component.html',
@@ -132,7 +133,7 @@ export class ProfileComponent implements OnInit {
     private renderer: Renderer2,
     public messageService: MessageService
   ) {
-    if (window['isMobile']) {
+    if (Common.variables.isMobile) {
       this.isMobile = true;
     }
     /* ChapterListService.AllChapters().then((chaps: Chapter[]) => {

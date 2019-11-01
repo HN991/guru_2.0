@@ -10,6 +10,7 @@ Pouch.plugin(find);
 
 import { environment } from '../../environments/environment';
 import { HttpClient } from '@angular/common/http';
+import { Common } from './common';
 
 
 @Injectable()
@@ -26,7 +27,7 @@ export class InteractiveDBService extends PouchDBService {
   }
 
   private _reinit(){
-    this.databaseName = window['grade'] + '_' + environment.lang + '_' + window['subject'] + '_interactive';
+    this.databaseName = Common.variables.selected_grade + '_' + environment.lang + '_' + Common.variables.selected_subject + '_interactive';
     this.local = 'assets/db/' + this.databaseName;
     this.dbReadOnly = true;
     this.init();

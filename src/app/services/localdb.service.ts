@@ -3,6 +3,7 @@ import { AppDefaultsService } from './app-defaults.service';
 import { environment } from '../../environments/environment';
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { Common } from './common';
 
 
 export class localDB extends PouchDBService {
@@ -13,7 +14,7 @@ export class localDB extends PouchDBService {
   constructor(public http: HttpClient) {
     super(http);
     //localDB._http = http;
-    this.databaseName = window['grade'] + '_' + environment.lang + '_' + window['subject'];
+    this.databaseName = Common.variables.selected_grade + '_' + environment.lang + '_' + Common.variables.selected_subject;
     this.dbReadOnly = false;
     this.init();
   }
