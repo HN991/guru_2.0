@@ -281,13 +281,14 @@
     height: auto !important;
     position: relative !important;
     overflow: auto !important;
-     .selecting_grade{
-       .gradebtn_set{
-         .btnSet{
-           height: auto !important;
-         }
-       }
-     }
+    padding: 20px 0 0 !important;
+    .selecting_grade {
+      .gradebtn_set {
+        .btnSet {
+          height: auto !important;
+        }
+      }
+    }
   }
 }
 

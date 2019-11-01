@@ -185,6 +185,17 @@ app-activate {
   }
 }
 
+@media only screen and (max-width: 600px) {
+  .activation-modal {
+    .pay-btnDiv {
+      .quik-mode-btn {
+        min-width: 85px;
+        padding: 0;
+      }
+    }
+  }
+}
+
 @media only screen and (max-width: 460px) {
   .mobile_flexRemove {
     flex-direction: column !important;
