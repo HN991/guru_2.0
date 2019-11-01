@@ -91,9 +91,9 @@ then
     echo -e "\e[1m\e[36m Copy Supporting images \e[0m";
     # copy support images
     cp "build_support/${theme}/${grade}.png" "src/assets/images/login-bg.png"
-    cp "build_support/${theme}/${grade}-main-back.jpg" "src/assets/images/main-back.jpg"
+    #cp "build_support/${theme}/${grade}-main-back.jpg" "src/assets/images/main-back.jpg"
     cp "build_support/${theme}/lesson_end_bg.jpg" "src/assets/images/"
-    cp "build_support/${theme}/login-main-background.png" "src/assets/images/"
+    #cp "build_support/${theme}/login-main-background.png" "src/assets/images/"
     cp "build_support/${theme}/main_bg.png" "src/assets/images/"
 
     echo -e "\e[1m\e[36m Building angular \e[0m";
