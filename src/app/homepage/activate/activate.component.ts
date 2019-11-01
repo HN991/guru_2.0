@@ -97,12 +97,12 @@ export class ActivateComponent implements OnInit {
 
         break;
       case 'dialog':
-        if (!this.mobileValidator("dialog", this.inputtxt.toUpperCase())){
+        if (this.selectedMode == 'dialog' && !this.mobileValidator("dialog", this.inputtxt.toUpperCase())){
           AlertService.error('Invalid number', 'Invalid dialog number inserted.');
           break;
         }
       case 'mobitel':
-        if (!this.mobileValidator("mobitel", this.inputtxt.toUpperCase())){
+        if (this.selectedMode == 'mobitel' && !this.mobileValidator("mobitel", this.inputtxt.toUpperCase())){
           AlertService.error('Invalid number', 'Invalid mobitel number inserted.');
           break;
         }
@@ -133,8 +133,9 @@ export class ActivateComponent implements OnInit {
   }
 
   mobileValidator(type, phone){
-    let _validators = {"dialog": /^07(7|6)\d{7}$/gi, "mobitel": /^07(0|1)\d{7}$/gi};
-    return ((new RegExp(_validators[type])).test(phone) == true);
+    const _validators = {"dialog": /^07(7|6)\d{7}$/gi, "mobitel": /^07(0|1)\d{7}$/gi};
+    const reg = new RegExp(_validators[type]);
+    return reg.test(phone) == true;
   }
 
   otpChangeNumber(){
