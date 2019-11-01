@@ -144,6 +144,8 @@ export class AppComponent implements OnInit, AfterViewInit {
 
     AppDefaultsService.selected_grade = userservice.get_settings('last_selected_grade');
     AppDefaultsService.selected_subject = userservice.get_settings('last_selected_subject');
+    window['product'] = userservice.get_settings('last_selected_product');
+    window['price'] = userservice.get_settings('last_selected_price');
 
     this.subscriptions.push(this.router.events.subscribe(data => {
       if (data instanceof NavigationStart) {
@@ -181,7 +183,9 @@ export class AppComponent implements OnInit, AfterViewInit {
         this.afterLogin();
       } else if (ev.action === LogginService.EVENT_LOGOUT) {
         this.userLoggerd = false;
+        this.userservice.remove_settings('token');
         this.progress.close();
+        this.changeDetectorRef.markForCheck();
         this.router.navigate(['login']);
       }
     }));

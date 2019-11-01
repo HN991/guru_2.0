@@ -53,6 +53,12 @@
         <!--<span *ngIf="isMobile">{{messageService.get('my_profile')}}</span>-->
       <!--</button>-->
 
+
+      <button class="mobile_leftButton" mat-icon-button (click)="logout()" tapSound="lesson" matTooltip="{{messageService.get('logout')}}" matTooltipPosition="left">
+        <mat-icon class="primary-color left-icon">power_settings_new</mat-icon>
+        <span *ngIf="isMobile">{{messageService.get('logout')}}</span>
+      </button>
+
     </div>
 
   </mat-toolbar-row>

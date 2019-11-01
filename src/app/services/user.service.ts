@@ -15,4 +15,8 @@ export class UserService {
   public set_settings(key, value){
     this.storage.set(key, value);
   }
+
+  public remove_settings(key){
+    this.storage.remove(key);
+  }
 }

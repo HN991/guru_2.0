@@ -82,6 +82,10 @@ export class LeftBarComponent implements OnInit {
     this.callBack.emit('show_tags');
   }
 
+  logout() {
+    LogginService.loginEvent.emit({action: LogginService.EVENT_LOGOUT, value: true});
+  }
+
   userprofile() {
     // this.callBack.emit("menu_settings");
     this.router.navigate(['profile']);

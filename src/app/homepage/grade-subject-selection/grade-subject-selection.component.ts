@@ -97,6 +97,8 @@ export class GradeSubjectSelectionComponent implements OnInit {
     window['product'] = grade.id;
     window['price'] = grade.price;
 
+    this.userService.set_settings('last_selected_product', grade.id);
+    this.userService.set_settings('last_selected_price', grade.price);
     this.userService.set_settings('last_selected_grade', AppDefaultsService.selected_grade);
     this.subjects = grade.meta.subjects;
   }
