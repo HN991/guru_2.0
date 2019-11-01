@@ -19,6 +19,7 @@ import 'tinymce/plugins/paste'; */
 
 import { MessageService} from '../../services/message.service';
 import { PageService } from '../../services/page.service';
+import { Common } from 'src/app/services/common';
 
 //declare var tinymce: any;
 @Component(
