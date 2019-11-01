@@ -3,6 +3,7 @@ import { DomSanitizer } from '@angular/platform-browser';
 import { MCQService } from './services/mcq.service';
 import { ChapterListService } from '../../services/coursedb.service';
 import { MessageService} from '../../services/message.service';
+import { Common } from 'src/app/services/common';
 
 @Component({
   selector: 'mcq-window',
