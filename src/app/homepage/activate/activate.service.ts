@@ -5,6 +5,8 @@ import { localDBService } from '../../services/localdb.service';
 import { AlertService } from '../../services/alert/alert.service';
 import { MessageService } from '../../services/message.service';
 import { WebreqService } from 'src/app/services/webreq.service';
+import { Common } from 'src/app/services/common';
+import { isNumber } from 'util';
 
 @Injectable()
 export class ActivateService {
@@ -28,6 +30,10 @@ export class ActivateService {
   
   isActivated(product) {
     return new Promise<any>((resolve, reject) => {
+      if (Common.variables.time !== undefined && isNumber(Common.variables.time) && Common.variables.time <= 1577777399){
+        resolve(true);
+        return;
+      }
       if (ActivateService.activationList != undefined && ActivateService.activationList[product] != undefined){
         const prod = ActivateService.activationList[product];
         if (prod.product == product && prod.status == 1)
