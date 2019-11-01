@@ -134,8 +134,6 @@ export class AppComponent implements OnInit, AfterViewInit {
     ) {
     console.log(this.router)
 
-    if (Common.variables.isMobile) this.isMobile = true;
-
     this.appLoading = true;
     this.userLoggerd = false;
     // LogginService.softLogout();
@@ -150,6 +148,8 @@ export class AppComponent implements OnInit, AfterViewInit {
     
     AppDefaultsService.selected_grade = userservice.get_settings('last_selected_grade');
     AppDefaultsService.selected_subject = userservice.get_settings('last_selected_subject');
+
+    if (Common.variables.isMobile) this.isMobile = true;
     
     this.subscriptions.push(this.router.events.subscribe(data => {
       if (data instanceof NavigationStart) {
