@@ -8,6 +8,7 @@ import { WebreqService } from '../../services/webreq.service';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Md5 } from 'ts-md5/dist/md5';
 import { UserService } from '../../services/user.service';
+import { Common } from 'src/app/services/common';
 
 @Component({
   selector: 'app-login',
@@ -66,6 +67,8 @@ export class LoginComponent implements OnInit {
       if (res.status){
         this.userservice.set_settings('token', res.data);
         this.webreq.setToken(res.data);
+
+        Common.variables.time = Number(res.msg);
 
         this.webreq.get_user_settings().then((res:any)=>{
           LogginService.guruLogin(res);

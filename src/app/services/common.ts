@@ -11,6 +11,7 @@ export class appVar {
   data_root:string
   dbUrl:string
   isMobile:boolean
+  time:number
 }
 
 export class Common {

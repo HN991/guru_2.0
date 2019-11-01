@@ -33,7 +33,7 @@ import { MatDialog } from '@angular/material';
 
 import { ActivateComponent } from './homepage/activate/activate.component';
 import { UserService } from './services/user.service';
-import { WebreqService } from './services/webreq.service';
+import { WebreqService, webReturn } from './services/webreq.service';
 
 const Pouch: PouchDB.Static = (PouchDB as any).default;
 
@@ -250,8 +250,9 @@ export class AppComponent implements OnInit, AfterViewInit {
       const token = this.userservice.get_settings('token');
       if (token){
         this.webreq.setToken(token);
-        this.webreq.validateToken(token).then((r2:any)=>{
+        this.webreq.validateToken(token).then((r2:webReturn)=>{
           if (r2.status == true){
+            Common.variables.time = Number(r2.msg);
             this.webreq.get_user_settings().then((res:any)=>{
               LogginService.guruLogin(res);
             }).catch(()=>{
