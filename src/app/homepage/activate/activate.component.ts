@@ -149,10 +149,12 @@ export class ActivateComponent implements OnInit {
   }
 
   formatSerial(ev) {
-    const text = ev.target.value.toUpperCase().replace(/-/g, '');
-    const t = text.match(/.{1,4}/g);
-    const x = t.join('-', t);
-    this.inputtxt = x;
+    if (this.selectedMode == 'serial'){
+      const text = ev.target.value.toUpperCase().replace(/-/g, '');
+      const t = text.match(/.{1,4}/g);
+      const x = t.join('-', t);
+      this.inputtxt = x;
+    }
   }
 
   /* tryActivationSMS() {
