@@ -36,7 +36,7 @@ export class Common {
     return new Promise<any>((resolve, reject) => {
       http.get(file, {responseType: 'arraybuffer'}).toPromise().then(r => resolve(true)).catch(e => {
         console.log(e);
-        rejecCommon.variables.data_root
+        reject(e);
       });
     });
   }
