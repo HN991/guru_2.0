@@ -19,15 +19,15 @@ access_origin='*'
 cachepath="cordova/platforms/android/app/src/main/assets/www";
 path="cordova/www";
 
-rel_path="platforms/android/app/build/outputs/apk/"
+rel_path="platforms/android/app/build/outputs/apk"
 rel="${rel_path}/release"
 relfile="app-release-unsigned.apk"
 relApkFile="guru_2.0.apk"
 
 echo -e "\e[1m\e[92m Reseting app cache \e[0m";
 # reseting app cache
-rm $cachepath/* -rf
-rm $path/* -rf
+rm -rf $cachepath/*
+rm -rf $path/*
 
 rsync -ravz "dist/" "${path}/"
 #rsync -ravz --exclude="/shortnotes" "${data_dest}/" "${path}/assets/"
@@ -49,9 +49,9 @@ then
 else
     cordova build android --release --prod
     jarsigner -verbose -sigalg SHA1withRSA -digestalg SHA1 -keystore ${keystore} -storetype pkcs12 -storepass ${storepass} -keypass ${keypass} -tsa http://timestamp.digicert.com ${rel}/${relfile} ${alias}
-    zipalign -v 4 ${rel}/${relfile} ${rel}/${relApkFile}
+    echo "zipalign -v 4 ${rel}/${relfile} ${rel}/${relApkFile}"
     echo "cordova/${rel}/${relApkFile}"
-    adb install ${rel}/${relApkFile}
+    # adb install ${rel}/${relApkFile}
 fi
 
 cd ..

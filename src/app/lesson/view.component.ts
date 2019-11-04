@@ -320,14 +320,15 @@ export class ViewComponent implements AfterViewInit {
         break;
       case 'activity':
         console.log(slide);
+        if (Common.variables.data_root !== undefined){
+          this.path = `${Common.variables.data_root}${this.tmpUrl}`;
+        } else {
+          this.path = `assets/data/${Common.variables.path}/${this.tmpUrl}`;
+        }
         if (this.type == 'activities') {
           this.activityCount++;
           this.tmpUrl = `${this.c_chapter}/${this.c_unit}/${slide.lesson ? slide.lesson : this.c_lesson}/`;
-          if (Common.variables.data_root !== undefined){
-            this.path = `${Common.variables.data_root}${Common.variables.path}/${this.tmpUrl}`;
-          } else {
-            this.path = `assets/data/${Common.variables.path}/${this.tmpUrl}`;
-          }
+          this.path = `${Common.variables.data_root}${Common.variables.path}/${this.tmpUrl}`;
         }
         this.currentModule = this.loadComponent(new ContentItem(html5Component, {path: this.path, url: this.path + slide.data.url, id: slide.data.id, call: slide.data.call}));
         let s = 0;
