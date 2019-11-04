@@ -69,7 +69,6 @@ admin
 cordova/platforms
 cordova/plugins
 cordova/node_modules
-cordova/resources
 cordova/www
 
 *-win32-x64/*
