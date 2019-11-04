@@ -99,19 +99,19 @@ then
     echo -e "\e[1m\e[36m Building angular \e[0m";
     if [ "${debug}" = "true" ]
     then
-        node --max_old_space_size=8192 node_modules/@angular/cli/bin/ng build --i18nFile=lang/${lang}.xtb --i18nFormat=xtb --i18nLocale=${lang} --configuration=${lang} --base-href=./ --output-path=dist_${grade}_${lang}_${theme} --build-optimizer=false --aot=false
+        node --max_old_space_size=8192 node_modules/@angular/cli/bin/ng build --i18nFile=lang/${lang}.xtb --i18nFormat=xtb --i18nLocale=${lang} --configuration=${lang} --base-href=./ --output-path=dist --build-optimizer=false --aot=false
     else
-        node --max_old_space_size=8192 node_modules/@angular/cli/bin/ng build --i18nFile=lang/${lang}.xtb --i18nFormat=xtb --i18nLocale=${lang} --configuration=${lang} --base-href=./ --output-path=dist_${grade}_${lang}_${theme} --build-optimizer=false --prod=true --aot=false # --aot=true 
+        node --max_old_space_size=8192 node_modules/@angular/cli/bin/ng build --i18nFile=lang/${lang}.xtb --i18nFormat=xtb --i18nLocale=${lang} --configuration=${lang} --base-href=./ --output-path=dist --build-optimizer=false --prod=true --aot=false # --aot=true 
     fi
 fi
 
 y='type="text/javascript"'
 
 x='type="module"'
-sed -i -e 's|'$x'|'$y'|g' "dist_${grade}_${lang}_${theme}/index.html"
+sed -i -e 's|'$x'|'$y'|g' "dist/index.html"
 
 x='nomodule'
-sed -i -e 's|'$x'|'$y'|g' "dist_${grade}_${lang}_${theme}/index.html"
+sed -i -e 's|'$x'|'$y'|g' "dist/index.html"
 
 if [ "${make_windows}" = "true" ]
 then
@@ -126,7 +126,7 @@ then
     xdist="${dest_win}/resources/app/dist/"
 
     rm -rf "${xdist}*"
-    cp -r "dist_${grade}_${lang}_${theme}/"* "${xdist}/"
+    cp -r "dist/"* "${xdist}/"
     cp -r "${data_dest}/data" "${xdist}/assets/"
     cp -r "${data_dest}/question" "${xdist}/assets/"
     cp -r "${data_dest}/shortnotes" "${xdist}/assets/"
@@ -148,7 +148,7 @@ then
     xdist="${dest_linux}/resources/app/dist/"
 
     rm -rf "${xdist}*"
-    cp -r "dist_${grade}_${lang}_${theme}/"* "${xdist}/"
+    cp -r "dist/"* "${xdist}/"
     cp -r "${data_dest}/data" "${xdist}/assets/"
     cp -r "${data_dest}/question" "${xdist}/assets/"
     cp -r "${data_dest}/shortnotes" "${xdist}/assets/"
@@ -188,7 +188,7 @@ then
     rm $cachepath/* -rf
     rm $path/* -rf
 
-    rsync -rav "dist_${grade}_${lang}_${theme}/" "${path}/"
+    rsync -rav "dist/" "${path}/"
     rsync -rav "${data_dest}/" "${path}/assets/" --exclude "shortnotes"
     #rsync -rav "${video_dest}/data" "${path}/assets/"
 
