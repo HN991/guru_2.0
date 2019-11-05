@@ -42,7 +42,7 @@ cd "cordova"
 
 rm ${rel}/${relApkFile}
 
-if [ "${4}" = "debug" ]
+if [ "${1}" = "debug" ]
 then
     cordova build android
     adb install ${rel_path}/debug/app-debug.apk
@@ -50,6 +50,7 @@ else
     cordova build android --release --prod
     jarsigner -verbose -sigalg SHA1withRSA -digestalg SHA1 -keystore ${keystore} -storetype pkcs12 -storepass ${storepass} -keypass ${keypass} -tsa http://timestamp.digicert.com ${rel}/${relfile} ${alias}
     echo "zipalign -v 4 ${rel}/${relfile} ${rel}/${relApkFile}"
+    "zipalign -v 4 ${rel}/${relfile} ${rel}/${relApkFile}"
     echo "cordova/${rel}/${relApkFile}"
     # adb install ${rel}/${relApkFile}
 fi

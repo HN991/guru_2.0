@@ -161,58 +161,12 @@ if [ "${make_apk}" = "true" ]
 then
     echo -e "\e[44m\e[1;90m   Create apk   \e[0m"
 
-    xdir="/media/dananjaya/Projects/stb-guru"
-
-    video_dest="${xdir}/converted_video_data/${grade}_${lang}_${theme}"
-
-    # apk settings
-    dest_apk="${dest}${grade}_${lang}_${theme}/apk/"
-    mkdir -p ${dest_apk}
-
-    keystore='release-key.keystore'
-    alias='headstart'
-    storepass='Learn_123'
-    keypass='Learn_123'
-    access_origin='*'
-
-    cachepath="cordova/platforms/android/app/src/main/assets/www";
-    path="cordova/www";
-
-    rel_path="platforms/android/app/build/outputs/apk/"
-    rel="${rel_path}/release"
-    relfile="app-release-unsigned.apk"
-    relApkFile="${grade}_${lang}_${theme}.apk"
-
-    echo -e "\e[1m\e[92m Reseting app cache \e[0m";
-    # reseting app cache
-    rm $cachepath/* -rf
-    rm $path/* -rf
-
-    rsync -rav "dist/" "${path}/"
-    rsync -rav "${data_dest}/" "${path}/assets/" --exclude "shortnotes"
-    #rsync -rav "${video_dest}/data" "${path}/assets/"
-
-    echo -e "\e[1m\e[92m Building \e[0m";
-    #cp cordova/config.xml.tmpl cordova/config.xml
-    #sed -i -e 's/{{APP_ID}}/com.headstart.smarttextbook.'$i'/g' cordova/config.xml
-    #sed -i -e 's/{{APP_NAME}}/Guru Text Book ('$i')/g' cordova/config.xml
-
     cd "cordova"
     if [ "${debug}" = "true" ]
     then
-        cordova build android
-        adb install ${rel_path}/debug/app-debug.apk
+        bash cordova.sh ${debug}
     else
-        rm ${rel}/${relApkFile}
-        cordova build android --release --prod
-        jarsigner -verbose -sigalg SHA1withRSA -digestalg SHA1 -keystore ${keystore} -storetype pkcs12 -storepass ${storepass} -keypass ${keypass} -tsa http://timestamp.digicert.com ${rel}/${relfile} ${alias}
-        zipalign -v 4 ${rel}/${relfile} ${rel}/${relApkFile}
-        echo "cordova/${rel}/${relApkFile}"
-
-        mkdir -p "${xdir}/output/${grade}_${lang}_${theme}/apk"
-        cp "${rel}/${relApkFile}" "${xdir}/output/${grade}_${lang}_${theme}/apk/"
-
-        adb install ${rel}/${relApkFile}
+        bash cordova.sh 
     fi
     cd ..
     echo -e "\e[104m\e[1;97m   Finished apk build   \e[0m"
