@@ -21,12 +21,16 @@
                  formControlName="mobileNumber">
 
           <span><small class="form-text text-muted"
-                       *ngIf="mobileForm.get('mobileNumber').touched && mobileForm.get('mobileNumber').hasError('required')">
+                       *ngIf="mobile == '' && mobileForm.get('mobileNumber').touched && mobileForm.get('mobileNumber').hasError('required')">
               This field is required!
           </small></span>
           <span><small class="form-text text-muted"
-                        *ngIf="mobileForm.get('mobileNumber').touched && mobileForm.get('mobileNumber').hasError('invalidNumber')">
+                        *ngIf="mobile != '' && mobileForm.get('mobileNumber').touched && mobileForm.get('mobileNumber').hasError('invalidNumber')">
               Please check the mobile number again!
+          </small></span>
+
+          <span><small class="form-text text-muted" *ngIf="this.errormsg != '' && mobile != ''">
+              Something went wrong. Please check the mobile number!
           </small></span>
 
           <button type="submit" id="btnLogin" class="primary-btn btn" mat-raised-button (click)="sendOTP()"
@@ -44,7 +48,7 @@
         </div>
         
         <span><small class="form-text text-muted" *ngIf="this.errormsg != '' && otp != ''">
-            Please check the OTP again!
+          {{this.errormsg}}
         </small></span>
         
         <button id="btnLogin" class="primary-btn btn" mat-raised-button (click)="loginWithOTP()" tapSound="button">

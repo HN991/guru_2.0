@@ -48,9 +48,12 @@ export class LoginComponent implements OnInit {
 
   sendOTP(){
     const loader = AlertService.showProgress();
+    this.errormsg = '';
     this.webreq.login(this.mobile).then((res:any)=>{
       if (res.status){
         this.otpform = true;
+      } else {
+        this.errormsg = res.msg;
       }
       this.changeRef.markForCheck();
       loader.close();
