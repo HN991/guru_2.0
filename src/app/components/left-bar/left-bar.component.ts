@@ -10,6 +10,7 @@ import { HelpComponent } from '../help/help.component';
 import { IconService } from '../../services/icon.service';
 import {LogginService, User} from '../../services/loggin.service';
 import { Common } from 'src/app/services/common';
+import { AlertService } from 'src/app/services/alert/alert.service';
 
 @Component({
   selector: 'app-left-bar',
@@ -84,7 +85,10 @@ export class LeftBarComponent implements OnInit {
   }
 
   logout() {
-    LogginService.loginEvent.emit({action: LogginService.EVENT_LOGOUT, value: true});
+    AlertService.alert(this.messageService.get('logout'), this.messageService.get('logout_confirm'), [AlertService.BTN_CONFIRM, AlertService.BTN_NOTCONFIRM])
+    .then(ret=>{
+      if (ret == AlertService.BTN_CONFIRM) LogginService.loginEvent.emit({action: LogginService.EVENT_LOGOUT, value: true});
+    });
   }
 
   userprofile() {

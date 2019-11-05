@@ -39,6 +39,11 @@ export const translations = {
 		"si":"ඉවත් වන්න",
 		"ti":"வௌியேறு"
 	},
+	"logout_confirm" : {
+		"en":"Are you sure you want to log out?",
+		"si":"ඔබට ඉවත් වීමට අවශ්‍ය බව විශ්වාසද?",
+		"ti":"நீங்கள் நிச்சயமாக வெளியேற விரும்புகிறீர்களா?"
+	},
 	"unkown_error" : {
 		"en":"An undetectable error.",
 		"si":"හඳුනාගත නොහැකි දෝෂයකි.",
