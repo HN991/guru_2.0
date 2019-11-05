@@ -160,13 +160,11 @@ if [ "${make_apk}" = "true" ]
 then
     echo -e "\e[44m\e[1;90m   Create apk   \e[0m"
 
-    cd "cordova"
     if [ "${debug}" = "true" ]
     then
-        bash cordova.sh ${debug}
+        bash $PWD/cordova.sh ${debug}
     else
-        bash cordova.sh 
+        bash $PWD/cordova.sh 
     fi
-    cd ..
     echo -e "\e[104m\e[1;97m   Finished apk build   \e[0m"
 fi
