@@ -40,6 +40,7 @@ export class WebreqService {
   }
 
   setToken(token){
+    if (this.appzone_headers.has('Authorization')) this.appzone_headers.delete('Authorization');
     this.appzone_headers = this.appzone_headers.append('Authorization', `Bearer ${token}`);
   }
 

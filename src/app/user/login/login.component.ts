@@ -74,7 +74,7 @@ export class LoginComponent implements OnInit {
           LogginService.guruLogin(res);
         });
         
-      } else if (res.status){
+      } else {
         this.errormsg = res.msg;
       }
       this.changeRef.markForCheck();

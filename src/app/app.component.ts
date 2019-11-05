@@ -220,6 +220,13 @@ export class AppComponent implements OnInit, AfterViewInit {
       window['cordova'] = true;
       nav.splashscreen.hide();
     }, false);
+
+    document.addEventListener("backbutton", (e)=>{
+      e.preventDefault();
+      Common.events.emit('NAV_GO_BACK');        
+      return false;
+    }, false);
+
   }
 
   activate() {

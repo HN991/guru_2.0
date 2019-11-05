@@ -23,11 +23,11 @@
           <span><small class="form-text text-muted"
                        *ngIf="mobileForm.get('mobileNumber').touched && mobileForm.get('mobileNumber').hasError('required')">
               This field is required!
-            </small></span>
-          <span> <small class="form-text text-muted"
+          </small></span>
+          <span><small class="form-text text-muted"
                         *ngIf="mobileForm.get('mobileNumber').touched && mobileForm.get('mobileNumber').hasError('invalidNumber')">
-              Numbers accepted only!
-            </small></span>
+              Please check the mobile number again!
+          </small></span>
 
           <button type="submit" id="btnLogin" class="primary-btn btn" mat-raised-button (click)="sendOTP()"
                   tapSound="button" [disabled]="mobileForm.invalid">Send OTP
@@ -42,7 +42,11 @@
           <label class="otp-extra-links left-link" (click)="sendOTP()">Resend OTP</label>
           <label class="otp-extra-links right-link" (click)="changeMobile()">Change mobile number</label>
         </div>
-
+        
+        <span><small class="form-text text-muted" *ngIf="this.errormsg != '' && otp != ''">
+            Please check the OTP again!
+        </small></span>
+        
         <button id="btnLogin" class="primary-btn btn" mat-raised-button (click)="loginWithOTP()" tapSound="button">
           Login
         </button>
