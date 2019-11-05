@@ -1,6 +1,5 @@
 #!/bin/bash
 
-
 grade="g6"
 lang="si"
 theme="science"
