@@ -9,6 +9,13 @@ export class WebreqService {
   appzone = 'https://guru.lk/appzone/v1/';
   appzone_headers:HttpHeaders;
 
+  default_headers = new HttpHeaders({
+    "Content-Type": "application/json",
+    "app": "XRN8UXVJF99QD94ANS4TU4FQ5FGXSEXH",
+    "cache-control": "no-cache",
+    "Postman-Token": "316cd708-e732-47b6-b1d7-c5e79c7139a0",
+  });
+
   constructor(public http:HttpClient) {
     this.appzone_headers = new HttpHeaders({
       "Content-Type": "application/json",
@@ -40,7 +47,12 @@ export class WebreqService {
   }
 
   setToken(token){
-    if (this.appzone_headers.has('Authorization')) this.appzone_headers.delete('Authorization');
+    this.appzone_headers = new HttpHeaders();
+
+    this.default_headers.keys().forEach((v,i)=>{
+      this.appzone_headers = this.appzone_headers.append(v, this.default_headers.get(v));
+    })
+
     this.appzone_headers = this.appzone_headers.append('Authorization', `Bearer ${token}`);
   }
 
