@@ -190,7 +190,7 @@ export class AppComponent implements OnInit, AfterViewInit {
         this.userservice.remove_settings('token');
         this.progress.close();
         this.changeDetectorRef.markForCheck();
-        this.router.navigate(['login']);
+        this.router.navigate(['login'], { replaceUrl: true });
       }
     }));
 
@@ -256,16 +256,16 @@ export class AppComponent implements OnInit, AfterViewInit {
             this.webreq.get_user_settings().then((res:any)=>{
               LogginService.guruLogin(res);
             }).catch(()=>{
-              this.router.navigate(['login']);
+              this.router.navigate(['login']), { replaceUrl: true };
             })
           } else {
-            this.router.navigate(['login']);
+            this.router.navigate(['login'], { replaceUrl: true });
           }
         }).catch(()=>{
-          this.router.navigate(['login']);
+          this.router.navigate(['login'], { replaceUrl: true });
         })
       } else {
-        if (!this.userLoggerd) this.router.navigate(['login']);
+        if (!this.userLoggerd) this.router.navigate(['login'], { replaceUrl: true });
         else this.afterLogin();
       }
     }).catch(r => {

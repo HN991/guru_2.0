@@ -86,6 +86,7 @@ export class LoginComponent implements OnInit {
 
   changeMobile(){
     this.otpform = false;
+    this.otp = '';
     this.changeRef.markForCheck();
   }
 
