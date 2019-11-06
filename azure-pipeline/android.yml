@@ -21,8 +21,11 @@ steps:
     targetType: 'inline'
     script: |  
         npm install -g @angular/cli
-        npm install -g cordova
-        npm install -g cordova-res
+
+- task: Bash@3
+  inputs:
+    targetType: 'inline'
+    script: 'npm install -g cordova && npm install -g cordova-res'
 
 - task: Npm@1
   displayName: 'npm install'
