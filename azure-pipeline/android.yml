@@ -50,11 +50,13 @@ steps:
   inputs:
     targetType: 'inline'
     script: |  
-      workingDirectory: $(Build.SourcesDirectory)/cordova
+      cd $(Build.SourcesDirectory)/cordova
       mkdir -p $(Build.SourcesDirectory)/cordova/www
       rsync -ravz $(Build.SourcesDirectory)/dist $(Build.SourcesDirectory)/cordova/www
+      cordova telemetry on
       cordova platform add android
       cordova build android --release --prod --no-telemetry
+      cd ..
 
 - task: CopyFiles@2
   displayName: 'Copy Files to: $(Build.ArtifactStagingDirectory)'
