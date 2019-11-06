@@ -32,17 +32,23 @@ steps:
   inputs:
     verbose: false
 
-- script:
-    ng build --i18nFile=lang/en.xtb --i18nFormat=xtb --i18nLocale=en --configuration=en --base-href=./  --build-optimizer=false --prod=true --aot=false
-    mkdir -p $(Build.SourcesDirectory)/cordova/www
-    rsync -ravz $(Build.SourcesDirectory)/dist $(Build.SourcesDirectory)/cordova/www
+- task: Bash@3
   displayName: 'Angular Build'
-
-- script:
-    cordova platform add android
-    cordova build android --release --prod
-  workingDirectory: $(Build.SourcesDirectory)/cordova
+  inputs:
+    targetType: 'inline'
+    script: |
+      ng build --i18nFile=lang/en.xtb --i18nFormat=xtb --i18nLocale=en --configuration=en --base-href=./  --build-optimizer=false --prod=true --aot=false
+ 
+- task: Bash@3
   displayName: 'Cordova Build'
+  inputs:
+    targetType: 'inline'
+    script: |  
+      workingDirectory: $(Build.SourcesDirectory)/cordova
+      mkdir -p $(Build.SourcesDirectory)/cordova/www
+      rsync -ravz $(Build.SourcesDirectory)/dist $(Build.SourcesDirectory)/cordova/www
+      cordova platform add android
+      cordova build android --release --prod
 
 - task: CopyFiles@2
   displayName: 'Copy Files to: $(Build.ArtifactStagingDirectory)'
