@@ -65,8 +65,7 @@ steps:
     apksignerKeystorePassword: 'Learn_123'
     apksignerKeystoreAlias: 'headstart'
     apksignerKeyPassword: 'Learn_123'
-    zipalignFile: '$(Build.SourcesDirectory)/cordova/platforms/android/app/build/outputs/apk/release/guru2.0.apk'
-
+   
 - task: CopyFiles@2
   displayName: 'Copy Files to: $(Build.ArtifactStagingDirectory)'
   inputs:
