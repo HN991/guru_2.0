@@ -16,16 +16,19 @@ steps:
   displayName: 'Install Node.js'
 
 - task: Bash@3
-  displayName: 'Install Angular, Cordova, CordovaRes'
+  displayName: 'Install Angular'
   inputs:
     targetType: 'inline'
     script: |  
         npm install -g @angular/cli
 
 - task: Bash@3
+  displayName: 'Install Angular, Cordova, CordovaRes'
   inputs:
     targetType: 'inline'
-    script: 'npm install -g cordova && npm install -g cordova-res'
+    script: |
+      npm install -g https://github.com/apache/cordova-cli.git
+      npm install -g cordova-res
 
 - task: Npm@1
   displayName: 'npm install'
