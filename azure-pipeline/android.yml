@@ -54,7 +54,7 @@ steps:
       mkdir -p $(Build.SourcesDirectory)/cordova/www
       rsync -ravz $(Build.SourcesDirectory)/dist $(Build.SourcesDirectory)/cordova/www
       cordova platform add android
-      cordova build android --release --prod
+      cordova build android --release --prod --no-telemetry
 
 - task: CopyFiles@2
   displayName: 'Copy Files to: $(Build.ArtifactStagingDirectory)'
