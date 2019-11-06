@@ -23,11 +23,14 @@ steps:
         npm install -g @angular/cli
 
 - task: Bash@3
-  displayName: 'Install Angular, Cordova, CordovaRes'
+  displayName: 'Install Cordova, CordovaRes'
   inputs:
     targetType: 'inline'
     script: |
-      npm install -g https://github.com/apache/cordova-cli.git
+      echo 'cordova install'
+      npm install -g cordova@8.1.2
+
+      echo 'cordova install-res'
       npm install -g cordova-res
 
 - task: Npm@1
