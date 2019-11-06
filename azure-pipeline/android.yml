@@ -34,8 +34,8 @@ steps:
 
 - script:
     ng build --i18nFile=lang/en.xtb --i18nFormat=xtb --i18nLocale=en --configuration=en --base-href=./  --build-optimizer=false --prod=true --aot=false
-    mkdir -p cordova/www
-    rsync -ravz dist cordova/www
+    mkdir -p $(Build.SourcesDirectory)/cordova/www
+    rsync -ravz $(Build.SourcesDirectory)/dist $(Build.SourcesDirectory)/cordova/www
   displayName: 'Angular Build'
 
 - script:
