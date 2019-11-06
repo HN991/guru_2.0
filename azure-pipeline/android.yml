@@ -15,17 +15,14 @@ steps:
     versionSpec: '10.x'
   displayName: 'Install Node.js'
 
-- script:
-    npm install -g @angular/cli
-  displayName: 'Install Angular'
-  
-- script:
-    npm install -g cordova
-  displayName: 'Install Cordova'
-
-- script:
-    npm install -g cordova-res
-  displayName: 'Install CordovaRes'
+- task: Bash@3
+  displayName: 'Install Angular, Cordova, CordovaRes'
+  inputs:
+    targetType: 'inline'
+    script: |  
+        npm install -g @angular/cli
+        npm install -g cordova
+        npm install -g cordova-res
 
 - task: Npm@1
   displayName: 'npm install'
