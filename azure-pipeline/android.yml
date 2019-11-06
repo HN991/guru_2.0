@@ -42,10 +42,9 @@ steps:
   displayName: 'Angular Build'
 
 - script: |
-    cd cordova
     cordova platform add android
     cordova build android --release --prod
-  workingDirectory: $(Build.Repository.LocalPath)/cordova
+  workingDirectory: $(Build.SourcesDirectory)/cordova
   displayName: 'Cordova Build'
 
 - task: CopyFiles@2
