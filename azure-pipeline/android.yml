@@ -42,6 +42,7 @@ steps:
   displayName: 'Angular Build'
 
 - script: |
+    cordova platform add android
     cordova build android --release --prod
   workingDirectory: $(Build.Repository.LocalPath)/cordova
   displayName: 'Cordova Build'
