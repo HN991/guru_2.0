@@ -15,19 +15,15 @@ steps:
     versionSpec: '10.x'
   displayName: 'Install Node.js'
 
-- script: |
+- script:
     npm install -g @angular/cli
   displayName: 'Install Angular'
   
-- script: |
-    npm install -g ionic
-  displayName: 'Install Ionic'
-
-- script: |
+- script:
     npm install -g cordova
   displayName: 'Install Cordova'
 
-- script: |
+- script:
     npm install -g cordova-res
   displayName: 'Install CordovaRes'
 
@@ -36,12 +32,12 @@ steps:
   inputs:
     verbose: false
 
-- script: |
+- script:
     ng build --i18nFile=lang/en.xtb --i18nFormat=xtb --i18nLocale=en --configuration=en --base-href=./  --build-optimizer=false --prod=true --aot=false
     rsync -rav dist cordova/www
   displayName: 'Angular Build'
 
-- script: |
+- script:
     cordova platform add android
     cordova build android --release --prod
   workingDirectory: $(Build.SourcesDirectory)/cordova
@@ -57,5 +53,3 @@ steps:
   displayName: 'Publish Artifact: dist'
   inputs:
     ArtifactName: dist
-
-
