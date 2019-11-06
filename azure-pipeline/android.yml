@@ -58,19 +58,10 @@ steps:
       cordova build android --release --prod --no-telemetry
       cd ..
 
-- task: AndroidSigning@3
-  inputs:
-    apkFiles: '$(Build.SourcesDirectory)/cordova/platforms/android/app/build/outputs/apk/release/app-release-unsigned.apk'
-    apksignerKeystoreFile: '$(Build.SourcesDirectory)/release-key.keystore'
-    apksignerKeystorePassword: 'Learn_123'
-    apksignerKeystoreAlias: 'headstart'
-    apksignerKeyPassword: 'Learn_123'
-    zipalignFile: '$(Build.SourcesDirectory)/cordova/platforms/android/app/build/outputs/apk/release/guru2.0.apk'
-
 - task: CopyFiles@2
   displayName: 'Copy Files to: $(Build.ArtifactStagingDirectory)'
   inputs:
-    SourceFolder: $(Build.SourcesDirectory)/cordova/platforms/android/app/build/outputs/apk/release/guru2.0.apk
+    SourceFolder: $(Build.SourcesDirectory)/cordova/platforms/android/app/build/outputs/apk/release/app-release-unsigned.apk
     TargetFolder: '$(Build.ArtifactStagingDirectory)'
 
 - task: PublishBuildArtifacts@1
