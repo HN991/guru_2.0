@@ -67,10 +67,4 @@ steps:
     apksignerKeyPassword: 'Learn_123'
     zipalign: false
 
-- task: UploadFilesToSPDocLib@1
-  inputs:
-    spUrl: 'https://headstartltd.sharepoint.com'
-    targetFolder: 'https://headstartltd.sharepoint.com/:f:/r/sites/Innolab243/Shared%20Documents/Guru%206%20to%209?csf=1&e=YPQW53'
-    login: 'dananjayap@headstart.lk'
-    password: 'Oct_2_87'
-    filesToUpload: '$(Build.SourcesDirectory)/cordova/platforms/android/app/build/outputs/apk/release/'
+    
