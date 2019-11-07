@@ -67,11 +67,6 @@ steps:
     apksignerKeyPassword: 'Learn_123'
     zipalign: false
 
-- task: Bash@3
-  inputs:
-    targetType: 'inline'
-    script: '/usr/local/lib/android/sdk/build-tools/19.1.0/zipalign -v 4 $(Build.SourcesDirectory)/cordova/platforms/android/app/build/outputs/apk/release/app-release-unsigned.apk $(Build.SourcesDirectory)/cordova/platforms/android/app/build/outputs/apk/release/app-release-signed.apk'
-
 - task: CopyFiles@2
   displayName: 'Copy Files to: $(Build.ArtifactStagingDirectory)'
   inputs:
