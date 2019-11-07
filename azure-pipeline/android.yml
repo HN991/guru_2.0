@@ -68,7 +68,8 @@ steps:
     zipalign: false
 
 - task: CopyFiles@2
-  displayName: 'Copy Files to: $(Build.ArtifactStagingDirectory)'
   inputs:
-    SourceFolder: $(Build.SourcesDirectory)/cordova/platforms/android/app/build/outputs/apk/release/
-    TargetFolder: '$(Build.ArtifactStagingDirectory)'
+    SourceFolder: '$(Build.SourcesDirectory)/cordova/platforms/android/app/build/outputs/apk/release/'
+    Contents: '**'
+    TargetFolder: '$(build.artifactstagingdirectory)'
+    OverWrite: true
