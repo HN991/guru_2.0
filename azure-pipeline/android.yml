@@ -60,12 +60,12 @@ steps:
 
 - task: AndroidSigning@3
   inputs:
-    apkFiles: '$(Build.SourcesDirectory)/cordova/platforms/android/app/build/outputs/apk/release/app-release-unsigned.apk'
+    apkFiles: '$(Build.SourcesDirectory)/cordova/platforms/android/app/build/outputs/apk/release/*.apk'
     apksignerKeystoreFile: 'release-key.keystore'
     apksignerKeystorePassword: 'Learn_123'
     apksignerKeystoreAlias: 'headstart'
     apksignerKeyPassword: 'Learn_123'
-   
+
 - task: CopyFiles@2
   displayName: 'Copy Files to: $(Build.ArtifactStagingDirectory)'
   inputs:
