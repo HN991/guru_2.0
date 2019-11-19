@@ -21,7 +21,7 @@ import { trigger, state, style, animate, transition } from '@angular/animations'
 import { Chapter } from '../../services/structure.service';
 import { AlertService } from '../../services/alert/alert.service';
 
-// import bodymovin    from 'bodymovin';
+// import bodymovin from 'bodymovin';
 
 @Component({
   selector: 'app-unit',

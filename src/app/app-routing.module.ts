@@ -23,6 +23,7 @@ import { Routes, RouterModule } from '@angular/router';
   { path: 'profile', loadChildren: './profile/profile.module#ProfileModule' }
 ]; */
 const routes: Routes = [
+  { path: 'category'  , loadChildren: () => import('./grade-subject-selection/grade-subject-selection.module').then(m => m.GradeSubjectSelectionModule)},
   { path: 'login'     , loadChildren: () => import('./user/user.module').then(m => m.UserModule) },
   //{ path: 'register'  , loadChildren: () => import('./user/user.register.module').then(m => m.UserRegisterModule)},
   { path: 'home'      , loadChildren: () => import('./homepage/homepage.module').then(m => m.HomepageModule)},

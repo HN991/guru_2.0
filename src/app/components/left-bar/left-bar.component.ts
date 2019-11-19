@@ -52,6 +52,10 @@ export class LeftBarComponent implements OnInit {
     this.callBack.emit('category');
   }
 
+  subject() {
+    this.callBack.emit('subject');
+  }
+
   home() {
     this.callBack.emit('home');
   }

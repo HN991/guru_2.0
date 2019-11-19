@@ -805,9 +805,14 @@ export const translations = {
 		"ti":"மனைப் பகுதி"
 	},
 	"category" : {
-		"en":"Category Page",
+		"en":"Category Select",
+		"si":"විෂය තෝරන්න",
+		"ti":"பிரிவை தேர்வு செய்க"
+	},
+	"subject" : {
+		"en":"Subject Select",
 		"si":"ශ්‍රේණිය තෝරන්න",
-		"ti":"ஒரு தரத்தைத் தேர்ந்தெடுக்கவும்"
+		"ti":"பொருள் தேர்ந்தெடுக்கவும்"
 	},
 	"birth_day" : {
 		"en":"Birthday",

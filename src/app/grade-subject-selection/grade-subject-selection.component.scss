@@ -1,14 +1,24 @@
+@import '~@angular/material/theming';
+@import "../../mat";
+
 :host {
   padding: 10px;
   .center {
     text-align: center;
+    //width: 100%;
+  }
+
+  .header{
     width: 100%;
+    top: 0;
+    left: 0;
+    position: absolute;
   }
 
   .select_guid {
     font-size: 22px;
     color: #ffffff;
-    margin: 10px;
+    //margin-top: 30px;
     //margin: 30px 0 10px;
     //margin-top: 1.5em;
   }
@@ -16,7 +26,8 @@
   .gradeSelecting_bg {
     height: 100%;
     position: absolute;
-    margin: -10px;
+    //margin: -10px;
+    margin-top: -20px;
     width: 100%;
     background-repeat: no-repeat;
     background-size: auto;
@@ -25,21 +36,27 @@
     overflow: hidden;
     padding: 10px 0;
 
-    .mobile_leftButton {
-      margin: 0 10px;
+    .home_button, .back_button {
+      //margin: 0 10px;
       color: #ffffff;
-      position: absolute;
-      left: 0;
-      top: 20px;
+      //position: absolute;
+      //left: 0;
+      float: left;
+      top: 13px;
     }
+    .home_button{
+      margin-left: 10px;
+    }
+    /* .back_button{
+      left: 20px;
+    } */
 
   }
 
   .add_opacity {
-    background-image: linear-gradient(0deg, rgba(16, 14, 14, 0.3), rgba(16, 14, 14, 0.3)), url(../../../assets/images/main-background_new.png) !important;
+    background-image: linear-gradient(0deg, rgba(16, 14, 14, 0.3), rgba(16, 14, 14, 0.3)), url(../../assets/images/main-background_new.png) !important;
     height: 100%;
     position: absolute;
-    margin: -10px;
     width: 100%;
     background-repeat: no-repeat;
     background-size: auto;
@@ -50,6 +67,8 @@
   }
 
   .selecting_grade {
+    padding-top: 40px;
+   
     .gradebtn_set {
       margin: 0 auto;
       text-align: center;
@@ -172,36 +191,35 @@
             }
           }
         }
-      }
+        
+        &.grade6 {
+          background-color: #F2A837;
+        }
 
-      .user_selected.grade6 {
-        background-color: #F2A837;
-      }
+        &.grade7 {
+          background-color: #E14473;
+        }
 
-      .user_selected.grade7 {
-        background-color: #E14473;
-      }
+        &.grade8 {
+          background-color: #C37AC3;
+        }
 
-      .user_selected.grade8 {
-        background-color: #C37AC3;
-      }
+        &.grade9 {
+          background-color: #5B9843;
+        }
 
-      .user_selected.grade9 {
-        background-color: #5B9843;
-      }
+        &.grade10 {
+          background-color: #3EBC91;
+        }
 
-      .user_selected.grade10 {
-        background-color: #3EBC91;
-      }
+        &.grade11 {
+          background-color: #5573BF;
+        }
 
-      .user_selected.grade11 {
-        background-color: #5573BF;
+        &.grade12 {
+          background-color: #FF80AB;
+        }
       }
-
-      .user_selected.grade12 {
-        background-color: #FF80AB;
-      }
-
     }
 
     .selectedSub.mobile {
@@ -212,8 +230,9 @@
       .user_selected {
         height: 100vh;
         margin-right: 0;
-        margin-top: -20px;
         border-radius: 0;
+        margin-top: -60px;
+        padding-top: 60px;
         .subjectbtn_set {
           height: 96vh;
         }
@@ -247,17 +266,17 @@
     }
 
     .subjecticon_science {
-      background-image: url("../../../assets/new_subjecticon/science.png");
+      background-image: url("../../assets/new_subjecticon/science.png");
     }
     .subjecticon_maths {
-      background-image: url("../../../assets/new_subjecticon/maths.png");
+      background-image: url("../../assets/new_subjecticon/maths.png");
     }
 
     .subjecticon_english {
-      background-image: url("../../../assets/new_subjecticon/english.png");
+      background-image: url("../../assets/new_subjecticon/english.png");
     }
     .subjecticon_commingsoon {
-      background-image: url("../../../assets/new_subjecticon/comming_soon.png");
+      background-image: url("../../assets/new_subjecticon/comming_soon.png");
     }
 
   }

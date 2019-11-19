@@ -1,6 +1,6 @@
 import {Component, OnInit} from '@angular/core';
-import {Router} from '@angular/router';
-import {MessageService} from '../../services/message.service';
+import {Router, ActivatedRoute, Params} from '@angular/router';
+import {MessageService} from '../services/message.service';
 import {trigger, transition, animate, style} from '@angular/animations';
 import {Common} from 'src/app/services/common';
 import {UserService} from 'src/app/services/user.service';
@@ -44,12 +44,16 @@ export class GradeSubjectSelectionComponent implements OnInit {
 
   canGoHome: boolean;
   _tmpgrade;
+  _tmpsubject;
 
   all_products = [];
   subjects = [];
   selectedSubject: any;
 
+  subscriptions = [];
+
   constructor(private router: Router,
+              private route: ActivatedRoute,
               private userService: UserService,
               private common: Common,
               public messageService: MessageService,
@@ -57,6 +61,16 @@ export class GradeSubjectSelectionComponent implements OnInit {
              ) {
     if (Common.variables.isMobile) this.isMobile = true;
     // this._location.back();
+
+    this.subscriptions.push(this.route.params.subscribe((value: Params) => {
+      this.selectedGrade = value.grade;
+    }));
+  }
+
+  ngOnDestroy() {
+    this.subscriptions.forEach(element => {
+      element.unsubscribe();
+    });
   }
 
   ngAfterViewInit() {
@@ -68,6 +82,10 @@ export class GradeSubjectSelectionComponent implements OnInit {
             const j = JSON.parse(element.meta);
             element.meta = j; //{"subjects":[{"id":"science"},{"id":"maths"},{"id":"english"}]}
             this.greades.push(element);
+
+            if (this.selectedGrade && element.meta.id == this.selectedGrade){
+              this.selectGrade(element);
+            }
           } catch (error) {
           }
         }
@@ -75,14 +93,20 @@ export class GradeSubjectSelectionComponent implements OnInit {
       });
     });
 
-    if (AppDefaultsService.selected_grade && AppDefaultsService.selected_subject){
-      this.canGoHome = true;
+    this.canGoHome = (AppDefaultsService.selected_grade || AppDefaultsService.selected_subject) && true;
+    
+    /* if (AppDefaultsService.selected_subject){
+      this._tmpsubject = AppDefaultsService.selected_subject;
+      AppDefaultsService.selected_subject = false;
+      this.userService.set_settings('last_selected_subject', AppDefaultsService.selected_subject);
+    }
+
+    if (AppDefaultsService.selected_grade){
       this._tmpgrade = AppDefaultsService.selected_grade;
       AppDefaultsService.selected_grade = false;
       this.userService.set_settings('last_selected_grade', AppDefaultsService.selected_grade);
-    } else {
-      this.canGoHome = false;
-    }
+    } */
+
     
   }
 
@@ -115,8 +139,8 @@ export class GradeSubjectSelectionComponent implements OnInit {
   }
 
   home(){
-    AppDefaultsService.selected_grade = this._tmpgrade;
-    this.userService.set_settings('last_selected_grade', AppDefaultsService.selected_grade);
+    //AppDefaultsService.selected_grade = this._tmpgrade;
+    //this.userService.set_settings('last_selected_grade', AppDefaultsService.selected_grade);
     this.router.navigate(['home', AppDefaultsService.selected_grade, AppDefaultsService.selected_subject]);
   }
 

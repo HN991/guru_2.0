@@ -1,22 +1,27 @@
-<div fxFlex fxLayout="column" class="gradeSelecting_bg"
+<div fxFlex fxLayout="column" class="gradeSelecting_bg grade{{selectedGrade}}"
      [style.background-image]="'url(assets/images/main-background_new.png)'"
-     [ngClass]="{'add_opacity': selectedGrade > 0}">
+     [ngClass]="{'add_opacity': selectedGrade > 0}" >
 
+  <div fxFlex class="header">
+    <button class="home_button" *ngIf="canGoHome" mat-icon-button (click)="home()" tapSound="lesson"
+            matTooltip="{{messageService.get('home')}}" matTooltipPosition="right">
+      <mat-icon class="left-icon">home</mat-icon>
+    </button>
 
-  <button class="mobile_leftButton" *ngIf="canGoHome" mat-icon-button (click)="home()" tapSound="lesson"
-          matTooltip="{{messageService.get('home')}}" matTooltipPosition="right">
-    <mat-icon class="left-icon">home</mat-icon>
-  </button>
+    <button class="back_button" *ngIf="isMobile && selectedGrade" mat-icon-button (click)="removeGradeSelecton()">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
 
+    <p fxFlex class="select_guid center" *ngIf="!selectedGrade">{{messageService.get('please_select_grade')}}</p>
+    <p fxFlex class="select_guid center" *ngIf="selectedGrade">
+      {{messageService.get('num_'+selectedGrade)}}
+      {{messageService.get('syllabus')}}
+    </p>
+  </div>
 
   <div fxLayout="row" class="selecting_grade">
     <div class="gradebtn_set" *ngIf="!isMobile || (isMobile && !selectedGrade)"
          [ngClass]="{'whn_Selected': selectedGrade > 0, 'mobile':isMobile}" [@gradesList] [@.disabled]="isMobile">
-      <div class="center">
-        <p class="select_guid">
-          {{messageService.get('please_select_grade')}}
-        </p>
-      </div>
       <div class="btnSet">
         <button *ngFor="let g of greades" class="btn grade-btn g{{g.meta.id}}_color" [ngClass]="{'selected': selectedGrade == g.meta.id}" mat-raised-button (click)="selectGrade(g)">
           <h2 class="large"><span class="grade_num g{{g.meta.id}}_color">{{g.name}}</span></h2>
@@ -70,16 +75,7 @@
     </div>
 
     <div class="selectedSub" *ngIf="selectedGrade" [ngClass]="{'mobile':isMobile}" [@slideInRight]>
-      <div class="user_selected grade{{selectedGrade}}">
-        <div class="center">
-          <p class="select_guid" style="padding: 10px">
-            <button *ngIf="isMobile" mat-icon-button (click)="removeGradeSelecton()" style="margin-left: 30px;">
-              <mat-icon>arrow_back</mat-icon>
-            </button>
-            {{messageService.get('num_'+selectedGrade)}}
-            {{messageService.get('syllabus')}}
-          </p>
-        </div>
+      <div class="user_selected grade{{selectedGrade}}" [ngClass]="{'mobile':isMobile}">
         <div class="subjectbtn_set">
           <button class="btn subject-btn" mat-icon-button *ngFor="let s of subjects"
                   (click)="selectSubject(s)">

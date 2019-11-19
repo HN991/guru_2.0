@@ -22,6 +22,12 @@
         <span class="mobile-left-para" *ngIf="isMobile">{{messageService.get('category')}}</span>
       </button>
 
+      <button class="mobile_leftButton"  mat-icon-button (click)="subject()" tapSound="lesson"
+              matTooltip="{{messageService.get('subject')}}" matTooltipPosition="right">
+        <mat-icon class="left-icon">subject</mat-icon>
+        <span class="mobile-left-para" *ngIf="isMobile">{{messageService.get('subject')}}</span>
+      </button>
+
       <button class="mobile_leftButton" mat-icon-button (click)="logout()" tapSound="lesson" matTooltip="{{messageService.get('logout')}}" matTooltipPosition="left">
         <mat-icon class="primary-color left-icon">power_settings_new</mat-icon>
         <span class="mobile-left-para" *ngIf="isMobile">{{messageService.get('logout')}}</span>

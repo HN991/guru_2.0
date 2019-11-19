@@ -154,7 +154,7 @@ export class AppComponent implements OnInit, AfterViewInit {
     this.subscriptions.push(this.router.events.subscribe(data => {
       if (data instanceof NavigationStart) {
         //if (this.pageLodingProgress == undefined) this.pageLodingProgress = AlertService.showProgress();
-        this.nopannels = (data.url == "/home");
+        this.nopannels = (data.url.substr(0,9) == "/category");
       }
       if (data instanceof NavigationEnd) {
         console.log(this.router.url)
@@ -340,7 +340,7 @@ export class AppComponent implements OnInit, AfterViewInit {
   finishedLogin() {
     this.userLoggerd = true;
     setTimeout(() => {
-      let nav = ['home'];
+      let nav = ['category'];
       if(AppDefaultsService.selected_grade && AppDefaultsService.selected_subject){
         nav = ['home', AppDefaultsService.selected_grade, AppDefaultsService.selected_subject];
       }
@@ -440,7 +440,10 @@ export class AppComponent implements OnInit, AfterViewInit {
       if (this.sidenav) this.sidenav.toggle();
     } else if (ev == 'category') {
       if (this.sidenav) this.sidenav.toggle();
-      this.router.navigate(['home']);
+      this.router.navigate(['category']);
+    } else if (ev == 'subject') {
+      if (this.sidenav) this.sidenav.toggle();
+      this.router.navigate(['category', AppDefaultsService.selected_grade]);
     } else if (ev == 'bookmark') {
       const bookmark_data = this.currentPage.getBookMark();
     } else if (ev == 'menu') {
