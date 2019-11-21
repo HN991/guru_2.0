@@ -1,22 +1,25 @@
 <div class="modal-body">
-<button mat-icon-button aria-label="close" class="close_btn" (click)="dialogRef.close()">
+<button mat-icon-button aria-label="close" class="btn close_btn" (click)="dialogRef.close()">
   <mat-icon>close</mat-icon>
+</button>
+<button *ngIf="isMobile && (units || lessons)" mat-icon-button aria-label="close" class="btn back_btn" (click)="back()">
+  <mat-icon>arrow_back</mat-icon>
 </button>
 
 <div layout="col" >
-  <div fxFlex style="border-right: 1px solid #CFD8DC">
+  <div fxFlex [ngClass]="{'mobile':isMobile}" [@panels] class="side-border" *ngIf="!isMobile || (isMobile && chapters && !units)">
     <button mat-button class="btn-item" *ngFor="let chapter of chapters; let i = index" (click)="chapterSelect(chapter.id)" (dblclick)="gotoChapter(chapter.id)" [ngClass]="{'active': chapter.id == sel_chapter_id }" >
       <img src="assets/icons/course{{chapter.id}}.svg"/>
       {{chapter.name}}
     </button>
   </div>
-  <div fxFlex style="border-right: 1px solid #CFD8DC">
+  <div fxFlex [ngClass]="{'mobile':isMobile}" [@panels] class="side-border" *ngIf="!isMobile || (isMobile && units && !lessons)">
     <button mat-button class="btn-item" *ngFor="let unit of units; let i = index" (click)="unitSelect(unit.id)" (dblclick)="gotoUnit(unit.id)" [ngClass]="{'active': unit.id == sel_unit_id }" >
       <img src="assets/icons/course{{sel_chapter_id}}.svg"/>
       {{unit.name}}
     </button>
   </div>
-  <div fxFlex>
+  <div fxFlex [ngClass]="{'mobile':isMobile}" [@panels] *ngIf="!isMobile || (isMobile && lessons)">
     <button mat-button class="btn-item" *ngFor="let lesson of lessons; let i = index" (click)="lessonSelect(lesson)" >
       <img src="assets/icons/course{{sel_chapter_id}}.svg"/>
       {{lesson.name}}

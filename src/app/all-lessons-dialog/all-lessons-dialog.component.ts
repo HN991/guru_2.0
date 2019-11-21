@@ -3,31 +3,48 @@ import { List } from 'immutable';
 import { ChapterListService } from '../services/coursedb.service';
 import { Router } from '@angular/router';
 import { MatDialogRef } from '@angular/material';
+import { Common } from '../services/common';
+import {trigger, transition, animate, style} from '@angular/animations';
 
 @Component({
   selector: 'app-all-lessons-dialog',
   templateUrl: './all-lessons-dialog.component.html',
   styleUrls: ['./all-lessons-dialog.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  animations: [
+    trigger('panels', [
+      transition(':enter', [
+        style({opacity: '0', transform: 'translateX(50%)'}),
+        animate('300ms 300ms ease-in', style({opacity: '1', transform: 'translateX(0%)'}))
+      ]),
+      transition(':leave', [
+        style({opacity: '1', transform: 'translateX(0%)'}),
+        animate('200ms ease-out', style({opacity: '0', transform: 'translateX(0%)'}))
+      ]),
+    ]),
+  ]
 })
 export class AllLessonsDialogComponent implements OnInit {
-
-  constructor(
-    private router: Router,
-    public dialogRef: MatDialogRef<AllLessonsDialogComponent>,
-    private changeRef: ChangeDetectorRef,
-  ) { }
 
   chapters:List<any>;
   @Input() sel_chapter_id:number;
   units:List<any>;
   @Input() sel_unit_id:number;
   lessons:List<any>;
+  isMobile:boolean;
+
+  constructor(
+    private router: Router,
+    public dialogRef: MatDialogRef<AllLessonsDialogComponent>,
+    private changeRef: ChangeDetectorRef,
+  ) { 
+    this.isMobile = Common.variables.isMobile;
+  }
 
   ngOnInit() {
     ChapterListService.AllChapters().then((data:any) => {
       this.chapters = data;
-      if (this.sel_chapter_id) this.chapterSelect(this.sel_chapter_id);
+      if (this.sel_chapter_id && !this.isMobile) this.chapterSelect(this.sel_chapter_id);
       this.changeRef.detectChanges();
     });
   }
@@ -63,6 +80,14 @@ export class AllLessonsDialogComponent implements OnInit {
   lessonSelect(lesson:any){
     this.dialogRef.close();
     this.router.navigate(['lesson', this.sel_chapter_id, this.sel_unit_id, lesson.id ]);
+  }
+
+  back(){
+    if (this.lessons){
+      this.lessons = undefined;
+    } else if (this.units){
+      this.units = undefined;
+    }
   }
 
 }
