@@ -806,12 +806,12 @@ export const translations = {
 	},
 	"category" : {
 		"en":"Category Select",
-		"si":"විෂය තෝරන්න",
-		"ti":"பிரிவை தேர்வு செய்க"
+		"si":"ශ්‍රේණිය තෝරන්න",
+		"ti":"வகையைத் தேர்ந்தெடுக்கவும்"
 	},
 	"subject" : {
 		"en":"Subject Select",
-		"si":"ශ්‍රේණිය තෝරන්න",
+		"si":"විෂය තෝරන්න",
 		"ti":"பொருள் தேர்ந்தெடுக்கவும்"
 	},
 	"birth_day" : {
