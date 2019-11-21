@@ -406,18 +406,17 @@ export class AppComponent implements OnInit, AfterViewInit {
     );
 
     this.subscriptions.push(
-      this.pageService.route.subscribe(
-      (val: any) => {
+      this.pageService.route.subscribe((val: any) => {
         if (this.sidenavRight) { this.sidenavRight.close(); }
         setTimeout(() => {
           this.current_page = val;
-          if (val == '') {
+          /* if (val == '') {
             let nav = [ !LogginService.isLogged() ? 'login' : 'home' ];
             if (LogginService.isLogged() && AppDefaultsService.selected_grade && AppDefaultsService.selected_subject){
               nav = ['home', AppDefaultsService.selected_grade, AppDefaultsService.selected_subject];
             }
             this.router.navigate(nav);
-          }
+          } */
           /* if (this.sidenav && !Common.variables.isMobile) {
             if (val == '' || val == 'home' || val == 'chapter' || val == 'unit' ) {
               //this.sidenav.open();
