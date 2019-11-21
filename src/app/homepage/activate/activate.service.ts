@@ -30,7 +30,8 @@ export class ActivateService {
   
   isActivated(product) {
     return new Promise<any>((resolve, reject) => {
-      if (Common.variables.time !== undefined && isNumber(Common.variables.time) && Common.variables.time <= 1577777399){
+      let maxFreeDate = Common.get_app_setting('FREE_END');
+      if (maxFreeDate !== false && Common.variables.time !== undefined && isNumber(Common.variables.time) && Common.variables.time <= maxFreeDate.value){
         resolve(true);
         return;
       }

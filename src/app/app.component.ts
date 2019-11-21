@@ -252,31 +252,35 @@ export class AppComponent implements OnInit, AfterViewInit {
       this.ngOnChanges();
     }, 1);
 
-    this.prepaireApp().then(r => {
-      this.changeDetectorRef.markForCheck();
-      const token = this.userservice.get_settings('token');
-      if (token){
-        this.webreq.setToken(token);
-        this.webreq.validateToken(token).then((r2:webReturn)=>{
-          if (r2.status == true){
-            Common.variables.time = Number(r2.msg);
-            this.webreq.get_user_settings().then((res:any)=>{
-              LogginService.guruLogin(res);
-            }).catch(()=>{
-              this.router.navigate(['login']), { replaceUrl: true };
-            })
-          } else {
+    this.webreq.app_settings().then((res:any)=>{
+      Common.appSettings = res.data;
+    }).finally(()=>{
+      this.prepaireApp().then(r => {
+        this.changeDetectorRef.markForCheck();
+        const token = this.userservice.get_settings('token');
+        if (token){
+          this.webreq.setToken(token);
+          this.webreq.validateToken(token).then((r2:webReturn)=>{
+            if (r2.status == true){
+              Common.variables.time = Number(r2.msg);
+              this.webreq.get_user_settings().then((res:any)=>{
+                LogginService.guruLogin(res);
+              }).catch(()=>{
+                this.router.navigate(['login']), { replaceUrl: true };
+              })
+            } else {
+              this.router.navigate(['login'], { replaceUrl: true });
+            }
+          }).catch(()=>{
             this.router.navigate(['login'], { replaceUrl: true });
-          }
-        }).catch(()=>{
-          this.router.navigate(['login'], { replaceUrl: true });
-        })
-      } else {
-        if (!this.userLoggerd) this.router.navigate(['login'], { replaceUrl: true });
-        else this.afterLogin();
-      }
-    }).catch(r => {
-      LogginService.loginAsGuest();
+          })
+        } else {
+          if (!this.userLoggerd) this.router.navigate(['login'], { replaceUrl: true });
+          else this.afterLogin();
+        }
+      }).catch(r => {
+        LogginService.loginAsGuest();
+      });
     });
 
     if (this.sidenav) this.sidenav.close();

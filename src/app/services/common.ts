@@ -19,12 +19,17 @@ export class Common {
   public static activationEvent: EventEmitter<any> = new EventEmitter();
   public static knowledgeEvents: EventEmitter<any> = new EventEmitter();
 
+  public static appSettings:any = {};
   public static variables:appVar = new appVar();
 
   constructor(@Inject(LOCAL_STORAGE) private storage: StorageService) {}
 
+  public static get_app_setting(key){
+    return Common.appSettings.filter(x=> {return x.type == key})[0] || false;
+  }
+
   public static arrayRealLength(array: Array<any>) {
-    return array.filter(function(value) { return value !== undefined && value !== null }).length;
+    return array.filter((value) => { return value !== undefined && value !== null }).length;
   }
 
   public static shuffleArray(ary) {
