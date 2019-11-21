@@ -74,7 +74,7 @@
               *ngIf="isActivated === true && (this.current_page === 'unit' || this.current_page === 'lesson')"
               (click)="showChapterQuiz()"
               tapSound="lesson" matTooltip="{{messageService.get('lesson_exam')}}">
-        <mat-icon class="alarm_icon">alarm</mat-icon>
+        <mat-icon class="alarm_icon">timer</mat-icon>
         <span class="finalexam_topic">{{messageService.get('lesson_exam')}}</span>
       </button>
 
