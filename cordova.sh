@@ -11,9 +11,9 @@ dest_apk="${dest}/guru_school/"
 mkdir -p ${dest_apk}
 
 keystore='release-key.keystore'
-alias='headstart'
-storepass='Learn_123'
-keypass='Learn_123'
+alias='headstart_guru'
+storepass='Inn01ms@#123'
+keypass='Inn01ms@#123'
 access_origin='*'
 
 cachepath="cordova/platforms/android/app/src/main/assets/www";
