@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
-<widget id="lk.headstart.guru.school" version="1.0.0" xmlns="http://www.w3.org/ns/widgets" xmlns:cdv="http://cordova.apache.org/ns/1.0">
-    <name>Guru 2.0</name>
+<widget id="lk.headstart.guru.school" version="1.0.1" xmlns="http://www.w3.org/ns/widgets" xmlns:cdv="http://cordova.apache.org/ns/1.0">
+    <name>Guru School</name>
     <description>
     </description>
     <author email="support@headstart.lk" href="http://www.headstart.lk">
@@ -17,7 +17,7 @@
     <allow-intent href="geo:*" />
     <preference name="DisallowOverscroll" value="true" />
     <preference name="android-minSdkVersion" value="19" />
-    <preference name="android-targetSdkVersion" value="27" />
+    <preference name="android-targetSdkVersion" value="28" />
     <preference name="ShowSplashScreen" value="true" />
     <preference name="SplashScreenDelay" value="20000" />
     <preference name="AutoHideSplashScreen" value="true" />
@@ -44,4 +44,5 @@
         <allow-intent href="itms:*" />
         <allow-intent href="itms-apps:*" />
     </platform>
+    <engine name="android" spec="^8.1.0" />
 </widget>
