@@ -928,5 +928,10 @@ export const translations = {
 		"en":"Syllabus",
 		"si":"විෂය නිර්දේශය",
 		"ti":"பாடத்திட்டங்கள்"
+	},
+	"recomended_step" : {
+		"en":"Recomended Step",
+		"si":"නිර්දේශිත පියවර",
+		"ti":"பரிந்துரைக்கப்பட்ட படி"
 	}
 }
