@@ -122,7 +122,7 @@ export class AppComponent implements OnInit, AfterViewInit {
     private chapterListService: ChapterListService,
     private soundService: SoundService,
     private alertService: AlertService,
-    private logginService: LogginService,
+    public logginService: LogginService,
     private activateService: ActivateService,
     private learningPointsService: LearningPointsService,
     //private interactiveDBService: InteractiveDBService,
@@ -181,7 +181,7 @@ export class AppComponent implements OnInit, AfterViewInit {
       }
     }));
 
-    //this.subscriptions.push(
+    this.subscriptions.push(
       this.logginService.loginEvent.subscribe((ev: any) => {
         if (ev.action == this.logginService.EVENT_LOGIN) {
           this.afterLogin();
@@ -193,7 +193,7 @@ export class AppComponent implements OnInit, AfterViewInit {
           this.router.navigate(['login'], { replaceUrl: true });
         }
       })
-    //);
+    );
 
     this.subscriptions.push(Common.activationEvent.subscribe(data => {
       //if (data.action == 'ACTIVE') this.isActivated = data.value;

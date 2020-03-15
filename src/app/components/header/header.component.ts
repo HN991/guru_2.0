@@ -78,7 +78,7 @@ export class HeaderComponent {
     private _location: Location,
     private router: Router,
     private dialog: MatDialog,
-    private logginService: LogginService,
+    public logginService: LogginService,
     private changeRef: ChangeDetectorRef,
     public sanitizer: DomSanitizer,
     public activateService: ActivateService,

@@ -24,6 +24,8 @@ export class LoginComponent implements OnInit {
   otpform = false;
   mobile;
   otp;
+
+  returnUrl = '/home'
   
   txtwelcome = window['mainHeaderTxt'];
   
@@ -31,7 +33,8 @@ export class LoginComponent implements OnInit {
 
   constructor(
     private router: Router,
-    private logginService: LogginService,
+    private route: ActivatedRoute,
+    public logginService: LogginService,
     private changeRef: ChangeDetectorRef,
     private webreq: WebreqService,
     private alertService: AlertService,
@@ -42,6 +45,8 @@ export class LoginComponent implements OnInit {
     this.mobileForm = this.fb.group({
       mobileNumber: ['', [Validators.required, CustomValidator.numberValidator]]
     });
+
+    this.returnUrl = this.route.snapshot.queryParams['returnUrl'] || '/home';
   }
 
   ngOnInit() {
@@ -76,8 +81,7 @@ export class LoginComponent implements OnInit {
 
         this.webreq.get_user_settings().then((res:any)=>{
           this.logginService.guruLogin(res);
-          this.changeRef.markForCheck();
-          this.logginService.loginEvent.emit({action: this.logginService.EVENT_LOGIN, value: true});
+          this.router.navigateByUrl(this.returnUrl);
         });
         
       } else {

@@ -42,7 +42,7 @@ isLoggedGuest = false;
 unameerr: any;
   constructor(
     public dialogRef: MatDialogRef<EditDialogComponent>,
-    private logginService: LogginService,
+    public logginService: LogginService,
     private changeRef: ChangeDetectorRef,
     private ng2ImgMax: Ng2ImgMaxService,
     public sanitizer: DomSanitizer,

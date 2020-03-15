@@ -67,7 +67,7 @@ export class LeaderboardComponent implements OnInit {
     private iconService: IconService,
     private dialog: MatDialog,
     private userDB: UserdbService,
-    private logginService: LogginService,
+    public logginService: LogginService,
     public sanitizer: DomSanitizer,
     private ng2ImgMax: Ng2ImgMaxService,
     private renderer: Renderer2

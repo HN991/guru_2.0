@@ -30,7 +30,7 @@ export class LeftBarComponent implements OnInit {
     private _location: Location,
     private router: Router,
     private iconService: IconService,
-    private logginService: LogginService,
+    public logginService: LogginService,
     private dialog: MatDialog,
     public sanitizer: DomSanitizer,
     private alertService: AlertService,

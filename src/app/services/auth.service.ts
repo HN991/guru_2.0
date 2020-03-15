@@ -30,19 +30,19 @@ export class AuthService {
             this.logginService.guruLogin(res);
             return true;
           }).catch(()=>{
-            this.router.navigate(['login']), { replaceUrl: true };
+            this.router.navigate(['login']), { replaceUrl: true, queryParams: { returnUrl: state.url } };
             return false;
           })
         } else {
-          this.router.navigate(['login'], { replaceUrl: true });
+          this.router.navigate(['login'], { replaceUrl: true, queryParams: { returnUrl: state.url } });
           return false;
         }
       }).catch(()=>{
-        this.router.navigate(['login'], { replaceUrl: true });
+        this.router.navigate(['login'], { replaceUrl: true, queryParams: { returnUrl: state.url } });
         return false;
       })
     } else {
-      this.router.navigate(['/login']);
+      this.router.navigate(['/login'], { replaceUrl: true, queryParams: { returnUrl: state.url } });
       return false;
     }
 

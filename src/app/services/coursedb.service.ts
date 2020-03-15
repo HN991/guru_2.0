@@ -418,7 +418,7 @@ export class ChapterListService {
     private questionBankDBService: QuestionBankDBService,
     private interactiveDBService: InteractiveDBService,
     private userDbService: UserdbService,
-    private logginService: LogginService,
+    public logginService: LogginService,
     public _common: Common,
   ) {
     ChapterListService.instance = this;

@@ -3,6 +3,11 @@ import { Routes, RouterModule } from '@angular/router';
 import { AuthService } from './services/auth.service';
 
 const routes: Routes = [
+  { 
+    path: '', 
+    redirectTo: '/home',
+    pathMatch: 'full',
+  },
   { path: 'login'     , loadChildren: () => import('./user/user.module').then(m => m.UserModule) },
   //{ path: 'register'  , loadChildren: () => import('./user/user.register.module').then(m => m.UserRegisterModule)},
     

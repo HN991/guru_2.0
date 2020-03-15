@@ -41,7 +41,7 @@ export class RegisterComponent implements OnInit {
         public snackBar: MatSnackBar,
         private alertService: AlertService,
         private pdb: PouchDBService,
-        private logginService: LogginService,
+        public logginService: LogginService,
         public messageService: MessageService
   ) {
     // pdb.databaseName = "_users";
