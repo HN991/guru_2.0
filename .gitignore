@@ -75,3 +75,5 @@ cordova/www
 dist*
 
 java
+.history
+assets/images/quiz/*.jpg
