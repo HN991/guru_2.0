@@ -49,7 +49,7 @@ unameerr: any;
     private userdbService: UserdbService,
     public messageService: MessageService
   ) {
-    this.isLoggedGuest = LogginService._isLoggedGuest;
+    this.isLoggedGuest = this.logginService._isLoggedGuest;
   }
 
   ngOnInit() {
@@ -88,7 +88,7 @@ unameerr: any;
     if (this.gradeerr == false || this.gradeerr == '') {
       this.grade = (<HTMLInputElement>document.getElementById('grade')).value;
     }
-    let uname = LogginService.userData.userName;
+    let uname = this.logginService.userData.userName;
     if (this.isLoggedGuest && this.syncuseronline) {
       uname = (<HTMLInputElement>document.getElementById('uname')).value;
     }

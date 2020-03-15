@@ -75,7 +75,7 @@ export class ActivateComponent implements OnInit {
         this.modeInfo_placeholder = this.modeInfo = this.messageService.get('enterDialogMobitel');
         break;
       case 'credit':
-        AlertService.alert('Opps!', 'Sorry. This method is not yet implemented.')
+        this.alertService.alert('Opps!', 'Sorry. This method is not yet implemented.')
         break;
     }
   }
@@ -86,24 +86,24 @@ export class ActivateComponent implements OnInit {
         this.webReq.serialActivation(Common.variables.product, this.inputtxt.toUpperCase().replace(/-/g, '')).then((ret:any)=>{
           if (ret.status === true){
               this.activateService.updateActivations().then(()=>{
-              AlertService.info('Success', 'Product Successfully Activated.');
+              this.alertService.info('Success', 'Product Successfully Activated.');
               Common.activationEvent.emit({'action' : 'ACTIVE', "value": true});
               this.dialogRef.close(true);
             });
           } else {
-            AlertService.error('Error', ret.msg);
+            this.alertService.error('Error', ret.msg);
           }
         });
 
         break;
       case 'dialog':
         if (this.selectedMode == 'dialog' && !this.mobileValidator("dialog", this.inputtxt.toUpperCase())){
-          AlertService.error('Invalid number', 'Invalid dialog number inserted.');
+          this.alertService.error('Invalid number', 'Invalid dialog number inserted.');
           break;
         }
       case 'mobitel':
         if (this.selectedMode == 'mobitel' && !this.mobileValidator("mobitel", this.inputtxt.toUpperCase())){
-          AlertService.error('Invalid number', 'Invalid mobitel number inserted.');
+          this.alertService.error('Invalid number', 'Invalid mobitel number inserted.');
           break;
         }
       case 'phone':
@@ -115,19 +115,19 @@ export class ActivateComponent implements OnInit {
               this.otpPanel = true;
             } else if (ret.data.product) {  // Activation success
               this.activateService.updateActivations().then(()=>{
-                AlertService.info('Success', 'Product Successfully Activated.');
+                this.alertService.info('Success', 'Product Successfully Activated.');
                 Common.activationEvent.emit({'action' : 'ACTIVE', "value": true});
                 this.dialogRef.close(true);
               });
             }
           } else {
-            AlertService.error('Error', ret.msg);
+            this.alertService.error('Error', ret.msg);
           }
         });
 
         break;
       case 'credit':
-        AlertService.error('Opps!', 'Sorry. This method is not yet implemented.')
+        this.alertService.error('Opps!', 'Sorry. This method is not yet implemented.')
         break;
     }
   }
@@ -174,7 +174,7 @@ export class ActivateComponent implements OnInit {
         this.dialogRef.close(true);
       } else {
         // Try offline activation
-        // AlertService.error(this.messageService.get('activationError'), `Activation Not success.`);
+        // this.alertService.error(this.messageService.get('activationError'), `Activation Not success.`);
         this.offlineActivation = true;
         //this.changeRef.markForCheck();
       }
@@ -185,11 +185,11 @@ export class ActivateComponent implements OnInit {
         this.r = ret.r;
         this.s = ret.s;
         this.k = null;
-        AlertService.error(this.messageService.get('activationError'), `${this.messageService.get('error')} : ${ret.error}`);
+        this.alertService.error(this.messageService.get('activationError'), `${this.messageService.get('error')} : ${ret.error}`);
         this.offlineActivation = true;
         //this.changeRef.markForCheck();
       } else {
-        AlertService.error(this.messageService.get('activationError'), `${this.messageService.get('error')} : ${ret.error}`);
+        this.alertService.error(this.messageService.get('activationError'), `${this.messageService.get('error')} : ${ret.error}`);
       }
       // this.dialogRef.close(false);
     })
@@ -225,7 +225,7 @@ export class ActivateComponent implements OnInit {
         .then((result: any) => {
           console.log(result);
           if (result.updated == true) {
-            AlertService.alert(this.messageService.get('success'), this.messageService.get('activationSuccess'));
+            this.alertService.alert(this.messageService.get('success'), this.messageService.get('activationSuccess'));
           }
         })
         .catch(result => {

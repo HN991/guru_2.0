@@ -39,6 +39,7 @@ export class RegisterComponent implements OnInit {
         private router: Router,
         private changeRef: ChangeDetectorRef,
         public snackBar: MatSnackBar,
+        private alertService: AlertService,
         private pdb: PouchDBService,
         private logginService: LogginService,
         public messageService: MessageService
@@ -187,7 +188,7 @@ export class RegisterComponent implements OnInit {
 
   }
   register() {
-    this.loader = AlertService.showProgress();
+    this.loader = this.alertService.showProgress();
     const uname = (<HTMLInputElement>document.getElementById('uname')).value.toLowerCase();
     const fname = (<HTMLInputElement>document.getElementById('fname')).value;
     const email = (<HTMLInputElement>document.getElementById('email')).value;
@@ -221,8 +222,8 @@ export class RegisterComponent implements OnInit {
             this.login();
             ss.unsubscribe();
           });
-          /* AlertService.info(MessageService.get('success'),
-            MessageService.get('registration_success'), [AlertService.BTN_OK])
+          /* this.alertService.info(MessageService.get('success'),
+            MessageService.get('registration_success'), [this.alertService.BTN_OK])
             .then((r)=>{
               this.login();
             }); */
@@ -233,12 +234,12 @@ export class RegisterComponent implements OnInit {
       }).catch( error => {
         this.loader.close();
         if (error.status == 404 || error.status == 0 ) {
-          AlertService.info(MessageService.get('error'), MessageService.get('check_internet_connection'), [AlertService.BTN_OK]);
+          this.alertService.info(MessageService.get('error'), MessageService.get('check_internet_connection'), [this.alertService.BTN_OK]);
         } else if (error.status == 409) {
-          AlertService.info(MessageService.get('error'), MessageService.get('username_cannot_use'), [AlertService.BTN_OK]);
+          this.alertService.info(MessageService.get('error'), MessageService.get('username_cannot_use'), [this.alertService.BTN_OK]);
           this.unameerr = MessageService.get('username_cannot_use');
         } else {
-          AlertService.info(MessageService.get('error'), MessageService.get('check_internet_connection'), [AlertService.BTN_OK]);
+          this.alertService.info(MessageService.get('error'), MessageService.get('check_internet_connection'), [this.alertService.BTN_OK]);
         }
         this.changeRef.markForCheck();
         console.log(error);

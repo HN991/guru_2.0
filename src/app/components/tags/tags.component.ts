@@ -43,22 +43,7 @@ export class TagsComponent  {
   }
 
   removetag(tag) {
-    /* if (this.selecttag.link !== undefined && this.selecttag.link.length > 0) {
-      AlertService.alert('', this.messageService.get('delete_confirmation'),
-        [AlertService.BTN_YES, AlertService.BTN_NO]).then(rep => {
-          if (rep == AlertService.BTN_YES) { 
-            this.tagsService.removetag(this.selecttag);
-            this.selecttag = undefined;
-            this.selecttagindex = undefined;
-            this.changeRef.markForCheck();
-          }
-        });
-    } else {
-      this.tagsService.removetag(this.selecttag);
-      this.selecttag = undefined;
-      this.selecttagindex = undefined;
-      this.changeRef.markForCheck();
-    } */
+   
   }
 
   selectTag(index) {

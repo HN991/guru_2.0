@@ -522,12 +522,12 @@ export class ViewComponent implements AfterViewInit {
         this.subscriptions.push (dialogRef.afterClosed().subscribe(val => {
           if (val == 'endOfBook') {
 
-            AlertService.alert(
+            this.alertService.alert(
               this.messageService.get('all_lessons_view_end'),
               this.messageService.get('all_lessons_view_end_message'),
-              [AlertService.BTN_YES, AlertService.BTN_NO]
+              [this.alertService.BTN_YES, this.alertService.BTN_NO]
             ).then(ret => {
-              if (ret == AlertService.BTN_YES) {
+              if (ret == this.alertService.BTN_YES) {
                 this.router.navigate([`lesson/1/1/1`]);
               };
             });

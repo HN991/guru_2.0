@@ -33,6 +33,7 @@ export class LeftBarComponent implements OnInit {
     private logginService: LogginService,
     private dialog: MatDialog,
     public sanitizer: DomSanitizer,
+    private alertService: AlertService,
     private changeRef: ChangeDetectorRef,
     public messageService: MessageService) {
       if (Common.variables.isMobile) this.isMobile = true;
@@ -89,9 +90,9 @@ export class LeftBarComponent implements OnInit {
   }
 
   logout() {
-    AlertService.alert(this.messageService.get('logout'), this.messageService.get('logout_confirm'), [AlertService.BTN_CONFIRM, AlertService.BTN_NOTCONFIRM])
+    this.alertService.alert(this.messageService.get('logout'), this.messageService.get('logout_confirm'), [this.alertService.BTN_CONFIRM, this.alertService.BTN_NOTCONFIRM])
     .then(ret=>{
-      if (ret == AlertService.BTN_CONFIRM) LogginService.loginEvent.emit({action: LogginService.EVENT_LOGOUT, value: true});
+      if (ret == this.alertService.BTN_CONFIRM) this.logginService.loginEvent.emit({action: this.logginService.EVENT_LOGOUT, value: true});
     });
   }
 

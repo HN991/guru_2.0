@@ -226,19 +226,7 @@ export class HeaderComponent {
   }
 
   back() {
-    /* if (this.current_page === 'quiz' && 'QUIZ_INPROGRESS' === this.pageService.getState()) {
-      AlertService.alert(this.messageService.get('quit'), this.messageService.get('leave_knowledge_test'),
-      [AlertService.BTN_CONFIRM, AlertService.BTN_NOTCONFIRM])
-      .then(ret=>{
-        if (ret == AlertService.BTN_CONFIRM) this._location.back();
-      });
-    } else  */
-
-    //this._location.back();
-    //this.changeRef.markForCheck();
-
     Common.events.emit('NAV_GO_BACK');
-
   }
 
   bookmark() {

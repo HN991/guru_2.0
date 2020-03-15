@@ -5,39 +5,39 @@ import { Common } from '../common';
 
 @Injectable()
 export class AlertService {
-  private static dialog: MatDialog
+  private dialog: MatDialog
 
-  public static ICON_INFO = 'info';
-  public static ICON_ERROR = 'error';
-  public static ICON_WARNING = 'warning';
+  public ICON_INFO = 'info';
+  public ICON_ERROR = 'error';
+  public ICON_WARNING = 'warning';
 
-  public static BTN_OK      = MessageService.get('ok');
-  public static BTN_CONFIRM = MessageService.get('confirm_2');
-  public static BTN_YES     = MessageService.get('yes');
-  public static BTN_NOTCONFIRM     = MessageService.get('not_confirm');
-  public static BTN_NO      = MessageService.get('no');
-  public static BTN_CANCEL  = MessageService.get('cancel');
-  public static BTN_RETRY   = MessageService.get('retry');
+  public BTN_OK      = MessageService.get('ok');
+  public BTN_CONFIRM = MessageService.get('confirm_2');
+  public BTN_YES     = MessageService.get('yes');
+  public BTN_NOTCONFIRM     = MessageService.get('not_confirm');
+  public BTN_NO      = MessageService.get('no');
+  public BTN_CANCEL  = MessageService.get('cancel');
+  public BTN_RETRY   = MessageService.get('retry');
 
-  private static _progressDialogRef: MatDialogRef<any>;
+  private _progressDialogRef: MatDialogRef<any>;
 
   constructor(private _dialog: MatDialog , public messageService: MessageService) {
-    AlertService.dialog = this._dialog;
+    this.dialog = this._dialog;
   }
   
-  static info(title: string, message: string, buttons: Array<string> = [AlertService.BTN_OK, AlertService.BTN_CANCEL]) {
+  info(title: string, message: string, buttons: Array<string> = [this.BTN_OK, this.BTN_CANCEL]) {
     return this.popup(title, message, this.ICON_INFO, buttons);
   }
 
-  static error(title: string, message: string, buttons: Array<string> = [AlertService.BTN_OK]) {
+  error(title: string, message: string, buttons: Array<string> = [this.BTN_OK]) {
     return this.popup(title, message, this.ICON_ERROR, buttons);
   }
 
-  static alert(title: string, message: string, buttons: Array<string> = [AlertService.BTN_OK]) {
+  alert(title: string, message: string, buttons: Array<string> = [this.BTN_OK]) {
     return this.popup(title, message, this.ICON_WARNING, buttons);
   }
 
-  private static popup(title: string, message: string, icon: string = 'info', buttons: Array<string> = [AlertService.BTN_OK, AlertService.BTN_CANCEL]) {
+  private popup(title: string, message: string, icon: string = 'info', buttons: Array<string> = [this.BTN_OK, this.BTN_CANCEL]) {
     return new Promise((resolve, reject) => {
       const dialogRef = this.dialog.open(AlertDialogComponent, { width: Common.variables.isMobile ? '80vw' : '40vw' });
       dialogRef.componentInstance.title = title;
@@ -50,7 +50,7 @@ export class AlertService {
       });
     });
   }
-  public static showProgress(text = '', mode = 'indeterminate') {
+  public showProgress(text = '', mode = 'indeterminate') {
     //if (this._progressDialogRef) return;
     const _progressDialogRef = this.dialog.open(AlertProgressComponent, {disableClose: true, panelClass: 'alert-progress-panel'});
     _progressDialogRef.componentInstance.mode = mode;
@@ -61,17 +61,17 @@ export class AlertService {
     return _progressDialogRef;
   }
 
-  public static closeProgress(_dialogRef) {
+  public closeProgress(_dialogRef) {
     if (_dialogRef != undefined) _dialogRef.close();
   }
 
-  /* public static closeProgress() {
+  /* public closeProgress() {
     if (this._progressDialogRef) { 
       this._progressDialogRef.close();
     }
   } */
 
-  public static updateProgress(value) {
+  public updateProgress(value) {
     this._progressDialogRef.componentInstance.value = value;
   }
 
@@ -87,23 +87,23 @@ export class AlertDialogComponent implements OnInit {
   public title = '';
   public message = '';
   public icon = '';
-  public buttons: Array<string> = [AlertService.BTN_OK, AlertService.BTN_CANCEL];
+  public buttons: Array<string> = [this.alertService.BTN_OK, this.alertService.BTN_CANCEL];
   public iconColor = 'tc-blue-600';
 
-  constructor(public dialogRef: MatDialogRef<AlertDialogComponent>) { }
+  constructor(public dialogRef: MatDialogRef<AlertDialogComponent>, private alertService:AlertService) { }
 
   ngOnInit() {
   }
 
   ngAfterViewInit() {
     switch (this.icon) {
-      case AlertService.ICON_INFO:
+      case this.alertService.ICON_INFO:
         this.iconColor = 'tc-blue-600';
         break;
-      case AlertService.ICON_ERROR:
+      case this.alertService.ICON_ERROR:
         this.iconColor = 'tc-red-600';
         break;
-      case AlertService.ICON_WARNING:
+      case this.alertService.ICON_WARNING:
         this.iconColor = 'tc-amber-600';
         break;
     }

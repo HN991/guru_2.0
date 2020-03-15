@@ -46,10 +46,11 @@ export class HomeComponent implements AfterViewInit {
     private route: ActivatedRoute,
     private learningPointsService: LearningPointsService,
     private changeDetectorRef: ChangeDetectorRef,
+    private alertService: AlertService,
     private chapterListService: ChapterListService,
     public messageService: MessageService
   ) {
-    this.pageLodingProgress = AlertService.showProgress('Loading Lessons...');
+    this.pageLodingProgress = this.alertService.showProgress('Loading Lessons...');
 
     this.subscriptions.push(this.route.params.subscribe((value: Params) => {
       if (value.g){
@@ -69,7 +70,7 @@ export class HomeComponent implements AfterViewInit {
           this.pageLodingProgress.close();
           this.changeDetectorRef.markForCheck();
         }).catch(()=>{
-          AlertService.alert('Error', 'Error loading data.');
+          this.alertService.alert('Error', 'Error loading data.');
           this.loaded = true;
           this.pageLodingProgress.close();
         });
@@ -109,13 +110,13 @@ export class HomeComponent implements AfterViewInit {
         };
       })); */
 
-     // if (LogginService.isLogged() == false || LogginService._isLoggedGuest == false) return;
+     // if (this.logginService.isLogged() == false || this.logginService._isLoggedGuest == false) return;
 
       /* if (window['firsttime_dialog'] !== true) {
         this.userDB.get('firsttime_dialog').then((res: any) => {
           if ( !res ) { this.showDialog(); } else if ( res && res.value !== true ) { this.showDialog(res); }
         }).catch( () => {
-          if (LogginService.isLogged()) { this.showDialog() }
+          if (this.logginService.isLogged()) { this.showDialog() }
         });
       } */
       this.changeDetectorRef.markForCheck();

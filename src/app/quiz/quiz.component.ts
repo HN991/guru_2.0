@@ -95,6 +95,7 @@ export class QuizComponent implements OnInit, OnDestroy {
       private pageService: PageService,
       private router: Router,
       private userDB: UserdbService,
+      private alertService: AlertService,
       private _mainDB: mainDB,
       public http: HttpClient,
       private learningPointsService: LearningPointsService,
@@ -219,7 +220,7 @@ export class QuizComponent implements OnInit, OnDestroy {
     } else {
       // loading final wide evaluation
       this.pageService.updatePageTitle(this.messageService.get('final_exam'));
-      this.alertProgress = AlertService.showProgress();
+      this.alertProgress = this.alertService.showProgress();
       this.status = '_quiz';
       this.userKey = 'final_exam';
       this._mainDB.get('final_quiz').then((r: any) => {
@@ -414,7 +415,7 @@ export class QuizComponent implements OnInit, OnDestroy {
       });
     });
 
-    const progress = AlertService.showProgress();
+    const progress = this.alertService.showProgress();
 
     let T = 0;
     const qid = cid + '_' + quest._id;
@@ -804,9 +805,9 @@ export class QuizComponent implements OnInit, OnDestroy {
   }
 
   exitExam() {
-    AlertService.alert(this.messageService.get('quit'), this.messageService.get('leave_knowledge_test'),
-    [AlertService.BTN_CONFIRM, AlertService.BTN_NOTCONFIRM]).then(ret => {
-      if (ret == AlertService.BTN_CONFIRM) { this.processResult(); }
+    this.alertService.alert(this.messageService.get('quit'), this.messageService.get('leave_knowledge_test'),
+    [this.alertService.BTN_CONFIRM, this.alertService.BTN_NOTCONFIRM]).then(ret => {
+      if (ret == this.alertService.BTN_CONFIRM) { this.processResult(); }
     });
   }
 

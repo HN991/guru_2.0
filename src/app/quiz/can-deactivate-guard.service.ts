@@ -8,15 +8,17 @@ import { RouterModule, CanDeactivate, ActivatedRouteSnapshot, RouterStateSnapsho
 
 @Injectable()
 export class DeactivateGuardService implements CanDeactivate<QuizComponent> {
-    constructor(public messageService: MessageService, private pageService: PageService) {};
+    constructor(public messageService: MessageService, 
+    private alertService: AlertService,
+    private pageService: PageService) {};
 
     canDeactivate(): Observable<boolean>|Promise<boolean>|boolean {
         return new Promise((resolve, reject) => {
             if ('QUIZ_INPROGRESS' === this.pageService.getState()) {
-                AlertService.alert(this.messageService.get('quit'), this.messageService.get('leave_knowledge_test'),
-                [AlertService.BTN_CONFIRM, AlertService.BTN_NOTCONFIRM])
+                this.alertService.alert(this.messageService.get('quit'), this.messageService.get('leave_knowledge_test'),
+                [this.alertService.BTN_CONFIRM, this.alertService.BTN_NOTCONFIRM])
                 .then(ret => {
-                    resolve(ret == AlertService.BTN_CONFIRM);
+                    resolve(ret == this.alertService.BTN_CONFIRM);
                 });
             } else { resolve(true); }
         });

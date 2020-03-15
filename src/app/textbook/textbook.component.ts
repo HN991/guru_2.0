@@ -126,6 +126,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
     private route: ActivatedRoute,
     private router: Router,
     private pageService: PageService,
+    private alertService: AlertService,
     private textbookService: TextbookService,
     private iconService: IconService,
     private userDB: UserdbService,
@@ -852,9 +853,9 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
   }
 
   clear() {
-    AlertService.alert('', this.messageService.get('remove_all'), [AlertService.BTN_YES, AlertService.BTN_NO])
+    this.alertService.alert('', this.messageService.get('remove_all'), [this.alertService.BTN_YES, this.alertService.BTN_NO])
     .then(ret => {
-      if (ret == AlertService.BTN_YES) {
+      if (ret == this.alertService.BTN_YES) {
         this.clear_canvas();
         this.lines[this.lines.length] = false;
         this.save(true);

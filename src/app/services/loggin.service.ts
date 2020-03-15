@@ -7,7 +7,7 @@ declare function require(a);
 PouchDB.plugin(require('pouchdb-authentication'));
  */
 import * as PouchDB from 'pouchdb';
-const Pouch: PouchDB.Static = (PouchDB as any).default;
+const Pouch: PouchDB.static = (PouchDB as any).default;
 Pouch.plugin(require('pouchdb-authentication'));
 
 import { MessageService } from './message.service';
@@ -17,43 +17,99 @@ import { Common } from './common';
 
 @Injectable()
 export class LogginService {
-  public static usertoken = "";
+  public usertoken = "";
 
-  public static _isLogged = false;
-  public static _isLoggedGuest = false;
-  private static databaseName = 'dbusers';
-  public static userData: User;
-  private static instance: LogginService;
-  public static redirectAfterLogin = 'home';
-  public static loginEvent: EventEmitter<any> = new EventEmitter();
-  public static EVENT_LOGIN = 'login';
-  public static EVENT_LOGOUT = 'logout';
+  public _isLogged = false;
+  public _isLoggedGuest = false;
+  private databaseName = 'dbusers';
+  public userData: User;
+  public redirectAfterLogin = 'home';
+  public loginEvent: EventEmitter<any> = new EventEmitter();
+  public EVENT_LOGIN = 'login';
+  public EVENT_LOGOUT = 'logout';
 
   private subscriptions = [];
 
   private authDB;
 
-  // tslint:disable-next-line:member-ordering
-  public static isLogged() {
-    return LogginService._isLogged;
+  constructor(
+    private alertService: AlertService,
+  ) {
+    this.authDB = new Pouch(Common.variables.dbUrl + '_users') as any;
   }
 
-  public static guruLogin(data:any = {}){
-    LogginService._isLogged = true;
-    LogginService.userData = new User();
-    LogginService.userData.userName = "";
-    LogginService.userData.fullName = "";
-    LogginService.userData.email = "";
-    LogginService.userData.school = "";
-    LogginService.userData.birthday = "";
-    LogginService.userData.grade = "";
-    LogginService.userData.image = 'assets/profile/default_profile.png';
+  // tslint:disable-next-line:member-ordering
+  public isLogged() {
+    return this._isLogged;
+  }
+
+
+  public login(credentials) {
+    if (credentials instanceof Array) {
+      credentials = {
+        username: credentials[0],
+        password: credentials[1]
+      }
+    }
+    return new Promise<any>((resolve, reject) => {
+      this.authDB.login(credentials.username, credentials.password)
+      .then(response => {
+        console.log(response);
+        this._isLogged = false;
+
+        this.authDB.getUser(credentials.username)
+        .then(udata => {
+          console.log(udata);
+          this._isLogged = true;
+          this.userData = new User();
+          this.userData.userName = credentials.username;
+          this.userData.fullName = udata.fullName;
+          this.userData.email = udata.email;
+          this.userData.school = udata.school;
+          this.userData.birthday = udata.birthday;
+          this.userData.grade = udata.grade;
+          this.userData.image = udata.image;
+          console.log('Login', this.userData);
+          sessionStorage.setItem('_12', credentials.username);
+          sessionStorage.setItem('_21', credentials.password);
+          this._isLoggedGuest = false;
+          this.loginEvent.emit({action: this.EVENT_LOGIN, value: true});
+          resolve(200);
+        })
+        .catch(error => {
+          console.log(error);
+          reject(false);
+        });
+      })
+      .catch(error => {
+        this.alertService.info(MessageService.get('error'),
+          (error.status == 404 || error.status == 0 ) ?
+            MessageService.get('check_internet_connection') :
+            MessageService.get('check_username_or_password')
+        , [this.alertService.BTN_OK]);
+        console.log(error);
+        reject(false);
+      });
+    });
+  }
+
+
+  public guruLogin(data:any = {}){
+    this._isLogged = true;
+    this.userData = new User();
+    this.userData.userName = "";
+    this.userData.fullName = "";
+    this.userData.email = "";
+    this.userData.school = "";
+    this.userData.birthday = "";
+    this.userData.grade = "";
+    this.userData.image = 'assets/profile/default_profile.png';
     
-    LogginService.loginEvent.emit({action: LogginService.EVENT_LOGIN, value: true});
+    this.loginEvent.emit({action: this.EVENT_LOGIN, value: true});
   }
 
   // tslint:disable-next-line:member-ordering
-  public static loginAsGuest() {
+  public loginAsGuest() {
     this._isLogged = true;
     this._isLoggedGuest = true;
     this.userData = new User();
@@ -85,11 +141,11 @@ export class LogginService {
        if (localStorage.getItem('school')) {
           this.userData.school = localStorage.getItem('school')
       }
-      LogginService._isLoggedGuest = true;
-      this.loginEvent.emit({action: LogginService.EVENT_LOGIN, value: true});
+      this._isLoggedGuest = true;
+      this.loginEvent.emit({action: this.EVENT_LOGIN, value: true});
   }
 
-  public static login_test(credentials) {
+  public login_test(credentials) {
     if (credentials instanceof Array) {
       credentials = {
         username: credentials[0],
@@ -106,27 +162,15 @@ export class LogginService {
     });
   }
 
-
-  static oldPasswordHash(username, password) {
+  oldPasswordHash(username, password) {
     return Md5.hashStr(password);
   }
 
-  static makePasswordHash(username: string, password: string) {
+  makePasswordHash(username: string, password: string) {
     return Md5.hashStr(password + username + '@Df+mUGGu9cC-Vj6R')
   }
 
-  constructor() {
-    LogginService._isLogged = false;
-    LogginService._isLoggedGuest = false;
-    this.authDB = new Pouch(Common.variables.dbUrl + '_users') as any;
-  }
-
-  // public static softLogout(){
-  //   LogginService._isLogged = false;
-  // }
-
   public logout() {
-    // LogginService._isLogged = false;
     sessionStorage.removeItem('_12');
     sessionStorage.removeItem('_21');
     this.authDB.logout(function(err, response) {
@@ -135,7 +179,7 @@ export class LogginService {
         }
         console.log(response);
     });
-    LogginService.loginEvent.emit({action: LogginService.EVENT_LOGOUT, value: true});
+    this.loginEvent.emit({action: this.EVENT_LOGOUT, value: true});
   }
 
   public checkExistingCredentials() {
@@ -150,59 +194,6 @@ export class LogginService {
       } else {
         reject(false);
       }
-    });
-  }
-
-  private checkPsswd() {
-
-  }
-
-  public login(credentials) {
-    if (credentials instanceof Array) {
-      credentials = {
-        username: credentials[0],
-        password: credentials[1]
-      }
-    }
-    return new Promise<any>((resolve, reject) => {
-      this.authDB.login(credentials.username, credentials.password)
-      .then(response => {
-        console.log(response);
-        LogginService._isLogged = false;
-
-        this.authDB.getUser(credentials.username)
-        .then(udata => {
-          console.log(udata);
-          LogginService._isLogged = true;
-          LogginService.userData = new User();
-          LogginService.userData.userName = credentials.username;
-          LogginService.userData.fullName = udata.fullName;
-          LogginService.userData.email = udata.email;
-          LogginService.userData.school = udata.school;
-          LogginService.userData.birthday = udata.birthday;
-          LogginService.userData.grade = udata.grade;
-          LogginService.userData.image = udata.image;
-          console.log('Login', LogginService.userData);
-          sessionStorage.setItem('_12', credentials.username);
-          sessionStorage.setItem('_21', credentials.password);
-          LogginService._isLoggedGuest = false;
-          LogginService.loginEvent.emit({action: LogginService.EVENT_LOGIN, value: true});
-          resolve(200);
-        })
-        .catch(error => {
-          console.log(error);
-          reject(false);
-        });
-      })
-      .catch(error => {
-        AlertService.info(MessageService.get('error'),
-          (error.status == 404 || error.status == 0 ) ?
-            MessageService.get('check_internet_connection') :
-            MessageService.get('check_username_or_password')
-        , [AlertService.BTN_OK]);
-        console.log(error);
-        reject(false);
-      });
     });
   }
 
@@ -230,12 +221,12 @@ export class LogginService {
       }).then(response => {
         console.log(response);
         console.log('Succesfully created user');
-        AlertService.info(MessageService.get('success'), MessageService.get('registration_success'), [AlertService.BTN_OK]);
+        this.alertService.info(MessageService.get('success'), MessageService.get('registration_success'), [this.alertService.BTN_OK]);
 
         // If guest user data is there, pushing those in to new user db
         // this.pushGuestToNewUser(username);
 
-        LogginService.loginEvent.emit({action: 'register', value: true});
+        this.loginEvent.emit({action: 'register', value: true});
         resolve(true);
       })
       .catch(response => {
@@ -245,7 +236,7 @@ export class LogginService {
   }
 
   public updateUserProfile(data: any) {
-    const progress = AlertService.showProgress();
+    const progress = this.alertService.showProgress();
     return new Promise<any>((resolve, reject) => {
       this.authDB.getUser(data.userName)
         .then((udata: any) => {
@@ -260,19 +251,19 @@ export class LogginService {
             }
           })
           .then((response: any) => {
-            LogginService.userData.birthday = data.birthday;
-            LogginService.userData.email = data.email;
-            LogginService.userData.fullName = data.fullName;
-            LogginService.userData.grade = data.grade;
-            LogginService.userData.image = data.image;
-            LogginService.userData.school = data.school;
+            this.userData.birthday = data.birthday;
+            this.userData.email = data.email;
+            this.userData.fullName = data.fullName;
+            this.userData.grade = data.grade;
+            this.userData.image = data.image;
+            this.userData.school = data.school;
             if (data.password !== undefined) {
               this.authDB.changePassword(data.userName, data.newPassword)
               .then((response: any) => {
                 console.log(response);
                 progress.close();
-                AlertService.info(MessageService.get('success'), MessageService.get('profile_update_succesful'), [AlertService.BTN_OK]);
-                LogginService.loginEvent.emit({action: 'profile_update', value: LogginService.userData});
+                this.alertService.info(MessageService.get('success'), MessageService.get('profile_update_succesful'), [this.alertService.BTN_OK]);
+                this.loginEvent.emit({action: 'profile_update', value: this.userData});
                 resolve(true);
               })
               .catch((err: any) => {
@@ -282,8 +273,8 @@ export class LogginService {
               });
             } else {
               progress.close();
-              AlertService.info(MessageService.get('success'), MessageService.get('profile_update_succesful'), [AlertService.BTN_OK]);
-              LogginService.loginEvent.emit({action: 'profile_update', value: LogginService.userData});
+              this.alertService.info(MessageService.get('success'), MessageService.get('profile_update_succesful'), [this.alertService.BTN_OK]);
+              this.loginEvent.emit({action: 'profile_update', value: this.userData});
               resolve(true);
             }
           })
@@ -292,7 +283,7 @@ export class LogginService {
             if (err.status == 404) {
               progress.close();
             } else {
-              AlertService.error(MessageService.get('error'), err.message);
+              this.alertService.error(MessageService.get('error'), err.message);
               progress.close();
               resolve(false);
             }
@@ -300,7 +291,7 @@ export class LogginService {
       })
       .catch(function (err) {
         console.log(err);
-        if ((err.status == 404 || err.status == 0) && LogginService._isLoggedGuest) {
+        if ((err.status == 404 || err.status == 0) && this._isLoggedGuest) {
 
           localStorage.setItem('birthday' , data.birthday);
           localStorage.setItem('email' , data.email);
@@ -308,17 +299,17 @@ export class LogginService {
           localStorage.setItem('grade' , data.grade);
           localStorage.setItem('image' , data.image);
           localStorage.setItem('school' , data.school);
-          LogginService.userData.birthday = data.birthday;
-          LogginService.userData.email = data.email;
-          LogginService.userData.fullName = data.fullName;
-          LogginService.userData.grade = data.grade;
-          LogginService.userData.image = data.image;
-          LogginService.userData.school = data.school;
-          LogginService.loginEvent.emit({action: 'profile_update', value: LogginService.userData});
+          this.userData.birthday = data.birthday;
+          this.userData.email = data.email;
+          this.userData.fullName = data.fullName;
+          this.userData.grade = data.grade;
+          this.userData.image = data.image;
+          this.userData.school = data.school;
+          this.loginEvent.emit({action: 'profile_update', value: this.userData});
           progress.close();
           resolve(false);
         } else {
-          AlertService.error(MessageService.get('error'), err.message);
+          this.alertService.error(MessageService.get('error'), err.message);
           progress.close();
           resolve(false);
         }
@@ -327,7 +318,7 @@ export class LogginService {
   }
 
   public validateUsername(uname) {
-    const dbname = new Pouch(Common.variables.dbUrl + LogginService.databaseName, {skip_setup: true});
+    const dbname = new Pouch(Common.variables.dbUrl + this.databaseName, {skip_setup: true});
       return new Promise<any>((resolve, reject) => {
         dbname.allDocs().then(data => {
         console.log(data);
@@ -345,15 +336,15 @@ export class LogginService {
 
   public getUser() {
     return new Promise((resolve, reject) => {
-      if (LogginService.userData == undefined) {
+      if (this.userData == undefined) {
         const l = setInterval(() => {
-          if (LogginService.userData !== undefined) {
+          if (this.userData !== undefined) {
             clearInterval(l);
-            resolve(LogginService.userData);
+            resolve(this.userData);
           }
         }, 100);
       } else {
-        resolve(LogginService.userData);
+        resolve(this.userData);
       }
     });
   }

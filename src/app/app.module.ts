@@ -61,6 +61,7 @@ import { UserService } from './services/user.service';
 
 // Router
 import { AppRoutingModule } from './app-routing.module';
+import { AuthService } from './services/auth.service';
 
 
 @NgModule(
@@ -129,6 +130,8 @@ import { AppRoutingModule } from './app-routing.module';
       localDBService,
       UserService,
       ActivateService,
+
+      AuthService,
     ],
     declarations: [
       AppComponent,

@@ -86,6 +86,7 @@ export class LessoninfoComponent implements OnInit {
     private router: Router,
     private http: HttpClient,
     private pageService: PageService,
+    private alertService: AlertService,
     private userDB: UserdbService,
     private changeRef: ChangeDetectorRef,
     private learningPointsService: LearningPointsService,
@@ -243,7 +244,7 @@ export class LessoninfoComponent implements OnInit {
   ngAfterViewInit() {
     console.log('ngAfterViewInit');
     
-    this.pageLodingProgress = AlertService.showProgress();
+    this.pageLodingProgress = this.alertService.showProgress();
     
     this.subscriptions.push(this.route.params.subscribe((value: Params) => {
       this.chapter_id = value.chapter;
@@ -343,7 +344,7 @@ export class LessoninfoComponent implements OnInit {
     this.isOpen = false;
     this.isOpenUnit = false;
     this.unit_id = _unit;
-    this.pageLodingProgress = AlertService.showProgress();
+    this.pageLodingProgress = this.alertService.showProgress();
 
     ChapterListService.getUnitById(this.chapter_id, _unit).then(data => {
       if (!data) {

@@ -34,6 +34,7 @@ export class LoginComponent implements OnInit {
     private logginService: LogginService,
     private changeRef: ChangeDetectorRef,
     private webreq: WebreqService,
+    private alertService: AlertService,
     private fb: FormBuilder,
     private userservice: UserService,
     public messageService: MessageService
@@ -47,7 +48,7 @@ export class LoginComponent implements OnInit {
   }
 
   sendOTP(){
-    const loader = AlertService.showProgress();
+    const loader = this.alertService.showProgress();
     this.errormsg = '';
     this.webreq.login(this.mobile).then((res:any)=>{
       if (res.status){
@@ -63,8 +64,8 @@ export class LoginComponent implements OnInit {
   }
 
   loginWithOTP(){
-    const loader = AlertService.showProgress();
-    LogginService._isLogged = false;
+    const loader = this.alertService.showProgress();
+    this.logginService._isLogged = false;
     this.errormsg = '';
     this.webreq.otpVerify(this.mobile, this.otp).then((res:any)=>{
       if (res.status){
@@ -74,7 +75,9 @@ export class LoginComponent implements OnInit {
         Common.variables.time = Number(res.msg);
 
         this.webreq.get_user_settings().then((res:any)=>{
-          LogginService.guruLogin(res);
+          this.logginService.guruLogin(res);
+          this.changeRef.markForCheck();
+          this.logginService.loginEvent.emit({action: this.logginService.EVENT_LOGIN, value: true});
         });
         
       } else {

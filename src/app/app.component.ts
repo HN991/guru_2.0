@@ -136,7 +136,6 @@ export class AppComponent implements OnInit, AfterViewInit {
 
     this.appLoading = true;
     this.userLoggerd = false;
-    // LogginService.softLogout();
     this.start_time = (new Date()).getTime();
     console.info('Starting');
 
@@ -153,7 +152,7 @@ export class AppComponent implements OnInit, AfterViewInit {
     
     this.subscriptions.push(this.router.events.subscribe(data => {
       if (data instanceof NavigationStart) {
-        //if (this.pageLodingProgress == undefined) this.pageLodingProgress = AlertService.showProgress();
+        //if (this.pageLodingProgress == undefined) this.pageLodingProgress = this.alertService.showProgress();
         this.nopannels = (data.url.substr(0,9) == "/category");
       }
       if (data instanceof NavigationEnd) {
@@ -165,12 +164,12 @@ export class AppComponent implements OnInit, AfterViewInit {
         i = i > 0 ? i - 1 : url.length;
         const _currentPage = url.substr(1, i);
 
-        if (!LogginService.isLogged() &&
+        if (!this.logginService.isLogged() &&
           _currentPage !== '' &&
           _currentPage !== 'data' &&
           _currentPage !== 'login' &&
           _currentPage !== 'register') {
-            LogginService.redirectAfterLogin = url;
+            this.logginService.redirectAfterLogin = url;
         }
 
         if (_currentPage !== 'chapter' && _currentPage !== 'unit') {
@@ -182,17 +181,19 @@ export class AppComponent implements OnInit, AfterViewInit {
       }
     }));
 
-    this.subscriptions.push(LogginService.loginEvent.subscribe((ev: any) => {
-      if (ev.action == LogginService.EVENT_LOGIN) {
-        this.afterLogin();
-      } else if (ev.action === LogginService.EVENT_LOGOUT) {
-        this.userLoggerd = false;
-        this.userservice.remove_settings('token');
-        this.progress.close();
-        this.changeDetectorRef.markForCheck();
-        this.router.navigate(['login'], { replaceUrl: true });
-      }
-    }));
+    //this.subscriptions.push(
+      this.logginService.loginEvent.subscribe((ev: any) => {
+        if (ev.action == this.logginService.EVENT_LOGIN) {
+          this.afterLogin();
+        } else if (ev.action === this.logginService.EVENT_LOGOUT) {
+          this.userLoggerd = false;
+          this.userservice.remove_settings('token');
+          this.progress.close();
+          this.changeDetectorRef.markForCheck();
+          this.router.navigate(['login'], { replaceUrl: true });
+        }
+      })
+    //);
 
     this.subscriptions.push(Common.activationEvent.subscribe(data => {
       //if (data.action == 'ACTIVE') this.isActivated = data.value;
@@ -257,14 +258,14 @@ export class AppComponent implements OnInit, AfterViewInit {
     }).finally(()=>{
       this.prepaireApp().then(r => {
         this.changeDetectorRef.markForCheck();
-        const token = this.userservice.get_settings('token');
+        /* const token = this.userservice.get_settings('token');
         if (token){
           this.webreq.setToken(token);
           this.webreq.validateToken(token).then((r2:webReturn)=>{
             if (r2.status == true){
               Common.variables.time = Number(r2.msg);
               this.webreq.get_user_settings().then((res:any)=>{
-                LogginService.guruLogin(res);
+                this.logginService.guruLogin(res);
               }).catch(()=>{
                 this.router.navigate(['login']), { replaceUrl: true };
               })
@@ -274,12 +275,14 @@ export class AppComponent implements OnInit, AfterViewInit {
           }).catch(()=>{
             this.router.navigate(['login'], { replaceUrl: true });
           })
-        } else {
-          if (!this.userLoggerd) this.router.navigate(['login'], { replaceUrl: true });
-          else this.afterLogin();
-        }
+        } else { */
+          if (!this.userLoggerd) 
+            this.router.navigate(['login'], { replaceUrl: true });
+          else
+            this.afterLogin();
+        //}
       }).catch(r => {
-        LogginService.loginAsGuest();
+        this.logginService.loginAsGuest();
       });
     });
 
@@ -313,7 +316,7 @@ export class AppComponent implements OnInit, AfterViewInit {
         console.log('Loading Error (CredentialTest)', err);
       });
 
-      this.progress = AlertService.showProgress();
+      this.progress = this.alertService.showProgress();
       const allpromises = [
         this.promiseLoadLocal,
         this.promiseLoadRemote,
@@ -372,9 +375,9 @@ export class AppComponent implements OnInit, AfterViewInit {
   }
 
   ngOnDestroy() {
-    this.subscriptions.forEach(element => {
+    /* this.subscriptions.forEach(element => {
       element.unsubscribe();
-    });
+    }); */
   }
 
   updateHeight(realHeight) {
@@ -415,8 +418,8 @@ export class AppComponent implements OnInit, AfterViewInit {
         setTimeout(() => {
           this.current_page = val;
           /* if (val == '') {
-            let nav = [ !LogginService.isLogged() ? 'login' : 'home' ];
-            if (LogginService.isLogged() && AppDefaultsService.selected_grade && AppDefaultsService.selected_subject){
+            let nav = [ !this.logginService.isLogged() ? 'login' : 'home' ];
+            if (this.logginService.isLogged() && AppDefaultsService.selected_grade && AppDefaultsService.selected_subject){
               nav = ['home', AppDefaultsService.selected_grade, AppDefaultsService.selected_subject];
             }
             this.router.navigate(nav);

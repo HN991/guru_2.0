@@ -36,6 +36,7 @@ export class CourseComponent implements OnInit {
     private _mainDB: mainDB,
     private http: HttpClient,
     private changeRef: ChangeDetectorRef,
+    private alertService: AlertService,
     public dialog: MatDialog,
     public messageService: MessageService
   ) {
@@ -54,7 +55,7 @@ export class CourseComponent implements OnInit {
       });
     }).catch(() => {
       // alert("no data");
-      AlertService.alert('Error', 'Additional Learning Aid found');
+      this.alertService.alert('Error', 'Additional Learning Aid found');
     });
   }
 

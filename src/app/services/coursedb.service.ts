@@ -418,6 +418,7 @@ export class ChapterListService {
     private questionBankDBService: QuestionBankDBService,
     private interactiveDBService: InteractiveDBService,
     private userDbService: UserdbService,
+    private logginService: LogginService,
     public _common: Common,
   ) {
     ChapterListService.instance = this;
@@ -426,9 +427,9 @@ export class ChapterListService {
     ChapterListService.userDbService = userDbService;
     ChapterListService.common = _common;
 
-    LogginService.loginEvent.subscribe((data: any) => {
-      if (data.action == LogginService.EVENT_LOGIN) {
-      } else if (data.action == LogginService.EVENT_LOGOUT) {
+    this.logginService.loginEvent.subscribe((data: any) => {
+      if (data.action == this.logginService.EVENT_LOGIN) {
+      } else if (data.action == this.logginService.EVENT_LOGOUT) {
         //delete ChapterListService._db;
       }
     });

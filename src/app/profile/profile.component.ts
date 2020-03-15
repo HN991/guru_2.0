@@ -320,7 +320,7 @@ export class ProfileComponent implements OnInit {
         this.changeRef.markForCheck();
         ds.unsubscribe();
         if (val.passchanged) {
-          this.logginService.login([LogginService.userData.userName, val.password]);
+          this.logginService.login([this.logginService.userData.userName, val.password]);
         }
       });
     });
