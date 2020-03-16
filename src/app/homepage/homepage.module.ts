@@ -14,7 +14,6 @@ import { DirectivesModule } from '../directives/directives.module';
 import { ExtraResourcesComponent } from './course/extra-resources/extra-resources.component';
 import { ItemComponent } from './course/item/item.component';
 import { LessonItemComponent } from './unit/item/item.component';
-import { ActivateService } from './activate/activate.service';
 
 import { HttpClientModule } from '@angular/common/http';
 
@@ -49,7 +48,6 @@ import { SharedModule } from '../components/shared.module';
   ],
   providers: [
     IconService,
-    ActivateService,
   ],
   entryComponents: [
     IntroComponent,
