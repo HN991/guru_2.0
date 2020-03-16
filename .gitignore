@@ -77,4 +77,3 @@ dist*
 java
 .history
 src/assets/images/quiz/*.jpg
-src/assets/db
