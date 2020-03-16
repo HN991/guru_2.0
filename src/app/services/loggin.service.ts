@@ -94,7 +94,7 @@ export class LogginService {
   }
 
 
-  public guruLogin(data:any = {}){
+  public guruLogin(data:any = {}, redirect_url:any = false){
     this._isLogged = true;
     this.userData = new User();
     this.userData.userName = "";
@@ -105,7 +105,7 @@ export class LogginService {
     this.userData.grade = "";
     this.userData.image = 'assets/profile/default_profile.png';
     
-    this.loginEvent.emit({action: this.EVENT_LOGIN, value: true});
+    this.loginEvent.emit({action: this.EVENT_LOGIN, value: true, redirect: redirect_url});
   }
 
   // tslint:disable-next-line:member-ordering

@@ -11,16 +11,18 @@ import { SearchComponent } from '../components/search/search.component';
 const routes: Routes = [
   
   // Grade & subject selection
-  
-  // Home page with selected grade & subject  
-  { path: ':g/:s', component: HomeComponent },
 
   //{ path: 'tags', component: TagsComponent },
   { path: 'search', component: SearchComponent },
   //{ path: 'bookmark', component: BookmarksComponent },
+  
+  // Home page with selected grade & subject  
+  { path: ':g', component: HomeComponent },
+  { path: ':g/:s', component: HomeComponent },
 
-  { path: ':chapter', component: LessoninfoComponent },
-  { path: ':chapter/:unit/:lesson', component: LessoninfoComponent },
+  { path: ':g/:s/:chapter', component: LessoninfoComponent },
+  { path: ':g/:s/:chapter/:unit', component: LessoninfoComponent },
+  { path: ':g/:s/:chapter/:unit/:lesson', component: LessoninfoComponent },
 ];
 
 @NgModule({

@@ -55,10 +55,18 @@ export class HomeComponent implements AfterViewInit {
     this.subscriptions.push(this.route.params.subscribe((value: Params) => {
       if (value.g){
         Common.variables.selected_grade = `g${value.g}`
+      } else {
+        this.pageLodingProgress.close();
+        this.router.navigate(['category']);
+        return;
       }
       if (value.s){
         Common.variables.selected_subject = value.s;
         window['mainHeaderTxt'] = messageService.get('num_'+value.g) + " " + this.messageService.get(Common.variables.selected_subject);
+      } else {
+        this.pageLodingProgress.close();
+        this.router.navigate(['category', value.g]);
+        return;
       }
       Common.variables.path = `${Common.variables.selected_grade}_${environment.lang}_${Common.variables.selected_subject}`
 
@@ -67,16 +75,17 @@ export class HomeComponent implements AfterViewInit {
         ChapterListService.AllChapters().then((chaps: Chapter[]) => {
           this.chapters = chaps;
           this.loaded = true;
-          this.pageLodingProgress.close();
           this.changeDetectorRef.markForCheck();
         }).catch(()=>{
           this.alertService.alert('Error', 'Error loading data.');
           this.loaded = true;
+        }).finally(()=>{
           this.pageLodingProgress.close();
         });
       }).catch(error=>{
-        this.pageLodingProgress.close();
         console.log(error);
+      }).finally(()=>{
+        this.pageLodingProgress.close();
       });
 
       ChapterListService.events.subscribe(r => {

@@ -184,7 +184,7 @@ export class AppComponent implements OnInit, AfterViewInit {
     this.subscriptions.push(
       this.logginService.loginEvent.subscribe((ev: any) => {
         if (ev.action == this.logginService.EVENT_LOGIN) {
-          this.afterLogin();
+          this.afterLogin(ev.redirect);
         } else if (ev.action === this.logginService.EVENT_LOGOUT) {
           this.userLoggerd = false;
           this.userservice.remove_settings('token');
@@ -338,27 +338,36 @@ export class AppComponent implements OnInit, AfterViewInit {
   }
 
 
-  afterLogin() {
+  afterLogin(redirect:any = false) {
     this.activateService.updateActivations().then(()=>{
-      this.finishedLogin();
+      this.finishedLogin(redirect);
     });
   }
 
-  finishedLogin() {
+  finishedLogin(redirect:any = false) {
     this.userLoggerd = true;
-    setTimeout(() => {
-      let nav = ['category'];
+    /* setTimeout(() => {
       if(AppDefaultsService.selected_grade && AppDefaultsService.selected_subject){
         nav = ['home', AppDefaultsService.selected_grade, AppDefaultsService.selected_subject];
       }
       this.router.navigate(nav).then(r => {
-        /* if ( Common.variables.isMobile ){
+        / * if ( Common.variables.isMobile ){
           setTimeout(() => {
             this.headerCallBack('switchView');
           }, 500);
-        } */
+        } * /
       });
-    }, 100);
+    }, 100); */
+
+    let nav:Array<any> = ['category'];
+    if (redirect !== false && redirect !== '/home'){
+      nav = [redirect];
+    } else {
+      if(AppDefaultsService.selected_grade && AppDefaultsService.selected_subject){
+        nav = ['home', AppDefaultsService.selected_grade, AppDefaultsService.selected_subject];
+      }
+    }
+    this.router.navigate(nav);
   }
 
   chapterInits() {

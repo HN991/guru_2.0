@@ -27,7 +27,7 @@ export class AuthService {
         if (r2.status == true){
           Common.variables.time = Number(r2.msg);
           this.webreq.get_user_settings().then((res:any)=>{
-            this.logginService.guruLogin(res);
+            this.logginService.guruLogin(res, state.url);
             return true;
           }).catch(()=>{
             this.router.navigate(['login']), { replaceUrl: true, queryParams: { returnUrl: state.url } };
