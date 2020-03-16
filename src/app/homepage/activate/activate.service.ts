@@ -18,7 +18,7 @@ export class ActivateService {
   pageLodingProgress = undefined;
   static isActive = undefined;
 
-  static activationList = [];
+  activationList = [];
 
   constructor(
     private localDBService: localDBService,
@@ -35,8 +35,8 @@ export class ActivateService {
         resolve(true);
         return;
       }
-      if (ActivateService.activationList != undefined && ActivateService.activationList[product] != undefined){
-        const prod = ActivateService.activationList[product];
+      if (this.activationList != undefined && this.activationList[product] != undefined){
+        const prod = this.activationList[product];
         if (prod.product == product && prod.status == 1)
           resolve(true);
         else 
@@ -51,7 +51,7 @@ export class ActivateService {
     return new Promise<any>((resolve, reject) => {
       this.webReq.get_purchases().then((ret:any)=>{
         ret.data.forEach(elem => {
-          ActivateService.activationList[elem.product] = elem;
+          this.activationList[elem.product] = elem;
         });
         resolve(true);
       }).catch(err=>{
