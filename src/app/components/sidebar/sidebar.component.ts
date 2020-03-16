@@ -7,6 +7,7 @@ import { List } from 'immutable';
 import { Chapter } from '../../models/chapter.model';
 import { ItemListComponent } from './item-list/item-list.component';
 import { MessageService } from '../../services/message.service';
+import { AppDefaultsService } from 'src/app/services/app-defaults.service';
 
 @Component({
   selector: 'app-home-sidebar',
@@ -93,11 +94,11 @@ export class SidebarComponent implements AfterViewInit {
   }
 
   unitClick(id: Number) {
-    this.router.navigate(['unit', this.selectedChapter.id, id]);
+    this.router.navigate(['unit', AppDefaultsService.selected_grade, AppDefaultsService.selected_subject, this.selectedChapter.id, id]);
   }
 
   chapterClick(id: Number) {
-    this.router.navigate(['chapter', id]);
+    this.router.navigate(['chapter', AppDefaultsService.selected_grade, AppDefaultsService.selected_subject, id]);
   }
 
   openChaptersPanel() {

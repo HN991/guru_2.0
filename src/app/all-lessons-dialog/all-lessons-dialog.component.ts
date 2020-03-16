@@ -5,6 +5,7 @@ import { Router } from '@angular/router';
 import { MatDialogRef } from '@angular/material';
 import { Common } from '../services/common';
 import {trigger, transition, animate, style} from '@angular/animations';
+import { AppDefaultsService } from '../services/app-defaults.service';
 
 @Component({
   selector: 'app-all-lessons-dialog',
@@ -61,7 +62,7 @@ export class AllLessonsDialogComponent implements OnInit {
   }
   gotoChapter(chapter:any){
     this.dialogRef.close();
-    this.router.navigate(['unit', chapter ]);
+    this.router.navigate(['unit', AppDefaultsService.selected_grade, AppDefaultsService.selected_subject, chapter ]);
   }
   
   unitSelect(unit:any){
@@ -74,7 +75,7 @@ export class AllLessonsDialogComponent implements OnInit {
   }
   gotoUnit(unit:any){
     this.dialogRef.close();
-    this.router.navigate(['unit', this.sel_chapter_id, unit, 1 ]);
+    this.router.navigate(['unit', AppDefaultsService.selected_grade, AppDefaultsService.selected_subject, this.sel_chapter_id, unit, 1 ]);
   }
 
   lessonSelect(lesson:any){

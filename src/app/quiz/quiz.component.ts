@@ -19,6 +19,7 @@ import { EndComponent } from '../lesson/dialogs/end/end.component';
 import { LearningPointsService } from '../services/learning-points.service';
 import { Lesson } from '../models/lesson.model';
 import { HttpClient } from '@angular/common/http';
+import { AppDefaultsService } from '../services/app-defaults.service';
 
 @Component({
   selector: 'app-quiz',
@@ -812,11 +813,11 @@ export class QuizComponent implements OnInit, OnDestroy {
   }
 
   showUnit(uid) {
-    this.router.navigate(['unit', this.chapterid,  uid ]);
+    this.router.navigate(['unit', AppDefaultsService.selected_grade, AppDefaultsService.selected_subject, this.chapterid,  uid ]);
   }
 
   showChapter(cid) {
-    this.router.navigate(['chapter', cid ]);
+    this.router.navigate(['chapter', AppDefaultsService.selected_grade, AppDefaultsService.selected_subject, cid ]);
   }
 
   private resultCallBack(data) {
@@ -826,7 +827,7 @@ export class QuizComponent implements OnInit, OnDestroy {
     } else {
       this.chapterid;
       this.unitid;
-      this.router.navigate(['unit', this.chapterid, this.data.id ]);
+      this.router.navigate(['unit', AppDefaultsService.selected_grade, AppDefaultsService.selected_subject, this.chapterid, this.data.id ]);
     }
   }
 

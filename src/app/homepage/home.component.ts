@@ -18,6 +18,7 @@ import { LogginService } from '../services/loggin.service';
 import { AlertService } from '../services/alert/alert.service';
 import { Common } from '../services/common';
 import { environment } from '../../environments/environment';
+import { AppDefaultsService } from '../services/app-defaults.service';
 
 // import bodymovin from 'bodymovin';
 
@@ -154,8 +155,7 @@ export class HomeComponent implements AfterViewInit {
   }
 
   chapterClick(id: Number) {
-    //this.router.navigate(['chapter', id]);
-    this.router.navigate(['unit', id ]);
+    this.router.navigate(['unit', AppDefaultsService.selected_grade, AppDefaultsService.selected_subject, id ]);
   }
 
   finalExam() {

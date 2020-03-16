@@ -11,6 +11,7 @@ import { ExtraResourcesComponent } from './extra-resources/extra-resources.compo
 import { Chapter } from '../../models/chapter.model';
 import { MessageService} from '../../services/message.service';
 import { AlertService } from '../../services/alert/alert.service';
+import { AppDefaultsService } from 'src/app/services/app-defaults.service';
 
 @Component({
   selector: 'app-home-course',
@@ -89,11 +90,11 @@ export class CourseComponent implements OnInit {
   }
 
   showUnit(id: any) {
-    this.router.navigate(['unit', this.data.id,  id ]);
+    this.router.navigate(['unit', AppDefaultsService.selected_grade, AppDefaultsService.selected_subject, this.data.id,  id ]);
   }
 
   lessonExam(id: any) {
-    this.router.navigate(['quiz', this.data.id ]);
+    this.router.navigate(['quiz', AppDefaultsService.selected_grade, AppDefaultsService.selected_subject, this.data.id ]);
   }
 
   ngOnDestroy() {
