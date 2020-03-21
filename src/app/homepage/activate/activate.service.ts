@@ -31,10 +31,10 @@ export class ActivateService {
   isActivated(product) {
     return new Promise<any>((resolve, reject) => {
       let maxFreeDate = Common.get_app_setting('FREE_END');
-      /* if (maxFreeDate !== false && Common.variables.time !== undefined && isNumber(Common.variables.time) && Common.variables.time <= maxFreeDate.value){
+      if (maxFreeDate !== false && Common.variables.time !== undefined && isNumber(Common.variables.time) && Common.variables.time <= maxFreeDate.value){
         resolve(true);
         return;
-      } */
+      }
       if (this.activationList != undefined && this.activationList[product] != undefined){
         const prod = this.activationList[product];
         if (prod.product == product && prod.status == 1)
