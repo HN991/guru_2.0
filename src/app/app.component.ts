@@ -37,6 +37,8 @@ import { WebreqService, webReturn } from './services/webreq.service';
 
 const Pouch: PouchDB.Static = (PouchDB as any).default;
 
+declare let gtag: Function;
+
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
@@ -150,7 +152,7 @@ export class AppComponent implements OnInit, AfterViewInit {
 
     if (Common.variables.isMobile) this.isMobile = true;
     
-    this.subscriptions.push(this.router.events.subscribe(data => {
+    this.subscriptions.push(this.router.events.subscribe((data:any) => {
       if (data instanceof NavigationStart) {
         //if (this.pageLodingProgress == undefined) this.pageLodingProgress = this.alertService.showProgress();
         this.nopannels = (data.url.substr(0,9) == "/category");
@@ -176,6 +178,9 @@ export class AppComponent implements OnInit, AfterViewInit {
           const backgroundHTML: any = document.getElementsByClassName('background')[0];
           backgroundHTML.style.backgroundImage = 'none';
         }
+
+        /* Google analytics */
+        gtag('config', 'UA-160836530-2', { 'page_path': data.urlAfterRedirects } );
 
         //if (this.pageLodingProgress !== undefined) this.pageLodingProgress.close()
       }

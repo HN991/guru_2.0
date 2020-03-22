@@ -7,6 +7,7 @@ import { AlertService } from '../../services/alert/alert.service';
 import { localDBService } from '../../services/localdb.service';
 import { Common } from '../../services/common';
 import { WebreqService } from 'src/app/services/webreq.service';
+import { GoogleAnalyticsService } from 'src/app/services/google-analytics.service';
 
 @Component({
   selector: 'app-activate',
@@ -45,6 +46,7 @@ export class ActivateComponent implements OnInit {
     public messageService: MessageService,
     public activateService: ActivateService,
     public alertService: AlertService,
+    public googleAnalyticsService: GoogleAnalyticsService,
     //private changeRef: ChangeDetectorRef,
     private webReq: WebreqService,
     private localDBService: localDBService,
@@ -117,6 +119,10 @@ export class ActivateComponent implements OnInit {
               this.activateService.updateActivations().then(()=>{
                 this.alertService.info('Success', 'Product Successfully Activated.');
                 Common.activationEvent.emit({'action' : 'ACTIVE', "value": true});
+
+                /* Send analytics event  */
+                this.googleAnalyticsService.eventEmitter("purchase", "purchase",ret.data.product.id, ret.data.product.name, ret.data.product.price);
+
                 this.dialogRef.close(true);
               });
             }

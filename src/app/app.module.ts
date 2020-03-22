@@ -62,6 +62,7 @@ import { UserService } from './services/user.service';
 // Router
 import { AppRoutingModule } from './app-routing.module';
 import { AuthService } from './services/auth.service';
+import { GoogleAnalyticsService } from './services/google-analytics.service';
 
 
 @NgModule(
@@ -130,7 +131,7 @@ import { AuthService } from './services/auth.service';
       localDBService,
       UserService,
       ActivateService,
-
+      GoogleAnalyticsService,
       AuthService,
     ],
     declarations: [
