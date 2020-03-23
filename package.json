@@ -1,14 +1,27 @@
 {
-  "name": "guru-textbook",
-  "version": "0.0.0",
+  "name": "guru",
+  "version": "2.0.1",
+  "main": "main.js",
+  "keywords": [
+    "Guru text book",
+    "Guru",
+    "Book",
+    "Headstart",
+    "dzero"
+  ],
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
     "build": "node --max_old_space_size=8192 ng build --prod",
     "test": "ng test",
     "lint": "ng lint",
-    "e2e": "ng e2e"
+    "e2e": "ng e2e",
+    "electron": "electron dist/guru-textbook/",
+    "electron-build": "ng build --base-href=./ --aot=true --prod && npm run electron dist/guru-textbook/",
+    "electron-win32": "electron-packager dist/guru-textbook/ --platform=win32"
   },
+  "author": "Dananjaya M. Perera",
+  "license": "MIT",
   "private": true,
   "dependencies": {
     "@angular/animations": "^8.0.3",
@@ -52,7 +65,7 @@
     "zone.js": "~0.9.1"
   },
   "devDependencies": {
-    "@angular-devkit/build-angular": "~0.800.0",
+    "@angular-devkit/build-angular": "^0.803.24",
     "@angular/cli": "~8.0.1",
     "@angular/compiler-cli": "~8.0.0",
     "@angular/language-service": "~8.0.0",
@@ -61,14 +74,15 @@
     "@types/node": "~8.9.4",
     "codelyzer": "^5.0.0",
     "css-loader": "^3.2.0",
+    "electron": "^8.1.1",
     "jasmine-core": "~3.4.0",
     "jasmine-spec-reporter": "~4.2.1",
-    "karma": "~4.1.0",
+    "karma": "^4.4.1",
     "karma-chrome-launcher": "~2.2.0",
     "karma-coverage-istanbul-reporter": "~2.0.1",
     "karma-jasmine": "~2.0.1",
     "karma-jasmine-html-reporter": "^1.4.0",
-    "node-sass": "^4.12.0",
+    "node-sass": "^4.13.1",
     "protractor": "~5.4.0",
     "sass-loader": "^7.2.0",
     "style-loader": "^1.0.0",

@@ -48,6 +48,7 @@ Thumbs.db
 # other unwanted
 /output
 /electron/dist
+/electron/guru*
 /electron_package
 /src/assets/data/*
 /src/assets/shortnotes/*
