@@ -939,7 +939,7 @@ export const translations = {
 		"si":"ව්‍යාපාර අධ්‍යනය",
 		"ti":"வணிக ஆய்வுகள்"
 	},
-	"Chemistry" : {
+	"chemistry" : {
 		"en":"Chemistry",
 		"si":"රසායන විද්‍යාව",
 		"ti":"வேதியியல்"
