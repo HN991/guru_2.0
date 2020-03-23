@@ -1,6 +1,6 @@
 <div fxFlex fxLayout="column" class="gradeSelecting_bg grade{{selectedGrade}}"
      [style.background-image]="'url(assets/images/main-background_new.png)'"
-     [ngClass]="{'add_opacity': selectedGrade > 0}" >
+     [ngClass]="{'add_opacity': selectedGrade}" >
 
   <div fxFlex class="header">
     <button class="home_button" *ngIf="canGoHome" mat-icon-button (click)="home()" tapSound="lesson"
@@ -21,7 +21,7 @@
 
   <div fxLayout="row" class="selecting_grade">
     <div class="gradebtn_set" *ngIf="!isMobile || (isMobile && !selectedGrade)"
-         [ngClass]="{'whn_Selected': selectedGrade > 0, 'mobile':isMobile}" [@gradesList] [@.disabled]="isMobile">
+         [ngClass]="{'whn_Selected': selectedGrade, 'mobile':isMobile}" [@gradesList] [@.disabled]="isMobile">
       <div class="btnSet">
         <button *ngFor="let g of greades" class="btn grade-btn g{{g.meta.id}}_color" [ngClass]="{'selected': selectedGrade == g.meta.id}" mat-raised-button (click)="selectGrade(g)">
           <h2 class="large"><span class="grade_num g{{g.meta.id}}_color">{{g.name}}</span></h2>

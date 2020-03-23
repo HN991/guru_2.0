@@ -894,6 +894,11 @@ export const translations = {
 		"si":"දොළහ ශ්‍රේණිය",
 		"ti":"தரம் பன்னிரண்டு"
 	},
+	"num_al" : {
+		"en":"Advanced level",
+		"si":"උසස් පෙළ",
+		"ti":"மேம்பட்ட நிலை"
+	},
 	"science" : {
 		"en":"Science",
 		"si":"විද්‍යාව",
@@ -924,6 +929,32 @@ export const translations = {
 		"si":"භූ විද්‍යාව",
 		"ti":"ஜியாலஜி"
 	},
+	"accounts" : {
+		"en":"Accounting",
+		"si":"ගිණුම කරණය",
+		"ti":"கணக்கியல்"
+	},
+	"business_studies" : {
+		"en":"Business Studies",
+		"si":"ව්‍යාපාර අධ්‍යනය",
+		"ti":"வணிக ஆய்வுகள்"
+	},
+	"Chemistry" : {
+		"en":"Chemistry",
+		"si":"රසායන විද්‍යාව",
+		"ti":"வேதியியல்"
+	},
+	"economics" : {
+		"en":"Economics",
+		"si":"ආර්ථික විද්‍යාව",
+		"ti":"பொருளாதாரம்"
+	},
+	"physics" : {
+		"en":"Physics",
+		"si":"භෞතික විද්‍යාව",
+		"ti":"இயற்பியல்"
+	},
+	
 	"syllabus" : {
 		"en":"Syllabus",
 		"si":"විෂය නිර්දේශය",

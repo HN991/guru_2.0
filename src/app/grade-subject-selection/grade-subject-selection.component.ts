@@ -38,7 +38,7 @@ export class GradeSubjectSelectionComponent implements OnInit {
 
   //greades = [6, 7, 8, 9, 10, 11, 12];
   greades = [];
-  selectedGrade: number;
+  selectedGrade: any;
 
   isMobile: boolean;
 

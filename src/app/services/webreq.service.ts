@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { environment } from 'src/environments/environment';
 
 @Injectable({
   providedIn: 'root'
@@ -29,7 +30,9 @@ export class WebreqService {
     let _headers = this.appzone_headers;
     headers.keys().forEach((v,i)=>{
       _headers = _headers.append(v, headers.get(v));
-    })
+    });
+
+    if (!environment.production) _headers = _headers.append('production', "false");
 
     const pr = this.http.post(this.appzone + api, data, {headers: _headers}).toPromise();
     pr.then((result: any) => {
