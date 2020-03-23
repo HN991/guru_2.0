@@ -1,5 +1,5 @@
 export const environment = {
-  production: true,
+  production: false,
   envName: 'si',
   lang: 'si',
   grade: 'g6',
@@ -8,7 +8,7 @@ export const environment = {
   textbook1: 211,
   textbook2: 216,
   strings: {
-    'mainHeaderTxt': '6 වසර ගණිතය',
+    'mainHeaderTxt': '8 වසර විද්‍යාව',
     'error': 'දෝෂයකි',
     'success': 'සාර්ථකයි',
     'quit': 'ඉවත්වීම',
@@ -31,7 +31,7 @@ export const environment = {
     'next_section' : 'අපි දැන් [[lesson]] පාඩම වෙත යොමු වෙමු.',
     'next_section_unit' : 'අපි දැන් [[unit]] ඒකකයේ, [[lesson]] පාඩම වෙත යොමු වෙමු.',
     'next_section_chapter' : 'අපි දැන් මීළඟ පාඩම වෙත යොමු වෙමු.',
-    'all_lessons_view_end' : 'සුභපැතුම්! සියලුම පාඩම් අවසානයි.',
+    'all_lessons_view_end' : 'සුභපැතුම්! සියලුම පාඩම අවසානයි.',
     'all_lessons_view_end_message_title' : 'සුභපැතුම්!',
     'all_lessons_view_end_message' : 'ඔබ පාඩම් සියල්ල සාර්ථකව අධ්‍යයනය කර අවසාන යි. නැවතත් පළමු පරිච්ඡේදය වෙත යාමට අවශ්‍ය ද?',
     'leave_knowledge_test' : 'ඔබ දැනුම පරීක්ෂණය හැරයාමට කැමැති ද ? ඔබ මෙතෙක් ලබාගත් ලකුණු අහිමි වි යා හැක.',
@@ -58,7 +58,7 @@ export const environment = {
     'home' : 'මුල් පිටුව',
     'menu' : 'මෙනුව',
     'chevron_left' : 'ආපසු',
-
+    
     'tags' : 'ටැග්ස්',
     'no_tags' : 'ටැග්ස් කිසිවක් හමු නොවීය',
     'my_tags' : 'මගේ ටැග්ස්',
@@ -66,7 +66,7 @@ export const environment = {
     'bookmark' : 'පොත් සලකුණ',
     'bookmarks' : 'පොත් සලකුණු',
     'no_bookmarks' : 'පොත් සලකුණු කිසිවක් හමු නොවීය',
-    'add_bookmark' : 'පොත් සළකුණු එක් කරන්න',
+    'add_bookmark' : 'පොත් සලකුණු එක් කරන්න',    
 
     'notebook' : 'සටහන් පොත',
     'show_profile' : 'ප්‍රොෆයිලය පෙන්වන්න',
@@ -152,7 +152,7 @@ export const environment = {
 
     'show' : 'පෙන්වන්න',
     'hide' : 'සඟවන්න',
-    'correct_answers' : 'නිවැරැදි පිළිතුරු',
+    'correct_answers' : 'නිවැරදි පිළිතුරු',
     'go_back' : 'ආපසු යන්න',
 
     'confirm' : 'තහවුරු කරන්න',
@@ -177,9 +177,9 @@ export const environment = {
     'no_data' : 'දත්ත නොමැත',
     'you_failed' : 'ඔබ පරීක්ෂණයෙන් අසමත් වී ඇත',
     'loading' : 'පූරණය වෙමින් ...',
-    'remove_all' : 'ඔබට මතුපිට සටහන සම්පූර්ණයෙන්ම මකා දැමීමට අවශ්‍යද ?',
-    'congratulations' : 'සුබ පැතුම්. මෙම පාඩම සම්බන්ධයෙන් ඔබගේ දැනුම ඉහල මට්ටමක පවතී.',
-    'not_congratulations' : 'මෙම පාඩම සම්බන්ධයෙන් ඔබගේ දැනුම සාමාන්‍ය මට්ටමක පවතී.',
+    'remove_all' : 'ඔබට මෙය සම්පූර්ණයෙන්ම මකා දැමීමට අවශ්‍යද ?',
+    'congratulations' : 'සුබ පැතුම්. මෙම පාඩම සම්බන්දයෙන් ඔබගේ දැනුම ඉහල මට්ටමක පවතී.',
+    'not_congratulations' : 'මෙම පාඩම සම්බන්දයෙන් ඔබගේ දැනුම සාමාන්‍ය මට්ටමක පවතී.',
 
     'ok' : 'හරි',
     'yes' : 'ඔව්',
@@ -201,8 +201,7 @@ export const environment = {
     'activationError': 'සක්‍රිය කිරීමේ දෝෂයකි',
     'activationSuccess': 'සක්‍රිය කිරීම සාර්ථකයි.',
     'activateEnterActivationCode': 'Activation code එක මෙහි ඇතුලත් කරන්න',
-    'activateInfo': 'ඔබේ ජංගම දුරකතන සම්බන්ධතාවය <b>Dialog</b> නම් <b>445</b> ටද, <b>Mobitel</b> නම් <b>477</b> ටද මෙම කේත අංකය යොදා <b>SMS</b> කරන්න, එවිට ඔබේ ජංගම දුරකතනයට ලැබෙන <b>Password</b> එක භාවිතා කර විෂය සක්‍රිය කරගන්න.',
-    
-    'recomended_step': 'නිර්දේශිත පියවර',
+    'activateInfo': 'ඔබේ ජංගම දුරකතන සම්බන්ධතාවය <b>Dialog</b> නම් <b>445</b> ටද, <b>Mobitel</b> නම් <b>477</b> ටද මෙම කේත අංකය යොදා <b>SMS</b> කරන්න, එවිට ඔබේ ජංගම දුරකතනයට ලැබෙන <b>Password</b> එක භාවිතා කර විෂය සක්‍රිය කරගන්න.'
+
   }
 };
