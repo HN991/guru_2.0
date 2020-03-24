@@ -52,8 +52,8 @@ export class LessoninfoComponent implements OnInit {
   @Input() selectedLessonId: any;
   @Output() callBack: EventEmitter<any> = new EventEmitter();
   index: Number = 0;
-  chapter_id: number;
-  unit_id: number;
+  chapter_id: any;
+  unit_id: any;
   lessons: any;
   activity_disabled = true;
   @ViewChild('lessonitem', {static: false}) lessonitem: LessonItemComponent;
@@ -141,10 +141,13 @@ export class LessoninfoComponent implements OnInit {
     let tmp = List<Lesson>();
     let hasActivity: boolean;
 
-    this.selectedLessonId = false;
-    if (this.settings[`selectedLesson_${this.chapter_id}_${this.unit_id}`] !== undefined){
+    //this.selectedLessonId = false;
+    //if (this.settings[`selectedLesson_${this.chapter_id}_${this.unit_id}`] !== undefined){
+    this.selectedLessonId = localStorage.getItem('sel_lesson');
+    /* if (this.selectedLessonId){
       this.selectedLessonId = this.settings[`selectedLesson_${this.chapter_id}_${this.unit_id}`];
-    }
+    } */
+    //localStorage.setItem('sel_lesson', `${this.selectedLessonId}`);
 
     data.lessons.forEach((elem: Lesson) => {
       hasActivity = false;
@@ -233,6 +236,10 @@ export class LessoninfoComponent implements OnInit {
     this.settings[`updated`] = (new Date()).getTime();
     this.userDB.put(`units`, this.settings);
 
+    /* localStorage.removeItem('sel_chapter');
+    localStorage.removeItem('sel_unit');
+    localStorage.removeItem('sel_lesson'); */
+
     /* if (this.chapter_id == undefined || this.data == undefined || this.data.id == undefined || this.selectedLessonId == undefined ) {
       return true;
     } */
@@ -249,6 +256,13 @@ export class LessoninfoComponent implements OnInit {
     this.subscriptions.push(this.route.params.subscribe((value: Params) => {
       this.chapter_id = value.chapter;
       this.unit_id = value.unit;
+
+      //localStorage.getItem('sel_chapter');
+      if (!this.unit_id) this.unit_id = localStorage.getItem('sel_unit');
+
+      localStorage.setItem('sel_chapter', `${this.chapter_id}`);
+      localStorage.setItem('sel_unit', `${this.unit_id}`);
+
       ChapterListService.getChapterById(this.chapter_id).then((c:any) => 
       {
         this.chapter = c;
@@ -269,39 +283,16 @@ export class LessoninfoComponent implements OnInit {
         this.createBreadCrumb();
 
         if (this.unit_id == undefined) this.unit_id = 1;
+        //if (this.selectedLessonId == undefined) this.selectedLessonId = 1;
+
         this.unitSelect(this.unit_id);
 
       }).catch((e)=>{
         console.log(e);
         this.pageLodingProgress.close();
       })
-      //this.unitSelect(value.id);
-
-      /* if (value.id == undefined) value.id = 1;
-      
-      this.userDB.get(`units`).then((r: any) => {
-        this.settings = r;
-    
-        if (this.settings[`selectedUnit_${this.chapter_id}`] != undefined) {
-          this.unit_id = this.settings[`selectedUnit_${this.chapter_id}`];
-          this.unitSelect(this.unit_id);
-        }
-        else if (value.id) this.unitSelect(value.id);
-
-      }).catch(()=>{
-        if (value.id) this.unitSelect(value.id);
-      }); */
-
-      /* this.userDB.get(`settings`).then((r: any) => {
-        if (r[`selectedUnit_${this.chapter_id}`] != undefined) {
-          this.unit_id = r[`selectedUnit_${this.chapter_id}`];
-          this.unitSelect(this.unit_id);
-        }
-      }).catch(()=>{
-        this.unitSelect(value.id);
-      }); */
+     
       this.changeRef.markForCheck();
-
     }));
 
   }
@@ -340,10 +331,14 @@ export class LessoninfoComponent implements OnInit {
     this.changeRef.markForCheck();
   }
 
-  unitSelect(_unit){
+  unitSelect(_unit, ev = false){
     this.isOpen = false;
     this.isOpenUnit = false;
     this.unit_id = _unit;
+    localStorage.setItem('sel_unit', `${this.unit_id}`);
+
+    if (ev) localStorage.removeItem('sel_lesson');
+
     this.pageLodingProgress = this.alertService.showProgress();
 
     ChapterListService.getUnitById(this.chapter_id, _unit).then(data => {
@@ -371,6 +366,8 @@ export class LessoninfoComponent implements OnInit {
         this.isOpenUnit = true;
         this.isOpen = true;
         this.pageLodingProgress.close();
+
+        //this.lessonitem.selectLessonById(_lesson);
       }, 350); 
 
       // Check is free
@@ -405,6 +402,7 @@ export class LessoninfoComponent implements OnInit {
         this.isOpen = false;
         this.selected_lesson = ev[1];
         this.selectedLessonId = this.selected_lesson.id;
+        localStorage.setItem('sel_lesson', `${this.selectedLessonId}`);
 
         this.settings[`selectedLesson_${this.chapter_id}_${this.unit_id}`] = this.selectedLessonId;
         /* this.userDB.get(`settings`)
@@ -435,6 +433,7 @@ export class LessoninfoComponent implements OnInit {
     }
 
     this.learningPointsService.addEvent(LearningPointsService.EVENT_LESSON_VIEW);
+
     this.router.navigate(['lesson', this.chapter_id, this.data.id, this.selected_lesson.id ]);
     // this.callBack.emit(["lesson",this.chapter_id, this.data.id, id]);
   }
@@ -482,6 +481,7 @@ export class LessoninfoComponent implements OnInit {
   expandedEvent(e) {
     console.log(e);
     this.selectedLessonId = e;
+    localStorage.setItem('sel_lesson', `${this.selectedLessonId}`);
   }
 
   startShortNote() {

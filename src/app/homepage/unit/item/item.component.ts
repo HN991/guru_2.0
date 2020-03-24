@@ -59,6 +59,15 @@ export class LessonItemComponent implements OnInit {
     this.selected_lesson = undefined;
   }
 
+  selectLessonById(id) {
+    let ls = this.lessons.filter(x=>x.id==id);
+    if (ls) {
+      setTimeout(() => {
+        //this.selectLesson(ls);        
+      }, 500);
+    }
+  }
+
   selectLesson(lesson) {
     this.selected_lesson = lesson;
     this.itemClick.emit(['lesson', lesson]);

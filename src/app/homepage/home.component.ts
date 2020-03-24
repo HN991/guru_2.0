@@ -100,6 +100,10 @@ export class HomeComponent implements AfterViewInit {
 
     }));
 
+
+    localStorage.removeItem('sel_chapter');
+    localStorage.removeItem('sel_unit');
+    localStorage.removeItem('sel_lesson');
   }
 
   ngAfterViewInit() {
