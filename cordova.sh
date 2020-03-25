@@ -10,10 +10,20 @@ data_dest="/Users/dananjaya/Headstart/STB/data_to_build/"
 dest_apk="${dest}/guru_school/"
 mkdir -p ${dest_apk}
 
-keystore='release-key.keystore'
-alias='headstart'
-storepass='Learn_123'
-keypass='Learn_123'
+# new-release-key.keystore for lk.headstart.guru.school2 app, which has to deployed again because of I (Dananjaya M Perera) looses the original key.
+# lk.headstart.guru.school.jks is new key file which I newly created for upload the app into old (lk.headstart.guru.school) app deployement with help of google.
+
+
+#keystore='release-key.keystore'
+#alias='headstart'
+#storepass='Learn_123'
+#keypass='Learn_123'
+
+keystore='lk.headstart.guru.school.jks'
+alias='headstart_guru'
+storepass='Inn01ms@#123'
+keypass='Inn01ms@#123'
+
 access_origin='*'
 
 cachepath="cordova/platforms/android/app/src/main/assets/www";
