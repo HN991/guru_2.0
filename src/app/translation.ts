@@ -931,12 +931,12 @@ export const translations = {
 	},
 	"accounts" : {
 		"en":"Accounting",
-		"si":"ගිණුම කරණය",
+		"si":"ගිණුම්කරණය",
 		"ti":"கணக்கியல்"
 	},
 	"business_studies" : {
 		"en":"Business Studies",
-		"si":"ව්‍යාපාර අධ්‍යනය",
+		"si":"ව්‍යාපාර අධ්‍යයනය",
 		"ti":"வணிக ஆய்வுகள்"
 	},
 	"chemistry" : {

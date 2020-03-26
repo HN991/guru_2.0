@@ -120,8 +120,6 @@ export class ViewComponent implements AfterViewInit {
       })
     );
 
-    //this.web_xpath = Common.variables.selected_grade + '_' + environment.lang + '_' + Common.variables.selected_subject + "/";
-
     this.activiti_image = 'assets/images/activity_' + environment.envName + '.jpg';
 
     this.subscriptions.push(this.pageService.fullscreen.subscribe((val: boolean) => {

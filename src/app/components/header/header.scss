@@ -181,7 +181,9 @@
         transition: none;
       }
       img {
-        height: 40px;
+        max-width: 30px;
+        max-height: 30px;
+        padding-right: 10px;
         width: auto;
         display: inline;
       }

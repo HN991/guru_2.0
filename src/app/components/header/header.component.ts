@@ -119,7 +119,7 @@ export class HeaderComponent {
         case 'quiz':
         case 'textbook':
         case 'shortnote':
-          this.c_chapter = Number(pdata[1]);
+          this.c_chapter = Number(pdata[3]);
 
           this._mainDBService.getInstance().then(inst=>{
             this.price = Common.variables.product_price;

@@ -11,8 +11,9 @@ server="https://couchdb.headstartcloud.com";
 echo "Dump using ${server}";
 
 grades=( 6 7 8 9 10 11 12 al )
-#grades=( al)
+grades=( al )
 themes=( science maths sinhala english history geology accounts biology business_studies chemistry economics physics )
+themes=( physics )
 dbloc='src/assets/db/'
 noquiz='false'
 

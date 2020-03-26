@@ -103,18 +103,6 @@ export class GradeSubjectSelectionComponent implements OnInit {
     });
 
     this.canGoHome = (AppDefaultsService.selected_grade || AppDefaultsService.selected_subject) && true;
-    
-    /* if (AppDefaultsService.selected_subject){
-      this._tmpsubject = AppDefaultsService.selected_subject;
-      AppDefaultsService.selected_subject = false;
-      this.userService.set_settings('last_selected_subject', AppDefaultsService.selected_subject);
-    }
-
-    if (AppDefaultsService.selected_grade){
-      this._tmpgrade = AppDefaultsService.selected_grade;
-      AppDefaultsService.selected_grade = false;
-      this.userService.set_settings('last_selected_grade', AppDefaultsService.selected_grade);
-    } */
 
     
   }
@@ -166,8 +154,6 @@ export class GradeSubjectSelectionComponent implements OnInit {
   }
 
   home(){
-    //AppDefaultsService.selected_grade = this._tmpgrade;
-    //this.userService.set_settings('last_selected_grade', AppDefaultsService.selected_grade);
     this.router.navigate(['home', AppDefaultsService.selected_grade, AppDefaultsService.selected_subject]);
   }
 

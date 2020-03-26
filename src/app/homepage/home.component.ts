@@ -63,8 +63,7 @@ export class HomeComponent implements AfterViewInit {
     this.subscriptions.push(this.route.params.subscribe((value: Params) => {
       if (value.g){
         Common.variables.selected_grade = value.g == 'al' ? 'al' : `g${value.g}`
-        this.userservice.set_settings('last_selected_grade', Common.variables.selected_grade);
-        
+        this.userservice.set_settings('last_selected_grade', value.g);
       } else {
         this.pageLodingProgress.close();
         this.router.navigate(['category']);

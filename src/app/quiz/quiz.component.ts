@@ -293,7 +293,6 @@ export class QuizComponent implements OnInit, OnDestroy {
     return new Promise<any>((resolve, reject) => {
       const CQBService = new ChapterQuestionBankService(this.http);
       console.log('qb subject : ' + Common.variables.selected_subject);
-      // CQBService.initialize(Common.variables.selected_grade +  "_" + environment.lang + "_" + Common.variables.selected_subject+"_chap"+chapter+"_qb");
       CQBService.initialize(Common.variables.selected_subject + '_chap' + chapter + '_qb');
       if (unit) {
         CQBService.getQuestions(unit, lesson).then((result: Array<any>) => {
