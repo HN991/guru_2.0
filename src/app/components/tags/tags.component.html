@@ -28,7 +28,7 @@
 
       <div class="button-container">
         <div class="other_tags" *ngFor="let link of selecttag.link ; let i=index">
-          <img src="assets/icons/course{{link.chapter}}.svg"/>
+          <img src="assets/icons/{{grade}}_{{subject}}/course{{link.chapter}}.svg"/>
           <div class="tag-name" (click)="goto(i)"><p>{{link.name}}</p></div>
           <button mat-icon-button  class="remove-icon" (click)="remove(i)">
             <i class="material-icons">delete</i>

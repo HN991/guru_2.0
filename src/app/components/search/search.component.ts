@@ -9,6 +9,9 @@ import { Unit } from '../../models/unit.model';
 import { Lesson } from '../../models/lesson.model';
 import { IconService } from '../../services/icon.service';
 import { Common } from 'src/app/services/common';
+import { AppDefaultsService } from 'src/app/services/app-defaults.service';
+import { isNumber } from 'util';
+import { isNumeric } from 'rxjs/internal-compatibility';
 
 @Component({
   selector: 'app-search',
@@ -34,6 +37,9 @@ export class SearchComponent implements OnInit {
 
   tmpTime: any;
 
+  grade:any;
+  subject:any;
+
   constructor(
     // public dialogRef: MdDialogRef<SearchComponent>,
     public messageService: MessageService,
@@ -44,16 +50,19 @@ export class SearchComponent implements OnInit {
   ) {
     if (Common.variables.isMobile) this.isMobile = true;
 
+    this.grade = isNumeric(AppDefaultsService.selected_grade) ? 'g'+AppDefaultsService.selected_grade : AppDefaultsService.selected_grade;
+    this.subject = AppDefaultsService.selected_subject;
+
     let i = 0;
     ChapterListService.AllChapters().then((chaps: any) => {
       chaps.forEach((chap: Chapter) => {
-        this.meta_json[i] = {name: chap.name, icon: `assets/icons/course${chap.id}.svg`, svg: true, link: `chapter/${chap.id}`, url: `${chap.id}`}; i++;
+        this.meta_json[i] = {name: chap.name, icon: `assets/icons/${this.grade}_${this.subject}/course${chap.id}.svg`, svg: true, link: `chapter/${chap.id}`, url: `${chap.id}`}; i++;
         chap.units.forEach((unit: Unit) => {
-          this.meta_json[i] = {name: unit.name, is_unit: true, icon: `assets/icons/course${chap.id}.svg`, svg: true, link: `unit/${chap.id}/${unit.id}`, url: `${chap.id}/${unit.id}`}; i++;
+          this.meta_json[i] = {name: unit.name, is_unit: true, icon: `assets/icons/${this.grade}_${this.subject}/course${chap.id}.svg`, svg: true, link: `unit/${chap.id}/${unit.id}`, url: `${chap.id}/${unit.id}`}; i++;
           unit.lessons.forEach((lesson: Lesson) => {
-            this.meta_json[i] = {name: lesson.name, is_lesson: true, icon: `assets/icons/course${chap.id}.svg`, svg: true, class: 'grey', link: `lesson/${chap.id}/${unit.id}/${lesson.id}`, url: `${chap.id}/${unit.id}/${lesson.id}`}; i++;
+            this.meta_json[i] = {name: lesson.name, is_lesson: true, icon: `assets/icons/${this.grade}_${this.subject}/course${chap.id}.svg`, svg: true, class: 'grey', link: `lesson/${chap.id}/${unit.id}/${lesson.id}`, url: `${chap.id}/${unit.id}/${lesson.id}`}; i++;
             lesson.content.forEach((content: any) => {
-              this.meta_json[i] = {name: content.name, icon: `assets/icons/s_lesson-section.png`, class: 'padding', is_content: true, link: `lesson/${chap.id}/${unit.id}/${lesson.id}/${content.id}`, url: `${chap.id}/${unit.id}/${lesson.id}/${content.id}`}; i++;
+              this.meta_json[i] = {name: content.name, icon: `assets/icons/${this.grade}_${this.subject}/s_lesson-section.png`, class: 'padding', is_content: true, link: `lesson/${chap.id}/${unit.id}/${lesson.id}/${content.id}`, url: `${chap.id}/${unit.id}/${lesson.id}/${content.id}`}; i++;
             });
           });
         });

@@ -20,6 +20,9 @@ import { ActivateService } from '../activate/activate.service';
 import { trigger, state, style, animate, transition } from '@angular/animations';
 import { Chapter } from '../../services/structure.service';
 import { AlertService } from '../../services/alert/alert.service';
+import { AppDefaultsService } from 'src/app/services/app-defaults.service';
+import { isNumber } from 'util';
+import { isNumeric } from 'rxjs/internal-compatibility';
 
 // import bodymovin from 'bodymovin';
 
@@ -79,6 +82,10 @@ export class LessoninfoComponent implements OnInit {
   //price:String;
   product: number;
 
+
+  grade:any;
+  subject:any;
+
   constructor(
     private viewContainerRef: ViewContainerRef,
     private elementRef: ElementRef,
@@ -115,6 +122,10 @@ export class LessoninfoComponent implements OnInit {
       if (data.action == 'ACTIVE') this.isActivated = data.value;
       //if (data.action == 'SHOW_ACTIVATION') this.activate();
     }));
+
+
+    this.grade = isNumeric(AppDefaultsService.selected_grade) ? 'g'+AppDefaultsService.selected_grade : AppDefaultsService.selected_grade;
+    this.subject = AppDefaultsService.selected_subject;
 
     this.changeRef.markForCheck();
   }
@@ -251,7 +262,7 @@ export class LessoninfoComponent implements OnInit {
   ngAfterViewInit() {
     console.log('ngAfterViewInit');
     
-    this.pageLodingProgress = this.alertService.showProgress();
+    this.pageLodingProgress = this.alertService.showProgress("loading...");
     
     this.subscriptions.push(this.route.params.subscribe((value: Params) => {
       this.chapter_id = value.chapter;
@@ -262,36 +273,47 @@ export class LessoninfoComponent implements OnInit {
 
       localStorage.setItem('sel_chapter', `${this.chapter_id}`);
       localStorage.setItem('sel_unit', `${this.unit_id}`);
+      
+      this.chapterListService.loadChapterData().then(_=>{
+        ChapterListService.getChapterById(this.chapter_id).then((c:any) => 
+        {
+          this.chapter = c;
 
-      ChapterListService.getChapterById(this.chapter_id).then((c:any) => 
-      {
-        this.chapter = c;
+          if (c.units == undefined) this.noDataFound = true;
 
-        if (c.units == undefined) this.noDataFound = true;
+          this.isChapterFree = c.free;
 
-        this.isChapterFree = c.free;
+          //this.isActivated = c.free === true;
+          this.activateService.isActivated(this.product)
+          .then((r: boolean) => {
+            this.isActivated = r;
+          }).catch(e => {
+            this.isActivated = false;
+          });
+          this.createBreadCrumb();
 
-        this.pageLodingProgress.close();
+          if (this.unit_id == undefined) this.unit_id = 1;
+          //if (this.selectedLessonId == undefined) this.selectedLessonId = 1;
 
-        //this.isActivated = c.free === true;
-        this.activateService.isActivated(this.product)
-        .then((r: boolean) => {
-          this.isActivated = r;
-        }).catch(e => {
-          this.isActivated = false;
+          this.unitSelect(this.unit_id);
+
+          this.pageLodingProgress.close();
+        
+          this.changeRef.markForCheck();
+
+        }).catch((e)=>{
+          console.log(e);
+          this.pageLodingProgress.close();
+        }).finally(()=>{
+          this.pageLodingProgress.close();
         });
-        this.createBreadCrumb();
-
-        if (this.unit_id == undefined) this.unit_id = 1;
-        //if (this.selectedLessonId == undefined) this.selectedLessonId = 1;
-
-        this.unitSelect(this.unit_id);
-
-      }).catch((e)=>{
-        console.log(e);
+      }).catch(()=>{
+        this.alertService.alert('Error', 'Error loading data.');
         this.pageLodingProgress.close();
-      })
-     
+      }).finally(()=>{
+        this.pageLodingProgress.close();
+      });
+
       this.changeRef.markForCheck();
     }));
 
@@ -339,12 +361,12 @@ export class LessoninfoComponent implements OnInit {
 
     if (ev) localStorage.removeItem('sel_lesson');
 
-    this.pageLodingProgress = this.alertService.showProgress();
+    let unit_pageLodingProgress = this.alertService.showProgress();
 
     ChapterListService.getUnitById(this.chapter_id, _unit).then(data => {
       if (!data) {
         this.noDataFound = true;
-        this.pageLodingProgress.close();
+        unit_pageLodingProgress.close();
         this.changeRef.markForCheck();
         return;
       }
@@ -352,48 +374,24 @@ export class LessoninfoComponent implements OnInit {
       if (this.isActivated == false && this.isChapterFree != true && data.free != true) {
         this.activate();
       }
-
-      /* this.userDB.get(`settings`)
-      .then((r: any) => {
-        r[`selectedUnit_${this.chapter_id}`] = this.unit_id;
-        this.userDB.safePut(`settings`, r)
-      }); */
-
       this.data = data;
       this.lessons = data.lessons;
 
       setTimeout(() => {
         this.isOpenUnit = true;
         this.isOpen = true;
-        this.pageLodingProgress.close();
-
-        //this.lessonitem.selectLessonById(_lesson);
+        unit_pageLodingProgress.close();
       }, 350); 
 
-      // Check is free
-      //this.isActivated = data.free === true;
-
-      // Check is really activated
-      /* if (!this.isActivated) {
-        this.openActivator().then(()=>{
-          this.initView(data);
-        }) 
-      } else { 
-      } */
       this.initView(data); 
 
       this.changeRef.markForCheck();
 
-      /* if (this.lessonitem) {
-        this.lessonitem.lessons = this.lessons;
-        this.lessonitem.selected = this.selectedLessonId;
-        this.lessonitem.selectLesson(this.selected_lesson);
-        this.lessonitem.changeRef.markForCheck();
-      } */
 
     }).catch(()=>{
-      this.pageLodingProgress.close();
+      unit_pageLodingProgress.close();
     })
+    this.changeRef.markForCheck();
   }
 
   LessonItemClicked(ev) {

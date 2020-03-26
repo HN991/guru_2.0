@@ -147,8 +147,8 @@ export class AppComponent implements OnInit, AfterViewInit {
     Common.variables.product = userservice.get_settings('last_selected_product');
     Common.variables.product_price = userservice.get_settings('last_selected_price');
     
-    AppDefaultsService.selected_grade = userservice.get_settings('last_selected_grade');
-    AppDefaultsService.selected_subject = userservice.get_settings('last_selected_subject');
+    Common.variables.selected_grade = AppDefaultsService.selected_grade = userservice.get_settings('last_selected_grade');
+    Common.variables.selected_subject = AppDefaultsService.selected_subject = userservice.get_settings('last_selected_subject');
 
     if (Common.variables.isMobile) this.isMobile = true;
     

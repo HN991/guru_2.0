@@ -29,7 +29,7 @@
             <!-- routerLink="{{crumb.url}}" routerLinkActive="active"  -->
             <a *ngFor="let crumb of breadCrumb; let i = index" (click)="popLessonPanel(crumb.url)"
                tapSound="lesson" class="pagetitle-link">
-              <img *ngIf="c_chapter" src="assets/icons/course{{c_chapter}}.svg"/> <span class="pagelink">{{crumb.name}}</span>
+              <img *ngIf="c_chapter" src="assets/icons/{{grade}}_{{subject}}/course{{c_chapter}}.svg"/> <span class="pagelink">{{crumb.name}}</span>
               <i class="material-icons primary" color="primary"> keyboard_arrow_down </i>
               <span *ngIf="i < breadCrumb.length-1">
                 <i class="material-icons" style="vertical-align: middle; font-size: 18px">keyboard_arrow_right</i>

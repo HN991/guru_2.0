@@ -3,6 +3,9 @@ import { TagsService } from './service/tags-add-dialog.service';
 import { Router } from '@angular/router';
 import { AlertService } from '../../services/alert/alert.service';
 import { MessageService } from '../../services/message.service';
+import { AppDefaultsService } from 'src/app/services/app-defaults.service';
+import { isNumber } from 'util';
+import { isNumeric } from 'rxjs/internal-compatibility';
 
 @Component({
   selector: 'app-tags',
@@ -18,6 +21,9 @@ export class TagsComponent  {
   selecttag: any;
   selecttagindex: number;
 
+  grade:any;
+  subject:any;
+  
   constructor(
     //private tagsService: TagsService,
     private router: Router,
@@ -32,6 +38,8 @@ export class TagsComponent  {
       }) */
     );
 
+    this.grade = isNumeric(AppDefaultsService.selected_grade) ? 'g'+AppDefaultsService.selected_grade : AppDefaultsService.selected_grade;
+    this.subject = AppDefaultsService.selected_subject;
   }
 
   ngAfterViewInit() {

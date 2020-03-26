@@ -15,6 +15,9 @@ import { MessageService } from '../services/message.service';
 import { GamificationInfoComponent } from '../components/gamification-info/gamification-info.component';
 import { CommonUserSettingsService } from '../services/common-user-settings.service';
 import { Common } from '../services/common';
+import { AppDefaultsService } from '../services/app-defaults.service';
+import { isNumber } from 'util';
+import { isNumeric } from 'rxjs/internal-compatibility';
 @Component({
   selector: 'app-profile',
   templateUrl: './profile.component.html',
@@ -114,6 +117,9 @@ export class ProfileComponent implements OnInit {
   points = 0;
   progress = 0;
 
+  grade:any;
+  subject:any;
+  
   selectedChapter: number;
 
   // Handler function
@@ -154,6 +160,9 @@ export class ProfileComponent implements OnInit {
     this.logginService.getUser()
     .then((u: User) => this.user = u )
     .catch(r => console.log(r));
+
+    this.grade = isNumeric(AppDefaultsService.selected_grade) ? 'g'+AppDefaultsService.selected_grade : AppDefaultsService.selected_grade;
+    this.subject = AppDefaultsService.selected_subject;
   }
 
   @HostListener('window:resize')

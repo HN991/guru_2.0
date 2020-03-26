@@ -3,6 +3,9 @@ ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import { BookmarkService } from './service/bookmark.service';
 import { Router, ActivatedRoute, Params, NavigationExtras } from '@angular/router';
 import { MessageService } from '../../services/message.service';
+import { AppDefaultsService } from 'src/app/services/app-defaults.service';
+import { isNumber } from 'util';
+import { isNumeric } from 'rxjs/internal-compatibility';
 
 @Component({
   selector: 'app-bookmarks',
@@ -15,6 +18,9 @@ export class BookmarksComponent implements AfterViewInit {
   @Output() callBack: EventEmitter<any> = new EventEmitter();
   allBookmarks = [];
 
+  grade:any;
+  subject:any;
+
   constructor(
     private bookmarkService: BookmarkService,
     public messageService: MessageService,
@@ -24,6 +30,8 @@ export class BookmarksComponent implements AfterViewInit {
     this.bookmarkService.events.subscribe(e => {
       this.changeRef.markForCheck();
     });
+    this.grade = isNumeric(AppDefaultsService.selected_grade) ? 'g'+AppDefaultsService.selected_grade : AppDefaultsService.selected_grade;
+    this.subject = AppDefaultsService.selected_subject;
   }
 
   ngAfterViewInit() {

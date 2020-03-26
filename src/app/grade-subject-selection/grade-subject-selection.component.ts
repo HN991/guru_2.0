@@ -74,9 +74,15 @@ export class GradeSubjectSelectionComponent implements OnInit {
   }
 
   ngAfterViewInit() {
+
+    let data = this.userService.get_settings('product_data');
+    if (data) this.processData(data)
+
     this.webreq.products({}).then((ret: any) => {
-      const data = ret.data;
-      data.forEach(element => {
+      //const data = ret.data;
+
+      this.processData(ret.data)
+      /* data.forEach(element => {
         if (typeof element.meta == "string") {
           try {
             const j = JSON.parse(element.meta);
@@ -90,7 +96,10 @@ export class GradeSubjectSelectionComponent implements OnInit {
           }
         }
 
-      });
+      }); */
+
+      this.userService.set_settings('product_data', ret.data);
+
     });
 
     this.canGoHome = (AppDefaultsService.selected_grade || AppDefaultsService.selected_subject) && true;
@@ -108,6 +117,24 @@ export class GradeSubjectSelectionComponent implements OnInit {
     } */
 
     
+  }
+
+  processData(data){
+    data.forEach(element => {
+      if (typeof element.meta == "string") {
+        try {
+          const j = JSON.parse(element.meta);
+          element.meta = j; //{"subjects":[{"id":"science"},{"id":"maths"},{"id":"english"}]}
+          this.greades.push(element);
+
+          if (this.selectedGrade && element.meta.id == this.selectedGrade){
+            this.selectGrade(element);
+          }
+        } catch (error) {
+        }
+      }
+
+    });
   }
 
   ngOnInit() {

@@ -20,6 +20,8 @@ import { LearningPointsService } from '../services/learning-points.service';
 import { Lesson } from '../models/lesson.model';
 import { HttpClient } from '@angular/common/http';
 import { AppDefaultsService } from '../services/app-defaults.service';
+import { isNumber } from 'util';
+import { isNumeric } from 'rxjs/internal-compatibility';
 
 @Component({
   selector: 'app-quiz',
@@ -90,6 +92,9 @@ export class QuizComponent implements OnInit, OnDestroy {
   reviewStarted = false;
   reviewCurrentSlide = 0;
 
+  _grade:any;
+  subject:any;
+
   constructor(
       private changeRef: ChangeDetectorRef,
       private route: ActivatedRoute,
@@ -101,6 +106,9 @@ export class QuizComponent implements OnInit, OnDestroy {
       public http: HttpClient,
       private learningPointsService: LearningPointsService,
       public messageService: MessageService) {
+
+    this._grade = isNumeric(AppDefaultsService.selected_grade) ? 'g'+AppDefaultsService.selected_grade : AppDefaultsService.selected_grade;
+    this.subject = AppDefaultsService.selected_subject;
   }
 
   ngOnInit() {

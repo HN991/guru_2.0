@@ -4,6 +4,9 @@ import { List } from 'immutable';
 import { MessageService} from '../../../services/message.service';
 import { Lesson } from '../../../models/lesson.model';
 import { ActivatedRoute, Params } from '@angular/router';
+import { AppDefaultsService } from 'src/app/services/app-defaults.service';
+import { isNumber } from 'util';
+import { isNumeric } from 'rxjs/internal-compatibility';
 
 @Component({
   selector: 'home-lesson-item',
@@ -23,6 +26,9 @@ export class LessonItemComponent implements OnInit {
 
   selected_lesson;
 
+  grade:any;
+  subject:any;
+
   @Output() itemClick = new EventEmitter();
 
   subscriptions = [];
@@ -30,7 +36,11 @@ export class LessonItemComponent implements OnInit {
   constructor(
     public messageService: MessageService,
     private route: ActivatedRoute,
-    public changeRef: ChangeDetectorRef  ) { }
+    public changeRef: ChangeDetectorRef  ) {
+
+    this.grade = isNumeric(AppDefaultsService.selected_grade) ? 'g'+AppDefaultsService.selected_grade : AppDefaultsService.selected_grade;
+    this.subject = AppDefaultsService.selected_subject;
+  }
 
   ngOnInit() {
     /* this.subscriptions.push(this.route.params.subscribe((value: Params) => {

@@ -12,7 +12,7 @@
       <div mat-raised-button *ngIf="chapter"
             (click)="chapterClick(chapter.id)"
             class="btn-chapter" tapSound="button">
-        <img src="assets/icons/course{{chapter.id}}.svg"/>
+        <img src="assets/icons/{{grade}}_{{subject}}/course{{chapter.id}}.svg"/>
         <p>{{chapter.name}}</p>
       </div>
     </div>

@@ -25,6 +25,9 @@ import { ActivateService } from '../../homepage/activate/activate.service';
 import { mainDBService } from '../../services/coursedb.service';
 //import { Chapter } from '../../services/structure.service';
 import { Common } from '../../services/common';
+import { AppDefaultsService } from 'src/app/services/app-defaults.service';
+import { isNumber } from 'util';
+import { isNumeric } from 'rxjs/internal-compatibility';
 
 @Component({
   selector: 'app-header-comp',
@@ -68,6 +71,9 @@ export class HeaderComponent {
   isFree:boolean = true;
   courseid: number;
   chapter_data:any;
+
+  grade:any;
+  subject:any;
 
   constructor(
     private bookmarkService: BookmarkService,
@@ -186,6 +192,9 @@ export class HeaderComponent {
     window.addEventListener('resize', () => {
       this.ngAfterViewInit();
     });
+
+    this.grade = isNumeric(AppDefaultsService.selected_grade) ? 'g'+AppDefaultsService.selected_grade : AppDefaultsService.selected_grade;
+    this.subject = AppDefaultsService.selected_subject;
   }
 
   ngOnDestroy() {

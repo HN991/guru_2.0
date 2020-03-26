@@ -19,6 +19,9 @@ import { AlertService } from '../services/alert/alert.service';
 import { Common } from '../services/common';
 import { environment } from '../../environments/environment';
 import { AppDefaultsService } from '../services/app-defaults.service';
+import { isNumber } from 'util';
+import { isNumeric } from 'rxjs/internal-compatibility';
+import { UserService } from '../services/user.service';
 
 // import bodymovin from 'bodymovin';
 
@@ -39,6 +42,9 @@ export class HomeComponent implements AfterViewInit {
   loaded = false;
   pageLodingProgress;
 
+  grade:any;
+  subject:any;
+
   constructor(public http: HttpClient,
     private router: Router,
     private pageService: PageService,
@@ -48,6 +54,7 @@ export class HomeComponent implements AfterViewInit {
     private learningPointsService: LearningPointsService,
     private changeDetectorRef: ChangeDetectorRef,
     private alertService: AlertService,
+    private userservice: UserService,
     private chapterListService: ChapterListService,
     public messageService: MessageService
   ) {
@@ -56,6 +63,8 @@ export class HomeComponent implements AfterViewInit {
     this.subscriptions.push(this.route.params.subscribe((value: Params) => {
       if (value.g){
         Common.variables.selected_grade = value.g == 'al' ? 'al' : `g${value.g}`
+        this.userservice.set_settings('last_selected_grade', Common.variables.selected_grade);
+        
       } else {
         this.pageLodingProgress.close();
         this.router.navigate(['category']);
@@ -63,6 +72,8 @@ export class HomeComponent implements AfterViewInit {
       }
       if (value.s){
         Common.variables.selected_subject = value.s;
+        this.userservice.set_settings('last_selected_subject', Common.variables.selected_subject);
+
         window['mainHeaderTxt'] = messageService.get('num_'+value.g) + " " + this.messageService.get(Common.variables.selected_subject);
       } else {
         this.pageLodingProgress.close();
@@ -85,7 +96,6 @@ export class HomeComponent implements AfterViewInit {
         });
       }).catch(error=>{
         console.log(error);
-      }).finally(()=>{
         this.pageLodingProgress.close();
       });
 
@@ -100,6 +110,8 @@ export class HomeComponent implements AfterViewInit {
 
     }));
 
+    this.grade = isNumeric(AppDefaultsService.selected_grade) ? 'g'+AppDefaultsService.selected_grade : AppDefaultsService.selected_grade;
+    this.subject = AppDefaultsService.selected_subject;
 
     localStorage.removeItem('sel_chapter');
     localStorage.removeItem('sel_unit');

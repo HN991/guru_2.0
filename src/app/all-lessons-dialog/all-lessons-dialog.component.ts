@@ -6,6 +6,8 @@ import { MatDialogRef } from '@angular/material';
 import { Common } from '../services/common';
 import {trigger, transition, animate, style} from '@angular/animations';
 import { AppDefaultsService } from '../services/app-defaults.service';
+import { isNumber } from 'util';
+import { isNumeric } from 'rxjs/internal-compatibility';
 
 @Component({
   selector: 'app-all-lessons-dialog',
@@ -27,6 +29,8 @@ import { AppDefaultsService } from '../services/app-defaults.service';
 })
 export class AllLessonsDialogComponent implements OnInit {
 
+  grade:any;
+  subject:any;
   chapters:List<any>;
   @Input() sel_chapter_id:number;
   units:List<any>;
@@ -43,6 +47,8 @@ export class AllLessonsDialogComponent implements OnInit {
   }
 
   ngOnInit() {
+    this.grade = isNumeric(AppDefaultsService.selected_grade) ? 'g'+AppDefaultsService.selected_grade : AppDefaultsService.selected_grade;
+    this.subject = AppDefaultsService.selected_subject;
     ChapterListService.AllChapters().then((data:any) => {
       this.chapters = data;
       if (this.sel_chapter_id && !this.isMobile) this.chapterSelect(this.sel_chapter_id);
@@ -62,7 +68,7 @@ export class AllLessonsDialogComponent implements OnInit {
   }
   gotoChapter(chapter:any){
     this.dialogRef.close();
-    this.router.navigate(['unit', AppDefaultsService.selected_grade, AppDefaultsService.selected_subject, chapter ]);
+    this.router.navigate(['unit', this.grade, this.subject, chapter ]);
   }
   
   unitSelect(unit:any){
@@ -75,7 +81,7 @@ export class AllLessonsDialogComponent implements OnInit {
   }
   gotoUnit(unit:any){
     this.dialogRef.close();
-    this.router.navigate(['unit', AppDefaultsService.selected_grade, AppDefaultsService.selected_subject, this.sel_chapter_id, unit, 1 ]);
+    this.router.navigate(['unit', this.grade, this.subject, this.sel_chapter_id, unit, 1 ]);
   }
 
   lessonSelect(lesson:any){

@@ -20,6 +20,9 @@ import 'tinymce/plugins/paste'; */
 import { MessageService} from '../../services/message.service';
 import { PageService } from '../../services/page.service';
 import { Common } from 'src/app/services/common';
+import { AppDefaultsService } from 'src/app/services/app-defaults.service';
+import { isNumber } from 'util';
+import { isNumeric } from 'rxjs/internal-compatibility';
 
 //declare var tinymce: any;
 @Component(
@@ -32,6 +35,9 @@ import { Common } from 'src/app/services/common';
 export class NotebookComponent {
     @ViewChild('notbookarea', {static: false})notbookarea: any;
 
+    grade:any;
+    subject:any;
+  
     sel_chapter_id: number;
     sel_chapter: Chapter;
 
@@ -94,6 +100,9 @@ export class NotebookComponent {
             this.chapters = chaps;
             this.changeRef.markForCheck();
         });
+
+        this.grade = isNumeric(AppDefaultsService.selected_grade) ? 'g'+AppDefaultsService.selected_grade : AppDefaultsService.selected_grade;
+        this.subject = AppDefaultsService.selected_subject;
 
         this.pageService.updatePageTitle(this.messageService.get('notebook'));
     }
