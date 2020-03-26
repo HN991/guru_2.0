@@ -78,7 +78,8 @@
   .button-lesson {
     width: 100%;
     text-align: left;
-    height: 72px;
+    min-height: 72px;
+    padding: 10px 5px;
     margin-bottom: 5px;
     &.active, &:hover {
       background-color: #ECEFF1;

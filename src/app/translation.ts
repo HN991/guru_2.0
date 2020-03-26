@@ -70,9 +70,9 @@ export const translations = {
 		"ti":"முழுமையான நீக்க வேண்டுமா?"
 	},
 	"no_video" : {
-		"en":"There is no video.",
-		"si":"වීඩියෝව නොමැත.",
-		"ti":"காணொலிகள் இல்லை."
+		"en":"No data found",
+		"si":"දත්ත නොමැත",
+		"ti":"வேறு தகவல்கள் இல்லை"
 	},
 	"show_profile" : {
 		"en":"Show the profile",
