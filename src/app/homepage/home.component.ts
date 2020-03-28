@@ -174,7 +174,7 @@ export class HomeComponent implements AfterViewInit {
   }
 
   finalExam() {
-    this.router.navigate(['quiz']);
+    this.router.navigate(['quiz', AppDefaultsService.selected_grade, AppDefaultsService.selected_subject]);
   }
 
   ngOnDestroy() {

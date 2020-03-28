@@ -18,6 +18,7 @@ import { MessageService} from '../services/message.service';
 import { environment } from '../../environments/environment';
 import { OverlayNotpadService } from '../services/overlay-notpad.service';
 import { Common } from '../services/common';
+import { AppDefaultsService } from '../services/app-defaults.service';
 
 declare const device;
 declare const cordova;
@@ -908,11 +909,11 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
 
 
   gotoExam() {
-    this.router.navigate(['quiz', this.c_chapter, this.c_unit, this.c_lesson]);
+    this.router.navigate(['quiz', AppDefaultsService.selected_grade, AppDefaultsService.selected_subject, this.c_chapter, this.c_unit, this.c_lesson]);
   }
 
   gotoLesson() {
-    this.router.navigate(['lesson', this.c_chapter, this.c_unit, this.c_lesson]);
+    this.router.navigate(['lesson', AppDefaultsService.selected_grade, AppDefaultsService.selected_subject, this.c_chapter, this.c_unit, this.c_lesson]);
   }
 
   gotoShortnotes() {

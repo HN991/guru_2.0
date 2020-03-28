@@ -432,7 +432,7 @@ export class LessoninfoComponent implements OnInit {
 
     this.learningPointsService.addEvent(LearningPointsService.EVENT_LESSON_VIEW);
 
-    this.router.navigate(['lesson', this.chapter_id, this.data.id, this.selected_lesson.id ]);
+    this.router.navigate(['lesson', AppDefaultsService.selected_grade, AppDefaultsService.selected_subject, this.chapter_id, this.data.id, this.selected_lesson.id ]);
     // this.callBack.emit(["lesson",this.chapter_id, this.data.id, id]);
   }
 
@@ -461,7 +461,7 @@ export class LessoninfoComponent implements OnInit {
 
     this.learningPointsService.addEvent(LearningPointsService.EVENT_EXAM_VIEW);
     // this.callBack.emit(["exam",this.chapter_id, this.data.id, id]);
-    this.router.navigate(['quiz', this.chapter_id, this.data.id, this.selected_lesson.id ]);
+    this.router.navigate(['quiz', AppDefaultsService.selected_grade, AppDefaultsService.selected_subject, this.chapter_id, this.data.id, this.selected_lesson.id ]);
   }
 
   startTextBook() {
@@ -502,7 +502,7 @@ export class LessoninfoComponent implements OnInit {
       return;
     }
 
-    this.router.navigate(['quiz', this.chapter_id ]);
+    this.router.navigate(['quiz', AppDefaultsService.selected_grade, AppDefaultsService.selected_subject, this.chapter_id ]);
   }
 
   activate(){

@@ -196,7 +196,7 @@ export class AppComponent implements OnInit, AfterViewInit {
           this.userservice.remove_settings('token');
           this.progress.close();
           this.changeDetectorRef.markForCheck();
-          this.router.navigate(['login'], { replaceUrl: true });
+          //this.router.navigate(['login'], { replaceUrl: true });
         }
       })
     );
@@ -282,11 +282,12 @@ export class AppComponent implements OnInit, AfterViewInit {
             this.router.navigate(['login'], { replaceUrl: true });
           })
         } else { */
-          if (!this.userLoggerd) 
+          /* if (!this.userLoggerd) 
             this.router.navigate(['login'], { replaceUrl: true });
           else
-            this.afterLogin();
+            this.afterLogin(); */
         //}
+        if (this.logginService.isLogged()) this.afterLogin();
       }).catch(r => {
         this.logginService.loginAsGuest();
       });

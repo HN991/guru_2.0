@@ -42,7 +42,7 @@ export class AuthService {
         return false;
       })
     } else {
-      this.router.navigate(['/login'], { replaceUrl: true, queryParams: { returnUrl: state.url } });
+      this.router.navigate(['login'], { replaceUrl: true, queryParams: { returnUrl: state.url } });
       return false;
     }
 

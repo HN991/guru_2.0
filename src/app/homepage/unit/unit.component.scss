@@ -159,6 +159,7 @@
         }
         .unit_name {
           margin: 0;
+          margin-bottom: 15px;
         }
         &:hover, &.active {
           background-color: mat-color($primary);

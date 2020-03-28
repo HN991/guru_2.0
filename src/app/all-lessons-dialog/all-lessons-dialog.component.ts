@@ -68,7 +68,7 @@ export class AllLessonsDialogComponent implements OnInit {
   }
   gotoChapter(chapter:any){
     this.dialogRef.close();
-    this.router.navigate(['unit', this.grade, this.subject, chapter ]);
+    this.router.navigate(['unit', AppDefaultsService.selected_grade, AppDefaultsService.selected_subject, this.grade, this.subject, chapter ]);
   }
   
   unitSelect(unit:any){
@@ -81,12 +81,12 @@ export class AllLessonsDialogComponent implements OnInit {
   }
   gotoUnit(unit:any){
     this.dialogRef.close();
-    this.router.navigate(['unit', this.grade, this.subject, this.sel_chapter_id, unit, 1 ]);
+    this.router.navigate(['unit', AppDefaultsService.selected_grade, AppDefaultsService.selected_subject, this.grade, this.subject, this.sel_chapter_id, unit, 1 ]);
   }
 
   lessonSelect(lesson:any){
     this.dialogRef.close();
-    this.router.navigate(['lesson', this.sel_chapter_id, this.sel_unit_id, lesson.id ]);
+    this.router.navigate(['lesson', AppDefaultsService.selected_grade, AppDefaultsService.selected_subject, this.sel_chapter_id, this.sel_unit_id, lesson.id ]);
   }
 
   back(){

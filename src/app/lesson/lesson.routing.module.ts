@@ -7,10 +7,10 @@ import { ViewComponent }        from './view.component';
 import { VgFullscreenAPI } from 'videogular2/compiled/core';
 
 const routes: Routes = [
-  { path: ':chapter/:unit', component: ViewComponent },
-  { path: ':chapter/:unit/:id', component: ViewComponent },
-  { path: ':chapter/:unit/:id/:slide', component: ViewComponent },
-  { path: ':chapter/:unit/:id/:slide/:timestamp', component: ViewComponent },
+  { path: ':g/:s/:chapter/:unit', component: ViewComponent },
+  { path: ':g/:s/:chapter/:unit/:id', component: ViewComponent },
+  { path: ':g/:s/:chapter/:unit/:id/:slide', component: ViewComponent },
+  { path: ':g/:s/:chapter/:unit/:id/:slide/:timestamp', component: ViewComponent },
 ];
 
 @NgModule({

@@ -249,7 +249,7 @@ export class HeaderComponent {
   }
 
   showChapterQuiz() {
-    this.router.navigate(['quiz', this.c_chapter ]);
+    this.router.navigate(['quiz', AppDefaultsService.selected_grade, AppDefaultsService.selected_subject, this.c_chapter ]);
     //this.callBack.emit('chapter_quiz');
   }
 
