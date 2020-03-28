@@ -16,32 +16,37 @@
 
         <div fxLayout="column" *ngIf="!sel_chapter_id"  style="display:block !important;">
           <button fxFlex mat-button class="btn-item" *ngFor="let item of chapters; let i = index" (click)="itemSelect('chapter', item)" >
-            <img src="assets/icons/{{grade}}_{{subject}}/course{{item.id}}.svg"/>
+            <!-- <img src="assets/icons/{{grade}}_{{subject}}/course{{item.id}}.svg"/> -->
+            <svg-icon src="{{ads.getChapterIcon(item.id)}}" [svgStyle]="{ 'height.px':35, 'width.px':35 }"></svg-icon>
             <span>{{item.name}}</span>
           </button>
         </div>
 
         <div fxLayout="column" *ngIf="sel_chapter_id && !sel_unit_id" >
           <div  class="sel-item">
-            <img src="assets/icons/{{grade}}_{{subject}}/course{{sel_chapter.id}}.svg"/>
+            <!-- <img src="assets/icons/{{grade}}_{{subject}}/course{{sel_chapter.id}}.svg"/> -->
+            <svg-icon src="{{ads.getChapterIcon(sel_chapter.id)}}" [svgStyle]="{ 'height.px':35, 'width.px':35 }"></svg-icon>
             {{sel_chapter.name}}
           </div>
 
           <button mat-button class="btn-item small" *ngFor="let item of units; let i = index" (click)="itemSelect('unit',item)" >
-            <img src="assets/icons/{{grade}}_{{subject}}/course{{sel_chapter_id}}.svg"/>
+            <!-- <img src="assets/icons/{{grade}}_{{subject}}/course{{sel_chapter_id}}.svg"/> -->
+            <svg-icon src="{{ads.getChapterIcon(sel_chapter_id)}}" [svgStyle]="{ 'height.px':35, 'width.px':35 }"></svg-icon>
             <span>{{item.name}}</span>
           </button>
         </div>
 
         <div fxLayout="column" *ngIf="sel_chapter_id && sel_unit_id" >
           <div class="sel-item">
-            <img src="assets/icons/{{grade}}_{{subject}}/course{{sel_unit.id}}.svg"/>
+            <!-- <img src="assets/icons/{{grade}}_{{subject}}/course{{sel_unit.id}}.svg"/> -->
+            <svg-icon src="{{ads.getChapterIcon(sel_unit.id)}}" [svgStyle]="{ 'height.px':35, 'width.px':35 }"></svg-icon>
             <span>{{sel_unit.name}}</span>
           </div>
 
           <button mat-button class="btn-item small" *ngFor="let item of lessons; let i = index" [ngClass]="{'active': this.sel_lesson_id == item.id}" (click)="itemSelect('lesson',item)" >
-            <img src="assets/icons/{{grade}}_{{subject}}/course{{sel_chapter_id}}.svg"/>
-           <span>{{item.name}}</span>
+            <!-- <img src="assets/icons/{{grade}}_{{subject}}/course{{sel_chapter_id}}.svg"/> -->
+            <svg-icon src="{{ads.getChapterIcon(sel_chapter_id)}}" [svgStyle]="{ 'height.px':35, 'width.px':35 }"></svg-icon>
+            <span>{{item.name}}</span>
           </button>
         </div>
 

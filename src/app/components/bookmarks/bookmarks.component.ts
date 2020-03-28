@@ -24,6 +24,7 @@ export class BookmarksComponent implements AfterViewInit {
   constructor(
     private bookmarkService: BookmarkService,
     public messageService: MessageService,
+    public ads: AppDefaultsService,
     private router: Router,
     private changeRef: ChangeDetectorRef
   ) {

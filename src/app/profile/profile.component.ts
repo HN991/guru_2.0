@@ -137,6 +137,7 @@ export class ProfileComponent implements OnInit {
     private ng2ImgMax: Ng2ImgMaxService,
     private changeRef: ChangeDetectorRef,
     private renderer: Renderer2,
+    public ads: AppDefaultsService,
     public messageService: MessageService
   ) {
     if (Common.variables.isMobile) {

@@ -95,6 +95,7 @@ export class LessoninfoComponent implements OnInit {
     private pageService: PageService,
     private alertService: AlertService,
     private userDB: UserdbService,
+    public ads: AppDefaultsService,
     private changeRef: ChangeDetectorRef,
     private learningPointsService: LearningPointsService,
     private chapterListService: ChapterListService,

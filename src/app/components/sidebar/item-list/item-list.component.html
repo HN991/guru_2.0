@@ -5,7 +5,8 @@
       [ngClass]="{'primary-btn': selected && item.id==selected.id}"
       class="btn-item" tapSound="button">
         <mat-icon class="svg mat-45 gray" svgIcon="uniticon" *ngIf="icon"></mat-icon>
-        <img src="assets/icons/{{item.icon}}" *ngIf="!icon" />
+        <!-- <img src="assets/icons/{{item.icon}}" *ngIf="!icon" /> -->
+        <svg-icon src="{{ads.getChapterIcon(item.id)}}" [svgStyle]="{ 'height.px':45, 'width.px':45 }"></svg-icon>
         {{item.name}}
         <span class="item-progress" >
             <svg class="progressDummy outer" height="26" width="26"

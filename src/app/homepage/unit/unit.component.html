@@ -4,7 +4,8 @@
     <button mat-button class="subject_btn" *ngFor="let unit of chapter.units; let i = index" [ngClass]="{'active': unit_id == unit.id}"
             (click)="unitSelect(unit.id, $event)">
       <span class="free-unit" *ngIf="unit.free">free</span>
-      <img src="assets/icons/{{grade}}_{{subject}}/course{{chapter.id}}.svg"/>
+      <!-- <img src="assets/icons/{{grade}}_{{subject}}/course{{chapter.id}}.svg"/> -->
+      <svg-icon src="{{ads.getChapterIcon(chapter.id)}}" [svgStyle]="{ 'height.px':45, 'width.px':45 }"></svg-icon>
       <p class="unit_name">{{unit.name}}</p>
     </button>
   </div>

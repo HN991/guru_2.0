@@ -1,5 +1,8 @@
 import { Injectable, EventEmitter } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { isNumeric } from 'rxjs/internal-compatibility';
+import { Common } from './common';
+import { environment } from 'src/environments/environment';
 
 @Injectable()
 export class AppDefaultsService {
@@ -45,7 +48,10 @@ export class AppDefaultsService {
     });
   }
 
-
+  public getChapterIcon(chapter){
+    let web_xpath = Common.variables.data_root + Common.variables.selected_grade + '_' + environment.lang + '_' + Common.variables.selected_subject + "/";
+    return (Common.variables.data_root !== undefined ? web_xpath : 'assets/') + `icons/course${chapter}.svg`;
+  }
 
 }
 

@@ -35,6 +35,7 @@ export class LessonItemComponent implements OnInit {
 
   constructor(
     public messageService: MessageService,
+    public ads: AppDefaultsService,
     private route: ActivatedRoute,
     public changeRef: ChangeDetectorRef  ) {
 

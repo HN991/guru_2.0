@@ -54,6 +54,7 @@ export class HomeComponent implements AfterViewInit {
     private learningPointsService: LearningPointsService,
     private changeDetectorRef: ChangeDetectorRef,
     private alertService: AlertService,
+    public ads: AppDefaultsService,
     private userservice: UserService,
     private chapterListService: ChapterListService,
     public messageService: MessageService

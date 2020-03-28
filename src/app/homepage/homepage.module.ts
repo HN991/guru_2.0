@@ -19,6 +19,7 @@ import { HttpClientModule } from '@angular/common/http';
 
 import { MatDialogModule, MatIconModule, MatFormFieldModule, MatCardModule, MatGridListModule, MatCheckboxModule, MatTooltipModule, MatButtonModule } from '@angular/material';
 import { SharedModule } from '../components/shared.module';
+import { AngularSvgIconModule } from 'angular-svg-icon';
 
 @NgModule({
   imports: [
@@ -36,6 +37,7 @@ import { SharedModule } from '../components/shared.module';
     MatTooltipModule,
     HttpClientModule,
     SharedModule,
+    AngularSvgIconModule.forRoot(),
   ],
   declarations: [
     HomeComponent,

@@ -61,7 +61,8 @@
               </svg>
               <!-- <mat-icon class="svg mat-45" id="assets/icons/{{grade}}_{{subject}}/course{{chapter.id}}.svg" svgIcon="chapter_{{chapter.id}}"
                         [color]="chapter.knowledgeColor"></mat-icon> -->
-                <img src="assets/icons/{{grade}}_{{subject}}/course{{chapter.id}}.svg"/>
+                <svg-icon src="{{ads.getChapterIcon(chapter.id)}}" [svgStyle]="{ 'height.px':45, 'width.px':45 }"></svg-icon>
+                <!-- <img src="assets/icons/{{grade}}_{{subject}}/course{{chapter.id}}.svg"/> -->
             </span>
           </span>
         </div>

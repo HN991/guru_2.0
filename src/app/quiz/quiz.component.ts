@@ -103,6 +103,7 @@ export class QuizComponent implements OnInit, OnDestroy {
       private userDB: UserdbService,
       private alertService: AlertService,
       private _mainDB: mainDB,
+      public ads: AppDefaultsService,
       public http: HttpClient,
       private learningPointsService: LearningPointsService,
       public messageService: MessageService) {

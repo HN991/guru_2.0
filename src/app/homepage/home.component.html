@@ -12,7 +12,9 @@
       <div mat-raised-button *ngIf="chapter"
             (click)="chapterClick(chapter.id)"
             class="btn-chapter" tapSound="button">
-        <img src="assets/icons/{{grade}}_{{subject}}/course{{chapter.id}}.svg"/>
+        <!-- <img src="{{ads.getChapterIcon(chapter.id)}}"/> -->
+        <!-- <div [style.backgroundImage]="'url(' + ads.getChapterIcon(chapter.id) + ');' "></div> -->
+        <svg-icon src="{{ads.getChapterIcon(chapter.id)}}" [svgStyle]="{ 'height.px':45, 'width.px':45 }"></svg-icon>
         <p>{{chapter.name}}</p>
       </div>
     </div>

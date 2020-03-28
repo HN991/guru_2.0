@@ -88,10 +88,14 @@
       position: absolute;
       /* left: 5px;
       top: 15px; */
-      left: 12px;
+      /* left: 12px;
       top: 24px;
       width: 28px;
-      height: auto;
+      height: auto; */
+
+      position: absolute;
+      left: 6px;
+      top: 11px;
 
       &.white{
         filter: brightness(0) invert(1);

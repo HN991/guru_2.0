@@ -5,7 +5,8 @@
   <div *ngIf="allBookmarks.length > 0">
     <button mat-button (click)="goto(i)" class="bookmark-panel bookmark" tapSound="button"
             *ngFor="let bookmark of allBookmarks; let i=index">
-      <img src="assets/icons/{{grade}}_{{subject}}/course{{bookmark.data.chapter}}.svg"/>
+      <!-- <img src="assets/icons/{{grade}}_{{subject}}/course{{bookmark.data.chapter}}.svg"/> -->
+      <svg-icon src="{{ads.getChapterIcon(bookmark.data.chapter)}}" [svgStyle]="{ 'height.px':45, 'width.px':45 }"></svg-icon>
       <span>{{bookmark.name}}</span>
       <button mat-icon-button color="primary" class="remove" (click)="remove(i)" tapSound="button">
         <mat-icon>delete</mat-icon>

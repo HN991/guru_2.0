@@ -41,6 +41,7 @@ export class AllLessonsDialogComponent implements OnInit {
   constructor(
     private router: Router,
     public dialogRef: MatDialogRef<AllLessonsDialogComponent>,
+    public ads: AppDefaultsService,
     private changeRef: ChangeDetectorRef,
   ) { 
     this.isMobile = Common.variables.isMobile;

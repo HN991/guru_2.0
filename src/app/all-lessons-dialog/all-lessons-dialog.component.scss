@@ -10,6 +10,10 @@
     &.active {
       background-color: rgb(227, 242, 255);
     }
+
+    img{
+      width: 15px;
+    }
   }
 
   .btn {
@@ -23,8 +27,17 @@
 
   .side-border{
     border-right: 1px solid #CFD8DC;
+    max-width: 33%;
+    overflow: hidden;
     &.mobile{
       border: none;
+    }
+    &:last-child{
+      border: none;
+    }
+    button{
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
   }
 }

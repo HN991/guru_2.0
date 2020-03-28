@@ -28,6 +28,7 @@ export class TagsComponent  {
     //private tagsService: TagsService,
     private router: Router,
     private changeRef: ChangeDetectorRef,
+    public ads: AppDefaultsService,
     public messageService: MessageService
   ) {
     this.alltags = TagsService.alltags;

@@ -12,7 +12,8 @@ import { TagsComponent } from './tags/tags.component';
 import { ModalHeaderComponent } from '../modal-header/modal-header.component';
 import { RightOptionComponent } from './right-option/right-option.component';
 //import { ActivateComponent } from '../homepage/activate/activate.component';
-
+import { AngularSvgIconModule } from 'angular-svg-icon';
+ 
 @NgModule({
     imports: [
         CommonModule,
@@ -30,6 +31,7 @@ import { RightOptionComponent } from './right-option/right-option.component';
         MatListModule,
         MatExpansionModule,
         HttpClientModule,
+        AngularSvgIconModule.forRoot(),
     ],
     declarations: [
         SearchComponent,

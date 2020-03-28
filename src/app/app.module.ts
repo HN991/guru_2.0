@@ -64,6 +64,8 @@ import { AppRoutingModule } from './app-routing.module';
 import { AuthService } from './services/auth.service';
 import { GoogleAnalyticsService } from './services/google-analytics.service';
 
+import { AngularSvgIconModule } from 'angular-svg-icon';
+
 
 @NgModule(
   {
@@ -102,6 +104,9 @@ import { GoogleAnalyticsService } from './services/google-analytics.service';
       FlexLayoutModule,
       SharedModule,
       StorageServiceModule,
+
+      AngularSvgIconModule.forRoot(),
+
     ],
     providers: [
       Script,

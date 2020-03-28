@@ -69,6 +69,7 @@ export class NotebookComponent {
     constructor(
         private userDB : UserdbService,
         private pageService: PageService,
+        public ads: AppDefaultsService,
         private changeRef : ChangeDetectorRef,
         public messageService : MessageService
     ) {

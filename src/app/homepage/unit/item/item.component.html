@@ -12,7 +12,8 @@
             [attr.r]="22"
             [attr.fill]="lesson.knowledgeColor" />
         </svg>
-         <img class="btn_icon" src="assets/icons/{{grade}}_{{subject}}/course{{chapter_id}}.svg" [ngClass]="{'white': lesson.knowledge >= 0}" /> 
+         <!-- <img class="btn_icon" src="assets/icons/{{grade}}_{{subject}}/course{{chapter_id}}.svg" [ngClass]="{'white': lesson.knowledge >= 0}" /> --> 
+         <svg-icon class="btn_icon" src="{{ads.getChapterIcon(chapter_id)}}" [svgStyle]="{ 'height.px':30, 'width.px':30 }" [ngClass]="{'white': lesson.knowledge >= 0}"></svg-icon>
       </div>
       <div class="buttonLesson_topic">{{lesson.name}}</div>
       <!-- <div class="buttonLesson_progress">

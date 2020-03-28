@@ -88,6 +88,7 @@ export class HeaderComponent {
     private changeRef: ChangeDetectorRef,
     public sanitizer: DomSanitizer,
     public activateService: ActivateService,
+    public ads: AppDefaultsService,
     public messageService: MessageService) {
 
     if (Common.variables.isMobile) this.isMobile = true;
@@ -193,7 +194,7 @@ export class HeaderComponent {
       this.ngAfterViewInit();
     });
 
-    this.grade = isNumeric(AppDefaultsService.selected_grade) ? 'g'+AppDefaultsService.selected_grade : AppDefaultsService.selected_grade;
+    this.grade = AppDefaultsService.selected_grade;
     this.subject = AppDefaultsService.selected_subject;
   }
 
