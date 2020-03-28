@@ -2,6 +2,9 @@ import { Component, OnInit, Input, Output, ChangeDetectionStrategy, ChangeDetect
   EventEmitter, ViewChildren, QueryList } from '@angular/core';
 import { MatCheckboxModule, MatCheckbox } from '@angular/material';
 import { Question } from '../../services/chapter-question-bank.service';
+import { AppDefaultsService } from 'src/app/services/app-defaults.service';
+import { Common } from 'src/app/services/common';
+import { environment } from 'src/environments/environment';
 
 @Component({
   selector: 'quiz-view',
@@ -19,6 +22,8 @@ export class QuizViewComponent implements OnInit {
   constructor(public changeRef: ChangeDetectorRef) {}
 
   ngOnInit() {
+    let web_xpath = Common.variables.data_root + Common.variables.selected_grade + '_' + environment.lang + '_' + Common.variables.selected_subject + "/";
+
     setTimeout(() => {
       this.pattern = [];
       this.options.toArray().forEach((elem: any) => {
@@ -26,6 +31,7 @@ export class QuizViewComponent implements OnInit {
       });
 
       if (this.question && this.question.isAnswered) {
+        this.question.title = this.question.title.replace('assets/', `${web_xpath}/`)
         this.question.userAnswer.forEach((element) => {
           this.options.toArray().forEach((elem: any) => {
             if (element == elem.value) {

@@ -81,7 +81,7 @@ export class LessonItemComponent implements OnInit {
 
   selectLesson(lesson) {
     this.selected_lesson = lesson;
-    this.itemClick.emit(['lesson', lesson]);
+    this.itemClick.emit(['lesson', AppDefaultsService.selected_grade, AppDefaultsService.selected_subject, lesson]);
     this.changeRef.markForCheck();
   }
 

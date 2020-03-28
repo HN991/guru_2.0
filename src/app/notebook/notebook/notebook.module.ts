@@ -7,6 +7,7 @@ import { MatDialogModule, MatCardModule, MatIconModule, MatButtonModule } from '
 import { EditorModule } from '@tinymce/tinymce-angular';
 import { FlexLayoutModule } from '@angular/flex-layout';
 import { FormsModule } from '@angular/forms';
+import { AngularSvgIconModule } from 'angular-svg-icon';
 
 @NgModule({
   imports: [
@@ -19,6 +20,7 @@ import { FormsModule } from '@angular/forms';
     MatIconModule, 
     MatButtonModule, 
     MatCardModule,
+    AngularSvgIconModule.forRoot(),
     DirectivesModule
   ],
   declarations: [

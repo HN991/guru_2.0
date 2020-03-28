@@ -7,6 +7,7 @@ import { LessoninfoComponent } from './unit/unit.component';
 //import { TagsComponent } from '../components/tags/tags.component';
 import { SearchComponent } from '../components/search/search.component';
 //import { BookmarksComponent } from '../components/bookmarks/bookmarks.component';
+import { AngularSvgIconModule } from 'angular-svg-icon';
 
 const routes: Routes = [
   
@@ -27,7 +28,8 @@ const routes: Routes = [
 
 @NgModule({
   imports: [
-    RouterModule.forChild(routes)
+    RouterModule.forChild(routes),
+    AngularSvgIconModule.forRoot(),
   ],
   exports: [
     RouterModule

@@ -170,7 +170,7 @@ mat-spinner {
       display: inline;
       color: #ffffff;
       text-align: left;
-      margin-left: 1.5em;
+      margin-left: 3em;
     }
     img {
       vertical-align: middle;
@@ -197,9 +197,9 @@ mat-spinner {
 
     .btn_icon {
       position: absolute;
-      left: 14px;
-      top: 14px;
-      filter: brightness(0) invert(1);
+      left: 11px;
+      top: 10px;
+      //filter: brightness(0) invert(1);
     }
 
   }
@@ -309,7 +309,7 @@ app-lesson-end {
         top: 8px;
       }
       .btn_icon {
-        left: 10px;
+        left: 11px;
         top: 10px;
       }
     }

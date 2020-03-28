@@ -11,9 +11,9 @@ server="https://couchdb.headstartcloud.com";
 echo "Dump using ${server}";
 
 grades=( 6 7 8 9 10 11 12 al )
-grades=( al )
+#grades=( al )
 themes=( science maths sinhala english history geology accounts biology business_studies chemistry economics physics )
-themes=( physics )
+#themes=( physics )
 dbloc='src/assets/db/'
 noquiz='false'
 
@@ -49,7 +49,12 @@ echo "dump data for ${grades[@]} - ${themes[@]}";
 for grade in "${grades[@]}"
 do
 
-    grade="g${grade}"
+    if [ ${grade} = 'al' ]
+    then
+        grade="al"
+    else
+        grade="g${grade}"
+    fi
 
     for theme in "${themes[@]}"
     do
@@ -84,3 +89,5 @@ do
     done
     
 done
+
+rsync -rav ${dbloc}/* dist/guru-textbook/assets/db/

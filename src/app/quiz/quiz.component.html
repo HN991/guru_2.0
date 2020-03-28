@@ -41,11 +41,9 @@
                                             [attr.fill]="unit.knowledgeColor"/>
                                     </svg>
                                    <!-- <img class="btn_icon" src="assets/icons/{{_grade}}_{{subject}}/course{{chapterid}}.svg"/> -->
-                                    <svg-icon src="{{ads.getChapterIcon(chapterid)}}" [svgStyle]="{ 'height.px':45, 'width.px':45 }"></svg-icon>
+                                    <svg-icon class="btn_icon" src="{{ads.getChapterIcon(chapterid)}}" [svgStyle]="{ 'height.px':32, 'width.px':32 }"></svg-icon>
                                 <p>{{unit.name}}</p>
-                                <span class="item-progress"
-                                      matTooltip="{{unit.knowledge}}"
-                                >
+                                <span class="item-progress" matTooltip="{{unit.knowledge}}" >
                                 </span>
                                 </button>
                             </div>
@@ -58,7 +56,7 @@
                                         <button mat-raised-button (click)="showChapter(chap.id)"
                                                 class="btn-chap" tapSound="button">
                                         <!-- <img src="assets/icons/{{chap.icon}}"/> -->
-                                        <svg-icon *ngIf="!icon" src="{{ads.getChapterIcon(chap.id)}}" [svgStyle]="{ 'height.px':45, 'width.px':45 }"></svg-icon>
+                                        <svg-icon *ngIf="!icon" src="{{ads.getChapterIcon(chap.id)}}" [svgStyle]="{ 'height.px':32, 'width.px':32 }"></svg-icon>
                                         {{chap.name}}
                                         <span class="item-progress"
                                               matTooltip="{{chap.knowledge}}"

@@ -17,6 +17,8 @@ import {FooterComponent} from './footer/footer.component';
 import {DialogsModule} from '../lesson/dialogs/dialogs.module';
 import {DirectivesModule} from '../directives/directives.module';
 import {AdaptiveLearningService} from '../services/adaptive-learning.service';
+import { AngularSvgIconModule } from 'angular-svg-icon';
+
 import {
   MatDialogModule,
   MatIconModule,
@@ -44,6 +46,7 @@ import {
     QuizRoutingModule,
     DialogsModule,
     DirectivesModule,
+    AngularSvgIconModule.forRoot(),
     MatSlideToggleModule
   ],
   declarations: [
