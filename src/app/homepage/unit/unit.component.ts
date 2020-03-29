@@ -447,7 +447,7 @@ export class LessoninfoComponent implements OnInit {
     //if (this.selected_lesson && this.selected_lesson.disabled) return;
 
     this.learningPointsService.addEvent(LearningPointsService.EVENT_ACTIVITY_VIEW);
-    const a = ['activities', this.chapter_id, this.data.id ];
+    const a = ['activities', AppDefaultsService.selected_grade, AppDefaultsService.selected_subject, this.chapter_id, this.data.id ];
     if (this.selected_lesson.id !== undefined && sendlesson == true) { a.push(this.selected_lesson.id); }
     this.router.navigate(a);
     // this.callBack.emit(["lesson",this.chapter_id, this.data.id, id]);

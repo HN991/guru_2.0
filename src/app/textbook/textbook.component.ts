@@ -929,7 +929,7 @@ export class TextbookComponent implements AfterContentChecked, AfterViewInit, On
   }
 
   gotoActivitiy() {
-    this.router.navigate(['activities', this.c_chapter, this.c_unit]);
+    this.router.navigate(['activities', AppDefaultsService.selected_grade, AppDefaultsService.selected_subject, this.c_chapter, this.c_unit]);
   }
 
 }

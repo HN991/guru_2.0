@@ -678,7 +678,7 @@ export class ViewComponent implements AfterViewInit {
   }
 
   gotoActivitiy() {
-    const navData = ['activities', this.c_chapter, this.c_unit];
+    const navData = ['activities', AppDefaultsService.selected_grade, AppDefaultsService.selected_subject, this.c_chapter, this.c_unit];
     if (this.c_lesson !== undefined) {
       navData.push(this.c_lesson);
     }
