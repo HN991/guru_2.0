@@ -399,7 +399,7 @@ export class LessoninfoComponent implements OnInit {
     switch (ev[0]) {
       case 'lesson':
         this.isOpen = false;
-        this.selected_lesson = ev[1];
+        this.selected_lesson = ev[3];
         this.selectedLessonId = this.selected_lesson.id;
         localStorage.setItem('sel_lesson', `${this.selectedLessonId}`);
 
