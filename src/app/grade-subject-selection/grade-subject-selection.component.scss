@@ -2,7 +2,7 @@
 @import "../../mat";
 
 :host {
-  padding: 10px;
+  //padding: 10px;
   .center {
     text-align: center;
     //width: 100%;
@@ -13,6 +13,7 @@
     top: 0;
     left: 0;
     position: absolute;
+    padding: 20px 0;
   }
 
   .select_guid {
@@ -63,11 +64,11 @@
     background-position: center bottom;
     background-color: #2358ff;
     overflow: hidden;
-    padding: 20px 0;
+    //padding: 20px 0;
   }
 
   .selecting_grade {
-    padding-top: 40px;
+    padding-top: 80px;
     display: flex;
    
     .gradebtn_set {
@@ -331,7 +332,7 @@
 
 @media only screen and (max-width: 767px) {
   .gradeSelecting_bg {
-    height: auto !important;
+    //@at-root: 100vh !important;
     position: relative !important;
     overflow: auto !important;
     padding: 20px 0 0 !important;

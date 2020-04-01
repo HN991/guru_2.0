@@ -934,6 +934,11 @@ export const translations = {
 		"si":"ගිණුම්කරණය",
 		"ti":"கணக்கியல்"
 	},
+	"biology" : {
+		"en":"Biology",
+		"si":"ජීව විද්‍යාව",
+		"ti":"உயிரியல்"
+	},
 	"business_studies" : {
 		"en":"Business Studies",
 		"si":"ව්‍යාපාර අධ්‍යයනය",

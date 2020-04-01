@@ -33,7 +33,7 @@ export class VideoComponent implements ContentComponentInterface, OnDestroy {
   poster: string;
   sources: Array<any> = [];
   api: VgAPI;
-  error: boolean;
+  error: boolean = false;
   isMobile:boolean = false;
   loaded:boolean = false;
 

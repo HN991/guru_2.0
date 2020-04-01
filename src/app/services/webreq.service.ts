@@ -7,7 +7,7 @@ import { environment } from 'src/environments/environment';
 })
 export class WebreqService {
   
-  appzone = 'https://guru.lk/appzone/v1/';
+  appzone = 'https://admin.guru.lk/appzone/v1/';
   appzone_headers:HttpHeaders;
 
   default_headers = new HttpHeaders({

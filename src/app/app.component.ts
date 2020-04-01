@@ -196,7 +196,7 @@ export class AppComponent implements OnInit, AfterViewInit {
           this.userservice.remove_settings('token');
           this.progress.close();
           this.changeDetectorRef.markForCheck();
-          //this.router.navigate(['login'], { replaceUrl: true });
+          this.router.navigate(['login'], { replaceUrl: true });
         }
       })
     );
