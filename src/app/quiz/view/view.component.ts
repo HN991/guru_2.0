@@ -30,8 +30,10 @@ export class QuizViewComponent implements OnInit {
           elem.checked = false;
       });
 
+      // update asset folder into webpath
+      this.question.title = this.question.title.replace('assets/', `${web_xpath}/`)
+
       if (this.question && this.question.isAnswered) {
-        this.question.title = this.question.title.replace('assets/', `${web_xpath}/`)
         this.question.userAnswer.forEach((element) => {
           this.options.toArray().forEach((elem: any) => {
             if (element == elem.value) {
