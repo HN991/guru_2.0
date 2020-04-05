@@ -25,6 +25,11 @@
         <p i18n="Final Exam@@finalExam" style="color: #ffffff">Final Examination</p>
       </div>
     </div>
+
+
+    <div *ngIf="extraLinks[grade+'_'+subject] !== undefined" style="color: #555555; margin-top: 40px;">
+      මෙම විෂයයේ ඉතිරි පාඩම් පරිශීලනය කිරීම සදහා <a [href]="extraLinks[grade+'_'+subject]" target="_blank">www.guru.lk</a> වෙත පිවිසෙන්න.
+    </div>
   </div>
 
   <!-- <video #video loop autoplay style="display:none"> -->

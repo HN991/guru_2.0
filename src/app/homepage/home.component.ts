@@ -45,6 +45,34 @@ export class HomeComponent implements AfterViewInit {
   grade:any;
   subject:any;
 
+  extraLinks = {
+    '10_english': "https://guru.lk/course/view.php?id=54",
+    '10_maths' :'https://guru.lk/course/view.php?id=74',
+    '10_science' :	'https://guru.lk/course/view.php?id=75',
+    '11_maths' :'https://guru.lk/course/view.php?id=25',
+    '11_science' :	'https://guru.lk/course/view.php?id=572',
+    'al_economics' :'https://guru.lk/course/view.php?id=26',
+    'al_business_studies' :'https://guru.lk/course/view.php?id=27',
+    'al_accounts' :'https://guru.lk/course/view.php?id=28',
+    'al_physics' :'https://guru.lk/course/view.php?id=44',
+    'al_chemistry' :'https://guru.lk/course/view.php?id=45',
+    'al_biology' :'https://guru.lk/course/view.php?id=47',
+  };
+
+    /* 
+    11	English Revision	https://guru.lk/course/view.php?id=467	467
+    11	ගණිතය පුනරීක්ෂණ පාඨමාලාව	https://guru.lk/course/view.php?id=420	420
+    11	විද්‍යාව පුනරීක්ෂණ පාඨමාලාව	https://guru.lk/course/view.php?id=572	572
+    11	ගණිතය	https://guru.lk/course/view.php?id=25	25
+    A/L	අ.පො.ස. උසස් පෙළ ආර්ථික විද්‍යාව	https://guru.lk/course/view.php?id=26	26
+    A/L	අ.පො.ස. උසස් පෙළ ව්‍යාපාර අධ්‍යයනය	https://guru.lk/course/view.php?id=27	27
+    A/L	අ.පො.ස. උසස් පෙළ ගිණුම්කරණය	https://guru.lk/course/view.php?id=28	28
+    A/L	අ.පො.ස. උසස් පෙළ භෞතික විද්‍යාව	https://guru.lk/course/view.php?id=44	44
+    A/L	අ.පො.ස. උසස් පෙළ රසායන විද්‍යාව	https://guru.lk/course/view.php?id=45	45
+    A/L	අ.පො.ස. උසස් පෙළ ජීව විද්‍යාව	https://guru.lk/course/view.php?id=47	47
+     */
+
+
   constructor(public http: HttpClient,
     private router: Router,
     private pageService: PageService,
