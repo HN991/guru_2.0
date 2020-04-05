@@ -39,6 +39,8 @@ export class ActivateComponent implements OnInit {
   public inputotp: string;
   public otpPanel: boolean;
 
+  public onProcess: boolean;
+
   isMobile: boolean;
 
   constructor(
@@ -83,8 +85,10 @@ export class ActivateComponent implements OnInit {
   }
 
   activate(){
+    if (this.onProcess) return;
     switch (this.selectedMode) {
       case 'serial':
+        this.onProcess = true;
         this.webReq.serialActivation(Common.variables.product, this.inputtxt.toUpperCase().replace(/-/g, '')).then((ret:any)=>{
           if (ret.status === true){
               this.activateService.updateActivations().then(()=>{
@@ -95,7 +99,9 @@ export class ActivateComponent implements OnInit {
           } else {
             this.alertService.error('Error', ret.msg);
           }
-        });
+        }).finally(()=>{
+          this.onProcess = false;
+        })
 
         break;
       case 'dialog':
@@ -109,6 +115,7 @@ export class ActivateComponent implements OnInit {
           break;
         }
       case 'phone':
+        this.onProcess = true;
         this.webReq.purchase(Common.variables.product, this.inputtxt.toUpperCase(), this.inputotp).then((ret:any)=>{
           if (ret.status === true){
             if (ret.data == 'OTP'){
@@ -129,7 +136,9 @@ export class ActivateComponent implements OnInit {
           } else {
             this.alertService.error('Error', ret.msg);
           }
-        });
+        }).finally(()=>{
+          this.onProcess = false;
+        })
 
         break;
       case 'credit':

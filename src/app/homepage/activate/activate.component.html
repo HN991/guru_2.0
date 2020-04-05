@@ -53,7 +53,7 @@
     </div>
 
     <div fxFlexFill align="center" class="payment-btnset">
-      <button *ngIf="selectedMode" class="primary-btn active-btn" mat-button (click)="activate()">
+      <button *ngIf="selectedMode" class="primary-btn active-btn" [disabled]="onProcess" mat-button (click)="activate()">
         Activate
       </button>
       <button mat-button class="cancel-btn" (click)="dialogRef.close(false)" i18n="Button text@@dialogBtnTxt2">
