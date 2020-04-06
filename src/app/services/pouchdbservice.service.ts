@@ -87,7 +87,7 @@ export class PouchDBService {
     public _init_from_dumpfile() {
         return new Promise((resolve, reject) => {
             if (this.local != ''){
-                console.log(`loading fron local file [${this.local}]`);
+                console.log(`loading from local file [${this.local}]`);
                 this.database.load(this.local).then(response => {
                     resolve(true);
                 }).catch(error => {
@@ -103,8 +103,9 @@ export class PouchDBService {
     public _init_from_jsonfile() {
         return new Promise((resolve, reject) => {
             if (this.json != ''){
-                console.log(`loading fron json file [${this.json}]`);
-                this.http.get(this.json + '?' + Date.now())
+                console.log(`loading from json file [${this.json}]`);
+                this.http.get(this.json)
+                .timeout(10)
                 .toPromise().then((result: any) => {
                     this.database.load("{}").then(response => {
                         this.database.put(result).then(r=>{

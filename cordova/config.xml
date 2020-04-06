@@ -18,10 +18,12 @@
     <preference name="DisallowOverscroll" value="true" />
     <preference name="android-minSdkVersion" value="19" />
     <preference name="android-targetSdkVersion" value="28" />
-    <preference name="ShowSplashScreen" value="true" />
-    <preference name="SplashScreenDelay" value="20000" />
+    <preference name="SplashScreen" value="/assets/images/main-back.jpg" />
     <preference name="AutoHideSplashScreen" value="true" />
-    <preference name="ShowSplashScreenSpinner" value="false" />
+    <preference name="ShowSplashScreen" value="true" />
+    <preference name="SplashScreenDelay" value="30000" />
+    <preference name="SplashScreenBackgroundColor" value="white" />
+    <preference name="ShowSplashScreenSpinner" value="true" />
     <preference name="SplashMaintainAspectRatio" value="true" />
     <platform name="android">
         <icon density="ldpi" src="resources/android/icon/drawable-ldpi-icon.png" />

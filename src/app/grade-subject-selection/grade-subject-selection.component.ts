@@ -76,7 +76,9 @@ export class GradeSubjectSelectionComponent implements OnInit {
   ngAfterViewInit() {
 
     let data = this.userService.get_settings('product_data');
-    if (data) this.processData(data)
+    if (data) {
+      this.processData(data);
+    }
 
     this.webreq.products({}).then((ret: any) => {
       //const data = ret.data;
@@ -113,13 +115,13 @@ export class GradeSubjectSelectionComponent implements OnInit {
         try {
           const j = JSON.parse(element.meta);
           element.meta = j; //{"subjects":[{"id":"science"},{"id":"maths"},{"id":"english"}]}
-          this.greades.push(element);
-
-          if (this.selectedGrade && element.meta.id == this.selectedGrade){
-            this.selectGrade(element);
-          }
         } catch (error) {
         }
+      }
+
+      this.greades.push(element);
+      if (this.selectedGrade && element.meta.id == this.selectedGrade){
+        this.selectGrade(element);
       }
 
     });

@@ -23,7 +23,7 @@ export class QuestionBankDBService extends PouchDBService {
   }
 
   private _reinit(){
-    if (Common.variables.selected_grade == undefined || Common.variables.selected_subject == undefined){
+    if (!Common.variables.selected_grade || !Common.variables.selected_subject){
       setTimeout(() => {
         this._reinit();
       }, 500);
@@ -31,7 +31,7 @@ export class QuestionBankDBService extends PouchDBService {
     }
     this.databaseName = Common.variables.selected_grade + '_' + environment.lang + '_' + Common.variables.selected_subject + '_adaptive';
     this.dbReadOnly = true;
-    this.local = 'assets/db/' + this.databaseName;
+    this.local = 'assets/db/' + Common.variables.selected_grade + "/" + this.databaseName;
     this.init();
     this.createIndex();
     this.isInstantiated = true;

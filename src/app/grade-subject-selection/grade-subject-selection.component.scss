@@ -360,12 +360,16 @@
         }
       }
     }
-  }
-
-  .selecting_grade {
+ 
     .selectedSub {
       .user_selected {
+        height: 100vh !important;
+        margin-top: -80px !important;
+        padding-top: 10px !important;
+
         .subjectbtn_set {
+          padding-top: 50px;
+          height: 100% !important;
           .subject-btn {
             width: 80% !important;
             margin: 10px 0;
