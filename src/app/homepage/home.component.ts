@@ -46,11 +46,11 @@ export class HomeComponent implements AfterViewInit {
   subject:any;
 
   extraLinks = {
-    '10_english': "https://guru.lk/course/view.php?id=54",
-    '10_maths' :'https://guru.lk/course/view.php?id=74',
-    '10_science' :	'https://guru.lk/course/view.php?id=75',
-    '11_maths' :'https://guru.lk/course/view.php?id=25',
-    '11_science' :	'https://guru.lk/course/view.php?id=572',
+    'g10_english': "https://guru.lk/course/view.php?id=54",
+    'g10_maths' :'https://guru.lk/course/view.php?id=74',
+    'g10_science' :	'https://guru.lk/course/view.php?id=75',
+    'g11_maths' :'https://guru.lk/course/view.php?id=25',
+    'g11_science' :	'https://guru.lk/course/view.php?id=572',
     'al_economics' :'https://guru.lk/course/view.php?id=26',
     'al_business_studies' :'https://guru.lk/course/view.php?id=27',
     'al_accounts' :'https://guru.lk/course/view.php?id=28',

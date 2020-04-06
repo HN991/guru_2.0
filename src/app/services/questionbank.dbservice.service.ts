@@ -23,6 +23,12 @@ export class QuestionBankDBService extends PouchDBService {
   }
 
   private _reinit(){
+    if (Common.variables.selected_grade == undefined || Common.variables.selected_subject == undefined){
+      setTimeout(() => {
+        this._reinit();
+      }, 500);
+      return;
+    }
     this.databaseName = Common.variables.selected_grade + '_' + environment.lang + '_' + Common.variables.selected_subject + '_adaptive';
     this.dbReadOnly = true;
     this.local = 'assets/db/' + this.databaseName;

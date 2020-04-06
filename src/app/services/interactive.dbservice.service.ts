@@ -27,6 +27,12 @@ export class InteractiveDBService extends PouchDBService {
   }
 
   private _reinit(){
+    if (Common.variables.selected_grade == undefined || Common.variables.selected_subject == undefined){
+      setTimeout(() => {
+        this._reinit();
+      }, 500);
+      return;
+    }
     this.databaseName = Common.variables.selected_grade + '_' + environment.lang + '_' + Common.variables.selected_subject + '_interactive';
     this.local = 'assets/db/' + this.databaseName;
     this.dbReadOnly = true;
