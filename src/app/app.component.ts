@@ -146,6 +146,9 @@ export class AppComponent implements OnInit, AfterViewInit {
     Common.variables.dbUrl = window['dbUrl']
     Common.variables.product = userservice.get_settings('last_selected_product');
     Common.variables.product_price = userservice.get_settings('last_selected_price');
+
+    const tm:number = parseInt("" + (new Date()).getTime()/1000);
+    Common.variables.time = tm;
     
     AppDefaultsService.selected_grade = userservice.get_settings('last_selected_grade');
     Common.variables.selected_grade = AppDefaultsService.selected_grade == 'al' ? 'al' : `g${AppDefaultsService.selected_grade}`;

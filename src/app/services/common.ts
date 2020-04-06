@@ -25,7 +25,11 @@ export class Common {
   constructor(@Inject(LOCAL_STORAGE) private storage: StorageService) {}
 
   public static get_app_setting(key){
-    return Common.appSettings.filter(x=> {return x.type == key})[0] || false;
+    try {
+      return Common.appSettings.filter(x=> {return x.type == key})[0] || false;      
+    } catch (error) {
+      return false;
+    }
   }
 
   public static arrayRealLength(array: Array<any>) {
