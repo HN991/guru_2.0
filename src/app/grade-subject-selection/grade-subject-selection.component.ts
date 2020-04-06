@@ -105,11 +105,10 @@ export class GradeSubjectSelectionComponent implements OnInit {
     });
 
     this.canGoHome = (AppDefaultsService.selected_grade || AppDefaultsService.selected_subject) && true;
-
-    
   }
 
   processData(data){
+    this.greades = [];
     data.forEach(element => {
       if (typeof element.meta == "string") {
         try {
