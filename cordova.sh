@@ -39,7 +39,7 @@ echo -e "\e[1m\e[92m Reseting app cache \e[0m";
 rm -rf $cachepath/*
 rm -rf $path/*
 
-rsync -ravz dist/guru-textbook/* "${path}/"
+rsync -ravz dist/guru/* "${path}/"
 #rsync -ravz --exclude="/shortnotes" "${data_dest}/" "${path}/assets/"
 #rsync -ravz --exclude="/shortnotes" "${data_dest}/" "${path}/assets/"
 #rsync -rav "${video_dest}/data" "${path}/assets/"

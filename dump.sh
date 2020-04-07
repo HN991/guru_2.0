@@ -90,4 +90,5 @@ do
     
 done
 
-rsync -rav ${dbloc}/* dist/guru-textbook/assets/db/
+rsync -rav ${dbloc}/* dist/guru/assets/db/
+rsync -rav ${dbloc}/* dist/test/assets/db/

@@ -16,9 +16,9 @@
     "test": "ng test",
     "lint": "ng lint",
     "e2e": "ng e2e",
-    "electron": "electron dist/guru-textbook/",
-    "electron-build": "ng build --base-href=./ --aot=true --prod && npm run electron dist/guru-textbook/",
-    "electron-win32": "electron-packager dist/guru-textbook/ --platform=win32"
+    "electron": "electron dist/guru/",
+    "electron-build": "ng build --base-href=./ --aot=true --prod && npm run electron dist/guru/",
+    "electron-win32": "electron-packager dist/guru/ --platform=win32"
   },
   "author": "Dananjaya M. Perera",
   "license": "MIT",
