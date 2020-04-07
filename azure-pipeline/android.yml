@@ -43,7 +43,7 @@ steps:
   inputs:
     targetType: 'inline'
     script: |
-      ng build --i18nFile=lang/en.xtb --i18nFormat=xtb --i18nLocale=en --configuration=en --base-href=./  --build-optimizer=false --prod=true --aot=false
+      ng build --base-href=./  --build-optimizer=false --prod=true --aot=false
  
 - task: Bash@3
   displayName: 'Cordova Build'
@@ -52,7 +52,7 @@ steps:
     script: |  
       cd $(Build.SourcesDirectory)/cordova
       mkdir -p $(Build.SourcesDirectory)/cordova/www
-      rsync -ravz $(Build.SourcesDirectory)/dist $(Build.SourcesDirectory)/cordova/www
+      rsync -ravz $(Build.SourcesDirectory)/dist/guru $(Build.SourcesDirectory)/cordova/www
       cordova telemetry on
       cordova platform add android
       cordova build android --release --prod --no-telemetry
@@ -61,10 +61,10 @@ steps:
 - task: AndroidSigning@3
   inputs:
     apkFiles: '$(Build.SourcesDirectory)/cordova/platforms/android/app/build/outputs/apk/release/*.apk'
-    apksignerKeystoreFile: 'release-key.keystore'
-    apksignerKeystorePassword: 'Learn_123'
-    apksignerKeystoreAlias: 'headstart'
-    apksignerKeyPassword: 'Learn_123'
-    zipalign: false
+    apksignerKeystoreFile: 'lk.headstart.guru.school.jks'
+    apksignerKeystorePassword: 'Inn01ms@#123'
+    apksignerKeystoreAlias: 'headstart_guru'
+    apksignerKeyPassword: 'Inn01ms@#123'
+    zipalign: true
 
     
