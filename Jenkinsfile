@@ -35,7 +35,8 @@ pipeline {
       steps {
         echo 'Building...'
         slackSend(message: "STARTED: Job '${env.cmsg} [${env.GIT_COMMIT}]'", color: '#FFFF00')
-        sh 'ng build --i18n-file=lang/si.xtb --i18n-format=xtb --locale si --env=si --aot=true --target=production --base-href=./ --no-progress'
+        sh 'ng build --prod --target=production --base-href=./ --no-progress'
+        //sh 'ng build --i18n-file=lang/si.xtb --i18n-format=xtb --locale si --env=si --aot=true --target=production --base-href=./ --no-progress'
         slackSend(message: "SUCCESS: Job 'https://headstartlk.atlassian.net/browse/${env.cmsg} [${env.GIT_COMMIT}]'", color: '#00FF00')
       }
     }
